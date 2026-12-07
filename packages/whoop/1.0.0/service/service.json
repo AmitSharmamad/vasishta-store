@@ -1,0 +1,181 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.prod.whoop.com/developer",
+  "version": "2"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.prod.whoop.com"
+  ],
+  "allowed_headers": [],
+  "type": "oauth",
+  "grant": "authorization_code",
+  "authorize_url": "https://api.prod.whoop.com/oauth/oauth2/auth",
+  "token_url": "https://api.prod.whoop.com/oauth/oauth2/token",
+  "scopes": [
+   "read:recovery",
+   "read:cycles",
+   "read:workout",
+   "read:sleep",
+   "read:profile",
+   "read:body_measurement"
+  ]
+ },
+ "documents": [
+  {
+   "key": "GET /v1/activity-mapping/{activityV1Id}",
+   "searchable": "GET /v1/activity-mapping/{activityV1Id} Get V2 UUID for V1 Activity ID Lookup the V2 UUID for a given V1 activity ID activityV1Id",
+   "content": "{\"summary\":\"Get V2 UUID for V1 Activity ID\",\"description\":\"Lookup the V2 UUID for a given V1 activity ID\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/activity-mapping/{activityV1Id}\",\"path_params\":{\"activityV1Id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets V2 UUID for V1 Activity ID"
+  },
+  {
+   "key": "GET /v2/cycle/{cycleId}",
+   "searchable": "GET /v2/cycle/{cycleId} Get the cycle for the specified ID cycleId",
+   "content": "{\"summary\":\"\",\"description\":\"Get the cycle for the specified ID\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/cycle/{cycleId}\",\"path_params\":{\"cycleId\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets the cycle for the specified ID"
+  },
+  {
+   "key": "GET /v2/cycle",
+   "searchable": "GET /v2/cycle Get all physiological cycles for a user, paginated. Results are sorted by start time in descending order. limit start end nextToken",
+   "content": "{\"summary\":\"\",\"description\":\"Get all physiological cycles for a user, paginated. Results are sorted by start time in descending order.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/cycle\",\"query\":{\"limit?\":\"integer\",\"start?\":\"string\",\"end?\":\"string\",\"nextToken?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all physiological cycles for a user, paginated"
+  },
+  {
+   "key": "GET /v2/cycle/{cycleId}/sleep",
+   "searchable": "GET /v2/cycle/{cycleId}/sleep Get the sleep for the specified cycle ID cycleId",
+   "content": "{\"summary\":\"\",\"description\":\"Get the sleep for the specified cycle ID\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/cycle/{cycleId}/sleep\",\"path_params\":{\"cycleId\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets the sleep for the specified cycle ID"
+  },
+  {
+   "key": "POST /v2/partner/development/add-test-data",
+   "searchable": "POST /v2/partner/development/add-test-data Generate test data for partner development Generates a test user and a lab requisition with a booked appointment for partner integration testing. Fetch it with GET /v2/partner/requisition/{id}. Only available in non-production environments. appointmentType",
+   "content": "{\"summary\":\"Generate test data for partner development\",\"description\":\"Generates a test user and a lab requisition with a booked appointment for partner integration testing. Fetch it with GET /v2/partner/requisition/{id}. Only available in non-production environments.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/partner/development/add-test-data\",\"query\":{\"appointmentType?\":[\"IN_PERSON\",\"MOBILE\",\"VIRTUAL\"]}}}",
+   "hitl": true,
+   "label": "generates test data for partner development"
+  },
+  {
+   "key": "GET /v2/partner/document/{id}/content",
+   "searchable": "GET /v2/partner/document/{id}/content Download a document's content Returns the raw bytes of a document. Documents that are only a link carry no content - use the url on the document itself. The requesting partner must be an owner of the document. id",
+   "content": "{\"summary\":\"Download a document's content\",\"description\":\"Returns the raw bytes of a document. Documents that are only a link carry no content - use the url on the document itself. The requesting partner must be an owner of the document.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/partner/document/{id}/content\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "downloads a document's content"
+  },
+  {
+   "key": "GET /v2/partner/document/{id}",
+   "searchable": "GET /v2/partner/document/{id} Get a document by ID Retrieves a document by its unique identifier. The requesting partner must be an owner of the document. id",
+   "content": "{\"summary\":\"Get a document by ID\",\"description\":\"Retrieves a document by its unique identifier. The requesting partner must be an owner of the document.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/partner/document/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a document by ID"
+  },
+  {
+   "key": "GET /v2/partner/requisition/{id}",
+   "searchable": "GET /v2/partner/requisition/{id} Get a lab requisition by ID Retrieves a lab requisition with its associated service requests by its unique identifier. The requesting partner must be an owner of the lab requisition. id",
+   "content": "{\"summary\":\"Get a lab requisition by ID\",\"description\":\"Retrieves a lab requisition with its associated service requests by its unique identifier. The requesting partner must be an owner of the lab requisition.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/partner/requisition/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a lab requisition by ID"
+  },
+  {
+   "key": "GET /v2/partner/service-request/{id}",
+   "searchable": "GET /v2/partner/service-request/{id} Get a service request by ID Retrieves a service request by its unique identifier. The requesting partner must be an owner of the service request. id",
+   "content": "{\"summary\":\"Get a service request by ID\",\"description\":\"Retrieves a service request by its unique identifier. The requesting partner must be an owner of the service request.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/partner/service-request/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a service request by ID"
+  },
+  {
+   "key": "POST /v2/partner/token",
+   "searchable": "POST /v2/partner/token Request a partner client token Exchanges partner client credentials for an access token. client_id client_secret scope grant_type",
+   "content": "{\"summary\":\"Request a partner client token\",\"description\":\"Exchanges partner client credentials for an access token.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/partner/token\",\"body\":{\"client_id\":\"string\",\"client_secret\":\"string\",\"scope?\":\"string\",\"grant_type?\":\"string\"}}}",
+   "hitl": true,
+   "label": "requests a partner client token"
+  },
+  {
+   "key": "PATCH /v2/partner/requisition/{id}/status",
+   "searchable": "PATCH /v2/partner/requisition/{id}/status Update lab requisition service request statuses Updates the task business status on all service requests belonging to the requisition. The requesting partner must be an owner. id task_business_status reason metadata",
+   "content": "{\"summary\":\"Update lab requisition service request statuses\",\"description\":\"Updates the task business status on all service requests belonging to the requisition. The requesting partner must be an owner.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v2/partner/requisition/{id}/status\",\"path_params\":{\"id\":\"string\"},\"body\":{\"task_business_status?\":\"string\",\"reason?\":\"string\",\"metadata?\":{\"booking_code?\":\"string\"}}}}",
+   "hitl": true,
+   "label": "updates lab requisition service request statuses"
+  },
+  {
+   "key": "PATCH /v2/partner/service-request/{id}/status",
+   "searchable": "PATCH /v2/partner/service-request/{id}/status Update service request status Updates the business status of a service request task. The requesting partner must be an owner of the service request. id task_business_status reason metadata",
+   "content": "{\"summary\":\"Update service request status\",\"description\":\"Updates the business status of a service request task. The requesting partner must be an owner of the service request.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v2/partner/service-request/{id}/status\",\"path_params\":{\"id\":\"string\"},\"body\":{\"task_business_status?\":\"string\",\"reason?\":\"string\",\"metadata?\":{\"booking_code?\":\"string\"}}}}",
+   "hitl": true,
+   "label": "updates service request status"
+  },
+  {
+   "key": "POST /v2/partner/service-request/{id}/results",
+   "searchable": "POST /v2/partner/service-request/{id}/results Create diagnostic report results for a service request Creates a diagnostic report with results for a service request. The requesting partner must be an owner of the service request. id status observations",
+   "content": "{\"summary\":\"Create diagnostic report results for a service request\",\"description\":\"Creates a diagnostic report with results for a service request. The requesting partner must be an owner of the service request.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/partner/service-request/{id}/results\",\"path_params\":{\"id\":\"string\"},\"body\":{\"status?\":\"string\",\"observations?\":[{\"value_numeric?\":\"number\",\"value_text?\":\"string\",\"unit?\":\"string\",\"status?\":\"string\",\"code?\":\"string\",\"bundle_id?\":\"string\"}]}}}",
+   "hitl": true,
+   "label": "creates diagnostic report results for a service request"
+  },
+  {
+   "key": "GET /v2/recovery",
+   "searchable": "GET /v2/recovery Get all recoveries for a user, paginated. Results are sorted by start time of the related sleep in descending order. limit start end nextToken",
+   "content": "{\"summary\":\"\",\"description\":\"Get all recoveries for a user, paginated. Results are sorted by start time of the related sleep in descending order.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/recovery\",\"query\":{\"limit?\":\"integer\",\"start?\":\"string\",\"end?\":\"string\",\"nextToken?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all recoveries for a user, paginated"
+  },
+  {
+   "key": "GET /v2/cycle/{cycleId}/recovery",
+   "searchable": "GET /v2/cycle/{cycleId}/recovery Get the recovery for a cycle cycleId",
+   "content": "{\"summary\":\"\",\"description\":\"Get the recovery for a cycle\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/cycle/{cycleId}/recovery\",\"path_params\":{\"cycleId\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets the recovery for a cycle"
+  },
+  {
+   "key": "GET /v2/activity/sleep/{sleepId}",
+   "searchable": "GET /v2/activity/sleep/{sleepId} Get the sleep for the specified ID sleepId",
+   "content": "{\"summary\":\"\",\"description\":\"Get the sleep for the specified ID\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/activity/sleep/{sleepId}\",\"path_params\":{\"sleepId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the sleep for the specified ID"
+  },
+  {
+   "key": "GET /v2/activity/sleep",
+   "searchable": "GET /v2/activity/sleep Get all sleeps for a user, paginated. Results are sorted by start time in descending order. limit start end nextToken",
+   "content": "{\"summary\":\"\",\"description\":\"Get all sleeps for a user, paginated. Results are sorted by start time in descending order.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/activity/sleep\",\"query\":{\"limit?\":\"integer\",\"start?\":\"string\",\"end?\":\"string\",\"nextToken?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all sleeps for a user, paginated"
+  },
+  {
+   "key": "GET /v2/user/measurement/body",
+   "searchable": "GET /v2/user/measurement/body Get User Body Measurements Retrieves the body measurements (height, weight, max heart rate) for the authenticated user.",
+   "content": "{\"summary\":\"Get User Body Measurements\",\"description\":\"Retrieves the body measurements (height, weight, max heart rate) for the authenticated user.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/user/measurement/body\"}}",
+   "hitl": false,
+   "label": "gets user body measurements"
+  },
+  {
+   "key": "GET /v2/user/profile/basic",
+   "searchable": "GET /v2/user/profile/basic Get Basic User Profile Retrieves the basic profile information (name, email) for the authenticated user.",
+   "content": "{\"summary\":\"Get Basic User Profile\",\"description\":\"Retrieves the basic profile information (name, email) for the authenticated user.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/user/profile/basic\"}}",
+   "hitl": false,
+   "label": "gets basic user profile"
+  },
+  {
+   "key": "DELETE /v2/user/access",
+   "searchable": "DELETE /v2/user/access Revoke the access token granted by the user. If the associated OAuth client is configured to receive webhooks, it will no longer receive them for this user.",
+   "content": "{\"summary\":\"\",\"description\":\"Revoke the access token granted by the user. If the associated OAuth client is configured to receive webhooks, it will no longer receive them for this user.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/user/access\"}}",
+   "hitl": true,
+   "label": "revokes the access token granted by the user"
+  },
+  {
+   "key": "GET /v2/activity/workout/{workoutId}",
+   "searchable": "GET /v2/activity/workout/{workoutId} Get the workout for the specified ID workoutId",
+   "content": "{\"summary\":\"\",\"description\":\"Get the workout for the specified ID\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/activity/workout/{workoutId}\",\"path_params\":{\"workoutId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the workout for the specified ID"
+  },
+  {
+   "key": "GET /v2/activity/workout",
+   "searchable": "GET /v2/activity/workout Get all workouts for a user, paginated. Results are sorted by start time in descending order. limit start end nextToken",
+   "content": "{\"summary\":\"\",\"description\":\"Get all workouts for a user, paginated. Results are sorted by start time in descending order.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/activity/workout\",\"query\":{\"limit?\":\"integer\",\"start?\":\"string\",\"end?\":\"string\",\"nextToken?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all workouts for a user, paginated"
+  }
+ ]
+}

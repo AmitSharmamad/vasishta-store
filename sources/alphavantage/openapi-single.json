@@ -1,0 +1,713 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Alpha Vantage API",
+  "version": "1",
+  "description": "Alpha Vantage market data API. Every call is GET https://www.alphavantage.co/query with a `function` query parameter that selects the data set and an `apikey` query parameter. Written from https://www.alphavantage.co/documentation/."
+ },
+ "servers": [
+  {
+   "url": "https://www.alphavantage.co"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "apikey": {
+    "type": "apiKey",
+    "in": "query",
+    "name": "apikey"
+   }
+  }
+ },
+ "security": [
+  {
+   "apikey": []
+  }
+ ],
+ "paths": {
+  "/query": {
+   "get": {
+    "operationId": "query",
+    "summary": "Query Alpha Vantage data by function",
+    "description": "Single entry point of the API; `function` selects the data set. Functions and their parameters:\n- TIME_SERIES_INTRADAY: Get intraday OHLCV time series for a stock. Required: symbol, interval. Optional: adjusted, extended_hours, month, outputsize, datatype, entitlement.\n- TIME_SERIES_DAILY: Get daily OHLCV time series for a stock. Required: symbol. Optional: outputsize, datatype.\n- TIME_SERIES_DAILY_ADJUSTED: Get daily adjusted OHLCV time series for a stock (with split and dividend events). Required: symbol. Optional: outputsize, datatype, entitlement.\n- TIME_SERIES_WEEKLY: Get weekly OHLCV time series for a stock. Required: symbol. Optional: datatype.\n- TIME_SERIES_WEEKLY_ADJUSTED: Get weekly adjusted time series for a stock. Required: symbol. Optional: datatype.\n- TIME_SERIES_MONTHLY: Get monthly OHLCV time series for a stock. Required: symbol. Optional: datatype.\n- TIME_SERIES_MONTHLY_ADJUSTED: Get monthly adjusted time series for a stock. Required: symbol. Optional: datatype.\n- GLOBAL_QUOTE: Get the latest quote for a ticker. Required: symbol. Optional: datatype, entitlement.\n- REALTIME_BULK_QUOTES: Get Realtime Bulk Quotes. Required: symbol. Optional: datatype.\n- REALTIME_BULK_BID_ASK_PRICES: Get Realtime Bulk Bid & Ask Prices. Required: symbol. Optional: datatype.\n- SYMBOL_SEARCH: Search ticker symbols by keywords. Required: keywords. Optional: datatype.\n- MARKET_STATUS: Get Global Market Open & Close Status. Required: none. Optional: none.\n- INDEX_DATA: Get index data time series (Dow Jones, S&P 500, NASDAQ, VIX, Russell 2000 and other indices). Required: symbol, interval. Optional: datatype.\n- INDEX_CATALOG: Get Index Catalog. Required: none. Optional: datatype.\n- REALTIME_OPTIONS: Get Realtime Options. Required: symbol. Optional: require_greeks, contract, expiration, datatype.\n- REALTIME_PUT_CALL_RATIO: Get Realtime Put-Call Ratio. Required: symbol. Optional: none.\n- REALTIME_VOLUME_OPEN_INTEREST_RATIO: Get Realtime Volume-to-Open-Interest Ratio. Required: symbol. Optional: none.\n- HISTORICAL_OPTIONS: Get Historical Options. Required: symbol. Optional: date, contract, expiration, datatype.\n- HISTORICAL_PUT_CALL_RATIO: Get Historical Put-Call Ratio. Required: symbol. Optional: date.\n- HISTORICAL_VOLUME_OPEN_INTEREST_RATIO: Get Historical Volume-to-Open-Interest Ratio. Required: symbol. Optional: date.\n- NEWS_SENTIMENT: Get Market News & Sentiment. Required: none. Optional: tickers, topics, time_from, time_to, sort, limit.\n- EARNINGS_CALL_TRANSCRIPT: Get Earnings Call Transcript. Required: symbol, quarter. Optional: none.\n- TOP_GAINERS_LOSERS: Get Top Gainers, Losers, and Most Actively Traded Tickers (US Market). Required: none. Optional: entitlement.\n- INSIDER_TRANSACTIONS: Get Insider Transactions. Required: symbol. Optional: from.\n- CONGRESS_TRADES: Get Congress Trades. Required: symbol. Optional: datatype.\n- POLITICIAN_METADATA: Get Politician Metadata. Required: none. Optional: none.\n- INSTITUTIONAL_HOLDINGS: Get Institutional Holdings. Required: symbol. Optional: none.\n- ANALYTICS_FIXED_WINDOW: Calculate advanced analytics over a fixed window. Required: SYMBOLS, RANGE, INTERVAL, CALCULATIONS. Optional: OHLC.\n- ANALYTICS_SLIDING_WINDOW: Calculate advanced analytics over sliding windows. Required: SYMBOLS, RANGE, INTERVAL, WINDOW_SIZE, CALCULATIONS. Optional: OHLC.\n- OVERVIEW: Get Company Overview. Required: symbol. Optional: none.\n- COMPANY_LOGO: Get Company Logo. Required: symbol. Optional: none.\n- ETF_PROFILE: Get ETF Profile & Holdings. Required: symbol. Optional: none.\n- DIVIDENDS: Get Corporate Action - Dividends. Required: symbol. Optional: datatype.\n- SPLITS: Get Corporate Action - Splits. Required: symbol. Optional: datatype.\n- INCOME_STATEMENT: Get income statements for a company. Required: symbol. Optional: none.\n- BALANCE_SHEET: Get balance sheets for a company. Required: symbol. Optional: none.\n- CASH_FLOW: Get cash flow statements for a company. Required: symbol. Optional: none.\n- SHARES_OUTSTANDING: Get shares outstanding for a company. Required: symbol. Optional: datatype.\n- EARNINGS: Get Earnings History. Required: symbol. Optional: none.\n- EARNINGS_ESTIMATES: Get Earnings Estimates. Required: symbol. Optional: none.\n- CURRENCY_EXCHANGE_RATE: Get the realtime exchange rate for a currency pair (physical or digital currency). Required: from_currency, to_currency. Optional: none.\n- FX_INTRADAY: Get intraday FX rate time series for a currency pair. Required: from_symbol, to_symbol, interval. Optional: outputsize, datatype.\n- FX_DAILY: Get daily FX rate time series for a currency pair. Required: from_symbol, to_symbol. Optional: outputsize, datatype.\n- FX_WEEKLY: Get weekly FX rate time series for a currency pair. Required: from_symbol, to_symbol. Optional: datatype.\n- FX_MONTHLY: Get monthly FX rate time series for a currency pair. Required: from_symbol, to_symbol. Optional: datatype.\n- CRYPTO_INTRADAY: Get intraday time series for a cryptocurrency. Required: symbol, market, interval. Optional: outputsize, datatype.\n- DIGITAL_CURRENCY_DAILY: Get daily time series for a digital currency. Required: symbol, market. Optional: none.\n- DIGITAL_CURRENCY_WEEKLY: Get weekly time series for a digital currency. Required: symbol, market. Optional: none.\n- DIGITAL_CURRENCY_MONTHLY: Get monthly time series for a digital currency. Required: symbol, market. Optional: none.\n- GOLD_SILVER_SPOT: Get Gold & Silver Spot Prices. Required: symbol. Optional: none.\n- GOLD_SILVER_HISTORY: Get Gold & Silver Historical Prices. Required: symbol, interval. Optional: none.\n- WTI: Get Crude Oil Prices: West Texas Intermediate (WTI). Required: none. Optional: interval, datatype.\n- BRENT: Get Crude Oil Prices (Brent). Required: none. Optional: interval, datatype.\n- NATURAL_GAS: Get natural gas prices. Required: none. Optional: interval, datatype.\n- COPPER: Get Global Price of Copper. Required: none. Optional: interval, datatype.\n- ALUMINUM: Get Global Price of Aluminum. Required: none. Optional: interval, datatype.\n- WHEAT: Get Global Price of Wheat. Required: none. Optional: interval, datatype.\n- CORN: Get Global Price of Corn. Required: none. Optional: interval, datatype.\n- COTTON: Get Global Price of Cotton. Required: none. Optional: interval, datatype.\n- SUGAR: Get Global Price of Sugar. Required: none. Optional: interval, datatype.\n- COFFEE: Get Global Price of Coffee. Required: none. Optional: interval, datatype.\n- ALL_COMMODITIES: Get Global Price Index of All Commodities. Required: none. Optional: interval, datatype.\n- REAL_GDP: Get REAL_GDP economic indicator data. Required: none. Optional: interval, datatype.\n- REAL_GDP_PER_CAPITA: Get REAL_GDP_PER_CAPITA economic indicator data. Required: none. Optional: datatype.\n- TREASURY_YIELD: Get TREASURY_YIELD economic indicator data. Required: none. Optional: interval, maturity, datatype.\n- FEDERAL_FUNDS_RATE: Get FEDERAL_FUNDS_RATE economic indicator data. Required: none. Optional: interval, datatype.\n- CPI: Get CPI economic indicator data. Required: none. Optional: interval, datatype.\n- INFLATION: Get INFLATION economic indicator data. Required: none. Optional: datatype.\n- RETAIL_SALES: Get RETAIL_SALES economic indicator data. Required: none. Optional: datatype.\n- DURABLES: Get DURABLES economic indicator data. Required: none. Optional: datatype.\n- UNEMPLOYMENT: Get UNEMPLOYMENT economic indicator data. Required: none. Optional: datatype.\n- NONFARM_PAYROLL: Get NONFARM_PAYROLL economic indicator data. Required: none. Optional: datatype.\n- SMA: Calculate SMA technical indicator values. Required: symbol, interval, time_period, series_type. Optional: month, datatype, entitlement.\n- EMA: Calculate EMA technical indicator values. Required: symbol, interval, time_period, series_type. Optional: month, datatype, entitlement.\n- WMA: Calculate WMA technical indicator values. Required: symbol, interval, time_period, series_type. Optional: month, datatype, entitlement.\n- DEMA: Calculate DEMA technical indicator values. Required: symbol, interval, time_period, series_type. Optional: month, datatype, entitlement.\n- TEMA: Calculate TEMA technical indicator values. Required: symbol, interval, time_period, series_type. Optional: month, datatype, entitlement.\n- TRIMA: Calculate TRIMA technical indicator values. Required: symbol, interval, time_period, series_type. Optional: month, datatype, entitlement.\n- KAMA: Calculate KAMA technical indicator values. Required: symbol, interval, time_period, series_type. Optional: month, datatype, entitlement.\n- MAMA: Calculate MAMA technical indicator values. Required: symbol, interval, series_type. Optional: month, fastlimit, slowlimit, datatype, entitlement.\n- VWAP: Calculate VWAP technical indicator values. Required: symbol, interval. Optional: month, datatype, entitlement.\n- T3: Calculate T3 technical indicator values. Required: symbol, interval, time_period, series_type. Optional: month, datatype, entitlement.\n- MACD: Calculate MACD technical indicator values. Required: symbol, interval, series_type. Optional: month, fastperiod, slowperiod, signalperiod, datatype, entitlement.\n- MACDEXT: Calculate MACDEXT technical indicator values. Required: symbol, interval, series_type. Optional: month, fastperiod, slowperiod, signalperiod, fastmatype, slowmatype, signalmatype, datatype, entitlement.\n- STOCH: Calculate STOCH technical indicator values. Required: symbol, interval. Optional: month, fastkperiod, slowkperiod, slowdperiod, slowkmatype, slowdmatype, datatype, entitlement.\n- STOCHF: Calculate STOCHF technical indicator values. Required: symbol, interval. Optional: month, fastkperiod, fastdperiod, fastdmatype, datatype, entitlement.\n- RSI: Calculate RSI technical indicator values. Required: symbol, interval, time_period, series_type. Optional: month, datatype, entitlement.\n- STOCHRSI: Calculate STOCHRSI technical indicator values. Required: symbol, interval, time_period, series_type. Optional: month, fastkperiod, fastdperiod, fastdmatype, datatype, entitlement.\n- WILLR: Calculate WILLR technical indicator values. Required: symbol, interval, time_period. Optional: month, datatype, entitlement.\n- ADX: Calculate ADX technical indicator values. Required: symbol, interval, time_period. Optional: month, datatype, entitlement.\n- ADXR: Calculate ADXR technical indicator values. Required: symbol, interval, time_period. Optional: month, datatype, entitlement.\n- APO: Calculate APO technical indicator values. Required: symbol, interval, series_type. Optional: month, fastperiod, slowperiod, matype, datatype, entitlement.\n- PPO: Calculate PPO technical indicator values. Required: symbol, interval, series_type. Optional: month, fastperiod, slowperiod, matype, datatype, entitlement.\n- MOM: Calculate MOM technical indicator values. Required: symbol, interval, time_period, series_type. Optional: month, datatype, entitlement.\n- BOP: Calculate BOP technical indicator values. Required: symbol, interval. Optional: month, datatype, entitlement.\n- CCI: Calculate CCI technical indicator values. Required: symbol, interval, time_period. Optional: month, datatype, entitlement.\n- CMO: Calculate CMO technical indicator values. Required: symbol, interval, time_period, series_type. Optional: month, datatype, entitlement.\n- ROC: Calculate ROC technical indicator values. Required: symbol, interval, time_period, series_type. Optional: month, datatype, entitlement.\n- ROCR: Calculate ROCR technical indicator values. Required: symbol, interval, time_period, series_type. Optional: month, datatype, entitlement.\n- AROON: Calculate AROON technical indicator values. Required: symbol, interval, time_period. Optional: month, datatype, entitlement.\n- AROONOSC: Calculate AROONOSC technical indicator values. Required: symbol, interval, time_period. Optional: month, datatype, entitlement.\n- MFI: Calculate MFI technical indicator values. Required: symbol, interval, time_period. Optional: month, datatype, entitlement.\n- TRIX: Calculate TRIX technical indicator values. Required: symbol, interval, time_period, series_type. Optional: month, datatype, entitlement.\n- ULTOSC: Calculate ULTOSC technical indicator values. Required: symbol, interval. Optional: month, timeperiod1, timeperiod2, timeperiod3, datatype, entitlement.\n- DX: Calculate DX technical indicator values. Required: symbol, interval, time_period. Optional: month, datatype, entitlement.\n- MINUS_DI: Calculate MINUS_DI technical indicator values. Required: symbol, interval, time_period. Optional: month, datatype, entitlement.\n- PLUS_DI: Calculate PLUS_DI technical indicator values. Required: symbol, interval, time_period. Optional: month, datatype, entitlement.\n- MINUS_DM: Calculate MINUS_DM technical indicator values. Required: symbol, interval, time_period. Optional: month, datatype, entitlement.\n- PLUS_DM: Calculate PLUS_DM technical indicator values. Required: symbol, interval, time_period. Optional: month, datatype, entitlement.\n- BBANDS: Calculate BBANDS technical indicator values. Required: symbol, interval, time_period, series_type. Optional: month, nbdevup, nbdevdn, matype, datatype, entitlement.\n- MIDPOINT: Calculate MIDPOINT technical indicator values. Required: symbol, interval, time_period, series_type. Optional: month, datatype, entitlement.\n- MIDPRICE: Calculate MIDPRICE technical indicator values. Required: symbol, interval, time_period. Optional: month, datatype, entitlement.\n- SAR: Calculate SAR technical indicator values. Required: symbol, interval. Optional: month, acceleration, maximum, datatype, entitlement.\n- TRANGE: Calculate TRANGE technical indicator values. Required: symbol, interval. Optional: month, datatype, entitlement.\n- ATR: Calculate ATR technical indicator values. Required: symbol, interval, time_period. Optional: month, datatype, entitlement.\n- NATR: Calculate NATR technical indicator values. Required: symbol, interval, time_period. Optional: month, datatype, entitlement.\n- AD: Calculate AD technical indicator values. Required: symbol, interval. Optional: month, datatype, entitlement.\n- ADOSC: Calculate ADOSC technical indicator values. Required: symbol, interval. Optional: month, fastperiod, slowperiod, datatype, entitlement.\n- OBV: Calculate OBV technical indicator values. Required: symbol, interval. Optional: month, datatype, entitlement.\n- HT_TRENDLINE: Calculate HT_TRENDLINE technical indicator values. Required: symbol, interval, series_type. Optional: month, datatype, entitlement.\n- HT_SINE: Calculate HT_SINE technical indicator values. Required: symbol, interval, series_type. Optional: month, datatype, entitlement.\n- HT_TRENDMODE: Calculate HT_TRENDMODE technical indicator values. Required: symbol, interval, series_type. Optional: month, datatype, entitlement.\n- HT_DCPERIOD: Calculate HT_DCPERIOD technical indicator values. Required: symbol, interval, series_type. Optional: month, datatype, entitlement.\n- HT_DCPHASE: Calculate HT_DCPHASE technical indicator values. Required: symbol, interval, series_type. Optional: month, datatype, entitlement.\n- HT_PHASOR: Calculate HT_PHASOR technical indicator values. Required: symbol, interval, series_type. Optional: month, datatype, entitlement.",
+    "parameters": [
+     {
+      "name": "function",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "TIME_SERIES_INTRADAY",
+        "TIME_SERIES_DAILY",
+        "TIME_SERIES_DAILY_ADJUSTED",
+        "TIME_SERIES_WEEKLY",
+        "TIME_SERIES_WEEKLY_ADJUSTED",
+        "TIME_SERIES_MONTHLY",
+        "TIME_SERIES_MONTHLY_ADJUSTED",
+        "GLOBAL_QUOTE",
+        "REALTIME_BULK_QUOTES",
+        "REALTIME_BULK_BID_ASK_PRICES",
+        "SYMBOL_SEARCH",
+        "MARKET_STATUS",
+        "INDEX_DATA",
+        "INDEX_CATALOG",
+        "REALTIME_OPTIONS",
+        "REALTIME_PUT_CALL_RATIO",
+        "REALTIME_VOLUME_OPEN_INTEREST_RATIO",
+        "HISTORICAL_OPTIONS",
+        "HISTORICAL_PUT_CALL_RATIO",
+        "HISTORICAL_VOLUME_OPEN_INTEREST_RATIO",
+        "NEWS_SENTIMENT",
+        "EARNINGS_CALL_TRANSCRIPT",
+        "TOP_GAINERS_LOSERS",
+        "INSIDER_TRANSACTIONS",
+        "CONGRESS_TRADES",
+        "POLITICIAN_METADATA",
+        "INSTITUTIONAL_HOLDINGS",
+        "ANALYTICS_FIXED_WINDOW",
+        "ANALYTICS_SLIDING_WINDOW",
+        "OVERVIEW",
+        "COMPANY_LOGO",
+        "ETF_PROFILE",
+        "DIVIDENDS",
+        "SPLITS",
+        "INCOME_STATEMENT",
+        "BALANCE_SHEET",
+        "CASH_FLOW",
+        "SHARES_OUTSTANDING",
+        "EARNINGS",
+        "EARNINGS_ESTIMATES",
+        "CURRENCY_EXCHANGE_RATE",
+        "FX_INTRADAY",
+        "FX_DAILY",
+        "FX_WEEKLY",
+        "FX_MONTHLY",
+        "CRYPTO_INTRADAY",
+        "DIGITAL_CURRENCY_DAILY",
+        "DIGITAL_CURRENCY_WEEKLY",
+        "DIGITAL_CURRENCY_MONTHLY",
+        "GOLD_SILVER_SPOT",
+        "GOLD_SILVER_HISTORY",
+        "WTI",
+        "BRENT",
+        "NATURAL_GAS",
+        "COPPER",
+        "ALUMINUM",
+        "WHEAT",
+        "CORN",
+        "COTTON",
+        "SUGAR",
+        "COFFEE",
+        "ALL_COMMODITIES",
+        "REAL_GDP",
+        "REAL_GDP_PER_CAPITA",
+        "TREASURY_YIELD",
+        "FEDERAL_FUNDS_RATE",
+        "CPI",
+        "INFLATION",
+        "RETAIL_SALES",
+        "DURABLES",
+        "UNEMPLOYMENT",
+        "NONFARM_PAYROLL",
+        "SMA",
+        "EMA",
+        "WMA",
+        "DEMA",
+        "TEMA",
+        "TRIMA",
+        "KAMA",
+        "MAMA",
+        "VWAP",
+        "T3",
+        "MACD",
+        "MACDEXT",
+        "STOCH",
+        "STOCHF",
+        "RSI",
+        "STOCHRSI",
+        "WILLR",
+        "ADX",
+        "ADXR",
+        "APO",
+        "PPO",
+        "MOM",
+        "BOP",
+        "CCI",
+        "CMO",
+        "ROC",
+        "ROCR",
+        "AROON",
+        "AROONOSC",
+        "MFI",
+        "TRIX",
+        "ULTOSC",
+        "DX",
+        "MINUS_DI",
+        "PLUS_DI",
+        "MINUS_DM",
+        "PLUS_DM",
+        "BBANDS",
+        "MIDPOINT",
+        "MIDPRICE",
+        "SAR",
+        "TRANGE",
+        "ATR",
+        "NATR",
+        "AD",
+        "ADOSC",
+        "OBV",
+        "HT_TRENDLINE",
+        "HT_SINE",
+        "HT_TRENDMODE",
+        "HT_DCPERIOD",
+        "HT_DCPHASE",
+        "HT_PHASOR"
+       ]
+      },
+      "description": "The data set to query."
+     },
+     {
+      "name": "symbol",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 91 function(s) (e.g. TIME_SERIES_INTRADAY, TIME_SERIES_DAILY, TIME_SERIES_DAILY_ADJUSTED, TIME_SERIES_WEEKLY). The name of the equity of your choice. For example: symbol=IBM"
+     },
+     {
+      "name": "interval",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 73 function(s) (e.g. TIME_SERIES_INTRADAY, INDEX_DATA, FX_INTRADAY, CRYPTO_INTRADAY). Time interval between two consecutive data points in the time series. The following values are supported: 1min, 5min, 15min, 30min, 60min"
+     },
+     {
+      "name": "adjusted",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. TIME_SERIES_INTRADAY). By default, adjusted=true and the output time series is adjusted by historical split and dividend events. Set adjusted=false to query raw (as-traded) intraday values."
+     },
+     {
+      "name": "extended_hours",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. TIME_SERIES_INTRADAY). By default, extended_hours=true and the output time series will include both the regular trading hours and the extended (pre-market and post-market) trading hours (4:00am to 8:00pm Eastern Time for the US market). Set extended_hours=false to query regular trading hours (9:30am to 4:00pm US Eastern Time) only."
+     },
+     {
+      "name": "month",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 54 function(s) (e.g. TIME_SERIES_INTRADAY, SMA, EMA, WMA). By default, this parameter is not set and the API will return intraday data for the most recent days of trading. You can use the month parameter (in YYYY-MM format) to query a specific month in history. For example, month=2009-01. Any month in the last 25+ years since 2000-01 (January 2000) is supported."
+     },
+     {
+      "name": "outputsize",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "compact",
+        "full"
+       ]
+      },
+      "description": "Used by 6 function(s) (e.g. TIME_SERIES_INTRADAY, TIME_SERIES_DAILY, TIME_SERIES_DAILY_ADJUSTED, FX_INTRADAY). By default, outputsize=compact. Strings compact and full are accepted with the following specifications: compact returns only the latest 100 data points in the intraday time series; full returns trailing 30 days of the most recent intraday data if the month parameter (see above) is not specified, or the full intraday data for a specific month in history if the month parameter is specified. The \"compact\" option is recommended if you would like to reduce the data size of each API call."
+     },
+     {
+      "name": "datatype",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json",
+        "csv"
+       ]
+      },
+      "description": "Used by 98 function(s) (e.g. TIME_SERIES_INTRADAY, TIME_SERIES_DAILY, TIME_SERIES_DAILY_ADJUSTED, TIME_SERIES_WEEKLY). By default, datatype=json. Strings json and csv are accepted with the following specifications: json returns the intraday time series in JSON format; csv returns the time series as a CSV (comma separated value) file."
+     },
+     {
+      "name": "entitlement",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "realtime",
+        "delayed"
+       ]
+      },
+      "description": "Used by 57 function(s) (e.g. TIME_SERIES_INTRADAY, TIME_SERIES_DAILY_ADJUSTED, GLOBAL_QUOTE, TOP_GAINERS_LOSERS). This parameter controls the freshness of the data returned. By default, entitlement is not set and historical data is returned. Setting the parameter to entitlement=realtime will return realtime intraday time series. Setting the parameter to entitlement=delayed will return 15-minute delayed intraday time series."
+     },
+     {
+      "name": "keywords",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. SYMBOL_SEARCH). A text string of your choice. For example: keywords=microsoft."
+     },
+     {
+      "name": "require_greeks",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. REALTIME_OPTIONS). Enable greeks & implied volatility (IV) fields. By default, require_greeks=false. Set require_greeks=true to enable greeks & IVs in the API response."
+     },
+     {
+      "name": "contract",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 2 function(s) (e.g. REALTIME_OPTIONS, HISTORICAL_OPTIONS). The US options contract ID you would like to specify. By default, the contract parameter is not set and the entire option chain for a given symbol will be returned."
+     },
+     {
+      "name": "expiration",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 2 function(s) (e.g. REALTIME_OPTIONS, HISTORICAL_OPTIONS). The contract expiration date (in YYYY-MM-DD format) you would like to specify. By default, the expiration parameter is not set and contracts across all expiration dates will be returned. The expiration date must be in YYYY-MM-DD format and must be on or after today's date."
+     },
+     {
+      "name": "date",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 3 function(s) (e.g. HISTORICAL_OPTIONS, HISTORICAL_PUT_CALL_RATIO, HISTORICAL_VOLUME_OPEN_INTEREST_RATIO). By default, the date parameter is not set and the API will return data for the previous trading session. Any date later than 2008-01-01 is accepted. For example, date=2017-11-15."
+     },
+     {
+      "name": "tickers",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. NEWS_SENTIMENT). The stock/crypto/forex symbols of your choice. For example: tickers=IBM will filter for articles that mention the IBM ticker; tickers=COIN,CRYPTO:BTC,FOREX:USD will filter for articles that simultaneously mention Coinbase (COIN), Bitcoin (CRYPTO:BTC), and US Dollar (FOREX:USD) in their content."
+     },
+     {
+      "name": "topics",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. NEWS_SENTIMENT). The news topics of your choice. For example: topics=technology will filter for articles that write about the technology sector; topics=technology,ipo will filter for articles that simultaneously cover technology and IPO in their content. Below is the full list of supported topics: Blockchain: blockchain Earnings: earnings IPO: ipo Mergers & Acquisitions: mergers_and_acquisitions Financial Markets: financial_markets Economy - Fiscal Policy (e.g., tax reform, government spending): economy_fiscal Economy - Monetary Policy (e.g., interest rates, inflation): economy_monetary Economy - Macro/Overall: economy_macro Energy & Transportation: energy_transportation Finance: finance Life Sciences: life_sciences Manufacturing: manufacturing Real Estate & Construction: real_estate Retail & Wholesale: retail_wholesale Technology: technology"
+     },
+     {
+      "name": "time_from",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. NEWS_SENTIMENT). The time range of the news articles you are targeting, in YYYYMMDDTHHMM format. For example: time_from=20220410T0130. If time_from is specified but time_to is missing, the API will return articles published between the time_from value and the current time."
+     },
+     {
+      "name": "time_to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. NEWS_SENTIMENT). The time range of the news articles you are targeting, in YYYYMMDDTHHMM format. For example: time_from=20220410T0130. If time_from is specified but time_to is missing, the API will return articles published between the time_from value and the current time."
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. NEWS_SENTIMENT). By default, sort=LATEST and the API will return the latest articles first. You can also set sort=EARLIEST or sort=RELEVANCE based on your use case."
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. NEWS_SENTIMENT). By default, limit=50 and the API will return up to 50 matching results. You can also set limit=1000 to output up to 1000 results."
+     },
+     {
+      "name": "quarter",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. EARNINGS_CALL_TRANSCRIPT). Fiscal quarter in YYYYQM format. For example: quarter=2024Q1. Any quarter since 2010Q1 is supported."
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. INSIDER_TRANSACTIONS). An optional date filter in YYYY-MM-DD format that only keeps transaction records made on or after a certain date. For example: from=2026-03-01. By default, this parameter is not set and all transactions will be returned."
+     },
+     {
+      "name": "SYMBOLS",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 2 function(s) (e.g. ANALYTICS_FIXED_WINDOW, ANALYTICS_SLIDING_WINDOW). A list of symbols for the calculation. It can be a comma separated list of symbols as a string. Free API keys can specify up to 5 symbols per API request. Premium API keys can specify up to 50 symbols per API request."
+     },
+     {
+      "name": "RANGE",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 2 function(s) (e.g. ANALYTICS_FIXED_WINDOW, ANALYTICS_SLIDING_WINDOW). This is the date range for the series being requested. By default, the date range is the full set of data for the equity history. This can be further modified by the LIMIT variable. RANGE can take certain text values as inputs. They are: full {N}day {N}week {N}month {N}year For intraday time series, the following RANGE values are also accepted: {N}minute {N}hour Aside from the “full” value which represents the entire time series, the other values specify an interval to return the series for as measured backwards from the current date/time. To specify start & end dates for your analytics calcuation, simply add two RANGE parameters in your API request. For example: RANGE=2023-07-01&RANGE=2023-08-31 or RANGE=2020-12-01T00:04:00&RANGE=2020-12-06T23:59:59 with minute-level precision for intraday analytics. If the end date is missing, the end date is assumed to be the last trading date. In addition, you can request a full month of data by using YYYY-MM format like 2020-12. One day of intraday data can be requested by using YYYY-MM-DD format like 2020-12-06"
+     },
+     {
+      "name": "OHLC",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 2 function(s) (e.g. ANALYTICS_FIXED_WINDOW, ANALYTICS_SLIDING_WINDOW). This allows you to choose which open, high, low, or close field the calculation will be performed on. By default, OHLC=close. Valid values for these fields are open, high, low, close."
+     },
+     {
+      "name": "INTERVAL",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 2 function(s) (e.g. ANALYTICS_FIXED_WINDOW, ANALYTICS_SLIDING_WINDOW). Time interval between two consecutive data points in the time series. The following values are supported: 1min, 5min, 15min, 30min, 60min, DAILY, WEEKLY, MONTHLY."
+     },
+     {
+      "name": "CALCULATIONS",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 2 function(s) (e.g. ANALYTICS_FIXED_WINDOW, ANALYTICS_SLIDING_WINDOW). A comma separated list of the analytics metrics you would like to calculate: MIN: The minimum return (largest negative or smallest positive) for all values in the series MAX: The maximum return for all values in the series MEAN: The mean of all returns in the series MEDIAN: The median of all returns in the series CUMULATIVE_RETURN: The total return from the beginning to the end of the series range VARIANCE: The population variance of returns in the series range. Optionally, you can use VARIANCE(annualized=True)to normalize the output to an annual value. By default, the variance is not annualized. STDDEV: The population standard deviation of returns in the series range for each symbol. Optionally, you can use STDDEV(annualized=True)to normalize the output to an annual value. By default, the standard deviation is not annualized. MAX_DRAWDOWN: Largest peak to trough interval for each symbol in the series range HISTOGRAM: For each symbol, place the observed total returns in bins. By default, bins=10. Use HISTOGRAM(bins=20) to specify a custom bin value (e.g., 20). AUTOCORRELATION: For each symbol place, calculate the autocorrelation for the given lag (e.g., the lag in neighboring points for the autocorrelation calculation). By default, lag=1. Use AUTOCORRELATION(lag=2) to specify a custom lag value (e.g., 2). COVARIANCE: Returns a covariance matrix for the input symbols. Optionally, you can use COVARIANCE(annualized=True)to normalize the output to an annual value. By default, the covariance is not annualized. CORRELATION: Returns a correlation matrix for the input symbols, using the PEARSON method as default. You can also specify the KENDALL or SPEARMAN method through CORRELATION(method=KENDALL) or CORRELATION(method=SPEARMAN), respectively."
+     },
+     {
+      "name": "WINDOW_SIZE",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. ANALYTICS_SLIDING_WINDOW). An integer representing the size of the moving window. A hard lower boundary of 10 has been set though it is recommended to make this window larger to make sure the running calculations are statistically significant."
+     },
+     {
+      "name": "from_currency",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. CURRENCY_EXCHANGE_RATE). The currency you would like to get the exchange rate for. It can either be a physical currency or cryptocurrency. For example: from_currency=USD or from_currency=BTC."
+     },
+     {
+      "name": "to_currency",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. CURRENCY_EXCHANGE_RATE). The destination currency for the exchange rate. It can either be a physical currency or cryptocurrency. For example: to_currency=USD or to_currency=BTC."
+     },
+     {
+      "name": "from_symbol",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 4 function(s) (e.g. FX_INTRADAY, FX_DAILY, FX_WEEKLY, FX_MONTHLY). A three-letter symbol from the forex currency list. For example: from_symbol=EUR"
+     },
+     {
+      "name": "to_symbol",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 4 function(s) (e.g. FX_INTRADAY, FX_DAILY, FX_WEEKLY, FX_MONTHLY). A three-letter symbol from the forex currency list. For example: to_symbol=USD"
+     },
+     {
+      "name": "market",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 4 function(s) (e.g. CRYPTO_INTRADAY, DIGITAL_CURRENCY_DAILY, DIGITAL_CURRENCY_WEEKLY, DIGITAL_CURRENCY_MONTHLY). The exchange market of your choice. It can be any of the \"to\" currencies in the cryptocurrency list. For example: market=USD."
+     },
+     {
+      "name": "maturity",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. TREASURY_YIELD). By default, maturity=10year. Strings 3month, 2year, 5year, 7year, 10year, and 30year are accepted."
+     },
+     {
+      "name": "time_period",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Used by 32 function(s) (e.g. SMA, EMA, WMA, DEMA). Number of data points used to calculate each moving average value. Positive integers are accepted (e.g., time_period=60, time_period=200)"
+     },
+     {
+      "name": "series_type",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 28 function(s) (e.g. SMA, EMA, WMA, DEMA). The desired price type in the time series. Four types are supported: close, open, high, low"
+     },
+     {
+      "name": "fastlimit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Used by 1 function(s) (e.g. MAMA). Positive floats are accepted. By default, fastlimit=0.01."
+     },
+     {
+      "name": "slowlimit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Used by 1 function(s) (e.g. MAMA). Positive floats are accepted. By default, slowlimit=0.01."
+     },
+     {
+      "name": "fastperiod",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Used by 5 function(s) (e.g. MACD, MACDEXT, APO, PPO). Positive integers are accepted. By default, fastperiod=12."
+     },
+     {
+      "name": "slowperiod",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Used by 5 function(s) (e.g. MACD, MACDEXT, APO, PPO). Positive integers are accepted. By default, slowperiod=26."
+     },
+     {
+      "name": "signalperiod",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Used by 2 function(s) (e.g. MACD, MACDEXT). Positive integers are accepted. By default, signalperiod=9."
+     },
+     {
+      "name": "fastmatype",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. MACDEXT). Moving average type for the faster moving average. By default, fastmatype=0. Integers 0 - 8 are accepted with the following mappings. 0 = Simple Moving Average (SMA), 1 = Exponential Moving Average (EMA), 2 = Weighted Moving Average (WMA), 3 = Double Exponential Moving Average (DEMA), 4 = Triple Exponential Moving Average (TEMA), 5 = Triangular Moving Average (TRIMA), 6 = T3 Moving Average, 7 = Kaufman Adaptive Moving Average (KAMA), 8 = MESA Adaptive Moving Average (MAMA)."
+     },
+     {
+      "name": "slowmatype",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. MACDEXT). Moving average type for the slower moving average. By default, slowmatype=0. Integers 0 - 8 are accepted with the following mappings. 0 = Simple Moving Average (SMA), 1 = Exponential Moving Average (EMA), 2 = Weighted Moving Average (WMA), 3 = Double Exponential Moving Average (DEMA), 4 = Triple Exponential Moving Average (TEMA), 5 = Triangular Moving Average (TRIMA), 6 = T3 Moving Average, 7 = Kaufman Adaptive Moving Average (KAMA), 8 = MESA Adaptive Moving Average (MAMA)."
+     },
+     {
+      "name": "signalmatype",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. MACDEXT). Moving average type for the signal moving average. By default, signalmatype=0. Integers 0 - 8 are accepted with the following mappings. 0 = Simple Moving Average (SMA), 1 = Exponential Moving Average (EMA), 2 = Weighted Moving Average (WMA), 3 = Double Exponential Moving Average (DEMA), 4 = Triple Exponential Moving Average (TEMA), 5 = Triangular Moving Average (TRIMA), 6 = T3 Moving Average, 7 = Kaufman Adaptive Moving Average (KAMA), 8 = MESA Adaptive Moving Average (MAMA)."
+     },
+     {
+      "name": "fastkperiod",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Used by 3 function(s) (e.g. STOCH, STOCHF, STOCHRSI). The time period of the fastk moving average. Positive integers are accepted. By default, fastkperiod=5."
+     },
+     {
+      "name": "slowkperiod",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Used by 1 function(s) (e.g. STOCH). The time period of the slowk moving average. Positive integers are accepted. By default, slowkperiod=3."
+     },
+     {
+      "name": "slowdperiod",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Used by 1 function(s) (e.g. STOCH). The time period of the slowd moving average. Positive integers are accepted. By default, slowdperiod=3."
+     },
+     {
+      "name": "slowkmatype",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. STOCH). Moving average type for the slowk moving average. By default, slowkmatype=0. Integers 0 - 8 are accepted with the following mappings. 0 = Simple Moving Average (SMA), 1 = Exponential Moving Average (EMA), 2 = Weighted Moving Average (WMA), 3 = Double Exponential Moving Average (DEMA), 4 = Triple Exponential Moving Average (TEMA), 5 = Triangular Moving Average (TRIMA), 6 = T3 Moving Average, 7 = Kaufman Adaptive Moving Average (KAMA), 8 = MESA Adaptive Moving Average (MAMA)."
+     },
+     {
+      "name": "slowdmatype",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 1 function(s) (e.g. STOCH). Moving average type for the slowd moving average. By default, slowdmatype=0. Integers 0 - 8 are accepted with the following mappings. 0 = Simple Moving Average (SMA), 1 = Exponential Moving Average (EMA), 2 = Weighted Moving Average (WMA), 3 = Double Exponential Moving Average (DEMA), 4 = Triple Exponential Moving Average (TEMA), 5 = Triangular Moving Average (TRIMA), 6 = T3 Moving Average, 7 = Kaufman Adaptive Moving Average (KAMA), 8 = MESA Adaptive Moving Average (MAMA)."
+     },
+     {
+      "name": "fastdperiod",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Used by 2 function(s) (e.g. STOCHF, STOCHRSI). The time period of the fastd moving average. Positive integers are accepted. By default, fastdperiod=3."
+     },
+     {
+      "name": "fastdmatype",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 2 function(s) (e.g. STOCHF, STOCHRSI). Moving average type for the fastd moving average. By default, fastdmatype=0. Integers 0 - 8 are accepted with the following mappings. 0 = Simple Moving Average (SMA), 1 = Exponential Moving Average (EMA), 2 = Weighted Moving Average (WMA), 3 = Double Exponential Moving Average (DEMA), 4 = Triple Exponential Moving Average (TEMA), 5 = Triangular Moving Average (TRIMA), 6 = T3 Moving Average, 7 = Kaufman Adaptive Moving Average (KAMA), 8 = MESA Adaptive Moving Average (MAMA)."
+     },
+     {
+      "name": "matype",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used by 3 function(s) (e.g. APO, PPO, BBANDS). Moving average type. By default, matype=0. Integers 0 - 8 are accepted with the following mappings. 0 = Simple Moving Average (SMA), 1 = Exponential Moving Average (EMA), 2 = Weighted Moving Average (WMA), 3 = Double Exponential Moving Average (DEMA), 4 = Triple Exponential Moving Average (TEMA), 5 = Triangular Moving Average (TRIMA), 6 = T3 Moving Average, 7 = Kaufman Adaptive Moving Average (KAMA), 8 = MESA Adaptive Moving Average (MAMA)."
+     },
+     {
+      "name": "timeperiod1",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Used by 1 function(s) (e.g. ULTOSC). The first time period for the indicator. Positive integers are accepted. By default, timeperiod1=7."
+     },
+     {
+      "name": "timeperiod2",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Used by 1 function(s) (e.g. ULTOSC). The second time period for the indicator. Positive integers are accepted. By default, timeperiod2=14."
+     },
+     {
+      "name": "timeperiod3",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Used by 1 function(s) (e.g. ULTOSC). The third time period for the indicator. Positive integers are accepted. By default, timeperiod3=28."
+     },
+     {
+      "name": "nbdevup",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Used by 1 function(s) (e.g. BBANDS). The standard deviation multiplier of the upper band. Positive integers are accepted. By default, nbdevup=2."
+     },
+     {
+      "name": "nbdevdn",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Used by 1 function(s) (e.g. BBANDS). The standard deviation multiplier of the lower band. Positive integers are accepted. By default, nbdevdn=2."
+     },
+     {
+      "name": "acceleration",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Used by 1 function(s) (e.g. SAR). The acceleration factor. Positive floats are accepted. By default, acceleration=0.01."
+     },
+     {
+      "name": "maximum",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Used by 1 function(s) (e.g. SAR). The acceleration factor maximum value. Positive floats are accepted. By default, maximum=0.20."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ }
+}

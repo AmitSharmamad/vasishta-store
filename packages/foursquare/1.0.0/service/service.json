@@ -1,0 +1,168 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://places-api.foursquare.com",
+  "version": "2025-06-17"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "places-api.foursquare.com"
+  ],
+  "allowed_headers": [
+   "X-Places-Api-Version"
+  ],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "GET /autocomplete",
+   "searchable": "GET /autocomplete Autocomplete places, addresses and searches Returns a list of top places, geos, and/or searches partially matching the provided keyword and location inputs. query ll radius types bias session_token limit X-Places-Api-Version",
+   "content": "{\"summary\":\"Autocomplete places, addresses and searches\",\"description\":\"Returns a list of top places, geos, and/or searches partially matching the provided keyword and location inputs.\",\"api\":{\"method\":\"GET\",\"path\":\"/autocomplete\",\"query\":{\"query\":\"string\",\"ll?\":\"string\",\"radius?\":\"integer\",\"types?\":\"string\",\"bias?\":\"string\",\"session_token?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "autocompletes places, addresses and searches"
+  },
+  {
+   "key": "GET /places/ask",
+   "searchable": "GET /places/ask Ask a natural-language question about places Ask is a natural language place search that returns a list of places matching a natural-language question. Provide `query` with what the user wants (e.g., \"best cocktail lounge in Williamsburg\"). Ask needs a search area from one of three places: a place mentioned in `query`, `ll` (lat,lng), or `location` (geocodable string). If the query does not contain a place, you should provide either `ll` or `location`. You may also pass `context` to describe preferences (e.g., \"traveling with kids, need outdoor seating\").\n\n**Note: The Ask Endpoint has different Pay as You Go [pricing](https://foursquare.com/pricing/#places_api) and [rate limits](https://docs.foursquare.com/fsq-developers-places/reference/rate-limits#ask-endpoint) than the rest of the Places API.** query ll context location fields X-Places-Api-Version",
+   "content": "{\"summary\":\"Ask a natural-language question about places\",\"description\":\"Ask is a natural language place search that returns a list of places matching a natural-language question. Provide `query` with what the user wants (e.g., \\\"best cocktail lounge in Williamsburg\\\"). Ask needs a search area from one of three places: a place mentioned in `query`, `ll` (lat,lng), or `location` (geocodable string). If the query does not contain a place, you should provide either `ll` or `location`. You may also pass `context` to describe preferences (e.g., \\\"traveling with kids, need outdoor seating\\\").\\n\\n**Note: The Ask Endpoint has different Pay as You Go [pricing](https://foursquare.com/pricing/#places_api) and [rate limits](https://docs.foursquare.com/fsq-developers-places/reference/rate-limits#ask-endpoint) than the rest of the Places API.**\",\"api\":{\"method\":\"GET\",\"path\":\"/places/ask\",\"query\":{\"query\":\"string\",\"ll?\":\"string\",\"context?\":\"string\",\"location?\":\"string\",\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "asks a natural-language question about places"
+  },
+  {
+   "key": "GET /places/search",
+   "searchable": "GET /places/search Search places Search for places in the FSQ Places database using a location and querying by name, category name, telephone number, taste label, or chain name. For example, search for \"coffee\" to get back a list of recommended coffee shops. \n\nYou may pass a location with your request by using one of the following options. If none of the following options are passed, Place Search defaults to geolocation using ip biasing with the optional radius parameter.\n\n<ul><li>ll & radius (circular boundary)</li><li>near (geocodable locality)</li><li>ne & sw (rectangular boundary)</li></ul> query ll radius fsq_category_ids fsq_chain_ids exclude_fsq_chain_ids exclude_all_chains fields min_price max_price open_at open_now tel_format ne sw near sort limit X-Places-Api-Version",
+   "content": "{\"summary\":\"Search places\",\"description\":\"Search for places in the FSQ Places database using a location and querying by name, category name, telephone number, taste label, or chain name. For example, search for \\\"coffee\\\" to get back a list of recommended coffee shops. \\n\\nYou may pass a location with your request by using one of the following options. If none of the following options are passed, Place Search defaults to geolocation using ip biasing with the optional radius parameter.\\n\\n<ul><li>ll & radius (circular boundary)</li><li>near (geocodable locality)</li><li>ne & sw (rectangular boundary)</li></ul>\",\"api\":{\"method\":\"GET\",\"path\":\"/places/search\",\"query\":{\"query?\":\"string\",\"ll?\":\"string\",\"radius?\":\"integer\",\"fsq_category_ids?\":\"string\",\"fsq_chain_ids?\":\"string\",\"exclude_fsq_chain_ids?\":\"string\",\"exclude_all_chains?\":\"boolean\",\"fields?\":\"string\",\"min_price?\":\"integer\",\"max_price?\":\"integer\",\"open_at?\":\"string\",\"open_now?\":\"boolean\",\"tel_format?\":[\"NATIONAL\",\"E164\"],\"ne?\":\"string\",\"sw?\":\"string\",\"near?\":\"string\",\"sort?\":[\"RELEVANCE\",\"RATING\",\"DISTANCE\",\"POPULARITY\"],\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "searches places"
+  },
+  {
+   "key": "GET /places/{fsq_place_id}",
+   "searchable": "GET /places/{fsq_place_id} Get Place Details Retrieve comprehensive information and metadata for a FSQ Place using the fsq_place_id. fsq_place_id fields X-Places-Api-Version",
+   "content": "{\"summary\":\"Get Place Details\",\"description\":\"Retrieve comprehensive information and metadata for a FSQ Place using the fsq_place_id.\",\"api\":{\"method\":\"GET\",\"path\":\"/places/{fsq_place_id}\",\"path_params\":{\"fsq_place_id\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets place details"
+  },
+  {
+   "key": "GET /places/{fsq_place_id}/tips",
+   "searchable": "GET /places/{fsq_place_id}/tips Get Place Tips Retrieve tips for a FSQ Place using the fsq_place_id. fsq_place_id limit fields sort X-Places-Api-Version",
+   "content": "{\"summary\":\"Get Place Tips\",\"description\":\"Retrieve tips for a FSQ Place using the fsq_place_id.\",\"api\":{\"method\":\"GET\",\"path\":\"/places/{fsq_place_id}/tips\",\"path_params\":{\"fsq_place_id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"fields?\":\"string\",\"sort?\":[\"POPULAR\",\"NEWEST\"]}}}",
+   "hitl": false,
+   "label": "gets place tips"
+  },
+  {
+   "key": "GET /places/{fsq_place_id}/photos",
+   "searchable": "GET /places/{fsq_place_id}/photos Get Place Photos Retrieve photos for a FSQ Place using the fsq_place_id. \n\nTo retrieve photos from a Photos response, learn [how to assemble photo URLs](https://docs.foursquare.com/fsq-developers-places/reference/place-photo-guides#assembling-a-photo-url). fsq_place_id limit sort classifications X-Places-Api-Version",
+   "content": "{\"summary\":\"Get Place Photos\",\"description\":\"Retrieve photos for a FSQ Place using the fsq_place_id. \\n\\nTo retrieve photos from a Photos response, learn [how to assemble photo URLs](https://docs.foursquare.com/fsq-developers-places/reference/place-photo-guides#assembling-a-photo-url).\",\"api\":{\"method\":\"GET\",\"path\":\"/places/{fsq_place_id}/photos\",\"path_params\":{\"fsq_place_id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"sort?\":[\"POPULAR\",\"NEWEST\"],\"classifications?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets place photos"
+  },
+  {
+   "key": "GET /places/match",
+   "searchable": "GET /places/match Match a place by name and address Return the Foursquare record of a POI (via fsq_place_id) given a name and location. name address city state postal_code cc ll fields X-Places-Api-Version",
+   "content": "{\"summary\":\"Match a place by name and address\",\"description\":\"Return the Foursquare record of a POI (via fsq_place_id) given a name and location.\",\"api\":{\"method\":\"GET\",\"path\":\"/places/match\",\"query\":{\"name\":\"string\",\"address\":\"string\",\"city\":\"string\",\"state?\":\"string\",\"postal_code?\":\"string\",\"cc\":\"string\",\"ll?\":\"string\",\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "matches a place by name and address"
+  },
+  {
+   "key": "POST /places/{fsq_place_id}/suggest/merge",
+   "searchable": "POST /places/{fsq_place_id}/suggest/merge Merge Places Suggest the merge of two or more places. fsq_place_id dry_run duplicate_fsq_place_ids X-Places-Api-Version",
+   "content": "{\"summary\":\"Merge Places\",\"description\":\"Suggest the merge of two or more places.\",\"api\":{\"method\":\"POST\",\"path\":\"/places/{fsq_place_id}/suggest/merge\",\"path_params\":{\"fsq_place_id\":\"string\"},\"query\":{\"dry_run?\":\"boolean\",\"duplicate_fsq_place_ids\":\"string\"}}}",
+   "hitl": true,
+   "label": "suggests merging two places"
+  },
+  {
+   "key": "POST /places/{fsq_place_id}/suggest/edit",
+   "searchable": "POST /places/{fsq_place_id}/suggest/edit Edit a Place Suggest edits to an existing Place?s information such as address, phone number, and hours of operation via its `fsq_place_id`. Providing values for the parameters below constitute the proposed edit. fsq_place_id dry_run latitude longitude menu facebook_url parent_id is_private_place hours name description tel instagram twitter website address locality region postcode country_code add_attributes remove_attributes add_fsq_category_ids remove_fsq_category_ids primary_fsq_category_id add_fsq_chain_ids remove_fsq_chain_ids primary_fsq_chain_id unset_fields X-Places-Api-Version",
+   "content": "{\"summary\":\"Edit a Place\",\"description\":\"Suggest edits to an existing Place?s information such as address, phone number, and hours of operation via its `fsq_place_id`. Providing values for the parameters below constitute the proposed edit.\",\"api\":{\"method\":\"POST\",\"path\":\"/places/{fsq_place_id}/suggest/edit\",\"path_params\":{\"fsq_place_id\":\"string\"},\"query\":{\"dry_run?\":\"boolean\",\"latitude?\":\"number\",\"longitude?\":\"number\",\"menu?\":\"string\",\"facebook_url?\":\"string\",\"parent_id?\":\"string\",\"is_private_place?\":\"boolean\",\"hours?\":\"string\",\"name?\":\"string\",\"description?\":\"string\",\"tel?\":\"string\",\"instagram?\":\"string\",\"twitter?\":\"string\",\"website?\":\"string\",\"address?\":\"string\",\"locality?\":\"string\",\"region?\":\"string\",\"postcode?\":\"string\",\"country_code?\":\"string\",\"add_attributes?\":\"string\",\"remove_attributes?\":\"string\",\"add_fsq_category_ids?\":\"string\",\"remove_fsq_category_ids?\":\"string\",\"primary_fsq_category_id?\":\"string\",\"add_fsq_chain_ids?\":\"string\",\"remove_fsq_chain_ids?\":\"string\",\"primary_fsq_chain_id?\":\"string\",\"unset_fields?\":\"string\"}}}",
+   "hitl": true,
+   "label": "suggests an edit to a place"
+  },
+  {
+   "key": "POST /places/{fsq_place_id}/suggest/remove",
+   "searchable": "POST /places/{fsq_place_id}/suggest/remove Remove a Place Flag an entire place for removal for reasons such as closed, doesn't exist, inappropriate, or private. fsq_place_id dry_run reason comment X-Places-Api-Version",
+   "content": "{\"summary\":\"Remove a Place\",\"description\":\"Flag an entire place for removal for reasons such as closed, doesn't exist, inappropriate, or private.\",\"api\":{\"method\":\"POST\",\"path\":\"/places/{fsq_place_id}/suggest/remove\",\"path_params\":{\"fsq_place_id\":\"string\"},\"query\":{\"dry_run?\":\"boolean\",\"reason\":[\"CLOSED\",\"DOESNT_EXIST\",\"INAPPROPRIATE\",\"NOT_CLOSED\",\"OTHER\",\"PRIVATE\"],\"comment?\":\"string\"}}}",
+   "hitl": true,
+   "label": "suggests removing a place"
+  },
+  {
+   "key": "POST /places/{fsq_place_id}/suggest/flag",
+   "searchable": "POST /places/{fsq_place_id}/suggest/flag Flag a Place Flag a field(s) on a Place as incorrect. Does not require you to provide the correct value. fsq_place_id dry_run fields comment X-Places-Api-Version",
+   "content": "{\"summary\":\"Flag a Place\",\"description\":\"Flag a field(s) on a Place as incorrect. Does not require you to provide the correct value.\",\"api\":{\"method\":\"POST\",\"path\":\"/places/{fsq_place_id}/suggest/flag\",\"path_params\":{\"fsq_place_id\":\"string\"},\"query\":{\"dry_run?\":\"boolean\",\"fields\":\"string\",\"comment?\":\"string\"}}}",
+   "hitl": true,
+   "label": "flags a problem with a place"
+  },
+  {
+   "key": "POST /places/suggest/place",
+   "searchable": "POST /places/suggest/place Suggest a New Place Add a new place that does not currently exist. We will first attempt to find a match in our database. If we do not find a match, we will create a new suggested place. name categories address locality region postcode country_code latitude longitude chains parent_id is_private_place tel website email facebook_url instagram twitter hours attributes dry_run X-Places-Api-Version",
+   "content": "{\"summary\":\"Suggest a New Place\",\"description\":\"Add a new place that does not currently exist. We will first attempt to find a match in our database. If we do not find a match, we will create a new suggested place.\",\"api\":{\"method\":\"POST\",\"path\":\"/places/suggest/place\",\"query\":{\"name\":\"string\",\"categories?\":\"string\",\"address?\":\"string\",\"locality?\":\"string\",\"region?\":\"string\",\"postcode?\":\"string\",\"country_code?\":\"string\",\"latitude?\":\"number\",\"longitude?\":\"number\",\"chains?\":\"string\",\"parent_id?\":\"string\",\"is_private_place?\":\"boolean\",\"tel?\":\"string\",\"website?\":\"string\",\"email?\":\"string\",\"facebook_url?\":\"string\",\"instagram?\":\"string\",\"twitter?\":\"string\",\"hours?\":\"string\",\"attributes?\":\"string\",\"dry_run?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "submits a new place to Foursquare"
+  },
+  {
+   "key": "GET /places/suggest/status",
+   "searchable": "GET /places/suggest/status Get Suggestion Status Monitor the status of the places edits provided by your users or service keys. suggested_edit_ids limit X-Places-Api-Version",
+   "content": "{\"summary\":\"Get Suggestion Status\",\"description\":\"Monitor the status of the places edits provided by your users or service keys.\",\"api\":{\"method\":\"GET\",\"path\":\"/places/suggest/status\",\"query\":{\"suggested_edit_ids?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets suggestion status"
+  },
+  {
+   "key": "GET /places/suggest/review",
+   "searchable": "GET /places/suggest/review Get Places With Pending Suggested Edits Get a list of the top places that need review for a given location. near ne sw X-Places-Api-Version",
+   "content": "{\"summary\":\"Get Places With Pending Suggested Edits\",\"description\":\"Get a list of the top places that need review for a given location.\",\"api\":{\"method\":\"GET\",\"path\":\"/places/suggest/review\",\"query\":{\"near?\":\"string\",\"ne?\":\"string\",\"sw?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets places with pending suggested edits"
+  },
+  {
+   "key": "GET /geotagging/candidates",
+   "searchable": "GET /geotagging/candidates Find Geotagging Candidates Utilize Foursquare's Snap to Place technology to detect where your user's device is and what is around them.\n\nThis endpoint will intentionally return lower quality results not found in Place Search. It is not intended to replace Place Search as the primary way to search for top, recommended POIs. fields ll hacc altitude query limit X-Places-Api-Version",
+   "content": "{\"summary\":\"Find Geotagging Candidates\",\"description\":\"Utilize Foursquare's Snap to Place technology to detect where your user's device is and what is around them.\\n\\nThis endpoint will intentionally return lower quality results not found in Place Search. It is not intended to replace Place Search as the primary way to search for top, recommended POIs.\",\"api\":{\"method\":\"GET\",\"path\":\"/geotagging/candidates\",\"query\":{\"fields?\":\"string\",\"ll?\":\"string\",\"hacc?\":\"number\",\"altitude?\":\"number\",\"query?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "finds geotagging candidates"
+  },
+  {
+   "key": "POST /geotagging/confirm",
+   "searchable": "POST /geotagging/confirm Confirm Geotagging Candidate Selection Report the selection of a place as the result of a Geotagging Candidates request. request_id fsq_place_id confirm_context delayed X-Places-Api-Version",
+   "content": "{\"summary\":\"Confirm Geotagging Candidate Selection\",\"description\":\"Report the selection of a place as the result of a Geotagging Candidates request.\",\"api\":{\"method\":\"POST\",\"path\":\"/geotagging/confirm\",\"query\":{\"request_id?\":\"string\",\"fsq_place_id?\":\"string\",\"confirm_context?\":[\"CurrentLocation\",\"Nearby\",\"Destination\",\"Search\"],\"delayed?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "confirms geotagging candidate selection"
+  },
+  {
+   "key": "GET /offline-jobs/status",
+   "searchable": "GET /offline-jobs/status Get Offline Jobs Status Check the status of previously submitted Places API offline jobs. Jobs and their statuses are retained for 90 days after initialization.\n\nFor more details on how to use the Offline Jobs Endpoints, please refer to the [onboarding guide](https://docs.foursquare.com/fsq-developers-places/reference/offline-job-onboarding-guide). job_ids X-Places-Api-Version",
+   "content": "{\"summary\":\"Get Offline Jobs Status\",\"description\":\"Check the status of previously submitted Places API offline jobs. Jobs and their statuses are retained for 90 days after initialization.\\n\\nFor more details on how to use the Offline Jobs Endpoints, please refer to the [onboarding guide](https://docs.foursquare.com/fsq-developers-places/reference/offline-job-onboarding-guide).\",\"api\":{\"method\":\"GET\",\"path\":\"/offline-jobs/status\",\"query\":{\"job_ids?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets offline jobs status"
+  },
+  {
+   "key": "POST /offline-jobs/{fsq_job_id}/execute",
+   "searchable": "POST /offline-jobs/{fsq_job_id}/execute Execute an Offline Job Execute a previously initialized offline job. Note you may not execute jobs that are already running or have completed, but you may use this endpoint to re-execute failed jobs.\n\nFor more details on how to use the Offline Jobs Endpoints, please refer to the [onboarding guide](https://docs.foursquare.com/fsq-developers-places/reference/offline-job-onboarding-guide). fsq_job_id country_codes X-Places-Api-Version",
+   "content": "{\"summary\":\"Execute an Offline Job\",\"description\":\"Execute a previously initialized offline job. Note you may not execute jobs that are already running or have completed, but you may use this endpoint to re-execute failed jobs.\\n\\nFor more details on how to use the Offline Jobs Endpoints, please refer to the [onboarding guide](https://docs.foursquare.com/fsq-developers-places/reference/offline-job-onboarding-guide).\",\"api\":{\"method\":\"POST\",\"path\":\"/offline-jobs/{fsq_job_id}/execute\",\"path_params\":{\"fsq_job_id\":\"string\"},\"query\":{\"country_codes?\":\"string\"}}}",
+   "hitl": true,
+   "label": "executes an Offline Job"
+  },
+  {
+   "key": "POST /offline-jobs/initialize",
+   "searchable": "POST /offline-jobs/initialize Initialize an Offline Job Initialize an offline job and generate temporary AWS credentials for uploading and reading data.\n\nFor more details on how to use the Offline Jobs Endpoints, please refer to the [onboarding guide](https://docs.foursquare.com/fsq-developers-places/reference/offline-job-onboarding-guide). durationSeconds job_type X-Places-Api-Version",
+   "content": "{\"summary\":\"Initialize an Offline Job\",\"description\":\"Initialize an offline job and generate temporary AWS credentials for uploading and reading data.\\n\\nFor more details on how to use the Offline Jobs Endpoints, please refer to the [onboarding guide](https://docs.foursquare.com/fsq-developers-places/reference/offline-job-onboarding-guide).\",\"api\":{\"method\":\"POST\",\"path\":\"/offline-jobs/initialize\",\"query\":{\"durationSeconds?\":\"integer\",\"job_type\":\"string\"}}}",
+   "hitl": true,
+   "label": "initializes an Offline Job"
+  },
+  {
+   "key": "POST /offline-jobs/{fsq_job_id}/credentials/refresh",
+   "searchable": "POST /offline-jobs/{fsq_job_id}/credentials/refresh Refresh Offline Job Credentials Refreshes temporary AWS credentials for an existing offline job. This is useful if your original credentials have expired.\n\nFor more details on how to use the Offline Jobs Endpoints, please refer to the [onboarding guide](https://docs.foursquare.com/fsq-developers-places/reference/offline-job-onboarding-guide). fsq_job_id X-Places-Api-Version",
+   "content": "{\"summary\":\"Refresh Offline Job Credentials\",\"description\":\"Refreshes temporary AWS credentials for an existing offline job. This is useful if your original credentials have expired.\\n\\nFor more details on how to use the Offline Jobs Endpoints, please refer to the [onboarding guide](https://docs.foursquare.com/fsq-developers-places/reference/offline-job-onboarding-guide).\",\"api\":{\"method\":\"POST\",\"path\":\"/offline-jobs/{fsq_job_id}/credentials/refresh\",\"path_params\":{\"fsq_job_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "refreshes offline job credentials"
+  },
+  {
+   "key": "GET /places/resolve",
+   "searchable": "GET /places/resolve Check whether a partner place identifier is matched to a Foursquare place Check whether a partner-provided place identifier has been matched to FSQ Places. foreign_id X-Places-Api-Version",
+   "content": "{\"summary\":\"Check whether a partner place identifier is matched to a Foursquare place\",\"description\":\"Check whether a partner-provided place identifier has been matched to FSQ Places.\",\"api\":{\"method\":\"GET\",\"path\":\"/places/resolve\",\"query\":{\"foreign_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "checks whether a partner place identifier is matched to a Foursquare place"
+  }
+ ]
+}

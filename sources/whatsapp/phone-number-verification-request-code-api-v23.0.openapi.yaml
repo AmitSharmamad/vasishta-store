@@ -1,0 +1,350 @@
+---
+openapi: 3.1.0
+info:
+  title: 'WhatsApp Cloud API - Phone Number Verification Request Code API'
+  version: v23.0
+  description: |
+    API for requesting verification codes for WhatsApp Business phone numbers.
+    This endpoint allows businesses to request verification codes via SMS or voice call
+    for phone number verification.
+  termsOfService: https://developers.facebook.com/terms
+  contact:
+    name: WhatsApp Business Messaging Team
+    url: https://developers.facebook.com/support
+  license:
+    name: Meta Platform Terms
+    url: https://developers.facebook.com/terms
+servers:
+  - 
+    url: https://graph.facebook.com
+    description: Production Graph API server
+tags:
+  - 
+    name: Phone Number Verification
+    description: >
+      APIs for WhatsApp Business phone number
+      verification process
+paths:
+  /{Version}/{Phone-Number-ID}/request_code:
+    post:
+      responses:
+        200:
+          description: Successfully requested verification code
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RequestCodeResponse'
+              examples:
+                success_response:
+                  summary: Successful verification code request
+                  value:
+                    success: true
+        400:
+          description: 'Bad Request - Invalid parameters or malformed request'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: 'Invalid parameter: code_method must be SMS or VOICE'
+                  type: OAuthException
+                  code: 100
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+        401:
+          description: 'Unauthorized - Invalid or missing access token'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: Invalid OAuth access token
+                  type: OAuthException
+                  code: 190
+                  error_subcode: 463
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+        403:
+          description: 'Forbidden - Insufficient permissions or access denied'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    Your app doesn't have permission to
+                    access this phone number
+                  type: OAuthException
+                  code: 200
+                  error_subcode: 1349174
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+                  error_user_title: Permission Denied
+                  error_user_msg: >
+                    Your app doesn't have permission to
+                    access this resource
+        404:
+          description: 'Not Found - Phone number ID does not exist or is not accessible'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: Phone number not found
+                  type: GraphMethodException
+                  code: 803
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+        422:
+          description: 'Unprocessable Entity - Request parameters are valid but cannot be processed'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    Phone number is not eligible for
+                    verification at this time
+                  type: GraphMethodException
+                  code: 100
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+        429:
+          description: 'Too Many Requests - Rate limit exceeded'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: Application request limit reached
+                  type: OAuthException
+                  code: 4
+                  error_subcode: 2446079
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+                  is_transient: true
+        500:
+          description: 'Internal Server Error - Unexpected server error'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    An unexpected error occurred. Please
+                    retry your request
+                  type: GraphMethodException
+                  code: 2
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+                  is_transient: true
+      summary: Request Phone Number Verification Code
+      description: |
+        Request a verification code for a WhatsApp Business phone number via SMS or voice call.
+        This is the first step in the phone number verification process.
+        
+        
+        **Use Cases:**
+        - Initial verification of newly added phone numbers
+        - Re-verification when phone number status requires it
+        - Switching between SMS and voice verification methods
+        
+        **Rate Limiting:**
+        Standard Graph API rate limits apply. Additional rate limiting may be enforced
+        for verification code requests to prevent abuse.
+        
+        **Security:**
+        Verification codes are sent only to the registered phone number and expire
+        after a short time period. Multiple failed attempts may result in temporary blocking.
+      operationId: requestVerificationCode
+      tags:
+        - Phone Number Verification
+      parameters:
+        - 
+          name: User-Agent
+          in: header
+          description: >
+            The user agent string identifying the
+            client software making the request.
+          required: false
+          schema:
+            type: string
+            default: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            example: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+        - 
+          name: Authorization
+          in: header
+          description: |
+            Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+          required: true
+          schema:
+            type: string
+            example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+            pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+        - 
+          name: Content-Type
+          in: header
+          description: Media type of the request body
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+            enum:
+              - application/json
+              - application/x-www-form-urlencoded
+              - multipart/form-data
+        - 
+          name: Version
+          in: path
+          description: |
+            Graph API version to use for this request. Determines the API behavior and available features.
+          required: true
+          schema:
+            type: string
+            pattern: '^v[0-9]+\.[0-9]+$'
+          example: v23.0
+        - 
+          name: Phone-Number-ID
+          in: path
+          description: |
+            Your WhatsApp Business phone number ID. This ID represents the phone number
+            status entity (EntWhatsAppBusinessAccountToNumberCurrentStatus) and can be
+            obtained from your WhatsApp Business Account phone numbers list.
+          required: true
+          schema:
+            type: string
+            pattern: '^[0-9]+$'
+          example: 1234567890123456
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestCodeRequest'
+            examples:
+              sms_verification:
+                summary: Request SMS verification code
+                value:
+                  code_method: SMS
+                  language: en_US
+              voice_verification:
+                summary: Request voice verification code
+                value:
+                  code_method: VOICE
+                  language: es_ES
+        description: Verification code request parameters
+        required: true
+components:
+  schemas:
+    RequestCodeRequest:
+      type: object
+      description: >
+        Request body for requesting a
+        verification code
+      required:
+        - code_method
+        - language
+      properties:
+        code_method:
+          type: string
+          description: >
+            Method for receiving the verification
+            code
+          example: SMS
+          enum:
+            - SMS
+            - VOICE
+        language:
+          type: string
+          description: >
+            Language locale for the verification
+            message
+          example: en_US
+          maxLength: 5
+          minLength: 5
+          pattern: '^[a-z]{2}_[A-Z]{2}$'
+    RequestCodeResponse:
+      type: object
+      description: >
+        Response after successfully requesting a
+        verification code
+      required:
+        - success
+      properties:
+        success:
+          type: boolean
+          description: >
+            Indicates whether the verification code
+            request was successful
+          example: true
+    GraphAPIError:
+      type: object
+      description: Standard Graph API error response
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          required:
+            - message
+            - type
+            - code
+          properties:
+            message:
+              type: string
+              description: Human-readable error message
+              example: Invalid parameter
+            type:
+              type: string
+              description: Error category type
+              example: OAuthException
+            code:
+              type: integer
+              description: Numeric error code
+              example: 100
+            error_subcode:
+              type: integer
+              description: >
+                More specific error subcode when
+                available
+              example: 33
+            fbtrace_id:
+              type: string
+              description: >
+                Unique identifier for debugging and
+                support requests with Meta
+              example: AXsgnV2Cm3ZMGF3dF_cfYIn
+            is_transient:
+              type: boolean
+              description: >
+                Indicates whether this error is
+                temporary and the request should be
+                retried
+              example: false
+            error_user_title:
+              type: string
+              description: >
+                User-friendly error title for display
+                purposes
+              example: Permission Denied
+            error_user_msg:
+              type: string
+              description: >
+                User-friendly error message for display
+                purposes
+              example: >
+                Your app doesn't have permission to
+                access this resource
+  securitySchemes:
+    bearerAuth:
+      type: http
+      description: |
+        System user access token with whatsapp_business_management permission. Format: Bearer YOUR_SYSTEM_USER_ACCESS_TOKEN
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - 
+    bearerAuth: [ ]

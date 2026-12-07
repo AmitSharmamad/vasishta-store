@@ -1,0 +1,81 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.seatgeek.com/2",
+  "version": "2"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.seatgeek.com"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "query",
+  "name": "client_id"
+ },
+ "documents": [
+  {
+   "key": "GET /events",
+   "searchable": "GET /events Search events Find events matching search criteria; with no arguments returns a paginated list of all events. All arguments can be combined except id, which can only be used with API-wide arguments such as pagination and sorting. Supports geolocation, sorting, pagination and filtering by listing_count, average_price, lowest_price and highest_price. Returns a bulk response: a meta object (took, geolocation, per_page, total, page) plus the array of documents. q id performers.id performers.slug performers[home_team].id performers[away_team].id performers[primary].id performers[home_team].slug performers[away_team].slug performers[primary].slug venue.id venue.city venue.state venue.country venue.postal_code datetime_utc datetime_utc.gt datetime_utc.gte datetime_utc.lt datetime_utc.lte datetime_local datetime_local.gt datetime_local.gte datetime_local.lt datetime_local.lte taxonomies.name taxonomies.id taxonomies.parent_id listing_count.gt listing_count.gte listing_count.lt listing_count.lte average_price.gt average_price.gte average_price.lt average_price.lte lowest_price.gt lowest_price.gte lowest_price.lt lowest_price.lte highest_price.gt highest_price.gte highest_price.lt highest_price.lte geoip lat lon range sort per_page page aid rid format",
+   "content": "{\"summary\":\"Search events\",\"description\":\"Find events matching search criteria; with no arguments returns a paginated list of all events. All arguments can be combined except id, which can only be used with API-wide arguments such as pagination and sorting. Supports geolocation, sorting, pagination and filtering by listing_count, average_price, lowest_price and highest_price. Returns a bulk response: a meta object (took, geolocation, per_page, total, page) plus the array of documents.\",\"api\":{\"method\":\"GET\",\"path\":\"/events\",\"query\":{\"q?\":\"string\",\"id?\":\"string\",\"performers.id?\":\"string\",\"performers.slug?\":\"string\",\"performers[home_team].id?\":\"string\",\"performers[away_team].id?\":\"string\",\"performers[primary].id?\":\"string\",\"performers[home_team].slug?\":\"string\",\"performers[away_team].slug?\":\"string\",\"performers[primary].slug?\":\"string\",\"venue.id?\":\"string\",\"venue.city?\":\"string\",\"venue.state?\":\"string\",\"venue.country?\":\"string\",\"venue.postal_code?\":\"string\",\"datetime_utc?\":\"string\",\"datetime_utc.gt?\":\"string\",\"datetime_utc.gte?\":\"string\",\"datetime_utc.lt?\":\"string\",\"datetime_utc.lte?\":\"string\",\"datetime_local?\":\"string\",\"datetime_local.gt?\":\"string\",\"datetime_local.gte?\":\"string\",\"datetime_local.lt?\":\"string\",\"datetime_local.lte?\":\"string\",\"taxonomies.name?\":\"string\",\"taxonomies.id?\":\"integer\",\"taxonomies.parent_id?\":\"integer\",\"listing_count.gt?\":\"number\",\"listing_count.gte?\":\"number\",\"listing_count.lt?\":\"number\",\"listing_count.lte?\":\"number\",\"average_price.gt?\":\"number\",\"average_price.gte?\":\"number\",\"average_price.lt?\":\"number\",\"average_price.lte?\":\"number\",\"lowest_price.gt?\":\"number\",\"lowest_price.gte?\":\"number\",\"lowest_price.lt?\":\"number\",\"lowest_price.lte?\":\"number\",\"highest_price.gt?\":\"number\",\"highest_price.gte?\":\"number\",\"highest_price.lt?\":\"number\",\"highest_price.lte?\":\"number\",\"geoip?\":\"string\",\"lat?\":\"number\",\"lon?\":\"number\",\"range?\":\"string\",\"sort?\":\"string\",\"per_page?\":\"integer\",\"page?\":\"integer\",\"aid?\":\"string\",\"rid?\":\"string\",\"format?\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "searches events"
+  },
+  {
+   "key": "GET /events/{event_id}",
+   "searchable": "GET /events/{event_id} Get an event by id Return a single event document: stats (ticket listing summary), title, url, datetime_local, datetime_utc, announce_date, visible_until, time_tbd, date_tbd, performers, venue, short_title, score, taxonomies, type, id. When time_tbd is true, datetime_local carries a sentinel time of 3:30 AM. event_id aid rid format",
+   "content": "{\"summary\":\"Get an event by id\",\"description\":\"Return a single event document: stats (ticket listing summary), title, url, datetime_local, datetime_utc, announce_date, visible_until, time_tbd, date_tbd, performers, venue, short_title, score, taxonomies, type, id. When time_tbd is true, datetime_local carries a sentinel time of 3:30 AM.\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}\",\"path_params\":{\"event_id\":\"integer\"},\"query\":{\"aid?\":\"string\",\"rid?\":\"string\",\"format?\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "gets an event by id"
+  },
+  {
+   "key": "GET /performers",
+   "searchable": "GET /performers Search performers Find performers matching search criteria; with no arguments returns a paginated list of all performers. All arguments can be combined except id. Geolocation is not available for performers. Returns a bulk response: a meta object (took, geolocation, per_page, total, page) plus the array of documents. q slug id taxonomies.name taxonomies.id taxonomies.parent_id genres.slug genres[primary].slug sort per_page page aid rid format",
+   "content": "{\"summary\":\"Search performers\",\"description\":\"Find performers matching search criteria; with no arguments returns a paginated list of all performers. All arguments can be combined except id. Geolocation is not available for performers. Returns a bulk response: a meta object (took, geolocation, per_page, total, page) plus the array of documents.\",\"api\":{\"method\":\"GET\",\"path\":\"/performers\",\"query\":{\"q?\":\"string\",\"slug?\":\"string\",\"id?\":\"string\",\"taxonomies.name?\":\"string\",\"taxonomies.id?\":\"integer\",\"taxonomies.parent_id?\":\"integer\",\"genres.slug?\":\"string\",\"genres[primary].slug?\":\"string\",\"sort?\":\"string\",\"per_page?\":\"integer\",\"page?\":\"integer\",\"aid?\":\"string\",\"rid?\":\"string\",\"format?\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "searches performers"
+  },
+  {
+   "key": "GET /performers/{performer_id}",
+   "searchable": "GET /performers/{performer_id} Get a performer by id Return a single performer document: name, short_name, url, image, images, score, slug, taxonomies, id, has_upcoming_events, links (Spotify, Last.fm), divisions, genres. performer_id aid rid format",
+   "content": "{\"summary\":\"Get a performer by id\",\"description\":\"Return a single performer document: name, short_name, url, image, images, score, slug, taxonomies, id, has_upcoming_events, links (Spotify, Last.fm), divisions, genres.\",\"api\":{\"method\":\"GET\",\"path\":\"/performers/{performer_id}\",\"path_params\":{\"performer_id\":\"integer\"},\"query\":{\"aid?\":\"string\",\"rid?\":\"string\",\"format?\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "gets a performer by id"
+  },
+  {
+   "key": "GET /venues",
+   "searchable": "GET /venues Search venues Find venues matching search criteria; with no arguments returns a paginated list of all venues. All arguments can be combined except id. Supports geolocation, sorting and pagination. Returns a bulk response: a meta object (took, geolocation, per_page, total, page) plus the array of documents. q city state country postal_code id geoip lat lon range sort per_page page aid rid format",
+   "content": "{\"summary\":\"Search venues\",\"description\":\"Find venues matching search criteria; with no arguments returns a paginated list of all venues. All arguments can be combined except id. Supports geolocation, sorting and pagination. Returns a bulk response: a meta object (took, geolocation, per_page, total, page) plus the array of documents.\",\"api\":{\"method\":\"GET\",\"path\":\"/venues\",\"query\":{\"q?\":\"string\",\"city?\":\"string\",\"state?\":\"string\",\"country?\":\"string\",\"postal_code?\":\"string\",\"id?\":\"string\",\"geoip?\":\"string\",\"lat?\":\"number\",\"lon?\":\"number\",\"range?\":\"string\",\"sort?\":\"string\",\"per_page?\":\"integer\",\"page?\":\"integer\",\"aid?\":\"string\",\"rid?\":\"string\",\"format?\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "searches venues"
+  },
+  {
+   "key": "GET /venues/{venue_id}",
+   "searchable": "GET /venues/{venue_id} Get a venue by id Return a single venue document: name, address, extended_address, city, postal_code, state, country, location (lat, lon), url, score, id. venue_id aid rid format",
+   "content": "{\"summary\":\"Get a venue by id\",\"description\":\"Return a single venue document: name, address, extended_address, city, postal_code, state, country, location (lat, lon), url, score, id.\",\"api\":{\"method\":\"GET\",\"path\":\"/venues/{venue_id}\",\"path_params\":{\"venue_id\":\"integer\"},\"query\":{\"aid?\":\"string\",\"rid?\":\"string\",\"format?\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "gets a venue by id"
+  },
+  {
+   "key": "GET /taxonomies",
+   "searchable": "GET /taxonomies List taxonomies Return all taxonomies available for taxonomy filtering. Each has parent_id, name and id. format",
+   "content": "{\"summary\":\"List taxonomies\",\"description\":\"Return all taxonomies available for taxonomy filtering. Each has parent_id, name and id.\",\"api\":{\"method\":\"GET\",\"path\":\"/taxonomies\",\"query\":{\"format?\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists taxonomies"
+  },
+  {
+   "key": "GET /recommendations",
+   "searchable": "GET /recommendations List recommended events for a seed Return a paginated list of recommendation documents, each with one event and an affinity score, sorted by score from highest to lowest. Needs a seed (performers.id or events.id) and geolocation (geoip, lat and lon, or postal_code). Most event query parameters are also valid here. performers.id events.id geoip lat lon postal_code range datetime_utc.gt datetime_utc.gte datetime_utc.lt datetime_utc.lte datetime_local.gt datetime_local.gte datetime_local.lt datetime_local.lte venue.id venue.slug taxonomies.id taxonomies.name per_page page",
+   "content": "{\"summary\":\"List recommended events for a seed\",\"description\":\"Return a paginated list of recommendation documents, each with one event and an affinity score, sorted by score from highest to lowest. Needs a seed (performers.id or events.id) and geolocation (geoip, lat and lon, or postal_code). Most event query parameters are also valid here.\",\"api\":{\"method\":\"GET\",\"path\":\"/recommendations\",\"query\":{\"performers.id?\":\"string\",\"events.id?\":\"integer\",\"geoip?\":\"string\",\"lat?\":\"number\",\"lon?\":\"number\",\"postal_code?\":\"string\",\"range?\":\"string\",\"datetime_utc.gt?\":\"string\",\"datetime_utc.gte?\":\"string\",\"datetime_utc.lt?\":\"string\",\"datetime_utc.lte?\":\"string\",\"datetime_local.gt?\":\"string\",\"datetime_local.gte?\":\"string\",\"datetime_local.lt?\":\"string\",\"datetime_local.lte?\":\"string\",\"venue.id?\":\"string\",\"venue.slug?\":\"string\",\"taxonomies.id?\":\"integer\",\"taxonomies.name?\":\"string\",\"per_page?\":\"integer\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists recommended events for a seed"
+  },
+  {
+   "key": "GET /recommendations/performers",
+   "searchable": "GET /recommendations/performers List recommended performers for a seed Return a paginated list of recommendation documents, each with one performer and an affinity score, sorted by score from highest to lowest. A performer used as a seed is excluded from the results; performers of a seed event may be returned. performers.id events.id per_page page",
+   "content": "{\"summary\":\"List recommended performers for a seed\",\"description\":\"Return a paginated list of recommendation documents, each with one performer and an affinity score, sorted by score from highest to lowest. A performer used as a seed is excluded from the results; performers of a seed event may be returned.\",\"api\":{\"method\":\"GET\",\"path\":\"/recommendations/performers\",\"query\":{\"performers.id?\":\"string\",\"events.id?\":\"integer\",\"per_page?\":\"integer\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists recommended performers for a seed"
+  }
+ ]
+}

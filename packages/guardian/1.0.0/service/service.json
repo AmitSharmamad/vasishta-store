@@ -1,0 +1,60 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://content.guardianapis.com",
+  "version": "v1"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "content.guardianapis.com"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "query",
+  "name": "api-key"
+ },
+ "documents": [
+  {
+   "key": "GET /search",
+   "searchable": "GET /search Search content Returns all pieces of content in the API, filtered by the parameters. Results are a paginated list, 10 per page by default; page with `page` and `page-size` (1 to 50). There is a limit to how deep `page` can go (several thousand results); to go further, call /content/{id}/next with the id of the last result seen. The response holds status, total, startIndex, pageSize, currentPage, pages, orderBy and results (id, type, sectionId, sectionName, webPublicationDate, webTitle, webUrl, apiUrl); it contains minimal detail by default and the show-* parameters expose more. q query-fields section reference reference-type tag rights ids production-office lang star-rating from-date to-date use-date page page-size order-by order-date show-fields show-tags show-section show-blocks show-elements show-references show-rights format",
+   "content": "{\"summary\":\"Search content\",\"description\":\"Returns all pieces of content in the API, filtered by the parameters. Results are a paginated list, 10 per page by default; page with `page` and `page-size` (1 to 50). There is a limit to how deep `page` can go (several thousand results); to go further, call /content/{id}/next with the id of the last result seen. The response holds status, total, startIndex, pageSize, currentPage, pages, orderBy and results (id, type, sectionId, sectionName, webPublicationDate, webTitle, webUrl, apiUrl); it contains minimal detail by default and the show-* parameters expose more.\",\"api\":{\"method\":\"GET\",\"path\":\"/search\",\"query\":{\"q?\":\"string\",\"query-fields?\":\"string\",\"section?\":\"string\",\"reference?\":\"string\",\"reference-type?\":\"string\",\"tag?\":\"string\",\"rights?\":[\"syndicatable\",\"subscription-databases\"],\"ids?\":\"string\",\"production-office?\":\"string\",\"lang?\":\"string\",\"star-rating?\":\"integer\",\"from-date?\":\"string\",\"to-date?\":\"string\",\"use-date?\":[\"published\",\"first-publication\",\"newspaper-edition\",\"last-modified\"],\"page?\":\"integer\",\"page-size?\":\"integer\",\"order-by?\":[\"newest\",\"oldest\",\"relevance\"],\"order-date?\":[\"published\",\"newspaper-edition\",\"last-modified\"],\"show-fields?\":\"string\",\"show-tags?\":\"string\",\"show-section?\":[\"true\",\"false\"],\"show-blocks?\":\"string\",\"show-elements?\":\"string\",\"show-references?\":\"string\",\"show-rights?\":\"string\",\"format?\":[\"json\",\"xml\"]}}}",
+   "hitl": false,
+   "label": "searches content"
+  },
+  {
+   "key": "GET /content/{id}/next",
+   "searchable": "GET /content/{id}/next List the content after an item in a search Deep pagination. Start a search with /search, take the `id` of the last result, and call this with the same query parameters and ordering preserved to get the results that follow that item. Repeat with the id of the last result seen; a response with fewer results than the page size means the end has been reached. The id is the item's path and contains slashes, e.g. food/2022/jul/04/peperonata-sausages-recipe-rachel-roddy; the slashes are sent as they are, not percent-encoded. id q query-fields section reference reference-type tag rights ids production-office lang star-rating from-date to-date use-date page page-size order-by order-date show-fields show-tags show-section show-blocks show-elements show-references show-rights format",
+   "content": "{\"summary\":\"List the content after an item in a search\",\"description\":\"Deep pagination. Start a search with /search, take the `id` of the last result, and call this with the same query parameters and ordering preserved to get the results that follow that item. Repeat with the id of the last result seen; a response with fewer results than the page size means the end has been reached. The id is the item's path and contains slashes, e.g. food/2022/jul/04/peperonata-sausages-recipe-rachel-roddy; the slashes are sent as they are, not percent-encoded.\",\"api\":{\"method\":\"GET\",\"path\":\"/content/{id}/next\",\"path_params\":{\"id\":\"string\"},\"query\":{\"q?\":\"string\",\"query-fields?\":\"string\",\"section?\":\"string\",\"reference?\":\"string\",\"reference-type?\":\"string\",\"tag?\":\"string\",\"rights?\":[\"syndicatable\",\"subscription-databases\"],\"ids?\":\"string\",\"production-office?\":\"string\",\"lang?\":\"string\",\"star-rating?\":\"integer\",\"from-date?\":\"string\",\"to-date?\":\"string\",\"use-date?\":[\"published\",\"first-publication\",\"newspaper-edition\",\"last-modified\"],\"page?\":\"integer\",\"page-size?\":\"integer\",\"order-by?\":[\"newest\",\"oldest\",\"relevance\"],\"order-date?\":[\"published\",\"newspaper-edition\",\"last-modified\"],\"show-fields?\":\"string\",\"show-tags?\":\"string\",\"show-section?\":[\"true\",\"false\"],\"show-blocks?\":\"string\",\"show-elements?\":\"string\",\"show-references?\":\"string\",\"show-rights?\":\"string\",\"format?\":[\"json\",\"xml\"]}}}",
+   "hitl": false,
+   "label": "lists the content after an item in a search"
+  },
+  {
+   "key": "GET /tags",
+   "searchable": "GET /tags Search tags Returns all tags in the API; all Guardian content is manually categorised using these tags, of which there are more than 50,000. Tag types are keyword, series, contributor, tone, type and blog. Paginated, 10 per page by default. Each result has id, type, webTitle, webUrl, apiUrl, sectionId, sectionName. q web-title type section reference reference-type page page-size show-references format",
+   "content": "{\"summary\":\"Search tags\",\"description\":\"Returns all tags in the API; all Guardian content is manually categorised using these tags, of which there are more than 50,000. Tag types are keyword, series, contributor, tone, type and blog. Paginated, 10 per page by default. Each result has id, type, webTitle, webUrl, apiUrl, sectionId, sectionName.\",\"api\":{\"method\":\"GET\",\"path\":\"/tags\",\"query\":{\"q?\":\"string\",\"web-title?\":\"string\",\"type?\":\"string\",\"section?\":\"string\",\"reference?\":\"string\",\"reference-type?\":\"string\",\"page?\":\"integer\",\"page-size?\":\"integer\",\"show-references?\":\"string\",\"format?\":[\"json\",\"xml\"]}}}",
+   "hitl": false,
+   "label": "searches tags"
+  },
+  {
+   "key": "GET /sections",
+   "searchable": "GET /sections List sections Returns all sections in the API; sections logically group content. Each result has id, webTitle, webUrl, apiUrl and editions (each with a code). A section's id can be read as a single item with /{id}. q format",
+   "content": "{\"summary\":\"List sections\",\"description\":\"Returns all sections in the API; sections logically group content. Each result has id, webTitle, webUrl, apiUrl and editions (each with a code). A section's id can be read as a single item with /{id}.\",\"api\":{\"method\":\"GET\",\"path\":\"/sections\",\"query\":{\"q?\":\"string\",\"format?\":[\"json\",\"xml\"]}}}",
+   "hitl": false,
+   "label": "lists sections"
+  },
+  {
+   "key": "GET /editions",
+   "searchable": "GET /editions List editions Returns all editions in the API. Editions are the regionalised front pages of the Guardian site (the example response lists au, europe, international, uk, us). Each result has id, path, edition, webTitle, webUrl, apiUrl. q format",
+   "content": "{\"summary\":\"List editions\",\"description\":\"Returns all editions in the API. Editions are the regionalised front pages of the Guardian site (the example response lists au, europe, international, uk, us). Each result has id, path, edition, webTitle, webUrl, apiUrl.\",\"api\":{\"method\":\"GET\",\"path\":\"/editions\",\"query\":{\"q?\":\"string\",\"format?\":[\"json\",\"xml\"]}}}",
+   "hitl": false,
+   "label": "lists editions"
+  },
+  {
+   "key": "GET /{id}",
+   "searchable": "GET /{id} Get a single item Returns all the data held for a single item id, where an item is a piece of content, a tag, or a section. The path matches the path on theguardian.com, so the id contains slashes that are sent as they are, not percent-encoded: a piece of content (technology/2014/feb/18/doge-such-questions-very-answered), a tag (world/france), a section (lifeandstyle). For a piece of content the answer has `content`; for a tag or section it lists the content stored for it, and may have `leadContent` (the pieces editors identified as lead for the tag). The response contains minimal detail by default; more is exposed by parameters. The docs say many, though not all, of the content search parameters (filters, ordering, show-*) are shared with this endpoint, without saying which are not. id show-story-package show-editors-picks show-most-viewed show-related section reference reference-type tag rights ids production-office lang star-rating from-date to-date use-date page page-size order-by order-date show-fields show-tags show-section show-blocks show-elements show-references show-rights format",
+   "content": "{\"summary\":\"Get a single item\",\"description\":\"Returns all the data held for a single item id, where an item is a piece of content, a tag, or a section. The path matches the path on theguardian.com, so the id contains slashes that are sent as they are, not percent-encoded: a piece of content (technology/2014/feb/18/doge-such-questions-very-answered), a tag (world/france), a section (lifeandstyle). For a piece of content the answer has `content`; for a tag or section it lists the content stored for it, and may have `leadContent` (the pieces editors identified as lead for the tag). The response contains minimal detail by default; more is exposed by parameters. The docs say many, though not all, of the content search parameters (filters, ordering, show-*) are shared with this endpoint, without saying which are not.\",\"api\":{\"method\":\"GET\",\"path\":\"/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"show-story-package?\":[\"true\",\"false\"],\"show-editors-picks?\":[\"true\",\"false\"],\"show-most-viewed?\":[\"true\",\"false\"],\"show-related?\":[\"true\",\"false\"],\"section?\":\"string\",\"reference?\":\"string\",\"reference-type?\":\"string\",\"tag?\":\"string\",\"rights?\":[\"syndicatable\",\"subscription-databases\"],\"ids?\":\"string\",\"production-office?\":\"string\",\"lang?\":\"string\",\"star-rating?\":\"integer\",\"from-date?\":\"string\",\"to-date?\":\"string\",\"use-date?\":[\"published\",\"first-publication\",\"newspaper-edition\",\"last-modified\"],\"page?\":\"integer\",\"page-size?\":\"integer\",\"order-by?\":[\"newest\",\"oldest\",\"relevance\"],\"order-date?\":[\"published\",\"newspaper-edition\",\"last-modified\"],\"show-fields?\":\"string\",\"show-tags?\":\"string\",\"show-section?\":[\"true\",\"false\"],\"show-blocks?\":\"string\",\"show-elements?\":\"string\",\"show-references?\":\"string\",\"show-rights?\":\"string\",\"format?\":[\"json\",\"xml\"]}}}",
+   "hitl": false,
+   "label": "gets a single item"
+  }
+ ]
+}

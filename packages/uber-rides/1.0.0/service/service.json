@@ -1,0 +1,118 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.uber.com/v1.2",
+  "version": "v1.2"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.uber.com",
+   "auth.uber.com"
+  ],
+  "allowed_headers": [
+   "Accept-Language"
+  ],
+  "type": "oauth",
+  "grant": "authorization_code",
+  "authorize_url": "https://auth.uber.com/oauth/v2/authorize",
+  "token_url": "https://auth.uber.com/oauth/v2/token",
+  "scopes": [
+   "profile",
+   "history",
+   "places"
+  ]
+ },
+ "documents": [
+  {
+   "key": "GET /products",
+   "searchable": "GET /products List products available at a location Return the Uber products offered at a given location, in display order, with display name and other details. Some products (such as Uber Eats) are not returned. Does not reflect real-time availability; use GET /estimates/time for availability and ETAs. The list can vary by time of day in some markets. short_description is localized by the Accept-Language header. Authorization: server token or a user access token with any valid scope. latitude longitude",
+   "content": "{\"summary\":\"List products available at a location\",\"description\":\"Return the Uber products offered at a given location, in display order, with display name and other details. Some products (such as Uber Eats) are not returned. Does not reflect real-time availability; use GET /estimates/time for availability and ETAs. The list can vary by time of day in some markets. short_description is localized by the Accept-Language header. Authorization: server token or a user access token with any valid scope.\",\"api\":{\"method\":\"GET\",\"path\":\"/products\",\"query\":{\"latitude?\":\"number\",\"longitude?\":\"number\"}}}",
+   "hitl": false,
+   "label": "lists products available at a location"
+  },
+  {
+   "key": "GET /products/{product_id}",
+   "searchable": "GET /products/{product_id} Get product details Get details of one Uber product. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified. product_id",
+   "content": "{\"summary\":\"Get product details\",\"description\":\"Get details of one Uber product. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified.\",\"api\":{\"method\":\"GET\",\"path\":\"/products/{product_id}\",\"path_params\":{\"product_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets product details"
+  },
+  {
+   "key": "GET /estimates/price",
+   "searchable": "GET /estimates/price Get price estimates between two locations Return an estimated price range for each product offered at a location, as formatted strings in local currency plus low and high estimates and an ISO 4217 currency code; surge pricing is included. Does not reflect real-time availability. Returns 422 validation_failed if a coordinate is missing and 422 distance_exceeded if start and end are more than 100 miles apart. Using this endpoint for price comparison with competing services violates the API Terms of Use. Authorization: server token (Authorization: Token <SERVER_TOKEN>) or a user access token with any valid scope. Privileged access: the docs say access to this endpoint requires approval from Uber (contact your Uber Business Development representative or point of contact). start_latitude start_longitude end_latitude end_longitude seat_count",
+   "content": "{\"summary\":\"Get price estimates between two locations\",\"description\":\"Return an estimated price range for each product offered at a location, as formatted strings in local currency plus low and high estimates and an ISO 4217 currency code; surge pricing is included. Does not reflect real-time availability. Returns 422 validation_failed if a coordinate is missing and 422 distance_exceeded if start and end are more than 100 miles apart. Using this endpoint for price comparison with competing services violates the API Terms of Use. Authorization: server token (Authorization: Token <SERVER_TOKEN>) or a user access token with any valid scope. Privileged access: the docs say access to this endpoint requires approval from Uber (contact your Uber Business Development representative or point of contact).\",\"api\":{\"method\":\"GET\",\"path\":\"/estimates/price\",\"query\":{\"start_latitude\":\"number\",\"start_longitude\":\"number\",\"end_latitude\":\"number\",\"end_longitude\":\"number\",\"seat_count?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets price estimates between two locations"
+  },
+  {
+   "key": "GET /estimates/time",
+   "searchable": "GET /estimates/time Get pickup time estimates for a location Return ETAs, in seconds, for all products available at a location. A product from GET /products that is missing here is not currently available at that location. Uber recommends calling this every minute for current ETAs. Authorization: user access token with any valid scope. Privileged access: the docs say access to this endpoint requires approval from Uber (contact your Uber Business Development representative or point of contact). start_latitude start_longitude product_id",
+   "content": "{\"summary\":\"Get pickup time estimates for a location\",\"description\":\"Return ETAs, in seconds, for all products available at a location. A product from GET /products that is missing here is not currently available at that location. Uber recommends calling this every minute for current ETAs. Authorization: user access token with any valid scope. Privileged access: the docs say access to this endpoint requires approval from Uber (contact your Uber Business Development representative or point of contact).\",\"api\":{\"method\":\"GET\",\"path\":\"/estimates/time\",\"query\":{\"start_latitude\":\"number\",\"start_longitude\":\"number\",\"product_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets pickup time estimates for a location"
+  },
+  {
+   "key": "GET /me",
+   "searchable": "GET /me Get the authorized user profile Return information about the Uber user that has authorized with the application. Needs a user access token with at least the profile or eats.pos_provisioning scope; with only eats.pos_provisioning just the rider ID is returned. The mobile number is returned only with the profile.mobile_number scope or if the application is allowlisted for mobile. Privileged access: the docs say access to this endpoint requires approval from Uber (contact your Uber Business Development representative or point of contact).",
+   "content": "{\"summary\":\"Get the authorized user profile\",\"description\":\"Return information about the Uber user that has authorized with the application. Needs a user access token with at least the profile or eats.pos_provisioning scope; with only eats.pos_provisioning just the rider ID is returned. The mobile number is returned only with the profile.mobile_number scope or if the application is allowlisted for mobile. Privileged access: the docs say access to this endpoint requires approval from Uber (contact your Uber Business Development representative or point of contact).\",\"api\":{\"method\":\"GET\",\"path\":\"/me\"}}",
+   "hitl": false,
+   "label": "gets the authorized user profile"
+  },
+  {
+   "key": "GET /payment-methods",
+   "searchable": "GET /payment-methods List the user payment methods Return the list of the user's available payment methods. A returned payment_method_id can be passed to POST /requests. Needs the privileged request scope: usable immediately for yourself and your 5 registered developers; FULL ACCESS must be requested for production use by all riders.",
+   "content": "{\"summary\":\"List the user payment methods\",\"description\":\"Return the list of the user's available payment methods. A returned payment_method_id can be passed to POST /requests. Needs the privileged request scope: usable immediately for yourself and your 5 registered developers; FULL ACCESS must be requested for production use by all riders.\",\"api\":{\"method\":\"GET\",\"path\":\"/payment-methods\"}}",
+   "hitl": false,
+   "label": "lists the user payment methods"
+  },
+  {
+   "key": "GET /history",
+   "searchable": "GET /history Get user ride history Get the ride history of the authorized user. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified. Query parameters for paging are not documented here.",
+   "content": "{\"summary\":\"Get user ride history\",\"description\":\"Get the ride history of the authorized user. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified. Query parameters for paging are not documented here.\",\"api\":{\"method\":\"GET\",\"path\":\"/history\"}}",
+   "hitl": false,
+   "label": "gets user ride history"
+  },
+  {
+   "key": "GET /places/{place_id}",
+   "searchable": "GET /places/{place_id} Get a saved place Get a saved place of the authorized user. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified. place_id",
+   "content": "{\"summary\":\"Get a saved place\",\"description\":\"Get a saved place of the authorized user. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified.\",\"api\":{\"method\":\"GET\",\"path\":\"/places/{place_id}\",\"path_params\":{\"place_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a saved place"
+  },
+  {
+   "key": "POST /requests",
+   "searchable": "POST /requests Create a ride request Request a ride on behalf of an Uber user. Side effect: outside the sandbox this creates a real ride request and charges the rider. Pickup and dropoff are given as latitude/longitude pairs or as a saved place id (\"home\" or \"work\"). If surge pricing applies a 409 is returned; retry with surge_confirmation_id once the user accepts. A fare can expire (fare_expired). Start and end cannot be more than 100 miles apart (422). Needs the privileged request scope: usable immediately for yourself and your 5 registered developers; FULL ACCESS is needed for production use by all riders. fare_id product_id start_latitude start_longitude start_place_id start_nickname start_address end_latitude end_longitude end_place_id end_nickname end_address surge_confirmation_id payment_method_id seat_count expense_code expense_memo",
+   "content": "{\"summary\":\"Create a ride request\",\"description\":\"Request a ride on behalf of an Uber user. Side effect: outside the sandbox this creates a real ride request and charges the rider. Pickup and dropoff are given as latitude/longitude pairs or as a saved place id (\\\"home\\\" or \\\"work\\\"). If surge pricing applies a 409 is returned; retry with surge_confirmation_id once the user accepts. A fare can expire (fare_expired). Start and end cannot be more than 100 miles apart (422). Needs the privileged request scope: usable immediately for yourself and your 5 registered developers; FULL ACCESS is needed for production use by all riders.\",\"api\":{\"method\":\"POST\",\"path\":\"/requests\",\"body\":{\"fare_id\":\"string\",\"product_id?\":\"string\",\"start_latitude?\":\"number\",\"start_longitude?\":\"number\",\"start_place_id?\":[\"home\",\"work\"],\"start_nickname?\":\"string\",\"start_address?\":\"string\",\"end_latitude?\":\"number\",\"end_longitude?\":\"number\",\"end_place_id?\":[\"home\",\"work\"],\"end_nickname?\":\"string\",\"end_address?\":\"string\",\"surge_confirmation_id?\":\"string\",\"payment_method_id?\":\"string\",\"seat_count?\":\"integer\",\"expense_code?\":\"string\",\"expense_memo?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a ride request"
+  },
+  {
+   "key": "GET /requests/{request_id}",
+   "searchable": "GET /requests/{request_id} Get ride request details Get the details of a ride request. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified. request_id",
+   "content": "{\"summary\":\"Get ride request details\",\"description\":\"Get the details of a ride request. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified.\",\"api\":{\"method\":\"GET\",\"path\":\"/requests/{request_id}\",\"path_params\":{\"request_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets ride request details"
+  },
+  {
+   "key": "DELETE /requests/{request_id}",
+   "searchable": "DELETE /requests/{request_id} Cancel a ride request Cancel a ride request. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified. request_id",
+   "content": "{\"summary\":\"Cancel a ride request\",\"description\":\"Cancel a ride request. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/requests/{request_id}\",\"path_params\":{\"request_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "cancels a ride request"
+  },
+  {
+   "key": "GET /requests/{request_id}/map",
+   "searchable": "GET /requests/{request_id}/map Get the tracking map of a ride request Get the tracking map for a ride request. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified. request_id",
+   "content": "{\"summary\":\"Get the tracking map of a ride request\",\"description\":\"Get the tracking map for a ride request. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified.\",\"api\":{\"method\":\"GET\",\"path\":\"/requests/{request_id}/map\",\"path_params\":{\"request_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the tracking map of a ride request"
+  },
+  {
+   "key": "GET /requests/{request_id}/receipts",
+   "searchable": "GET /requests/{request_id}/receipts Get the receipt of a ride request Get the receipt of a completed ride request. The overview says the receipt endpoint requires privileged scopes for production use by all Uber riders. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified. request_id",
+   "content": "{\"summary\":\"Get the receipt of a ride request\",\"description\":\"Get the receipt of a completed ride request. The overview says the receipt endpoint requires privileged scopes for production use by all Uber riders. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified.\",\"api\":{\"method\":\"GET\",\"path\":\"/requests/{request_id}/receipts\",\"path_params\":{\"request_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the receipt of a ride request"
+  }
+ ]
+}

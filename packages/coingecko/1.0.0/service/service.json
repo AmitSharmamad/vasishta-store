@@ -1,0 +1,487 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.coingecko.com/api/v3",
+  "version": "3.0.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.coingecko.com"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "x-cg-demo-api-key"
+ },
+ "documents": [
+  {
+   "key": "GET /ping",
+   "searchable": "GET /ping API Server Status To check the API server status",
+   "content": "{\"summary\":\"API Server Status\",\"description\":\"To check the API server status\",\"api\":{\"method\":\"GET\",\"path\":\"/ping\"}}",
+   "hitl": false,
+   "label": "reads API server status"
+  },
+  {
+   "key": "GET /simple/price",
+   "searchable": "GET /simple/price Coin Price by IDs, Symbols, or Names To query the prices of one or more coins by using their unique Coin API IDs, symbols, or names vs_currencies ids names symbols include_tokens include_market_cap include_24hr_vol include_24hr_change include_last_updated_at precision",
+   "content": "{\"summary\":\"Coin Price by IDs, Symbols, or Names\",\"description\":\"To query the prices of one or more coins by using their unique Coin API IDs, symbols, or names\",\"api\":{\"method\":\"GET\",\"path\":\"/simple/price\",\"query\":{\"vs_currencies\":\"string\",\"ids?\":\"string\",\"names?\":\"string\",\"symbols?\":\"string\",\"include_tokens?\":[\"top\",\"all\"],\"include_market_cap?\":\"boolean\",\"include_24hr_vol?\":\"boolean\",\"include_24hr_change?\":\"boolean\",\"include_last_updated_at?\":\"boolean\",\"precision?\":[\"full\",\"0\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\",\"13\",\"14\",\"15\",\"16\",\"17\",\"18\"]}}}",
+   "hitl": false,
+   "label": "reads coin price by IDs, symbols, or names"
+  },
+  {
+   "key": "GET /search",
+   "searchable": "GET /search Search Queries To search for coins, categories and markets listed on CoinGecko query",
+   "content": "{\"summary\":\"Search Queries\",\"description\":\"To search for coins, categories and markets listed on CoinGecko\",\"api\":{\"method\":\"GET\",\"path\":\"/search\",\"query\":{\"query\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches queries"
+  },
+  {
+   "key": "GET /simple/supported_vs_currencies",
+   "searchable": "GET /simple/supported_vs_currencies Currencies List To query all the supported currencies on CoinGecko",
+   "content": "{\"summary\":\"Currencies List\",\"description\":\"To query all the supported currencies on CoinGecko\",\"api\":{\"method\":\"GET\",\"path\":\"/simple/supported_vs_currencies\"}}",
+   "hitl": false,
+   "label": "reads currencies List"
+  },
+  {
+   "key": "GET /simple/token_price/{id}",
+   "searchable": "GET /simple/token_price/{id} Coin Price by Token Addresses To query one or more token prices by using their token contract addresses id contract_addresses vs_currencies include_market_cap include_24hr_vol include_24hr_change include_last_updated_at precision",
+   "content": "{\"summary\":\"Coin Price by Token Addresses\",\"description\":\"To query one or more token prices by using their token contract addresses\",\"api\":{\"method\":\"GET\",\"path\":\"/simple/token_price/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"contract_addresses\":\"string\",\"vs_currencies\":\"string\",\"include_market_cap?\":\"boolean\",\"include_24hr_vol?\":\"boolean\",\"include_24hr_change?\":\"boolean\",\"include_last_updated_at?\":\"boolean\",\"precision?\":[\"full\",\"0\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\",\"13\",\"14\",\"15\",\"16\",\"17\",\"18\"]}}}",
+   "hitl": false,
+   "label": "reads coin price by token addresses"
+  },
+  {
+   "key": "GET /coins/list",
+   "searchable": "GET /coins/list Coins List To query all the supported coins on CoinGecko with coin ID, name and symbol include_platform status",
+   "content": "{\"summary\":\"Coins List\",\"description\":\"To query all the supported coins on CoinGecko with coin ID, name and symbol\",\"api\":{\"method\":\"GET\",\"path\":\"/coins/list\",\"query\":{\"include_platform?\":\"boolean\",\"status?\":[\"active\",\"inactive\"]}}}",
+   "hitl": false,
+   "label": "reads coins List"
+  },
+  {
+   "key": "GET /coins/{id}",
+   "searchable": "GET /coins/{id} Coin Data by ID To query all the metadata (image, websites, socials, description, contract address, etc.) and market data (price, ATH, exchange tickers, etc.) of a coin based on a particular coin ID id localization tickers market_data community_data developer_data sparkline include_categories_details dex_pair_format",
+   "content": "{\"summary\":\"Coin Data by ID\",\"description\":\"To query all the metadata (image, websites, socials, description, contract address, etc.) and market data (price, ATH, exchange tickers, etc.) of a coin based on a particular coin ID\",\"api\":{\"method\":\"GET\",\"path\":\"/coins/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"localization?\":\"boolean\",\"tickers?\":\"boolean\",\"market_data?\":\"boolean\",\"community_data?\":\"boolean\",\"developer_data?\":\"boolean\",\"sparkline?\":\"boolean\",\"include_categories_details?\":\"boolean\",\"dex_pair_format?\":[\"contract_address\",\"symbol\"]}}}",
+   "hitl": false,
+   "label": "reads coin Data by ID"
+  },
+  {
+   "key": "GET /coins/markets",
+   "searchable": "GET /coins/markets Coins List with Market Data To query all the supported coins with price, market cap, volume and market related data vs_currency ids names symbols include_tokens category order per_page page sparkline price_change_percentage locale precision include_rehypothecated",
+   "content": "{\"summary\":\"Coins List with Market Data\",\"description\":\"To query all the supported coins with price, market cap, volume and market related data\",\"api\":{\"method\":\"GET\",\"path\":\"/coins/markets\",\"query\":{\"vs_currency\":\"string\",\"ids?\":\"string\",\"names?\":\"string\",\"symbols?\":\"string\",\"include_tokens?\":[\"top\",\"all\"],\"category?\":\"string\",\"order?\":[\"market_cap_asc\",\"market_cap_desc\",\"volume_asc\",\"volume_desc\",\"id_asc\",\"id_desc\"],\"per_page?\":\"integer\",\"page?\":\"integer\",\"sparkline?\":\"boolean\",\"price_change_percentage?\":\"string\",\"locale?\":[\"ar\",\"bg\",\"cs\",\"da\",\"de\",\"el\",\"en\",\"es\",\"fi\",\"fr\",\"he\",\"hi\",\"hr\",\"hu\",\"id\",\"it\",\"ja\",\"ko\",\"lt\",\"nl\",\"no\",\"pl\",\"pt\",\"ro\",\"ru\",\"sk\",\"sl\",\"sv\",\"th\",\"tr\",\"uk\",\"vi\",\"zh\",\"zh-tw\"],\"precision?\":[\"full\",\"0\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\",\"13\",\"14\",\"15\",\"16\",\"17\",\"18\"],\"include_rehypothecated?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads coins list with market data"
+  },
+  {
+   "key": "GET /coins/{id}/tickers",
+   "searchable": "GET /coins/{id}/tickers Coin Tickers by ID To query the coin tickers on both centralized exchange (CEX) and decentralized exchange (DEX) based on a particular coin ID id exchange_ids include_exchange_logo page order depth dex_pair_format",
+   "content": "{\"summary\":\"Coin Tickers by ID\",\"description\":\"To query the coin tickers on both centralized exchange (CEX) and decentralized exchange (DEX) based on a particular coin ID\",\"api\":{\"method\":\"GET\",\"path\":\"/coins/{id}/tickers\",\"path_params\":{\"id\":\"string\"},\"query\":{\"exchange_ids?\":\"string\",\"include_exchange_logo?\":\"boolean\",\"page?\":\"integer\",\"order?\":[\"last_traded_at_desc\",\"last_traded_at_asc\",\"volume_desc\",\"volume_asc\"],\"depth?\":\"boolean\",\"dex_pair_format?\":[\"contract_address\",\"symbol\"]}}}",
+   "hitl": false,
+   "label": "reads coin Tickers by ID"
+  },
+  {
+   "key": "GET /coins/{id}/history",
+   "searchable": "GET /coins/{id}/history Coin Historical Data by ID To query the historical data (price, market cap, 24hrs volume, etc.) at a given date for a coin based on a particular coin ID id date localization",
+   "content": "{\"summary\":\"Coin Historical Data by ID\",\"description\":\"To query the historical data (price, market cap, 24hrs volume, etc.) at a given date for a coin based on a particular coin ID\",\"api\":{\"method\":\"GET\",\"path\":\"/coins/{id}/history\",\"path_params\":{\"id\":\"string\"},\"query\":{\"date\":\"string\",\"localization?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads coin historical data by ID"
+  },
+  {
+   "key": "GET /coins/{id}/market_chart",
+   "searchable": "GET /coins/{id}/market_chart Coin Historical Chart Data by ID To get the historical chart data of a coin including time in UNIX, price, market cap and 24hrs volume based on particular coin ID id vs_currency days interval precision",
+   "content": "{\"summary\":\"Coin Historical Chart Data by ID\",\"description\":\"To get the historical chart data of a coin including time in UNIX, price, market cap and 24hrs volume based on particular coin ID\",\"api\":{\"method\":\"GET\",\"path\":\"/coins/{id}/market_chart\",\"path_params\":{\"id\":\"string\"},\"query\":{\"vs_currency\":\"string\",\"days\":\"string\",\"interval?\":[\"hourly\",\"daily\"],\"precision?\":[\"full\",\"0\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\",\"13\",\"14\",\"15\",\"16\",\"17\",\"18\"]}}}",
+   "hitl": false,
+   "label": "reads coin historical chart data by ID"
+  },
+  {
+   "key": "GET /coins/{id}/market_chart/range",
+   "searchable": "GET /coins/{id}/market_chart/range Coin Historical Chart Data within Time Range by ID To get the historical chart data of a coin within certain time range in UNIX along with price, market cap and 24hrs volume based on particular coin ID id vs_currency from to interval precision",
+   "content": "{\"summary\":\"Coin Historical Chart Data within Time Range by ID\",\"description\":\"To get the historical chart data of a coin within certain time range in UNIX along with price, market cap and 24hrs volume based on particular coin ID\",\"api\":{\"method\":\"GET\",\"path\":\"/coins/{id}/market_chart/range\",\"path_params\":{\"id\":\"string\"},\"query\":{\"vs_currency\":\"string\",\"from\":\"integer\",\"to\":\"integer\",\"interval?\":[\"hourly\",\"daily\"],\"precision?\":[\"full\",\"0\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\",\"13\",\"14\",\"15\",\"16\",\"17\",\"18\"]}}}",
+   "hitl": false,
+   "label": "reads coin historical chart data within time range by ID"
+  },
+  {
+   "key": "GET /coins/{id}/ohlc",
+   "searchable": "GET /coins/{id}/ohlc Coin OHLC Chart by ID To get the OHLC chart (Open, High, Low, Close) of a coin based on particular coin ID id vs_currency days precision",
+   "content": "{\"summary\":\"Coin OHLC Chart by ID\",\"description\":\"To get the OHLC chart (Open, High, Low, Close) of a coin based on particular coin ID\",\"api\":{\"method\":\"GET\",\"path\":\"/coins/{id}/ohlc\",\"path_params\":{\"id\":\"string\"},\"query\":{\"vs_currency\":\"string\",\"days\":[\"1\",\"7\",\"14\",\"30\",\"90\",\"180\",\"365\"],\"precision?\":[\"full\",\"0\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\",\"13\",\"14\",\"15\",\"16\",\"17\",\"18\"]}}}",
+   "hitl": false,
+   "label": "reads coin OHLC Chart by ID"
+  },
+  {
+   "key": "GET /coins/{id}/contract/{contract_address}",
+   "searchable": "GET /coins/{id}/contract/{contract_address} Coin Data by Token Address To query all the metadata (image, websites, socials, description, contract address, etc.) and market data (price, ATH, exchange tickers, etc.) of a coin based on an asset platform and a particular token contract address id contract_address",
+   "content": "{\"summary\":\"Coin Data by Token Address\",\"description\":\"To query all the metadata (image, websites, socials, description, contract address, etc.) and market data (price, ATH, exchange tickers, etc.) of a coin based on an asset platform and a particular token contract address\",\"api\":{\"method\":\"GET\",\"path\":\"/coins/{id}/contract/{contract_address}\",\"path_params\":{\"id\":\"string\",\"contract_address\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads coin data by token address"
+  },
+  {
+   "key": "GET /coins/{id}/contract/{contract_address}/market_chart",
+   "searchable": "GET /coins/{id}/contract/{contract_address}/market_chart Coin Historical Chart Data by Token Address To get the historical chart data including time in UNIX, price, market cap and 24hrs volume based on asset platform and particular token contract address id contract_address vs_currency days interval precision",
+   "content": "{\"summary\":\"Coin Historical Chart Data by Token Address\",\"description\":\"To get the historical chart data including time in UNIX, price, market cap and 24hrs volume based on asset platform and particular token contract address\",\"api\":{\"method\":\"GET\",\"path\":\"/coins/{id}/contract/{contract_address}/market_chart\",\"path_params\":{\"id\":\"string\",\"contract_address\":\"string\"},\"query\":{\"vs_currency\":\"string\",\"days\":\"string\",\"interval?\":[\"daily\",\"hourly\"],\"precision?\":[\"full\",\"0\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\",\"13\",\"14\",\"15\",\"16\",\"17\",\"18\"]}}}",
+   "hitl": false,
+   "label": "reads coin historical chart data by token address"
+  },
+  {
+   "key": "GET /coins/{id}/contract/{contract_address}/market_chart/range",
+   "searchable": "GET /coins/{id}/contract/{contract_address}/market_chart/range Coin Historical Chart Data within Time Range by Token Address To get the historical chart data within certain time range in UNIX along with price, market cap and 24hrs volume based on asset platform and particular token contract address id contract_address vs_currency from to precision",
+   "content": "{\"summary\":\"Coin Historical Chart Data within Time Range by Token Address\",\"description\":\"To get the historical chart data within certain time range in UNIX along with price, market cap and 24hrs volume based on asset platform and particular token contract address\",\"api\":{\"method\":\"GET\",\"path\":\"/coins/{id}/contract/{contract_address}/market_chart/range\",\"path_params\":{\"id\":\"string\",\"contract_address\":\"string\"},\"query\":{\"vs_currency\":\"string\",\"from\":\"integer\",\"to\":\"integer\",\"precision?\":[\"full\",\"0\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\",\"13\",\"14\",\"15\",\"16\",\"17\",\"18\"]}}}",
+   "hitl": false,
+   "label": "reads coin historical chart data within time range by token address"
+  },
+  {
+   "key": "GET /asset_platforms",
+   "searchable": "GET /asset_platforms Asset Platforms List To query all the supported asset platforms (blockchain networks) on CoinGecko filter",
+   "content": "{\"summary\":\"Asset Platforms List\",\"description\":\"To query all the supported asset platforms (blockchain networks) on CoinGecko\",\"api\":{\"method\":\"GET\",\"path\":\"/asset_platforms\",\"query\":{\"filter?\":[\"nft\"]}}}",
+   "hitl": false,
+   "label": "reads asset platforms list"
+  },
+  {
+   "key": "GET /token_lists/{asset_platform_id}/all.json",
+   "searchable": "GET /token_lists/{asset_platform_id}/all.json Token Lists by Asset Platform ID To get full list of tokens of a blockchain network (asset platform) that is supported by [Ethereum token list standard](https://tokenlists.org/) asset_platform_id",
+   "content": "{\"summary\":\"Token Lists by Asset Platform ID\",\"description\":\"To get full list of tokens of a blockchain network (asset platform) that is supported by [Ethereum token list standard](https://tokenlists.org/)\",\"api\":{\"method\":\"GET\",\"path\":\"/token_lists/{asset_platform_id}/all.json\",\"path_params\":{\"asset_platform_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads token lists by asset platform ID"
+  },
+  {
+   "key": "GET /coins/categories/list",
+   "searchable": "GET /coins/categories/list Coins Categories List To query all the supported coins categories on CoinGecko",
+   "content": "{\"summary\":\"Coins Categories List\",\"description\":\"To query all the supported coins categories on CoinGecko\",\"api\":{\"method\":\"GET\",\"path\":\"/coins/categories/list\"}}",
+   "hitl": false,
+   "label": "reads coins categories list"
+  },
+  {
+   "key": "GET /coins/categories",
+   "searchable": "GET /coins/categories Coins Categories List with Market Data To query all the coins categories with market data (market cap, volume, etc.) on CoinGecko order",
+   "content": "{\"summary\":\"Coins Categories List with Market Data\",\"description\":\"To query all the coins categories with market data (market cap, volume, etc.) on CoinGecko\",\"api\":{\"method\":\"GET\",\"path\":\"/coins/categories\",\"query\":{\"order?\":[\"market_cap_desc\",\"market_cap_asc\",\"name_desc\",\"name_asc\",\"market_cap_change_24h_desc\",\"market_cap_change_24h_asc\"]}}}",
+   "hitl": false,
+   "label": "reads coins categories list with market data"
+  },
+  {
+   "key": "GET /rwas/list",
+   "searchable": "GET /rwas/list RWA List To query all the supported tokenized real world assets (RWAs) on CoinGecko with RWA ID, name and symbol asset_type",
+   "content": "{\"summary\":\"RWA List\",\"description\":\"To query all the supported tokenized real world assets (RWAs) on CoinGecko with RWA ID, name and symbol\",\"api\":{\"method\":\"GET\",\"path\":\"/rwas/list\",\"query\":{\"asset_type?\":[\"stock\",\"commodity\",\"etf\"]}}}",
+   "hitl": false,
+   "label": "reads RWA List"
+  },
+  {
+   "key": "GET /rwas/markets",
+   "searchable": "GET /rwas/markets RWA List with Market Data To query all the supported RWAs with price, market cap, volume and market related data asset_type ids names symbols issuer order per_page page sparkline price_change_percentage precision",
+   "content": "{\"summary\":\"RWA List with Market Data\",\"description\":\"To query all the supported RWAs with price, market cap, volume and market related data\",\"api\":{\"method\":\"GET\",\"path\":\"/rwas/markets\",\"query\":{\"asset_type?\":[\"stock\",\"commodity\",\"etf\"],\"ids?\":\"string\",\"names?\":\"string\",\"symbols?\":\"string\",\"issuer?\":\"string\",\"order?\":[\"market_cap_asc\",\"market_cap_desc\",\"volume_asc\",\"volume_desc\",\"id_asc\",\"id_desc\"],\"per_page?\":\"integer\",\"page?\":\"integer\",\"sparkline?\":\"boolean\",\"price_change_percentage?\":\"string\",\"precision?\":[\"full\",\"0\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\",\"13\",\"14\",\"15\",\"16\",\"17\",\"18\"]}}}",
+   "hitl": false,
+   "label": "reads RWA list with market data"
+  },
+  {
+   "key": "GET /rwas/{id}",
+   "searchable": "GET /rwas/{id} RWA Data by ID To query all the metadata, market data and tokens of a RWA based on a particular RWA ID id sparkline tokens tokenized_market_data perps_market_data",
+   "content": "{\"summary\":\"RWA Data by ID\",\"description\":\"To query all the metadata, market data and tokens of a RWA based on a particular RWA ID\",\"api\":{\"method\":\"GET\",\"path\":\"/rwas/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"sparkline?\":\"boolean\",\"tokens?\":\"boolean\",\"tokenized_market_data?\":\"boolean\",\"perps_market_data?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads RWA Data by ID"
+  },
+  {
+   "key": "GET /rwas/issuers/list",
+   "searchable": "GET /rwas/issuers/list RWA Issuers List To query all the supported RWA issuers on CoinGecko",
+   "content": "{\"summary\":\"RWA Issuers List\",\"description\":\"To query all the supported RWA issuers on CoinGecko\",\"api\":{\"method\":\"GET\",\"path\":\"/rwas/issuers/list\"}}",
+   "hitl": false,
+   "label": "reads RWA issuers list"
+  },
+  {
+   "key": "GET /rwas/issuers/{id}",
+   "searchable": "GET /rwas/issuers/{id} RWA Issuer Data by ID To query the market data (market cap, volume, etc.) and tokens of an issuer based on a particular issuer ID id",
+   "content": "{\"summary\":\"RWA Issuer Data by ID\",\"description\":\"To query the market data (market cap, volume, etc.) and tokens of an issuer based on a particular issuer ID\",\"api\":{\"method\":\"GET\",\"path\":\"/rwas/issuers/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads RWA issuer data by ID"
+  },
+  {
+   "key": "GET /exchanges",
+   "searchable": "GET /exchanges Exchanges List with Data To query all the supported exchanges with exchanges' data (ID, name, country, etc.) that have active trading volumes on CoinGecko per_page page",
+   "content": "{\"summary\":\"Exchanges List with Data\",\"description\":\"To query all the supported exchanges with exchanges' data (ID, name, country, etc.) that have active trading volumes on CoinGecko\",\"api\":{\"method\":\"GET\",\"path\":\"/exchanges\",\"query\":{\"per_page?\":\"number\",\"page?\":\"number\"}}}",
+   "hitl": false,
+   "label": "reads exchanges list with data"
+  },
+  {
+   "key": "GET /exchanges/list",
+   "searchable": "GET /exchanges/list Exchanges List To query all the supported exchanges with ID and name status",
+   "content": "{\"summary\":\"Exchanges List\",\"description\":\"To query all the supported exchanges with ID and name\",\"api\":{\"method\":\"GET\",\"path\":\"/exchanges/list\",\"query\":{\"status?\":[\"active\",\"inactive\"]}}}",
+   "hitl": false,
+   "label": "reads exchanges List"
+  },
+  {
+   "key": "GET /exchanges/{id}",
+   "searchable": "GET /exchanges/{id} Exchange Data by ID To query exchange's data (name, year established, country, etc.), exchange volume in BTC and top 100 tickers based on exchange's ID id dex_pair_format",
+   "content": "{\"summary\":\"Exchange Data by ID\",\"description\":\"To query exchange's data (name, year established, country, etc.), exchange volume in BTC and top 100 tickers based on exchange's ID\",\"api\":{\"method\":\"GET\",\"path\":\"/exchanges/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"dex_pair_format?\":[\"contract_address\",\"symbol\"]}}}",
+   "hitl": false,
+   "label": "exchanges data by ID"
+  },
+  {
+   "key": "GET /exchanges/{id}/tickers",
+   "searchable": "GET /exchanges/{id}/tickers Exchange Tickers by ID To query exchange's tickers based on exchange's ID id coin_ids include_exchange_logo page depth order dex_pair_format",
+   "content": "{\"summary\":\"Exchange Tickers by ID\",\"description\":\"To query exchange's tickers based on exchange's ID\",\"api\":{\"method\":\"GET\",\"path\":\"/exchanges/{id}/tickers\",\"path_params\":{\"id\":\"string\"},\"query\":{\"coin_ids?\":\"string\",\"include_exchange_logo?\":\"boolean\",\"page?\":\"number\",\"depth?\":\"boolean\",\"order?\":[\"market_cap_asc\",\"market_cap_desc\",\"last_traded_at_desc\",\"last_traded_at_asc\",\"volume_desc\",\"volume_asc\",\"base_target\"],\"dex_pair_format?\":[\"contract_address\",\"symbol\"]}}}",
+   "hitl": false,
+   "label": "exchanges tickers by ID"
+  },
+  {
+   "key": "GET /exchanges/{id}/volume_chart",
+   "searchable": "GET /exchanges/{id}/volume_chart Exchange Volume Chart by ID To query the historical volume chart data with time in UNIX and trading volume data in BTC based on exchange's ID id days",
+   "content": "{\"summary\":\"Exchange Volume Chart by ID\",\"description\":\"To query the historical volume chart data with time in UNIX and trading volume data in BTC based on exchange's ID\",\"api\":{\"method\":\"GET\",\"path\":\"/exchanges/{id}/volume_chart\",\"path_params\":{\"id\":\"string\"},\"query\":{\"days\":[\"1\",\"7\",\"14\",\"30\",\"90\",\"180\",\"365\"]}}}",
+   "hitl": false,
+   "label": "exchanges volume chart by ID"
+  },
+  {
+   "key": "GET /derivatives",
+   "searchable": "GET /derivatives Derivatives Tickers List To query all the tickers from derivatives exchanges on CoinGecko",
+   "content": "{\"summary\":\"Derivatives Tickers List\",\"description\":\"To query all the tickers from derivatives exchanges on CoinGecko\",\"api\":{\"method\":\"GET\",\"path\":\"/derivatives\"}}",
+   "hitl": false,
+   "label": "reads derivatives tickers list"
+  },
+  {
+   "key": "GET /derivatives/underlyings/list",
+   "searchable": "GET /derivatives/underlyings/list Derivatives Underlying Assets List To query all the supported derivatives underlying assets with ID, name, symbol and underlying type underlying_type",
+   "content": "{\"summary\":\"Derivatives Underlying Assets List\",\"description\":\"To query all the supported derivatives underlying assets with ID, name, symbol and underlying type\",\"api\":{\"method\":\"GET\",\"path\":\"/derivatives/underlyings/list\",\"query\":{\"underlying_type?\":[\"coin\",\"rwa\"]}}}",
+   "hitl": false,
+   "label": "reads derivatives underlying assets list"
+  },
+  {
+   "key": "GET /derivatives/exchanges",
+   "searchable": "GET /derivatives/exchanges Derivatives Exchanges List with Data To query all the derivatives exchanges with related data (ID, name, open interest, ...) on CoinGecko order per_page page",
+   "content": "{\"summary\":\"Derivatives Exchanges List with Data\",\"description\":\"To query all the derivatives exchanges with related data (ID, name, open interest, ...) on CoinGecko\",\"api\":{\"method\":\"GET\",\"path\":\"/derivatives/exchanges\",\"query\":{\"order?\":[\"name_asc\",\"name_desc\",\"open_interest_btc_asc\",\"open_interest_btc_desc\",\"trade_volume_24h_btc_asc\",\"trade_volume_24h_btc_desc\"],\"per_page?\":\"integer\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads derivatives exchanges list with data"
+  },
+  {
+   "key": "GET /derivatives/exchanges/{id}",
+   "searchable": "GET /derivatives/exchanges/{id} Derivatives Exchange Data by ID To query the derivatives exchange's related data (name, open interest, trade volume, ...) based on the exchange's ID id include_tickers",
+   "content": "{\"summary\":\"Derivatives Exchange Data by ID\",\"description\":\"To query the derivatives exchange's related data (name, open interest, trade volume, ...) based on the exchange's ID\",\"api\":{\"method\":\"GET\",\"path\":\"/derivatives/exchanges/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"include_tickers?\":[\"all\",\"unexpired\"]}}}",
+   "hitl": false,
+   "label": "reads derivatives exchange data by ID"
+  },
+  {
+   "key": "GET /derivatives/exchanges/list",
+   "searchable": "GET /derivatives/exchanges/list Derivatives Exchanges List To query all the supported derivatives exchanges with ID and name on CoinGecko",
+   "content": "{\"summary\":\"Derivatives Exchanges List\",\"description\":\"To query all the supported derivatives exchanges with ID and name on CoinGecko\",\"api\":{\"method\":\"GET\",\"path\":\"/derivatives/exchanges/list\"}}",
+   "hitl": false,
+   "label": "reads derivatives exchanges list"
+  },
+  {
+   "key": "GET /entities/list",
+   "searchable": "GET /entities/list Entities List To query all the supported entities on CoinGecko with entity ID, name, symbol, country, and FIGI entity_type per_page page",
+   "content": "{\"summary\":\"Entities List\",\"description\":\"To query all the supported entities on CoinGecko with entity ID, name, symbol, country, and FIGI\",\"api\":{\"method\":\"GET\",\"path\":\"/entities/list\",\"query\":{\"entity_type?\":[\"company\",\"government\"],\"per_page?\":\"integer\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads entities List"
+  },
+  {
+   "key": "GET /{entity}/public_treasury/{coin_id}",
+   "searchable": "GET /{entity}/public_treasury/{coin_id} Crypto Treasury Holdings by Coin ID To query public companies' and governments' cryptocurrency holdings by coin ID entity coin_id per_page page order",
+   "content": "{\"summary\":\"Crypto Treasury Holdings by Coin ID\",\"description\":\"To query public companies' and governments' cryptocurrency holdings by coin ID\",\"api\":{\"method\":\"GET\",\"path\":\"/{entity}/public_treasury/{coin_id}\",\"path_params\":{\"entity\":[\"companies\",\"governments\"],\"coin_id\":\"string\"},\"query\":{\"per_page?\":\"integer\",\"page?\":\"integer\",\"order?\":[\"total_holdings_usd_desc\",\"total_holdings_usd_asc\"]}}}",
+   "hitl": false,
+   "label": "reads crypto treasury holdings by coin ID"
+  },
+  {
+   "key": "GET /public_treasury/{entity_id}",
+   "searchable": "GET /public_treasury/{entity_id} Crypto Treasury Holdings by Entity ID To query public companies' and governments' cryptocurrency holdings by entity ID entity_id holding_amount_change holding_change_percentage",
+   "content": "{\"summary\":\"Crypto Treasury Holdings by Entity ID\",\"description\":\"To query public companies' and governments' cryptocurrency holdings by entity ID\",\"api\":{\"method\":\"GET\",\"path\":\"/public_treasury/{entity_id}\",\"path_params\":{\"entity_id\":\"string\"},\"query\":{\"holding_amount_change?\":\"string\",\"holding_change_percentage?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads crypto treasury holdings by entity ID"
+  },
+  {
+   "key": "GET /public_treasury/{entity_id}/{coin_id}/holding_chart",
+   "searchable": "GET /public_treasury/{entity_id}/{coin_id}/holding_chart Crypto Treasury Holdings Historical Chart Data by ID To query historical cryptocurrency holdings chart of public companies and governments by entity ID and coin ID entity_id coin_id days include_empty_intervals",
+   "content": "{\"summary\":\"Crypto Treasury Holdings Historical Chart Data by ID\",\"description\":\"To query historical cryptocurrency holdings chart of public companies and governments by entity ID and coin ID\",\"api\":{\"method\":\"GET\",\"path\":\"/public_treasury/{entity_id}/{coin_id}/holding_chart\",\"path_params\":{\"entity_id\":\"string\",\"coin_id\":\"string\"},\"query\":{\"days\":\"string\",\"include_empty_intervals?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads crypto treasury holdings historical chart data by ID"
+  },
+  {
+   "key": "GET /public_treasury/{entity_id}/transaction_history",
+   "searchable": "GET /public_treasury/{entity_id}/transaction_history Crypto Treasury Transaction History by Entity ID To query public companies' and governments' cryptocurrency transaction history by entity ID entity_id per_page page order coin_ids",
+   "content": "{\"summary\":\"Crypto Treasury Transaction History by Entity ID\",\"description\":\"To query public companies' and governments' cryptocurrency transaction history by entity ID\",\"api\":{\"method\":\"GET\",\"path\":\"/public_treasury/{entity_id}/transaction_history\",\"path_params\":{\"entity_id\":\"string\"},\"query\":{\"per_page?\":\"integer\",\"page?\":\"integer\",\"order?\":[\"date_desc\",\"date_asc\",\"holding_net_change_desc\",\"holding_net_change_asc\",\"transaction_value_usd_desc\",\"transaction_value_usd_asc\",\"average_cost_desc\",\"average_cost_asc\"],\"coin_ids?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads crypto treasury transaction history by entity ID"
+  },
+  {
+   "key": "GET /nfts/list",
+   "searchable": "GET /nfts/list NFTs List To query all supported NFTs with ID, contract address, name, asset platform ID and symbol on CoinGecko order per_page page",
+   "content": "{\"summary\":\"NFTs List\",\"description\":\"To query all supported NFTs with ID, contract address, name, asset platform ID and symbol on CoinGecko\",\"api\":{\"method\":\"GET\",\"path\":\"/nfts/list\",\"query\":{\"order?\":[\"h24_volume_usd_asc\",\"h24_volume_usd_desc\",\"h24_volume_native_asc\",\"h24_volume_native_desc\",\"floor_price_native_asc\",\"floor_price_native_desc\",\"market_cap_native_asc\",\"market_cap_native_desc\",\"market_cap_usd_asc\",\"market_cap_usd_desc\"],\"per_page?\":\"integer\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads NFTs List"
+  },
+  {
+   "key": "GET /nfts/{id}",
+   "searchable": "GET /nfts/{id} NFTs Collection Data by ID To query all the NFT data (name, floor price, 24hr volume, ...) based on the NFT collection ID id",
+   "content": "{\"summary\":\"NFTs Collection Data by ID\",\"description\":\"To query all the NFT data (name, floor price, 24hr volume, ...) based on the NFT collection ID\",\"api\":{\"method\":\"GET\",\"path\":\"/nfts/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads NFTs collection data by ID"
+  },
+  {
+   "key": "GET /nfts/{asset_platform_id}/contract/{contract_address}",
+   "searchable": "GET /nfts/{asset_platform_id}/contract/{contract_address} NFTs Collection Data by Contract Address To query all the NFT data (name, floor price, 24hr volume, ...) based on the NFT collection contract address and respective asset platform asset_platform_id contract_address",
+   "content": "{\"summary\":\"NFTs Collection Data by Contract Address\",\"description\":\"To query all the NFT data (name, floor price, 24hr volume, ...) based on the NFT collection contract address and respective asset platform\",\"api\":{\"method\":\"GET\",\"path\":\"/nfts/{asset_platform_id}/contract/{contract_address}\",\"path_params\":{\"asset_platform_id\":\"string\",\"contract_address\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads NFTs collection data by contract address"
+  },
+  {
+   "key": "GET /exchange_rates",
+   "searchable": "GET /exchange_rates BTC-to-Currency Exchange Rates To query BTC exchange rates with other currencies",
+   "content": "{\"summary\":\"BTC-to-Currency Exchange Rates\",\"description\":\"To query BTC exchange rates with other currencies\",\"api\":{\"method\":\"GET\",\"path\":\"/exchange_rates\"}}",
+   "hitl": false,
+   "label": "reads BTC-to-Currency exchange rates"
+  },
+  {
+   "key": "GET /search/trending",
+   "searchable": "GET /search/trending Trending Search List To query trending search coins, NFTs and categories on CoinGecko in the last 24 hours",
+   "content": "{\"summary\":\"Trending Search List\",\"description\":\"To query trending search coins, NFTs and categories on CoinGecko in the last 24 hours\",\"api\":{\"method\":\"GET\",\"path\":\"/search/trending\"}}",
+   "hitl": false,
+   "label": "reads trending search list"
+  },
+  {
+   "key": "GET /global",
+   "searchable": "GET /global Crypto Global Market Data To query cryptocurrency global data including active cryptocurrencies, markets, total crypto market cap and etc",
+   "content": "{\"summary\":\"Crypto Global Market Data\",\"description\":\"To query cryptocurrency global data including active cryptocurrencies, markets, total crypto market cap and etc\",\"api\":{\"method\":\"GET\",\"path\":\"/global\"}}",
+   "hitl": false,
+   "label": "reads crypto global market data"
+  },
+  {
+   "key": "GET /global/decentralized_finance_defi",
+   "searchable": "GET /global/decentralized_finance_defi Global DeFi Market Data To query top 100 cryptocurrency global decentralized finance (DeFi) data including DeFi market cap, trading volume",
+   "content": "{\"summary\":\"Global DeFi Market Data\",\"description\":\"To query top 100 cryptocurrency global decentralized finance (DeFi) data including DeFi market cap, trading volume\",\"api\":{\"method\":\"GET\",\"path\":\"/global/decentralized_finance_defi\"}}",
+   "hitl": false,
+   "label": "reads global DeFi market data"
+  },
+  {
+   "key": "GET /onchain/networks/{network}/pools/{address}",
+   "searchable": "GET /onchain/networks/{network}/pools/{address} Specific Pool Data by Pool Address To query the specific pool based on the provided network and pool address network address include include_volume_breakdown include_composition",
+   "content": "{\"summary\":\"Specific Pool Data by Pool Address\",\"description\":\"To query the specific pool based on the provided network and pool address\",\"api\":{\"method\":\"GET\",\"path\":\"/onchain/networks/{network}/pools/{address}\",\"path_params\":{\"network\":\"string\",\"address\":\"string\"},\"query\":{\"include?\":\"string\",\"include_volume_breakdown?\":\"boolean\",\"include_composition?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads specific pool data by pool address"
+  },
+  {
+   "key": "GET /onchain/networks/trending_pools",
+   "searchable": "GET /onchain/networks/trending_pools Trending Pools List To query all the trending pools across all networks on GeckoTerminal include page duration include_gt_community_data",
+   "content": "{\"summary\":\"Trending Pools List\",\"description\":\"To query all the trending pools across all networks on GeckoTerminal\",\"api\":{\"method\":\"GET\",\"path\":\"/onchain/networks/trending_pools\",\"query\":{\"include?\":\"string\",\"page?\":\"integer\",\"duration?\":[\"5m\",\"1h\",\"6h\",\"24h\"],\"include_gt_community_data?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads trending pools list"
+  },
+  {
+   "key": "GET /onchain/networks/{network}/trending_pools",
+   "searchable": "GET /onchain/networks/{network}/trending_pools Trending Pools by Network To query the trending pools based on the provided network network include page duration include_gt_community_data",
+   "content": "{\"summary\":\"Trending Pools by Network\",\"description\":\"To query the trending pools based on the provided network\",\"api\":{\"method\":\"GET\",\"path\":\"/onchain/networks/{network}/trending_pools\",\"path_params\":{\"network\":\"string\"},\"query\":{\"include?\":\"string\",\"page?\":\"integer\",\"duration?\":[\"5m\",\"1h\",\"6h\",\"24h\"],\"include_gt_community_data?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads trending pools by network"
+  },
+  {
+   "key": "GET /onchain/networks/{network}/pools",
+   "searchable": "GET /onchain/networks/{network}/pools Top Pools by Network To query all the top pools based on the provided network network include page sort include_gt_community_data",
+   "content": "{\"summary\":\"Top Pools by Network\",\"description\":\"To query all the top pools based on the provided network\",\"api\":{\"method\":\"GET\",\"path\":\"/onchain/networks/{network}/pools\",\"path_params\":{\"network\":\"string\"},\"query\":{\"include?\":\"string\",\"page?\":\"integer\",\"sort?\":[\"h24_tx_count_desc\",\"h24_volume_usd_desc\"],\"include_gt_community_data?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "tops pools by network"
+  },
+  {
+   "key": "GET /onchain/networks/{network}/dexes/{dex}/pools",
+   "searchable": "GET /onchain/networks/{network}/dexes/{dex}/pools Top Pools by DEX To query all the top pools based on the provided network and decentralized exchange (DEX) network dex include page sort include_gt_community_data",
+   "content": "{\"summary\":\"Top Pools by DEX\",\"description\":\"To query all the top pools based on the provided network and decentralized exchange (DEX)\",\"api\":{\"method\":\"GET\",\"path\":\"/onchain/networks/{network}/dexes/{dex}/pools\",\"path_params\":{\"network\":\"string\",\"dex\":\"string\"},\"query\":{\"include?\":\"string\",\"page?\":\"integer\",\"sort?\":[\"h24_tx_count_desc\",\"h24_volume_usd_desc\"],\"include_gt_community_data?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "tops pools by DEX"
+  },
+  {
+   "key": "GET /onchain/networks/{network}/tokens/{token_address}/pools",
+   "searchable": "GET /onchain/networks/{network}/tokens/{token_address}/pools Top Pools by Token Address To query top pools based on the provided token contract address on a network network token_address include include_inactive_source page sort include_gt_community_data",
+   "content": "{\"summary\":\"Top Pools by Token Address\",\"description\":\"To query top pools based on the provided token contract address on a network\",\"api\":{\"method\":\"GET\",\"path\":\"/onchain/networks/{network}/tokens/{token_address}/pools\",\"path_params\":{\"network\":\"string\",\"token_address\":\"string\"},\"query\":{\"include?\":\"string\",\"include_inactive_source?\":\"boolean\",\"page?\":\"integer\",\"sort?\":[\"h24_volume_usd_liquidity_desc\",\"h24_tx_count_desc\",\"h24_volume_usd_desc\"],\"include_gt_community_data?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "tops pools by token address"
+  },
+  {
+   "key": "GET /onchain/networks/{network}/tokens/{address}",
+   "searchable": "GET /onchain/networks/{network}/tokens/{address} Token Data by Token Address To query specific token data based on the provided token contract address on a network network address include include_composition include_inactive_source",
+   "content": "{\"summary\":\"Token Data by Token Address\",\"description\":\"To query specific token data based on the provided token contract address on a network\",\"api\":{\"method\":\"GET\",\"path\":\"/onchain/networks/{network}/tokens/{address}\",\"path_params\":{\"network\":\"string\",\"address\":\"string\"},\"query\":{\"include?\":[\"top_pools\"],\"include_composition?\":\"boolean\",\"include_inactive_source?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads token data by token address"
+  },
+  {
+   "key": "GET /onchain/networks/{network}/tokens/multi/{addresses}",
+   "searchable": "GET /onchain/networks/{network}/tokens/multi/{addresses} Tokens Data by Token Addresses To query multiple tokens data based on the provided token contract addresses on a network network addresses include include_composition include_inactive_source",
+   "content": "{\"summary\":\"Tokens Data by Token Addresses\",\"description\":\"To query multiple tokens data based on the provided token contract addresses on a network\",\"api\":{\"method\":\"GET\",\"path\":\"/onchain/networks/{network}/tokens/multi/{addresses}\",\"path_params\":{\"network\":\"string\",\"addresses\":\"string\"},\"query\":{\"include?\":[\"top_pools\"],\"include_composition?\":\"boolean\",\"include_inactive_source?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads tokens data by token addresses"
+  },
+  {
+   "key": "GET /onchain/networks/{network}/tokens/{address}/info",
+   "searchable": "GET /onchain/networks/{network}/tokens/{address}/info Token Info by Token Address To query token metadata (name, symbol, CoinGecko ID, image, socials, websites, description, etc.) based on a provided token contract address on a network network address",
+   "content": "{\"summary\":\"Token Info by Token Address\",\"description\":\"To query token metadata (name, symbol, CoinGecko ID, image, socials, websites, description, etc.) based on a provided token contract address on a network\",\"api\":{\"method\":\"GET\",\"path\":\"/onchain/networks/{network}/tokens/{address}/info\",\"path_params\":{\"network\":\"string\",\"address\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads token info by token address"
+  },
+  {
+   "key": "GET /onchain/networks/{network}/pools/{pool_address}/info",
+   "searchable": "GET /onchain/networks/{network}/pools/{pool_address}/info Pool Tokens Info by Pool Address To query pool metadata (base and quote token details, image, socials, websites, description, contract address, etc.) based on a provided pool contract address on a network network pool_address include",
+   "content": "{\"summary\":\"Pool Tokens Info by Pool Address\",\"description\":\"To query pool metadata (base and quote token details, image, socials, websites, description, contract address, etc.) based on a provided pool contract address on a network\",\"api\":{\"method\":\"GET\",\"path\":\"/onchain/networks/{network}/pools/{pool_address}/info\",\"path_params\":{\"network\":\"string\",\"pool_address\":\"string\"},\"query\":{\"include?\":[\"pool\"]}}}",
+   "hitl": false,
+   "label": "reads pool tokens info by pool address"
+  },
+  {
+   "key": "GET /onchain/tokens/info_recently_updated",
+   "searchable": "GET /onchain/tokens/info_recently_updated Most Recently Updated Tokens List To query 100 most recently updated tokens info of a specific network or across all networks on GeckoTerminal include network",
+   "content": "{\"summary\":\"Most Recently Updated Tokens List\",\"description\":\"To query 100 most recently updated tokens info of a specific network or across all networks on GeckoTerminal\",\"api\":{\"method\":\"GET\",\"path\":\"/onchain/tokens/info_recently_updated\",\"query\":{\"include?\":[\"network\"],\"network?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads most recently updated tokens list"
+  },
+  {
+   "key": "GET /onchain/networks/{network}/pools/{pool_address}/ohlcv/{timeframe}",
+   "searchable": "GET /onchain/networks/{network}/pools/{pool_address}/ohlcv/{timeframe} Pool OHLCV Chart by Pool Address To get the OHLCV chart (Open, High, Low, Close, Volume) of a pool based on the provided pool address on a network network pool_address timeframe aggregate before_timestamp limit currency token include_empty_intervals",
+   "content": "{\"summary\":\"Pool OHLCV Chart by Pool Address\",\"description\":\"To get the OHLCV chart (Open, High, Low, Close, Volume) of a pool based on the provided pool address on a network\",\"api\":{\"method\":\"GET\",\"path\":\"/onchain/networks/{network}/pools/{pool_address}/ohlcv/{timeframe}\",\"path_params\":{\"network\":\"string\",\"pool_address\":\"string\",\"timeframe\":[\"day\",\"hour\",\"minute\"]},\"query\":{\"aggregate?\":\"string\",\"before_timestamp?\":\"integer\",\"limit?\":\"integer\",\"currency?\":[\"usd\",\"token\"],\"token?\":\"string\",\"include_empty_intervals?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads pool OHLCV chart by pool address"
+  },
+  {
+   "key": "GET /onchain/networks/{network}/pools/{pool_address}/trades",
+   "searchable": "GET /onchain/networks/{network}/pools/{pool_address}/trades Trades by Pool Address To query the trades based on the provided pool address network pool_address trade_volume_in_usd_greater_than token include_anomalous",
+   "content": "{\"summary\":\"Trades by Pool Address\",\"description\":\"To query the trades based on the provided pool address\",\"api\":{\"method\":\"GET\",\"path\":\"/onchain/networks/{network}/pools/{pool_address}/trades\",\"path_params\":{\"network\":\"string\",\"pool_address\":\"string\"},\"query\":{\"trade_volume_in_usd_greater_than?\":\"number\",\"token?\":\"string\",\"include_anomalous?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads trades by pool address"
+  },
+  {
+   "key": "GET /onchain/networks/new_pools",
+   "searchable": "GET /onchain/networks/new_pools New Pools List To query all the latest pools across all networks on GeckoTerminal include page include_gt_community_data",
+   "content": "{\"summary\":\"New Pools List\",\"description\":\"To query all the latest pools across all networks on GeckoTerminal\",\"api\":{\"method\":\"GET\",\"path\":\"/onchain/networks/new_pools\",\"query\":{\"include?\":\"string\",\"page?\":\"integer\",\"include_gt_community_data?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads new pools list"
+  },
+  {
+   "key": "GET /onchain/networks/{network}/new_pools",
+   "searchable": "GET /onchain/networks/{network}/new_pools New Pools by Network To query all the latest pools based on the provided network network include page include_gt_community_data",
+   "content": "{\"summary\":\"New Pools by Network\",\"description\":\"To query all the latest pools based on the provided network\",\"api\":{\"method\":\"GET\",\"path\":\"/onchain/networks/{network}/new_pools\",\"path_params\":{\"network\":\"string\"},\"query\":{\"include?\":\"string\",\"page?\":\"integer\",\"include_gt_community_data?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads new pools by network"
+  },
+  {
+   "key": "GET /onchain/networks/{network}/pools/multi/{addresses}",
+   "searchable": "GET /onchain/networks/{network}/pools/multi/{addresses} Multiple Pools Data by Pool Addresses To query multiple pools based on the provided network and pool addresses network addresses include include_volume_breakdown include_composition",
+   "content": "{\"summary\":\"Multiple Pools Data by Pool Addresses\",\"description\":\"To query multiple pools based on the provided network and pool addresses\",\"api\":{\"method\":\"GET\",\"path\":\"/onchain/networks/{network}/pools/multi/{addresses}\",\"path_params\":{\"network\":\"string\",\"addresses\":\"string\"},\"query\":{\"include?\":\"string\",\"include_volume_breakdown?\":\"boolean\",\"include_composition?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads multiple pools data by pool addresses"
+  },
+  {
+   "key": "GET /onchain/search/pools",
+   "searchable": "GET /onchain/search/pools Search Pools & Tokens To search for pools across all networks by pool address, token name, token symbol, or token contract address query network include page",
+   "content": "{\"summary\":\"Search Pools & Tokens\",\"description\":\"To search for pools across all networks by pool address, token name, token symbol, or token contract address\",\"api\":{\"method\":\"GET\",\"path\":\"/onchain/search/pools\",\"query\":{\"query?\":\"string\",\"network?\":\"string\",\"include?\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "searches pools & tokens"
+  },
+  {
+   "key": "GET /onchain/simple/networks/{network}/token_price/{addresses}",
+   "searchable": "GET /onchain/simple/networks/{network}/token_price/{addresses} Token Price by Token Addresses To get token price based on the provided token contract address on a network network addresses include_market_cap mcap_fdv_fallback include_24hr_vol include_24hr_price_change include_total_reserve_in_usd include_inactive_source",
+   "content": "{\"summary\":\"Token Price by Token Addresses\",\"description\":\"To get token price based on the provided token contract address on a network\",\"api\":{\"method\":\"GET\",\"path\":\"/onchain/simple/networks/{network}/token_price/{addresses}\",\"path_params\":{\"network\":\"string\",\"addresses\":\"string\"},\"query\":{\"include_market_cap?\":\"boolean\",\"mcap_fdv_fallback?\":\"boolean\",\"include_24hr_vol?\":\"boolean\",\"include_24hr_price_change?\":\"boolean\",\"include_total_reserve_in_usd?\":\"boolean\",\"include_inactive_source?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads token price by token addresses"
+  },
+  {
+   "key": "GET /onchain/networks",
+   "searchable": "GET /onchain/networks Networks List To retrieve a list of all supported networks on GeckoTerminal page",
+   "content": "{\"summary\":\"Networks List\",\"description\":\"To retrieve a list of all supported networks on GeckoTerminal\",\"api\":{\"method\":\"GET\",\"path\":\"/onchain/networks\",\"query\":{\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads networks List"
+  },
+  {
+   "key": "GET /onchain/networks/{network}/dexes",
+   "searchable": "GET /onchain/networks/{network}/dexes DEXs List by Network To query all the supported decentralized exchanges (DEXs) based on the provided network on GeckoTerminal network page",
+   "content": "{\"summary\":\"DEXs List by Network\",\"description\":\"To query all the supported decentralized exchanges (DEXs) based on the provided network on GeckoTerminal\",\"api\":{\"method\":\"GET\",\"path\":\"/onchain/networks/{network}/dexes\",\"path_params\":{\"network\":\"string\"},\"query\":{\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads DEXs list by network"
+  }
+ ]
+}

@@ -1,0 +1,396 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.jotform.com",
+  "version": "v1"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.jotform.com"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "APIKEY"
+ },
+ "documents": [
+  {
+   "key": "GET /user",
+   "searchable": "GET /user Get user information Get user account details for this Jotform user. Including user account type, avatar URL, name, email, website URL. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+   "content": "{\"summary\":\"Get user information\",\"description\":\"Get user account details for this Jotform user. Including user account type, avatar URL, name, email, website URL. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/user\"}}",
+   "hitl": false,
+   "label": "gets user information"
+  },
+  {
+   "key": "GET /user/forms",
+   "searchable": "GET /user/forms List the user's forms Get a list of forms for this account. Includes basic details such as title of the form, when it was created, number of new and total submissions. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. offset limit filter orderby",
+   "content": "{\"summary\":\"List the user's forms\",\"description\":\"Get a list of forms for this account. Includes basic details such as title of the form, when it was created, number of new and total submissions. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/user/forms\",\"query\":{\"offset?\":\"integer\",\"limit?\":\"integer\",\"filter?\":\"string\",\"orderby?\":[\"id\",\"username\",\"title\",\"status\",\"created_at\",\"updated_at\",\"new\",\"count\",\"slug\"]}}}",
+   "hitl": false,
+   "label": "lists the user's forms"
+  },
+  {
+   "key": "PUT /user/forms",
+   "searchable": "PUT /user/forms Create new forms for the user (JSON) Create new forms with questions, properties and email settings. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\"questions\":[{\"type\":\"control_head\",\"text\":\"Form Title\",\"order\":\"1\",\"name\":\"Header\"}],\"properties\":{\"title\":\"New Form\",\"height\":\"600\"}}",
+   "content": "{\"summary\":\"Create new forms for the user (JSON)\",\"description\":\"Create new forms with questions, properties and email settings. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\\\"questions\\\":[{\\\"type\\\":\\\"control_head\\\",\\\"text\\\":\\\"Form Title\\\",\\\"order\\\":\\\"1\\\",\\\"name\\\":\\\"Header\\\"}],\\\"properties\\\":{\\\"title\\\":\\\"New Form\\\",\\\"height\\\":\\\"600\\\"}}\",\"api\":{\"method\":\"PUT\",\"path\":\"/user/forms\",\"body\":{}}}",
+   "hitl": true,
+   "label": "creates new forms for the user (JSON)"
+  },
+  {
+   "key": "POST /user/forms",
+   "searchable": "POST /user/forms Create a new form for the user (form-encoded) Create new forms with questions, properties and email settings. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own. questions[1][type] questions[1][text] questions[1][order] questions[1][name] properties[title] questions[2][type] questions[2][text] questions[2][order] questions[2][name] properties[height] emails[1][type] emails[1][from] emails[1][to] emails[1][subject] emails[1][html] emails[1][body]",
+   "content": "{\"summary\":\"Create a new form for the user (form-encoded)\",\"description\":\"Create new forms with questions, properties and email settings. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own.\",\"api\":{\"method\":\"POST\",\"path\":\"/user/forms\",\"body\":{\"questions[1][type]\":\"string\",\"questions[1][text]\":\"string\",\"questions[1][order]\":\"string\",\"questions[1][name]\":\"string\",\"properties[title]\":\"string\",\"questions[2][type]?\":\"string\",\"questions[2][text]?\":\"string\",\"questions[2][order]?\":\"string\",\"questions[2][name]?\":\"string\",\"properties[height]?\":\"string\",\"emails[1][type]?\":\"string\",\"emails[1][from]?\":\"string\",\"emails[1][to]?\":\"string\",\"emails[1][subject]?\":\"string\",\"emails[1][html]?\":\"string\",\"emails[1][body]?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a new form for the user (form-encoded)"
+  },
+  {
+   "key": "GET /user/submissions",
+   "searchable": "GET /user/submissions List the user's submissions Get a list of all submissions for all forms on this account. The answers array has the submission data. Created_at is the date of the submission. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. offset limit filter orderby",
+   "content": "{\"summary\":\"List the user's submissions\",\"description\":\"Get a list of all submissions for all forms on this account. The answers array has the submission data. Created_at is the date of the submission. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/user/submissions\",\"query\":{\"offset?\":\"integer\",\"limit?\":\"integer\",\"filter?\":\"string\",\"orderby?\":[\"id\",\"form_id\",\"IP\",\"created_at\",\"status\",\"new\",\"flag\",\"updated_at\"]}}}",
+   "hitl": false,
+   "label": "lists the user's submissions"
+  },
+  {
+   "key": "GET /user/folders",
+   "searchable": "GET /user/folders List the user's folders Get a list of form folders for this account. Returns name of the folder and owner of the folder for shared folders. (IMPORTANT: This endpoint is deprecated. Refer to the 'label' endpoints section for the updated endpoints.) The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+   "content": "{\"summary\":\"List the user's folders\",\"description\":\"Get a list of form folders for this account. Returns name of the folder and owner of the folder for shared folders. (IMPORTANT: This endpoint is deprecated. Refer to the 'label' endpoints section for the updated endpoints.) The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/user/folders\"}}",
+   "hitl": false,
+   "label": "lists the user's folders"
+  },
+  {
+   "key": "GET /user/history",
+   "searchable": "GET /user/history Get the user's activity history User activity log about things like forms created/modified/deleted, account logins and other operations. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. action date sortBy startDate endDate",
+   "content": "{\"summary\":\"Get the user's activity history\",\"description\":\"User activity log about things like forms created/modified/deleted, account logins and other operations. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/user/history\",\"query\":{\"action?\":[\"all\",\"userCreation\",\"userLogin\",\"formCreation\",\"formUpdate\",\"formDelete\",\"formPurge\"],\"date?\":[\"lastWeek\",\"lastMonth\",\"last3Months\",\"last6Months\",\"lastYear\",\"all\"],\"sortBy?\":[\"ASC\",\"DESC\"],\"startDate?\":\"string\",\"endDate?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the user's activity history"
+  },
+  {
+   "key": "GET /user/settings",
+   "searchable": "GET /user/settings Get user settings Get user's time zone and language. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+   "content": "{\"summary\":\"Get user settings\",\"description\":\"Get user's time zone and language. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/user/settings\"}}",
+   "hitl": false,
+   "label": "gets user settings"
+  },
+  {
+   "key": "POST /user/settings",
+   "searchable": "POST /user/settings Update user settings Update user's settings like time zone and language. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. name email website time_zone company securityQuestion securityAnswer industry",
+   "content": "{\"summary\":\"Update user settings\",\"description\":\"Update user's settings like time zone and language. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"POST\",\"path\":\"/user/settings\",\"body\":{\"name?\":\"string\",\"email?\":\"string\",\"website?\":\"string\",\"time_zone?\":\"string\",\"company?\":\"string\",\"securityQuestion?\":\"string\",\"securityAnswer?\":\"string\",\"industry?\":[\"Education\",\"Web Design\",\"Religious\",\"Non-Profit\",\"Event Organizer\",\"Marketing\",\"Web Development\",\"Consultancy\",\"Photography\",\"Social Media\",\"Small Business\",\"Sports\",\"Real Estate\",\"Human Resources\",\"Other\"]}}}",
+   "hitl": true,
+   "label": "updates user settings"
+  },
+  {
+   "key": "GET /user/subusers",
+   "searchable": "GET /user/subusers List sub-user accounts Get a list of sub users for this accounts and list of forms and form folders with access privileges. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+   "content": "{\"summary\":\"List sub-user accounts\",\"description\":\"Get a list of sub users for this accounts and list of forms and form folders with access privileges. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/user/subusers\"}}",
+   "hitl": false,
+   "label": "lists sub-user accounts"
+  },
+  {
+   "key": "GET /user/usage",
+   "searchable": "GET /user/usage Get monthly user usage Get number of form submissions received this month. Also, get number of SSL form submissions, payment form submissions and upload space used by user. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+   "content": "{\"summary\":\"Get monthly user usage\",\"description\":\"Get number of form submissions received this month. Also, get number of SSL form submissions, payment form submissions and upload space used by user. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/user/usage\"}}",
+   "hitl": false,
+   "label": "gets monthly user usage"
+  },
+  {
+   "key": "GET /user/reports",
+   "searchable": "GET /user/reports List the user's reports List of URLS for reports in this account. Includes reports for all of the forms. ie. Excel, CSV, printable charts, embeddable HTML tables. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+   "content": "{\"summary\":\"List the user's reports\",\"description\":\"List of URLS for reports in this account. Includes reports for all of the forms. ie. Excel, CSV, printable charts, embeddable HTML tables. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/user/reports\"}}",
+   "hitl": false,
+   "label": "lists the user's reports"
+  },
+  {
+   "key": "GET /form/{id}",
+   "searchable": "GET /form/{id} Get form details Get basic information about a form. Use /form/{id}/questions to get the list of questions. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id",
+   "content": "{\"summary\":\"Get form details\",\"description\":\"Get basic information about a form. Use /form/{id}/questions to get the list of questions. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/form/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets form details"
+  },
+  {
+   "key": "DELETE /form/{id}",
+   "searchable": "DELETE /form/{id} Delete a form Delete an existing form. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id",
+   "content": "{\"summary\":\"Delete a form\",\"description\":\"Delete an existing form. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/form/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a form"
+  },
+  {
+   "key": "GET /form/{id}/files",
+   "searchable": "GET /form/{id}/files List form uploads List of files uploaded on a form. Here is how you can access a particular file: https://www.jotform.com/uploads/{username}/{form-id}/{submission-id}/{file-name}. Size and file type is also included. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id",
+   "content": "{\"summary\":\"List form uploads\",\"description\":\"List of files uploaded on a form. Here is how you can access a particular file: https://www.jotform.com/uploads/{username}/{form-id}/{submission-id}/{file-name}. Size and file type is also included. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/form/{id}/files\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists form uploads"
+  },
+  {
+   "key": "GET /form/{id}/questions",
+   "searchable": "GET /form/{id}/questions List form questions Get a list of all questions on a form. Type describes question field type. Order is the question order in the form. Text field is the question label. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id",
+   "content": "{\"summary\":\"List form questions\",\"description\":\"Get a list of all questions on a form. Type describes question field type. Order is the question order in the form. Text field is the question label. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/form/{id}/questions\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists form questions"
+  },
+  {
+   "key": "PUT /form/{id}/questions",
+   "searchable": "PUT /form/{id}/questions Add new questions to a form Add new questions to specified form. Form questions might have various properties. Examples: Is it required? Are there any validations such as 'numeric only'? The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\"questions\":{\"1\":{\"type\":\"control_head\",\"text\":\"Text 1\",\"order\":\"1\",\"name\":\"Header1\"}}} id",
+   "content": "{\"summary\":\"Add new questions to a form\",\"description\":\"Add new questions to specified form. Form questions might have various properties. Examples: Is it required? Are there any validations such as 'numeric only'? The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\\\"questions\\\":{\\\"1\\\":{\\\"type\\\":\\\"control_head\\\",\\\"text\\\":\\\"Text 1\\\",\\\"order\\\":\\\"1\\\",\\\"name\\\":\\\"Header1\\\"}}}\",\"api\":{\"method\":\"PUT\",\"path\":\"/form/{id}/questions\",\"path_params\":{\"id\":\"string\"},\"body\":{}}}",
+   "hitl": true,
+   "label": "adds new questions to a form"
+  },
+  {
+   "key": "POST /form/{id}/questions",
+   "searchable": "POST /form/{id}/questions Add a new question to a form Add new question to specified form. Form questions might have various properties. Examples: Is it required? Are there any validations such as 'numeric only'? The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own. id question[type] question[text] question[order] question[name]",
+   "content": "{\"summary\":\"Add a new question to a form\",\"description\":\"Add new question to specified form. Form questions might have various properties. Examples: Is it required? Are there any validations such as 'numeric only'? The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own.\",\"api\":{\"method\":\"POST\",\"path\":\"/form/{id}/questions\",\"path_params\":{\"id\":\"string\"},\"body\":{\"question[type]\":\"string\",\"question[text]?\":\"string\",\"question[order]?\":\"string\",\"question[name]?\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds a new question to a form"
+  },
+  {
+   "key": "GET /form/{id}/properties",
+   "searchable": "GET /form/{id}/properties Get form properties Get a list of all properties on a form. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id",
+   "content": "{\"summary\":\"Get form properties\",\"description\":\"Get a list of all properties on a form. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/form/{id}/properties\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets form properties"
+  },
+  {
+   "key": "PUT /form/{id}/properties",
+   "searchable": "PUT /form/{id}/properties Edit properties of a form (JSON) Edit a form property or add a new one. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\"properties\":{\"activeRedirect\":\"default\",\"formWidth\":\"650\",\"labelWidth\":\"150\"}} id",
+   "content": "{\"summary\":\"Edit properties of a form (JSON)\",\"description\":\"Edit a form property or add a new one. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\\\"properties\\\":{\\\"activeRedirect\\\":\\\"default\\\",\\\"formWidth\\\":\\\"650\\\",\\\"labelWidth\\\":\\\"150\\\"}}\",\"api\":{\"method\":\"PUT\",\"path\":\"/form/{id}/properties\",\"path_params\":{\"id\":\"string\"},\"body\":{}}}",
+   "hitl": true,
+   "label": "edits properties of a form (JSON)"
+  },
+  {
+   "key": "POST /form/{id}/properties",
+   "searchable": "POST /form/{id}/properties Edit properties of a form (form-encoded) Edit a form property or add a new one. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own. id properties[thankurl] properties[activeRedirect] properties[formWidth] properties[labelWidth]",
+   "content": "{\"summary\":\"Edit properties of a form (form-encoded)\",\"description\":\"Edit a form property or add a new one. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own.\",\"api\":{\"method\":\"POST\",\"path\":\"/form/{id}/properties\",\"path_params\":{\"id\":\"string\"},\"body\":{\"properties[thankurl]?\":\"string\",\"properties[activeRedirect]?\":[\"default\",\"thanktext\",\"thankurl\"],\"properties[formWidth]?\":\"string\",\"properties[labelWidth]?\":\"string\"}}}",
+   "hitl": true,
+   "label": "edits properties of a form (form-encoded)"
+  },
+  {
+   "key": "GET /form/{id}/properties/{key}",
+   "searchable": "GET /form/{id}/properties/{key} Get a form property Get a specific property of the form. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id key",
+   "content": "{\"summary\":\"Get a form property\",\"description\":\"Get a specific property of the form. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/form/{id}/properties/{key}\",\"path_params\":{\"id\":\"string\",\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a form property"
+  },
+  {
+   "key": "GET /form/{id}/reports",
+   "searchable": "GET /form/{id}/reports List form reports Get all the reports of a specific form. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id",
+   "content": "{\"summary\":\"List form reports\",\"description\":\"Get all the reports of a specific form. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/form/{id}/reports\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists form reports"
+  },
+  {
+   "key": "POST /form/{id}/reports",
+   "searchable": "POST /form/{id}/reports Create a report Create new report of a form with intended fields, type and title. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id title list_type fields",
+   "content": "{\"summary\":\"Create a report\",\"description\":\"Create new report of a form with intended fields, type and title. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"POST\",\"path\":\"/form/{id}/reports\",\"path_params\":{\"id\":\"string\"},\"body\":{\"title\":\"string\",\"list_type\":[\"csv\",\"excel\",\"grid\",\"table\",\"rss\"],\"fields?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a report"
+  },
+  {
+   "key": "GET /form/{id}/submissions",
+   "searchable": "GET /form/{id}/submissions List form submissions List of form responses. answers array has the submitted data. Created_at is the date of the submission. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id offset limit filter orderby",
+   "content": "{\"summary\":\"List form submissions\",\"description\":\"List of form responses. answers array has the submitted data. Created_at is the date of the submission. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/form/{id}/submissions\",\"path_params\":{\"id\":\"string\"},\"query\":{\"offset?\":\"integer\",\"limit?\":\"integer\",\"filter?\":\"string\",\"orderby?\":[\"id\",\"username\",\"title\",\"status\",\"created_at\",\"updated_at\",\"new\",\"count\",\"slug\"]}}}",
+   "hitl": false,
+   "label": "lists form submissions"
+  },
+  {
+   "key": "PUT /form/{id}/submissions",
+   "searchable": "PUT /form/{id}/submissions Add submissions to the form Submit data to this form using the API. You should get a list of question IDs from form/{id}/questions and send the submission data with qid. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: [{\"1\":{\"text\":\"answer of Question 1\"},\"2\":{\"text\":\"answer of Question 2\"}}] id",
+   "content": "{\"summary\":\"Add submissions to the form\",\"description\":\"Submit data to this form using the API. You should get a list of question IDs from form/{id}/questions and send the submission data with qid. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: [{\\\"1\\\":{\\\"text\\\":\\\"answer of Question 1\\\"},\\\"2\\\":{\\\"text\\\":\\\"answer of Question 2\\\"}}]\",\"api\":{\"method\":\"PUT\",\"path\":\"/form/{id}/submissions\",\"path_params\":{\"id\":\"string\"},\"body\":[{}]}}",
+   "hitl": true,
+   "label": "adds submissions to the form"
+  },
+  {
+   "key": "POST /form/{id}/submissions",
+   "searchable": "POST /form/{id}/submissions Add a submission to the form Submit data to this form using the API. You should get a list of question IDs from form/{id}/questions and send the submission data with qid. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own. id submission[1] submission[2][first] submission[2][last] submission[3]",
+   "content": "{\"summary\":\"Add a submission to the form\",\"description\":\"Submit data to this form using the API. You should get a list of question IDs from form/{id}/questions and send the submission data with qid. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own.\",\"api\":{\"method\":\"POST\",\"path\":\"/form/{id}/submissions\",\"path_params\":{\"id\":\"string\"},\"body\":{\"submission[1]\":\"string\",\"submission[2][first]?\":\"string\",\"submission[2][last]?\":\"string\",\"submission[3]?\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds a submission to the form"
+  },
+  {
+   "key": "GET /form/{id}/question/{qid}",
+   "searchable": "GET /form/{id}/question/{qid} Get details about a question Form questions might have various properties. Examples: Is it required? Are there any validations such as 'numeric only'? The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id qid",
+   "content": "{\"summary\":\"Get details about a question\",\"description\":\"Form questions might have various properties. Examples: Is it required? Are there any validations such as 'numeric only'? The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/form/{id}/question/{qid}\",\"path_params\":{\"id\":\"string\",\"qid\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets details about a question"
+  },
+  {
+   "key": "POST /form/{id}/question/{qid}",
+   "searchable": "POST /form/{id}/question/{qid} Edit the properties of a single question Edit a question property or add a new one. Form questions might have various properties. Examples: Is it required? Are there any validations such as 'numeric only'? The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own. id qid question[text] question[order] question[name]",
+   "content": "{\"summary\":\"Edit the properties of a single question\",\"description\":\"Edit a question property or add a new one. Form questions might have various properties. Examples: Is it required? Are there any validations such as 'numeric only'? The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own.\",\"api\":{\"method\":\"POST\",\"path\":\"/form/{id}/question/{qid}\",\"path_params\":{\"id\":\"string\",\"qid\":\"string\"},\"body\":{\"question[text]?\":\"string\",\"question[order]?\":\"string\",\"question[name]?\":\"string\"}}}",
+   "hitl": true,
+   "label": "edits the properties of a single question"
+  },
+  {
+   "key": "DELETE /form/{id}/question/{qid}",
+   "searchable": "DELETE /form/{id}/question/{qid} Delete a form question Delete a single form question. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id qid",
+   "content": "{\"summary\":\"Delete a form question\",\"description\":\"Delete a single form question. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/form/{id}/question/{qid}\",\"path_params\":{\"id\":\"string\",\"qid\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a form question"
+  },
+  {
+   "key": "GET /report/{id}",
+   "searchable": "GET /report/{id} Get report details Get more information about a data report. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id",
+   "content": "{\"summary\":\"Get report details\",\"description\":\"Get more information about a data report. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/report/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets report details"
+  },
+  {
+   "key": "DELETE /report/{id}",
+   "searchable": "DELETE /report/{id} Delete a report Delete an existing report. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id",
+   "content": "{\"summary\":\"Delete a report\",\"description\":\"Delete an existing report. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/report/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a report"
+  },
+  {
+   "key": "GET /submission/{id}",
+   "searchable": "GET /submission/{id} Get submission data Similar to /form/{form-id}/submissions. But only get a single submission. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id",
+   "content": "{\"summary\":\"Get submission data\",\"description\":\"Similar to /form/{form-id}/submissions. But only get a single submission. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/submission/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets submission data"
+  },
+  {
+   "key": "POST /submission/{id}",
+   "searchable": "POST /submission/{id} Edit submission data Edit a single submission. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own. id submission[1][first] submission[new] submission[flag]",
+   "content": "{\"summary\":\"Edit submission data\",\"description\":\"Edit a single submission. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own.\",\"api\":{\"method\":\"POST\",\"path\":\"/submission/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"submission[1][first]?\":\"string\",\"submission[new]?\":\"string\",\"submission[flag]?\":\"string\"}}}",
+   "hitl": true,
+   "label": "edits submission data"
+  },
+  {
+   "key": "DELETE /submission/{id}",
+   "searchable": "DELETE /submission/{id} Delete submission data Delete a single submission. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id",
+   "content": "{\"summary\":\"Delete submission data\",\"description\":\"Delete a single submission. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/submission/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes submission data"
+  },
+  {
+   "key": "GET /form/{id}/webhooks",
+   "searchable": "GET /form/{id}/webhooks List webhooks for a form Webhooks can be used to send form submission data as an instant notification. Returns list of webhooks for this form. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id",
+   "content": "{\"summary\":\"List webhooks for a form\",\"description\":\"Webhooks can be used to send form submission data as an instant notification. Returns list of webhooks for this form. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/form/{id}/webhooks\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists webhooks for a form"
+  },
+  {
+   "key": "POST /form/{id}/webhooks",
+   "searchable": "POST /form/{id}/webhooks Add a new webhook Webhooks can be used to send form submission data as an instant notification. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id webhookURL",
+   "content": "{\"summary\":\"Add a new webhook\",\"description\":\"Webhooks can be used to send form submission data as an instant notification. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"POST\",\"path\":\"/form/{id}/webhooks\",\"path_params\":{\"id\":\"string\"},\"body\":{\"webhookURL\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds a new webhook"
+  },
+  {
+   "key": "DELETE /form/{id}/webhooks/{whid}",
+   "searchable": "DELETE /form/{id}/webhooks/{whid} Delete a webhook of a form Delete a webhook of a specific form The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id whid",
+   "content": "{\"summary\":\"Delete a webhook of a form\",\"description\":\"Delete a webhook of a specific form The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/form/{id}/webhooks/{whid}\",\"path_params\":{\"id\":\"string\",\"whid\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a webhook of a form"
+  },
+  {
+   "key": "GET /folder/{id}",
+   "searchable": "GET /folder/{id} Get folder details Get a list of forms in a folder, and other details about the form such as folder color. (IMPORTANT: This endpoint is deprecated. Refer to the 'label' endpoints section for the updated endpoints.) The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id",
+   "content": "{\"summary\":\"Get folder details\",\"description\":\"Get a list of forms in a folder, and other details about the form such as folder color. (IMPORTANT: This endpoint is deprecated. Refer to the 'label' endpoints section for the updated endpoints.) The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/folder/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets folder details"
+  },
+  {
+   "key": "PUT /folder/{id}",
+   "searchable": "PUT /folder/{id} Update a folder Update a folder with specified parameters. Also you can add forms to the folder. (IMPORTANT: This endpoint is deprecated. Refer to the 'label' endpoints section for the updated endpoints.) The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\"name\": \"someFolderName\", \"color\": \"#FFFFFF\", \"forms\": [\"someFormID\", \"anotherFormID\"]} id",
+   "content": "{\"summary\":\"Update a folder\",\"description\":\"Update a folder with specified parameters. Also you can add forms to the folder. (IMPORTANT: This endpoint is deprecated. Refer to the 'label' endpoints section for the updated endpoints.) The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\\\"name\\\": \\\"someFolderName\\\", \\\"color\\\": \\\"#FFFFFF\\\", \\\"forms\\\": [\\\"someFormID\\\", \\\"anotherFormID\\\"]}\",\"api\":{\"method\":\"PUT\",\"path\":\"/folder/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{}}}",
+   "hitl": true,
+   "label": "updates a folder"
+  },
+  {
+   "key": "DELETE /folder/{id}",
+   "searchable": "DELETE /folder/{id} Delete a folder Delete a folder and its subfolders. (IMPORTANT: This endpoint is deprecated. Refer to the 'label' endpoints section for the updated endpoints.) The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id",
+   "content": "{\"summary\":\"Delete a folder\",\"description\":\"Delete a folder and its subfolders. (IMPORTANT: This endpoint is deprecated. Refer to the 'label' endpoints section for the updated endpoints.) The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/folder/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a folder"
+  },
+  {
+   "key": "POST /folder",
+   "searchable": "POST /folder Create a folder Create a folder with specified parameters. (IMPORTANT: This endpoint is deprecated. Refer to the 'label' endpoints section for the updated endpoints.) The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. name parent color",
+   "content": "{\"summary\":\"Create a folder\",\"description\":\"Create a folder with specified parameters. (IMPORTANT: This endpoint is deprecated. Refer to the 'label' endpoints section for the updated endpoints.) The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"POST\",\"path\":\"/folder\",\"body\":{\"name\":\"string\",\"parent?\":\"string\",\"color?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a folder"
+  },
+  {
+   "key": "GET /user/labels",
+   "searchable": "GET /user/labels List the user's labels Get all labels in a user’s account, with optional support for including related resources via parameter. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. addResources",
+   "content": "{\"summary\":\"List the user's labels\",\"description\":\"Get all labels in a user’s account, with optional support for including related resources via parameter. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/user/labels\",\"query\":{\"addResources?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the user's labels"
+  },
+  {
+   "key": "POST /form/{id}/clone",
+   "searchable": "POST /form/{id}/clone Clone a form Clone a single form. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id",
+   "content": "{\"summary\":\"Clone a form\",\"description\":\"Clone a single form. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"POST\",\"path\":\"/form/{id}/clone\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "clones a form"
+  },
+  {
+   "key": "PUT /form",
+   "searchable": "PUT /form Create new forms (JSON) Create new forms with questions, properties and email settings. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\"questions\":[{\"type\":\"control_head\",\"text\":\"Form Title\",\"order\":\"1\",\"name\":\"Header\"}],\"properties\":{\"title\":\"New Form\",\"height\":\"600\"}}",
+   "content": "{\"summary\":\"Create new forms (JSON)\",\"description\":\"Create new forms with questions, properties and email settings. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\\\"questions\\\":[{\\\"type\\\":\\\"control_head\\\",\\\"text\\\":\\\"Form Title\\\",\\\"order\\\":\\\"1\\\",\\\"name\\\":\\\"Header\\\"}],\\\"properties\\\":{\\\"title\\\":\\\"New Form\\\",\\\"height\\\":\\\"600\\\"}}\",\"api\":{\"method\":\"PUT\",\"path\":\"/form\",\"body\":{}}}",
+   "hitl": true,
+   "label": "creates new forms (JSON)"
+  },
+  {
+   "key": "POST /form",
+   "searchable": "POST /form Create a new form (form-encoded) Create new forms with questions, properties and email settings. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own. questions[1][type] questions[1][text] questions[1][order] questions[1][name] properties[title] questions[2][type] questions[2][text] questions[2][order] questions[2][name] properties[height] emails[1][type] emails[1][from] emails[1][to] emails[1][subject] emails[1][html] emails[1][body]",
+   "content": "{\"summary\":\"Create a new form (form-encoded)\",\"description\":\"Create new forms with questions, properties and email settings. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own.\",\"api\":{\"method\":\"POST\",\"path\":\"/form\",\"body\":{\"questions[1][type]\":\"string\",\"questions[1][text]\":\"string\",\"questions[1][order]\":\"string\",\"questions[1][name]\":\"string\",\"properties[title]\":\"string\",\"questions[2][type]?\":\"string\",\"questions[2][text]?\":\"string\",\"questions[2][order]?\":\"string\",\"questions[2][name]?\":\"string\",\"properties[height]?\":\"string\",\"emails[1][type]?\":\"string\",\"emails[1][from]?\":\"string\",\"emails[1][to]?\":\"string\",\"emails[1][subject]?\":\"string\",\"emails[1][html]?\":\"string\",\"emails[1][body]?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a new form (form-encoded)"
+  },
+  {
+   "key": "GET /label/{id}",
+   "searchable": "GET /label/{id} Get label details Get the details of a label, including its name and color. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id",
+   "content": "{\"summary\":\"Get label details\",\"description\":\"Get the details of a label, including its name and color. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/label/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets label details"
+  },
+  {
+   "key": "PUT /label/{id}",
+   "searchable": "PUT /label/{id} Update a label Update an existing label with specified parameters, such as name and color The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\"name\": \"Workplace Operations\", \"color\": \"#23FFDD\"} id name color",
+   "content": "{\"summary\":\"Update a label\",\"description\":\"Update an existing label with specified parameters, such as name and color The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\\\"name\\\": \\\"Workplace Operations\\\", \\\"color\\\": \\\"#23FFDD\\\"}\",\"api\":{\"method\":\"PUT\",\"path\":\"/label/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"name?\":\"string\",\"color?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a label"
+  },
+  {
+   "key": "DELETE /label/{id}",
+   "searchable": "DELETE /label/{id} Delete a label Delete a label along with all its sublabels. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. id",
+   "content": "{\"summary\":\"Delete a label\",\"description\":\"Delete a label along with all its sublabels. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/label/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a label"
+  },
+  {
+   "key": "GET /label/{id}/resources",
+   "searchable": "GET /label/{id}/resources List label resources Get a list of assets in a label and their associated information. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. The vendor's example call adds the query string offset=0&limit=30&orderby=created_at&status=active; these are not in the parameter table. id",
+   "content": "{\"summary\":\"List label resources\",\"description\":\"Get a list of assets in a label and their associated information. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. The vendor's example call adds the query string offset=0&limit=30&orderby=created_at&status=active; these are not in the parameter table.\",\"api\":{\"method\":\"GET\",\"path\":\"/label/{id}/resources\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists label resources"
+  },
+  {
+   "key": "POST /label",
+   "searchable": "POST /label Create a label Create a label by defining attributes such as name and color. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. name color parent",
+   "content": "{\"summary\":\"Create a label\",\"description\":\"Create a label by defining attributes such as name and color. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"POST\",\"path\":\"/label\",\"body\":{\"name\":\"string\",\"color?\":\"string\",\"parent?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a label"
+  },
+  {
+   "key": "PUT /label/{id}/add-resources",
+   "searchable": "PUT /label/{id}/add-resources Add resources to a label Add the specified assets, identified by their IDs and types, into a label. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\"resources\":[{\"id\":\"251464995493876\",\"type\":\"form\"},{\"id\":\"251453701279861\",\"type\":\"workflow\"},{\"id\":\"251453319010041\",\"type\":\"sheet\"},{\"id\":\"251453041327852\",\"type\":\"portal\"}]} id",
+   "content": "{\"summary\":\"Add resources to a label\",\"description\":\"Add the specified assets, identified by their IDs and types, into a label. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\\\"resources\\\":[{\\\"id\\\":\\\"251464995493876\\\",\\\"type\\\":\\\"form\\\"},{\\\"id\\\":\\\"251453701279861\\\",\\\"type\\\":\\\"workflow\\\"},{\\\"id\\\":\\\"251453319010041\\\",\\\"type\\\":\\\"sheet\\\"},{\\\"id\\\":\\\"251453041327852\\\",\\\"type\\\":\\\"portal\\\"}]}\",\"api\":{\"method\":\"PUT\",\"path\":\"/label/{id}/add-resources\",\"path_params\":{\"id\":\"string\"},\"body\":{}}}",
+   "hitl": true,
+   "label": "adds resources to a label"
+  },
+  {
+   "key": "PUT /label/{id}/remove-resources",
+   "searchable": "PUT /label/{id}/remove-resources Remove resources from a label Remove the specified assets, identified by their IDs and types, from a label. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\"resources\":[{\"id\":\"251464995493876\",\"type\":\"form\"},{\"id\":\"251453701279861\",\"type\":\"workflow\"},{\"id\":\"251453319010041\",\"type\":\"sheet\"},{\"id\":\"251453041327852\",\"type\":\"portal\"}]} id",
+   "content": "{\"summary\":\"Remove resources from a label\",\"description\":\"Remove the specified assets, identified by their IDs and types, from a label. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\\\"resources\\\":[{\\\"id\\\":\\\"251464995493876\\\",\\\"type\\\":\\\"form\\\"},{\\\"id\\\":\\\"251453701279861\\\",\\\"type\\\":\\\"workflow\\\"},{\\\"id\\\":\\\"251453319010041\\\",\\\"type\\\":\\\"sheet\\\"},{\\\"id\\\":\\\"251453041327852\\\",\\\"type\\\":\\\"portal\\\"}]}\",\"api\":{\"method\":\"PUT\",\"path\":\"/label/{id}/remove-resources\",\"path_params\":{\"id\":\"string\"},\"body\":{}}}",
+   "hitl": true,
+   "label": "removes resources from a label"
+  },
+  {
+   "key": "GET /system/plan/{planName}",
+   "searchable": "GET /system/plan/{planName} Get details of a plan Get limit and prices of a plan. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. planName",
+   "content": "{\"summary\":\"Get details of a plan\",\"description\":\"Get limit and prices of a plan. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.\",\"api\":{\"method\":\"GET\",\"path\":\"/system/plan/{planName}\",\"path_params\":{\"planName\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets details of a plan"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.govinfo.gov",
+  "version": "2.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.govinfo.gov"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "query",
+  "name": "api_key"
+ },
+ "documents": [
+  {
+   "key": "POST /search",
+   "searchable": "POST /search This service can be used to query the GovInfo search engine and return results that are the equivalent to what is returned by the main user interface. You can use field operators, such as congress, publishdate, branch, and others to construct complex queries that will return only matching documents. For additional information, please see our <a href='https://www.govinfo.gov/features/search-service-overview' target='blank' style='text-decoration:underline'>search service overview</a>. query pageSize offsetMark sorts historical resultLevel",
+   "content": "{\"summary\":\"\",\"description\":\"This service can be used to query the GovInfo search engine and return results that are the equivalent to what is returned by the main user interface. You can use field operators, such as congress, publishdate, branch, and others to construct complex queries that will return only matching documents. For additional information, please see our <a href='https://www.govinfo.gov/features/search-service-overview' target='blank' style='text-decoration:underline'>search service overview</a>.\",\"api\":{\"method\":\"POST\",\"path\":\"/search\",\"body\":{\"query?\":\"string\",\"pageSize?\":\"integer\",\"offsetMark?\":\"string\",\"sorts?\":[{\"field?\":\"string\",\"sortOrder?\":[\"ASC\",\"DESC\"]}],\"historical?\":\"boolean\",\"resultLevel?\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches"
+  },
+  {
+   "key": "GET /related/{accessId}",
+   "searchable": "GET /related/{accessId} Get a list of relationships for a given accessId accessId",
+   "content": "{\"summary\":\"Get a list of relationships for a given accessId\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/related/{accessId}\",\"path_params\":{\"accessId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of relationships for a given accessId"
+  },
+  {
+   "key": "GET /related/{accessId}/{collection}",
+   "searchable": "GET /related/{accessId}/{collection} Get a list of relationships for a given accessId accessId collection granuleClass subGranuleClass",
+   "content": "{\"summary\":\"Get a list of relationships for a given accessId\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/related/{accessId}/{collection}\",\"path_params\":{\"accessId\":\"string\",\"collection\":[\"BILLS\",\"CPD\",\"DPCD\",\"CPRT\",\"CRPT\",\"FR\",\"HOB\",\"PLAW\",\"STATUTE\",\"USCODE\",\"CMR\"]},\"query\":{\"granuleClass?\":\"string\",\"subGranuleClass?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of relationships for a given accessId"
+  },
+  {
+   "key": "GET /published/{dateIssuedStartDate}",
+   "searchable": "GET /published/{dateIssuedStartDate} Retrieve list of packages based on dateIssued value dateIssuedStartDate offsetMark offset pageSize collection congress docClass billVersion modifiedSince courtCode courtType state topic isGLP natureSuitCode natureSuit",
+   "content": "{\"summary\":\"Retrieve list of packages based on dateIssued value\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/published/{dateIssuedStartDate}\",\"path_params\":{\"dateIssuedStartDate\":\"string\"},\"query\":{\"offsetMark?\":\"string\",\"offset?\":\"integer\",\"pageSize\":\"integer\",\"collection\":\"string\",\"congress?\":\"string\",\"docClass?\":\"string\",\"billVersion?\":[\"as\",\"ash\",\"ath\",\"ats\",\"cdh\",\"cds\",\"cph\",\"cps\",\"eah\",\"eas\",\"eh\",\"enr\",\"eph\",\"es\",\"fah\",\"fph\",\"fps\",\"hdh\",\"hds\",\"ih\",\"iph\",\"ips\",\"is\",\"lth\",\"lts\",\"nat\",\"oph\",\"ops\",\"pap\",\"pav\",\"pch\",\"pcs\",\"pp\",\"pwah\",\"rah\",\"ras\",\"rch\",\"rcs\",\"rdh\",\"rds\",\"re\",\"reah\",\"renr\",\"res\",\"rfh\",\"rfs\",\"rft\",\"rh\",\"rhuc\",\"rih\",\"ris\",\"rs\",\"rth\",\"rts\",\"s_p\",\"sas\",\"sc\",\"mostrecent\"],\"modifiedSince?\":\"string\",\"courtCode?\":\"string\",\"courtType?\":\"string\",\"state?\":\"string\",\"topic?\":\"string\",\"isGLP?\":\"boolean\",\"natureSuitCode?\":\"string\",\"natureSuit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves list of packages based on dateIssued value"
+  },
+  {
+   "key": "GET /published/{dateIssuedStartDate}/{dateIssuedEndDate}",
+   "searchable": "GET /published/{dateIssuedStartDate}/{dateIssuedEndDate} Retrieve list of packages based on dateIssued value range dateIssuedStartDate dateIssuedEndDate offsetMark offset pageSize collection congress docClass billVersion modifiedSince courtCode courtType state topic natureSuitCode natureSuit isGLP",
+   "content": "{\"summary\":\"Retrieve list of packages based on dateIssued value range\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/published/{dateIssuedStartDate}/{dateIssuedEndDate}\",\"path_params\":{\"dateIssuedStartDate\":\"string\",\"dateIssuedEndDate\":\"string\"},\"query\":{\"offsetMark?\":\"string\",\"offset?\":\"integer\",\"pageSize\":\"integer\",\"collection\":\"string\",\"congress?\":\"string\",\"docClass?\":\"string\",\"billVersion?\":[\"as\",\"ash\",\"ath\",\"ats\",\"cdh\",\"cds\",\"cph\",\"cps\",\"eah\",\"eas\",\"eh\",\"enr\",\"eph\",\"es\",\"fah\",\"fph\",\"fps\",\"hdh\",\"hds\",\"ih\",\"iph\",\"ips\",\"is\",\"lth\",\"lts\",\"nat\",\"oph\",\"ops\",\"pap\",\"pav\",\"pch\",\"pcs\",\"pp\",\"pwah\",\"rah\",\"ras\",\"rch\",\"rcs\",\"rdh\",\"rds\",\"re\",\"reah\",\"renr\",\"res\",\"rfh\",\"rfs\",\"rft\",\"rh\",\"rhuc\",\"rih\",\"ris\",\"rs\",\"rth\",\"rts\",\"s_p\",\"sas\",\"sc\",\"mostrecent\"],\"modifiedSince?\":\"string\",\"courtCode?\":\"string\",\"courtType?\":\"string\",\"state?\":\"string\",\"topic?\":\"string\",\"natureSuitCode?\":\"string\",\"natureSuit?\":\"string\",\"isGLP?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "retrieves list of packages based on dateIssued value range"
+  },
+  {
+   "key": "GET /packages/{packageId}/summary",
+   "searchable": "GET /packages/{packageId}/summary Return json summary for specified package packageId",
+   "content": "{\"summary\":\"Return json summary for specified package\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/packages/{packageId}/summary\",\"path_params\":{\"packageId\":\"string\"}}}",
+   "hitl": false,
+   "label": "returns json summary for specified package"
+  },
+  {
+   "key": "GET /packages/{packageId}/granules",
+   "searchable": "GET /packages/{packageId}/granules Get a list of granules associated with a package packageId offsetMark offset pageSize md5 granuleClass",
+   "content": "{\"summary\":\"Get a list of granules associated with a package\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/packages/{packageId}/granules\",\"path_params\":{\"packageId\":\"string\"},\"query\":{\"offsetMark?\":\"string\",\"offset?\":\"integer\",\"pageSize\":\"integer\",\"md5?\":\"string\",\"granuleClass?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of granules associated with a package"
+  },
+  {
+   "key": "GET /packages/{packageId}/granules/{granuleId}/summary",
+   "searchable": "GET /packages/{packageId}/granules/{granuleId}/summary Return json summary for specified granule packageId granuleId",
+   "content": "{\"summary\":\"Return json summary for specified granule\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/packages/{packageId}/granules/{granuleId}/summary\",\"path_params\":{\"packageId\":\"string\",\"granuleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "returns json summary for specified granule"
+  },
+  {
+   "key": "GET /collections",
+   "searchable": "GET /collections Request list of collections. Response includes collectionCode,collectionName, package and granule counts",
+   "content": "{\"summary\":\"Request list of collections. Response includes collectionCode,collectionName, package and granule counts\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/collections\"}}",
+   "hitl": false,
+   "label": "reads request list of collections"
+  },
+  {
+   "key": "GET /collections/{collection}/{lastModifiedStartDate}",
+   "searchable": "GET /collections/{collection}/{lastModifiedStartDate} Retrieve new or updated packages for a collection given a start date and time collection lastModifiedStartDate offsetMark offset pageSize congress docClass billVersion courtCode courtType state topic isGLP natureSuitCode natureSuit",
+   "content": "{\"summary\":\"Retrieve new or updated packages for a collection given a start date and time\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/collections/{collection}/{lastModifiedStartDate}\",\"path_params\":{\"collection\":[\"BILLS\",\"BILLSTATUS\",\"BUDGET\",\"CCAL\",\"CDIR\",\"CDOC\",\"CFR\",\"CHRG\",\"CMR\",\"COMPS\",\"CPD\",\"CPRT\",\"CREC\",\"CRECB\",\"CRI\",\"CRPT\",\"CZIC\",\"ECFR\",\"ECONI\",\"ERIC\",\"ERP\",\"FR\",\"GAOREPORTS\",\"GOVMAN\",\"GOVPUB\",\"GPO\",\"HJOURNAL\",\"HMAN\",\"HOB\",\"LSA\",\"PAI\",\"PLAW\",\"PPP\",\"SERIALSET\",\"SJOURNAL\",\"SMAN\",\"STATUTE\",\"USCODE\",\"USCOURTS\",\"USREPORTS\"],\"lastModifiedStartDate\":\"string\"},\"query\":{\"offsetMark?\":\"string\",\"offset?\":\"integer\",\"pageSize\":\"integer\",\"congress?\":\"integer\",\"docClass?\":\"string\",\"billVersion?\":[\"as\",\"ash\",\"ath\",\"ats\",\"cdh\",\"cds\",\"cph\",\"cps\",\"eah\",\"eas\",\"eh\",\"enr\",\"eph\",\"es\",\"fah\",\"fph\",\"fps\",\"hdh\",\"hds\",\"ih\",\"iph\",\"ips\",\"is\",\"lth\",\"lts\",\"nat\",\"oph\",\"ops\",\"pap\",\"pav\",\"pch\",\"pcs\",\"pp\",\"pwah\",\"rah\",\"ras\",\"rch\",\"rcs\",\"rdh\",\"rds\",\"re\",\"reah\",\"renr\",\"res\",\"rfh\",\"rfs\",\"rft\",\"rh\",\"rhuc\",\"rih\",\"ris\",\"rs\",\"rth\",\"rts\",\"s_p\",\"sas\",\"sc\",\"mostrecent\"],\"courtCode?\":\"string\",\"courtType?\":\"string\",\"state?\":\"string\",\"topic?\":\"string\",\"isGLP?\":\"boolean\",\"natureSuitCode?\":\"string\",\"natureSuit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves new or updated packages for a collection given a start date and time"
+  },
+  {
+   "key": "GET /collections/{collection}/{lastModifiedStartDate}/{lastModifiedEndDate}",
+   "searchable": "GET /collections/{collection}/{lastModifiedStartDate}/{lastModifiedEndDate} Retrieve new or updated packages for a collection within a date range collection lastModifiedStartDate lastModifiedEndDate offsetMark offset pageSize docClass congress billVersion courtCode courtType state topic isGLP natureSuitCode natureSuit",
+   "content": "{\"summary\":\"Retrieve new or updated packages for a collection within a date range\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/collections/{collection}/{lastModifiedStartDate}/{lastModifiedEndDate}\",\"path_params\":{\"collection\":[\"BILLS\",\"BILLSTATUS\",\"BUDGET\",\"CCAL\",\"CDIR\",\"CDOC\",\"CFR\",\"CHRG\",\"CMR\",\"COMPS\",\"CPD\",\"CPRT\",\"CREC\",\"CRECB\",\"CRI\",\"CRPT\",\"CZIC\",\"ECFR\",\"ECONI\",\"ERIC\",\"ERP\",\"FR\",\"GAOREPORTS\",\"GOVMAN\",\"GOVPUB\",\"GPO\",\"HJOURNAL\",\"HMAN\",\"HOB\",\"LSA\",\"PAI\",\"PLAW\",\"PPP\",\"SERIALSET\",\"SJOURNAL\",\"SMAN\",\"STATUTE\",\"USCODE\",\"USCOURTS\",\"USREPORTS\"],\"lastModifiedStartDate\":\"string\",\"lastModifiedEndDate\":\"string\"},\"query\":{\"offsetMark?\":\"string\",\"offset?\":\"integer\",\"pageSize\":\"integer\",\"docClass?\":\"string\",\"congress?\":\"integer\",\"billVersion?\":[\"as\",\"ash\",\"ath\",\"ats\",\"cdh\",\"cds\",\"cph\",\"cps\",\"eah\",\"eas\",\"eh\",\"enr\",\"eph\",\"es\",\"fah\",\"fph\",\"fps\",\"hdh\",\"hds\",\"ih\",\"iph\",\"ips\",\"is\",\"lth\",\"lts\",\"nat\",\"oph\",\"ops\",\"pap\",\"pav\",\"pch\",\"pcs\",\"pp\",\"pwah\",\"rah\",\"ras\",\"rch\",\"rcs\",\"rdh\",\"rds\",\"re\",\"reah\",\"renr\",\"res\",\"rfh\",\"rfs\",\"rft\",\"rh\",\"rhuc\",\"rih\",\"ris\",\"rs\",\"rth\",\"rts\",\"s_p\",\"sas\",\"sc\",\"mostrecent\"],\"courtCode?\":\"string\",\"courtType?\":\"string\",\"state?\":\"string\",\"topic?\":\"string\",\"isGLP?\":\"boolean\",\"natureSuitCode?\":\"string\",\"natureSuit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves new or updated packages for a collection within a date range"
+  }
+ ]
+}

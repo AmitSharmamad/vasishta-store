@@ -1,0 +1,559 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "NCBI E-utilities (PubMed), JSON calls",
+  "version": "2.0",
+  "description": "The Entrez Programming Utilities calls that can answer JSON (retmode=json): EInfo, ESearch, ESummary and ELink. Works for PubMed (db=pubmed) and the other Entrez databases. EFetch (full records and abstracts), EPost, ESpell and EGQuery answer XML or text only and ECitMatch answers pipe-delimited text; they are not described here. An API key is optional."
+ },
+ "servers": [
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "apiKey": {
+    "type": "apiKey",
+    "in": "query",
+    "name": "api_key",
+    "description": "NCBI API key, created under Account settings > API Key Management of an NCBI account. Optional: without it calls are limited to 3 per second, with it 10 per second."
+   }
+  }
+ },
+ "security": [
+  {
+   "apiKey": []
+  },
+  {}
+ ],
+ "paths": {
+  "/einfo.fcgi": {
+   "get": {
+    "operationId": "einfo",
+    "summary": "List Entrez databases or describe one database",
+    "description": "EInfo. Without db, returns the names of all Entrez databases. With db, returns that database's statistics: record count, last update, its searchable fields (names usable in ESearch as term[field]) and its link names (usable in ELink as linkname). Rate limit: 3 requests per second without an API key, 10 per second with one (api_key query parameter).",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "db",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Database to describe, e.g. pubmed, pmc, nlmcatalog. If omitted, the list of all databases is returned."
+     },
+     {
+      "in": "query",
+      "name": "version",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2.0"
+       ]
+      },
+      "description": "Only 2.0 is supported; it adds the IsTruncatable and IsRangeable properties to each field. If omitted the default schema is used."
+     },
+     {
+      "in": "query",
+      "name": "retmode",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      },
+      "description": "Answer format. The default is xml; send json to get a JSON answer."
+     },
+     {
+      "in": "query",
+      "name": "tool",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the calling application, no spaces. Allowed and encouraged on every E-utilities request."
+     },
+     {
+      "in": "query",
+      "name": "email",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Contact e-mail of the caller. Allowed and encouraged on every E-utilities request."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/esearch.fcgi": {
+   "get": {
+    "operationId": "esearch",
+    "summary": "Search a database and return matching record IDs",
+    "description": "ESearch. Runs a text query against an Entrez database and returns the total count, the list of matching UIDs (PMIDs for PubMed) and how the query was translated. Page with retstart and retmax; at most 100,000 UIDs per request. With usehistory=y the result set is stored on the History server and the answer carries webenv and querykey, which ESummary and ELink accept in place of an id list. Use ESummary to get titles, authors and journals for the IDs; abstracts need EFetch, which is XML or text only. Rate limit: 3 requests per second without an API key, 10 per second with one (api_key query parameter).",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "db",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Database to search, e.g. pubmed, pmc, nlmcatalog."
+     },
+     {
+      "in": "query",
+      "name": "term",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Entrez text query, e.g. asthma[mesh] AND 2020[pdat]. Field tags go in square brackets. Earlier stored queries can be referenced as #1, #2 when WebEnv is sent."
+     },
+     {
+      "in": "query",
+      "name": "retstart",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 0
+      },
+      "description": "Index of the first UID to return. Default 0."
+     },
+     {
+      "in": "query",
+      "name": "retmax",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 20,
+       "maximum": 100000
+      },
+      "description": "Number of UIDs to return. Default 20, maximum 100,000."
+     },
+     {
+      "in": "query",
+      "name": "rettype",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "uilist",
+        "count"
+       ]
+      },
+      "description": "uilist (default) returns UIDs, count and query translation; count returns only the total count."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Sort order. For PubMed: most recent (default; written most+recent in a URL), relevance, pub date (pub+date), journal, title, author."
+     },
+     {
+      "in": "query",
+      "name": "field",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Restrict the whole term to one search field, e.g. title."
+     },
+     {
+      "in": "query",
+      "name": "datetype",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "crdt",
+        "edat",
+        "pdat",
+        "mhda"
+       ]
+      },
+      "description": "Which date field the date limits apply to. For PubMed: crdt (create date), edat (Entrez date), pdat (publication date), mhda (MeSH date)."
+     },
+     {
+      "in": "query",
+      "name": "reldate",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Limit to items whose date (the datetype field) falls within the last n days."
+     },
+     {
+      "in": "query",
+      "name": "mindate",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Start of a date range, as YYYY/MM/DD, YYYY/MM or YYYY. Must be used together with maxdate."
+     },
+     {
+      "in": "query",
+      "name": "maxdate",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "End of a date range, as YYYY/MM/DD, YYYY/MM or YYYY. Must be used together with mindate."
+     },
+     {
+      "in": "query",
+      "name": "usehistory",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "y"
+       ]
+      },
+      "description": "Send y to store the results on the History server; the answer then includes webenv and querykey."
+     },
+     {
+      "in": "query",
+      "name": "WebEnv",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Web environment string returned by an earlier ESearch (usehistory=y) or EPost call; identifies the History server session."
+     },
+     {
+      "in": "query",
+      "name": "query_key",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Number of an earlier stored query in the WebEnv session; it is combined with term using AND."
+     },
+     {
+      "in": "query",
+      "name": "retmode",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      },
+      "description": "Answer format. The default is xml; send json to get a JSON answer."
+     },
+     {
+      "in": "query",
+      "name": "tool",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the calling application, no spaces. Allowed and encouraged on every E-utilities request."
+     },
+     {
+      "in": "query",
+      "name": "email",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Contact e-mail of the caller. Allowed and encouraged on every E-utilities request."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/esummary.fcgi": {
+   "get": {
+    "operationId": "esummary",
+    "summary": "Get document summaries for record IDs",
+    "description": "ESummary. Returns the document summary of each UID: for PubMed this includes the title, authors, journal (source) and publication dates; it carries no abstract. Give the UIDs in id, or WebEnv and query_key from an earlier ESearch or EPost. At most 10,000 summaries per request; page with retstart and retmax. In JSON the answer is result.uids plus one object per UID. Rate limit: 3 requests per second without an API key, 10 per second with one (api_key query parameter).",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "db",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Database the UIDs belong to, e.g. pubmed."
+     },
+     {
+      "in": "query",
+      "name": "id",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "One UID or a comma-separated list of UIDs. Required unless WebEnv and query_key are sent."
+     },
+     {
+      "in": "query",
+      "name": "WebEnv",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Web environment string returned by an earlier ESearch (usehistory=y) or EPost call; identifies the History server session."
+     },
+     {
+      "in": "query",
+      "name": "query_key",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Number of a stored query inside the WebEnv session (the first is 1)."
+     },
+     {
+      "in": "query",
+      "name": "retstart",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Index of the first summary to return when reading a stored result set."
+     },
+     {
+      "in": "query",
+      "name": "retmax",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 10000
+      },
+      "description": "Number of summaries to return. Maximum 10,000."
+     },
+     {
+      "in": "query",
+      "name": "retmode",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      },
+      "description": "Answer format. The default is xml; send json to get a JSON answer."
+     },
+     {
+      "in": "query",
+      "name": "tool",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the calling application, no spaces. Allowed and encouraged on every E-utilities request."
+     },
+     {
+      "in": "query",
+      "name": "email",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Contact e-mail of the caller. Allowed and encouraged on every E-utilities request."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/elink.fcgi": {
+   "get": {
+    "operationId": "elink",
+    "summary": "Find records linked to given record IDs",
+    "description": "ELink. For UIDs in one database (dbfrom), returns linked UIDs in another database (db) or, when db equals dbfrom, related records in the same database (e.g. similar PubMed articles, citing articles). cmd selects what is returned; linkname narrows to one link type (the names are listed by EInfo for the database). Give the UIDs in id, or WebEnv and query_key. JSON output was confirmed here for cmd=neighbor; the other cmd values were not tried with retmode=json. Rate limit: 3 requests per second without an API key, 10 per second with one (api_key query parameter).",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "dbfrom",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Database the input UIDs come from, e.g. pubmed."
+     },
+     {
+      "in": "query",
+      "name": "db",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Destination database, e.g. pmc. Equal to dbfrom returns neighbours within the same database. May be omitted for LinkOut-only commands (llinks, llinkslib, prlinks)."
+     },
+     {
+      "in": "query",
+      "name": "id",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "One UID or a comma-separated list of UIDs from dbfrom. Required unless WebEnv and query_key are sent."
+     },
+     {
+      "in": "query",
+      "name": "cmd",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "neighbor",
+        "neighbor_score",
+        "neighbor_history",
+        "acheck",
+        "ncheck",
+        "lcheck",
+        "llinks",
+        "llinkslib",
+        "prlinks"
+       ]
+      },
+      "description": "What to return. neighbor (default): linked UIDs. neighbor_score: neighbours in the same database with similarity scores. neighbor_history: store the linked UIDs on the History server. acheck: list all link types available for the UIDs. ncheck: whether same-database neighbours exist. lcheck: whether LinkOut links exist. llinks: LinkOut URLs from non-library providers. llinkslib: LinkOut URLs from all providers including libraries. prlinks: the primary LinkOut provider's link."
+     },
+     {
+      "in": "query",
+      "name": "linkname",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return only this link type, named dbfrom_db_subset, e.g. pubmed_pmc, pubmed_pubmed, pubmed_pubmed_alsoviewed."
+     },
+     {
+      "in": "query",
+      "name": "term",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Entrez query that the linked UIDs must also match (AND)."
+     },
+     {
+      "in": "query",
+      "name": "holding",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "LinkOut provider abbreviation; only with cmd=llinks or llinkslib."
+     },
+     {
+      "in": "query",
+      "name": "datetype",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "crdt",
+        "edat",
+        "pdat",
+        "mhda"
+       ]
+      },
+      "description": "Which date field the date limits apply to. For PubMed: crdt (create date), edat (Entrez date), pdat (publication date), mhda (MeSH date)."
+     },
+     {
+      "in": "query",
+      "name": "reldate",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Limit to items whose date (the datetype field) falls within the last n days."
+     },
+     {
+      "in": "query",
+      "name": "mindate",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Start of a date range, as YYYY/MM/DD, YYYY/MM or YYYY. Must be used together with maxdate."
+     },
+     {
+      "in": "query",
+      "name": "maxdate",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "End of a date range, as YYYY/MM/DD, YYYY/MM or YYYY. Must be used together with mindate."
+     },
+     {
+      "in": "query",
+      "name": "WebEnv",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Web environment string returned by an earlier ESearch (usehistory=y) or EPost call; identifies the History server session."
+     },
+     {
+      "in": "query",
+      "name": "query_key",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Number of a stored query inside the WebEnv session (the first is 1)."
+     },
+     {
+      "in": "query",
+      "name": "retmode",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      },
+      "description": "Answer format. The default is xml; send json to get a JSON answer."
+     },
+     {
+      "in": "query",
+      "name": "tool",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the calling application, no spaces. Allowed and encouraged on every E-utilities request."
+     },
+     {
+      "in": "query",
+      "name": "email",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Contact e-mail of the caller. Allowed and encouraged on every E-utilities request."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ }
+}

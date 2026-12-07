@@ -1,0 +1,44 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+  "version": "2.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "eutils.ncbi.nlm.nih.gov"
+  ],
+  "allowed_headers": [],
+  "type": "public"
+ },
+ "documents": [
+  {
+   "key": "GET /einfo.fcgi",
+   "searchable": "GET /einfo.fcgi List Entrez databases or describe one database EInfo. Without db, returns the names of all Entrez databases. With db, returns that database's statistics: record count, last update, its searchable fields (names usable in ESearch as term[field]) and its link names (usable in ELink as linkname). Rate limit: 3 requests per second without an API key, 10 per second with one (api_key query parameter). db version retmode tool email",
+   "content": "{\"summary\":\"List Entrez databases or describe one database\",\"description\":\"EInfo. Without db, returns the names of all Entrez databases. With db, returns that database's statistics: record count, last update, its searchable fields (names usable in ESearch as term[field]) and its link names (usable in ELink as linkname). Rate limit: 3 requests per second without an API key, 10 per second with one (api_key query parameter).\",\"api\":{\"method\":\"GET\",\"path\":\"/einfo.fcgi\",\"query\":{\"db?\":\"string\",\"version?\":[\"2.0\"],\"retmode\":[\"json\"],\"tool?\":\"string\",\"email?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists entrez databases or describe one database"
+  },
+  {
+   "key": "GET /esearch.fcgi",
+   "searchable": "GET /esearch.fcgi Search a database and return matching record IDs ESearch. Runs a text query against an Entrez database and returns the total count, the list of matching UIDs (PMIDs for PubMed) and how the query was translated. Page with retstart and retmax; at most 100,000 UIDs per request. With usehistory=y the result set is stored on the History server and the answer carries webenv and querykey, which ESummary and ELink accept in place of an id list. Use ESummary to get titles, authors and journals for the IDs; abstracts need EFetch, which is XML or text only. Rate limit: 3 requests per second without an API key, 10 per second with one (api_key query parameter). db term retstart retmax rettype sort field datetype reldate mindate maxdate usehistory WebEnv query_key retmode tool email",
+   "content": "{\"summary\":\"Search a database and return matching record IDs\",\"description\":\"ESearch. Runs a text query against an Entrez database and returns the total count, the list of matching UIDs (PMIDs for PubMed) and how the query was translated. Page with retstart and retmax; at most 100,000 UIDs per request. With usehistory=y the result set is stored on the History server and the answer carries webenv and querykey, which ESummary and ELink accept in place of an id list. Use ESummary to get titles, authors and journals for the IDs; abstracts need EFetch, which is XML or text only. Rate limit: 3 requests per second without an API key, 10 per second with one (api_key query parameter).\",\"api\":{\"method\":\"GET\",\"path\":\"/esearch.fcgi\",\"query\":{\"db\":\"string\",\"term\":\"string\",\"retstart?\":\"integer\",\"retmax?\":\"integer\",\"rettype?\":[\"uilist\",\"count\"],\"sort?\":\"string\",\"field?\":\"string\",\"datetype?\":[\"crdt\",\"edat\",\"pdat\",\"mhda\"],\"reldate?\":\"integer\",\"mindate?\":\"string\",\"maxdate?\":\"string\",\"usehistory?\":[\"y\"],\"WebEnv?\":\"string\",\"query_key?\":\"integer\",\"retmode\":[\"json\"],\"tool?\":\"string\",\"email?\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches a database and return matching record IDs"
+  },
+  {
+   "key": "GET /esummary.fcgi",
+   "searchable": "GET /esummary.fcgi Get document summaries for record IDs ESummary. Returns the document summary of each UID: for PubMed this includes the title, authors, journal (source) and publication dates; it carries no abstract. Give the UIDs in id, or WebEnv and query_key from an earlier ESearch or EPost. At most 10,000 summaries per request; page with retstart and retmax. In JSON the answer is result.uids plus one object per UID. Rate limit: 3 requests per second without an API key, 10 per second with one (api_key query parameter). db id WebEnv query_key retstart retmax retmode tool email",
+   "content": "{\"summary\":\"Get document summaries for record IDs\",\"description\":\"ESummary. Returns the document summary of each UID: for PubMed this includes the title, authors, journal (source) and publication dates; it carries no abstract. Give the UIDs in id, or WebEnv and query_key from an earlier ESearch or EPost. At most 10,000 summaries per request; page with retstart and retmax. In JSON the answer is result.uids plus one object per UID. Rate limit: 3 requests per second without an API key, 10 per second with one (api_key query parameter).\",\"api\":{\"method\":\"GET\",\"path\":\"/esummary.fcgi\",\"query\":{\"db\":\"string\",\"id?\":\"string\",\"WebEnv?\":\"string\",\"query_key?\":\"integer\",\"retstart?\":\"integer\",\"retmax?\":\"integer\",\"retmode\":[\"json\"],\"tool?\":\"string\",\"email?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets document summaries for record IDs"
+  },
+  {
+   "key": "GET /elink.fcgi",
+   "searchable": "GET /elink.fcgi Find records linked to given record IDs ELink. For UIDs in one database (dbfrom), returns linked UIDs in another database (db) or, when db equals dbfrom, related records in the same database (e.g. similar PubMed articles, citing articles). cmd selects what is returned; linkname narrows to one link type (the names are listed by EInfo for the database). Give the UIDs in id, or WebEnv and query_key. JSON output was confirmed here for cmd=neighbor; the other cmd values were not tried with retmode=json. Rate limit: 3 requests per second without an API key, 10 per second with one (api_key query parameter). dbfrom db id cmd linkname term holding datetype reldate mindate maxdate WebEnv query_key retmode tool email",
+   "content": "{\"summary\":\"Find records linked to given record IDs\",\"description\":\"ELink. For UIDs in one database (dbfrom), returns linked UIDs in another database (db) or, when db equals dbfrom, related records in the same database (e.g. similar PubMed articles, citing articles). cmd selects what is returned; linkname narrows to one link type (the names are listed by EInfo for the database). Give the UIDs in id, or WebEnv and query_key. JSON output was confirmed here for cmd=neighbor; the other cmd values were not tried with retmode=json. Rate limit: 3 requests per second without an API key, 10 per second with one (api_key query parameter).\",\"api\":{\"method\":\"GET\",\"path\":\"/elink.fcgi\",\"query\":{\"dbfrom\":\"string\",\"db?\":\"string\",\"id?\":\"string\",\"cmd?\":[\"neighbor\",\"neighbor_score\",\"neighbor_history\",\"acheck\",\"ncheck\",\"lcheck\",\"llinks\",\"llinkslib\",\"prlinks\"],\"linkname?\":\"string\",\"term?\":\"string\",\"holding?\":\"string\",\"datetype?\":[\"crdt\",\"edat\",\"pdat\",\"mhda\"],\"reldate?\":\"integer\",\"mindate?\":\"string\",\"maxdate?\":\"string\",\"WebEnv?\":\"string\",\"query_key?\":\"integer\",\"retmode\":[\"json\"],\"tool?\":\"string\",\"email?\":\"string\"}}}",
+   "hitl": false,
+   "label": "finds records linked to given record IDs"
+  }
+ ]
+}

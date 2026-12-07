@@ -1,0 +1,1839 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "World Bank Indicators API",
+  "version": "v2",
+  "description": "Programmatic access to nearly 16,000 time series indicators from over 45 World Bank databases (World Development Indicators, International Debt Statistics, etc.), plus country, aggregate, topic, source and metadata lookups. No API key or other authentication is needed. Responses are XML by default: always send format=json. JSON list responses are a two-element array: [paging info {page, pages, per_page, total}, [records]]. Results cannot be sorted. Any call can be prefixed with a language code after /v2/ (en, es, fr, ar, zh, or local languages such as de, hi, ja, pt, ru, vi) to get localized names where available, e.g. /v2/vi/country/vn. Errors come back as a message with id/key (e.g. 120 invalid value, 150 unsupported language, 160 filtering on an indicator value without a date range). A maximum of 1,500 characters is allowed between two slashes and 4,000 characters in the entire URL. Uptime is not guaranteed; cache results."
+ },
+ "servers": [
+  {
+   "url": "https://api.worldbank.org/v2"
+  }
+ ],
+ "security": [],
+ "paths": {
+  "/country": {
+   "get": {
+    "operationId": "listCountries",
+    "summary": "List countries and aggregates",
+    "description": "Lists all countries with ISO 3166-1 alpha-3 and alpha-2 codes, name, region, admin region, income level, lending type, capital city, longitude and latitude. The list also contains aggregates (regions, income levels, lending types). Where ISO codes do not exist, World Bank codes are returned (e.g. Channel Islands CHI / JG). Filter to the countries of an aggregate with region, incomelevel or lendingtype.",
+    "parameters": [
+     {
+      "name": "region",
+      "in": "query",
+      "required": false,
+      "description": "Only countries in this region code, e.g. LCN.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "incomelevel",
+      "in": "query",
+      "required": false,
+      "description": "Only countries with this income level code, e.g. UMC or LIC.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "lendingtype",
+      "in": "query",
+      "required": false,
+      "description": "Only countries with this lending type code, e.g. IBD.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/country/{country}": {
+   "get": {
+    "operationId": "getCountry",
+    "summary": "Get a country or aggregate",
+    "description": "Returns one or more countries (or aggregates) with codes, region, income level, lending type, capital city and coordinates; shows which aggregate groups a country belongs to.",
+    "parameters": [
+     {
+      "name": "country",
+      "in": "path",
+      "required": true,
+      "description": "ISO 2- or 3-letter country code (e.g. br or BRA), an aggregate code (e.g. LCN), several codes separated by semicolons, or all.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/country/{country}/indicator/{indicator}": {
+   "get": {
+    "operationId": "getIndicatorData",
+    "summary": "Get indicator data for countries",
+    "description": "Returns time series values of one or more indicators for one or more countries or aggregates (regions, income levels, lending groups), e.g. /country/br/indicator/NY.GDP.MKTP.CD?date=2006. Each observation carries indicator, country, countryiso3code, date, value, unit, obs_status (e.g. F = forecast) and decimal; the paging header includes the date of the source's last update. Several indicators can be requested at once by separating codes with semicolons, but then `source` is required and at most 60 indicators are allowed. Use date for a year, month (2012M01) or quarter (2013Q1), ranges with a colon, or YTD:2013; or use mrv / mrnev for the most recent values.",
+    "parameters": [
+     {
+      "name": "country",
+      "in": "path",
+      "required": true,
+      "description": "Country code(s): ISO 2- or 3-letter code, aggregate code (e.g. LCN, EAP), several separated by semicolons (e.g. chn;bra), or all.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "indicator",
+      "in": "path",
+      "required": true,
+      "description": "Indicator code, e.g. SP.POP.TOTL or NY.GDP.MKTP.CD. Up to 60 codes separated by semicolons (requires source).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "date",
+      "in": "query",
+      "required": false,
+      "description": "Date or date range scoping the result: a year (2000), month (2012M01) or quarter (2013Q1); ranges use a colon (2000:2010, 2012M01:2012M08, 2013Q1:2013Q4); YTD:2013 gives year-to-date values.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "mrv",
+      "in": "query",
+      "required": false,
+      "description": "Fetch this many most recent values.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "mrnev",
+      "in": "query",
+      "required": false,
+      "description": "Fetch this many most recent non-empty values.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "gapfill",
+      "in": "query",
+      "required": false,
+      "description": "Works with mrv: fill values that are not available by back-tracking to the next available period (limited by the mrv number).",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "Y",
+        "N"
+       ]
+      }
+     },
+     {
+      "name": "frequency",
+      "in": "query",
+      "required": false,
+      "description": "Works with mrv: fetch quarterly (Q), monthly (M) or yearly (Y) values; useful for high-frequency data.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "Q",
+        "M",
+        "Y"
+       ]
+      }
+     },
+     {
+      "name": "source",
+      "in": "query",
+      "required": false,
+      "description": "ID of the data source (see /sources), e.g. 2 for World Development Indicators. Required when requesting multiple indicators.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "footnote",
+      "in": "query",
+      "required": false,
+      "description": "y adds the footnote for each country, indicator and year; n removes it.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "y",
+        "n"
+       ]
+      }
+     },
+     {
+      "name": "ctrycode",
+      "in": "query",
+      "required": false,
+      "description": "y adds the World Bank 3-character code of the country, region, income level or lending type; n removes it.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "y",
+        "n"
+       ]
+      }
+     },
+     {
+      "name": "scale",
+      "in": "query",
+      "required": false,
+      "description": "y scales values automatically to thousands, millions, billions or trillions and reports the scale; precision follows the `decimal` value. n removes the scale.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "y",
+        "n"
+       ]
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON. jsonstat returns JSON-stat (beta, indicator data queries).",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json",
+        "jsonstat"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/indicator": {
+   "get": {
+    "operationId": "listIndicators",
+    "summary": "List indicators",
+    "description": "Lists all indicators with code, name, unit, source ID, source note, source organization and topics. There are about 16,000; page through with page / per_page.",
+    "parameters": [
+     {
+      "name": "topic",
+      "in": "query",
+      "required": false,
+      "description": "Only indicators under this topic ID, e.g. 5.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "source",
+      "in": "query",
+      "required": false,
+      "description": "Only indicators from this source ID, e.g. 2.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/indicator/{indicator}": {
+   "get": {
+    "operationId": "getIndicator",
+    "summary": "Get an indicator definition",
+    "description": "Returns the definition of an indicator: code, name, unit, source, source note, source organization and topics. Indicators can belong to several sources; pass source to get it from a specific one.",
+    "parameters": [
+     {
+      "name": "indicator",
+      "in": "path",
+      "required": true,
+      "description": "Indicator code, e.g. NY.GDP.MKTP.CD.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "source",
+      "in": "query",
+      "required": false,
+      "description": "Source ID to read the indicator from, e.g. 11.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/source/{source}/indicator/{indicator}": {
+   "get": {
+    "operationId": "getIndicatorFromSource",
+    "summary": "Get an indicator definition from a specific source",
+    "description": "URL-based form of /indicator/{indicator}?source=: returns the indicator as defined in the given source.",
+    "parameters": [
+     {
+      "name": "source",
+      "in": "path",
+      "required": true,
+      "description": "Source ID, e.g. 11.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "indicator",
+      "in": "path",
+      "required": true,
+      "description": "Indicator code, e.g. NY.GDP.MKTP.CD.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/topic": {
+   "get": {
+    "operationId": "listTopics",
+    "summary": "List topics",
+    "description": "Lists all topics: the high-level categories (Agriculture & Rural Development, Education, Trade, ...) to which indicators are mapped.",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/topic/{topic}": {
+   "get": {
+    "operationId": "getTopic",
+    "summary": "Get topics by ID",
+    "description": "Returns one or more topics.",
+    "parameters": [
+     {
+      "name": "topic",
+      "in": "path",
+      "required": true,
+      "description": "Topic ID, or several separated by semicolons, e.g. 5 or 5;11.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/topic/{topic}/indicator": {
+   "get": {
+    "operationId": "listTopicIndicators",
+    "summary": "List indicators under a topic",
+    "description": "Lists all indicators mapped to a topic (same as /indicator?topic=).",
+    "parameters": [
+     {
+      "name": "topic",
+      "in": "path",
+      "required": true,
+      "description": "Topic ID, e.g. 5.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/region": {
+   "get": {
+    "operationId": "listRegions",
+    "summary": "List region codes",
+    "description": "Returns the definition list of all region codes (with World Bank and ISO 2 codes). Region codes can be used in place of a country code in data queries.",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/region/{region}": {
+   "get": {
+    "operationId": "getRegion",
+    "summary": "Get regions by code",
+    "description": "Returns the definition of one or more regions.",
+    "parameters": [
+     {
+      "name": "region",
+      "in": "path",
+      "required": true,
+      "description": "Region code, or several separated by semicolons, e.g. LCN.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/incomelevel": {
+   "get": {
+    "operationId": "listIncomeLevels",
+    "summary": "List income level codes",
+    "description": "Returns the definition list of all income level codes (e.g. LIC, UMC, HIC).",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/incomelevel/{incomelevel}": {
+   "get": {
+    "operationId": "getIncomeLevel",
+    "summary": "Get income levels by code",
+    "description": "Returns the definition of one or more income levels.",
+    "parameters": [
+     {
+      "name": "incomelevel",
+      "in": "path",
+      "required": true,
+      "description": "Income level code, or several separated by semicolons, e.g. UMC.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/lendingtype": {
+   "get": {
+    "operationId": "listLendingTypes",
+    "summary": "List lending type codes",
+    "description": "Returns the definition list of all lending type codes (e.g. IBD, IDB). The docs also show the plural form /lendingtypes for this list.",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/lendingtype/{lendingtype}": {
+   "get": {
+    "operationId": "getLendingType",
+    "summary": "Get lending types by code",
+    "description": "Returns the definition of one or more lending types.",
+    "parameters": [
+     {
+      "name": "lendingtype",
+      "in": "path",
+      "required": true,
+      "description": "Lending type code, or several separated by semicolons, e.g. IBD;IDB.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/languages": {
+   "get": {
+    "operationId": "listLanguages",
+    "summary": "List supported languages",
+    "description": "Returns all the languages supported by the API (code, name, native form).",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/sources": {
+   "get": {
+    "operationId": "listSources",
+    "summary": "List data sources",
+    "description": "Lists the source databases with last-updated date, ID, name, World Bank source code, description, URL, data availability (Y/N), metadata availability (Y/N) and number of concepts.",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/sources/{source}": {
+   "get": {
+    "operationId": "getSource",
+    "summary": "Get a data source",
+    "description": "Returns information about one source database.",
+    "parameters": [
+     {
+      "name": "source",
+      "in": "path",
+      "required": true,
+      "description": "Source ID, e.g. 2 (World Development Indicators) or 57 (WDI Database Archives).",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/sources/{source}/concepts": {
+   "get": {
+    "operationId": "listSourceConcepts",
+    "summary": "List the concepts of a source",
+    "description": "Lists the concepts (dimensions, e.g. Country, Series, Time) of a source.",
+    "parameters": [
+     {
+      "name": "source",
+      "in": "path",
+      "required": true,
+      "description": "Source ID, e.g. 2 (World Development Indicators) or 57 (WDI Database Archives).",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/sources/{source}/concepts/metadata": {
+   "get": {
+    "operationId": "listSourceMetadataConcepts",
+    "summary": "List the metadata concepts of a source",
+    "description": "Lists all concepts of a source that have metadata (Metadata API), e.g. Country, Series, Country-Series.",
+    "parameters": [
+     {
+      "name": "source",
+      "in": "path",
+      "required": true,
+      "description": "Source ID, e.g. 2 (World Development Indicators) or 57 (WDI Database Archives).",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/sources/{source}/concepts/{concept}/metadata": {
+   "get": {
+    "operationId": "getSourceMetadataConcept",
+    "summary": "Get a metadata concept of a source",
+    "description": "Returns the detail (variables) of one concept of a source in the Metadata API.",
+    "parameters": [
+     {
+      "name": "source",
+      "in": "path",
+      "required": true,
+      "description": "Source ID, e.g. 2 (World Development Indicators) or 57 (WDI Database Archives).",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "concept",
+      "in": "path",
+      "required": true,
+      "description": "Concept ID, e.g. country or series.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/sources/{source}/metatypes": {
+   "get": {
+    "operationId": "listSourceMetatypes",
+    "summary": "List the metatypes of a source",
+    "description": "Lists the types of metadata available for a source (e.g. Region, Income Group, Periodicity, Source) with source ID, concept ID, metatype ID and detail.",
+    "parameters": [
+     {
+      "name": "source",
+      "in": "path",
+      "required": true,
+      "description": "Source ID, e.g. 2 (World Development Indicators) or 57 (WDI Database Archives).",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/sources/{source}/concepts/{concept}/metatypes": {
+   "get": {
+    "operationId": "listConceptMetatypes",
+    "summary": "List the metatypes of a concept",
+    "description": "Lists the metatypes that belong to one concept of a source.",
+    "parameters": [
+     {
+      "name": "source",
+      "in": "path",
+      "required": true,
+      "description": "Source ID, e.g. 2 (World Development Indicators) or 57 (WDI Database Archives).",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "concept",
+      "in": "path",
+      "required": true,
+      "description": "Concept ID, e.g. country.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/sources/{source}/{concept}/{variables}/metatypes/{metatypes}/metadata": {
+   "get": {
+    "operationId": "getMetadata",
+    "summary": "Get metadata for concept variables",
+    "description": "Returns metadata for a combination of source, concept variables and metatypes, e.g. /sources/2/country/usa;jpn/metatypes/incomegroup/metadata gives the income group of the United States and Japan.",
+    "parameters": [
+     {
+      "name": "source",
+      "in": "path",
+      "required": true,
+      "description": "Source ID, e.g. 2 (World Development Indicators) or 57 (WDI Database Archives).",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "concept",
+      "in": "path",
+      "required": true,
+      "description": "Concept keyword, e.g. country or series.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "variables",
+      "in": "path",
+      "required": true,
+      "description": "Variable ID(s) within the concept, separated by semicolons, e.g. usa;jpn.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "metatypes",
+      "in": "path",
+      "required": true,
+      "description": "Metatype ID(s), e.g. incomegroup.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/sources/{source}/search/{keyword}": {
+   "get": {
+    "operationId": "searchSourceMetadata",
+    "summary": "Search the metadata of a source",
+    "description": "Retrieves metadata of a source by keyword, e.g. /sources/2/search/solid%20fuel.",
+    "parameters": [
+     {
+      "name": "source",
+      "in": "path",
+      "required": true,
+      "description": "Source ID, e.g. 2 (World Development Indicators) or 57 (WDI Database Archives).",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "keyword",
+      "in": "path",
+      "required": true,
+      "description": "Search keyword(s), URL-encoded.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/sources/{source}/concepts/data": {
+   "get": {
+    "operationId": "listSourceDataConcepts",
+    "summary": "List the data concepts of a source",
+    "description": "Advanced data queries (beta): lists all concepts (dimensions) of a source that can be combined in a data query.",
+    "parameters": [
+     {
+      "name": "source",
+      "in": "path",
+      "required": true,
+      "description": "Source ID, e.g. 2 (World Development Indicators) or 57 (WDI Database Archives).",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/sources/{source}/concepts/{concept}/data": {
+   "get": {
+    "operationId": "getSourceDataConcept",
+    "summary": "Get a data concept of a source",
+    "description": "Advanced data queries (beta): returns the detail of one concept of a source, e.g. /sources/57/concepts/country/data.",
+    "parameters": [
+     {
+      "name": "source",
+      "in": "path",
+      "required": true,
+      "description": "Source ID, e.g. 2 (World Development Indicators) or 57 (WDI Database Archives).",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "concept",
+      "in": "path",
+      "required": true,
+      "description": "Concept ID, e.g. country.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/sources/{source}/{concept}/data": {
+   "get": {
+    "operationId": "listConceptVariables",
+    "summary": "List the variables of a concept",
+    "description": "Advanced data queries (beta): lists all variables of a concept of a source (e.g. every country in the source) with concept ID/name and variable ID/name.",
+    "parameters": [
+     {
+      "name": "source",
+      "in": "path",
+      "required": true,
+      "description": "Source ID, e.g. 2 (World Development Indicators) or 57 (WDI Database Archives).",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "concept",
+      "in": "path",
+      "required": true,
+      "description": "Concept keyword, e.g. country, series, time or version.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/sources/{source}/{concept}/{variable}/data": {
+   "get": {
+    "operationId": "getConceptVariable",
+    "summary": "Get a variable of a concept",
+    "description": "Advanced data queries (beta): returns one variable of a concept, e.g. /sources/57/country/ALB/data.",
+    "parameters": [
+     {
+      "name": "source",
+      "in": "path",
+      "required": true,
+      "description": "Source ID, e.g. 2 (World Development Indicators) or 57 (WDI Database Archives).",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "concept",
+      "in": "path",
+      "required": true,
+      "description": "Concept keyword, e.g. country.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "variable",
+      "in": "path",
+      "required": true,
+      "description": "Variable ID, e.g. ALB.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/sources/{source}/country/{country}/series/{series}/time/{time}/version/{version}/data": {
+   "get": {
+    "operationId": "getArchiveData",
+    "summary": "Get data for a country, series, time and version",
+    "description": "Advanced data query (beta) for a source with the concepts Country, Series, Time and Version, as documented for source 57 (WDI Database Archives): e.g. /sources/57/country/ALB/series/SP.POP.TOTL/time/yr1975/version/199704/data. Use all for a concept to get every value. Other sources have other concept combinations (see /sources/{source}/concepts); only this combination is shown in the docs.",
+    "parameters": [
+     {
+      "name": "source",
+      "in": "path",
+      "required": true,
+      "description": "Source ID, e.g. 2 (World Development Indicators) or 57 (WDI Database Archives).",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "country",
+      "in": "path",
+      "required": true,
+      "description": "Country variable ID, e.g. ALB, or all.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "series",
+      "in": "path",
+      "required": true,
+      "description": "Series (indicator) code, e.g. SP.POP.TOTL.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "time",
+      "in": "path",
+      "required": true,
+      "description": "Time variable, e.g. yr1975, or all.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "version",
+      "in": "path",
+      "required": true,
+      "description": "Archive version as YYYYMM, e.g. 199704 (1997 Apr).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "Page number of the result set to return.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of results per page. Default 50.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. The default is XML, so send json to get JSON. jsonstat returns JSON-stat (beta, indicator data queries).",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json",
+        "jsonstat"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {}
+ }
+}

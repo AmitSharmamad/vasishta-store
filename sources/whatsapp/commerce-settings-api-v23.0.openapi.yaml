@@ -1,0 +1,320 @@
+---
+openapi: 3.1.0
+info:
+  title: 'WhatsApp Cloud API - Commerce Settings API'
+  version: v23.0
+  description: |
+    Configure WhatsApp Business commerce settings including catalog visibility
+    and shopping cart enablement. Retrieve and update commerce configurations
+    for business phone numbers.
+  contact: { }
+servers:
+  - 
+    url: https://graph.facebook.com
+paths:
+  /{Version}/{Phone-Number-ID}/whatsapp_commerce_settings:
+    get:
+      responses:
+        200:
+          description: Example response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    example:
+                      - 
+                        id: '527759822865714'
+                        is_cart_enabled: true
+                        is_catalog_visible: true
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          example: '527759822865714'
+                        is_cart_enabled:
+                          type: boolean
+                          example: true
+                        is_catalog_visible:
+                          type: boolean
+                          example: true
+              examples:
+                Example response:
+                  value:
+                    data:
+                      - 
+                        id: '527759822865714'
+                        is_cart_enabled: true
+                        is_catalog_visible: true
+          headers:
+            Access-Control-Allow-Origin:
+              schema:
+                type: string
+                example: '*'
+            Alt-Svc:
+              schema:
+                type: string
+                example: h3=":443"; ma=86400
+            Cache-Control:
+              schema:
+                type: string
+                example: >
+                  private, no-cache, no-store,
+                  must-revalidate
+            Connection:
+              schema:
+                type: string
+                example: keep-alive
+            Content-Length:
+              schema:
+                type: string
+                example: '84'
+            Date:
+              schema:
+                type: string
+                example: Fri, 07 Apr 2023 20:02:54 GMT
+            ETag:
+              schema:
+                type: string
+                example: '"be665e167cf848b6b62159f1d6828c494dc47008"'
+            Expires:
+              schema:
+                type: string
+                example: Sat, 01 Jan 2000 00:00:00 GMT
+            Pragma:
+              schema:
+                type: string
+                example: no-cache
+            Strict-Transport-Security:
+              schema:
+                type: string
+                example: max-age=15552000; preload
+            Vary:
+              schema:
+                type: string
+                example: Origin
+            X-FB-Debug:
+              schema:
+                type: string
+                example: >
+                  N/Bc7wjn7wzoGQzxpah+q29b3kn3Cu3Q5Vexydxna3Nq00SaWCkxw7wXuyFyLggvngmTAGNe60aQ2TTFzvT2hQ==
+            facebook-api-version:
+              schema:
+                type: string
+                example: v16.0
+            x-business-use-case-usage:
+              schema:
+                type: string
+                example: '{"102290129340398":[{"type":"whatsapp_business_management","call_count":1,"total_cputime":1,"total_time":1,"estimated_time_to_regain_access":0}]}'
+            x-fb-request-id:
+              schema:
+                type: string
+                example: ATqienUCgZnGDTAHjSt_s1u
+            x-fb-rev:
+              schema:
+                type: string
+                example: '1007268877'
+            x-fb-rlafr:
+              schema:
+                type: string
+                example: '0'
+            x-fb-trace-id:
+              schema:
+                type: string
+                example: BZ2vk4sqqeh
+      summary: Get commerce settings
+      description: |-
+        - Guide: [Sell Products & Services](https://developers.facebook.com/docs/business-messaging/whatsapp/catalogs/sell-products-and-services) (Cloud API)
+        - Guide: [Sell Products & Services](https://developers.facebook.com/docs/whatsapp/on-premises/guides/commerce-guides) (On-Premises API)
+        - Endpoint reference: [WhatsApp Business Phone Number > WhatsApp Commerce Settings](https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account-to-number-current-status/whatsapp_commerce_settings)
+      operationId: getCommerceSettings
+      tags:
+        - Commerce Settings
+    post:
+      responses:
+        200:
+          description: Example response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+              examples:
+                Example response:
+                  value:
+                    success: true
+          headers:
+            Access-Control-Allow-Origin:
+              schema:
+                type: string
+                example: '*'
+            Alt-Svc:
+              schema:
+                type: string
+                example: h3=":443"; ma=86400
+            Cache-Control:
+              schema:
+                type: string
+                example: >
+                  private, no-cache, no-store,
+                  must-revalidate
+            Connection:
+              schema:
+                type: string
+                example: keep-alive
+            Content-Length:
+              schema:
+                type: string
+                example: '16'
+            Date:
+              schema:
+                type: string
+                example: Fri, 07 Apr 2023 20:01:14 GMT
+            Expires:
+              schema:
+                type: string
+                example: Sat, 01 Jan 2000 00:00:00 GMT
+            Pragma:
+              schema:
+                type: string
+                example: no-cache
+            Strict-Transport-Security:
+              schema:
+                type: string
+                example: max-age=15552000; preload
+            Vary:
+              schema:
+                type: string
+                example: Origin
+            X-FB-Debug:
+              schema:
+                type: string
+                example: >
+                  03bVIwTYJnh6qJe3sqWWNGapvvRoU/yKE+3nC45djcuaeV41y+6Z4SgWhK/SRB+WUUBEKWInR4hxFzHnKZ1+7Q==
+            cross-origin-resource-policy:
+              schema:
+                type: string
+                example: cross-origin
+            facebook-api-version:
+              schema:
+                type: string
+                example: v16.0
+            x-app-usage:
+              schema:
+                type: string
+                example: '{"call_count":0,"total_cputime":0,"total_time":0}'
+            x-fb-request-id:
+              schema:
+                type: string
+                example: AB0EvD-U5WkosUqnPBMwXhB
+            x-fb-rev:
+              schema:
+                type: string
+                example: '1007268877'
+            x-fb-rlafr:
+              schema:
+                type: string
+                example: '0'
+            x-fb-trace-id:
+              schema:
+                type: string
+                example: A5pEgwxfemZ
+      summary: Set or update commerce settings
+      description: |-
+        - Guide: [Sell Products & Services](https://developers.facebook.com/docs/business-messaging/whatsapp/catalogs/sell-products-and-services) (Cloud API)
+        - Guide: [Sell Products & Services](https://developers.facebook.com/docs/whatsapp/on-premises/guides/commerce-guides) (On-Premises API)
+        - Endpoint reference: [WhatsApp Business Phone Number > WhatsApp Commerce Settings](https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account-to-number-current-status/whatsapp_commerce_settings)
+      operationId: setOrUpdateCommerceSettings
+      tags:
+        - Commerce Settings
+      parameters:
+        - 
+          name: User-Agent
+          in: header
+          description: >
+            The user agent string identifying the
+            client software making the request.
+          required: false
+          schema:
+            type: string
+            default: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            example: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+        - 
+          name: Authorization
+          in: header
+          description: |
+            Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+          required: true
+          schema:
+            type: string
+            example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+            pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+        - 
+          name: is_cart_enabled
+          in: query
+          schema:
+            type: string
+            example: 'true'
+        - 
+          name: is_catalog_visible
+          in: query
+          schema:
+            type: string
+            example: 'true'
+    parameters:
+      - 
+        name: User-Agent
+        in: header
+        description: >
+          The user agent string identifying the
+          client software making the request.
+        required: false
+        schema:
+          type: string
+          default: >
+            Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+          example: >
+            Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+          pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+      - 
+        name: Authorization
+        in: header
+        description: |
+          Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+        required: true
+        schema:
+          type: string
+          example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+          pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+      - 
+        name: Version
+        in: path
+        required: true
+        schema:
+          type: string
+      - 
+        name: Phone-Number-ID
+        in: path
+        required: true
+        schema:
+          type: string
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      description: |
+        System user access token with whatsapp_business_management permission. Format: Bearer YOUR_SYSTEM_USER_ACCESS_TOKEN
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - 
+    bearerAuth: [ ]

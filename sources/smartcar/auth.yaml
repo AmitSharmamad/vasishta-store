@@ -1,0 +1,68 @@
+openapi: 3.0.0
+info:
+  title: OAuth2 Token API
+  version: 1.0.0
+  description: OAuth2 token endpoint for client credentials flow
+
+servers:
+  - url: https://iam.smartcar.com
+    description: Authentication server
+
+paths:
+  /oauth2/token:
+    post:
+      summary: Exchange credentials for access token
+      description: Request an access token using client credentials grant type
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - client_id
+                - client_secret
+                - grant_type
+              properties:
+                client_id:
+                  type: string
+                  description: The client identifier
+                  example: client_availableindashboard
+                client_secret:
+                  type: string
+                  description: The client secret
+                  example: yoursecretgeneratedindashboard
+                grant_type:
+                  type: string
+                  enum:
+                    - client_credentials
+                  description: OAuth2 grant type
+                  example: client_credentials
+      responses:
+        "200":
+          description: Successfully obtained access token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+                    description: The access token
+                  token_type:
+                    type: string
+                    description: Token type (typically Bearer)
+                  expires_in:
+                    type: integer
+                    description: Token expiration time in seconds
+        "400":
+          description: Bad request - invalid parameters
+        "401":
+          description: Unauthorized - invalid credentials
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

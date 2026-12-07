@@ -1,0 +1,747 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.machines.dev",
+  "version": "1.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.machines.dev"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "GET /v1/apps",
+   "searchable": "GET /v1/apps List Apps List all apps with the ability to filter by organization slug.\n org_slug app_role limit cursor",
+   "content": "{\"summary\":\"List Apps\",\"description\":\"List all apps with the ability to filter by organization slug.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps\",\"query\":{\"org_slug\":\"string\",\"app_role?\":\"string\",\"limit?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists apps"
+  },
+  {
+   "key": "POST /v1/apps",
+   "searchable": "POST /v1/apps Create App Create an app with the specified details in the request body.\n Idempotency-Key enable_subdomains idempotency_key name network org_slug",
+   "content": "{\"summary\":\"Create App\",\"description\":\"Create an app with the specified details in the request body.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps\",\"body\":{\"enable_subdomains?\":\"boolean\",\"idempotency_key?\":\"string\",\"name?\":\"string\",\"network?\":\"string\",\"org_slug?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates app"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}",
+   "searchable": "GET /v1/apps/{app_name} Get App Retrieve details about a specific app by its name.\n app_name",
+   "content": "{\"summary\":\"Get App\",\"description\":\"Retrieve details about a specific app by its name.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}\",\"path_params\":{\"app_name\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets app"
+  },
+  {
+   "key": "DELETE /v1/apps/{app_name}",
+   "searchable": "DELETE /v1/apps/{app_name} Destroy App Delete an app by its name.\n app_name",
+   "content": "{\"summary\":\"Destroy App\",\"description\":\"Delete an app by its name.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/apps/{app_name}\",\"path_params\":{\"app_name\":\"string\"}}}",
+   "hitl": true,
+   "label": "destroys app"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}/certificates",
+   "searchable": "GET /v1/apps/{app_name}/certificates List certificates for app app_name filter cursor limit",
+   "content": "{\"summary\":\"List certificates for app\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}/certificates\",\"path_params\":{\"app_name\":\"string\"},\"query\":{\"filter?\":\"string\",\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists certificates for app"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/certificates/acme",
+   "searchable": "POST /v1/apps/{app_name}/certificates/acme Request ACME certificate app_name hostname",
+   "content": "{\"summary\":\"Request ACME certificate\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/certificates/acme\",\"path_params\":{\"app_name\":\"string\"},\"body\":{\"hostname?\":\"string\"}}}",
+   "hitl": true,
+   "label": "requests ACME certificate"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/certificates/custom",
+   "searchable": "POST /v1/apps/{app_name}/certificates/custom Upload custom certificate app_name fullchain hostname private_key",
+   "content": "{\"summary\":\"Upload custom certificate\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/certificates/custom\",\"path_params\":{\"app_name\":\"string\"},\"body\":{\"fullchain?\":\"string\",\"hostname?\":\"string\",\"private_key?\":\"string\"}}}",
+   "hitl": true,
+   "label": "uploads custom certificate"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}/certificates/{hostname}",
+   "searchable": "GET /v1/apps/{app_name}/certificates/{hostname} Get certificate details app_name hostname",
+   "content": "{\"summary\":\"Get certificate details\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}/certificates/{hostname}\",\"path_params\":{\"app_name\":\"string\",\"hostname\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets certificate details"
+  },
+  {
+   "key": "DELETE /v1/apps/{app_name}/certificates/{hostname}",
+   "searchable": "DELETE /v1/apps/{app_name}/certificates/{hostname} Remove certificate app_name hostname",
+   "content": "{\"summary\":\"Remove certificate\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/apps/{app_name}/certificates/{hostname}\",\"path_params\":{\"app_name\":\"string\",\"hostname\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes certificate"
+  },
+  {
+   "key": "DELETE /v1/apps/{app_name}/certificates/{hostname}/acme",
+   "searchable": "DELETE /v1/apps/{app_name}/certificates/{hostname}/acme Remove ACME certificates app_name hostname",
+   "content": "{\"summary\":\"Remove ACME certificates\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/apps/{app_name}/certificates/{hostname}/acme\",\"path_params\":{\"app_name\":\"string\",\"hostname\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes ACME certificates"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/certificates/{hostname}/check",
+   "searchable": "POST /v1/apps/{app_name}/certificates/{hostname}/check Check DNS and re-validate certificate app_name hostname",
+   "content": "{\"summary\":\"Check DNS and re-validate certificate\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/certificates/{hostname}/check\",\"path_params\":{\"app_name\":\"string\",\"hostname\":\"string\"}}}",
+   "hitl": false,
+   "label": "checks DNS and re-validate certificate"
+  },
+  {
+   "key": "DELETE /v1/apps/{app_name}/certificates/{hostname}/custom",
+   "searchable": "DELETE /v1/apps/{app_name}/certificates/{hostname}/custom Remove custom certificate app_name hostname",
+   "content": "{\"summary\":\"Remove custom certificate\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/apps/{app_name}/certificates/{hostname}/custom\",\"path_params\":{\"app_name\":\"string\",\"hostname\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes custom certificate"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/deploy_token",
+   "searchable": "POST /v1/apps/{app_name}/deploy_token Create App deploy token app_name expiry",
+   "content": "{\"summary\":\"Create App deploy token\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/deploy_token\",\"path_params\":{\"app_name\":\"string\"},\"body\":{\"expiry?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates app deploy token"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}/ip_assignments",
+   "searchable": "GET /v1/apps/{app_name}/ip_assignments List IP assignments for app app_name",
+   "content": "{\"summary\":\"List IP assignments for app\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}/ip_assignments\",\"path_params\":{\"app_name\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists IP assignments for app"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/ip_assignments",
+   "searchable": "POST /v1/apps/{app_name}/ip_assignments Assign new IP address to app app_name network org_slug region service_name type",
+   "content": "{\"summary\":\"Assign new IP address to app\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/ip_assignments\",\"path_params\":{\"app_name\":\"string\"},\"body\":{\"network?\":\"string\",\"org_slug?\":\"string\",\"region?\":\"string\",\"service_name?\":\"string\",\"type?\":{}}}}",
+   "hitl": true,
+   "label": "assigns new IP address to app"
+  },
+  {
+   "key": "DELETE /v1/apps/{app_name}/ip_assignments/{ip}",
+   "searchable": "DELETE /v1/apps/{app_name}/ip_assignments/{ip} Remove IP assignment from app app_name ip",
+   "content": "{\"summary\":\"Remove IP assignment from app\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/apps/{app_name}/ip_assignments/{ip}\",\"path_params\":{\"app_name\":\"string\",\"ip\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes IP assignment from app"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}/machines",
+   "searchable": "GET /v1/apps/{app_name}/machines List Machines List all Machines associated with a specific app, with optional filters for including deleted Machines and filtering by region.\n app_name include_deleted include_leases region state summary metadata.{key} cursor limit",
+   "content": "{\"summary\":\"List Machines\",\"description\":\"List all Machines associated with a specific app, with optional filters for including deleted Machines and filtering by region.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}/machines\",\"path_params\":{\"app_name\":\"string\"},\"query\":{\"include_deleted?\":\"boolean\",\"include_leases?\":\"boolean\",\"region?\":\"string\",\"state?\":\"string\",\"summary?\":\"boolean\",\"metadata.{key}?\":\"string\",\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists machines"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/machines",
+   "searchable": "POST /v1/apps/{app_name}/machines Create Machine Create a Machine within a specific app using the details provided in the request body.\n\n**Important**: This request can fail, and you’re responsible for handling that failure. If you ask for a large Machine, or a Machine in a region we happen to be at capacity for, you might need to retry the request, or to fall back to another region. If you’re working directly with the Machines API, you’re taking some responsibility for your own orchestration!\n app_name config lease_ttl min_secrets_version name region skip_launch skip_secrets skip_service_registration",
+   "content": "{\"summary\":\"Create Machine\",\"description\":\"Create a Machine within a specific app using the details provided in the request body.\\n\\n**Important**: This request can fail, and you’re responsible for handling that failure. If you ask for a large Machine, or a Machine in a region we happen to be at capacity for, you might need to retry the request, or to fall back to another region. If you’re working directly with the Machines API, you’re taking some responsibility for your own orchestration!\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/machines\",\"path_params\":{\"app_name\":\"string\"},\"body\":{\"config?\":{\"auto_destroy?\":\"boolean\",\"cache_disk?\":{\"path?\":\"string\",\"size_mb?\":\"integer\"},\"checks?\":{\"[key]\":{\"grace_period?\":\"string\",\"headers?\":[{\"name?\":\"string\",\"values?\":[\"string\"]}],\"interval?\":\"string\",\"kind?\":[\"informational\",\"readiness\"],\"method?\":\"string\",\"path?\":\"string\",\"port?\":\"integer\",\"protocol?\":\"string\",\"timeout?\":\"string\",\"tls_server_name?\":\"string\",\"tls_skip_verify?\":\"boolean\",\"type?\":\"string\"}},\"containers?\":[{\"cmd?\":[\"string\"],\"depends_on?\":[{\"condition?\":{},\"name?\":\"string\"}],\"entrypoint?\":[\"string\"],\"env?\":{\"[key]\":\"string\"},\"env_from?\":[{\"env_var?\":\"string\",\"field_ref?\":[\"id\",\"version\",\"app_name\",\"private_ip\",\"region\",\"image\"]}],\"exec?\":[\"string\"],\"files?\":[{\"guest_path?\":\"string\",\"image_config?\":\"string\",\"mode?\":\"integer\",\"raw_value?\":\"string\",\"secret_name?\":\"string\"}],\"healthchecks?\":[{\"exec?\":{\"command?\":[\"string\"]},\"failure_threshold?\":\"integer\",\"grace_period?\":\"integer\",\"http?\":{\"headers?\":[{\"name?\":\"string\",\"values?\":[\"string\"]}],\"method?\":\"string\",\"path?\":\"string\",\"port?\":\"integer\",\"scheme?\":{},\"tls_server_name?\":\"string\",\"tls_skip_verify?\":\"boolean\"},\"interval?\":\"integer\",\"kind?\":{},\"name?\":\"string\",\"success_threshold?\":\"integer\",\"tcp?\":{\"port?\":\"integer\"},\"timeout?\":\"integer\",\"unhealthy?\":{}}],\"image?\":\"string\",\"name?\":\"string\",\"restart?\":{\"max_retries?\":\"integer\",\"policy?\":[\"no\",\"always\",\"on-failure\"]},\"secrets?\":[{\"env_var?\":\"string\",\"name?\":\"string\"}],\"stop?\":{\"signal?\":[\"SIGHUP\",\"SIGINT\",\"SIGQUIT\",\"SIGKILL\",\"SIGUSR1\",\"SIGUSR2\",\"SIGTERM\"],\"timeout?\":\"string\"},\"user?\":\"string\"}],\"disable_machine_autostart?\":\"boolean\",\"dns?\":{\"dns_forward_rules?\":[{\"addr?\":\"string\",\"basename?\":\"string\"}],\"hostname?\":\"string\",\"hostname_fqdn?\":\"string\",\"nameservers?\":[\"string\"],\"options?\":[{\"name?\":\"string\",\"value?\":\"string\"}],\"searches?\":[\"string\"],\"skip_registration?\":\"boolean\"},\"env?\":{\"[key]\":\"string\"},\"files?\":[{\"guest_path?\":\"string\",\"image_config?\":\"string\",\"mode?\":\"integer\",\"raw_value?\":\"string\",\"secret_name?\":\"string\"}],\"guest?\":{\"cpu_kind?\":\"string\",\"cpus?\":\"integer\",\"gpu_kind?\":\"string\",\"gpus?\":\"integer\",\"host_dedication_id?\":\"string\",\"kernel_args?\":[\"string\"],\"max_memory_mb?\":\"integer\",\"memory_mb?\":\"integer\",\"persist_rootfs?\":[\"never\",\"always\",\"restart\"],\"required_host_features?\":[\"string\"]},\"image?\":\"string\",\"init?\":{\"cmd?\":[\"string\"],\"entrypoint?\":[\"string\"],\"exec?\":[\"string\"],\"kernel_args?\":[\"string\"],\"swap_size_mb?\":\"integer\",\"tty?\":\"boolean\"},\"metadata?\":{\"[key]\":\"string\"},\"metrics?\":{\"https?\":\"boolean\",\"path?\":\"string\",\"port?\":\"integer\"},\"mounts?\":[{\"add_size_gb?\":\"integer\",\"add_size_percent?\":\"integer\",\"encrypted?\":\"boolean\",\"extend_threshold_percent?\":\"integer\",\"min_add_size_gb?\":\"integer\",\"name?\":\"string\",\"path?\":\"string\",\"size_gb?\":\"integer\",\"size_gb_limit?\":\"integer\",\"volume?\":\"string\"}],\"processes?\":[{\"cmd?\":[\"string\"],\"entrypoint?\":[\"string\"],\"env?\":{\"[key]\":\"string\"},\"env_from?\":[{\"env_var?\":\"string\",\"field_ref?\":[\"id\",\"version\",\"app_name\",\"private_ip\",\"region\",\"image\"]}],\"exec?\":[\"string\"],\"ignore_app_secrets?\":\"boolean\",\"secrets?\":[{\"env_var?\":\"string\",\"name?\":\"string\"}],\"user?\":\"string\"}],\"restart?\":{\"max_retries?\":\"integer\",\"policy?\":[\"no\",\"always\",\"on-failure\"]},\"rootfs?\":{\"persist?\":[\"never\",\"always\",\"restart\"],\"size_gb?\":\"integer\"},\"schedule?\":\"string\",\"services?\":[{\"autostart?\":\"boolean\",\"autostop?\":[\"off\",\"stop\",\"suspend\"],\"checks?\":[{\"grace_period?\":\"string\",\"headers?\":[{\"name?\":\"string\",\"values?\":[\"string\"]}],\"interval?\":\"string\",\"method?\":\"string\",\"path?\":\"string\",\"port?\":\"integer\",\"protocol?\":\"string\",\"timeout?\":\"string\",\"tls_server_name?\":\"string\",\"tls_skip_verify?\":\"boolean\",\"type?\":\"string\"}],\"concurrency?\":{\"hard_limit?\":\"integer\",\"soft_limit?\":\"integer\",\"type?\":\"string\"},\"force_instance_description?\":\"string\",\"force_instance_key?\":\"string\",\"internal_port?\":\"integer\",\"min_machines_running?\":\"integer\",\"ports?\":[{\"end_port?\":\"integer\",\"force_https?\":\"boolean\",\"handlers?\":[\"string\"],\"http_options?\":{\"compress?\":\"boolean\",\"h2_backend?\":\"boolean\",\"headers_read_timeout?\":\"integer\",\"idle_timeout?\":\"integer\",\"replay_cache?\":[{\"allow_bypass?\":\"boolean\",\"name?\":\"string\",\"path_prefix?\":\"string\",\"ttl_seconds?\":\"integer\",\"type?\":[\"cookie\",\"header\"]}],\"response?\":{\"headers?\":{\"[key]\":{}},\"pristine?\":\"boolean\"}},\"port?\":\"integer\",\"proxy_proto_options?\":{\"fly_src?\":\"boolean\",\"version?\":\"string\"},\"start_port?\":\"integer\",\"tls_options?\":{\"alpn?\":[\"string\"],\"default_self_signed?\":\"boolean\",\"versions?\":[\"string\"]}}],\"protocol?\":\"string\"}],\"size?\":\"string\",\"spot?\":{\"max_price_fraction?\":\"number\"},\"standbys?\":[\"string\"],\"statics?\":[{\"guest_path\":\"string\",\"index_document?\":\"string\",\"tigris_bucket?\":\"string\",\"url_prefix\":\"string\"}],\"stop_config?\":{\"signal?\":[\"SIGHUP\",\"SIGINT\",\"SIGQUIT\",\"SIGKILL\",\"SIGUSR1\",\"SIGUSR2\",\"SIGTERM\"],\"timeout?\":\"string\"}},\"lease_ttl?\":\"integer\",\"min_secrets_version?\":\"integer\",\"name?\":\"string\",\"region?\":\"string\",\"skip_launch?\":\"boolean\",\"skip_secrets?\":\"boolean\",\"skip_service_registration?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates machine"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}/machines/{machine_id}",
+   "searchable": "GET /v1/apps/{app_name}/machines/{machine_id} Get Machine Get details of a specific Machine within an app by the Machine ID.\n app_name machine_id version include_leases",
+   "content": "{\"summary\":\"Get Machine\",\"description\":\"Get details of a specific Machine within an app by the Machine ID.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"},\"query\":{\"version?\":\"string\",\"include_leases?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets machine"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/machines/{machine_id}",
+   "searchable": "POST /v1/apps/{app_name}/machines/{machine_id} Update Machine Update a Machine's configuration using the details provided in the request body.\n app_name machine_id config current_version lease_ttl min_secrets_version name region skip_launch skip_secrets skip_service_registration",
+   "content": "{\"summary\":\"Update Machine\",\"description\":\"Update a Machine's configuration using the details provided in the request body.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"},\"body\":{\"config?\":{\"auto_destroy?\":\"boolean\",\"cache_disk?\":{\"path?\":\"string\",\"size_mb?\":\"integer\"},\"checks?\":{\"[key]\":{\"grace_period?\":\"string\",\"headers?\":[{\"name?\":\"string\",\"values?\":[\"string\"]}],\"interval?\":\"string\",\"kind?\":[\"informational\",\"readiness\"],\"method?\":\"string\",\"path?\":\"string\",\"port?\":\"integer\",\"protocol?\":\"string\",\"timeout?\":\"string\",\"tls_server_name?\":\"string\",\"tls_skip_verify?\":\"boolean\",\"type?\":\"string\"}},\"containers?\":[{\"cmd?\":[\"string\"],\"depends_on?\":[{\"condition?\":{},\"name?\":\"string\"}],\"entrypoint?\":[\"string\"],\"env?\":{\"[key]\":\"string\"},\"env_from?\":[{\"env_var?\":\"string\",\"field_ref?\":[\"id\",\"version\",\"app_name\",\"private_ip\",\"region\",\"image\"]}],\"exec?\":[\"string\"],\"files?\":[{\"guest_path?\":\"string\",\"image_config?\":\"string\",\"mode?\":\"integer\",\"raw_value?\":\"string\",\"secret_name?\":\"string\"}],\"healthchecks?\":[{\"exec?\":{\"command?\":[\"string\"]},\"failure_threshold?\":\"integer\",\"grace_period?\":\"integer\",\"http?\":{\"headers?\":[{\"name?\":\"string\",\"values?\":[\"string\"]}],\"method?\":\"string\",\"path?\":\"string\",\"port?\":\"integer\",\"scheme?\":{},\"tls_server_name?\":\"string\",\"tls_skip_verify?\":\"boolean\"},\"interval?\":\"integer\",\"kind?\":{},\"name?\":\"string\",\"success_threshold?\":\"integer\",\"tcp?\":{\"port?\":\"integer\"},\"timeout?\":\"integer\",\"unhealthy?\":{}}],\"image?\":\"string\",\"name?\":\"string\",\"restart?\":{\"max_retries?\":\"integer\",\"policy?\":[\"no\",\"always\",\"on-failure\"]},\"secrets?\":[{\"env_var?\":\"string\",\"name?\":\"string\"}],\"stop?\":{\"signal?\":[\"SIGHUP\",\"SIGINT\",\"SIGQUIT\",\"SIGKILL\",\"SIGUSR1\",\"SIGUSR2\",\"SIGTERM\"],\"timeout?\":\"string\"},\"user?\":\"string\"}],\"disable_machine_autostart?\":\"boolean\",\"dns?\":{\"dns_forward_rules?\":[{\"addr?\":\"string\",\"basename?\":\"string\"}],\"hostname?\":\"string\",\"hostname_fqdn?\":\"string\",\"nameservers?\":[\"string\"],\"options?\":[{\"name?\":\"string\",\"value?\":\"string\"}],\"searches?\":[\"string\"],\"skip_registration?\":\"boolean\"},\"env?\":{\"[key]\":\"string\"},\"files?\":[{\"guest_path?\":\"string\",\"image_config?\":\"string\",\"mode?\":\"integer\",\"raw_value?\":\"string\",\"secret_name?\":\"string\"}],\"guest?\":{\"cpu_kind?\":\"string\",\"cpus?\":\"integer\",\"gpu_kind?\":\"string\",\"gpus?\":\"integer\",\"host_dedication_id?\":\"string\",\"kernel_args?\":[\"string\"],\"max_memory_mb?\":\"integer\",\"memory_mb?\":\"integer\",\"persist_rootfs?\":[\"never\",\"always\",\"restart\"],\"required_host_features?\":[\"string\"]},\"image?\":\"string\",\"init?\":{\"cmd?\":[\"string\"],\"entrypoint?\":[\"string\"],\"exec?\":[\"string\"],\"kernel_args?\":[\"string\"],\"swap_size_mb?\":\"integer\",\"tty?\":\"boolean\"},\"metadata?\":{\"[key]\":\"string\"},\"metrics?\":{\"https?\":\"boolean\",\"path?\":\"string\",\"port?\":\"integer\"},\"mounts?\":[{\"add_size_gb?\":\"integer\",\"add_size_percent?\":\"integer\",\"encrypted?\":\"boolean\",\"extend_threshold_percent?\":\"integer\",\"min_add_size_gb?\":\"integer\",\"name?\":\"string\",\"path?\":\"string\",\"size_gb?\":\"integer\",\"size_gb_limit?\":\"integer\",\"volume?\":\"string\"}],\"processes?\":[{\"cmd?\":[\"string\"],\"entrypoint?\":[\"string\"],\"env?\":{\"[key]\":\"string\"},\"env_from?\":[{\"env_var?\":\"string\",\"field_ref?\":[\"id\",\"version\",\"app_name\",\"private_ip\",\"region\",\"image\"]}],\"exec?\":[\"string\"],\"ignore_app_secrets?\":\"boolean\",\"secrets?\":[{\"env_var?\":\"string\",\"name?\":\"string\"}],\"user?\":\"string\"}],\"restart?\":{\"max_retries?\":\"integer\",\"policy?\":[\"no\",\"always\",\"on-failure\"]},\"rootfs?\":{\"persist?\":[\"never\",\"always\",\"restart\"],\"size_gb?\":\"integer\"},\"schedule?\":\"string\",\"services?\":[{\"autostart?\":\"boolean\",\"autostop?\":[\"off\",\"stop\",\"suspend\"],\"checks?\":[{\"grace_period?\":\"string\",\"headers?\":[{\"name?\":\"string\",\"values?\":[\"string\"]}],\"interval?\":\"string\",\"method?\":\"string\",\"path?\":\"string\",\"port?\":\"integer\",\"protocol?\":\"string\",\"timeout?\":\"string\",\"tls_server_name?\":\"string\",\"tls_skip_verify?\":\"boolean\",\"type?\":\"string\"}],\"concurrency?\":{\"hard_limit?\":\"integer\",\"soft_limit?\":\"integer\",\"type?\":\"string\"},\"force_instance_description?\":\"string\",\"force_instance_key?\":\"string\",\"internal_port?\":\"integer\",\"min_machines_running?\":\"integer\",\"ports?\":[{\"end_port?\":\"integer\",\"force_https?\":\"boolean\",\"handlers?\":[\"string\"],\"http_options?\":{\"compress?\":\"boolean\",\"h2_backend?\":\"boolean\",\"headers_read_timeout?\":\"integer\",\"idle_timeout?\":\"integer\",\"replay_cache?\":[{\"allow_bypass?\":\"boolean\",\"name?\":\"string\",\"path_prefix?\":\"string\",\"ttl_seconds?\":\"integer\",\"type?\":[\"cookie\",\"header\"]}],\"response?\":{\"headers?\":{\"[key]\":{}},\"pristine?\":\"boolean\"}},\"port?\":\"integer\",\"proxy_proto_options?\":{\"fly_src?\":\"boolean\",\"version?\":\"string\"},\"start_port?\":\"integer\",\"tls_options?\":{\"alpn?\":[\"string\"],\"default_self_signed?\":\"boolean\",\"versions?\":[\"string\"]}}],\"protocol?\":\"string\"}],\"size?\":\"string\",\"spot?\":{\"max_price_fraction?\":\"number\"},\"standbys?\":[\"string\"],\"statics?\":[{\"guest_path\":\"string\",\"index_document?\":\"string\",\"tigris_bucket?\":\"string\",\"url_prefix\":\"string\"}],\"stop_config?\":{\"signal?\":[\"SIGHUP\",\"SIGINT\",\"SIGQUIT\",\"SIGKILL\",\"SIGUSR1\",\"SIGUSR2\",\"SIGTERM\"],\"timeout?\":\"string\"}},\"current_version?\":\"string\",\"lease_ttl?\":\"integer\",\"min_secrets_version?\":\"integer\",\"name?\":\"string\",\"region?\":\"string\",\"skip_launch?\":\"boolean\",\"skip_secrets?\":\"boolean\",\"skip_service_registration?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates machine"
+  },
+  {
+   "key": "DELETE /v1/apps/{app_name}/machines/{machine_id}",
+   "searchable": "DELETE /v1/apps/{app_name}/machines/{machine_id} Destroy Machine Delete a specific Machine within an app by Machine ID.\n\nOnly a Machine in the `stopped`, `suspended`, `failed`, `pending` or `archived` state can be deleted. Deleting a Machine in any other state, such as `started`, fails with `412 Precondition Failed` unless you set `force=true`, which kills the Machine first. Deleting a Machine that is already `destroying` or `destroyed` succeeds without doing anything.\n\nIf someone else holds a lease on the Machine, the request fails with `409 Conflict`. Pass the lease nonce in the `fly-machine-lease-nonce` header to delete a Machine you hold the lease on.\n app_name machine_id force",
+   "content": "{\"summary\":\"Destroy Machine\",\"description\":\"Delete a specific Machine within an app by Machine ID.\\n\\nOnly a Machine in the `stopped`, `suspended`, `failed`, `pending` or `archived` state can be deleted. Deleting a Machine in any other state, such as `started`, fails with `412 Precondition Failed` unless you set `force=true`, which kills the Machine first. Deleting a Machine that is already `destroying` or `destroyed` succeeds without doing anything.\\n\\nIf someone else holds a lease on the Machine, the request fails with `409 Conflict`. Pass the lease nonce in the `fly-machine-lease-nonce` header to delete a Machine you hold the lease on.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"},\"query\":{\"force?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "destroys machine"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/machines/{machine_id}/cordon",
+   "searchable": "POST /v1/apps/{app_name}/machines/{machine_id}/cordon Cordon Machine “Cordoning” a Machine refers to disabling its services, so the Fly Proxy won’t route requests to it. In flyctl this is used by blue/green deployments; one set of Machines is started up with services disabled, and when they are all healthy, the services are enabled on the new Machines and disabled on the old ones.\n app_name machine_id",
+   "content": "{\"summary\":\"Cordon Machine\",\"description\":\"“Cordoning” a Machine refers to disabling its services, so the Fly Proxy won’t route requests to it. In flyctl this is used by blue/green deployments; one set of Machines is started up with services disabled, and when they are all healthy, the services are enabled on the new Machines and disabled on the old ones.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/cordon\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "cordons machine"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}/machines/{machine_id}/events",
+   "searchable": "GET /v1/apps/{app_name}/machines/{machine_id}/events List Events List all events associated with a specific Machine within an app.\n app_name machine_id limit",
+   "content": "{\"summary\":\"List Events\",\"description\":\"List all events associated with a specific Machine within an app.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/events\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"},\"query\":{\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists events"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/machines/{machine_id}/exec",
+   "searchable": "POST /v1/apps/{app_name}/machines/{machine_id}/exec Execute Command Execute a command on a specific Machine and return a JSON response containing\nstdout, stderr, exit_code, and exit_signal.\n\nA completed command returns HTTP 200, including when the command exits\nunsuccessfully.\n\nHTTP 412 is returned when the Machine is not running. On Machines without\ncontainers, it can also indicate an error before or during command execution.\nFor example, the executable may be missing or lack execute permission. The\n`error` field describes the failure.\n\nHTTP 413 responses include a `status` field identifying the size limit that was\nexceeded:\n\n* `exec_request_too_large`: the Machine rejected the exec request as too large.\n  The error message is `exec request rejected: payload too large`. The limit\n  applies to the encoded request sent to the Machine, which can differ in size\n  from the public API request.\n* `exec_output_too_large`: the command ran, but its output could not be returned\n  because it exceeded the maximum allowed response size after JSON encoding.\n app_name machine_id cmd command container machine stdin timeout",
+   "content": "{\"summary\":\"Execute Command\",\"description\":\"Execute a command on a specific Machine and return a JSON response containing\\nstdout, stderr, exit_code, and exit_signal.\\n\\nA completed command returns HTTP 200, including when the command exits\\nunsuccessfully.\\n\\nHTTP 412 is returned when the Machine is not running. On Machines without\\ncontainers, it can also indicate an error before or during command execution.\\nFor example, the executable may be missing or lack execute permission. The\\n`error` field describes the failure.\\n\\nHTTP 413 responses include a `status` field identifying the size limit that was\\nexceeded:\\n\\n* `exec_request_too_large`: the Machine rejected the exec request as too large.\\n  The error message is `exec request rejected: payload too large`. The limit\\n  applies to the encoded request sent to the Machine, which can differ in size\\n  from the public API request.\\n* `exec_output_too_large`: the command ran, but its output could not be returned\\n  because it exceeded the maximum allowed response size after JSON encoding.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/exec\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"},\"body\":{\"cmd?\":\"string\",\"command?\":[\"string\"],\"container?\":\"string\",\"machine?\":\"boolean\",\"stdin?\":\"string\",\"timeout?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "executes command"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}/machines/{machine_id}/lease",
+   "searchable": "GET /v1/apps/{app_name}/machines/{machine_id}/lease Get Lease Retrieve the current lease of a specific Machine within an app. Machine leases can be used to obtain an exclusive lock on modifying a Machine.\n app_name machine_id",
+   "content": "{\"summary\":\"Get Lease\",\"description\":\"Retrieve the current lease of a specific Machine within an app. Machine leases can be used to obtain an exclusive lock on modifying a Machine.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/lease\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets lease"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/machines/{machine_id}/lease",
+   "searchable": "POST /v1/apps/{app_name}/machines/{machine_id}/lease Create Lease Create a lease for a specific Machine within an app using the details provided in the request body. Machine leases can be used to obtain an exclusive lock on modifying a Machine.\n app_name machine_id fly-machine-lease-nonce ttl description ttl",
+   "content": "{\"summary\":\"Create Lease\",\"description\":\"Create a lease for a specific Machine within an app using the details provided in the request body. Machine leases can be used to obtain an exclusive lock on modifying a Machine.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/lease\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"},\"query\":{\"ttl?\":\"integer\"},\"body\":{\"description?\":\"string\",\"ttl?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "creates lease"
+  },
+  {
+   "key": "DELETE /v1/apps/{app_name}/machines/{machine_id}/lease",
+   "searchable": "DELETE /v1/apps/{app_name}/machines/{machine_id}/lease Release Lease Release the lease of a specific Machine within an app. Machine leases can be used to obtain an exclusive lock on modifying a Machine.\n app_name machine_id fly-machine-lease-nonce",
+   "content": "{\"summary\":\"Release Lease\",\"description\":\"Release the lease of a specific Machine within an app. Machine leases can be used to obtain an exclusive lock on modifying a Machine.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/lease\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "releases lease"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}/machines/{machine_id}/memory",
+   "searchable": "GET /v1/apps/{app_name}/machines/{machine_id}/memory Get Machine Memory Get the current memory limit of a started Firecracker Machine, and how far it can be raised. app_name machine_id",
+   "content": "{\"summary\":\"Get Machine Memory\",\"description\":\"Get the current memory limit of a started Firecracker Machine, and how far it can be raised.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/memory\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets machine memory"
+  },
+  {
+   "key": "PUT /v1/apps/{app_name}/machines/{machine_id}/memory",
+   "searchable": "PUT /v1/apps/{app_name}/machines/{machine_id}/memory Set Machine Memory Limit Set the memory limit of a started Firecracker Machine by resizing its memory balloon. The limit lasts until the Machine stops or is updated.\n+ Fails with 409 while the Machine has a lease, even when the lease nonce is passed. app_name machine_id limit_mb",
+   "content": "{\"summary\":\"Set Machine Memory Limit\",\"description\":\"Set the memory limit of a started Firecracker Machine by resizing its memory balloon. The limit lasts until the Machine stops or is updated.\\n+ Fails with 409 while the Machine has a lease, even when the lease nonce is passed.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/memory\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"},\"body\":{\"limit_mb?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "sets machine memory limit"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/machines/{machine_id}/memory/reclaim",
+   "searchable": "POST /v1/apps/{app_name}/machines/{machine_id}/memory/reclaim Reclaim Machine Memory Return unused memory of a started Firecracker Machine to the host. The memory balloon is inflated by `amount_mb` for a few seconds and then deflated again, so the Machine's memory limit does not change.\n+ Fails with 409 while the Machine has a lease, even when the lease nonce is passed. app_name machine_id amount_mb",
+   "content": "{\"summary\":\"Reclaim Machine Memory\",\"description\":\"Return unused memory of a started Firecracker Machine to the host. The memory balloon is inflated by `amount_mb` for a few seconds and then deflated again, so the Machine's memory limit does not change.\\n+ Fails with 409 while the Machine has a lease, even when the lease nonce is passed.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/memory/reclaim\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"},\"body\":{\"amount_mb?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "creates reclaim machine memory"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}/machines/{machine_id}/metadata",
+   "searchable": "GET /v1/apps/{app_name}/machines/{machine_id}/metadata Get Metadata Retrieve metadata for a specific Machine within an app.\n app_name machine_id",
+   "content": "{\"summary\":\"Get Metadata\",\"description\":\"Retrieve metadata for a specific Machine within an app.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/metadata\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets metadata"
+  },
+  {
+   "key": "PUT /v1/apps/{app_name}/machines/{machine_id}/metadata",
+   "searchable": "PUT /v1/apps/{app_name}/machines/{machine_id}/metadata Update Metadata (deprecated PUT alias of PATCH) Deprecated: use `PATCH` on the same path, which this is identical to.\n+ Despite the method, this does not replace the metadata: keys that are not in the request are left untouched. Null values and empty strings remove keys.\n+ If `machine_version` is provided and no longer matches the current machine version, returns 412 Precondition Failed. app_name machine_id machine_version metadata updated_at",
+   "content": "{\"summary\":\"Update Metadata (deprecated PUT alias of PATCH)\",\"description\":\"Deprecated: use `PATCH` on the same path, which this is identical to.\\n+ Despite the method, this does not replace the metadata: keys that are not in the request are left untouched. Null values and empty strings remove keys.\\n+ If `machine_version` is provided and no longer matches the current machine version, returns 412 Precondition Failed.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/metadata\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"},\"body\":{\"machine_version?\":\"string\",\"metadata?\":{\"[key]\":\"string\"},\"updated_at?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates metadata (deprecated PUT alias of PATCH)"
+  },
+  {
+   "key": "PATCH /v1/apps/{app_name}/machines/{machine_id}/metadata",
+   "searchable": "PATCH /v1/apps/{app_name}/machines/{machine_id}/metadata Update Metadata (set/remove multiple keys) Update multiple metadata keys at once. Keys that are not in the request are left untouched. Null values and empty strings remove keys.\n+ If `machine_version` is provided and no longer matches the current machine version, returns 412 Precondition Failed. app_name machine_id machine_version metadata updated_at",
+   "content": "{\"summary\":\"Update Metadata (set/remove multiple keys)\",\"description\":\"Update multiple metadata keys at once. Keys that are not in the request are left untouched. Null values and empty strings remove keys.\\n+ If `machine_version` is provided and no longer matches the current machine version, returns 412 Precondition Failed.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/metadata\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"},\"body\":{\"machine_version?\":\"string\",\"metadata?\":{\"[key]\":\"string\"},\"updated_at?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates metadata (set/remove multiple keys)"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}/machines/{machine_id}/metadata/{key}",
+   "searchable": "GET /v1/apps/{app_name}/machines/{machine_id}/metadata/{key} Get Metadata Value Get the value of a specific metadata key app_name machine_id key",
+   "content": "{\"summary\":\"Get Metadata Value\",\"description\":\"Get the value of a specific metadata key\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/metadata/{key}\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\",\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets metadata value"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/machines/{machine_id}/metadata/{key}",
+   "searchable": "POST /v1/apps/{app_name}/machines/{machine_id}/metadata/{key} Upsert Metadata Key Update metadata for a specific machine within an app by providing a metadata key.\n app_name machine_id key updated_at value",
+   "content": "{\"summary\":\"Upsert Metadata Key\",\"description\":\"Update metadata for a specific machine within an app by providing a metadata key.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/metadata/{key}\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\",\"key\":\"string\"},\"body\":{\"updated_at?\":\"string\",\"value?\":\"string\"}}}",
+   "hitl": true,
+   "label": "upserts metadata Key"
+  },
+  {
+   "key": "DELETE /v1/apps/{app_name}/machines/{machine_id}/metadata/{key}",
+   "searchable": "DELETE /v1/apps/{app_name}/machines/{machine_id}/metadata/{key} Delete Metadata Delete metadata for a specific Machine within an app by providing a metadata key.\n app_name machine_id key",
+   "content": "{\"summary\":\"Delete Metadata\",\"description\":\"Delete metadata for a specific Machine within an app by providing a metadata key.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/metadata/{key}\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\",\"key\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes metadata"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}/machines/{machine_id}/ps",
+   "searchable": "GET /v1/apps/{app_name}/machines/{machine_id}/ps List Processes List all processes running on a specific Machine within an app, with optional sorting parameters. The Machine must be started.\n app_name machine_id sort_by order",
+   "content": "{\"summary\":\"List Processes\",\"description\":\"List all processes running on a specific Machine within an app, with optional sorting parameters. The Machine must be started.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/ps\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"},\"query\":{\"sort_by?\":[\"cpu\",\"pid\",\"stime\",\"rtime\"],\"order?\":[\"asc\",\"desc\"]}}}",
+   "hitl": false,
+   "label": "lists processes"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/machines/{machine_id}/restart",
+   "searchable": "POST /v1/apps/{app_name}/machines/{machine_id}/restart Restart Machine Restart a specific Machine within an app, with an optional timeout parameter.\n app_name machine_id timeout signal",
+   "content": "{\"summary\":\"Restart Machine\",\"description\":\"Restart a specific Machine within an app, with an optional timeout parameter.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/restart\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"},\"query\":{\"timeout?\":\"string\",\"signal?\":[\"SIGHUP\",\"SIGINT\",\"SIGQUIT\",\"SIGKILL\",\"SIGUSR1\",\"SIGUSR2\",\"SIGTERM\"]}}}",
+   "hitl": true,
+   "label": "restarts machine"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/machines/{machine_id}/signal",
+   "searchable": "POST /v1/apps/{app_name}/machines/{machine_id}/signal Signal Machine Send a signal to a specific Machine within an app using the details provided in the request body.\n app_name machine_id signal",
+   "content": "{\"summary\":\"Signal Machine\",\"description\":\"Send a signal to a specific Machine within an app using the details provided in the request body.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/signal\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"},\"body\":{\"signal?\":[\"SIGABRT\",\"SIGALRM\",\"SIGFPE\",\"SIGHUP\",\"SIGILL\",\"SIGINT\",\"SIGKILL\",\"SIGPIPE\",\"SIGQUIT\",\"SIGSEGV\",\"SIGTERM\",\"SIGTRAP\",\"SIGUSR1\",\"SIGUSR2\"]}}}",
+   "hitl": true,
+   "label": "signals machine"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/machines/{machine_id}/start",
+   "searchable": "POST /v1/apps/{app_name}/machines/{machine_id}/start Start Machine Start a specific Machine within an app.\n app_name machine_id",
+   "content": "{\"summary\":\"Start Machine\",\"description\":\"Start a specific Machine within an app.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/start\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "starts machine"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/machines/{machine_id}/stop",
+   "searchable": "POST /v1/apps/{app_name}/machines/{machine_id}/stop Stop Machine Stop a specific Machine within an app, with an optional request body to specify signal and timeout.\n app_name machine_id signal timeout",
+   "content": "{\"summary\":\"Stop Machine\",\"description\":\"Stop a specific Machine within an app, with an optional request body to specify signal and timeout.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/stop\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"},\"body\":{\"signal?\":[\"SIGHUP\",\"SIGINT\",\"SIGQUIT\",\"SIGKILL\",\"SIGUSR1\",\"SIGUSR2\",\"SIGTERM\"],\"timeout?\":\"string\"}}}",
+   "hitl": true,
+   "label": "stops machine"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/machines/{machine_id}/suspend",
+   "searchable": "POST /v1/apps/{app_name}/machines/{machine_id}/suspend Suspend Machine Suspend a specific Machine within an app. The next start operation will attempt (but is not guaranteed) to resume the Machine from a snapshot taken at suspension time, rather than performing a cold boot.\n app_name machine_id",
+   "content": "{\"summary\":\"Suspend Machine\",\"description\":\"Suspend a specific Machine within an app. The next start operation will attempt (but is not guaranteed) to resume the Machine from a snapshot taken at suspension time, rather than performing a cold boot.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/suspend\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "suspends machine"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/machines/{machine_id}/uncordon",
+   "searchable": "POST /v1/apps/{app_name}/machines/{machine_id}/uncordon Uncordon Machine “Cordoning” a Machine refers to disabling its services, so the Fly Proxy won’t route requests to it. In flyctl this is used by blue/green deployments; one set of Machines is started up with services disabled, and when they are all healthy, the services are enabled on the new Machines and disabled on the old ones.\n app_name machine_id",
+   "content": "{\"summary\":\"Uncordon Machine\",\"description\":\"“Cordoning” a Machine refers to disabling its services, so the Fly Proxy won’t route requests to it. In flyctl this is used by blue/green deployments; one set of Machines is started up with services disabled, and when they are all healthy, the services are enabled on the new Machines and disabled on the old ones.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/uncordon\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates uncordon Machine"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}/machines/{machine_id}/versions",
+   "searchable": "GET /v1/apps/{app_name}/machines/{machine_id}/versions List Versions List all versions of the configuration for a specific Machine within an app.\n app_name machine_id",
+   "content": "{\"summary\":\"List Versions\",\"description\":\"List all versions of the configuration for a specific Machine within an app.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/versions\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists versions"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}/machines/{machine_id}/wait",
+   "searchable": "GET /v1/apps/{app_name}/machines/{machine_id}/wait Wait for State Wait for a Machine to reach a specific state. Specify the desired state with the state parameter. See the [Machine states table](https://fly.io/docs/machines/working-with-machines/#machine-states) for a list of possible states. The default for this parameter is `started`.\n\nThis request will block for up to 60 seconds. Set a shorter timeout with the timeout parameter.\n app_name machine_id version instance_id from_event_id timeout state",
+   "content": "{\"summary\":\"Wait for State\",\"description\":\"Wait for a Machine to reach a specific state. Specify the desired state with the state parameter. See the [Machine states table](https://fly.io/docs/machines/working-with-machines/#machine-states) for a list of possible states. The default for this parameter is `started`.\\n\\nThis request will block for up to 60 seconds. Set a shorter timeout with the timeout parameter.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}/machines/{machine_id}/wait\",\"path_params\":{\"app_name\":\"string\",\"machine_id\":\"string\"},\"query\":{\"version?\":\"string\",\"instance_id?\":\"string\",\"from_event_id?\":\"string\",\"timeout?\":\"integer\",\"state?\":[\"started\",\"stopped\",\"suspended\",\"destroyed\",\"failed\",\"archived\",\"settled\"]}}}",
+   "hitl": false,
+   "label": "reads wait for State"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}/secretkeys",
+   "searchable": "GET /v1/apps/{app_name}/secretkeys List secret keys belonging to an app app_name min_version types",
+   "content": "{\"summary\":\"List secret keys belonging to an app\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}/secretkeys\",\"path_params\":{\"app_name\":\"string\"},\"query\":{\"min_version?\":\"string\",\"types?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists secret keys belonging to an app"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}/secretkeys/{secret_name}",
+   "searchable": "GET /v1/apps/{app_name}/secretkeys/{secret_name} Get an app's secret key app_name secret_name min_version",
+   "content": "{\"summary\":\"Get an app's secret key\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}/secretkeys/{secret_name}\",\"path_params\":{\"app_name\":\"string\",\"secret_name\":\"string\"},\"query\":{\"min_version?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an app's secret key"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/secretkeys/{secret_name}",
+   "searchable": "POST /v1/apps/{app_name}/secretkeys/{secret_name} Create or update a secret key app_name secret_name type value",
+   "content": "{\"summary\":\"Create or update a secret key\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/secretkeys/{secret_name}\",\"path_params\":{\"app_name\":\"string\",\"secret_name\":\"string\"},\"body\":{\"type?\":\"string\",\"value?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates or updates a secret key"
+  },
+  {
+   "key": "DELETE /v1/apps/{app_name}/secretkeys/{secret_name}",
+   "searchable": "DELETE /v1/apps/{app_name}/secretkeys/{secret_name} Delete an app's secret key app_name secret_name",
+   "content": "{\"summary\":\"Delete an app's secret key\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/apps/{app_name}/secretkeys/{secret_name}\",\"path_params\":{\"app_name\":\"string\",\"secret_name\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes an app's secret key"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/secretkeys/{secret_name}/decrypt",
+   "searchable": "POST /v1/apps/{app_name}/secretkeys/{secret_name}/decrypt Decrypt with a secret key The request must come from a Machine of the app; otherwise it fails with 403. app_name secret_name min_version associated_data ciphertext",
+   "content": "{\"summary\":\"Decrypt with a secret key\",\"description\":\"The request must come from a Machine of the app; otherwise it fails with 403.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/secretkeys/{secret_name}/decrypt\",\"path_params\":{\"app_name\":\"string\",\"secret_name\":\"string\"},\"query\":{\"min_version?\":\"string\"},\"body\":{\"associated_data?\":\"string\",\"ciphertext?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates decrypt with a secret key"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/secretkeys/{secret_name}/encrypt",
+   "searchable": "POST /v1/apps/{app_name}/secretkeys/{secret_name}/encrypt Encrypt with a secret key The request must come from a Machine of the app; otherwise it fails with 403. app_name secret_name min_version associated_data plaintext",
+   "content": "{\"summary\":\"Encrypt with a secret key\",\"description\":\"The request must come from a Machine of the app; otherwise it fails with 403.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/secretkeys/{secret_name}/encrypt\",\"path_params\":{\"app_name\":\"string\",\"secret_name\":\"string\"},\"query\":{\"min_version?\":\"string\"},\"body\":{\"associated_data?\":\"string\",\"plaintext?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates encrypt with a secret key"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/secretkeys/{secret_name}/generate",
+   "searchable": "POST /v1/apps/{app_name}/secretkeys/{secret_name}/generate Generate a random secret key app_name secret_name type value",
+   "content": "{\"summary\":\"Generate a random secret key\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/secretkeys/{secret_name}/generate\",\"path_params\":{\"app_name\":\"string\",\"secret_name\":\"string\"},\"body\":{\"type?\":\"string\",\"value?\":\"string\"}}}",
+   "hitl": true,
+   "label": "generates a random secret key"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/secretkeys/{secret_name}/sign",
+   "searchable": "POST /v1/apps/{app_name}/secretkeys/{secret_name}/sign Sign with a secret key The request must come from a Machine of the app; otherwise it fails with 403. app_name secret_name min_version plaintext",
+   "content": "{\"summary\":\"Sign with a secret key\",\"description\":\"The request must come from a Machine of the app; otherwise it fails with 403.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/secretkeys/{secret_name}/sign\",\"path_params\":{\"app_name\":\"string\",\"secret_name\":\"string\"},\"query\":{\"min_version?\":\"string\"},\"body\":{\"plaintext?\":\"string\"}}}",
+   "hitl": true,
+   "label": "signs with a secret key"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/secretkeys/{secret_name}/verify",
+   "searchable": "POST /v1/apps/{app_name}/secretkeys/{secret_name}/verify Verify with a secret key The request must come from a Machine of the app; otherwise it fails with 403. Responds with 204 if the signature is valid. app_name secret_name min_version plaintext signature",
+   "content": "{\"summary\":\"Verify with a secret key\",\"description\":\"The request must come from a Machine of the app; otherwise it fails with 403. Responds with 204 if the signature is valid.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/secretkeys/{secret_name}/verify\",\"path_params\":{\"app_name\":\"string\",\"secret_name\":\"string\"},\"query\":{\"min_version?\":\"string\"},\"body\":{\"plaintext?\":\"string\",\"signature?\":\"string\"}}}",
+   "hitl": true,
+   "label": "verifies with a secret key"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}/secrets",
+   "searchable": "GET /v1/apps/{app_name}/secrets List app secrets belonging to an app app_name min_version show_secrets",
+   "content": "{\"summary\":\"List app secrets belonging to an app\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}/secrets\",\"path_params\":{\"app_name\":\"string\"},\"query\":{\"min_version?\":\"string\",\"show_secrets?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists app secrets belonging to an app"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/secrets",
+   "searchable": "POST /v1/apps/{app_name}/secrets Update app secrets belonging to an app Running Machines don't pick up the change on their own: create or update Machines with `min_secrets_version` set to the returned `version` for them to see it. app_name values",
+   "content": "{\"summary\":\"Update app secrets belonging to an app\",\"description\":\"Running Machines don't pick up the change on their own: create or update Machines with `min_secrets_version` set to the returned `version` for them to see it.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/secrets\",\"path_params\":{\"app_name\":\"string\"},\"body\":{\"values?\":{\"[key]\":\"string\"}}}}",
+   "hitl": true,
+   "label": "updates app secrets belonging to an app"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}/secrets/{secret_name}",
+   "searchable": "GET /v1/apps/{app_name}/secrets/{secret_name} Get an app secret app_name secret_name min_version show_secrets",
+   "content": "{\"summary\":\"Get an app secret\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}/secrets/{secret_name}\",\"path_params\":{\"app_name\":\"string\",\"secret_name\":\"string\"},\"query\":{\"min_version?\":\"string\",\"show_secrets?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets an app secret"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/secrets/{secret_name}",
+   "searchable": "POST /v1/apps/{app_name}/secrets/{secret_name} Create or update Secret Running Machines don't pick up the change on their own: create or update Machines with `min_secrets_version` set to the returned `version` for them to see it. app_name secret_name value",
+   "content": "{\"summary\":\"Create or update Secret\",\"description\":\"Running Machines don't pick up the change on their own: create or update Machines with `min_secrets_version` set to the returned `version` for them to see it.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/secrets/{secret_name}\",\"path_params\":{\"app_name\":\"string\",\"secret_name\":\"string\"},\"body\":{\"value?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates or updates Secret"
+  },
+  {
+   "key": "DELETE /v1/apps/{app_name}/secrets/{secret_name}",
+   "searchable": "DELETE /v1/apps/{app_name}/secrets/{secret_name} Delete an app secret Running Machines don't pick up the change on their own: create or update Machines with `min_secrets_version` set to the returned `version` for them to see it. app_name secret_name",
+   "content": "{\"summary\":\"Delete an app secret\",\"description\":\"Running Machines don't pick up the change on their own: create or update Machines with `min_secrets_version` set to the returned `version` for them to see it.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/apps/{app_name}/secrets/{secret_name}\",\"path_params\":{\"app_name\":\"string\",\"secret_name\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes an app secret"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}/volumes",
+   "searchable": "GET /v1/apps/{app_name}/volumes List Volumes List all volumes associated with a specific app.\n app_name summary cursor limit",
+   "content": "{\"summary\":\"List Volumes\",\"description\":\"List all volumes associated with a specific app.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}/volumes\",\"path_params\":{\"app_name\":\"string\"},\"query\":{\"summary?\":\"boolean\",\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists volumes"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/volumes",
+   "searchable": "POST /v1/apps/{app_name}/volumes Create Volume Create a volume for a specific app using the details provided in the request body.\n app_name auto_backup_enabled compute compute_image encrypted fstype name prefer_host_features region require_unique_zone size_gb snapshot_id snapshot_retention source_volume_id unique_zone_app_wide",
+   "content": "{\"summary\":\"Create Volume\",\"description\":\"Create a volume for a specific app using the details provided in the request body.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/volumes\",\"path_params\":{\"app_name\":\"string\"},\"body\":{\"auto_backup_enabled?\":\"boolean\",\"compute?\":{\"cpu_kind?\":\"string\",\"cpus?\":\"integer\",\"gpu_kind?\":\"string\",\"gpus?\":\"integer\",\"host_dedication_id?\":\"string\",\"kernel_args?\":[\"string\"],\"max_memory_mb?\":\"integer\",\"memory_mb?\":\"integer\",\"persist_rootfs?\":[\"never\",\"always\",\"restart\"],\"required_host_features?\":[\"string\"]},\"compute_image?\":\"string\",\"encrypted?\":\"boolean\",\"fstype?\":[\"ext4\",\"raw\"],\"name?\":\"string\",\"prefer_host_features?\":[\"string\"],\"region?\":\"string\",\"require_unique_zone?\":\"boolean\",\"size_gb?\":\"integer\",\"snapshot_id?\":\"string\",\"snapshot_retention?\":\"integer\",\"source_volume_id?\":\"string\",\"unique_zone_app_wide?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates volume"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}/volumes/{volume_id}",
+   "searchable": "GET /v1/apps/{app_name}/volumes/{volume_id} Get Volume Retrieve details about a specific volume by its ID within an app.\n app_name volume_id",
+   "content": "{\"summary\":\"Get Volume\",\"description\":\"Retrieve details about a specific volume by its ID within an app.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}/volumes/{volume_id}\",\"path_params\":{\"app_name\":\"string\",\"volume_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets volume"
+  },
+  {
+   "key": "PUT /v1/apps/{app_name}/volumes/{volume_id}",
+   "searchable": "PUT /v1/apps/{app_name}/volumes/{volume_id} Update Volume Update a volume's configuration using the details provided in the request body.\n app_name volume_id auto_backup_enabled snapshot_retention",
+   "content": "{\"summary\":\"Update Volume\",\"description\":\"Update a volume's configuration using the details provided in the request body.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/apps/{app_name}/volumes/{volume_id}\",\"path_params\":{\"app_name\":\"string\",\"volume_id\":\"string\"},\"body\":{\"auto_backup_enabled?\":\"boolean\",\"snapshot_retention?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "updates volume"
+  },
+  {
+   "key": "DELETE /v1/apps/{app_name}/volumes/{volume_id}",
+   "searchable": "DELETE /v1/apps/{app_name}/volumes/{volume_id} Destroy Volume Delete a specific volume within an app by volume ID.\n app_name volume_id",
+   "content": "{\"summary\":\"Destroy Volume\",\"description\":\"Delete a specific volume within an app by volume ID.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/apps/{app_name}/volumes/{volume_id}\",\"path_params\":{\"app_name\":\"string\",\"volume_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "destroys volume"
+  },
+  {
+   "key": "PUT /v1/apps/{app_name}/volumes/{volume_id}/extend",
+   "searchable": "PUT /v1/apps/{app_name}/volumes/{volume_id}/extend Extend Volume Extend a volume's size within an app using the details provided in the request body.\n app_name volume_id size_gb",
+   "content": "{\"summary\":\"Extend Volume\",\"description\":\"Extend a volume's size within an app using the details provided in the request body.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/apps/{app_name}/volumes/{volume_id}/extend\",\"path_params\":{\"app_name\":\"string\",\"volume_id\":\"string\"},\"body\":{\"size_gb?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "extends volume"
+  },
+  {
+   "key": "GET /v1/apps/{app_name}/volumes/{volume_id}/snapshots",
+   "searchable": "GET /v1/apps/{app_name}/volumes/{volume_id}/snapshots List Snapshots List all snapshots for a specific volume within an app.\n app_name volume_id",
+   "content": "{\"summary\":\"List Snapshots\",\"description\":\"List all snapshots for a specific volume within an app.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/apps/{app_name}/volumes/{volume_id}/snapshots\",\"path_params\":{\"app_name\":\"string\",\"volume_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists snapshots"
+  },
+  {
+   "key": "POST /v1/apps/{app_name}/volumes/{volume_id}/snapshots",
+   "searchable": "POST /v1/apps/{app_name}/volumes/{volume_id}/snapshots Create Snapshot Create a snapshot for a specific volume within an app.\n app_name volume_id",
+   "content": "{\"summary\":\"Create Snapshot\",\"description\":\"Create a snapshot for a specific volume within an app.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/apps/{app_name}/volumes/{volume_id}/snapshots\",\"path_params\":{\"app_name\":\"string\",\"volume_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates snapshot"
+  },
+  {
+   "key": "GET /v1/orgs/{org_slug}/machines",
+   "searchable": "GET /v1/orgs/{org_slug}/machines List All Machines List all Machines associated with a specific organization. Machines are returned region by region, and sorted by their `updated_at` timestamps, oldest to newest, within each region. The list as a whole is therefore not sorted by `updated_at`.\n\nThis API call represents \"a point in time\". Recent machine changes, including creations and destructions, may take time to propagate. When polling with `updated_after`, offset your timestamps to catch late-arriving events.\n org_slug include_deleted region state summary updated_after cursor limit",
+   "content": "{\"summary\":\"List All Machines\",\"description\":\"List all Machines associated with a specific organization. Machines are returned region by region, and sorted by their `updated_at` timestamps, oldest to newest, within each region. The list as a whole is therefore not sorted by `updated_at`.\\n\\nThis API call represents \\\"a point in time\\\". Recent machine changes, including creations and destructions, may take time to propagate. When polling with `updated_after`, offset your timestamps to catch late-arriving events.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/orgs/{org_slug}/machines\",\"path_params\":{\"org_slug\":\"string\"},\"query\":{\"include_deleted?\":\"boolean\",\"region?\":\"string\",\"state?\":\"string\",\"summary?\":\"boolean\",\"updated_after?\":\"string\",\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists all Machines"
+  },
+  {
+   "key": "GET /v1/orgs/{org_slug}/volumes",
+   "searchable": "GET /v1/orgs/{org_slug}/volumes List All Volumes List all volumes for an organization with optional filters and cursor-based pagination. org_slug include_deleted region state summary updated_after cursor limit",
+   "content": "{\"summary\":\"List All Volumes\",\"description\":\"List all volumes for an organization with optional filters and cursor-based pagination.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/orgs/{org_slug}/volumes\",\"path_params\":{\"org_slug\":\"string\"},\"query\":{\"include_deleted?\":\"boolean\",\"region?\":\"string\",\"state?\":\"string\",\"summary?\":\"boolean\",\"updated_after?\":\"string\",\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists all Volumes"
+  },
+  {
+   "key": "POST /v1/platform/placements",
+   "searchable": "POST /v1/platform/placements Get Placements Simulates placing the specified number of machines into regions, depending on available capacity and limits. compute count org_slug region volume_name volume_size_bytes weights",
+   "content": "{\"summary\":\"Get Placements\",\"description\":\"Simulates placing the specified number of machines into regions, depending on available capacity and limits.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/platform/placements\",\"body\":{\"compute?\":{\"cpu_kind?\":\"string\",\"cpus?\":\"integer\",\"gpu_kind?\":\"string\",\"gpus?\":\"integer\",\"host_dedication_id?\":\"string\",\"kernel_args?\":[\"string\"],\"max_memory_mb?\":\"integer\",\"memory_mb?\":\"integer\",\"persist_rootfs?\":[\"never\",\"always\",\"restart\"],\"required_host_features?\":[\"string\"]},\"count?\":\"integer\",\"org_slug\":\"string\",\"region?\":\"string\",\"volume_name?\":\"string\",\"volume_size_bytes?\":\"integer\",\"weights?\":{}}}}",
+   "hitl": false,
+   "label": "gets placements"
+  },
+  {
+   "key": "GET /v1/platform/regions",
+   "searchable": "GET /v1/platform/regions Get Regions List all regions on the platform with their details.",
+   "content": "{\"summary\":\"Get Regions\",\"description\":\"List all regions on the platform with their details.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/platform/regions\"}}",
+   "hitl": false,
+   "label": "gets regions"
+  },
+  {
+   "key": "GET /v1/postgres",
+   "searchable": "GET /v1/postgres List Postgres Clusters List Managed Postgres clusters for an organization. org_slug include_deleted",
+   "content": "{\"summary\":\"List Postgres Clusters\",\"description\":\"List Managed Postgres clusters for an organization.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/postgres\",\"query\":{\"org_slug\":\"string\",\"include_deleted?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists postgres clusters"
+  },
+  {
+   "key": "POST /v1/postgres",
+   "searchable": "POST /v1/postgres Create Postgres Cluster Create a Managed Postgres cluster for the organization named in the request body. Provisioning is asynchronous: poll `GET /v1/postgres/{id}` until `status == ready` before calling database, user, extension, or credential endpoints. disk_size_gb name org_slug pg_major_version plan pool_mode postgis_enabled region",
+   "content": "{\"summary\":\"Create Postgres Cluster\",\"description\":\"Create a Managed Postgres cluster for the organization named in the request body. Provisioning is asynchronous: poll `GET /v1/postgres/{id}` until `status == ready` before calling database, user, extension, or credential endpoints.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/postgres\",\"body\":{\"disk_size_gb?\":\"integer\",\"name?\":\"string\",\"org_slug\":\"string\",\"pg_major_version?\":[\"16\",\"17\"],\"plan\":[\"dev-256\",\"basic\",\"starter\",\"launch\",\"scale\",\"Performance\"],\"pool_mode?\":[\"session\",\"transaction\"],\"postgis_enabled?\":\"boolean\",\"region\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates postgres cluster"
+  },
+  {
+   "key": "GET /v1/postgres/plans",
+   "searchable": "GET /v1/postgres/plans List Postgres Plans List the Managed Postgres plans the caller can choose when creating or forking a cluster in an organization, cheapest first. org_slug",
+   "content": "{\"summary\":\"List Postgres Plans\",\"description\":\"List the Managed Postgres plans the caller can choose when creating or forking a cluster in an organization, cheapest first.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/postgres/plans\",\"query\":{\"org_slug\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists postgres plans"
+  },
+  {
+   "key": "GET /v1/postgres/{postgres_cluster_id}",
+   "searchable": "GET /v1/postgres/{postgres_cluster_id} Get Postgres Cluster Get details of a specific Managed Postgres cluster. postgres_cluster_id",
+   "content": "{\"summary\":\"Get Postgres Cluster\",\"description\":\"Get details of a specific Managed Postgres cluster.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/postgres/{postgres_cluster_id}\",\"path_params\":{\"postgres_cluster_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets postgres cluster"
+  },
+  {
+   "key": "DELETE /v1/postgres/{postgres_cluster_id}",
+   "searchable": "DELETE /v1/postgres/{postgres_cluster_id} Delete Postgres Cluster Delete a Managed Postgres cluster. The cluster is marked for deletion and removed asynchronously. postgres_cluster_id",
+   "content": "{\"summary\":\"Delete Postgres Cluster\",\"description\":\"Delete a Managed Postgres cluster. The cluster is marked for deletion and removed asynchronously.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/postgres/{postgres_cluster_id}\",\"path_params\":{\"postgres_cluster_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes postgres cluster"
+  },
+  {
+   "key": "POST /v1/postgres/{postgres_cluster_id}/attachments",
+   "searchable": "POST /v1/postgres/{postgres_cluster_id}/attachments Attach Cluster to App Record an attachment between a cluster and a Fly app. This endpoint records the relationship but does not set DATABASE_URL or other app secrets; configure the connection string separately. The attachment is created if it does not already exist. postgres_cluster_id app_name",
+   "content": "{\"summary\":\"Attach Cluster to App\",\"description\":\"Record an attachment between a cluster and a Fly app. This endpoint records the relationship but does not set DATABASE_URL or other app secrets; configure the connection string separately. The attachment is created if it does not already exist.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/postgres/{postgres_cluster_id}/attachments\",\"path_params\":{\"postgres_cluster_id\":\"string\"},\"body\":{\"app_name\":\"string\"}}}",
+   "hitl": true,
+   "label": "attaches cluster to App"
+  },
+  {
+   "key": "DELETE /v1/postgres/{postgres_cluster_id}/attachments/{app_name}",
+   "searchable": "DELETE /v1/postgres/{postgres_cluster_id}/attachments/{app_name} Detach Cluster from App Detach a specific cluster from a Fly app. postgres_cluster_id app_name",
+   "content": "{\"summary\":\"Detach Cluster from App\",\"description\":\"Detach a specific cluster from a Fly app.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/postgres/{postgres_cluster_id}/attachments/{app_name}\",\"path_params\":{\"postgres_cluster_id\":\"string\",\"app_name\":\"string\"}}}",
+   "hitl": true,
+   "label": "detaches cluster from App"
+  },
+  {
+   "key": "GET /v1/postgres/{postgres_cluster_id}/backups",
+   "searchable": "GET /v1/postgres/{postgres_cluster_id}/backups List Backups List all backups associated with a specific cluster. postgres_cluster_id",
+   "content": "{\"summary\":\"List Backups\",\"description\":\"List all backups associated with a specific cluster.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/postgres/{postgres_cluster_id}/backups\",\"path_params\":{\"postgres_cluster_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists backups"
+  },
+  {
+   "key": "POST /v1/postgres/{postgres_cluster_id}/backups",
+   "searchable": "POST /v1/postgres/{postgres_cluster_id}/backups Create Backup Create a backup for a specific cluster. The backup runs asynchronously and is rejected if one is already in progress. postgres_cluster_id type",
+   "content": "{\"summary\":\"Create Backup\",\"description\":\"Create a backup for a specific cluster. The backup runs asynchronously and is rejected if one is already in progress.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/postgres/{postgres_cluster_id}/backups\",\"path_params\":{\"postgres_cluster_id\":\"string\"},\"body\":{\"type\":[\"full\",\"incr\",\"diff\"]}}}",
+   "hitl": true,
+   "label": "creates backup"
+  },
+  {
+   "key": "GET /v1/postgres/{postgres_cluster_id}/databases",
+   "searchable": "GET /v1/postgres/{postgres_cluster_id}/databases List Databases List all databases within a specific cluster. postgres_cluster_id",
+   "content": "{\"summary\":\"List Databases\",\"description\":\"List all databases within a specific cluster.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/postgres/{postgres_cluster_id}/databases\",\"path_params\":{\"postgres_cluster_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists databases"
+  },
+  {
+   "key": "POST /v1/postgres/{postgres_cluster_id}/databases",
+   "searchable": "POST /v1/postgres/{postgres_cluster_id}/databases Create Database Create a database within a specific cluster. postgres_cluster_id name",
+   "content": "{\"summary\":\"Create Database\",\"description\":\"Create a database within a specific cluster.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/postgres/{postgres_cluster_id}/databases\",\"path_params\":{\"postgres_cluster_id\":\"string\"},\"body\":{\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates database"
+  },
+  {
+   "key": "DELETE /v1/postgres/{postgres_cluster_id}/databases/{database_name}",
+   "searchable": "DELETE /v1/postgres/{postgres_cluster_id}/databases/{database_name} Drop Database Delete a specific database within a cluster, along with objects that depend on it. postgres_cluster_id database_name",
+   "content": "{\"summary\":\"Drop Database\",\"description\":\"Delete a specific database within a cluster, along with objects that depend on it.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/postgres/{postgres_cluster_id}/databases/{database_name}\",\"path_params\":{\"postgres_cluster_id\":\"string\",\"database_name\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes drop Database"
+  },
+  {
+   "key": "GET /v1/postgres/{postgres_cluster_id}/databases/{database_name}/extensions",
+   "searchable": "GET /v1/postgres/{postgres_cluster_id}/databases/{database_name}/extensions List Extensions List all extensions available within a specific database, indicating which are installed. postgres_cluster_id database_name",
+   "content": "{\"summary\":\"List Extensions\",\"description\":\"List all extensions available within a specific database, indicating which are installed.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/postgres/{postgres_cluster_id}/databases/{database_name}/extensions\",\"path_params\":{\"postgres_cluster_id\":\"string\",\"database_name\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists extensions"
+  },
+  {
+   "key": "POST /v1/postgres/{postgres_cluster_id}/databases/{database_name}/extensions",
+   "searchable": "POST /v1/postgres/{postgres_cluster_id}/databases/{database_name}/extensions Enable Extension Enable a Postgres extension within a specific database. PostGIS extensions require a PostGIS-enabled cluster. postgres_cluster_id database_name create_schema name schema",
+   "content": "{\"summary\":\"Enable Extension\",\"description\":\"Enable a Postgres extension within a specific database. PostGIS extensions require a PostGIS-enabled cluster.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/postgres/{postgres_cluster_id}/databases/{database_name}/extensions\",\"path_params\":{\"postgres_cluster_id\":\"string\",\"database_name\":\"string\"},\"body\":{\"create_schema?\":\"boolean\",\"name\":\"string\",\"schema?\":\"string\"}}}",
+   "hitl": true,
+   "label": "enables extension"
+  },
+  {
+   "key": "DELETE /v1/postgres/{postgres_cluster_id}/databases/{database_name}/extensions/{extension_name}",
+   "searchable": "DELETE /v1/postgres/{postgres_cluster_id}/databases/{database_name}/extensions/{extension_name} Disable Extension Disable a specific Postgres extension within a database, optionally dropping objects that depend on it. System extensions cannot be disabled. postgres_cluster_id database_name extension_name force",
+   "content": "{\"summary\":\"Disable Extension\",\"description\":\"Disable a specific Postgres extension within a database, optionally dropping objects that depend on it. System extensions cannot be disabled.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/postgres/{postgres_cluster_id}/databases/{database_name}/extensions/{extension_name}\",\"path_params\":{\"postgres_cluster_id\":\"string\",\"database_name\":\"string\",\"extension_name\":\"string\"},\"query\":{\"force?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "disables extension"
+  },
+  {
+   "key": "POST /v1/postgres/{postgres_cluster_id}/databases/{database_name}/query",
+   "searchable": "POST /v1/postgres/{postgres_cluster_id}/databases/{database_name}/query Query Database Run read-only SQL against a database and return the final result set. The SQL runs as pg_read_all_data inside a read-only transaction with a statement timeout, so it can read every table but cannot change data or schema. Results over 1000 rows are rejected rather than truncated; add a LIMIT. System databases cannot be queried. Requires only read access to the organization. postgres_cluster_id database_name sql",
+   "content": "{\"summary\":\"Query Database\",\"description\":\"Run read-only SQL against a database and return the final result set. The SQL runs as pg_read_all_data inside a read-only transaction with a statement timeout, so it can read every table but cannot change data or schema. Results over 1000 rows are rejected rather than truncated; add a LIMIT. System databases cannot be queried. Requires only read access to the organization.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/postgres/{postgres_cluster_id}/databases/{database_name}/query\",\"path_params\":{\"postgres_cluster_id\":\"string\",\"database_name\":\"string\"},\"body\":{\"sql\":\"string\"}}}",
+   "hitl": false,
+   "label": "queries database"
+  },
+  {
+   "key": "POST /v1/postgres/{postgres_cluster_id}/fork",
+   "searchable": "POST /v1/postgres/{postgres_cluster_id}/fork Fork Cluster to New Cluster Fork a ready Managed Postgres cluster into a new cluster that inherits the source's settings, on the source's plan unless `plan` is given. The source cluster is left unchanged, and the fork is provisioned asynchronously. postgres_cluster_id name plan",
+   "content": "{\"summary\":\"Fork Cluster to New Cluster\",\"description\":\"Fork a ready Managed Postgres cluster into a new cluster that inherits the source's settings, on the source's plan unless `plan` is given. The source cluster is left unchanged, and the fork is provisioned asynchronously.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/postgres/{postgres_cluster_id}/fork\",\"path_params\":{\"postgres_cluster_id\":\"string\"},\"body\":{\"name?\":\"string\",\"plan?\":[\"dev-256\",\"basic\",\"starter\",\"launch\",\"scale\",\"Performance\"]}}}",
+   "hitl": true,
+   "label": "forks cluster to new cluster"
+  },
+  {
+   "key": "GET /v1/postgres/{postgres_cluster_id}/maintenance_window",
+   "searchable": "GET /v1/postgres/{postgres_cluster_id}/maintenance_window Get Maintenance Window Get the weekly window in which a cluster may undergo maintenance. A cluster that never set one returns its region's default. Some clusters have no window: their maintenance can run at any time, and `data` is null. Requires only read access to the organization. postgres_cluster_id",
+   "content": "{\"summary\":\"Get Maintenance Window\",\"description\":\"Get the weekly window in which a cluster may undergo maintenance. A cluster that never set one returns its region's default. Some clusters have no window: their maintenance can run at any time, and `data` is null. Requires only read access to the organization.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/postgres/{postgres_cluster_id}/maintenance_window\",\"path_params\":{\"postgres_cluster_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets maintenance window"
+  },
+  {
+   "key": "PATCH /v1/postgres/{postgres_cluster_id}/maintenance_window",
+   "searchable": "PATCH /v1/postgres/{postgres_cluster_id}/maintenance_window Update Maintenance Window Update a cluster's weekly maintenance window. Give at least one of `day`, `start_hour` and `duration_hours`; omitted fields keep their current value. `start_hour` is in the cluster's timezone, which is derived from its region and cannot be changed. Changes are accepted only while the cluster is ready and no maintenance is running. A cluster with no window, whose maintenance can run at any time, can't be given one: the request fails with 422. A successful update always returns a window in `data`. postgres_cluster_id day duration_hours start_hour",
+   "content": "{\"summary\":\"Update Maintenance Window\",\"description\":\"Update a cluster's weekly maintenance window. Give at least one of `day`, `start_hour` and `duration_hours`; omitted fields keep their current value. `start_hour` is in the cluster's timezone, which is derived from its region and cannot be changed. Changes are accepted only while the cluster is ready and no maintenance is running. A cluster with no window, whose maintenance can run at any time, can't be given one: the request fails with 422. A successful update always returns a window in `data`.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/postgres/{postgres_cluster_id}/maintenance_window\",\"path_params\":{\"postgres_cluster_id\":\"string\"},\"body\":{\"day?\":[\"sunday\",\"monday\",\"tuesday\",\"wednesday\",\"thursday\",\"friday\",\"saturday\"],\"duration_hours?\":\"integer\",\"start_hour?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "updates maintenance window"
+  },
+  {
+   "key": "GET /v1/postgres/{postgres_cluster_id}/queries/active",
+   "searchable": "GET /v1/postgres/{postgres_cluster_id}/queries/active List Active Queries List active queries in the supplied database. The database query parameter is required and must not be empty or whitespace-only. Returns full query text and durations in seconds. postgres_cluster_id database",
+   "content": "{\"summary\":\"List Active Queries\",\"description\":\"List active queries in the supplied database. The database query parameter is required and must not be empty or whitespace-only. Returns full query text and durations in seconds.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/postgres/{postgres_cluster_id}/queries/active\",\"path_params\":{\"postgres_cluster_id\":\"string\"},\"query\":{\"database\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists active queries"
+  },
+  {
+   "key": "GET /v1/postgres/{postgres_cluster_id}/queries/slow",
+   "searchable": "GET /v1/postgres/{postgres_cluster_id}/queries/slow List Slow Queries List the top 20 queries by cumulative total execution time, excluding the postgres database. Uses the latest available metrics within the lookback range; statistics are cumulative PostgreSQL counters, not deltas over that range. Returns full query text and execution times in seconds. postgres_cluster_id range",
+   "content": "{\"summary\":\"List Slow Queries\",\"description\":\"List the top 20 queries by cumulative total execution time, excluding the postgres database. Uses the latest available metrics within the lookback range; statistics are cumulative PostgreSQL counters, not deltas over that range. Returns full query text and execution times in seconds.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/postgres/{postgres_cluster_id}/queries/slow\",\"path_params\":{\"postgres_cluster_id\":\"string\"},\"query\":{\"range?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists slow queries"
+  },
+  {
+   "key": "POST /v1/postgres/{postgres_cluster_id}/restore",
+   "searchable": "POST /v1/postgres/{postgres_cluster_id}/restore Restore Backup or Point in Time to New Cluster Restore a backup, or a point in time within the cluster's PITR recovery window, into a new Managed Postgres cluster. The source cluster is left unchanged, and a new cluster is provisioned asynchronously. postgres_cluster_id backup_id name pitr_time",
+   "content": "{\"summary\":\"Restore Backup or Point in Time to New Cluster\",\"description\":\"Restore a backup, or a point in time within the cluster's PITR recovery window, into a new Managed Postgres cluster. The source cluster is left unchanged, and a new cluster is provisioned asynchronously.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/postgres/{postgres_cluster_id}/restore\",\"path_params\":{\"postgres_cluster_id\":\"string\"},\"body\":{\"backup_id?\":\"string\",\"name?\":\"string\",\"pitr_time?\":\"string\"}}}",
+   "hitl": true,
+   "label": "restores backup or point in time to new cluster"
+  },
+  {
+   "key": "GET /v1/postgres/{postgres_cluster_id}/users",
+   "searchable": "GET /v1/postgres/{postgres_cluster_id}/users List Users List all Postgres users within a specific cluster. postgres_cluster_id",
+   "content": "{\"summary\":\"List Users\",\"description\":\"List all Postgres users within a specific cluster.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/postgres/{postgres_cluster_id}/users\",\"path_params\":{\"postgres_cluster_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists users"
+  },
+  {
+   "key": "POST /v1/postgres/{postgres_cluster_id}/users",
+   "searchable": "POST /v1/postgres/{postgres_cluster_id}/users Create User Create a Postgres user within a specific cluster. Fetch the generated password from the credentials endpoint. postgres_cluster_id role username",
+   "content": "{\"summary\":\"Create User\",\"description\":\"Create a Postgres user within a specific cluster. Fetch the generated password from the credentials endpoint.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/postgres/{postgres_cluster_id}/users\",\"path_params\":{\"postgres_cluster_id\":\"string\"},\"body\":{\"role\":[\"schema_admin\",\"writer\",\"reader\"],\"username\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates user"
+  },
+  {
+   "key": "DELETE /v1/postgres/{postgres_cluster_id}/users/{username}",
+   "searchable": "DELETE /v1/postgres/{postgres_cluster_id}/users/{username} Delete User Delete a specific Postgres user within a cluster. postgres_cluster_id username",
+   "content": "{\"summary\":\"Delete User\",\"description\":\"Delete a specific Postgres user within a cluster.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/postgres/{postgres_cluster_id}/users/{username}\",\"path_params\":{\"postgres_cluster_id\":\"string\",\"username\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes user"
+  },
+  {
+   "key": "PATCH /v1/postgres/{postgres_cluster_id}/users/{username}",
+   "searchable": "PATCH /v1/postgres/{postgres_cluster_id}/users/{username} Update User Role Update a specific Postgres user's role within a cluster. postgres_cluster_id username role",
+   "content": "{\"summary\":\"Update User Role\",\"description\":\"Update a specific Postgres user's role within a cluster.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/postgres/{postgres_cluster_id}/users/{username}\",\"path_params\":{\"postgres_cluster_id\":\"string\",\"username\":\"string\"},\"body\":{\"role\":[\"schema_admin\",\"writer\",\"reader\"]}}}",
+   "hitl": true,
+   "label": "updates user role"
+  },
+  {
+   "key": "GET /v1/postgres/{postgres_cluster_id}/users/{username}/credentials",
+   "searchable": "GET /v1/postgres/{postgres_cluster_id}/users/{username}/credentials Get User Credentials Get the connection credentials for a specific Postgres user within a cluster. postgres_cluster_id username",
+   "content": "{\"summary\":\"Get User Credentials\",\"description\":\"Get the connection credentials for a specific Postgres user within a cluster.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/postgres/{postgres_cluster_id}/users/{username}/credentials\",\"path_params\":{\"postgres_cluster_id\":\"string\",\"username\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets user credentials"
+  },
+  {
+   "key": "POST /v1/postgres/{postgres_cluster_id}/users/{username}/rotate_password",
+   "searchable": "POST /v1/postgres/{postgres_cluster_id}/users/{username}/rotate_password Rotate User Password Rotate a specific Postgres user's password within a cluster, optionally terminating the user's existing sessions. postgres_cluster_id username kill_sessions",
+   "content": "{\"summary\":\"Rotate User Password\",\"description\":\"Rotate a specific Postgres user's password within a cluster, optionally terminating the user's existing sessions.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/postgres/{postgres_cluster_id}/users/{username}/rotate_password\",\"path_params\":{\"postgres_cluster_id\":\"string\",\"username\":\"string\"},\"body\":{\"kill_sessions?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "rotates user password"
+  },
+  {
+   "key": "POST /v1/tokens/authenticate",
+   "searchable": "POST /v1/tokens/authenticate Authenticate token header Verify a token header without checking resource access. header",
+   "content": "{\"summary\":\"Authenticate token header\",\"description\":\"Verify a token header without checking resource access.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/tokens/authenticate\",\"body\":{\"header?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates authenticate token header"
+  },
+  {
+   "key": "POST /v1/tokens/authorize",
+   "searchable": "POST /v1/tokens/authorize Authorize token for resource access Verify a token header and validate it against a requested access scope. access header",
+   "content": "{\"summary\":\"Authorize token for resource access\",\"description\":\"Verify a token header and validate it against a requested access scope.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/tokens/authorize\",\"body\":{\"access?\":{\"action?\":{},\"app_feature?\":\"string\",\"app_name?\":\"string\",\"command?\":[\"string\"],\"machine_feature?\":\"string\",\"machine_id?\":\"string\",\"mutation?\":\"string\",\"org_feature?\":\"string\",\"org_slug?\":\"string\",\"source_machine?\":\"string\",\"storage_object?\":\"string\",\"volume_id?\":\"string\"},\"header?\":\"string\"}}}",
+   "hitl": true,
+   "label": "authorizes token for resource access"
+  },
+  {
+   "key": "GET /v1/tokens/current",
+   "searchable": "GET /v1/tokens/current Get Current Token Information Get information about the current macaroon token(s), including organizations, apps, user identity hashes, and machine restrictions",
+   "content": "{\"summary\":\"Get Current Token Information\",\"description\":\"Get information about the current macaroon token(s), including organizations, apps, user identity hashes, and machine restrictions\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/tokens/current\"}}",
+   "hitl": false,
+   "label": "gets current token information"
+  },
+  {
+   "key": "POST /v1/tokens/kms",
+   "searchable": "POST /v1/tokens/kms Request a Petsem token for accessing KMS",
+   "content": "{\"summary\":\"Request a Petsem token for accessing KMS\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/tokens/kms\"}}",
+   "hitl": true,
+   "label": "requests a Petsem token for accessing KMS"
+  },
+  {
+   "key": "POST /v1/tokens/oidc",
+   "searchable": "POST /v1/tokens/oidc Request an OIDC token Request an Open ID Connect token for your machine. Customize the audience claim with the `aud` parameter. This returns a JWT token. Learn more about [using OpenID Connect](https://docs.fly.io/security/openid-connect) on Fly.io.\n aud aws_principal_tags",
+   "content": "{\"summary\":\"Request an OIDC token\",\"description\":\"Request an Open ID Connect token for your machine. Customize the audience claim with the `aud` parameter. This returns a JWT token. Learn more about [using OpenID Connect](https://docs.fly.io/security/openid-connect) on Fly.io.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/tokens/oidc\",\"body\":{\"aud?\":\"string\",\"aws_principal_tags?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "requests an OIDC token"
+  }
+ ]
+}

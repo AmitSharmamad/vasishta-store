@@ -1,0 +1,445 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://openlibrary.org",
+  "version": "1.0.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "openlibrary.org"
+  ],
+  "allowed_headers": [
+   "User-Agent"
+  ],
+  "type": "public"
+ },
+ "documents": [
+  {
+   "key": "GET /health",
+   "searchable": "GET /health Health",
+   "content": "{\"summary\":\"Health\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/health\"}}",
+   "hitl": false,
+   "label": "reads health"
+  },
+  {
+   "key": "GET /account/loans.json",
+   "searchable": "GET /account/loans.json Account Loans Json",
+   "content": "{\"summary\":\"Account Loans Json\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/account/loans.json\"}}",
+   "hitl": false,
+   "label": "reads account loans json"
+  },
+  {
+   "key": "GET /account/loan-history.json",
+   "searchable": "GET /account/loan-history.json Account Loan History Json page",
+   "content": "{\"summary\":\"Account Loan History Json\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/account/loan-history.json\",\"query\":{\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads account loan history json"
+  },
+  {
+   "key": "POST /account/login",
+   "searchable": "POST /account/login Login Login endpoint - works identically to web.py version.\n\nThis endpoint:\n1. Validates email/password against Internet Archive\n2. Creates/links OpenLibrary account if needed\n3. Sets session cookie and other cookies\n4. Redirects to target page\n\nThis reuses all existing authentication logic from the legacy system. username password remember redirect action access secret test",
+   "content": "{\"summary\":\"Login\",\"description\":\"Login endpoint - works identically to web.py version.\\n\\nThis endpoint:\\n1. Validates email/password against Internet Archive\\n2. Creates/links OpenLibrary account if needed\\n3. Sets session cookie and other cookies\\n4. Redirects to target page\\n\\nThis reuses all existing authentication logic from the legacy system.\",\"api\":{\"method\":\"POST\",\"path\":\"/account/login\",\"body\":{\"username?\":\"string\",\"password?\":\"string\",\"remember?\":\"boolean\",\"redirect?\":\"string\",\"action?\":\"string\",\"access?\":[\"string\",\"null\"],\"secret?\":[\"string\",\"null\"],\"test?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "signs in to an Open Library account"
+  },
+  {
+   "key": "POST /account/logout",
+   "searchable": "POST /account/logout Logout Logout endpoint - clears authentication cookies.\n\nThis mirrors the web.py logout functionality.",
+   "content": "{\"summary\":\"Logout\",\"description\":\"Logout endpoint - clears authentication cookies.\\n\\nThis mirrors the web.py logout functionality.\",\"api\":{\"method\":\"POST\",\"path\":\"/account/logout\"}}",
+   "hitl": true,
+   "label": "signs out of the Open Library account"
+  },
+  {
+   "key": "GET /api/books.json",
+   "searchable": "GET /api/books.json Get Books Get book metadata by bibliography keys.\n\nThis endpoint provides basic information about books, including URLs,\nthumbnail links, and preview availability. Supports ISBNs, LCCNs,\nOCLC numbers, and Open Library IDs.\n\n- `bibkeys` is expected a comma separated string of ISBNs, LCCNs, etc.\n- `'high_priority=true'` will attempt to import an edition from a supplied ISBN\n  if no matching edition is found. If not `high_priority`, then missed bib_keys\n  are queued for lookup on the affiliate-server, and any responses are `staged`\n  in `import_item`.\n\nExample call:\n    http://localhost:8080/api/books.json?bibkeys=059035342X,0312368615&high_priority=true\n\nReturns a JSONified dictionary of the form:\n    {\"059035342X\": {\n        \"bib_key\": \"059035342X\",\n        \"info_url\": \"http://localhost:8080/books/OL43M/Harry_Potter_and_the_Sorcerer's_Stone\",\n        \"preview\": \"noview\",\n        \"preview_url\": \"https://archive.org/details/lccn_078073006991\",\n        \"thumbnail_url\": \"https://covers.openlibrary.org/b/id/21-S.jpg\"\n        }\n    \"0312368615\": {...}\n    } bibkeys details jscmd callback high_priority format",
+   "content": "{\"summary\":\"Get Books\",\"description\":\"Get book metadata by bibliography keys.\\n\\nThis endpoint provides basic information about books, including URLs,\\nthumbnail links, and preview availability. Supports ISBNs, LCCNs,\\nOCLC numbers, and Open Library IDs.\\n\\n- `bibkeys` is expected a comma separated string of ISBNs, LCCNs, etc.\\n- `'high_priority=true'` will attempt to import an edition from a supplied ISBN\\n  if no matching edition is found. If not `high_priority`, then missed bib_keys\\n  are queued for lookup on the affiliate-server, and any responses are `staged`\\n  in `import_item`.\\n\\nExample call:\\n    http://localhost:8080/api/books.json?bibkeys=059035342X,0312368615&high_priority=true\\n\\nReturns a JSONified dictionary of the form:\\n    {\\\"059035342X\\\": {\\n        \\\"bib_key\\\": \\\"059035342X\\\",\\n        \\\"info_url\\\": \\\"http://localhost:8080/books/OL43M/Harry_Potter_and_the_Sorcerer's_Stone\\\",\\n        \\\"preview\\\": \\\"noview\\\",\\n        \\\"preview_url\\\": \\\"https://archive.org/details/lccn_078073006991\\\",\\n        \\\"thumbnail_url\\\": \\\"https://covers.openlibrary.org/b/id/21-S.jpg\\\"\\n        }\\n    \\\"0312368615\\\": {...}\\n    }\",\"api\":{\"method\":\"GET\",\"path\":\"/api/books.json\",\"query\":{\"bibkeys\":[\"string\"],\"details?\":[\"true\",\"false\"],\"jscmd?\":[[\"details\",\"data\",\"viewapi\"],\"null\"],\"callback?\":[\"string\",\"null\"],\"high_priority?\":\"boolean\",\"format?\":[[\"json\",\"js\"],\"null\"]}}}",
+   "hitl": false,
+   "label": "gets books"
+  },
+  {
+   "key": "GET /api/volumes/{brief_or_full}/json/{req}.json",
+   "searchable": "GET /api/volumes/{brief_or_full}/json/{req}.json Get Volumes Multiget Get volume information for multiple identifiers.\n\nThis endpoint handles multi-lookup form of Hathi-style API,\nallowing multiple identifiers in a single request.\n\nExample:\n    GET /api/volumes/brief/json/isbn:059035342X|oclc:123456.json brief_or_full req",
+   "content": "{\"summary\":\"Get Volumes Multiget\",\"description\":\"Get volume information for multiple identifiers.\\n\\nThis endpoint handles multi-lookup form of Hathi-style API,\\nallowing multiple identifiers in a single request.\\n\\nExample:\\n    GET /api/volumes/brief/json/isbn:059035342X|oclc:123456.json\",\"api\":{\"method\":\"GET\",\"path\":\"/api/volumes/{brief_or_full}/json/{req}.json\",\"path_params\":{\"brief_or_full\":[\"brief\",\"full\"],\"req\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets volumes multiget"
+  },
+  {
+   "key": "GET /api/volumes/{brief_or_full}/{idtype}/{idval}.json",
+   "searchable": "GET /api/volumes/{brief_or_full}/{idtype}/{idval}.json Get Volume Get volume information by identifier type and value.\n\nThis endpoint provides detailed information about a specific volume,\nmodeled after HathiTrust Bibliographic API. Includes information\nabout loans and other editions of same work.\n\nExample:\n    GET /api/volumes/brief/isbn/059035342X.json brief_or_full idtype idval show_all_items",
+   "content": "{\"summary\":\"Get Volume\",\"description\":\"Get volume information by identifier type and value.\\n\\nThis endpoint provides detailed information about a specific volume,\\nmodeled after HathiTrust Bibliographic API. Includes information\\nabout loans and other editions of same work.\\n\\nExample:\\n    GET /api/volumes/brief/isbn/059035342X.json\",\"api\":{\"method\":\"GET\",\"path\":\"/api/volumes/{brief_or_full}/{idtype}/{idval}.json\",\"path_params\":{\"brief_or_full\":[\"brief\",\"full\"],\"idtype\":[\"oclc\",\"lccn\",\"issn\",\"isbn\",\"htid\",\"olid\",\"recordnumber\"],\"idval\":\"string\"},\"query\":{\"show_all_items?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets volume"
+  },
+  {
+   "key": "GET /books/{olid}/{slug}/borrow",
+   "searchable": "GET /books/{olid}/{slug}/borrow Borrow Called when the user wants to borrow the edition. Mirrors the legacy\nweb.py borrow.GET/POST handler, passing fastapi=True so the interstitial\nrender branch knows to render itself for a standalone page (no site\nstylesheet/JS bundle loaded) rather than for the web.py request cycle. olid slug",
+   "content": "{\"summary\":\"Borrow\",\"description\":\"Called when the user wants to borrow the edition. Mirrors the legacy\\nweb.py borrow.GET/POST handler, passing fastapi=True so the interstitial\\nrender branch knows to render itself for a standalone page (no site\\nstylesheet/JS bundle loaded) rather than for the web.py request cycle.\",\"api\":{\"method\":\"GET\",\"path\":\"/books/{olid}/{slug}/borrow\",\"path_params\":{\"olid\":\"string\",\"slug\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads borrow"
+  },
+  {
+   "key": "POST /books/{olid}/{slug}/borrow",
+   "searchable": "POST /books/{olid}/{slug}/borrow Borrow Called when the user wants to borrow the edition. Mirrors the legacy\nweb.py borrow.GET/POST handler, passing fastapi=True so the interstitial\nrender branch knows to render itself for a standalone page (no site\nstylesheet/JS bundle loaded) rather than for the web.py request cycle. olid slug",
+   "content": "{\"summary\":\"Borrow\",\"description\":\"Called when the user wants to borrow the edition. Mirrors the legacy\\nweb.py borrow.GET/POST handler, passing fastapi=True so the interstitial\\nrender branch knows to render itself for a standalone page (no site\\nstylesheet/JS bundle loaded) rather than for the web.py request cycle.\",\"api\":{\"method\":\"POST\",\"path\":\"/books/{olid}/{slug}/borrow\",\"path_params\":{\"olid\":\"string\",\"slug\":\"string\"}}}",
+   "hitl": true,
+   "label": "borrows a book"
+  },
+  {
+   "key": "GET /borrow/ia/{ocaid}",
+   "searchable": "GET /borrow/ia/{ocaid} Checkout With Ocaid Get Redirect shim: translates an IA identifier into the canonical OL\n/borrow URL. Mirrors the legacy web.py checkout_with_ocaid.GET, which\nredirects rather than forwarding in-process -- unlike POST below, this\nis browser-navigable, so it should land on (and become bookmarkable at)\nthe canonical URL rather than staying on this one. ocaid",
+   "content": "{\"summary\":\"Checkout With Ocaid Get\",\"description\":\"Redirect shim: translates an IA identifier into the canonical OL\\n/borrow URL. Mirrors the legacy web.py checkout_with_ocaid.GET, which\\nredirects rather than forwarding in-process -- unlike POST below, this\\nis browser-navigable, so it should land on (and become bookmarkable at)\\nthe canonical URL rather than staying on this one.\",\"api\":{\"method\":\"GET\",\"path\":\"/borrow/ia/{ocaid}\",\"path_params\":{\"ocaid\":\"string\"}}}",
+   "hitl": false,
+   "label": "checkouts with ocaid get"
+  },
+  {
+   "key": "POST /borrow/ia/{ocaid}",
+   "searchable": "POST /borrow/ia/{ocaid} Checkout With Ocaid Post Forwards a borrow request to the canonical /borrow route above.\nMirrors the legacy web.py checkout_with_ocaid.POST, which does the same\nin-process (calling borrow().POST(...) directly) rather than\nredirecting -- a POST isn't bookmarked, so there's nothing to gain by\nround-tripping through the browser first. ocaid",
+   "content": "{\"summary\":\"Checkout With Ocaid Post\",\"description\":\"Forwards a borrow request to the canonical /borrow route above.\\nMirrors the legacy web.py checkout_with_ocaid.POST, which does the same\\nin-process (calling borrow().POST(...) directly) rather than\\nredirecting -- a POST isn't bookmarked, so there's nothing to gain by\\nround-tripping through the browser first.\",\"api\":{\"method\":\"POST\",\"path\":\"/borrow/ia/{ocaid}\",\"path_params\":{\"ocaid\":\"string\"}}}",
+   "hitl": true,
+   "label": "borrows a book by its Internet Archive id"
+  },
+  {
+   "key": "GET /cdn/graphite/{name}",
+   "searchable": "GET /cdn/graphite/{name} Graphite Graph Proxy and cache a Graphite chart for the /stats page. name",
+   "content": "{\"summary\":\"Graphite Graph\",\"description\":\"Proxy and cache a Graphite chart for the /stats page.\",\"api\":{\"method\":\"GET\",\"path\":\"/cdn/graphite/{name}\",\"path_params\":{\"name\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads graphite Graph"
+  },
+  {
+   "key": "GET /cdn/snippets/{annotation_id}",
+   "searchable": "GET /cdn/snippets/{annotation_id} Stream Snippet Image Stream the page image of the snippet with this annotation id. annotation_id",
+   "content": "{\"summary\":\"Stream Snippet Image\",\"description\":\"Stream the page image of the snippet with this annotation id.\",\"api\":{\"method\":\"GET\",\"path\":\"/cdn/snippets/{annotation_id}\",\"path_params\":{\"annotation_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "streams snippet image"
+  },
+  {
+   "key": "GET /cdn/archive.org/{filename}",
+   "searchable": "GET /cdn/archive.org/{filename} Ia Js Cdn Proxy Internet Archive JS files. filename",
+   "content": "{\"summary\":\"Ia Js Cdn\",\"description\":\"Proxy Internet Archive JS files.\",\"api\":{\"method\":\"GET\",\"path\":\"/cdn/archive.org/{filename}\",\"path_params\":{\"filename\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads ia Js Cdn"
+  },
+  {
+   "key": "POST /works/OL{work_id}W/check-ins.json",
+   "searchable": "POST /works/OL{work_id}W/check-ins.json Create Or Update Patron Check In Create or update a check-in event.\n\nIf event_id is provided, updates existing event. Otherwise creates a new one. work_id event_type year month day edition_key event_id",
+   "content": "{\"summary\":\"Create Or Update Patron Check In\",\"description\":\"Create or update a check-in event.\\n\\nIf event_id is provided, updates existing event. Otherwise creates a new one.\",\"api\":{\"method\":\"POST\",\"path\":\"/works/OL{work_id}W/check-ins.json\",\"path_params\":{\"work_id\":\"integer\"},\"body\":{\"event_type\":\"integer\",\"year\":\"integer\",\"month?\":[\"integer\",\"null\"],\"day?\":[\"integer\",\"null\"],\"edition_key?\":[\"string\",\"null\"],\"event_id?\":[\"integer\",\"null\"]}}}",
+   "hitl": true,
+   "label": "creates or updates patron check in"
+  },
+  {
+   "key": "POST /works/OL{work_id}W/check-ins",
+   "searchable": "POST /works/OL{work_id}W/check-ins Create Or Update Patron Check In Create or update a check-in event.\n\nIf event_id is provided, updates existing event. Otherwise creates a new one. work_id event_type year month day edition_key event_id",
+   "content": "{\"summary\":\"Create Or Update Patron Check In\",\"description\":\"Create or update a check-in event.\\n\\nIf event_id is provided, updates existing event. Otherwise creates a new one.\",\"api\":{\"method\":\"POST\",\"path\":\"/works/OL{work_id}W/check-ins\",\"path_params\":{\"work_id\":\"integer\"},\"body\":{\"event_type\":\"integer\",\"year\":\"integer\",\"month?\":[\"integer\",\"null\"],\"day?\":[\"integer\",\"null\"],\"edition_key?\":[\"string\",\"null\"],\"event_id?\":[\"integer\",\"null\"]}}}",
+   "hitl": true,
+   "label": "creates or updates patron check in"
+  },
+  {
+   "key": "DELETE /check-ins/{check_in_id}",
+   "searchable": "DELETE /check-ins/{check_in_id} Delete Patron Check In Delete a check-in event by ID.\n\nThe user can only delete their own check-in events.\nReturns 200 OK with empty body on success (matching web.py behavior). check_in_id",
+   "content": "{\"summary\":\"Delete Patron Check In\",\"description\":\"Delete a check-in event by ID.\\n\\nThe user can only delete their own check-in events.\\nReturns 200 OK with empty body on success (matching web.py behavior).\",\"api\":{\"method\":\"DELETE\",\"path\":\"/check-ins/{check_in_id}\",\"path_params\":{\"check_in_id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes patron check in"
+  },
+  {
+   "key": "GET /import/preview.json",
+   "searchable": "GET /import/preview.json Import Preview Json Get Preview import metadata without saving.\n\nRequires admin, librarian, or super-librarian role. source provider identifier",
+   "content": "{\"summary\":\"Import Preview Json Get\",\"description\":\"Preview import metadata without saving.\\n\\nRequires admin, librarian, or super-librarian role.\",\"api\":{\"method\":\"GET\",\"path\":\"/import/preview.json\",\"query\":{\"source?\":[\"string\",\"null\"],\"provider?\":[\"string\",\"null\"],\"identifier?\":[\"string\",\"null\"]}}}",
+   "hitl": false,
+   "label": "imports preview json get"
+  },
+  {
+   "key": "POST /import/preview.json",
+   "searchable": "POST /import/preview.json Import Preview Json Post Import metadata, optionally saving it.\n\nRequires admin, librarian, or super-librarian role. source provider identifier save",
+   "content": "{\"summary\":\"Import Preview Json Post\",\"description\":\"Import metadata, optionally saving it.\\n\\nRequires admin, librarian, or super-librarian role.\",\"api\":{\"method\":\"POST\",\"path\":\"/import/preview.json\",\"body\":{\"source?\":[\"string\",\"null\"],\"provider?\":[\"string\",\"null\"],\"identifier?\":[\"string\",\"null\"],\"save?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "previews a book import, saving nothing"
+  },
+  {
+   "key": "GET /languages.json",
+   "searchable": "GET /languages.json List Languages Get a list of the top languages, sorted by the specified criteria. sort limit",
+   "content": "{\"summary\":\"List Languages\",\"description\":\"Get a list of the top languages, sorted by the specified criteria.\",\"api\":{\"method\":\"GET\",\"path\":\"/languages.json\",\"query\":{\"sort?\":[\"count\",\"name\",\"ebook_edition_count\"],\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists languages"
+  },
+  {
+   "key": "GET /people/{username}/lists/{list_id}.json",
+   "searchable": "GET /people/{username}/lists/{list_id}.json List View Json User Lists Returns JSON metadata for a user-owned list.\n\nExample:\n/people/mekBot/lists/OL123L.json username list_id _raw",
+   "content": "{\"summary\":\"List View Json User Lists\",\"description\":\"Returns JSON metadata for a user-owned list.\\n\\nExample:\\n/people/mekBot/lists/OL123L.json\",\"api\":{\"method\":\"GET\",\"path\":\"/people/{username}/lists/{list_id}.json\",\"path_params\":{\"username\":\"string\",\"list_id\":\"string\"},\"query\":{\"_raw?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists view json user lists"
+  },
+  {
+   "key": "GET /series/{list_id}.json",
+   "searchable": "GET /series/{list_id}.json List View Json Public Returns JSON metadata for a public list or series.\n\nExamples:\n/lists/OL456L.json\n/series/OL789L.json list_id _raw",
+   "content": "{\"summary\":\"List View Json Public\",\"description\":\"Returns JSON metadata for a public list or series.\\n\\nExamples:\\n/lists/OL456L.json\\n/series/OL789L.json\",\"api\":{\"method\":\"GET\",\"path\":\"/series/{list_id}.json\",\"path_params\":{\"list_id\":\"string\"},\"query\":{\"_raw?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists view json public"
+  },
+  {
+   "key": "GET /lists/{list_id}.json",
+   "searchable": "GET /lists/{list_id}.json List View Json Public Returns JSON metadata for a public list or series.\n\nExamples:\n/lists/OL456L.json\n/series/OL789L.json list_id _raw",
+   "content": "{\"summary\":\"List View Json Public\",\"description\":\"Returns JSON metadata for a public list or series.\\n\\nExamples:\\n/lists/OL456L.json\\n/series/OL789L.json\",\"api\":{\"method\":\"GET\",\"path\":\"/lists/{list_id}.json\",\"path_params\":{\"list_id\":\"string\"},\"query\":{\"_raw?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists view json public"
+  },
+  {
+   "key": "POST /people/{username}/lists/{list_id}/delete.json",
+   "searchable": "POST /people/{username}/lists/{list_id}/delete.json Lists Delete Delete a list owned by the given user. username list_id",
+   "content": "{\"summary\":\"Lists Delete\",\"description\":\"Delete a list owned by the given user.\",\"api\":{\"method\":\"POST\",\"path\":\"/people/{username}/lists/{list_id}/delete.json\",\"path_params\":{\"username\":\"string\",\"list_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a user's list"
+  },
+  {
+   "key": "POST /lists/{list_id}/delete.json",
+   "searchable": "POST /lists/{list_id}/delete.json Lists Delete No Prefix Delete a list (legacy path without username prefix). list_id",
+   "content": "{\"summary\":\"Lists Delete No Prefix\",\"description\":\"Delete a list (legacy path without username prefix).\",\"api\":{\"method\":\"POST\",\"path\":\"/lists/{list_id}/delete.json\",\"path_params\":{\"list_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a list"
+  },
+  {
+   "key": "GET /people/{username}/lists.json",
+   "searchable": "GET /people/{username}/lists.json Lists Json People username offset limit",
+   "content": "{\"summary\":\"Lists Json People\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/people/{username}/lists.json\",\"path_params\":{\"username\":\"string\"},\"query\":{\"offset?\":\"integer\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists json people"
+  },
+  {
+   "key": "POST /people/{username}/lists.json",
+   "searchable": "POST /people/{username}/lists.json Lists Json Post username name description tags seeds",
+   "content": "{\"summary\":\"Lists Json Post\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/people/{username}/lists.json\",\"path_params\":{\"username\":\"string\"},\"body\":{\"name?\":\"string\",\"description?\":\"string\",\"tags?\":[\"string\"],\"seeds?\":[[{},\"string\"]]}}}",
+   "hitl": true,
+   "label": "creates a list for a user"
+  },
+  {
+   "key": "GET /books/OL{edition_id}M/lists.json",
+   "searchable": "GET /books/OL{edition_id}M/lists.json Lists Json Books edition_id offset limit",
+   "content": "{\"summary\":\"Lists Json Books\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/books/OL{edition_id}M/lists.json\",\"path_params\":{\"edition_id\":\"integer\"},\"query\":{\"offset?\":\"integer\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists json books"
+  },
+  {
+   "key": "GET /works/OL{work_id}W/lists.json",
+   "searchable": "GET /works/OL{work_id}W/lists.json Lists Json Works work_id offset limit",
+   "content": "{\"summary\":\"Lists Json Works\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/works/OL{work_id}W/lists.json\",\"path_params\":{\"work_id\":\"integer\"},\"query\":{\"offset?\":\"integer\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists json works"
+  },
+  {
+   "key": "GET /authors/OL{author_id}A/lists.json",
+   "searchable": "GET /authors/OL{author_id}A/lists.json Lists Json Authors author_id offset limit",
+   "content": "{\"summary\":\"Lists Json Authors\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/authors/OL{author_id}A/lists.json\",\"path_params\":{\"author_id\":\"integer\"},\"query\":{\"offset?\":\"integer\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists json authors"
+  },
+  {
+   "key": "GET /subjects/{subject_key}/lists.json",
+   "searchable": "GET /subjects/{subject_key}/lists.json Lists Json Subjects subject_key offset limit",
+   "content": "{\"summary\":\"Lists Json Subjects\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/subjects/{subject_key}/lists.json\",\"path_params\":{\"subject_key\":\"string\"},\"query\":{\"offset?\":\"integer\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists json subjects"
+  },
+  {
+   "key": "GET /people/{username}/lists/{olid}/seeds.json",
+   "searchable": "GET /people/{username}/lists/{olid}/seeds.json List Seeds Json User username olid",
+   "content": "{\"summary\":\"List Seeds Json User\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/people/{username}/lists/{olid}/seeds.json\",\"path_params\":{\"username\":\"string\",\"olid\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists seeds json user"
+  },
+  {
+   "key": "POST /people/{username}/lists/{olid}/seeds.json",
+   "searchable": "POST /people/{username}/lists/{olid}/seeds.json Update List Seeds Json User username olid",
+   "content": "{\"summary\":\"Update List Seeds Json User\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/people/{username}/lists/{olid}/seeds.json\",\"path_params\":{\"username\":\"string\",\"olid\":\"string\"},\"body\":{}}}",
+   "hitl": true,
+   "label": "updates list seeds json user"
+  },
+  {
+   "key": "GET /people/{username}/series/{olid}/seeds.json",
+   "searchable": "GET /people/{username}/series/{olid}/seeds.json Series Seeds Json User username olid",
+   "content": "{\"summary\":\"Series Seeds Json User\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/people/{username}/series/{olid}/seeds.json\",\"path_params\":{\"username\":\"string\",\"olid\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads series seeds json user"
+  },
+  {
+   "key": "POST /people/{username}/series/{olid}/seeds.json",
+   "searchable": "POST /people/{username}/series/{olid}/seeds.json Update Series Seeds Json User username olid",
+   "content": "{\"summary\":\"Update Series Seeds Json User\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/people/{username}/series/{olid}/seeds.json\",\"path_params\":{\"username\":\"string\",\"olid\":\"string\"},\"body\":{}}}",
+   "hitl": true,
+   "label": "updates series seeds json user"
+  },
+  {
+   "key": "GET /lists/{olid}/seeds.json",
+   "searchable": "GET /lists/{olid}/seeds.json List Seeds Json Public olid",
+   "content": "{\"summary\":\"List Seeds Json Public\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/lists/{olid}/seeds.json\",\"path_params\":{\"olid\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists seeds json public"
+  },
+  {
+   "key": "POST /lists/{olid}/seeds.json",
+   "searchable": "POST /lists/{olid}/seeds.json Update List Seeds Json Public olid",
+   "content": "{\"summary\":\"Update List Seeds Json Public\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/lists/{olid}/seeds.json\",\"path_params\":{\"olid\":\"string\"},\"body\":{}}}",
+   "hitl": true,
+   "label": "updates list seeds json public"
+  },
+  {
+   "key": "GET /series/{olid}/seeds.json",
+   "searchable": "GET /series/{olid}/seeds.json Series Seeds Json Public olid",
+   "content": "{\"summary\":\"Series Seeds Json Public\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/series/{olid}/seeds.json\",\"path_params\":{\"olid\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads series seeds json public"
+  },
+  {
+   "key": "POST /series/{olid}/seeds.json",
+   "searchable": "POST /series/{olid}/seeds.json Update Series Seeds Json Public olid",
+   "content": "{\"summary\":\"Update Series Seeds Json Public\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/series/{olid}/seeds.json\",\"path_params\":{\"olid\":\"string\"},\"body\":{}}}",
+   "hitl": true,
+   "label": "updates series seeds json public"
+  },
+  {
+   "key": "GET /lists/{olid}/editions.json",
+   "searchable": "GET /lists/{olid}/editions.json List Editions Json Get paginated editions for a public list. olid limit offset",
+   "content": "{\"summary\":\"List Editions Json\",\"description\":\"Get paginated editions for a public list.\",\"api\":{\"method\":\"GET\",\"path\":\"/lists/{olid}/editions.json\",\"path_params\":{\"olid\":\"string\"},\"query\":{\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists editions json"
+  },
+  {
+   "key": "GET /people/{username}/lists/{olid}/editions.json",
+   "searchable": "GET /people/{username}/lists/{olid}/editions.json List Editions Json People Get paginated editions for a specific user's list. username olid limit offset",
+   "content": "{\"summary\":\"List Editions Json People\",\"description\":\"Get paginated editions for a specific user's list.\",\"api\":{\"method\":\"GET\",\"path\":\"/people/{username}/lists/{olid}/editions.json\",\"path_params\":{\"username\":\"string\",\"olid\":\"string\"},\"query\":{\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists editions json people"
+  },
+  {
+   "key": "GET /series/{olid}/editions.json",
+   "searchable": "GET /series/{olid}/editions.json Series Editions Json Get paginated editions for a specific series. olid limit offset",
+   "content": "{\"summary\":\"Series Editions Json\",\"description\":\"Get paginated editions for a specific series.\",\"api\":{\"method\":\"GET\",\"path\":\"/series/{olid}/editions.json\",\"path_params\":{\"olid\":\"string\"},\"query\":{\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads series editions json"
+  },
+  {
+   "key": "GET /people/{username}/lists/{olid}/subjects.json",
+   "searchable": "GET /people/{username}/lists/{olid}/subjects.json List Subjects Json User username olid limit",
+   "content": "{\"summary\":\"List Subjects Json User\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/people/{username}/lists/{olid}/subjects.json\",\"path_params\":{\"username\":\"string\",\"olid\":\"string\"},\"query\":{\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists subjects json user"
+  },
+  {
+   "key": "GET /lists/{olid}/subjects.json",
+   "searchable": "GET /lists/{olid}/subjects.json List Subjects Json Public olid limit",
+   "content": "{\"summary\":\"List Subjects Json Public\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/lists/{olid}/subjects.json\",\"path_params\":{\"olid\":\"string\"},\"query\":{\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists subjects json public"
+  },
+  {
+   "key": "GET /series/{olid}/subjects.json",
+   "searchable": "GET /series/{olid}/subjects.json List Subjects Json Series olid limit",
+   "content": "{\"summary\":\"List Subjects Json Series\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/series/{olid}/subjects.json\",\"path_params\":{\"olid\":\"string\"},\"query\":{\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists subjects json series"
+  },
+  {
+   "key": "POST /authors/merge.json",
+   "searchable": "POST /authors/merge.json Merge Authors Json master duplicates mrid comment olids",
+   "content": "{\"summary\":\"Merge Authors Json\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/authors/merge.json\",\"body\":{\"master\":\"string\",\"duplicates\":[\"string\"],\"mrid?\":[\"integer\",\"null\"],\"comment?\":[\"string\",\"null\"],\"olids?\":\"string\"}}}",
+   "hitl": true,
+   "label": "merges authors json"
+  },
+  {
+   "key": "GET /people/{username}/books/{key}.json",
+   "searchable": "GET /people/{username}/books/{key}.json Get Public My Books Json Get public reading log for a user.\n\nReturns the user's reading log if:\n1. The user's readlog is public (preferences.public_readlog == 'yes')\n2. The requesting user is the same as the requested username\n\nOtherwise returns an error. username key q mode limit offset page",
+   "content": "{\"summary\":\"Get Public My Books Json\",\"description\":\"Get public reading log for a user.\\n\\nReturns the user's reading log if:\\n1. The user's readlog is public (preferences.public_readlog == 'yes')\\n2. The requesting user is the same as the requested username\\n\\nOtherwise returns an error.\",\"api\":{\"method\":\"GET\",\"path\":\"/people/{username}/books/{key}.json\",\"path_params\":{\"username\":\"string\",\"key\":[\"want-to-read\",\"currently-reading\",\"already-read\",\"stopped-reading\"]},\"query\":{\"q?\":\"string\",\"mode?\":\"string\",\"limit?\":\"integer\",\"offset?\":[\"integer\",\"null\"],\"page?\":[\"integer\",\"null\"]}}}",
+   "hitl": false,
+   "label": "gets public my books json"
+  },
+  {
+   "key": "GET /publishers/{key}.json",
+   "searchable": "GET /publishers/{key}.json Publisher Json key limit offset page details has_fulltext sort published_in",
+   "content": "{\"summary\":\"Publisher Json\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/publishers/{key}.json\",\"path_params\":{\"key\":\"string\"},\"query\":{\"limit?\":\"integer\",\"offset?\":[\"integer\",\"null\"],\"page?\":[\"integer\",\"null\"],\"details?\":\"boolean\",\"has_fulltext?\":\"boolean\",\"sort?\":\"string\",\"published_in?\":[\"string\",\"null\"]}}}",
+   "hitl": false,
+   "label": "reads publisher Json"
+  },
+  {
+   "key": "GET /search.json",
+   "searchable": "GET /search.json Search Json Performs a search for documents based on the provided query. limit offset page q title publisher oclc lccn contributor subject place person time has_fulltext public_scan_b public_scan print_disabled author_key subject_facet person_facet place_facet time_facet first_publish_year publisher_facet language author_facet isbn author fields query sort spellcheck_count editions.sort",
+   "content": "{\"summary\":\"Search Json\",\"description\":\"Performs a search for documents based on the provided query.\",\"api\":{\"method\":\"GET\",\"path\":\"/search.json\",\"query\":{\"limit?\":\"integer\",\"offset?\":[\"integer\",\"null\"],\"page?\":[\"integer\",\"null\"],\"q?\":\"string\",\"title?\":[\"string\",\"null\"],\"publisher?\":[\"string\",\"null\"],\"oclc?\":[\"string\",\"null\"],\"lccn?\":[\"string\",\"null\"],\"contributor?\":[\"string\",\"null\"],\"subject?\":[\"string\",\"null\"],\"place?\":[\"string\",\"null\"],\"person?\":[\"string\",\"null\"],\"time?\":[\"string\",\"null\"],\"has_fulltext?\":[[\"true\",\"false\"],\"null\"],\"public_scan_b?\":[[\"true\",\"false\"]],\"public_scan?\":[[\"true\",\"false\"],\"null\"],\"print_disabled?\":[[\"true\",\"false\"],\"null\"],\"author_key?\":[\"string\"],\"subject_facet?\":[\"string\"],\"person_facet?\":[\"string\"],\"place_facet?\":[\"string\"],\"time_facet?\":[\"string\"],\"first_publish_year?\":[\"string\"],\"publisher_facet?\":[\"string\"],\"language?\":[\"string\"],\"author_facet?\":[\"string\"],\"isbn?\":[\"string\",\"null\"],\"author?\":[\"string\",\"null\"],\"fields?\":[\"string\"],\"query?\":[{},\"null\"],\"sort?\":[\"string\",\"null\"],\"spellcheck_count?\":[\"integer\",\"null\"],\"editions.sort?\":[[\"old\",\"new\",\"title\",\"ebook_access\",\"ebook_access asc\",\"ebook_access desc\",\"key\",\"key asc\",\"key desc\",\"access_score\",\"access_score asc\",\"access_score desc\",\"discovery_score\",\"discovery_score asc\",\"discovery_score desc\",\"evaluation_score\",\"evaluation_score asc\",\"evaluation_score desc\",\"usefulness_score\",\"usefulness_score asc\",\"usefulness_score desc\",\"random\",\"random asc\",\"random desc\",\"random.hourly\",\"random.daily\",\"\"],\"null\"]}}}",
+   "hitl": false,
+   "label": "searches json"
+  },
+  {
+   "key": "GET /search/inside.json",
+   "searchable": "GET /search/inside.json Search Inside Json q facets readable phrase language limit offset page",
+   "content": "{\"summary\":\"Search Inside Json\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/search/inside.json\",\"query\":{\"q\":\"string\",\"facets?\":\"boolean\",\"readable?\":\"boolean\",\"phrase?\":\"boolean\",\"language?\":[[\"string\"],\"null\"],\"limit?\":\"integer\",\"offset?\":[\"integer\",\"null\"],\"page?\":[\"integer\",\"null\"]}}}",
+   "hitl": false,
+   "label": "searches inside json"
+  },
+  {
+   "key": "GET /search/subjects.json",
+   "searchable": "GET /search/subjects.json Search Subjects Json limit offset page q",
+   "content": "{\"summary\":\"Search Subjects Json\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/search/subjects.json\",\"query\":{\"limit?\":\"integer\",\"offset?\":[\"integer\",\"null\"],\"page?\":[\"integer\",\"null\"],\"q?\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches subjects json"
+  },
+  {
+   "key": "GET /search/lists.json",
+   "searchable": "GET /search/lists.json Search Lists Json limit offset page q fields sort api",
+   "content": "{\"summary\":\"Search Lists Json\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/search/lists.json\",\"query\":{\"limit?\":\"integer\",\"offset?\":[\"integer\",\"null\"],\"page?\":[\"integer\",\"null\"],\"q?\":\"string\",\"fields?\":\"string\",\"sort?\":[\"name asc\",\"last_modified\",\"last_modified asc\",\"last_modified desc\",\"seed_count\",\"seed_count asc\",\"seed_count desc\",\"random\",\"random asc\",\"random desc\",\"random.hourly\",\"random.daily\",\"\"],\"api?\":[\"next\",\"\"]}}}",
+   "hitl": false,
+   "label": "searches lists json"
+  },
+  {
+   "key": "GET /search/authors.json",
+   "searchable": "GET /search/authors.json Search Authors Json limit offset page q fields sort",
+   "content": "{\"summary\":\"Search Authors Json\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/search/authors.json\",\"query\":{\"limit?\":\"integer\",\"offset?\":[\"integer\",\"null\"],\"page?\":[\"integer\",\"null\"],\"q?\":\"string\",\"fields?\":\"string\",\"sort?\":[\"work_count desc\",\"name\",\"birth_date asc\",\"birth_date desc\",\"birth_timestamp asc\",\"birth_timestamp desc\",\"random\",\"random asc\",\"random desc\",\"random.hourly\",\"random.daily\",\"\"]}}}",
+   "hitl": false,
+   "label": "searches authors json"
+  },
+  {
+   "key": "GET /search/editions.json",
+   "searchable": "GET /search/editions.json Search Editions Json Search for edition documents in the Solr index.\n\nSupports full-text search across edition fields (title, ISBN, publisher, etc.)\nand optional filtering by work key.\n\nLive availability and pricing are NOT in Solr; they are hydrated per response\nfrom the availability/acquisitions services (see HYDRATION_FIELDS). Opt into\nthem via `fields` (e.g. `fields=key,title,availability,price`) and filter by\nlive loan state via the `availability` param. limit offset page q work_key availability language ebook_access has_fulltext fields sort",
+   "content": "{\"summary\":\"Search Editions Json\",\"description\":\"Search for edition documents in the Solr index.\\n\\nSupports full-text search across edition fields (title, ISBN, publisher, etc.)\\nand optional filtering by work key.\\n\\nLive availability and pricing are NOT in Solr; they are hydrated per response\\nfrom the availability/acquisitions services (see HYDRATION_FIELDS). Opt into\\nthem via `fields` (e.g. `fields=key,title,availability,price`) and filter by\\nlive loan state via the `availability` param.\",\"api\":{\"method\":\"GET\",\"path\":\"/search/editions.json\",\"query\":{\"limit?\":\"integer\",\"offset?\":[\"integer\",\"null\"],\"page?\":[\"integer\",\"null\"],\"q?\":\"string\",\"work_key?\":[\"string\",\"null\"],\"availability?\":[\"all\",\"readable\",\"borrowable\",\"open\"],\"language?\":[\"string\"],\"ebook_access?\":[\"string\"],\"has_fulltext?\":[[\"true\",\"false\"],\"null\"],\"fields?\":[\"string\"],\"sort?\":[\"old\",\"new\",\"title\",\"ebook_access\",\"ebook_access asc\",\"ebook_access desc\",\"key\",\"key asc\",\"key desc\",\"access_score\",\"access_score asc\",\"access_score desc\",\"discovery_score\",\"discovery_score asc\",\"discovery_score desc\",\"evaluation_score\",\"evaluation_score asc\",\"evaluation_score desc\",\"usefulness_score\",\"usefulness_score asc\",\"usefulness_score desc\",\"random\",\"random asc\",\"random desc\",\"random.hourly\",\"random.daily\",\"\"]}}}",
+   "hitl": false,
+   "label": "searches editions json"
+  },
+  {
+   "key": "GET /stats/tasks.json",
+   "searchable": "GET /stats/tasks.json Tasks Series The counts behind /stats/tasks as aligned daily series, one entry per calendar day whether or not it was gathered. days",
+   "content": "{\"summary\":\"Tasks Series\",\"description\":\"The counts behind /stats/tasks as aligned daily series, one entry per calendar day whether or not it was gathered.\",\"api\":{\"method\":\"GET\",\"path\":\"/stats/tasks.json\",\"query\":{\"days?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads tasks Series"
+  },
+  {
+   "key": "GET /status.json",
+   "searchable": "GET /status.json Server Status Which build this process runs, so a deploy can poll until the new SHA is live.",
+   "content": "{\"summary\":\"Server Status\",\"description\":\"Which build this process runs, so a deploy can poll until the new SHA is live.\",\"api\":{\"method\":\"GET\",\"path\":\"/status.json\"}}",
+   "hitl": false,
+   "label": "reads server Status"
+  },
+  {
+   "key": "GET /subjects/{key}.json",
+   "searchable": "GET /subjects/{key}.json Subject Json key limit offset page details has_fulltext sort published_in",
+   "content": "{\"summary\":\"Subject Json\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/subjects/{key}.json\",\"path_params\":{\"key\":\"string\"},\"query\":{\"limit?\":\"integer\",\"offset?\":[\"integer\",\"null\"],\"page?\":[\"integer\",\"null\"],\"details?\":\"boolean\",\"has_fulltext?\":\"boolean\",\"sort?\":\"string\",\"published_in?\":[\"string\",\"null\"]}}}",
+   "hitl": false,
+   "label": "reads subject Json"
+  },
+  {
+   "key": "GET /tasks/feed.json",
+   "searchable": "GET /tasks/feed.json Tasks Feed Recent human edits to catalog records as rows for the Tasks page feed, rotated and restamped back from now. limit offset",
+   "content": "{\"summary\":\"Tasks Feed\",\"description\":\"Recent human edits to catalog records as rows for the Tasks page feed, rotated and restamped back from now.\",\"api\":{\"method\":\"GET\",\"path\":\"/tasks/feed.json\",\"query\":{\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads tasks Feed"
+  },
+  {
+   "key": "GET /reading-goal.json",
+   "searchable": "GET /reading-goal.json Get Reading Goals Endpoint Get reading goals for the authenticated user. year",
+   "content": "{\"summary\":\"Get Reading Goals Endpoint\",\"description\":\"Get reading goals for the authenticated user.\",\"api\":{\"method\":\"GET\",\"path\":\"/reading-goal.json\",\"query\":{\"year?\":[\"integer\",\"null\"]}}}",
+   "hitl": false,
+   "label": "gets reading goals endpoint"
+  },
+  {
+   "key": "POST /reading-goal.json",
+   "searchable": "POST /reading-goal.json Update Reading Goal Endpoint Create or update a reading goal, or delete it when ``goal`` is 0. goal year is_update",
+   "content": "{\"summary\":\"Update Reading Goal Endpoint\",\"description\":\"Create or update a reading goal, or delete it when ``goal`` is 0.\",\"api\":{\"method\":\"POST\",\"path\":\"/reading-goal.json\",\"body\":{\"goal\":\"integer\",\"year?\":[\"integer\",\"null\"],\"is_update?\":[\"string\",\"null\"]}}}",
+   "hitl": true,
+   "label": "updates reading goal endpoint"
+  }
+ ]
+}

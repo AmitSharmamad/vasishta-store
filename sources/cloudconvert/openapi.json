@@ -1,0 +1,2610 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "CloudConvert API",
+  "version": "v2",
+  "description": "CloudConvert API v2: file conversion and processing through jobs made of tasks (import, convert, optimize, watermark, capture-website, thumbnail, merge, PDF operations, archive, metadata, command, AI, export). Tasks are created by creating a job. Region-specific hosts (eu-central.api.cloudconvert.com, us-east.api.cloudconvert.com), the sandbox (sandbox.api.cloudconvert.com) and the synchronous host (sync.api.cloudconvert.com) are not part of this document."
+ },
+ "servers": [
+  {
+   "url": "https://api.cloudconvert.com/v2"
+  }
+ ],
+ "security": [
+  {
+   "bearerAuth": []
+  },
+  {
+   "oauth2": []
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "bearerAuth": {
+    "type": "http",
+    "scheme": "bearer",
+    "description": "API key created in the dashboard, sent as `Authorization: Bearer API_KEY`. Keys do not expire and carry the scopes selected at creation."
+   },
+   "oauth2": {
+    "type": "oauth2",
+    "flows": {
+     "authorizationCode": {
+      "authorizationUrl": "https://cloudconvert.com/oauth/authorize",
+      "tokenUrl": "https://cloudconvert.com/oauth/token",
+      "scopes": {
+       "user.read": "Read account data, remaining credits and usage charts.",
+       "user.write": "Update account data.",
+       "task.read": "Read tasks and jobs.",
+       "task.write": "Create, update and delete tasks and jobs.",
+       "webhook.read": "Read the webhook settings.",
+       "webhook.write": "Update the webhook settings."
+      }
+     },
+     "implicit": {
+      "authorizationUrl": "https://cloudconvert.com/oauth/authorize",
+      "scopes": {
+       "user.read": "Read account data, remaining credits and usage charts.",
+       "user.write": "Update account data.",
+       "task.read": "Read tasks and jobs.",
+       "task.write": "Create, update and delete tasks and jobs.",
+       "webhook.read": "Read the webhook settings.",
+       "webhook.write": "Update the webhook settings."
+      }
+     }
+    }
+   }
+  }
+ },
+ "paths": {
+  "/jobs": {
+   "post": {
+    "operationId": "createJob",
+    "summary": "Create a job",
+    "description": "Creates a job with one or more tasks (typically an import task, a processing task such as convert, and an export task) and responds immediately with the job in status `processing`; poll GET /jobs/{id} or use webhooks for the outcome. Rate limited dynamically: X-RateLimit-Limit and X-RateLimit-Remaining headers are returned, and HTTP 429 with a Retry-After header when the limit is reached. Failed jobs and tasks have status `error` with `message` and `code` on the task; do not retry tasks automatically, retryable errors are retried internally. A job can have up to 2000 tasks. Running tasks consumes credits. Documented task operations: convert, optimize, watermark, capture-website, thumbnail, merge, pdf/a, pdf/x, pdf/ocr, pdf/encrypt, pdf/decrypt, pdf/split-pages, pdf/extract-pages, pdf/rotate-pages, archive, archive/extract, metadata, metadata/write, command, ai/agent, ai/stt, ai/tts, ai/redact, import/url, import/base64, import/raw, import/s3, import/azure/blob, import/google-cloud-storage, import/openstack, import/sftp, export/url, export/s3, export/azure/blob, export/google-cloud-storage, export/openstack, export/sftp, export/upload, import/upload. Requires the `task.write` scope.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "tasks"
+        ],
+        "properties": {
+         "tasks": {
+          "type": "object",
+          "description": "The tasks of the job, which are typically an import task, a conversion task and an export task. The keys of the object are the names of the tasks. You can name these tasks however you want, but only alphanumeric characters, - and _ are allowed in the task names. A job can have up to 2000 tasks. Each task has an `operation`, optionally `input` (name or names of the tasks whose output it uses) and `ignore_error` (boolean: continue the job even if this task fails), plus the options of its operation.",
+          "additionalProperties": {
+           "oneOf": [
+            {
+             "title": "convert",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `convert`.",
+               "enum": [
+                "convert"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "The input task name(s) for this task."
+              },
+              "input_format": {
+               "type": "string",
+               "description": "The current format of the file, e.g. pdf. If not set, the extension of the input file is used as input format."
+              },
+              "output_format": {
+               "type": "string",
+               "description": "The target format to convert to."
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine for the conversion."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "Use a specific engine version for the conversion."
+              },
+              "filename": {
+               "type": "string",
+               "description": "Choose a filename (including extension) for the output file."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "output_format"
+             ],
+             "additionalProperties": true,
+             "description": "More options exist depending on input and output format; list them with GET /operations?filter[operation]=convert&include=options."
+            },
+            {
+             "title": "optimize",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `optimize`.",
+               "enum": [
+                "optimize"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "The input task name(s) for this task."
+              },
+              "input_format": {
+               "type": "string",
+               "description": "The current format of the file, e.g. pdf. If not set, the extension of the input file is used as input format."
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine for the conversion."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "Use a specific engine version for the conversion."
+              },
+              "filename": {
+               "type": "string",
+               "description": "Choose a filename (including extension) for the output file."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation"
+             ]
+            },
+            {
+             "title": "watermark",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `watermark`.",
+               "enum": [
+                "watermark"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "Files to add the watermark to"
+              },
+              "input_format": {
+               "type": "string",
+               "description": "The current format of the file, e.g. pdf. If not set, the extension of the input file is used as input format."
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine for the conversion."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "Use a specific engine version for the conversion."
+              },
+              "filename": {
+               "type": "string",
+               "description": "Choose a filename (including extension) for the output file."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation"
+             ]
+            },
+            {
+             "title": "capture-website",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `capture-website`.",
+               "enum": [
+                "capture-website"
+               ]
+              },
+              "url": {
+               "type": "string",
+               "description": "URL of the website"
+              },
+              "output_format": {
+               "type": "string",
+               "description": "The target format to convert to."
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine for the conversion."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "Use a specific engine version for the conversion."
+              },
+              "filename": {
+               "type": "string",
+               "description": "Choose a filename (including extension) for the output file."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "url",
+              "output_format"
+             ]
+            },
+            {
+             "title": "thumbnail",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `thumbnail`.",
+               "enum": [
+                "thumbnail"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "The input task name(s) for this task."
+              },
+              "input_format": {
+               "type": "string",
+               "description": "The current format of the file, e.g. pdf. If not set, the extension of the input file is used as input format."
+              },
+              "output_format": {
+               "type": "string",
+               "description": "The target format to convert to."
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine for the conversion."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "Use a specific engine version for the conversion."
+              },
+              "filename": {
+               "type": "string",
+               "description": "Choose a filename (including extension) for the output file."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "output_format"
+             ]
+            },
+            {
+             "title": "merge",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `merge`.",
+               "enum": [
+                "merge"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "The input task name(s) for this task."
+              },
+              "output_format": {
+               "type": "string",
+               "description": "The target format to convert to."
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine for the conversion."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "Use a specific engine version for the conversion."
+              },
+              "filename": {
+               "type": "string",
+               "description": "Choose a filename (including extension) for the output file."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "output_format"
+             ]
+            },
+            {
+             "title": "pdf/a",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `pdf/a`.",
+               "enum": [
+                "pdf/a"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "Files to perform the operation on"
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine for the conversion."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "Use a specific engine version for the conversion."
+              },
+              "filename": {
+               "type": "string",
+               "description": "Choose a filename (including extension) for the output file."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "input"
+             ]
+            },
+            {
+             "title": "pdf/x",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `pdf/x`.",
+               "enum": [
+                "pdf/x"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "Files to perform the operation on"
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine for the conversion."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "Use a specific engine version for the conversion."
+              },
+              "filename": {
+               "type": "string",
+               "description": "Choose a filename (including extension) for the output file."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "input"
+             ]
+            },
+            {
+             "title": "pdf/ocr",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `pdf/ocr`.",
+               "enum": [
+                "pdf/ocr"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "Files to perform the operation on"
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine for the conversion."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "Use a specific engine version for the conversion."
+              },
+              "filename": {
+               "type": "string",
+               "description": "Choose a filename (including extension) for the output file."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "input"
+             ]
+            },
+            {
+             "title": "pdf/encrypt",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `pdf/encrypt`.",
+               "enum": [
+                "pdf/encrypt"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "Files to perform the operation on"
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine for the conversion."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "Use a specific engine version for the conversion."
+              },
+              "filename": {
+               "type": "string",
+               "description": "Choose a filename (including extension) for the output file."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "input"
+             ]
+            },
+            {
+             "title": "pdf/decrypt",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `pdf/decrypt`.",
+               "enum": [
+                "pdf/decrypt"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "Files to perform the operation on"
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine for the conversion."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "Use a specific engine version for the conversion."
+              },
+              "filename": {
+               "type": "string",
+               "description": "Choose a filename (including extension) for the output file."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "input"
+             ]
+            },
+            {
+             "title": "pdf/split-pages",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `pdf/split-pages`.",
+               "enum": [
+                "pdf/split-pages"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "Files to perform the operation on"
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine for the conversion."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "Use a specific engine version for the conversion."
+              },
+              "filename": {
+               "type": "string",
+               "description": "Choose a filename (including extension) for the output file."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "input"
+             ]
+            },
+            {
+             "title": "pdf/extract-pages",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `pdf/extract-pages`.",
+               "enum": [
+                "pdf/extract-pages"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "Files to perform the operation on"
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine for the conversion."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "Use a specific engine version for the conversion."
+              },
+              "filename": {
+               "type": "string",
+               "description": "Choose a filename (including extension) for the output file."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "input"
+             ]
+            },
+            {
+             "title": "pdf/rotate-pages",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `pdf/rotate-pages`.",
+               "enum": [
+                "pdf/rotate-pages"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "Files to perform the operation on"
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine for the conversion."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "Use a specific engine version for the conversion."
+              },
+              "filename": {
+               "type": "string",
+               "description": "Choose a filename (including extension) for the output file."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "input"
+             ]
+            },
+            {
+             "title": "archive",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `archive`.",
+               "enum": [
+                "archive"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "The input task name(s) for this task."
+              },
+              "output_format": {
+               "type": "string",
+               "description": "The archive format."
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine for the conversion."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "Use a specific engine version for the conversion."
+              },
+              "filename": {
+               "type": "string",
+               "description": "Choose a filename (including extension) for the output file."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "output_format"
+             ]
+            },
+            {
+             "title": "archive/extract",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `archive/extract`.",
+               "enum": [
+                "archive/extract"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "The input task name(s) for this task."
+              },
+              "input_format": {
+               "type": "string",
+               "description": "The format of the archive, e.g. zip. If not set, the extension of the input file is used as input format."
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine for the extraction."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "Use a specific engine version for the extraction."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation"
+             ]
+            },
+            {
+             "title": "metadata",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `metadata`.",
+               "enum": [
+                "metadata"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "The input task name(s) for this task."
+              },
+              "input_format": {
+               "type": "string",
+               "description": "The current format of the file, e.g. pdf. If not set, the extension of the input file is used as input format."
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine for the conversion."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "Use a specific engine version for the conversion."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation"
+             ]
+            },
+            {
+             "title": "metadata/write",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `metadata/write`.",
+               "enum": [
+                "metadata/write"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "The input task name(s) for this task."
+              },
+              "input_format": {
+               "type": "string",
+               "description": "The current format of the file, e.g. pdf. If not set, the extension of the input file is used as input format."
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine for the conversion."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "Use a specific engine version for the conversion."
+              },
+              "metadata": {
+               "type": "object",
+               "additionalProperties": true,
+               "description": "Object of metadata to write."
+              },
+              "filename": {
+               "type": "string",
+               "description": "Choose a filename (including extension) for the output file."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "metadata"
+             ]
+            },
+            {
+             "title": "command",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `command`.",
+               "enum": [
+                "command"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "The input task name(s) for this task."
+              },
+              "engine": {
+               "type": "string",
+               "description": "The engine to use for the command."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "Use a specific engine version for the conversion."
+              },
+              "capture_output": {
+               "type": "boolean",
+               "description": "Capture the console output of the command and return it in the results object."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "engine"
+             ]
+            },
+            {
+             "title": "ai/agent",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `ai/agent`.",
+               "enum": [
+                "ai/agent"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "The input task name(s) for this task."
+              },
+              "prompt": {
+               "type": "string",
+               "description": "What the agent should do with the input files. The agent creates the required tasks in this job."
+              },
+              "engine": {
+               "type": "string",
+               "description": "The AI model the agent uses. If not set, the default model is used."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "prompt"
+             ]
+            },
+            {
+             "title": "ai/stt",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `ai/stt`.",
+               "enum": [
+                "ai/stt"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "The audio or video file to transcribe."
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine for the transcription. The default is whisper."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "The model of the engine. The default is large-v3."
+              },
+              "filename": {
+               "type": "string",
+               "description": "Choose a filename (including extension) for the transcript. By default it is named after the input file."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "input"
+             ]
+            },
+            {
+             "title": "ai/tts",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `ai/tts`.",
+               "enum": [
+                "ai/tts"
+               ]
+              },
+              "text": {
+               "type": "string",
+               "description": "The text to speak, up to 10,000 characters. Either this or an input file is required."
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "A text file (UTF-8, up to 30,000 characters) to speak, instead of text."
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine. The default is qwen3-tts."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "The model of the engine. The default is 1.7b-customvoice."
+              },
+              "filename": {
+               "type": "string",
+               "description": "Choose a filename (including extension) for the audio file. By default it is named after the input file, or speech."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation"
+             ]
+            },
+            {
+             "title": "ai/redact",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `ai/redact`.",
+               "enum": [
+                "ai/redact"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "The PDF, TXT or MD file to remove the personal data from."
+              },
+              "engine": {
+               "type": "string",
+               "description": "Use a specific engine for the redaction. The default is gliner2-pii."
+              },
+              "engine_version": {
+               "type": "string",
+               "description": "The model of the engine. The default is privacy-filter-multi."
+              },
+              "filename": {
+               "type": "string",
+               "description": "Choose a filename (including extension) for the redacted file. By default it has the name and format of the input file."
+              },
+              "timeout": {
+               "type": "integer",
+               "description": "Timeout in seconds after the task will be cancelled. By default, tasks time out after 5 hours."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "input"
+             ]
+            },
+            {
+             "title": "import/url",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `import/url`.",
+               "enum": [
+                "import/url"
+               ]
+              },
+              "url": {
+               "type": "string",
+               "description": "The URL to the file."
+              },
+              "filename": {
+               "type": "string",
+               "description": "The filename of the input file, including extension. If none provided we will try to detect the filename from the URL."
+              },
+              "headers": {
+               "type": "object",
+               "additionalProperties": true,
+               "description": "Object of additional headers to send with the download request. Can be used to access URLs that require authorization."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "url",
+              "filename"
+             ]
+            },
+            {
+             "title": "import/base64",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `import/base64`.",
+               "enum": [
+                "import/base64"
+               ]
+              },
+              "file": {
+               "type": "string",
+               "description": "Base64 encoded file content."
+              },
+              "filename": {
+               "type": "string",
+               "description": "The filename of the input file, including extension."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "file",
+              "filename"
+             ]
+            },
+            {
+             "title": "import/raw",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `import/raw`.",
+               "enum": [
+                "import/raw"
+               ]
+              },
+              "file": {
+               "type": "string",
+               "description": "File content as string."
+              },
+              "filename": {
+               "type": "string",
+               "description": "The filename of the input file, including extension."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "file",
+              "filename"
+             ]
+            },
+            {
+             "title": "import/s3",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `import/s3`.",
+               "enum": [
+                "import/s3"
+               ]
+              },
+              "bucket": {
+               "type": "string",
+               "description": "The Amazon S3 bucket where to download the file."
+              },
+              "region": {
+               "type": "string",
+               "description": "Specify the Amazon S3 endpoint, e.g. us-west-2 or eu-west-1."
+              },
+              "endpoint": {
+               "type": "string",
+               "description": "Use a custom S3 API endpoint. The default endpoint is built from the configured region. Makes it possible to use other S3 compatible storage services (e.g. DigitalOcean)."
+              },
+              "key": {
+               "type": "string",
+               "description": "S3 key of the input file (the filename in the bucket, including path)."
+              },
+              "key_prefix": {
+               "type": "string",
+               "description": "Alternatively to using key, you can specify a key prefix for importing multiple files at once."
+              },
+              "access_key_id": {
+               "type": "string",
+               "description": "The Amazon S3 access key id. It needs to have the `s3:GetObject` permission."
+              },
+              "secret_access_key": {
+               "type": "string",
+               "description": "The Amazon S3 secret access key."
+              },
+              "session_token": {
+               "type": "string",
+               "description": "Auth using temporary credentials (AWS Security Token Service)."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "bucket",
+              "region",
+              "access_key_id",
+              "secret_access_key"
+             ]
+            },
+            {
+             "title": "import/azure/blob",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `import/azure/blob`.",
+               "enum": [
+                "import/azure/blob"
+               ]
+              },
+              "storage_account": {
+               "type": "string",
+               "description": "The name of the Azure storage account (This is the string before .blob.core.windows.net)."
+              },
+              "storage_access_key": {
+               "type": "string",
+               "description": "The Azure secret key. Only required alternatively, if you are not providing a SAS token."
+              },
+              "sas_token": {
+               "type": "string",
+               "description": "The Azure SAS token."
+              },
+              "container": {
+               "type": "string",
+               "description": "Azure container name."
+              },
+              "blob": {
+               "type": "string",
+               "description": "Azure blob name of the input file (the filename in the bucket, including path)."
+              },
+              "blob_prefix": {
+               "type": "string",
+               "description": "Alternatively to using blob, you can specify a blob prefix for importing multiple files at once."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "storage_account",
+              "container"
+             ]
+            },
+            {
+             "title": "import/google-cloud-storage",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `import/google-cloud-storage`.",
+               "enum": [
+                "import/google-cloud-storage"
+               ]
+              },
+              "project_id": {
+               "type": "string",
+               "description": "The Google Cloud Project ID (api-project-...)."
+              },
+              "bucket": {
+               "type": "string",
+               "description": "The Google Cloud Storage Bucket name."
+              },
+              "client_email": {
+               "type": "string",
+               "description": "The client email of the service account to use (...@api-project-....iam.gserviceaccount.com)."
+              },
+              "private_key": {
+               "type": "string",
+               "description": "The private key of the service account."
+              },
+              "file": {
+               "type": "string",
+               "description": "Filename of the input file (the filename in the bucket, including path)."
+              },
+              "file_prefix": {
+               "type": "string",
+               "description": "Alternatively to using file, you can specify a file prefix for importing multiple files at once."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "project_id",
+              "bucket",
+              "client_email",
+              "private_key"
+             ]
+            },
+            {
+             "title": "import/openstack",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `import/openstack`.",
+               "enum": [
+                "import/openstack"
+               ]
+              },
+              "auth_url": {
+               "type": "string",
+               "description": "The URL of the OpenStack Identity endpoint (without version)."
+              },
+              "region": {
+               "type": "string",
+               "description": "Specify the OpenStack region."
+              },
+              "container": {
+               "type": "string",
+               "description": "The name of the OpenStack Storage container."
+              },
+              "username": {
+               "type": "string",
+               "description": "The OpenStack username."
+              },
+              "password": {
+               "type": "string",
+               "description": "The OpenStack password."
+              },
+              "file": {
+               "type": "string",
+               "description": "File name of the input file (the filename in the container, including path)."
+              },
+              "file_prefix": {
+               "type": "string",
+               "description": "Alternatively to using file, you can specify a file prefix for importing multiple files at once."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "auth_url",
+              "region",
+              "container",
+              "username",
+              "password"
+             ]
+            },
+            {
+             "title": "import/sftp",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `import/sftp`.",
+               "enum": [
+                "import/sftp"
+               ]
+              },
+              "host": {
+               "type": "string",
+               "description": "The SFTP server hostname."
+              },
+              "port": {
+               "type": "integer",
+               "description": "The SFTP port. Defaults to 22."
+              },
+              "username": {
+               "type": "string",
+               "description": "The SFTP username."
+              },
+              "password": {
+               "type": "string",
+               "description": "The SFTP password."
+              },
+              "private_key": {
+               "type": "string",
+               "description": "Alternatively to using password, you can provide a private key."
+              },
+              "file": {
+               "type": "string",
+               "description": "File name of the input file (the filename on the server, including path)."
+              },
+              "path": {
+               "type": "string",
+               "description": "Alternatively to using file, you can specify a path for importing multiple files at once."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "host",
+              "username"
+             ]
+            },
+            {
+             "title": "export/url",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `export/url`.",
+               "enum": [
+                "export/url"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "The input task name(s) for this task."
+              },
+              "inline": {
+               "type": "boolean",
+               "description": "This option makes the export URLs return the Content-Disposition inline header, which tells browser to display the file instead of downloading it."
+              },
+              "archive_multiple_files": {
+               "type": "boolean",
+               "description": "By default, multiple files will create multiple export URLs. When enabling this option, one export URL with a ZIP file will be created."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation"
+             ]
+            },
+            {
+             "title": "export/s3",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `export/s3`.",
+               "enum": [
+                "export/s3"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "The input task name(s) for this task."
+              },
+              "bucket": {
+               "type": "string",
+               "description": "The Amazon S3 bucket where to store the file(s)."
+              },
+              "region": {
+               "type": "string",
+               "description": "Specify the Amazon S3 endpoint, e.g. us-west-2 or eu-west-1."
+              },
+              "endpoint": {
+               "type": "string",
+               "description": "Use a custom S3 API endpoint. The default endpoint is built from the configured region. Makes it possible to use other S3 compatible storage services (e.g. DigitalOcean)."
+              },
+              "key": {
+               "type": "string",
+               "description": "S3 key for storing the file (the filename in the bucket, including path). If there are multiple files to export, printf style placeholders are possible (e.g. `myfile-%d.pdf` produces the output files myfile-1.pdf, myfile-2.pdf and so on)."
+              },
+              "key_prefix": {
+               "type": "string",
+               "description": "Alternatively to using key, you can specify a key prefix for exporting files."
+              },
+              "access_key_id": {
+               "type": "string",
+               "description": "The Amazon S3 access key id. It needs to have the `s3:PutObject` permission. When using a different ACL from `private`, it needs to have the `s3:PutObjectAcl` permission."
+              },
+              "secret_access_key": {
+               "type": "string",
+               "description": "The Amazon S3 secret access key."
+              },
+              "session_token": {
+               "type": "string",
+               "description": "Auth using temporary credentials (AWS Security Token Service)."
+              },
+              "acl": {
+               "type": "string",
+               "description": "S3 ACL for storing the files. Possible values include: private, public-read, public-read-write, authenticated-read, bucket-owner-read, bucket-owner-full-control. Defaults to private."
+              },
+              "cache_control": {
+               "type": "string",
+               "description": "S3 CacheControl header to specify the lifetime of the file, for example: max-age=172800."
+              },
+              "content_disposition": {
+               "type": "string",
+               "description": "Specify the Content-Disposition header for the file, for example: attachment or inline."
+              },
+              "content_type": {
+               "type": "string",
+               "description": "Specify the Content-Type header for the file, for example: application/pdf. By default, it will automatically set the correct Content-Type based on the mime type."
+              },
+              "metadata": {
+               "type": "object",
+               "additionalProperties": true,
+               "description": "Object of additional S3 meta data."
+              },
+              "server_side_encryption": {
+               "type": "string",
+               "description": "Enable the Server-side encryption algorithm used when storing this object in S3. Possible values include AES256 and aws:kms."
+              },
+              "tagging": {
+               "type": "object",
+               "additionalProperties": true,
+               "description": "Object of S3 tags to add to the keys."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "bucket",
+              "region",
+              "access_key_id",
+              "secret_access_key"
+             ]
+            },
+            {
+             "title": "export/azure/blob",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `export/azure/blob`.",
+               "enum": [
+                "export/azure/blob"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "The input task name(s) for this task."
+              },
+              "storage_account": {
+               "type": "string",
+               "description": "The name of the Azure storage account (This is the string before .blob.core.windows.net)."
+              },
+              "storage_access_key": {
+               "type": "string",
+               "description": "The Azure secret key. Only required alternatively, if you are not providing a SAS token."
+              },
+              "sas_token": {
+               "type": "string",
+               "description": "The SAS token for the Azure storage account."
+              },
+              "container": {
+               "type": "string",
+               "description": "Azure container name."
+              },
+              "blob": {
+               "type": "string",
+               "description": "Blob name for storing the file (the filename in the container, including path). If there are multiple files to export, printf style placeholders are possible (e.g. `myfile-%d.pdf` produces the output files myfile-1.pdf, myfile-2.pdf and so on)."
+              },
+              "blob_prefix": {
+               "type": "string",
+               "description": "Alternatively to using blob, you can specify a blob prefix for exporting files."
+              },
+              "metadata": {
+               "type": "object",
+               "additionalProperties": true,
+               "description": "Object of additional Azure meta data."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "storage_account",
+              "container"
+             ]
+            },
+            {
+             "title": "export/google-cloud-storage",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `export/google-cloud-storage`.",
+               "enum": [
+                "export/google-cloud-storage"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "The input task name(s) for this task."
+              },
+              "project_id": {
+               "type": "string",
+               "description": "The Google Cloud Project ID (api-project-...)."
+              },
+              "bucket": {
+               "type": "string",
+               "description": "The Google Cloud Storage Bucket name."
+              },
+              "client_email": {
+               "type": "string",
+               "description": "The client email of the service account to use (...@api-project-....iam.gserviceaccount.com)."
+              },
+              "private_key": {
+               "type": "string",
+               "description": "The private key of the service account."
+              },
+              "file": {
+               "type": "string",
+               "description": "Filename of the file to create (the filename in the bucket, including path)."
+              },
+              "file_prefix": {
+               "type": "string",
+               "description": "Alternatively to using file, you can specify a file prefix for exporting files."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "project_id",
+              "bucket",
+              "client_email",
+              "private_key"
+             ]
+            },
+            {
+             "title": "export/openstack",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `export/openstack`.",
+               "enum": [
+                "export/openstack"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "The input task name(s) for this task."
+              },
+              "auth_url": {
+               "type": "string",
+               "description": "The URL of the OpenStack Identity endpoint (without version)."
+              },
+              "region": {
+               "type": "string",
+               "description": "Specify the OpenStack region."
+              },
+              "container": {
+               "type": "string",
+               "description": "The name of the OpenStack Storage container."
+              },
+              "username": {
+               "type": "string",
+               "description": "The OpenStack username."
+              },
+              "password": {
+               "type": "string",
+               "description": "The OpenStack password."
+              },
+              "file": {
+               "type": "string",
+               "description": "File name of the file to create (the filename in container bucket, including path)."
+              },
+              "file_prefix": {
+               "type": "string",
+               "description": "Alternatively to using file, you can specify a file prefix for exporting files."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "auth_url",
+              "region",
+              "container",
+              "username",
+              "password"
+             ]
+            },
+            {
+             "title": "export/sftp",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `export/sftp`.",
+               "enum": [
+                "export/sftp"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "The input task name(s) for this task."
+              },
+              "host": {
+               "type": "string",
+               "description": "The SFTP server hostname."
+              },
+              "port": {
+               "type": "integer",
+               "description": "The SFTP port. Defaults to 22."
+              },
+              "username": {
+               "type": "string",
+               "description": "The SFTP username."
+              },
+              "password": {
+               "type": "string",
+               "description": "The SFTP password."
+              },
+              "private_key": {
+               "type": "string",
+               "description": "Alternatively to using password, you can provide a private key."
+              },
+              "file": {
+               "type": "string",
+               "description": "File name of the file to create (the filename on the server, including path)."
+              },
+              "path": {
+               "type": "string",
+               "description": "Alternatively to using file, you can specify a path for exporting files."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "host",
+              "username"
+             ]
+            },
+            {
+             "title": "export/upload",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `export/upload`.",
+               "enum": [
+                "export/upload"
+               ]
+              },
+              "input": {
+               "oneOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "string"
+                 }
+                }
+               ],
+               "description": "The input task name(s) for this task."
+              },
+              "url": {
+               "type": "string",
+               "description": "The URL to send the PUT request to."
+              },
+              "headers": {
+               "type": "object",
+               "additionalProperties": true,
+               "description": "Object of additional headers to send with the PUT request. Can be used to access URLs that require authorization."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation",
+              "url"
+             ]
+            },
+            {
+             "title": "import/upload",
+             "type": "object",
+             "properties": {
+              "operation": {
+               "type": "string",
+               "description": "Value is `import/upload`.",
+               "enum": [
+                "import/upload"
+               ]
+              },
+              "redirect": {
+               "type": "string",
+               "description": "Optionally redirect user to this URL after upload."
+              },
+              "ignore_error": {
+               "type": "boolean",
+               "description": "By default, the job fails if one task fails. Set to true to continue the job even if this task fails."
+              }
+             },
+             "required": [
+              "operation"
+             ],
+             "description": "The created task has a `form` object in its `result` (`url` and `parameters`); upload the file with a multipart POST of all those parameters plus `file` as the last one to that URL (on upload.cloudconvert.com, not this API host)."
+            }
+           ]
+          }
+         },
+         "tag": {
+          "type": "string",
+          "description": "An arbitrary string to identify the job. Does not have any effect and can be used to associate the job with an ID in your application."
+         },
+         "webhook_url": {
+          "type": "string",
+          "description": "A [webhook](https://cloudconvert.com/docs/raw/api-reference/webhooks.md) that is used for this single job only. The url will receive a `job.finished` or `job.failed` event. We do recommend using account wide webhooks which can be created via the [dashboard](https://cloudconvert.com/dashboard/api/v2/webhooks)."
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "get": {
+    "operationId": "listJobs",
+    "summary": "List jobs",
+    "description": "Lists all your jobs, paginated with `page` and `per_page`. The job model is the one GET /jobs/{id} returns. Requires the `task.read` scope.",
+    "parameters": [
+     {
+      "name": "filter[status]",
+      "in": "query",
+      "required": false,
+      "description": "The result will be filtered to include only jobs with a specific status (`processing`, `finished` or `error`).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "filter[tag]",
+      "in": "query",
+      "required": false,
+      "description": "The result will be filtered to include only jobs with a tag.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "filter[access_token]",
+      "in": "query",
+      "required": false,
+      "description": "The result will be filtered to include only jobs created with a specific access token (API key) ID.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "include",
+      "in": "query",
+      "required": false,
+      "description": "Include `tasks` in the result. Comma-separated list.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of tasks per page, defaults to `100`, maximum `1000`.",
+      "schema": {
+       "type": "number"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "The result page to show.",
+      "schema": {
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/jobs/{id}": {
+   "get": {
+    "operationId": "getJob",
+    "summary": "Show a job",
+    "description": "Shows a job and its tasks. Answers immediately with the current status, even if the job has not completed. The job has: `id` (string): The ID of the job.; `tag` (string): Your given tag of the job.; `status` (string): The status of the job. Is one of `waiting`, `processing`, `finished` or `error`.; `created_at` (string): ISO8601 timestamp of the creation of the job.; `started_at` (string): ISO8601 timestamp when the job started processing.; `ended_at` (string): ISO8601 timestamp when the job finished or failed.; `tasks` (array): List of tasks that are part of the job. You can find details about the task model response in the documentation about the [show tasks endpoint](https://cloudconvert.com/docs/raw/api-reference/tasks.md#show-task). Finished tasks have a `result` with a `files` key; for an `export/url` task each file has a temporary download `url`. With `redirect=true` the answer is a 302 redirect to the output file instead of JSON. Requires the `task.read` scope.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "The ID of the job.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "redirect",
+      "in": "query",
+      "required": false,
+      "description": "When set to `true` the response will a be a redirect to the export URL of the job. Using this parameter requires that the job has an `export/url` task.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteJob",
+    "summary": "Delete a job",
+    "description": "Deletes a job, including all its tasks and data. Jobs are deleted automatically 24 hours after they have ended. Answers with an empty response and HTTP 204. Requires the `task.write` scope.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "The ID of the job.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/tasks": {
+   "get": {
+    "operationId": "listTasks",
+    "summary": "List tasks",
+    "description": "Lists all your tasks with their status, payload and result, paginated with `page` and `per_page`. Tasks are created by creating a job (POST /jobs). Requires the `task.read` scope.",
+    "parameters": [
+     {
+      "name": "filter[job_id]",
+      "in": "query",
+      "required": false,
+      "description": "The result will be filtered to include only tasks for a specific Job ID.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "filter[status]",
+      "in": "query",
+      "required": false,
+      "description": "The result will be filtered to include only tasks with a specific status (`waiting`, `processing`, `finished` or `error`).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "filter[operation]",
+      "in": "query",
+      "required": false,
+      "description": "Filter result to only include tasks with a matching operation (for example `convert` or `import/s3`).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "include",
+      "in": "query",
+      "required": false,
+      "description": "Include `retries` and/or `depends_on_tasks` in the result. Comma-separated list.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of tasks per page, defaults to `100`, maximum `1000`.",
+      "schema": {
+       "type": "number"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "The result page to show.",
+      "schema": {
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/tasks/{id}": {
+   "get": {
+    "operationId": "getTask",
+    "summary": "Show a task",
+    "description": "Shows a task. Answers immediately with the current status, even if the task has not completed. The task has: `id` (string): The ID of the task.; `job_id` (string): The Job ID the task belongs to.; `name` (string): The name of the task. Only available if the task is part of a job.; `operation` (string): Name of the operation, for example `convert` or `import/s3`.; `status` (string): The status of the task. Is one of `waiting`, `processing`, `finished` or `error`.; `message` (string): The status message. Contains the error message if the task status is `error`.; `code` (string): The error code if the task status is `error`.; `waiting_reason` (string): What the task is waiting for. Only available if the task status is `waiting`. Is one of: - `inputs`: the tasks it uses as input have not finished yet. - `upload`: the file has not been uploaded yet (`import/upload` tasks). - `no_slot`: all capacity for this operation is in use. The task starts as soon as capacity is free. - `queued`: the task is queued and starts as soon as a server with free capacity for it takes it. - `scheduling`: the task is being scheduled. New values may be added, so treat an unknown value like `scheduling`.; `credits` (integer): The amount of conversion credits the task consumed. Available when the status is `finished`.; `created_at` (string): ISO8601 timestamp of the creation of the task.; `started_at` (string): ISO8601 timestamp when the task started processing.; `ended_at` (string): ISO8601 timestamp when the task finished or failed.; `depends_on_tasks` (object): List of tasks that are dependencies for this task. Only available if the `include` parameter was set to `depends_on_tasks`.; `retry_of_task_id` (string): ID of the original task, if this task is a retry.; `retries` (array): List of tasks that are retries of this task. Only available if the `include` parameter was set to `retries`.; `engine` (string): Name of the engine.; `engine_version` (string): Version of the engine.; `payload` (object): Your submitted payload for the task. Depends on the operation type. Only available if the `include` parameter was set to `payload`.; `result` (object): The result of the task. Depends on the operation type. Finished tasks always do have a `files` key with the names of the result files of the task (See the example below). Requires the `task.read` scope.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "The ID of the task.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "include",
+      "in": "query",
+      "required": false,
+      "description": "Include `retries`, `depends_on_tasks`, `payload` and/or `job` in the result. Multiple include values are separated by `,`. Comma-separated list.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteTask",
+    "summary": "Delete a task",
+    "description": "Deletes a task, including all data. Tasks are deleted automatically 24 hours after they have ended. Answers with an empty response and HTTP 204. Requires the `task.write` scope.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "The ID of the task.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/tasks/{id}/cancel": {
+   "post": {
+    "operationId": "cancelTask",
+    "summary": "Cancel a task",
+    "description": "Cancels a task that is in status `waiting` or `processing`. Returns the updated task. Requires the `task.write` scope.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "The ID of the task.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/tasks/{id}/retry": {
+   "post": {
+    "operationId": "retryTask",
+    "summary": "Retry a task",
+    "description": "Creates a new task, based on the payload of another task. Returns the new task, which has a new task ID. Requires the `task.write` scope.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "The ID of the task to retry.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/operations": {
+   "get": {
+    "operationId": "listOperations",
+    "summary": "List operations",
+    "description": "Lists all possible operations, formats, engines and their options. Use it to find the format-specific options of a task, for example `filter[operation]=convert&filter[input_format]=docx&filter[output_format]=pdf&include=options`. Each item has: `operation` (string): Name of the operation, such as `convert`, `optimize` or `capture-website`.; `input_format` (string): Format of the input file.; `output_format` (string): Format of the conversion result.; `engine` (string): Name of the engine.; `credits` (integer): The base amount of conversion credits this operation consumes.; `options` (array): Possible options for this conversion type. Available, if the include argument contains `options`.; `engine_versions` (array): Compatible engine versions for this conversion type. Available, if the include argument contains `engine_versions`.; `deprecated` (boolean): This format is deprecated.; `experimental` (boolean): This format is experimental.; `meta` (dictionary): Meta attributes. The docs list no authentication for this endpoint.",
+    "parameters": [
+     {
+      "name": "filter[operation]",
+      "in": "query",
+      "required": false,
+      "description": "The result will be filtered to include only possible operations with a matching operation name (e.g. `convert` or `optimize`).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "filter[input_format]",
+      "in": "query",
+      "required": false,
+      "description": "The result will be filtered to include only possible conversions with a matching input format.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "filter[output_format]",
+      "in": "query",
+      "required": false,
+      "description": "The result will be filtered to include only possible conversions with a matching output format.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "filter[engine]",
+      "in": "query",
+      "required": false,
+      "description": "Filter result to only include conversions with a matching engine name.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "filter[engine_version]",
+      "in": "query",
+      "required": false,
+      "description": "Filter result to only include conversions with a matching engine version.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "alternatives",
+      "in": "query",
+      "required": false,
+      "description": "For some formats multiple alternative engines are available. If set to `true`, the result includes these alternative conversion types. Defaults to `false`.",
+      "schema": {
+       "type": "boolean"
+      }
+     },
+     {
+      "name": "include",
+      "in": "query",
+      "required": false,
+      "description": "Include `options` and/or `engine_versions` in the result. Use `options.details` to get the options including details for building user interfaces, such as labels, value ranges and descriptions of the possible values. We recommend to set `options,options.details` in this case. Comma-separated list.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "security": []
+   }
+  },
+  "/users/me": {
+   "get": {
+    "operationId": "getCurrentUser",
+    "summary": "Show the current user",
+    "description": "Shows the current user, including the remaining credits. The user has: `id` (string): The ID of the user.; `username` (string): The username of the user.; `email` (string): The email address of the user.; `credits` (integer): Remaining conversion credits.; `created_at` (string): ISO8601 timestamp when the user was created. Requires the `user.read` scope.",
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/webhooks": {
+   "post": {
+    "operationId": "createWebhook",
+    "summary": "Create a webhook",
+    "description": "Creates an account-wide webhook. Events: `job.created`, `job.finished` (payload includes the job), `job.failed`. Requests to the URL are signed with HMAC SHA-256 in the `CloudConvert-Signature` header using the webhook's signing secret; failed deliveries (network error or HTTP >= 500) are retried 3 times, and a 410 answer disables the webhook. The created webhook has: `id` (integer): The ID of the webhook.; `url` (string): The URL of the webhook.; `disabled` (boolean): Whether the webhook is disabled.; `events` (array): The events the webhook is subscribed to.; `failing` (boolean): Whether the webhook is currently failing.; `signing_secret` (string): The signing secret for validating webhook requests.; `created_at` (string): ISO8601 timestamp when the webhook was created.; `updated_at` (string): ISO8601 timestamp when the webhook was last updated. Requires the `webhook.write` scope.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "url",
+         "events"
+        ],
+        "properties": {
+         "url": {
+          "type": "string",
+          "description": "The URL to send the notifications to."
+         },
+         "events": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "enum": [
+            "job.created",
+            "job.finished",
+            "job.failed"
+           ]
+          },
+          "description": "The events to notify about."
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/users/me/webhooks": {
+   "get": {
+    "operationId": "listWebhooks",
+    "summary": "List webhooks",
+    "description": "Lists all webhooks of the current user, paginated with `page` and `per_page`. Requires the `webhook.read` scope.",
+    "parameters": [
+     {
+      "name": "filter[url]",
+      "in": "query",
+      "required": false,
+      "description": "The result will be filtered to include only webhooks with a specific URL.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "description": "Number of webhooks per page, defaults to `100`, maximum `1000`.",
+      "schema": {
+       "type": "number"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "description": "The result page to show.",
+      "schema": {
+       "type": "number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/webhooks/{id}": {
+   "delete": {
+    "operationId": "deleteWebhook",
+    "summary": "Delete a webhook",
+    "description": "Deletes a webhook. Answers with an empty response and HTTP 204. Requires the `webhook.write` scope.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "description": "The ID of the webhook.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,369 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.perplexity.ai",
+  "version": "1.0.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.perplexity.ai"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "POST /v1/sonar",
+   "searchable": "POST /v1/sonar Create Chat Completion Generate a chat completion response for the given conversation. max_tokens model stream stop temperature top_p response_format messages web_search_options search_mode return_images return_related_questions enable_search_classifier disable_search search_domain_filter search_language_filter search_recency_filter search_after_date_filter search_before_date_filter last_updated_before_filter last_updated_after_filter image_format_filter image_domain_filter stream_mode reasoning_effort language_preference",
+   "content": "{\"summary\":\"Create Chat Completion\",\"description\":\"Generate a chat completion response for the given conversation.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/sonar\",\"body\":{\"max_tokens?\":[\"integer\",\"null\"],\"model\":[\"sonar\",\"sonar-pro\",\"sonar-deep-research\",\"sonar-reasoning-pro\"],\"stream?\":[\"boolean\",\"null\"],\"stop?\":[\"string\",[\"string\"],\"null\"],\"temperature?\":[\"number\",\"null\"],\"top_p?\":[\"number\",\"null\"],\"response_format?\":[{\"type\":\"string\"},{\"type\":\"string\",\"json_schema\":{\"schema\":{},\"name?\":[\"string\",\"null\"],\"description?\":[\"string\",\"null\"],\"strict?\":[\"boolean\",\"null\"]}},\"null\"],\"messages\":[{\"role\":[\"system\",\"user\",\"assistant\",\"tool\"],\"content\":[\"string\",[[{\"type\":\"string\",\"text\":\"string\"},{\"type\":\"string\",\"image_url\":[{\"url\":\"string\"},\"string\"]},{\"type\":\"string\",\"file_url\":[{\"url\":\"string\"},\"string\"],\"file_name?\":[\"string\",\"null\"]},{\"type\":\"string\",\"pdf_url\":[{\"url\":\"string\"},\"string\"]},{\"type\":\"string\",\"video_url\":[{\"url\":\"string\",\"frame_interval?\":[\"string\",\"integer\"]},\"string\"]}]],\"null\"]}],\"web_search_options?\":{\"search_context_size?\":[\"low\",\"medium\",\"high\"],\"search_type?\":[[\"fast\",\"pro\",\"auto\"],\"null\"],\"user_location?\":[{\"latitude?\":[\"number\",\"null\"],\"longitude?\":[\"number\",\"null\"],\"country?\":[\"string\",\"null\"],\"city?\":[\"string\",\"null\"],\"region?\":[\"string\",\"null\"]},\"null\"],\"image_results_enhanced_relevance?\":\"boolean\"},\"search_mode?\":[[\"web\",\"academic\",\"sec\"],\"null\"],\"return_images?\":[\"boolean\",\"null\"],\"return_related_questions?\":[\"boolean\",\"null\"],\"enable_search_classifier?\":[\"boolean\",\"null\"],\"disable_search?\":[\"boolean\",\"null\"],\"search_domain_filter?\":[[\"string\"],\"null\"],\"search_language_filter?\":[[\"string\"],\"null\"],\"search_recency_filter?\":[[\"hour\",\"day\",\"week\",\"month\",\"year\"],\"null\"],\"search_after_date_filter?\":[\"string\",\"null\"],\"search_before_date_filter?\":[\"string\",\"null\"],\"last_updated_before_filter?\":[\"string\",\"null\"],\"last_updated_after_filter?\":[\"string\",\"null\"],\"image_format_filter?\":[[\"string\"],\"null\"],\"image_domain_filter?\":[[\"string\"],\"null\"],\"stream_mode?\":[\"full\",\"concise\"],\"reasoning_effort?\":[[\"minimal\",\"low\",\"medium\",\"high\"],\"null\"],\"language_preference?\":[\"string\",\"null\"]}}}",
+   "hitl": true,
+   "label": "creates chat completion"
+  },
+  {
+   "key": "POST /search",
+   "searchable": "POST /search Search the Web Returns ranked web results for one query, or for up to five queries in one request. The response is a list of results, not a generated answer. query max_results search_type country search_language_filter display_server_time snapshot_as_of search_domain_filter last_updated_after_filter last_updated_before_filter search_after_date_filter search_before_date_filter search_recency_filter",
+   "content": "{\"summary\":\"Search the Web\",\"description\":\"Returns ranked web results for one query, or for up to five queries in one request. The response is a list of results, not a generated answer.\",\"api\":{\"method\":\"POST\",\"path\":\"/search\",\"body\":{\"query\":[\"string\",[\"string\"]],\"max_results?\":\"integer\",\"search_type?\":[\"web\",\"fast\",\"people\"],\"country?\":\"string\",\"search_language_filter?\":[\"string\"],\"display_server_time?\":\"boolean\",\"snapshot_as_of?\":\"string\",\"search_domain_filter?\":[\"string\"],\"last_updated_after_filter?\":\"string\",\"last_updated_before_filter?\":\"string\",\"search_after_date_filter?\":\"string\",\"search_before_date_filter?\":\"string\",\"search_recency_filter?\":[\"hour\",\"day\",\"week\",\"month\",\"year\"]}}}",
+   "hitl": false,
+   "label": "searches the Web"
+  },
+  {
+   "key": "POST /v1/embeddings",
+   "searchable": "POST /v1/embeddings Create Embeddings Generate embeddings for texts, pre-chunked documents (pplx-embed-v2), or images (pplx-embed-v2). Use these embeddings for semantic search, clustering, and other machine learning applications. input model input_type num_chunks dimensions encoding_format",
+   "content": "{\"summary\":\"Create Embeddings\",\"description\":\"Generate embeddings for texts, pre-chunked documents (pplx-embed-v2), or images (pplx-embed-v2). Use these embeddings for semantic search, clustering, and other machine learning applications.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/embeddings\",\"body\":{\"input\":[\"string\",[\"string\"],[[\"string\"]],[{\"type\":[\"image\"],\"image\":\"string\"}]],\"model\":[\"pplx-embed-v2-context-0.6b\",\"pplx-embed-v2-context-9b\",\"pplx-embed-v1-0.6b\",\"pplx-embed-v1-4b\"],\"input_type?\":[\"query\",\"document\"],\"num_chunks?\":[1,2,4,8,16,32],\"dimensions?\":\"integer\",\"encoding_format?\":[\"base64_int8\",\"base64_binary\"]}}}",
+   "hitl": true,
+   "label": "creates embeddings"
+  },
+  {
+   "key": "POST /v1/contextualizedembeddings",
+   "searchable": "POST /v1/contextualizedembeddings Create Contextualized Embeddings (v1) Generate contextualized embeddings for document chunks. Chunks from the same document share context awareness, improving retrieval quality for document-based applications. input model dimensions encoding_format",
+   "content": "{\"summary\":\"Create Contextualized Embeddings (v1)\",\"description\":\"Generate contextualized embeddings for document chunks. Chunks from the same document share context awareness, improving retrieval quality for document-based applications.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/contextualizedembeddings\",\"body\":{\"input\":[[\"string\"]],\"model\":[\"pplx-embed-context-v1-0.6b\",\"pplx-embed-context-v1-4b\"],\"dimensions?\":\"integer\",\"encoding_format?\":[\"base64_int8\",\"base64_binary\"]}}}",
+   "hitl": true,
+   "label": "creates contextualized embeddings (v1)"
+  },
+  {
+   "key": "GET /v1/async/sonar/{api_request}",
+   "searchable": "GET /v1/async/sonar/{api_request} Get Async Chat Completion Retrieve the response for a given asynchronous chat completion request. api_request",
+   "content": "{\"summary\":\"Get Async Chat Completion\",\"description\":\"Retrieve the response for a given asynchronous chat completion request.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/async/sonar/{api_request}\",\"path_params\":{\"api_request\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets async chat completion"
+  },
+  {
+   "key": "GET /v1/async/sonar",
+   "searchable": "GET /v1/async/sonar List Async Chat Completions Retrieve a list of all asynchronous chat completion requests for a given user.",
+   "content": "{\"summary\":\"List Async Chat Completions\",\"description\":\"Retrieve a list of all asynchronous chat completion requests for a given user.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/async/sonar\"}}",
+   "hitl": false,
+   "label": "lists async chat completions"
+  },
+  {
+   "key": "POST /v1/async/sonar",
+   "searchable": "POST /v1/async/sonar Create Async Chat Completion Submit an asynchronous chat completion request. request idempotency_key",
+   "content": "{\"summary\":\"Create Async Chat Completion\",\"description\":\"Submit an asynchronous chat completion request.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/async/sonar\",\"body\":{\"request\":{\"max_tokens?\":[\"integer\",\"null\"],\"model\":[\"sonar\",\"sonar-pro\",\"sonar-deep-research\",\"sonar-reasoning-pro\"],\"stream?\":[\"boolean\",\"null\"],\"stop?\":[\"string\",[\"string\"],\"null\"],\"temperature?\":[\"number\",\"null\"],\"top_p?\":[\"number\",\"null\"],\"response_format?\":[{\"type\":\"string\"},{\"type\":\"string\",\"json_schema\":{\"schema\":{},\"name?\":[\"string\",\"null\"],\"description?\":[\"string\",\"null\"],\"strict?\":[\"boolean\",\"null\"]}},\"null\"],\"messages\":[{\"role\":[\"system\",\"user\",\"assistant\",\"tool\"],\"content\":[\"string\",[[{\"type\":\"string\",\"text\":\"string\"},{\"type\":\"string\",\"image_url\":[{\"url\":\"string\"},\"string\"]},{\"type\":\"string\",\"file_url\":[{\"url\":\"string\"},\"string\"],\"file_name?\":[\"string\",\"null\"]},{\"type\":\"string\",\"pdf_url\":[{\"url\":\"string\"},\"string\"]},{\"type\":\"string\",\"video_url\":[{\"url\":\"string\",\"frame_interval?\":[\"string\",\"integer\"]},\"string\"]}]],\"null\"]}],\"web_search_options?\":{\"search_context_size?\":[\"low\",\"medium\",\"high\"],\"search_type?\":[[\"fast\",\"pro\",\"auto\"],\"null\"],\"user_location?\":[{\"latitude?\":[\"number\",\"null\"],\"longitude?\":[\"number\",\"null\"],\"country?\":[\"string\",\"null\"],\"city?\":[\"string\",\"null\"],\"region?\":[\"string\",\"null\"]},\"null\"],\"image_results_enhanced_relevance?\":\"boolean\"},\"search_mode?\":[[\"web\",\"academic\",\"sec\"],\"null\"],\"return_images?\":[\"boolean\",\"null\"],\"return_related_questions?\":[\"boolean\",\"null\"],\"enable_search_classifier?\":[\"boolean\",\"null\"],\"disable_search?\":[\"boolean\",\"null\"],\"search_domain_filter?\":[[\"string\"],\"null\"],\"search_language_filter?\":[[\"string\"],\"null\"],\"search_recency_filter?\":[[\"hour\",\"day\",\"week\",\"month\",\"year\"],\"null\"],\"search_after_date_filter?\":[\"string\",\"null\"],\"search_before_date_filter?\":[\"string\",\"null\"],\"last_updated_before_filter?\":[\"string\",\"null\"],\"last_updated_after_filter?\":[\"string\",\"null\"],\"image_format_filter?\":[[\"string\"],\"null\"],\"image_domain_filter?\":[[\"string\"],\"null\"],\"stream_mode?\":[\"full\",\"concise\"],\"reasoning_effort?\":[[\"minimal\",\"low\",\"medium\",\"high\"],\"null\"],\"language_preference?\":[\"string\",\"null\"]},\"idempotency_key?\":[\"string\",\"null\"]}}}",
+   "hitl": true,
+   "label": "creates async chat completion"
+  },
+  {
+   "key": "POST /v1/agent",
+   "searchable": "POST /v1/agent Create Agent Response Generate a response for the provided input with optional web search and reasoning. input background instructions language_preference max_output_tokens max_steps model models effort profile previous_response_id prompt_cache_key prompt_cache_options reasoning response_format store stream tools tool_choice skills temperature top_p",
+   "content": "{\"summary\":\"Create Agent Response\",\"description\":\"Generate a response for the provided input with optional web search and reasoning.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/agent\",\"body\":{\"input\":[\"string\",[[{\"content\":[\"string\",[{\"image_url?\":\"string\",\"text?\":\"string\",\"prompt_cache_breakpoint?\":{\"mode\":[\"explicit\"]},\"type\":[\"input_text\",\"input_image\",\"input_file\"],\"filename?\":\"string\",\"file_data?\":\"string\",\"file_url?\":\"string\"}]],\"role\":[\"user\",\"assistant\",\"system\",\"developer\"],\"type\":[\"message\"]},{\"id?\":\"string\",\"call_id\":\"string\",\"name?\":\"string\",\"output\":[\"string\",[[{\"text\":\"string\",\"type\":[\"input_text\"]},{\"detail?\":[\"low\",\"high\",\"auto\"],\"image_url\":\"string\",\"type\":[\"input_image\"]}]]],\"status?\":[\"in_progress\",\"completed\",\"incomplete\"],\"thought_signature?\":\"string\",\"type\":[\"function_call_output\"],\"caller?\":{\"caller_id\":\"string\",\"type\":[\"program\"]}},{\"arguments\":\"string\",\"call_id\":\"string\",\"name\":\"string\",\"thought_signature?\":\"string\",\"type\":[\"function_call\"],\"caller?\":{\"caller_id\":\"string\",\"type\":[\"program\"]}},{\"type\":[\"mcp_approval_response\"],\"approval_request_id\":\"string\",\"approve\":\"boolean\",\"reason?\":\"any\",\"id?\":\"any\"},{\"type\":[\"mcp_approval_request\"],\"id\":\"string\",\"server_label\":\"string\",\"connector_id?\":\"string\",\"name\":\"string\",\"arguments\":\"string\",\"thought_signature?\":\"string\"},{\"type\":[\"mcp_call\"],\"id\":\"string\",\"server_label\":\"string\",\"connector_id?\":\"string\",\"name\":\"string\",\"arguments\":\"string\",\"output?\":\"string\",\"error?\":\"any\",\"approval_request_id?\":\"any\"},{\"type\":[\"mcp_list_tools\"],\"id?\":\"string\",\"server_label?\":\"string\",\"tools?\":[{\"name\":\"string\",\"description?\":\"string\",\"input_schema\":{},\"annotations?\":{\"read_only?\":\"boolean\"}}],\"error?\":\"any\"},{\"call_id\":\"string\",\"code\":\"string\",\"fingerprint\":\"string\",\"id\":\"string\",\"type\":[\"program\"]},{\"call_id\":\"string\",\"id\":\"string\",\"result\":\"string\",\"status\":[\"completed\",\"incomplete\"],\"type\":[\"program_output\"]}]]],\"background?\":\"boolean\",\"instructions?\":\"string\",\"language_preference?\":\"string\",\"max_output_tokens?\":\"integer\",\"max_steps?\":\"integer\",\"model?\":\"string\",\"models?\":[\"string\"],\"effort?\":\"string\",\"profile?\":{\"id\":\"string\",\"type\":[\"custom\"],\"version?\":\"string\"},\"previous_response_id?\":\"string\",\"prompt_cache_key?\":\"string\",\"prompt_cache_options?\":{\"mode?\":[\"implicit\",\"explicit\"],\"ttl?\":\"string\"},\"reasoning?\":{\"effort?\":[\"minimal\",\"low\",\"medium\",\"high\",\"xhigh\",\"max\"]},\"response_format?\":{\"json_schema?\":{\"description?\":\"string\",\"name\":\"string\",\"schema\":{},\"strict?\":\"boolean\"},\"type\":[\"json_schema\"]},\"store?\":\"boolean\",\"stream?\":\"boolean\",\"tools?\":[[{\"filters?\":{\"search_domain_filter?\":[\"string\"],\"last_updated_after_filter?\":\"string\",\"last_updated_before_filter?\":\"string\",\"search_after_date_filter?\":\"string\",\"search_before_date_filter?\":\"string\",\"search_recency_filter?\":[\"hour\",\"day\",\"week\",\"month\",\"year\"],\"snapshot_as_of?\":\"string\"},\"search_type?\":[\"web\",\"fast\"],\"max_results?\":\"integer\",\"max_tokens?\":\"integer\",\"max_tokens_per_page?\":\"integer\",\"type\":[\"web_search\"],\"user_location?\":{\"city?\":\"string\",\"country?\":\"string\",\"latitude?\":\"number\",\"longitude?\":\"number\",\"region?\":\"string\"},\"allowed_callers?\":[[\"direct\",\"programmatic\"]]},{\"type\":[\"image_search\"],\"max_results?\":\"integer\",\"filters?\":{\"domain_filter?\":[\"string\"],\"format_filter?\":[[\"bmp\",\"gif\",\"jpeg\",\"png\",\"webp\",\"svg\"]],\"safe_search?\":\"boolean\"},\"allowed_callers?\":[[\"direct\",\"programmatic\"]]},{\"type\":[\"finance_search\"],\"allowed_callers?\":[[\"direct\",\"programmatic\"]]},{\"type\":[\"people_search\"],\"max_tokens?\":\"integer\",\"max_tokens_per_page?\":\"integer\",\"allowed_callers?\":[[\"direct\",\"programmatic\"]]},{\"max_urls?\":\"integer\",\"type\":[\"fetch_url\"],\"filters?\":{\"snapshot_as_of?\":\"string\"},\"allowed_callers?\":[[\"direct\",\"programmatic\"]]},{\"description?\":\"string\",\"name\":\"string\",\"parameters?\":{},\"strict?\":\"boolean\",\"type\":[\"function\"],\"allowed_callers?\":[[\"direct\",\"programmatic\"]],\"output_schema?\":{}},{\"type\":[\"sandbox\"],\"allowed_callers?\":[[\"direct\",\"programmatic\"]]},{\"type\":[\"mcp\"],\"server_label\":\"string\",\"server_url\":\"string\",\"authorization?\":\"string\",\"headers?\":{\"[key]\":\"string\"},\"allowed_tools?\":[\"string\"],\"defer_loading?\":\"boolean\",\"require_approval?\":[[\"always\",\"never\"],{\"always?\":[{\"tool_names?\":\"any\",\"read_only?\":\"any\"},\"null\"],\"never?\":[{\"tool_names?\":\"any\",\"read_only?\":\"any\"},\"null\"]},\"null\"],\"allowed_callers?\":[[\"direct\",\"programmatic\"]]},{\"type\":[\"connector\"],\"id\":\"string\",\"server_label\":\"string\",\"server_description?\":\"string\",\"allowed_tools?\":[\"string\"],\"require_approval?\":[[\"always\",\"never\"],{\"always?\":[{\"tool_names?\":\"any\",\"read_only?\":\"any\"},\"null\"],\"never?\":[{\"tool_names?\":\"any\",\"read_only?\":\"any\"},\"null\"]},\"null\"]},{\"type\":[\"programmatic_tool_calling\"]}]],\"tool_choice?\":{},\"skills?\":[[{\"type\":[\"builtin\"],\"name\":[\"office\",\"office/docx\",\"office/pdf\",\"office/pptx\",\"office/xlsx\"]},{\"type\":[\"inline\"],\"name\":\"string\",\"description\":\"string\",\"instructions\":\"string\"},{\"type\":[\"custom\"],\"id\":\"string\",\"version?\":\"string\"}]],\"temperature?\":\"number\",\"top_p?\":\"number\"}}}",
+   "hitl": true,
+   "label": "creates agent response"
+  },
+  {
+   "key": "GET /v1/agent/{id}",
+   "searchable": "GET /v1/agent/{id} Retrieve Agent Response Retrieve a response created earlier. Returns a JSON snapshot of the response. Only responses created with `store` omitted or `true` can be retrieved; `store: false` responses return a 404. id",
+   "content": "{\"summary\":\"Retrieve Agent Response\",\"description\":\"Retrieve a response created earlier. Returns a JSON snapshot of the response. Only responses created with `store` omitted or `true` can be retrieved; `store: false` responses return a 404.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/agent/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves agent response"
+  },
+  {
+   "key": "GET /v1/agent/{id}/files",
+   "searchable": "GET /v1/agent/{id}/files List Agent Response Files List the files a response produced in the sandbox and delivered with the `share_file` tool. Scoped to the authenticated account, which only ever sees its own files. File content is not returned inline; download it with the file content endpoint. id",
+   "content": "{\"summary\":\"List Agent Response Files\",\"description\":\"List the files a response produced in the sandbox and delivered with the `share_file` tool. Scoped to the authenticated account, which only ever sees its own files. File content is not returned inline; download it with the file content endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/agent/{id}/files\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists agent response files"
+  },
+  {
+   "key": "GET /v1/agent/{id}/files/{file_id}/content",
+   "searchable": "GET /v1/agent/{id}/files/{file_id}/content Download Agent Response File Download the raw bytes of a file the response delivered with the `share_file` tool. The `file_id` comes from the file list endpoint and is distinct from the response `id`. The response streams raw bytes, not JSON, with a `Content-Type` matching the file and a `Content-Disposition: attachment` header carrying the original filename. id file_id",
+   "content": "{\"summary\":\"Download Agent Response File\",\"description\":\"Download the raw bytes of a file the response delivered with the `share_file` tool. The `file_id` comes from the file list endpoint and is distinct from the response `id`. The response streams raw bytes, not JSON, with a `Content-Type` matching the file and a `Content-Disposition: attachment` header carrying the original filename.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/agent/{id}/files/{file_id}/content\",\"path_params\":{\"id\":\"string\",\"file_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "downloads agent response file"
+  },
+  {
+   "key": "POST /v1/agent/{id}/cancel",
+   "searchable": "POST /v1/agent/{id}/cancel Cancel Agent Response Requests cancellation of response `{id}`. Acts on durable state, so it works for background runs that outlive the client connection. Cancellation is asynchronous: a `200` acknowledges the request (`status: cancelling`) and the run stops shortly after - poll `GET /v1/agent/{id}` for its terminal status. Cancelling a run that is already terminal returns `400`. Ownership is enforced server side; a cross-tenant or unknown id surfaces as `404`. id",
+   "content": "{\"summary\":\"Cancel Agent Response\",\"description\":\"Requests cancellation of response `{id}`. Acts on durable state, so it works for background runs that outlive the client connection. Cancellation is asynchronous: a `200` acknowledges the request (`status: cancelling`) and the run stops shortly after - poll `GET /v1/agent/{id}` for its terminal status. Cancelling a run that is already terminal returns `400`. Ownership is enforced server side; a cross-tenant or unknown id surfaces as `404`.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/agent/{id}/cancel\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "cancels agent response"
+  },
+  {
+   "key": "GET /v1/models",
+   "searchable": "GET /v1/models List Models List the models available for the Agent API. Returns model identifiers that can be used with the `POST /v1/agent` endpoint. The response follows the OpenAI List Models format for compatibility with third-party tools.",
+   "content": "{\"summary\":\"List Models\",\"description\":\"List the models available for the Agent API. Returns model identifiers that can be used with the `POST /v1/agent` endpoint. The response follows the OpenAI List Models format for compatibility with third-party tools.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/models\"}}",
+   "hitl": false,
+   "label": "lists models"
+  },
+  {
+   "key": "GET /v1/analytics/computer/usage",
+   "searchable": "GET /v1/analytics/computer/usage Usage Analytics Returns your organization's Perplexity usage analytics as a bucketed time series for a single dataset. Requires an organization analytics API key, generated by an org admin from Settings → Organization → Computer in the Perplexity web app. Only complete UTC grid buckets are returned: start_time snaps down to its bucket, and the in-progress bucket is never included. Datasets differ in what they count: credits for credit_usage, queries for query_volume, distinct active members for daily_active_users, and thread counts for the rest. Buckets of daily_active_users are not additive — a member active on several days is counted once per day, so summing them is not the window's active-member count. dataset start_time end_time bucket_width limit page user_email",
+   "content": "{\"summary\":\"Usage Analytics\",\"description\":\"Returns your organization's Perplexity usage analytics as a bucketed time series for a single dataset. Requires an organization analytics API key, generated by an org admin from Settings → Organization → Computer in the Perplexity web app. Only complete UTC grid buckets are returned: start_time snaps down to its bucket, and the in-progress bucket is never included. Datasets differ in what they count: credits for credit_usage, queries for query_volume, distinct active members for daily_active_users, and thread counts for the rest. Buckets of daily_active_users are not additive — a member active on several days is counted once per day, so summing them is not the window's active-member count.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/analytics/computer/usage\",\"query\":{\"dataset\":[\"credit_usage\",\"connectors\",\"artifacts\",\"skills\",\"spaces\",\"workflows\",\"task_durations\",\"query_volume\",\"daily_active_users\"],\"start_time\":\"integer\",\"end_time?\":\"integer\",\"bucket_width?\":[\"1d\",\"1h\"],\"limit?\":\"integer\",\"page?\":\"string\",\"user_email?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads usage Analytics"
+  },
+  {
+   "key": "GET /v2/analytics/computer/usage",
+   "searchable": "GET /v2/analytics/computer/usage Usage Analytics per Member Returns your organization's Perplexity usage broken down per member, as daily buckets. Each day lists one row per member with usage that day, keyed by email. credit_usage returns each member's total credits and a Model breakdown; query_volume carries Feature, Project and Comet. Read the available axes from categories to determine which breakdowns are available. Uses the same organization analytics API key as v1. Only complete UTC days are returned; the in-progress day is never included. dataset group_by start_time end_time limit page",
+   "content": "{\"summary\":\"Usage Analytics per Member\",\"description\":\"Returns your organization's Perplexity usage broken down per member, as daily buckets. Each day lists one row per member with usage that day, keyed by email. credit_usage returns each member's total credits and a Model breakdown; query_volume carries Feature, Project and Comet. Read the available axes from categories to determine which breakdowns are available. Uses the same organization analytics API key as v1. Only complete UTC days are returned; the in-progress day is never included.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/analytics/computer/usage\",\"query\":{\"dataset\":[\"credit_usage\",\"query_volume\"],\"group_by\":[\"user_email\"],\"start_time\":\"integer\",\"end_time?\":\"integer\",\"limit?\":\"integer\",\"page?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads usage analytics per member"
+  },
+  {
+   "key": "GET /v1/skills",
+   "searchable": "GET /v1/skills List skills Lists the skills in your Project, newest first. limit page_token",
+   "content": "{\"summary\":\"List skills\",\"description\":\"Lists the skills in your Project, newest first.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/skills\",\"query\":{\"limit?\":\"integer\",\"page_token?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists skills"
+  },
+  {
+   "key": "POST /v1/skills",
+   "searchable": "POST /v1/skills Create a skill Creates a skill from a zip bundle. The bundle must contain a `SKILL.md`\nthat provides the skill name and description; those fields are read from\nthe bundle, not from the request.\n file",
+   "content": "{\"summary\":\"Create a skill\",\"description\":\"Creates a skill from a zip bundle. The bundle must contain a `SKILL.md`\\nthat provides the skill name and description; those fields are read from\\nthe bundle, not from the request.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/skills\",\"body\":{\"file\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a skill"
+  },
+  {
+   "key": "GET /v1/skills/{skill_id}",
+   "searchable": "GET /v1/skills/{skill_id} Get a skill Returns a skill. Without `revision`, returns the active revision. skill_id revision",
+   "content": "{\"summary\":\"Get a skill\",\"description\":\"Returns a skill. Without `revision`, returns the active revision.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/skills/{skill_id}\",\"path_params\":{\"skill_id\":\"string\"},\"query\":{\"revision?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a skill"
+  },
+  {
+   "key": "PUT /v1/skills/{skill_id}",
+   "searchable": "PUT /v1/skills/{skill_id} Add a skill revision Uploads a new zip bundle as a new revision of an existing skill. Pass the\nrevision you expect to replace as the required `expected_revision`; the\nrequest fails with `409` if the skill has already moved past it, so the\nupdate cannot race a concurrent write. Name and description are re-read\nfrom the new bundle.\n skill_id expected_revision file",
+   "content": "{\"summary\":\"Add a skill revision\",\"description\":\"Uploads a new zip bundle as a new revision of an existing skill. Pass the\\nrevision you expect to replace as the required `expected_revision`; the\\nrequest fails with `409` if the skill has already moved past it, so the\\nupdate cannot race a concurrent write. Name and description are re-read\\nfrom the new bundle.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/skills/{skill_id}\",\"path_params\":{\"skill_id\":\"string\"},\"query\":{\"expected_revision\":\"string\"},\"body\":{\"file\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds a skill revision"
+  },
+  {
+   "key": "DELETE /v1/skills/{skill_id}",
+   "searchable": "DELETE /v1/skills/{skill_id} Delete a skill Deletes a skill. Pass the current revision as `expected_revision`; the\ndelete fails with `409` if the skill has a newer revision, so a delete\nnever races a concurrent update.\n skill_id expected_revision",
+   "content": "{\"summary\":\"Delete a skill\",\"description\":\"Deletes a skill. Pass the current revision as `expected_revision`; the\\ndelete fails with `409` if the skill has a newer revision, so a delete\\nnever races a concurrent update.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/skills/{skill_id}\",\"path_params\":{\"skill_id\":\"string\"},\"query\":{\"expected_revision\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a skill"
+  },
+  {
+   "key": "GET /v1/skills/{skill_id}/revisions",
+   "searchable": "GET /v1/skills/{skill_id}/revisions List skill revisions Lists the revisions of a skill, newest first. skill_id limit page_token",
+   "content": "{\"summary\":\"List skill revisions\",\"description\":\"Lists the revisions of a skill, newest first.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/skills/{skill_id}/revisions\",\"path_params\":{\"skill_id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"page_token?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists skill revisions"
+  },
+  {
+   "key": "GET /v1/skills/{skill_id}/download",
+   "searchable": "GET /v1/skills/{skill_id}/download Get a skill download URL Returns a short-lived URL to download the skill bundle as a zip. Without\n`revision`, returns the active revision.\n skill_id revision",
+   "content": "{\"summary\":\"Get a skill download URL\",\"description\":\"Returns a short-lived URL to download the skill bundle as a zip. Without\\n`revision`, returns the active revision.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/skills/{skill_id}/download\",\"path_params\":{\"skill_id\":\"string\"},\"query\":{\"revision?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a skill download URL"
+  },
+  {
+   "key": "POST /v1/decisions",
+   "searchable": "POST /v1/decisions Answer questions Evaluate one or more named questions against the content in `state`. Mix `noul`, `choice`, `score`, and `locate` questions in one request; the response returns one answer per question under the same name, plus the model name and token usage. Set `model` to `pplx-decider-v1.3`, `pplx-decider-flash-v1.3`, `pplx-decider-v1.2` or `pplx-decider-flash-v1.2`, or to the alias `pplx-decider-latest` or `pplx-decider-flash-latest`; a missing or unknown model returns `400`. Set `mode` to `web_grounding` to fetch a URL-only state and search the web before the model answers. Each search or successful URL fetch is billed. Send the key as `Authorization: Bearer <key>`; an `x-api-key` header is not read and returns `401`. model state questions mode max_staleness",
+   "content": "{\"summary\":\"Answer questions\",\"description\":\"Evaluate one or more named questions against the content in `state`. Mix `noul`, `choice`, `score`, and `locate` questions in one request; the response returns one answer per question under the same name, plus the model name and token usage. Set `model` to `pplx-decider-v1.3`, `pplx-decider-flash-v1.3`, `pplx-decider-v1.2` or `pplx-decider-flash-v1.2`, or to the alias `pplx-decider-latest` or `pplx-decider-flash-latest`; a missing or unknown model returns `400`. Set `mode` to `web_grounding` to fetch a URL-only state and search the web before the model answers. Each search or successful URL fetch is billed. Send the key as `Authorization: Bearer <key>`; an `x-api-key` header is not read and returns `401`.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/decisions\",\"body\":{\"model\":\"string\",\"state\":[\"string\",{},[\"any\"]],\"questions\":{\"[key]\":[{\"type\":[\"noul\"],\"instructions?\":[\"string\",{},[\"any\"],\"null\"],\"criteria?\":{\"true?\":[\"string\",{},[\"any\"],\"null\"],\"false?\":[\"string\",{},[\"any\"],\"null\"]}},{\"type\":[\"choice\"],\"instructions?\":[\"string\",{},[\"any\"],\"null\"],\"criteria\":{\"[key]\":[\"string\",{},[\"any\"],\"null\"]}},{\"type\":[\"score\"],\"instructions?\":[\"string\",{},[\"any\"],\"null\"],\"criteria\":[[\"string\",{},[\"any\"]]]},{\"type\":[\"locate\"],\"instructions\":\"string\"}]},\"mode?\":[\"web_grounding\"],\"max_staleness?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "creates answer questions"
+  },
+  {
+   "key": "GET /v1/batches",
+   "searchable": "GET /v1/batches List batches Lists your organization's batches, newest first. limit after_id",
+   "content": "{\"summary\":\"List batches\",\"description\":\"Lists your organization's batches, newest first.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/batches\",\"query\":{\"limit?\":\"integer\",\"after_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists batches"
+  },
+  {
+   "key": "POST /v1/batches",
+   "searchable": "POST /v1/batches Create a batch Creates a batch from an uploaded input file. The batch starts in\n`validating`. Send an `Idempotency-Key` header to make retries safe: a\nrepeat with the same key returns the original batch.\n`output_expires_after` is not supported and is rejected with a 400;\noutput and error files are kept 30 days.\n Idempotency-Key input_file_id endpoint completion_window metadata",
+   "content": "{\"summary\":\"Create a batch\",\"description\":\"Creates a batch from an uploaded input file. The batch starts in\\n`validating`. Send an `Idempotency-Key` header to make retries safe: a\\nrepeat with the same key returns the original batch.\\n`output_expires_after` is not supported and is rejected with a 400;\\noutput and error files are kept 30 days.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/batches\",\"body\":{\"input_file_id\":\"string\",\"endpoint\":[\"/v1/responses\"],\"completion_window?\":[\"24h\"],\"metadata?\":{\"[key]\":\"string\"}}}}",
+   "hitl": true,
+   "label": "creates a batch"
+  },
+  {
+   "key": "GET /v1/batches/{batch_id}",
+   "searchable": "GET /v1/batches/{batch_id} Retrieve a batch batch_id",
+   "content": "{\"summary\":\"Retrieve a batch\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/batches/{batch_id}\",\"path_params\":{\"batch_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a batch"
+  },
+  {
+   "key": "POST /v1/batches/{batch_id}/cancel",
+   "searchable": "POST /v1/batches/{batch_id}/cancel Cancel a batch Moves the batch to `cancelling`; it becomes `cancelled` once running\nitems stop. Completed items stay in the output file and are billed.\nCancelling a cancelled or cancelling batch returns it unchanged.\n batch_id",
+   "content": "{\"summary\":\"Cancel a batch\",\"description\":\"Moves the batch to `cancelling`; it becomes `cancelled` once running\\nitems stop. Completed items stay in the output file and are billed.\\nCancelling a cancelled or cancelling batch returns it unchanged.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/batches/{batch_id}/cancel\",\"path_params\":{\"batch_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "cancels a batch"
+  },
+  {
+   "key": "GET /v1/files",
+   "searchable": "GET /v1/files List files Lists your organization's files, both uploads and the output and error\nfiles batches write. Deleted and expired files are not listed.\n limit after_id order purpose",
+   "content": "{\"summary\":\"List files\",\"description\":\"Lists your organization's files, both uploads and the output and error\\nfiles batches write. Deleted and expired files are not listed.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/files\",\"query\":{\"limit?\":\"integer\",\"after_id?\":\"string\",\"order?\":[\"asc\",\"desc\"],\"purpose?\":[\"batch\",\"batch_output\"]}}}",
+   "hitl": false,
+   "label": "lists files"
+  },
+  {
+   "key": "POST /v1/files",
+   "searchable": "POST /v1/files Upload a file Uploads a JSONL batch input file, up to 50,000 lines and 200 MB. Every\nline is validated before the file is stored. Files expire after 30 days;\n`expires_after` is not supported and is rejected with a 400.\n file purpose",
+   "content": "{\"summary\":\"Upload a file\",\"description\":\"Uploads a JSONL batch input file, up to 50,000 lines and 200 MB. Every\\nline is validated before the file is stored. Files expire after 30 days;\\n`expires_after` is not supported and is rejected with a 400.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/files\",\"body\":{\"file\":\"string\",\"purpose\":[\"batch\"]}}}",
+   "hitl": true,
+   "label": "uploads a file"
+  },
+  {
+   "key": "GET /v1/files/{file_id}",
+   "searchable": "GET /v1/files/{file_id} Retrieve a file file_id",
+   "content": "{\"summary\":\"Retrieve a file\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/files/{file_id}\",\"path_params\":{\"file_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a file"
+  },
+  {
+   "key": "DELETE /v1/files/{file_id}",
+   "searchable": "DELETE /v1/files/{file_id} Delete a file Deletes a file. Batches already created from it are not affected. file_id",
+   "content": "{\"summary\":\"Delete a file\",\"description\":\"Deletes a file. Batches already created from it are not affected.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/files/{file_id}\",\"path_params\":{\"file_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a file"
+  },
+  {
+   "key": "GET /v1/files/{file_id}/content",
+   "searchable": "GET /v1/files/{file_id}/content Download file content Streams the raw bytes of an input, output, or error file. file_id",
+   "content": "{\"summary\":\"Download file content\",\"description\":\"Streams the raw bytes of an input, output, or error file.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/files/{file_id}/content\",\"path_params\":{\"file_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "downloads file content"
+  },
+  {
+   "key": "GET /v1/admin/audit-events",
+   "searchable": "GET /v1/admin/audit-events List audit events Returns the organization's audit events, newest first. Requires an **audit log API key** (scope `audit_logs:read`) created by an org admin under **Enterprise APIs → Audit API**; Sonar API keys are rejected with `403`. Without time parameters the endpoint covers the most recent 30 days; a single request can span at most 30 days. See the [Audit API guide](/docs/admin/audit-api) for key setup, pagination patterns, and event fields. limit start_time end_time event_type after_id before_id",
+   "content": "{\"summary\":\"List audit events\",\"description\":\"Returns the organization's audit events, newest first. Requires an **audit log API key** (scope `audit_logs:read`) created by an org admin under **Enterprise APIs → Audit API**; Sonar API keys are rejected with `403`. Without time parameters the endpoint covers the most recent 30 days; a single request can span at most 30 days. See the [Audit API guide](/docs/admin/audit-api) for key setup, pagination patterns, and event fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/admin/audit-events\",\"query\":{\"limit?\":\"integer\",\"start_time?\":\"string\",\"end_time?\":\"string\",\"event_type?\":\"string\",\"after_id?\":\"string\",\"before_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists audit events"
+  },
+  {
+   "key": "GET /v1/monitors",
+   "searchable": "GET /v1/monitors List monitors Lists your API Group's monitors, newest first. limit after",
+   "content": "{\"summary\":\"List monitors\",\"description\":\"Lists your API Group's monitors, newest first.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/monitors\",\"query\":{\"limit?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists monitors"
+  },
+  {
+   "key": "POST /v1/monitors",
+   "searchable": "POST /v1/monitors Create a monitor Creates an `active` monitor. Its first run is due immediately and starts asynchronously; retrieve results with Get a run or List a monitor's runs.\n\nOmit `webhook` or set it to null to retrieve results without notifications. If you configure a webhook without a `secret`, this response returns the generated secret in `webhook.secret`. Store it to verify deliveries. A secret you supply is never returned.\n\nUse `Idempotency-Key` for retries. The same key and body return the original monitor in its current state, without its secret. Reusing the key with a different body returns `400`. If the first response was lost, set a new secret with Update a monitor.\n\nActive-monitor limits apply per API organization: 100 for tiers 0 and 1, 200 for tier 2, 300 for tier 3, 400 for tier 4, and 500 for tier 5. Paused monitors do not count. Creating or resuming at the limit returns HTTP `409` with `quota_exceeded`. Pause or delete an active monitor, or upgrade the organization's tier, before retrying. Idempotency-Key name goal targets schedule webhook metadata",
+   "content": "{\"summary\":\"Create a monitor\",\"description\":\"Creates an `active` monitor. Its first run is due immediately and starts asynchronously; retrieve results with Get a run or List a monitor's runs.\\n\\nOmit `webhook` or set it to null to retrieve results without notifications. If you configure a webhook without a `secret`, this response returns the generated secret in `webhook.secret`. Store it to verify deliveries. A secret you supply is never returned.\\n\\nUse `Idempotency-Key` for retries. The same key and body return the original monitor in its current state, without its secret. Reusing the key with a different body returns `400`. If the first response was lost, set a new secret with Update a monitor.\\n\\nActive-monitor limits apply per API organization: 100 for tiers 0 and 1, 200 for tier 2, 300 for tier 3, 400 for tier 4, and 500 for tier 5. Paused monitors do not count. Creating or resuming at the limit returns HTTP `409` with `quota_exceeded`. Pause or delete an active monitor, or upgrade the organization's tier, before retrying.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/monitors\",\"body\":{\"name\":\"string\",\"goal?\":\"string\",\"targets\":[[{\"type\":[\"search\"],\"query\":\"string\",\"max_results?\":\"integer\",\"filters?\":{\"freshness?\":[[\"published\",\"updated\"]],\"include_domains?\":[\"string\"],\"exclude_domains?\":[\"string\"]},\"judge?\":{\"threshold?\":\"number\"}},{\"type\":[\"page\"],\"url\":\"string\",\"judge?\":{\"threshold?\":\"number\"}},{\"type\":[\"agent\"],\"input\":\"string\",\"effort?\":\"string\",\"profile?\":{\"type\":[\"custom\"],\"id\":\"string\",\"version?\":\"string\"},\"filters?\":{\"freshness?\":[[\"published\",\"updated\"]],\"include_domains?\":[\"string\"],\"exclude_domains?\":[\"string\"]}}]],\"schedule\":[{\"type\":[\"interval\"],\"interval\":\"string\"},{\"type\":[\"cron\"],\"cron\":\"string\",\"timezone?\":\"string\"}],\"webhook?\":[{},\"null\"],\"metadata?\":{\"[key]\":\"string\"}}}}",
+   "hitl": true,
+   "label": "creates a monitor"
+  },
+  {
+   "key": "GET /v1/monitors/{monitor_id}",
+   "searchable": "GET /v1/monitors/{monitor_id} Retrieve a monitor Returns the monitor with its status, `next_run_at`, and last run. monitor_id",
+   "content": "{\"summary\":\"Retrieve a monitor\",\"description\":\"Returns the monitor with its status, `next_run_at`, and last run.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/monitors/{monitor_id}\",\"path_params\":{\"monitor_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a monitor"
+  },
+  {
+   "key": "DELETE /v1/monitors/{monitor_id}",
+   "searchable": "DELETE /v1/monitors/{monitor_id} Delete a monitor Deletes the monitor, its run history, and its state, and stops scheduling new runs. monitor_id",
+   "content": "{\"summary\":\"Delete a monitor\",\"description\":\"Deletes the monitor, its run history, and its state, and stops scheduling new runs.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/monitors/{monitor_id}\",\"path_params\":{\"monitor_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a monitor"
+  },
+  {
+   "key": "PATCH /v1/monitors/{monitor_id}",
+   "searchable": "PATCH /v1/monitors/{monitor_id} Update a monitor Replaces each top-level field the body names: any subset of `name`,\n`goal`, `targets`, `schedule`, `webhook` and `metadata`. An absent\nkey leaves the field unchanged. `null` clears an optional field:\n`goal` becomes `\"\"`, `metadata` becomes `{}`, `webhook` is removed;\n`null` for `name`, `targets` or `schedule` returns 400. An empty\nobject returns the monitor unchanged.\n\nA new `schedule` recomputes `next_run_at`. Updating targets preserves existing run windows, seen-URL history, and stored Page baselines, subject to retention. A Page URL without a stored baseline establishes one on its first successful fetch. A\n`webhook` replaces the whole webhook. Without a `secret` it keeps the\ncurrent one, or, on a monitor without a webhook, generates one that\nthis response returns in `webhook.secret`. A new `secret` rotates:\nfor 24 hours deliveries are signed with both the new and the old\nsecret.\n monitor_id name goal targets schedule webhook metadata",
+   "content": "{\"summary\":\"Update a monitor\",\"description\":\"Replaces each top-level field the body names: any subset of `name`,\\n`goal`, `targets`, `schedule`, `webhook` and `metadata`. An absent\\nkey leaves the field unchanged. `null` clears an optional field:\\n`goal` becomes `\\\"\\\"`, `metadata` becomes `{}`, `webhook` is removed;\\n`null` for `name`, `targets` or `schedule` returns 400. An empty\\nobject returns the monitor unchanged.\\n\\nA new `schedule` recomputes `next_run_at`. Updating targets preserves existing run windows, seen-URL history, and stored Page baselines, subject to retention. A Page URL without a stored baseline establishes one on its first successful fetch. A\\n`webhook` replaces the whole webhook. Without a `secret` it keeps the\\ncurrent one, or, on a monitor without a webhook, generates one that\\nthis response returns in `webhook.secret`. A new `secret` rotates:\\nfor 24 hours deliveries are signed with both the new and the old\\nsecret.\\n\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/monitors/{monitor_id}\",\"path_params\":{\"monitor_id\":\"string\"},\"body\":{\"name?\":\"string\",\"goal?\":[\"string\",\"null\"],\"targets?\":[[{\"type\":[\"search\"],\"query\":\"string\",\"max_results?\":\"integer\",\"filters?\":{\"freshness?\":[[\"published\",\"updated\"]],\"include_domains?\":[\"string\"],\"exclude_domains?\":[\"string\"]},\"judge?\":{\"threshold?\":\"number\"}},{\"type\":[\"page\"],\"url\":\"string\",\"judge?\":{\"threshold?\":\"number\"}},{\"type\":[\"agent\"],\"input\":\"string\",\"effort?\":\"string\",\"profile?\":{\"type\":[\"custom\"],\"id\":\"string\",\"version?\":\"string\"},\"filters?\":{\"freshness?\":[[\"published\",\"updated\"]],\"include_domains?\":[\"string\"],\"exclude_domains?\":[\"string\"]}}]],\"schedule?\":[{\"type\":[\"interval\"],\"interval\":\"string\"},{\"type\":[\"cron\"],\"cron\":\"string\",\"timezone?\":\"string\"}],\"webhook?\":[{},\"null\"],\"metadata?\":[{\"[key]\":\"string\"},\"null\"]}}}",
+   "hitl": true,
+   "label": "updates a monitor"
+  },
+  {
+   "key": "POST /v1/monitors/{monitor_id}/pause",
+   "searchable": "POST /v1/monitors/{monitor_id}/pause Pause a monitor Stops scheduled runs and keeps the monitor's state. A queued run is\ncancelled (it ends `skipped`); a run already running finishes. Pausing\na paused monitor returns it unchanged.\n monitor_id",
+   "content": "{\"summary\":\"Pause a monitor\",\"description\":\"Stops scheduled runs and keeps the monitor's state. A queued run is\\ncancelled (it ends `skipped`); a run already running finishes. Pausing\\na paused monitor returns it unchanged.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/monitors/{monitor_id}/pause\",\"path_params\":{\"monitor_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "pauses a monitor"
+  },
+  {
+   "key": "POST /v1/monitors/{monitor_id}/resume",
+   "searchable": "POST /v1/monitors/{monitor_id}/resume Resume a monitor Resumes scheduled runs and sets `next_run_at` from now. Missed runs are not replayed individually. Resuming a monitor that is not paused returns HTTP `409` with `invalid_state`. State has a 90-day retention period, so a long-paused monitor may establish a new baseline.\n\nThe same active-monitor limit applies to creation and resuming. At the limit, HTTP `409` with `quota_exceeded` leaves the monitor unchanged. Pause or delete an active monitor, or upgrade the organization's tier, before retrying. monitor_id",
+   "content": "{\"summary\":\"Resume a monitor\",\"description\":\"Resumes scheduled runs and sets `next_run_at` from now. Missed runs are not replayed individually. Resuming a monitor that is not paused returns HTTP `409` with `invalid_state`. State has a 90-day retention period, so a long-paused monitor may establish a new baseline.\\n\\nThe same active-monitor limit applies to creation and resuming. At the limit, HTTP `409` with `quota_exceeded` leaves the monitor unchanged. Pause or delete an active monitor, or upgrade the organization's tier, before retrying.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/monitors/{monitor_id}/resume\",\"path_params\":{\"monitor_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "resumes a monitor"
+  },
+  {
+   "key": "POST /v1/monitors/{monitor_id}/run",
+   "searchable": "POST /v1/monitors/{monitor_id}/run Run a monitor now Queues a manual run and returns it at once with status `queued`. The\nrun's `id` is the `run_id` of its `monitor.run.completed` event, and\nyou can follow it with get run. A monitor has at most one run at a\ntime: while one is queued or running, this returns 409\n`run_in_progress` with that run's ID. A paused monitor returns 409\n`invalid_state`.\n monitor_id",
+   "content": "{\"summary\":\"Run a monitor now\",\"description\":\"Queues a manual run and returns it at once with status `queued`. The\\nrun's `id` is the `run_id` of its `monitor.run.completed` event, and\\nyou can follow it with get run. A monitor has at most one run at a\\ntime: while one is queued or running, this returns 409\\n`run_in_progress` with that run's ID. A paused monitor returns 409\\n`invalid_state`.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/monitors/{monitor_id}/run\",\"path_params\":{\"monitor_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "runs a monitor now"
+  },
+  {
+   "key": "POST /v1/monitors/{monitor_id}/webhook/test",
+   "searchable": "POST /v1/monitors/{monitor_id}/webhook/test Test a monitor's webhook Sends one signed `monitor.webhook.test` event to the configured webhook URL. Takes no request body and returns the delivery outcome after a response or a 10-second timeout. The test is not retried and does not count toward the `webhook_failing` pause threshold. A monitor without a webhook returns HTTP `409` with `invalid_state`. monitor_id",
+   "content": "{\"summary\":\"Test a monitor's webhook\",\"description\":\"Sends one signed `monitor.webhook.test` event to the configured webhook URL. Takes no request body and returns the delivery outcome after a response or a 10-second timeout. The test is not retried and does not count toward the `webhook_failing` pause threshold. A monitor without a webhook returns HTTP `409` with `invalid_state`.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/monitors/{monitor_id}/webhook/test\",\"path_params\":{\"monitor_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "tests a monitor's webhook"
+  },
+  {
+   "key": "GET /v1/monitors/{monitor_id}/runs",
+   "searchable": "GET /v1/monitors/{monitor_id}/runs List a monitor's runs Lists the monitor's runs with their changes, newest first. Runs are kept 90 days. monitor_id limit after",
+   "content": "{\"summary\":\"List a monitor's runs\",\"description\":\"Lists the monitor's runs with their changes, newest first. Runs are kept 90 days.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/monitors/{monitor_id}/runs\",\"path_params\":{\"monitor_id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists a monitor's runs"
+  },
+  {
+   "key": "GET /v1/monitors/{monitor_id}/runs/{run_id}",
+   "searchable": "GET /v1/monitors/{monitor_id}/runs/{run_id} Get a run Returns one run with its changes and target errors. A run is visible as soon as run-now returns it. monitor_id run_id",
+   "content": "{\"summary\":\"Get a run\",\"description\":\"Returns one run with its changes and target errors. A run is visible as soon as run-now returns it.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/monitors/{monitor_id}/runs/{run_id}\",\"path_params\":{\"monitor_id\":\"string\",\"run_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a run"
+  },
+  {
+   "key": "POST /v1/context",
+   "searchable": "POST /v1/context Fetch URL context Fetch Markdown, HTML, links, highlights, and page metadata for 1 to 50 URLs, and optionally score each page with criteria. The response has one result per input URL, in input order. Check each result's status.type for per-URL failures. See the [Context API quickstart](/docs/context/quickstart), [Formats & Freshness](/docs/context/formats-and-freshness), and [Score Pages with Criteria](/docs/context/criteria). urls formats highlights if_modified_since max_age_seconds cache_only snapshot_as_of timeout_ms criteria",
+   "content": "{\"summary\":\"Fetch URL context\",\"description\":\"Fetch Markdown, HTML, links, highlights, and page metadata for 1 to 50 URLs, and optionally score each page with criteria. The response has one result per input URL, in input order. Check each result's status.type for per-URL failures. See the [Context API quickstart](/docs/context/quickstart), [Formats & Freshness](/docs/context/formats-and-freshness), and [Score Pages with Criteria](/docs/context/criteria).\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/context\",\"body\":{\"urls\":[\"string\"],\"formats?\":[[\"markdown\",\"html\",\"links\",\"highlights\"]],\"highlights?\":{\"query\":\"string\",\"max_tokens_per_url?\":\"integer\"},\"if_modified_since?\":\"string\",\"max_age_seconds?\":\"integer\",\"cache_only?\":\"boolean\",\"snapshot_as_of?\":\"string\",\"timeout_ms?\":\"integer\",\"criteria?\":{\"[key]\":{\"instructions\":\"string\",\"type\":[\"noul\"],\"criteria?\":{\"true?\":\"string\",\"false?\":\"string\"}}}}}}",
+   "hitl": false,
+   "label": "fetches URL context"
+  },
+  {
+   "key": "POST /orchestrator/v1/chat/completions",
+   "searchable": "POST /orchestrator/v1/chat/completions Create Chat Completion Send a conversation to any Orchestrator API model using the OpenAI Chat Completions schema. Set `stream: true` to receive server-sent events; add `stream_options: {\"include_usage\": true}` to get token usage in the final chunk. metadata temperature top_p user safety_identifier prompt_cache_key service_tier prompt_cache_options messages model reasoning_effort max_completion_tokens response_format stream stop max_tokens stream_options tools tool_choice parallel_tool_calls",
+   "content": "{\"summary\":\"Create Chat Completion\",\"description\":\"Send a conversation to any Orchestrator API model using the OpenAI Chat Completions schema. Set `stream: true` to receive server-sent events; add `stream_options: {\\\"include_usage\\\": true}` to get token usage in the final chunk.\",\"api\":{\"method\":\"POST\",\"path\":\"/orchestrator/v1/chat/completions\",\"body\":{\"metadata?\":{},\"temperature?\":[\"number\",\"null\"],\"top_p?\":[\"number\",\"null\"],\"user?\":\"string\",\"safety_identifier?\":[\"string\",\"null\"],\"prompt_cache_key?\":[\"string\",\"null\"],\"service_tier?\":{},\"prompt_cache_options?\":{\"ttl?\":[\"30m\",\"1h\"],\"mode?\":[\"implicit\",\"explicit\"]},\"messages\":[[{\"content\":[\"string\",[{\"type\":[\"text\"],\"text\":\"string\",\"prompt_cache_breakpoint?\":{\"mode\":[\"explicit\"]}}]],\"role\":[\"developer\"],\"name?\":\"string\"},{\"content\":[\"string\",[[{\"type\":[\"text\"],\"text\":\"string\",\"prompt_cache_breakpoint?\":{\"mode\":[\"explicit\"]}}]]],\"role\":[\"system\"],\"name?\":\"string\"},{\"content\":[\"string\",[[{\"type\":[\"text\"],\"text\":\"string\",\"prompt_cache_breakpoint?\":{\"mode\":[\"explicit\"]}},{\"type\":[\"image_url\"],\"image_url\":{\"url\":\"string\",\"detail?\":[\"auto\",\"low\",\"high\"]},\"prompt_cache_breakpoint?\":{\"mode\":[\"explicit\"]}},{\"type\":[\"input_audio\"],\"input_audio\":{\"data\":\"string\",\"format\":[\"wav\",\"mp3\"]},\"prompt_cache_breakpoint?\":{\"mode\":[\"explicit\"]}},{\"type\":[\"file\"],\"file\":{\"filename?\":\"string\",\"file_data?\":\"string\",\"file_id?\":\"string\"},\"prompt_cache_breakpoint?\":{\"mode\":[\"explicit\"]}}]]],\"role\":[\"user\"],\"name?\":\"string\"},{\"content?\":[[\"string\",[[{\"type\":[\"text\"],\"text\":\"string\",\"prompt_cache_breakpoint?\":{\"mode\":[\"explicit\"]}},{\"type\":[\"refusal\"],\"refusal\":\"string\"}]]],\"null\"],\"reasoning_content?\":\"string\",\"refusal?\":[\"string\",\"null\"],\"role\":[\"assistant\"],\"name?\":\"string\",\"audio?\":[{\"id\":\"string\"},\"null\"],\"tool_calls?\":[[{\"id\":\"string\",\"type\":[\"function\"],\"function\":{\"name\":\"string\",\"arguments\":\"string\"}},{\"id\":\"string\",\"type\":[\"custom\"],\"custom\":{\"name\":\"string\",\"input\":\"string\"}}]],\"function_call?\":[{\"arguments\":\"string\",\"name\":\"string\"},\"null\"]},{\"role\":[\"tool\"],\"content\":[\"string\",[[{\"type\":[\"text\"],\"text\":\"string\",\"prompt_cache_breakpoint?\":{\"mode\":[\"explicit\"]}}]]],\"tool_call_id\":\"string\"},{\"role\":[\"function\"],\"content\":[\"string\",\"null\"],\"name\":\"string\"}]],\"model\":{},\"reasoning_effort?\":{},\"max_completion_tokens?\":[\"integer\",\"null\"],\"response_format?\":[{\"type\":[\"text\"]},{\"type\":[\"json_schema\"],\"json_schema\":{\"name\":\"string\",\"schema?\":{},\"strict?\":[\"boolean\",\"null\"]}},{\"type\":[\"json_object\"]}],\"stream?\":[\"boolean\",\"null\"],\"stop?\":{},\"max_tokens?\":[\"integer\",\"null\"],\"stream_options?\":{},\"tools?\":[[{\"type\":[\"function\"],\"function\":{\"name\":\"string\",\"parameters?\":{},\"strict?\":[\"boolean\",\"null\"]}},{\"type\":[\"custom\"],\"custom\":{\"name\":\"string\",\"format?\":[{\"type\":[\"text\"]},{\"type\":[\"grammar\"],\"grammar\":{\"definition\":\"string\",\"syntax\":[\"lark\",\"regex\"]}}]}}]],\"tool_choice?\":{},\"parallel_tool_calls?\":{}}}}",
+   "hitl": true,
+   "label": "creates chat completion"
+  },
+  {
+   "key": "GET /orchestrator/v1/models",
+   "searchable": "GET /orchestrator/v1/models List Models List the models available through the Orchestrator API, sorted by id. Each model includes its base token prices in `pricing` (USD per 1M tokens).",
+   "content": "{\"summary\":\"List Models\",\"description\":\"List the models available through the Orchestrator API, sorted by id. Each model includes its base token prices in `pricing` (USD per 1M tokens).\",\"api\":{\"method\":\"GET\",\"path\":\"/orchestrator/v1/models\"}}",
+   "hitl": false,
+   "label": "lists models"
+  },
+  {
+   "key": "GET /orchestrator/v1/models/{model}",
+   "searchable": "GET /orchestrator/v1/models/{model} Retrieve Model Retrieve one model by id, including its base token prices. Model ids contain a `/` (for example `perplexity/kimi-k3`); pass the full id in the path. model",
+   "content": "{\"summary\":\"Retrieve Model\",\"description\":\"Retrieve one model by id, including its base token prices. Model ids contain a `/` (for example `perplexity/kimi-k3`); pass the full id in the path.\",\"api\":{\"method\":\"GET\",\"path\":\"/orchestrator/v1/models/{model}\",\"path_params\":{\"model\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves model"
+  },
+  {
+   "key": "POST /orchestrator/v1/responses",
+   "searchable": "POST /orchestrator/v1/responses Create Response Generate a model response using the OpenAI Responses schema. Set `stream: true` to receive typed server-sent events. The stream ends after the terminal `response.completed`, `response.incomplete`, or `response.failed` event, with no `data: [DONE]` line. model input include tools tool_choice metadata text temperature top_p parallel_tool_calls stream max_output_tokens reasoning safety_identifier prompt_cache_key truncation instructions service_tier routing",
+   "content": "{\"summary\":\"Create Response\",\"description\":\"Generate a model response using the OpenAI Responses schema. Set `stream: true` to receive typed server-sent events. The stream ends after the terminal `response.completed`, `response.incomplete`, or `response.failed` event, with no `data: [DONE]` line.\",\"api\":{\"method\":\"POST\",\"path\":\"/orchestrator/v1/responses\",\"body\":{\"model\":\"string\",\"input\":[\"string\",[[{\"type\":[\"additional_tools\"],\"role?\":\"string\",\"tools\":[[{\"name\":\"string\",\"description\":\"string\",\"parameters?\":[{},\"null\"],\"strict?\":\"boolean\",\"type\":[\"function\"]},{\"name\":\"string\",\"description?\":[\"string\",\"null\"],\"format?\":[{},\"null\"],\"type\":[\"custom\"]},{\"name\":\"string\",\"description?\":[\"string\",\"null\"],\"tools\":[{\"name\":\"string\",\"description\":\"string\",\"parameters?\":[{},\"null\"],\"strict?\":\"boolean\",\"type\":[\"function\"]}],\"type\":[\"namespace\"]}]]},{\"id?\":[\"string\",\"null\"],\"type\":[\"reasoning\"],\"summary\":[{\"type\":[\"summary_text\"],\"text\":\"string\"}],\"content?\":[\"any\",\"null\"],\"encrypted_content?\":[\"string\",\"null\"]},{\"id?\":[\"string\",\"null\"],\"type\":[\"message\"],\"role\":[\"user\"],\"content\":[[[{\"type\":[\"input_text\"],\"text\":\"string\"},{\"type\":[\"input_image\"],\"image_url?\":[\"string\",\"null\"],\"detail?\":[\"low\",\"high\",\"auto\"]}]],\"string\"],\"status?\":[\"string\",\"null\"]},{\"id?\":[\"string\",\"null\"],\"type\":[\"message\"],\"role\":[\"system\"],\"content\":[[[{\"type\":[\"input_text\"],\"text\":\"string\"}]],\"string\"],\"status?\":[\"string\",\"null\"]},{\"id?\":[\"string\",\"null\"],\"type\":[\"message\"],\"role\":[\"developer\"],\"content\":[[[{\"type\":[\"input_text\"],\"text\":\"string\"}]],\"string\"],\"status?\":[\"string\",\"null\"]},{\"id?\":[\"string\",\"null\"],\"type\":[\"message\"],\"role\":[\"assistant\"],\"content\":[[[{\"type\":[\"output_text\"],\"text\":\"string\",\"annotations?\":[[{\"type\":[\"url_citation\"],\"start_index\":\"integer\",\"end_index\":\"integer\",\"url\":\"string\",\"title\":\"string\"}]]},{\"type\":[\"refusal\"],\"refusal\":\"string\"}]],\"string\"],\"phase?\":[\"commentary\",\"final_answer\"],\"status?\":[\"string\",\"null\"]},{\"id?\":[\"string\",\"null\"],\"call_id\":\"string\",\"type\":[\"function_call\"],\"name\":\"string\",\"arguments\":\"string\",\"namespace?\":\"string\",\"status?\":[\"in_progress\",\"completed\",\"incomplete\"]},{\"id?\":[\"string\",\"null\"],\"call_id\":\"string\",\"type\":[\"function_call_output\"],\"output\":[\"string\",[[{\"type\":[\"input_text\"],\"text\":\"string\"},{\"type\":[\"input_image\"],\"image_url?\":[\"string\",\"null\"],\"detail?\":[\"low\",\"high\",\"auto\"]}]]],\"status?\":[\"in_progress\",\"completed\",\"incomplete\"]},{\"id?\":[\"string\",\"null\"],\"call_id\":\"string\",\"type\":[\"custom_tool_call\"],\"name\":\"string\",\"input\":\"string\",\"namespace?\":\"string\",\"status?\":[\"in_progress\",\"completed\",\"incomplete\"]},{\"id?\":[\"string\",\"null\"],\"call_id\":\"string\",\"type\":[\"custom_tool_call_output\"],\"output\":[\"string\",[[{\"type\":[\"input_text\"],\"text\":\"string\"},{\"type\":[\"input_image\"],\"image_url?\":[\"string\",\"null\"],\"detail?\":[\"low\",\"high\",\"auto\"]}]]],\"status?\":[\"in_progress\",\"completed\",\"incomplete\"]}]]],\"include?\":[[\"reasoning.encrypted_content\"]],\"tools?\":[[[{\"name\":\"string\",\"description\":\"string\",\"parameters?\":[{},\"null\"],\"strict?\":\"boolean\",\"type\":[\"function\"]},{\"name\":\"string\",\"description?\":[\"string\",\"null\"],\"format?\":[{},\"null\"],\"type\":[\"custom\"]},{\"name\":\"string\",\"description?\":[\"string\",\"null\"],\"tools\":[{\"name\":\"string\",\"description\":\"string\",\"parameters?\":[{},\"null\"],\"strict?\":\"boolean\",\"type\":[\"function\"]}],\"type\":[\"namespace\"]}]],\"null\"],\"tool_choice?\":[[{\"type\":[\"function\"],\"name\":\"string\"}],[\"none\",\"auto\",\"required\"]],\"metadata?\":{\"[key]\":\"string\"},\"text?\":{\"format?\":[{\"type\":[\"text\"]},{\"type\":[\"json_schema\"],\"description?\":\"string\",\"name\":\"string\",\"schema\":{},\"strict?\":[[true],\"null\"]}],\"verbosity?\":[\"low\",\"medium\",\"high\"]},\"temperature?\":[\"number\",\"null\"],\"top_p?\":[\"number\",\"null\"],\"parallel_tool_calls?\":[\"boolean\",\"null\"],\"stream?\":\"boolean\",\"max_output_tokens?\":[\"integer\",\"null\"],\"reasoning?\":{\"effort?\":[[[\"none\",\"low\",\"medium\",\"high\",\"xhigh\"]],\"null\"],\"summary?\":[\"concise\",\"detailed\",\"auto\"]},\"safety_identifier?\":[\"string\",\"null\"],\"prompt_cache_key?\":[\"string\",\"null\"],\"truncation?\":[\"disabled\"],\"instructions?\":[\"string\",\"null\"],\"service_tier?\":[\"auto\",\"default\",\"flex\",\"priority\"],\"routing?\":[{\"default_model\":\"string\",\"routes\":[{\"name\":\"string\",\"description\":\"string\",\"model\":\"string\"}],\"reasoning_effort?\":[\"auto\"]},[[null],\"null\"]]}}}",
+   "hitl": true,
+   "label": "creates response"
+  },
+  {
+   "key": "POST /orchestrator/v1/messages",
+   "searchable": "POST /orchestrator/v1/messages Create Message Send a conversation to any Orchestrator API model using the Anthropic Messages schema. Set `stream: true` to receive server-sent events. Authenticate with your Perplexity API key in `Authorization: Bearer` or in the Anthropic SDK's default `x-api-key` header. model max_tokens messages system temperature top_p top_k stop_sequences stream tools tool_choice metadata thinking service_tier cache_control output_config context_management container inference_geo mcp_servers speed fallbacks fallback_credit_token routing",
+   "content": "{\"summary\":\"Create Message\",\"description\":\"Send a conversation to any Orchestrator API model using the Anthropic Messages schema. Set `stream: true` to receive server-sent events. Authenticate with your Perplexity API key in `Authorization: Bearer` or in the Anthropic SDK's default `x-api-key` header.\",\"api\":{\"method\":\"POST\",\"path\":\"/orchestrator/v1/messages\",\"body\":{\"model\":\"string\",\"max_tokens\":\"integer\",\"messages\":[{\"role\":[\"user\",\"assistant\",\"system\"],\"content\":[\"string\",[[{\"type\":[\"text\"],\"text\":\"string\",\"cache_control?\":{\"type\":[\"ephemeral\"],\"ttl?\":[\"5m\",\"1h\"]}},{\"type\":[\"image\"],\"source\":[{\"type\":[\"base64\"],\"media_type\":[\"image/jpeg\",\"image/png\",\"image/gif\",\"image/webp\"],\"data\":\"string\"},{\"type\":[\"url\"],\"url\":\"string\"}],\"cache_control?\":{\"type\":[\"ephemeral\"],\"ttl?\":[\"5m\",\"1h\"]}},{\"type\":[\"document\"],\"source\":[{\"type\":[\"base64\"],\"media_type\":[\"application/pdf\"],\"data\":\"string\"},{\"type\":[\"text\"],\"media_type\":[\"text/plain\"],\"data\":\"string\"},{\"type\":[\"url\"],\"url\":\"string\"}],\"title?\":[\"string\",\"null\"],\"context?\":[\"string\",\"null\"],\"citations?\":\"any\",\"cache_control?\":{\"type\":[\"ephemeral\"],\"ttl?\":[\"5m\",\"1h\"]}},{\"type\":[\"search_result\"],\"source\":\"string\",\"title\":\"string\",\"content\":[{\"type\":[\"text\"],\"text\":\"string\"}],\"citations?\":\"any\",\"cache_control?\":{\"type\":[\"ephemeral\"],\"ttl?\":[\"5m\",\"1h\"]}},{\"type\":[\"tool_use\"],\"id\":\"string\",\"name\":\"string\",\"input\":{},\"cache_control?\":{\"type\":[\"ephemeral\"],\"ttl?\":[\"5m\",\"1h\"]}},{\"type\":[\"tool_result\"],\"tool_use_id\":\"string\",\"content?\":[\"string\",[[{\"type\":[\"text\"],\"text\":\"string\",\"cache_control?\":{\"type\":[\"ephemeral\"],\"ttl?\":[\"5m\",\"1h\"]}},{\"type\":[\"image\"],\"source\":[{\"type\":[\"base64\"],\"media_type\":[\"image/jpeg\",\"image/png\",\"image/gif\",\"image/webp\"],\"data\":\"string\"},{\"type\":[\"url\"],\"url\":\"string\"}],\"cache_control?\":{\"type\":[\"ephemeral\"],\"ttl?\":[\"5m\",\"1h\"]}},{\"type\":[\"document\"],\"source\":[{\"type\":[\"base64\"],\"media_type\":[\"application/pdf\"],\"data\":\"string\"},{\"type\":[\"text\"],\"media_type\":[\"text/plain\"],\"data\":\"string\"},{\"type\":[\"url\"],\"url\":\"string\"}],\"title?\":[\"string\",\"null\"],\"context?\":[\"string\",\"null\"],\"citations?\":\"any\",\"cache_control?\":{\"type\":[\"ephemeral\"],\"ttl?\":[\"5m\",\"1h\"]}},{\"type\":[\"search_result\"],\"source\":\"string\",\"title\":\"string\",\"content\":[{\"type\":[\"text\"],\"text\":\"string\"}],\"citations?\":\"any\",\"cache_control?\":{\"type\":[\"ephemeral\"],\"ttl?\":[\"5m\",\"1h\"]}}]]],\"is_error?\":\"boolean\",\"cache_control?\":{\"type\":[\"ephemeral\"],\"ttl?\":[\"5m\",\"1h\"]}},{\"type\":[\"thinking\"],\"thinking\":\"string\",\"signature\":\"string\"},{\"type\":[\"redacted_thinking\"],\"data\":\"string\"}]]]}],\"system?\":[\"string\",[{\"type\":[\"text\"],\"text\":\"string\",\"cache_control?\":{\"type\":[\"ephemeral\"],\"ttl?\":[\"5m\",\"1h\"]}}]],\"temperature?\":\"number\",\"top_p?\":\"number\",\"top_k?\":\"integer\",\"stop_sequences?\":[\"string\"],\"stream?\":\"boolean\",\"tools?\":[{\"type?\":[\"custom\"],\"name\":\"string\",\"description?\":\"string\",\"input_schema\":{},\"cache_control?\":{\"type\":[\"ephemeral\"],\"ttl?\":[\"5m\",\"1h\"]},\"strict?\":\"boolean\",\"defer_loading?\":\"boolean\",\"input_examples?\":\"any\",\"eager_input_streaming?\":\"boolean\",\"allowed_callers?\":\"any\"}],\"tool_choice?\":[{\"type\":[\"auto\"],\"disable_parallel_tool_use?\":\"boolean\"},{\"type\":[\"any\"],\"disable_parallel_tool_use?\":\"boolean\"},{\"type\":[\"tool\"],\"name\":\"string\",\"disable_parallel_tool_use?\":\"boolean\"},{\"type\":[\"none\"]}],\"metadata?\":{\"user_id?\":[\"string\",\"null\"]},\"thinking?\":[{\"type\":[\"enabled\"],\"budget_tokens\":\"integer\",\"display?\":[\"summarized\",\"omitted\"]},{\"type\":[\"adaptive\"],\"display?\":[\"summarized\",\"omitted\"]},{\"type\":[\"disabled\"]}],\"service_tier?\":[\"auto\",\"standard_only\"],\"cache_control?\":{\"type\":[\"ephemeral\"],\"ttl?\":[\"5m\",\"1h\"]},\"output_config?\":{\"format?\":{\"type\":[\"json_schema\"],\"schema\":{}},\"effort?\":[\"low\",\"medium\",\"high\",\"xhigh\",\"max\"],\"task_budget?\":\"any\"},\"context_management?\":{},\"container?\":\"any\",\"inference_geo?\":\"string\",\"mcp_servers?\":\"any\",\"speed?\":[\"standard\",\"fast\"],\"fallbacks?\":\"any\",\"fallback_credit_token?\":\"string\",\"routing?\":[{\"default_model\":\"string\",\"routes\":[{\"name\":\"string\",\"description\":\"string\",\"model\":\"string\"}],\"reasoning_effort?\":[\"auto\"]},[[null],\"null\"]]}}}",
+   "hitl": true,
+   "label": "creates message"
+  }
+ ]
+}

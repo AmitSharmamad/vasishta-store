@@ -1,0 +1,499 @@
+---
+openapi: 3.1.0
+info:
+  title: 'WhatsApp Business Account - Schedules API'
+  version: v25.0
+  description: |
+    API for managing WhatsApp Business Account campaign schedules.
+    This endpoint allows businesses to schedule marketing campaign deliveries
+    for their WhatsApp Business Account.
+  termsOfService: https://developers.facebook.com/terms
+  contact:
+    name: WhatsApp Business Messaging Team
+    url: https://developers.facebook.com/support
+  license:
+    name: Meta Platform Terms
+    url: https://developers.facebook.com/terms
+servers:
+  - 
+    url: https://graph.facebook.com
+    description: Production Graph API server
+tags:
+  - 
+    name: Schedule Management
+    description: >
+      APIs for managing WhatsApp Business
+      Account campaign schedules
+paths:
+  /{Version}/{WABA-ID}/schedules:
+    get:
+      responses:
+        200:
+          description: >
+            Successfully retrieved WhatsApp Business
+            Account schedules
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WhatsAppBusinessCampaignSchedulesConnection'
+              examples:
+                schedules_list:
+                  summary: Campaign schedules
+                  value:
+                    data:
+                      - 
+                        id: '1234567890123456'
+                        name: Spring Sale Campaign
+                        description: Weekly promotional campaign
+                        delivery_time: 1706097600
+                        status: SCHEDULED
+                      - 
+                        id: '2345678901234567'
+                        name: Welcome Series
+                        description: New customer welcome messages
+                        delivery_time: 1706011200
+                        status: COMPLETED
+                    paging:
+                      cursors:
+                        after: MTAxNTExOTQ1MjAwNzI5NDE=
+        400:
+          description: 'Bad Request - Invalid parameters or malformed request'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: Invalid parameter
+                  type: OAuthException
+                  code: 100
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+        401:
+          description: 'Unauthorized - Invalid or missing access token'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: Invalid OAuth access token
+                  type: OAuthException
+                  code: 190
+                  error_subcode: 463
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+        403:
+          description: 'Forbidden - Insufficient permissions or access denied'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    Your app doesn't have permission to
+                    access this WhatsApp Business Account
+                  type: OAuthException
+                  code: 200
+                  error_subcode: 1349174
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+      summary: Get WhatsApp Business Account Schedules
+      description: |
+        Retrieve campaign schedules associated with a WhatsApp Business Account.
+      operationId: getWhatsAppBusinessAccountSchedules
+      tags:
+        - Schedule Management
+      parameters:
+        - 
+          name: User-Agent
+          in: header
+          description: >
+            The user agent string identifying the
+            client software making the request.
+          required: false
+          schema:
+            type: string
+            default: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            example: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+        - 
+          name: Authorization
+          in: header
+          description: |
+            Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+          required: true
+          schema:
+            type: string
+            example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+            pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+        - 
+          name: Version
+          in: path
+          description: Graph API version
+          required: true
+          schema:
+            type: string
+            pattern: '^v[0-9]+\.[0-9]+$'
+          example: v25.0
+        - 
+          name: WABA-ID
+          in: path
+          description: WhatsApp Business Account ID
+          required: true
+          schema:
+            type: string
+            pattern: '^[0-9]+$'
+          example: '1234567890123456'
+        - 
+          name: fields
+          in: query
+          description: |
+            Comma-separated list of fields to include in the response.
+            Default fields: name, description, delivery_time, status.
+            Available fields: id, name, description, delivery_time, status
+          required: false
+          schema:
+            type: string
+          example: id,name,description,delivery_time,status
+        - 
+          name: limit
+          in: query
+          description: >
+            Maximum number of schedules to return
+            per page
+          required: false
+          schema:
+            type: integer
+            default: 25
+            maximum: 100.0
+            minimum: 1.0
+          example: 25
+        - 
+          name: after
+          in: query
+          description: 'Cursor for pagination - retrieve records after this cursor'
+          required: false
+          schema:
+            type: string
+        - 
+          name: before
+          in: query
+          description: 'Cursor for pagination - retrieve records before this cursor'
+          required: false
+          schema:
+            type: string
+    post:
+      responses:
+        200:
+          description: Successfully created schedule
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduleCreateResponse'
+              examples:
+                successful_creation:
+                  summary: Schedule successfully created
+                  value:
+                    id: '1234567890123456'
+        400:
+          description: 'Bad Request - Invalid parameters or malformed request'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: Invalid parameter
+                  type: OAuthException
+                  code: 100
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+        401:
+          description: 'Unauthorized - Invalid or missing access token'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: Invalid OAuth access token
+                  type: OAuthException
+                  code: 190
+                  error_subcode: 463
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+        403:
+          description: 'Forbidden - Insufficient permissions'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    Your app doesn't have permission to
+                    access this WhatsApp Business Account
+                  type: OAuthException
+                  code: 200
+                  error_subcode: 1349174
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+      summary: >
+        Create WhatsApp Business Account
+        Schedule
+      description: |
+        Create a new campaign schedule for a WhatsApp Business Account.
+      operationId: createWhatsAppBusinessAccountSchedule
+      tags:
+        - Schedule Management
+      parameters:
+        - 
+          name: User-Agent
+          in: header
+          description: >
+            The user agent string identifying the
+            client software making the request.
+          required: false
+          schema:
+            type: string
+            default: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            example: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+        - 
+          name: Authorization
+          in: header
+          description: |
+            Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+          required: true
+          schema:
+            type: string
+            example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+            pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+        - 
+          name: Version
+          in: path
+          description: Graph API version
+          required: true
+          schema:
+            type: string
+            pattern: '^v[0-9]+\.[0-9]+$'
+          example: v25.0
+        - 
+          name: WABA-ID
+          in: path
+          description: WhatsApp Business Account ID
+          required: true
+          schema:
+            type: string
+            pattern: '^[0-9]+$'
+          example: '1234567890123456'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScheduleCreateRequest'
+            examples:
+              create_schedule:
+                summary: Create a campaign schedule
+                value:
+                  hsm_id: '9876543210987654'
+                  audience_id: '1111222233334444'
+                  waba_cs_id: '5555666677778888'
+                  description: Weekly promotional campaign
+                  name: Spring Sale Campaign
+                  delivery_time: 1706097600
+        required: true
+components:
+  schemas:
+    WhatsAppBusinessCampaignSchedule:
+      type: object
+      description: >
+        WhatsApp Business Account campaign
+        schedule
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the schedule
+          example: '1234567890123456'
+        delivery_time:
+          type: integer
+          format: int64
+          description: >
+            Unix timestamp for scheduled delivery
+            time
+          example: 1706097600
+        description:
+          type: string
+          description: Description of the schedule
+          example: Weekly promotional campaign
+        name:
+          type: string
+          description: Name of the schedule
+          example: Spring Sale Campaign
+        status:
+          $ref: '#/components/schemas/WhatsAppBusinessCampaignScheduleStatus'
+    WhatsAppBusinessCampaignScheduleStatus:
+      type: string
+      description: Current status of the campaign schedule
+      example: SCHEDULED
+      enum:
+        - COMPLETED
+        - FAILED
+        - SCHEDULED
+        - SENDING
+    WhatsAppBusinessCampaignSchedulesConnection:
+      type: object
+      description: >
+        Paginated collection of WhatsApp
+        Business Account campaign schedules
+      required:
+        - data
+      properties:
+        data:
+          type: array
+          description: Array of schedule records
+          items:
+            $ref: '#/components/schemas/WhatsAppBusinessCampaignSchedule'
+        paging:
+          $ref: '#/components/schemas/CursorPaging'
+    CursorPaging:
+      type: object
+      description: Cursor-based pagination information
+      properties:
+        cursors:
+          type: object
+          properties:
+            before:
+              type: string
+              description: Cursor pointing to the start of the page
+            after:
+              type: string
+              description: Cursor pointing to the end of the page
+        previous:
+          type: string
+          description: URL for the previous page of results
+        next:
+          type: string
+          description: URL for the next page of results
+    ScheduleCreateRequest:
+      type: object
+      description: >
+        Request payload for creating a new
+        campaign schedule
+      required:
+        - hsm_id
+        - audience_id
+        - waba_cs_id
+        - description
+        - name
+        - delivery_time
+      properties:
+        hsm_id:
+          type: string
+          description: Template (HSM) ID for the campaign
+          example: '9876543210987654'
+        audience_id:
+          type: string
+          description: Audience ID for the campaign
+          example: '1111222233334444'
+        waba_cs_id:
+          type: string
+          description: WABA customer status ID (phone number)
+          example: '5555666677778888'
+        description:
+          type: string
+          description: Description of the schedule
+          example: Weekly promotional campaign
+        name:
+          type: string
+          description: Name of the schedule
+          example: Spring Sale Campaign
+        delivery_time:
+          type: integer
+          format: int64
+          description: >
+            Unix timestamp for scheduled delivery
+            time
+          example: 1706097600
+    ScheduleCreateResponse:
+      type: object
+      description: >
+        Response after successfully creating a
+        schedule
+      required:
+        - id
+      properties:
+        id:
+          type: string
+          description: >
+            Unique identifier for the created
+            schedule
+          example: '1234567890123456'
+    GraphAPIError:
+      type: object
+      description: Standard Graph API error response
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          required:
+            - message
+            - type
+            - code
+          properties:
+            message:
+              type: string
+              description: Human-readable error message
+              example: Invalid parameter
+            type:
+              type: string
+              description: Error category type
+              example: OAuthException
+            code:
+              type: integer
+              description: Numeric error code
+              example: 100
+            error_subcode:
+              type: integer
+              description: >
+                More specific error subcode when
+                available
+              example: 33
+            fbtrace_id:
+              type: string
+              description: >
+                Unique identifier for debugging and
+                support requests with Meta
+              example: AXsgnV2Cm3ZMGF3dF_cfYIn
+            is_transient:
+              type: boolean
+              description: >
+                Indicates whether this error is
+                temporary and the request should be
+                retried
+              example: false
+            error_user_title:
+              type: string
+              description: >
+                User-friendly error title for display
+                purposes
+              example: Permission Denied
+            error_user_msg:
+              type: string
+              description: >
+                User-friendly error message for display
+                purposes
+              example: >
+                Your app doesn't have permission to
+                access this resource
+  securitySchemes:
+    bearerAuth:
+      type: http
+      description: |
+        System user access token with whatsapp_business_management permission. Format: Bearer YOUR_SYSTEM_USER_ACCESS_TOKEN
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - 
+    bearerAuth: [ ]

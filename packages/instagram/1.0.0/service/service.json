@@ -1,0 +1,250 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://graph.facebook.com/v27.0",
+  "version": "v27.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "graph.facebook.com"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "GET /{ig-user-id}",
+   "searchable": "GET /{ig-user-id} Get an Instagram professional account's fields and edges Returns fields of an Instagram Business or Creator account: biography, followers_count, follows_count, has_profile_pic, id, media_count, name, profile_picture_url, username, website, shopping_product_tag_eligibility. The fields parameter also reaches three lookups by field expansion: business_discovery.username(<username>){<fields>} returns public data and media of another Business or Creator account (needs instagram_manage_insights; age-gated accounts are not returned); mentioned_comment.comment_id(<id>){<fields>} returns a comment in which the account was @mentioned; mentioned_media.media_id(<id>){<fields>} returns a media whose caption @mentions the account (both need instagram_manage_comments; the IDs come from webhook notifications). Permissions: instagram_basic, pages_read_engagement. If the app user's Page role was granted through Business Manager, one of ads_management or ads_read is also needed. ig-user-id fields",
+   "content": "{\"summary\":\"Get an Instagram professional account's fields and edges\",\"description\":\"Returns fields of an Instagram Business or Creator account: biography, followers_count, follows_count, has_profile_pic, id, media_count, name, profile_picture_url, username, website, shopping_product_tag_eligibility. The fields parameter also reaches three lookups by field expansion: business_discovery.username(<username>){<fields>} returns public data and media of another Business or Creator account (needs instagram_manage_insights; age-gated accounts are not returned); mentioned_comment.comment_id(<id>){<fields>} returns a comment in which the account was @mentioned; mentioned_media.media_id(<id>){<fields>} returns a media whose caption @mentions the account (both need instagram_manage_comments; the IDs come from webhook notifications). Permissions: instagram_basic, pages_read_engagement. If the app user's Page role was granted through Business Manager, one of ads_management or ads_read is also needed.\",\"api\":{\"method\":\"GET\",\"path\":\"/{ig-user-id}\",\"path_params\":{\"ig-user-id\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an Instagram professional account's fields and edges"
+  },
+  {
+   "key": "GET /{ig-user-id}/media",
+   "searchable": "GET /{ig-user-id}/media List the media on an Instagram account Returns the IG Media objects of the account, up to the 10K most recently created. Story media is not returned; use /{ig-user-id}/stories. Supports time-based pagination with since and until. IG Media fields include id, caption, media_type, media_product_type, media_url, permalink, thumbnail_url, timestamp, username, like_count, comments_count, alt_text, is_comment_enabled, shortcode, owner, children, comments. media_url is omitted for video with copyrighted or licensed audio and, when reading another user's media, for reels whose owner turned off downloads. Permissions: instagram_basic, and pages_read_engagement or pages_show_list; ads_management or business_management if the Page role was granted through Business Manager. ig-user-id fields since until",
+   "content": "{\"summary\":\"List the media on an Instagram account\",\"description\":\"Returns the IG Media objects of the account, up to the 10K most recently created. Story media is not returned; use /{ig-user-id}/stories. Supports time-based pagination with since and until. IG Media fields include id, caption, media_type, media_product_type, media_url, permalink, thumbnail_url, timestamp, username, like_count, comments_count, alt_text, is_comment_enabled, shortcode, owner, children, comments. media_url is omitted for video with copyrighted or licensed audio and, when reading another user's media, for reels whose owner turned off downloads. Permissions: instagram_basic, and pages_read_engagement or pages_show_list; ads_management or business_management if the Page role was granted through Business Manager.\",\"api\":{\"method\":\"GET\",\"path\":\"/{ig-user-id}/media\",\"path_params\":{\"ig-user-id\":\"string\"},\"query\":{\"fields?\":\"string\",\"since?\":\"string\",\"until?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the media on an Instagram account"
+  },
+  {
+   "key": "POST /{ig-user-id}/media",
+   "searchable": "POST /{ig-user-id}/media Create a media container for an image, video, reel, story or carousel First step of publishing: creates an IG Container and returns its ID; publish it with POST /{ig-user-id}/media_publish. Images and videos are fetched from the public URL you give. Video containers are processed asynchronously: read the container's status_code until it is FINISHED before publishing. For a carousel, create a container per item with is_carousel_item=true, then one with media_type=CAROUSEL and children. Containers expire after 24 hours; an account can create 400 containers per rolling 24 hours. Reels cannot appear in carousels; stories cannot carry stickers. Resumable video upload (upload_type=resumable) sends the bytes to rupload.facebook.com, a different host, and is not written here. Permissions: instagram_basic, instagram_content_publish, pages_read_engagement; ads_management or ads_read if the Page role came through Business Manager; catalog_management and instagram_shopping_tag_products for product tagging. The app user needs the MANAGE or CREATE_CONTENT task on the linked Page. ig-user-id alt_text audio_name caption collaborators children cover_url image_url is_carousel_item location_id media_type product_tags share_to_feed thumb_offset upload_type user_tags video_url trial_params branded_content_sponsor_ids is_paid_partnership is_ai_generated poll_attachment is_poll_duration_extended is_comment_prompt_used",
+   "content": "{\"summary\":\"Create a media container for an image, video, reel, story or carousel\",\"description\":\"First step of publishing: creates an IG Container and returns its ID; publish it with POST /{ig-user-id}/media_publish. Images and videos are fetched from the public URL you give. Video containers are processed asynchronously: read the container's status_code until it is FINISHED before publishing. For a carousel, create a container per item with is_carousel_item=true, then one with media_type=CAROUSEL and children. Containers expire after 24 hours; an account can create 400 containers per rolling 24 hours. Reels cannot appear in carousels; stories cannot carry stickers. Resumable video upload (upload_type=resumable) sends the bytes to rupload.facebook.com, a different host, and is not written here. Permissions: instagram_basic, instagram_content_publish, pages_read_engagement; ads_management or ads_read if the Page role came through Business Manager; catalog_management and instagram_shopping_tag_products for product tagging. The app user needs the MANAGE or CREATE_CONTENT task on the linked Page.\",\"api\":{\"method\":\"POST\",\"path\":\"/{ig-user-id}/media\",\"path_params\":{\"ig-user-id\":\"string\"},\"query\":{\"alt_text?\":\"string\",\"audio_name?\":\"string\",\"caption?\":\"string\",\"collaborators?\":[\"string\"],\"children?\":[\"string\"],\"cover_url?\":\"string\",\"image_url?\":\"string\",\"is_carousel_item?\":\"boolean\",\"location_id?\":\"string\",\"media_type?\":[\"CAROUSEL\",\"REELS\",\"STORIES\"],\"product_tags?\":[{}],\"share_to_feed?\":\"boolean\",\"thumb_offset?\":\"integer\",\"upload_type?\":[\"resumable\"],\"user_tags?\":[{}],\"video_url?\":\"string\",\"trial_params?\":{},\"branded_content_sponsor_ids?\":[\"string\"],\"is_paid_partnership?\":\"boolean\",\"is_ai_generated?\":\"boolean\",\"poll_attachment?\":{},\"is_poll_duration_extended?\":\"boolean\",\"is_comment_prompt_used?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates a media container for an image, video, reel, story or carousel"
+  },
+  {
+   "key": "POST /{ig-user-id}/media_publish",
+   "searchable": "POST /{ig-user-id}/media_publish Publish a media container to an Instagram account Second step of publishing: publishes the IG Container and returns the new IG Media ID. An account can publish 50 posts within a 24 hour moving period (see /{ig-user-id}/content_publishing_limit). Fails if the linked Page requires Page Publishing Authorization or two-factor authentication that has not been completed. Permissions: instagram_basic, instagram_content_publish; ads_management or ads_read if the Page role came through Business Manager. ig-user-id creation_id",
+   "content": "{\"summary\":\"Publish a media container to an Instagram account\",\"description\":\"Second step of publishing: publishes the IG Container and returns the new IG Media ID. An account can publish 50 posts within a 24 hour moving period (see /{ig-user-id}/content_publishing_limit). Fails if the linked Page requires Page Publishing Authorization or two-factor authentication that has not been completed. Permissions: instagram_basic, instagram_content_publish; ads_management or ads_read if the Page role came through Business Manager.\",\"api\":{\"method\":\"POST\",\"path\":\"/{ig-user-id}/media_publish\",\"path_params\":{\"ig-user-id\":\"string\"},\"query\":{\"creation_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "publishes a media container to an Instagram account"
+  },
+  {
+   "key": "GET /{ig-container-id}",
+   "searchable": "GET /{ig-container-id} Get a media container's publishing status Returns fields of an IG Container: id, status, status_code (EXPIRED, ERROR, FINISHED, IN_PROGRESS, PUBLISHED) and copyright_check_status. Permissions: instagram_basic, instagram_content_publish, pages_read_engagement. If the app user's Page role was granted through Business Manager, one of ads_management or ads_read is also needed. ig-container-id fields",
+   "content": "{\"summary\":\"Get a media container's publishing status\",\"description\":\"Returns fields of an IG Container: id, status, status_code (EXPIRED, ERROR, FINISHED, IN_PROGRESS, PUBLISHED) and copyright_check_status. Permissions: instagram_basic, instagram_content_publish, pages_read_engagement. If the app user's Page role was granted through Business Manager, one of ads_management or ads_read is also needed.\",\"api\":{\"method\":\"GET\",\"path\":\"/{ig-container-id}\",\"path_params\":{\"ig-container-id\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a media container's publishing status"
+  },
+  {
+   "key": "GET /{ig-user-id}/content_publishing_limit",
+   "searchable": "GET /{ig-user-id}/content_publishing_limit Get an account's content publishing usage Returns quota_usage, the number of containers the account published since the given time (default: the last 24 hours), and, when asked with fields=config, quota_total (currently 50) and quota_duration (currently 86400 seconds). Permissions: instagram_basic, instagram_content_publish, pages_read_engagement. If the app user's Page role was granted through Business Manager, one of ads_management or ads_read is also needed. ig-user-id fields since",
+   "content": "{\"summary\":\"Get an account's content publishing usage\",\"description\":\"Returns quota_usage, the number of containers the account published since the given time (default: the last 24 hours), and, when asked with fields=config, quota_total (currently 50) and quota_duration (currently 86400 seconds). Permissions: instagram_basic, instagram_content_publish, pages_read_engagement. If the app user's Page role was granted through Business Manager, one of ads_management or ads_read is also needed.\",\"api\":{\"method\":\"GET\",\"path\":\"/{ig-user-id}/content_publishing_limit\",\"path_params\":{\"ig-user-id\":\"string\"},\"query\":{\"fields?\":\"string\",\"since?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an account's content publishing usage"
+  },
+  {
+   "key": "GET /{ig-user-id}/stories",
+   "searchable": "GET /{ig-user-id}/stories List the stories on an Instagram account Returns the story IG Media objects of the account. Stories are available for 24 hours only; live video stories and reshared stories are not returned; one caption per story. media_url is omitted for video with copyrighted or licensed audio and, when reading another user's media, for reels whose owner turned off downloads. Permissions: instagram_basic, pages_read_engagement. If the app user's Page role was granted through Business Manager, one of ads_management or ads_read is also needed. ig-user-id fields",
+   "content": "{\"summary\":\"List the stories on an Instagram account\",\"description\":\"Returns the story IG Media objects of the account. Stories are available for 24 hours only; live video stories and reshared stories are not returned; one caption per story. media_url is omitted for video with copyrighted or licensed audio and, when reading another user's media, for reels whose owner turned off downloads. Permissions: instagram_basic, pages_read_engagement. If the app user's Page role was granted through Business Manager, one of ads_management or ads_read is also needed.\",\"api\":{\"method\":\"GET\",\"path\":\"/{ig-user-id}/stories\",\"path_params\":{\"ig-user-id\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the stories on an Instagram account"
+  },
+  {
+   "key": "GET /{ig-user-id}/tags",
+   "searchable": "GET /{ig-user-id}/tags List the media an Instagram account has been tagged in Returns IG Media objects in which the account was tagged by another Instagram user. Private media is not returned. Cursor-paged: the answer carries paging.cursors.before and after; pass after to get the next page. The answer has no previous/next links: build the next request from the after cursor. The media_type and posted_* filters apply after a page is selected, so a page can be short or empty while more results exist (the filters are rolling out gradually). media_url is omitted for video with copyrighted or licensed audio and, when reading another user's media, for reels whose owner turned off downloads. Permissions: instagram_basic, instagram_manage_comments, pages_read_engagement. If the app user's Page role was granted through Business Manager, one of ads_management or ads_read is also needed. ig-user-id fields media_type posted_after posted_before",
+   "content": "{\"summary\":\"List the media an Instagram account has been tagged in\",\"description\":\"Returns IG Media objects in which the account was tagged by another Instagram user. Private media is not returned. Cursor-paged: the answer carries paging.cursors.before and after; pass after to get the next page. The answer has no previous/next links: build the next request from the after cursor. The media_type and posted_* filters apply after a page is selected, so a page can be short or empty while more results exist (the filters are rolling out gradually). media_url is omitted for video with copyrighted or licensed audio and, when reading another user's media, for reels whose owner turned off downloads. Permissions: instagram_basic, instagram_manage_comments, pages_read_engagement. If the app user's Page role was granted through Business Manager, one of ads_management or ads_read is also needed.\",\"api\":{\"method\":\"GET\",\"path\":\"/{ig-user-id}/tags\",\"path_params\":{\"ig-user-id\":\"string\"},\"query\":{\"fields?\":\"string\",\"media_type?\":\"string\",\"posted_after?\":\"string\",\"posted_before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the media an Instagram account has been tagged in"
+  },
+  {
+   "key": "GET /{ig-user-id}/live_media",
+   "searchable": "GET /{ig-user-id}/live_media List the live videos being broadcast on an Instagram account Returns live video IG Media on the account; only those being broadcast at the time of the request. Supports time-based pagination with since and until. Permissions: instagram_basic, pages_read_engagement. If the app user's Page role was granted through Business Manager, one of ads_management or ads_read is also needed. ig-user-id fields since until",
+   "content": "{\"summary\":\"List the live videos being broadcast on an Instagram account\",\"description\":\"Returns live video IG Media on the account; only those being broadcast at the time of the request. Supports time-based pagination with since and until. Permissions: instagram_basic, pages_read_engagement. If the app user's Page role was granted through Business Manager, one of ads_management or ads_read is also needed.\",\"api\":{\"method\":\"GET\",\"path\":\"/{ig-user-id}/live_media\",\"path_params\":{\"ig-user-id\":\"string\"},\"query\":{\"fields?\":\"string\",\"since?\":\"string\",\"until?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the live videos being broadcast on an Instagram account"
+  },
+  {
+   "key": "POST /{ig-user-id}/mentions",
+   "searchable": "POST /{ig-user-id}/mentions Reply to a comment or caption that @mentions the account Creates an IG Comment on a media whose caption @mentioned the account (media_id and message) or on a comment that @mentioned it (media_id, comment_id and message). The IDs come from the mentions webhook notification. Nothing is sent for media made by private accounts. Permissions: instagram_basic, instagram_manage_comments, pages_read_engagement (and pages_show_list when replying to a comment). ig-user-id media_id comment_id message",
+   "content": "{\"summary\":\"Reply to a comment or caption that @mentions the account\",\"description\":\"Creates an IG Comment on a media whose caption @mentioned the account (media_id and message) or on a comment that @mentioned it (media_id, comment_id and message). The IDs come from the mentions webhook notification. Nothing is sent for media made by private accounts. Permissions: instagram_basic, instagram_manage_comments, pages_read_engagement (and pages_show_list when replying to a comment).\",\"api\":{\"method\":\"POST\",\"path\":\"/{ig-user-id}/mentions\",\"path_params\":{\"ig-user-id\":\"string\"},\"query\":{\"media_id\":\"string\",\"comment_id?\":\"string\",\"message\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates reply to a comment or caption that @mentions the account"
+  },
+  {
+   "key": "GET /{ig-user-id}/recently_searched_hashtags",
+   "searchable": "GET /{ig-user-id}/recently_searched_hashtags List the hashtags an account searched in the last 7 days Returns the IG Hashtags currently counting against the account's limit of 30 unique hashtags per rolling 7 days. A hashtag leaves the list 7 days after the query that first added it. 25 results per page by default; limit can raise it to 30. Permission: instagram_basic. Available with Facebook Login only (host graph.facebook.com). ig-user-id limit",
+   "content": "{\"summary\":\"List the hashtags an account searched in the last 7 days\",\"description\":\"Returns the IG Hashtags currently counting against the account's limit of 30 unique hashtags per rolling 7 days. A hashtag leaves the list 7 days after the query that first added it. 25 results per page by default; limit can raise it to 30. Permission: instagram_basic. Available with Facebook Login only (host graph.facebook.com).\",\"api\":{\"method\":\"GET\",\"path\":\"/{ig-user-id}/recently_searched_hashtags\",\"path_params\":{\"ig-user-id\":\"string\"},\"query\":{\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists the hashtags an account searched in the last 7 days"
+  },
+  {
+   "key": "GET /{ig-user-id}/insights",
+   "searchable": "GET /{ig-user-id}/insights Get insights for an Instagram account Returns interaction or demographic metrics for the account. Metrics: accounts_engaged, comments, engaged_audience_demographics, follows_and_unfollows, follower_demographics, likes, profile_links_taps, reach, replies, reposts, saves, shares, views (all with metric_type=total_value; reach also time_series). Interaction metrics use period=day; the two demographic metrics use period=lifetime with a timeframe and a breakdown of age, city, country or gender. Without since/until the API looks back 24 hours. Data can be delayed up to 48 hours; demographic metrics return the top 45 only; follower metrics need at least 100 followers. Asking a breakdown a metric does not support fails the whole request. Permissions: instagram_basic, instagram_manage_insights, pages_read_engagement. ig-user-id metric period metric_type breakdown timeframe since until",
+   "content": "{\"summary\":\"Get insights for an Instagram account\",\"description\":\"Returns interaction or demographic metrics for the account. Metrics: accounts_engaged, comments, engaged_audience_demographics, follows_and_unfollows, follower_demographics, likes, profile_links_taps, reach, replies, reposts, saves, shares, views (all with metric_type=total_value; reach also time_series). Interaction metrics use period=day; the two demographic metrics use period=lifetime with a timeframe and a breakdown of age, city, country or gender. Without since/until the API looks back 24 hours. Data can be delayed up to 48 hours; demographic metrics return the top 45 only; follower metrics need at least 100 followers. Asking a breakdown a metric does not support fails the whole request. Permissions: instagram_basic, instagram_manage_insights, pages_read_engagement.\",\"api\":{\"method\":\"GET\",\"path\":\"/{ig-user-id}/insights\",\"path_params\":{\"ig-user-id\":\"string\"},\"query\":{\"metric\":\"string\",\"period\":[\"day\",\"lifetime\"],\"metric_type?\":[\"time_series\",\"total_value\"],\"breakdown?\":\"string\",\"timeframe?\":[\"last_14_days\",\"last_30_days\",\"last_90_days\",\"prev_month\",\"this_month\",\"this_week\"],\"since?\":\"string\",\"until?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets insights for an Instagram account"
+  },
+  {
+   "key": "POST /{ig-user-id}/likes",
+   "searchable": "POST /{ig-user-id}/likes Like a media or a comment as the Instagram account Publishes a like on a feed image, reel or carousel, or on a comment or reply. Give media_id or comment_id, not both. No effect if already liked. Stories and private accounts' content cannot be liked. More than 50 requests in 5 seconds locks the account out for 1 hour. Permissions: instagram_basic, instagram_manage_engagement. Available with Facebook Login only (host graph.facebook.com). ig-user-id media_id comment_id",
+   "content": "{\"summary\":\"Like a media or a comment as the Instagram account\",\"description\":\"Publishes a like on a feed image, reel or carousel, or on a comment or reply. Give media_id or comment_id, not both. No effect if already liked. Stories and private accounts' content cannot be liked. More than 50 requests in 5 seconds locks the account out for 1 hour. Permissions: instagram_basic, instagram_manage_engagement. Available with Facebook Login only (host graph.facebook.com).\",\"api\":{\"method\":\"POST\",\"path\":\"/{ig-user-id}/likes\",\"path_params\":{\"ig-user-id\":\"string\"},\"query\":{\"media_id?\":\"string\",\"comment_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "likes a media or a comment as the Instagram account"
+  },
+  {
+   "key": "DELETE /{ig-user-id}/likes",
+   "searchable": "DELETE /{ig-user-id}/likes Remove the account's like from a media or a comment Removes a like from a media or comment. Give media_id or comment_id, not both. No effect if it was not liked. More than 50 requests in 5 seconds locks the account out for 1 hour. Permissions: instagram_basic, instagram_manage_engagement. Available with Facebook Login only (host graph.facebook.com). ig-user-id media_id comment_id",
+   "content": "{\"summary\":\"Remove the account's like from a media or a comment\",\"description\":\"Removes a like from a media or comment. Give media_id or comment_id, not both. No effect if it was not liked. More than 50 requests in 5 seconds locks the account out for 1 hour. Permissions: instagram_basic, instagram_manage_engagement. Available with Facebook Login only (host graph.facebook.com).\",\"api\":{\"method\":\"DELETE\",\"path\":\"/{ig-user-id}/likes\",\"path_params\":{\"ig-user-id\":\"string\"},\"query\":{\"media_id?\":\"string\",\"comment_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes the account's like from a media or a comment"
+  },
+  {
+   "key": "GET /ig_hashtag_search",
+   "searchable": "GET /ig_hashtag_search Get the ID of a hashtag Returns the ID of an IG Hashtag; IDs are static and global. An account can query at most 30 unique hashtags within 7 days. Hashtags deemed sensitive or offensive return a generic error. Subject to platform rate limits. Permission: instagram_basic. Available with Facebook Login only (host graph.facebook.com). user_id q",
+   "content": "{\"summary\":\"Get the ID of a hashtag\",\"description\":\"Returns the ID of an IG Hashtag; IDs are static and global. An account can query at most 30 unique hashtags within 7 days. Hashtags deemed sensitive or offensive return a generic error. Subject to platform rate limits. Permission: instagram_basic. Available with Facebook Login only (host graph.facebook.com).\",\"api\":{\"method\":\"GET\",\"path\":\"/ig_hashtag_search\",\"query\":{\"user_id\":\"string\",\"q\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the ID of a hashtag"
+  },
+  {
+   "key": "GET /{ig-hashtag-id}",
+   "searchable": "GET /{ig-hashtag-id} Get a hashtag's fields Returns id and name of an IG Hashtag. Counts toward the limit of 30 unique hashtags per 7 days. Permission: instagram_basic. Available with Facebook Login only (host graph.facebook.com). ig-hashtag-id fields",
+   "content": "{\"summary\":\"Get a hashtag's fields\",\"description\":\"Returns id and name of an IG Hashtag. Counts toward the limit of 30 unique hashtags per 7 days. Permission: instagram_basic. Available with Facebook Login only (host graph.facebook.com).\",\"api\":{\"method\":\"GET\",\"path\":\"/{ig-hashtag-id}\",\"path_params\":{\"ig-hashtag-id\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a hashtag's fields"
+  },
+  {
+   "key": "GET /{ig-hashtag-id}/recent_media",
+   "searchable": "GET /{ig-hashtag-id}/recent_media List the most recent media tagged with a hashtag Returns public photos and videos published with the hashtag within the last 24 hours; no promoted media; not always in chronological order. At most 50 results per page; only an after cursor is returned. The username field cannot be requested. Fields: caption, children, comments_count, id, like_count, media_type, media_url, permalink, timestamp. Counts toward the limit of 30 unique hashtags per 7 days. Permission: instagram_basic. Available with Facebook Login only (host graph.facebook.com). ig-hashtag-id user_id fields limit",
+   "content": "{\"summary\":\"List the most recent media tagged with a hashtag\",\"description\":\"Returns public photos and videos published with the hashtag within the last 24 hours; no promoted media; not always in chronological order. At most 50 results per page; only an after cursor is returned. The username field cannot be requested. Fields: caption, children, comments_count, id, like_count, media_type, media_url, permalink, timestamp. Counts toward the limit of 30 unique hashtags per 7 days. Permission: instagram_basic. Available with Facebook Login only (host graph.facebook.com).\",\"api\":{\"method\":\"GET\",\"path\":\"/{ig-hashtag-id}/recent_media\",\"path_params\":{\"ig-hashtag-id\":\"string\"},\"query\":{\"user_id\":\"string\",\"fields?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists the most recent media tagged with a hashtag"
+  },
+  {
+   "key": "GET /{ig-hashtag-id}/top_media",
+   "searchable": "GET /{ig-hashtag-id}/top_media List the most popular media tagged with a hashtag Returns the most popular public photos and videos tagged with the hashtag; no promoted media. At most 50 results per page; only an after cursor is returned. The username field cannot be requested. Fields: caption, children, comments_count, id, like_count, media_type, media_url, permalink, timestamp. From February 16, 2027 the edge returns at most 200 results per query, from a newer search algorithm, and includes reels. Counts toward the limit of 30 unique hashtags per 7 days. Permission: instagram_basic. Available with Facebook Login only (host graph.facebook.com). ig-hashtag-id user_id fields limit",
+   "content": "{\"summary\":\"List the most popular media tagged with a hashtag\",\"description\":\"Returns the most popular public photos and videos tagged with the hashtag; no promoted media. At most 50 results per page; only an after cursor is returned. The username field cannot be requested. Fields: caption, children, comments_count, id, like_count, media_type, media_url, permalink, timestamp. From February 16, 2027 the edge returns at most 200 results per query, from a newer search algorithm, and includes reels. Counts toward the limit of 30 unique hashtags per 7 days. Permission: instagram_basic. Available with Facebook Login only (host graph.facebook.com).\",\"api\":{\"method\":\"GET\",\"path\":\"/{ig-hashtag-id}/top_media\",\"path_params\":{\"ig-hashtag-id\":\"string\"},\"query\":{\"user_id\":\"string\",\"fields?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists the most popular media tagged with a hashtag"
+  },
+  {
+   "key": "GET /{ig-media-id}",
+   "searchable": "GET /{ig-media-id} Get a media object's fields and edges Returns fields of an album, photo, video, reel or story owned by a professional account. IG Media fields include id, caption, media_type, media_product_type, media_url, permalink, thumbnail_url, timestamp, username, like_count, comments_count, alt_text, is_comment_enabled, shortcode, owner, children, comments. comments_count and like_count cover the media only; total_like_count, total_comments_count and total_views_count include promoted copies. Live video can be read only while it is broadcast. Some fields (permalink) are not available on album children. media_url is omitted for video with copyrighted or licensed audio and, when reading another user's media, for reels whose owner turned off downloads. Permissions: instagram_basic, pages_read_engagement. If the app user's Page role was granted through Business Manager, one of ads_management or ads_read is also needed. ig-media-id fields",
+   "content": "{\"summary\":\"Get a media object's fields and edges\",\"description\":\"Returns fields of an album, photo, video, reel or story owned by a professional account. IG Media fields include id, caption, media_type, media_product_type, media_url, permalink, thumbnail_url, timestamp, username, like_count, comments_count, alt_text, is_comment_enabled, shortcode, owner, children, comments. comments_count and like_count cover the media only; total_like_count, total_comments_count and total_views_count include promoted copies. Live video can be read only while it is broadcast. Some fields (permalink) are not available on album children. media_url is omitted for video with copyrighted or licensed audio and, when reading another user's media, for reels whose owner turned off downloads. Permissions: instagram_basic, pages_read_engagement. If the app user's Page role was granted through Business Manager, one of ads_management or ads_read is also needed.\",\"api\":{\"method\":\"GET\",\"path\":\"/{ig-media-id}\",\"path_params\":{\"ig-media-id\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a media object's fields and edges"
+  },
+  {
+   "key": "POST /{ig-media-id}",
+   "searchable": "POST /{ig-media-id} Enable or disable comments on a media object Turns comments on or off for an IG Media. Permissions: instagram_basic, instagram_manage_comments, pages_read_engagement. ig-media-id comment_enabled",
+   "content": "{\"summary\":\"Enable or disable comments on a media object\",\"description\":\"Turns comments on or off for an IG Media. Permissions: instagram_basic, instagram_manage_comments, pages_read_engagement.\",\"api\":{\"method\":\"POST\",\"path\":\"/{ig-media-id}\",\"path_params\":{\"ig-media-id\":\"string\"},\"query\":{\"comment_enabled\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "enables or disables comments on a media object"
+  },
+  {
+   "key": "DELETE /{ig-media-id}",
+   "searchable": "DELETE /{ig-media-id} Delete a media object Deletes an IG Media. Permissions: instagram_basic, instagram_manage_contents. The app user must have access to the Page connected to the account that owns the media. Available with Facebook Login only (host graph.facebook.com). ig-media-id",
+   "content": "{\"summary\":\"Delete a media object\",\"description\":\"Deletes an IG Media. Permissions: instagram_basic, instagram_manage_contents. The app user must have access to the Page connected to the account that owns the media. Available with Facebook Login only (host graph.facebook.com).\",\"api\":{\"method\":\"DELETE\",\"path\":\"/{ig-media-id}\",\"path_params\":{\"ig-media-id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a media object"
+  },
+  {
+   "key": "GET /{ig-media-id}/children",
+   "searchable": "GET /{ig-media-id}/children List the media in an album Returns the IG Media objects of an album (carousel). Some fields, such as permalink, cannot be used on album children. Permissions: instagram_basic, pages_read_engagement. ig-media-id fields",
+   "content": "{\"summary\":\"List the media in an album\",\"description\":\"Returns the IG Media objects of an album (carousel). Some fields, such as permalink, cannot be used on album children. Permissions: instagram_basic, pages_read_engagement.\",\"api\":{\"method\":\"GET\",\"path\":\"/{ig-media-id}/children\",\"path_params\":{\"ig-media-id\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the media in an album"
+  },
+  {
+   "key": "GET /{ig-media-id}/collaborators",
+   "searchable": "GET /{ig-media-id}/collaborators List the collaborators on a media object Returns the Instagram users added as collaborators and their invitation status. Up to 5 collaborators; only users who enabled collaborator tagging are returned. Permissions: instagram_basic, pages_read_engagement. Available with Facebook Login only (host graph.facebook.com). ig-media-id",
+   "content": "{\"summary\":\"List the collaborators on a media object\",\"description\":\"Returns the Instagram users added as collaborators and their invitation status. Up to 5 collaborators; only users who enabled collaborator tagging are returned. Permissions: instagram_basic, pages_read_engagement. Available with Facebook Login only (host graph.facebook.com).\",\"api\":{\"method\":\"GET\",\"path\":\"/{ig-media-id}/collaborators\",\"path_params\":{\"ig-media-id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the collaborators on a media object"
+  },
+  {
+   "key": "GET /{ig-media-id}/comments",
+   "searchable": "GET /{ig-media-id}/comments List the comments on a media object Returns top-level IG Comments on the media, newest first, at most 50 per query; replies come only by field expansion of replies. Comments cannot be filtered by timestamp. For a boosted post, comments of the post and of the ad media are both returned. Needs a token of the user who created the media. Permissions: instagram_basic, instagram_manage_comments, pages_read_engagement. ig-media-id fields",
+   "content": "{\"summary\":\"List the comments on a media object\",\"description\":\"Returns top-level IG Comments on the media, newest first, at most 50 per query; replies come only by field expansion of replies. Comments cannot be filtered by timestamp. For a boosted post, comments of the post and of the ad media are both returned. Needs a token of the user who created the media. Permissions: instagram_basic, instagram_manage_comments, pages_read_engagement.\",\"api\":{\"method\":\"GET\",\"path\":\"/{ig-media-id}/comments\",\"path_params\":{\"ig-media-id\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the comments on a media object"
+  },
+  {
+   "key": "POST /{ig-media-id}/comments",
+   "searchable": "POST /{ig-media-id}/comments Create a comment on a media object Creates an IG Comment on the media. Permissions: instagram_basic, instagram_manage_comments, pages_read_engagement. ig-media-id message",
+   "content": "{\"summary\":\"Create a comment on a media object\",\"description\":\"Creates an IG Comment on the media. Permissions: instagram_basic, instagram_manage_comments, pages_read_engagement.\",\"api\":{\"method\":\"POST\",\"path\":\"/{ig-media-id}/comments\",\"path_params\":{\"ig-media-id\":\"string\"},\"query\":{\"message\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a comment on a media object"
+  },
+  {
+   "key": "GET /{ig-media-id}/insights",
+   "searchable": "GET /{ig-media-id}/insights Get insights for a media object Returns interaction metrics for a media. Metrics by surface: FEED: comments, follows, likes, profile_activity, profile_visits, reach, reposts, saved, shares, views; REELS: comments, crossposted_views, facebook_views, ig_reels_avg_watch_time, ig_reels_video_view_total_time, likes, reach, reels_skip_rate, reposts, saved, shares, views; STORY: follows, link_clicks, navigation, profile_activity, profile_visits, reach, replies, reposts, shares, views. Breakdowns: action_type only with profile_activity; story_navigation_action_type only with navigation; any other pairing fails the request. Data can lag up to 48 hours and is kept up to 2 years; not available for media inside an album; story metrics last 24 hours and fail with error 10 under 5 viewers. Permissions: instagram_basic, instagram_manage_insights, pages_read_engagement. ig-media-id metric period breakdown",
+   "content": "{\"summary\":\"Get insights for a media object\",\"description\":\"Returns interaction metrics for a media. Metrics by surface: FEED: comments, follows, likes, profile_activity, profile_visits, reach, reposts, saved, shares, views; REELS: comments, crossposted_views, facebook_views, ig_reels_avg_watch_time, ig_reels_video_view_total_time, likes, reach, reels_skip_rate, reposts, saved, shares, views; STORY: follows, link_clicks, navigation, profile_activity, profile_visits, reach, replies, reposts, shares, views. Breakdowns: action_type only with profile_activity; story_navigation_action_type only with navigation; any other pairing fails the request. Data can lag up to 48 hours and is kept up to 2 years; not available for media inside an album; story metrics last 24 hours and fail with error 10 under 5 viewers. Permissions: instagram_basic, instagram_manage_insights, pages_read_engagement.\",\"api\":{\"method\":\"GET\",\"path\":\"/{ig-media-id}/insights\",\"path_params\":{\"ig-media-id\":\"string\"},\"query\":{\"metric\":\"string\",\"period?\":\"string\",\"breakdown?\":[\"action_type\",\"story_navigation_action_type\"]}}}",
+   "hitl": false,
+   "label": "gets insights for a media object"
+  },
+  {
+   "key": "GET /{ig-comment-id}",
+   "searchable": "GET /{ig-comment-id} Get a comment's fields and edges Returns fields of an IG Comment: from, hidden, id, like_count, media, parent_id, replies, text, timestamp, user, username. Comments found through mentions cannot be read here unless the caller owns them (use mentioned_comment on the IG User); comments on age-gated media and by restricted users are not returned; live video comments only while broadcasting. Permissions: instagram_basic, instagram_manage_comments, pages_read_engagement. ig-comment-id fields",
+   "content": "{\"summary\":\"Get a comment's fields and edges\",\"description\":\"Returns fields of an IG Comment: from, hidden, id, like_count, media, parent_id, replies, text, timestamp, user, username. Comments found through mentions cannot be read here unless the caller owns them (use mentioned_comment on the IG User); comments on age-gated media and by restricted users are not returned; live video comments only while broadcasting. Permissions: instagram_basic, instagram_manage_comments, pages_read_engagement.\",\"api\":{\"method\":\"GET\",\"path\":\"/{ig-comment-id}\",\"path_params\":{\"ig-comment-id\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a comment's fields and edges"
+  },
+  {
+   "key": "POST /{ig-comment-id}",
+   "searchable": "POST /{ig-comment-id} Hide or unhide a comment Hides or shows an IG Comment. Comments by the media owner on their own media are always shown. Needs a token of the user who owns the commented media. Permissions: instagram_basic, instagram_manage_comments, pages_read_engagement. ig-comment-id hide",
+   "content": "{\"summary\":\"Hide or unhide a comment\",\"description\":\"Hides or shows an IG Comment. Comments by the media owner on their own media are always shown. Needs a token of the user who owns the commented media. Permissions: instagram_basic, instagram_manage_comments, pages_read_engagement.\",\"api\":{\"method\":\"POST\",\"path\":\"/{ig-comment-id}\",\"path_params\":{\"ig-comment-id\":\"string\"},\"query\":{\"hide\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "hides or unhides a comment"
+  },
+  {
+   "key": "DELETE /{ig-comment-id}",
+   "searchable": "DELETE /{ig-comment-id} Delete a comment Deletes an IG Comment. Only the owner of the object the comment was made on can delete it, even when someone else wrote it. ig-comment-id",
+   "content": "{\"summary\":\"Delete a comment\",\"description\":\"Deletes an IG Comment. Only the owner of the object the comment was made on can delete it, even when someone else wrote it.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/{ig-comment-id}\",\"path_params\":{\"ig-comment-id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a comment"
+  },
+  {
+   "key": "GET /{ig-comment-id}/replies",
+   "searchable": "GET /{ig-comment-id}/replies List the replies to a comment Returns the IG Comments made on the comment. Replies of a deleted comment cannot be read. Permissions: instagram_basic, pages_show_list, pages_read_engagement. ig-comment-id fields",
+   "content": "{\"summary\":\"List the replies to a comment\",\"description\":\"Returns the IG Comments made on the comment. Replies of a deleted comment cannot be read. Permissions: instagram_basic, pages_show_list, pages_read_engagement.\",\"api\":{\"method\":\"GET\",\"path\":\"/{ig-comment-id}/replies\",\"path_params\":{\"ig-comment-id\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the replies to a comment"
+  },
+  {
+   "key": "POST /{ig-comment-id}/replies",
+   "searchable": "POST /{ig-comment-id}/replies Reply to a comment Creates an IG Comment on a comment. Only top-level comments can be replied to (a reply to a reply is attached to the top-level comment); hidden comments and live video comments cannot. Permissions: instagram_basic, instagram_manage_comments, pages_show_list, pages_read_engagement. ig-comment-id message",
+   "content": "{\"summary\":\"Reply to a comment\",\"description\":\"Creates an IG Comment on a comment. Only top-level comments can be replied to (a reply to a reply is attached to the top-level comment); hidden comments and live video comments cannot. Permissions: instagram_basic, instagram_manage_comments, pages_show_list, pages_read_engagement.\",\"api\":{\"method\":\"POST\",\"path\":\"/{ig-comment-id}/replies\",\"path_params\":{\"ig-comment-id\":\"string\"},\"query\":{\"message\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates reply to a comment"
+  },
+  {
+   "key": "GET /me/accounts",
+   "searchable": "GET /me/accounts List the user's Facebook Pages and their connected Instagram accounts Returns the Facebook Pages the token's user can perform tasks on. Ask fields=id,name,access_token,instagram_business_account to get each Page's ID, name, Page access token and the ID of the Instagram professional account connected to it: the ig-user-id every other call needs. Permissions: instagram_basic, pages_show_list. Available with Facebook Login only (host graph.facebook.com). fields",
+   "content": "{\"summary\":\"List the user's Facebook Pages and their connected Instagram accounts\",\"description\":\"Returns the Facebook Pages the token's user can perform tasks on. Ask fields=id,name,access_token,instagram_business_account to get each Page's ID, name, Page access token and the ID of the Instagram professional account connected to it: the ig-user-id every other call needs. Permissions: instagram_basic, pages_show_list. Available with Facebook Login only (host graph.facebook.com).\",\"api\":{\"method\":\"GET\",\"path\":\"/me/accounts\",\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the user's Facebook Pages and their connected Instagram accounts"
+  },
+  {
+   "key": "GET /{page-id}",
+   "searchable": "GET /{page-id} Get the Instagram account connected to a Facebook Page With fields=instagram_business_account, returns the IG User connected to the Facebook Page; this is how an app finds the IG User ID after Facebook Login. Permissions: instagram_basic, pages_show_list. Available with Facebook Login only (host graph.facebook.com). page-id fields",
+   "content": "{\"summary\":\"Get the Instagram account connected to a Facebook Page\",\"description\":\"With fields=instagram_business_account, returns the IG User connected to the Facebook Page; this is how an app finds the IG User ID after Facebook Login. Permissions: instagram_basic, pages_show_list. Available with Facebook Login only (host graph.facebook.com).\",\"api\":{\"method\":\"GET\",\"path\":\"/{page-id}\",\"path_params\":{\"page-id\":\"string\"},\"query\":{\"fields\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the instagram account connected to a facebook page"
+  }
+ ]
+}

@@ -1,0 +1,677 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://www.courtlistener.com/api/rest/v4",
+  "version": "4.7"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "www.courtlistener.com"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Token"
+ },
+ "documents": [
+  {
+   "key": "GET /search/",
+   "searchable": "GET /search/ Search case law, PACER filings, judges and oral arguments Runs the CourtListener search engine (not the database). Uses the same GET parameters as the website front end: build a query on courtlistener.com and copy its parameters. `type` picks the corpus. Other front-end filter parameters (court, dates, etc.) are accepted as on the website but are not enumerated in the API docs; field-level filtering can always be done with advanced operators inside `q` (e.g. `caseName:foo`, `docketNumber:...`). Field names in results are camelCase. Results are cached for ten minutes; `type=d` and `type=r` counts are approximate (about +/-6% above 2,000 results). Results are not highlighted unless `highlight=on`; without it the first 500 characters of snippet fields are returned. Avoid long queries with many OR clauses. Paginate by following `next` (cursor). OPTIONS is not useful on this endpoint. q type order_by highlight semantic stat_Published stat_Unpublished stat_Errata stat_Separate stat_In-chambers stat_Relating-to stat_Unknown cursor",
+   "content": "{\"summary\":\"Search case law, PACER filings, judges and oral arguments\",\"description\":\"Runs the CourtListener search engine (not the database). Uses the same GET parameters as the website front end: build a query on courtlistener.com and copy its parameters. `type` picks the corpus. Other front-end filter parameters (court, dates, etc.) are accepted as on the website but are not enumerated in the API docs; field-level filtering can always be done with advanced operators inside `q` (e.g. `caseName:foo`, `docketNumber:...`). Field names in results are camelCase. Results are cached for ten minutes; `type=d` and `type=r` counts are approximate (about +/-6% above 2,000 results). Results are not highlighted unless `highlight=on`; without it the first 500 characters of snippet fields are returned. Avoid long queries with many OR clauses. Paginate by following `next` (cursor). OPTIONS is not useful on this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/search/\",\"query\":{\"q?\":\"string\",\"type?\":[\"o\",\"r\",\"rd\",\"d\",\"p\",\"oa\"],\"order_by?\":\"string\",\"highlight?\":[\"on\"],\"semantic?\":\"boolean\",\"stat_Published?\":[\"on\"],\"stat_Unpublished?\":[\"on\"],\"stat_Errata?\":[\"on\"],\"stat_Separate?\":[\"on\"],\"stat_In-chambers?\":[\"on\"],\"stat_Relating-to?\":[\"on\"],\"stat_Unknown?\":[\"on\"],\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches case law, PACER filings, judges and oral arguments"
+  },
+  {
+   "key": "POST /search/",
+   "searchable": "POST /search/ Search case law with a pre-computed embedding Semantic search of case law without sending the query text: you embed the query yourself (Free Law Project recommends its Inception microservice with its fine-tuned model) and POST only the vector. Semantic search is only available for case law. embedding",
+   "content": "{\"summary\":\"Search case law with a pre-computed embedding\",\"description\":\"Semantic search of case law without sending the query text: you embed the query yourself (Free Law Project recommends its Inception microservice with its fine-tuned model) and POST only the vector. Semantic search is only available for case law.\",\"api\":{\"method\":\"POST\",\"path\":\"/search/\",\"body\":{\"embedding\":[\"number\"]}}}",
+   "hitl": false,
+   "label": "searches case law with a pre-computed embedding"
+  },
+  {
+   "key": "GET /dockets/",
+   "searchable": "GET /dockets/ List dockets Dockets hold case metadata (court, docket number, dates, assigned judge) and sit above opinion clusters, PACER docket entries/parties/attorneys and oral argument audio. The response does not nest docket entries, parties or attorneys; query those endpoints filtered by docket. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id date_modified date_created date_filed date_terminated date_last_filing docket_number docket_number_core nature_of_suit pacer_case_id source date_blocked blocked court clusters docket_entries audio_files assigned_to referred_to parties tags order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List dockets\",\"description\":\"Dockets hold case metadata (court, docket number, dates, assigned judge) and sit above opinion clusters, PACER docket entries/parties/attorneys and oral argument audio. The response does not nest docket entries, parties or attorneys; query those endpoints filtered by docket. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/dockets/\",\"query\":{\"id?\":\"string\",\"date_modified?\":\"string\",\"date_created?\":\"string\",\"date_filed?\":\"string\",\"date_terminated?\":\"string\",\"date_last_filing?\":\"string\",\"docket_number?\":\"string\",\"docket_number_core?\":\"string\",\"nature_of_suit?\":\"string\",\"pacer_case_id?\":\"string\",\"source?\":\"string\",\"date_blocked?\":\"string\",\"blocked?\":\"boolean\",\"court?\":\"string\",\"clusters?\":\"string\",\"docket_entries?\":\"string\",\"audio_files?\":\"string\",\"assigned_to?\":\"string\",\"referred_to?\":\"string\",\"parties?\":\"string\",\"tags?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists dockets"
+  },
+  {
+   "key": "GET /dockets/{id}/",
+   "searchable": "GET /dockets/{id}/ Get a docket by ID Dockets hold case metadata (court, docket number, dates, assigned judge) and sit above opinion clusters, PACER docket entries/parties/attorneys and oral argument audio. The response does not nest docket entries, parties or attorneys; query those endpoints filtered by docket. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a docket by ID\",\"description\":\"Dockets hold case metadata (court, docket number, dates, assigned judge) and sit above opinion clusters, PACER docket entries/parties/attorneys and oral argument audio. The response does not nest docket entries, parties or attorneys; query those endpoints filtered by docket. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/dockets/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a docket by ID"
+  },
+  {
+   "key": "GET /clusters/",
+   "searchable": "GET /clusters/ List opinion clusters Opinion clusters group the opinions (majority, dissent, concurrence) issued in one decision and carry case name, citations, judges and precedential status. The cluster ID is the ID used in courtlistener.com/opinion/<id>/ URLs. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. To find clusters by docket number use `docket__docket_number` (add `docket__court`). id date_created date_modified date_filed scdb_id scdb_decision_direction scdb_votes_majority scdb_votes_minority citation_count precedential_status date_blocked blocked docket panel non_participating_judges sub_opinions source citations order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List opinion clusters\",\"description\":\"Opinion clusters group the opinions (majority, dissent, concurrence) issued in one decision and carry case name, citations, judges and precedential status. The cluster ID is the ID used in courtlistener.com/opinion/<id>/ URLs. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. To find clusters by docket number use `docket__docket_number` (add `docket__court`).\",\"api\":{\"method\":\"GET\",\"path\":\"/clusters/\",\"query\":{\"id?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"date_filed?\":\"string\",\"scdb_id?\":\"string\",\"scdb_decision_direction?\":\"string\",\"scdb_votes_majority?\":\"string\",\"scdb_votes_minority?\":\"string\",\"citation_count?\":\"string\",\"precedential_status?\":\"string\",\"date_blocked?\":\"string\",\"blocked?\":\"boolean\",\"docket?\":\"string\",\"panel?\":\"string\",\"non_participating_judges?\":\"string\",\"sub_opinions?\":\"string\",\"source?\":\"string\",\"citations?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists opinion clusters"
+  },
+  {
+   "key": "GET /clusters/{id}/",
+   "searchable": "GET /clusters/{id}/ Get an opinion cluster by ID Opinion clusters group the opinions (majority, dissent, concurrence) issued in one decision and carry case name, citations, judges and precedential status. The cluster ID is the ID used in courtlistener.com/opinion/<id>/ URLs. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get an opinion cluster by ID\",\"description\":\"Opinion clusters group the opinions (majority, dissent, concurrence) issued in one decision and carry case name, citations, judges and precedential status. The cluster ID is the ID used in courtlistener.com/opinion/<id>/ URLs. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/clusters/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an opinion cluster by ID"
+  },
+  {
+   "key": "GET /opinions/",
+   "searchable": "GET /opinions/ List opinions Opinions contain the text of an individual decision and its author/type metadata. Prefer the `html_with_citations` field for text and use field selection to omit unused text fields. Opinion IDs do not reliably match cluster IDs. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. To get opinions of a court use `cluster__docket__court=<court id>`; by docket number use `cluster__docket__docket_number`. id date_modified date_created sha1 extracted_by_ocr per_curiam cluster author joined_by type order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List opinions\",\"description\":\"Opinions contain the text of an individual decision and its author/type metadata. Prefer the `html_with_citations` field for text and use field selection to omit unused text fields. Opinion IDs do not reliably match cluster IDs. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. To get opinions of a court use `cluster__docket__court=<court id>`; by docket number use `cluster__docket__docket_number`.\",\"api\":{\"method\":\"GET\",\"path\":\"/opinions/\",\"query\":{\"id?\":\"string\",\"date_modified?\":\"string\",\"date_created?\":\"string\",\"sha1?\":\"string\",\"extracted_by_ocr?\":\"boolean\",\"per_curiam?\":\"boolean\",\"cluster?\":\"string\",\"author?\":\"string\",\"joined_by?\":\"string\",\"type?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists opinions"
+  },
+  {
+   "key": "GET /opinions/{id}/",
+   "searchable": "GET /opinions/{id}/ Get an opinion by ID Opinions contain the text of an individual decision and its author/type metadata. Prefer the `html_with_citations` field for text and use field selection to omit unused text fields. Opinion IDs do not reliably match cluster IDs. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get an opinion by ID\",\"description\":\"Opinions contain the text of an individual decision and its author/type metadata. Prefer the `html_with_citations` field for text and use field selection to omit unused text fields. Opinion IDs do not reliably match cluster IDs. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/opinions/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an opinion by ID"
+  },
+  {
+   "key": "GET /courts/",
+   "searchable": "GET /courts/ List courts Courts in the CourtListener database (name, abbreviation, jurisdiction, dates). Changes rarely; can be cached. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id date_modified in_use has_opinion_scraper has_oral_argument_scraper position start_date end_date short_name full_name citation_string dockets jurisdiction parent_court order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List courts\",\"description\":\"Courts in the CourtListener database (name, abbreviation, jurisdiction, dates). Changes rarely; can be cached. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/courts/\",\"query\":{\"id?\":\"string\",\"date_modified?\":\"string\",\"in_use?\":\"boolean\",\"has_opinion_scraper?\":\"boolean\",\"has_oral_argument_scraper?\":\"boolean\",\"position?\":\"string\",\"start_date?\":\"string\",\"end_date?\":\"string\",\"short_name?\":\"string\",\"full_name?\":\"string\",\"citation_string?\":\"string\",\"dockets?\":\"string\",\"jurisdiction?\":\"string\",\"parent_court?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists courts"
+  },
+  {
+   "key": "GET /courts/{id}/",
+   "searchable": "GET /courts/{id}/ Get a court by ID Courts in the CourtListener database (name, abbreviation, jurisdiction, dates). Changes rarely; can be cached. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a court by ID\",\"description\":\"Courts in the CourtListener database (name, abbreviation, jurisdiction, dates). Changes rarely; can be cached. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/courts/{id}/\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a court by ID"
+  },
+  {
+   "key": "GET /opinions-cited/",
+   "searchable": "GET /opinions-cited/ List citation links between opinions Citation graph between opinions. Each row links a citing opinion to a cited opinion; `depth` is how many times the cited opinion is referenced. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id citing_opinion cited_opinion order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List citation links between opinions\",\"description\":\"Citation graph between opinions. Each row links a citing opinion to a cited opinion; `depth` is how many times the cited opinion is referenced. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/opinions-cited/\",\"query\":{\"id?\":\"string\",\"citing_opinion?\":\"string\",\"cited_opinion?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists citation links between opinions"
+  },
+  {
+   "key": "GET /opinions-cited/{id}/",
+   "searchable": "GET /opinions-cited/{id}/ Get a citation link by ID Citation graph between opinions. Each row links a citing opinion to a cited opinion; `depth` is how many times the cited opinion is referenced. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a citation link by ID\",\"description\":\"Citation graph between opinions. Each row links a citing opinion to a cited opinion; `depth` is how many times the cited opinion is referenced. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/opinions-cited/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a citation link by ID"
+  },
+  {
+   "key": "GET /audio/",
+   "searchable": "GET /audio/ List oral argument recordings Oral argument recordings with links to dockets and judges. `download_url` is the original court file; `local_path_mp3` is the enhanced MP3 (prefix with https://storage.courtlistener.com/). `duration` is an estimate in seconds. Requires authentication. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id date_modified date_created sha1 blocked date_blocked processing_complete stt_status docket source order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List oral argument recordings\",\"description\":\"Oral argument recordings with links to dockets and judges. `download_url` is the original court file; `local_path_mp3` is the enhanced MP3 (prefix with https://storage.courtlistener.com/). `duration` is an estimate in seconds. Requires authentication. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/audio/\",\"query\":{\"id?\":\"string\",\"date_modified?\":\"string\",\"date_created?\":\"string\",\"sha1?\":\"string\",\"blocked?\":\"boolean\",\"date_blocked?\":\"string\",\"processing_complete?\":\"boolean\",\"stt_status?\":\"string\",\"docket?\":\"string\",\"source?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists oral argument recordings"
+  },
+  {
+   "key": "GET /audio/{id}/",
+   "searchable": "GET /audio/{id}/ Get an oral argument recording by ID Oral argument recordings with links to dockets and judges. `download_url` is the original court file; `local_path_mp3` is the enhanced MP3 (prefix with https://storage.courtlistener.com/). `duration` is an estimate in seconds. Requires authentication. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get an oral argument recording by ID\",\"description\":\"Oral argument recordings with links to dockets and judges. `download_url` is the original court file; `local_path_mp3` is the enhanced MP3 (prefix with https://storage.courtlistener.com/). `duration` is an estimate in seconds. Requires authentication. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/audio/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an oral argument recording by ID"
+  },
+  {
+   "key": "GET /docket-entries/",
+   "searchable": "GET /docket-entries/ List docket entries Docket entries are the rows of a PACER docket; each nests one or more RECAP documents. Filter by `docket` to get the entries of a case. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id entry_number date_created date_modified date_filed pacer_sequence_number docket recap_documents tags order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List docket entries\",\"description\":\"Docket entries are the rows of a PACER docket; each nests one or more RECAP documents. Filter by `docket` to get the entries of a case. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/docket-entries/\",\"query\":{\"id?\":\"string\",\"entry_number?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"date_filed?\":\"string\",\"pacer_sequence_number?\":\"string\",\"docket?\":\"string\",\"recap_documents?\":\"string\",\"tags?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists docket entries"
+  },
+  {
+   "key": "GET /docket-entries/{id}/",
+   "searchable": "GET /docket-entries/{id}/ Get a docket entry by ID Docket entries are the rows of a PACER docket; each nests one or more RECAP documents. Filter by `docket` to get the entries of a case. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a docket entry by ID\",\"description\":\"Docket entries are the rows of a PACER docket; each nests one or more RECAP documents. Filter by `docket` to get the entries of a case. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/docket-entries/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a docket entry by ID"
+  },
+  {
+   "key": "GET /recap-documents/",
+   "searchable": "GET /recap-documents/ List RECAP documents RECAP documents are the individual PACER filings attached to docket entries. `plain_text` holds extracted text (omit it if not needed); `filepath_local` is the file path when `is_available` is true (prefix with https://storage.courtlistener.com/). Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id date_created date_modified date_upload document_type document_number pacer_doc_id is_available sha1 ocr_status is_free_on_pacer docket_entry tags order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List RECAP documents\",\"description\":\"RECAP documents are the individual PACER filings attached to docket entries. `plain_text` holds extracted text (omit it if not needed); `filepath_local` is the file path when `is_available` is true (prefix with https://storage.courtlistener.com/). Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/recap-documents/\",\"query\":{\"id?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"date_upload?\":\"string\",\"document_type?\":\"string\",\"document_number?\":\"string\",\"pacer_doc_id?\":\"string\",\"is_available?\":\"boolean\",\"sha1?\":\"string\",\"ocr_status?\":\"string\",\"is_free_on_pacer?\":\"boolean\",\"docket_entry?\":\"string\",\"tags?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists RECAP documents"
+  },
+  {
+   "key": "GET /recap-documents/{id}/",
+   "searchable": "GET /recap-documents/{id}/ Get a RECAP document by ID RECAP documents are the individual PACER filings attached to docket entries. `plain_text` holds extracted text (omit it if not needed); `filepath_local` is the file path when `is_available` is true (prefix with https://storage.courtlistener.com/). Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a RECAP document by ID\",\"description\":\"RECAP documents are the individual PACER filings attached to docket entries. `plain_text` holds extracted text (omit it if not needed); `filepath_local` is the file path when `is_available` is true (prefix with https://storage.courtlistener.com/). Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/recap-documents/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a RECAP document by ID"
+  },
+  {
+   "key": "GET /parties/",
+   "searchable": "GET /parties/ List parties Parties in federal cases from PACER, with nested attorney information. Filter by `docket` to list the parties of a case. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id date_created date_modified name docket attorney filter_nested_results order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List parties\",\"description\":\"Parties in federal cases from PACER, with nested attorney information. Filter by `docket` to list the parties of a case. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/parties/\",\"query\":{\"id?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"name?\":\"string\",\"docket?\":\"string\",\"attorney?\":\"string\",\"filter_nested_results?\":\"boolean\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists parties"
+  },
+  {
+   "key": "GET /parties/{id}/",
+   "searchable": "GET /parties/{id}/ Get a party by ID Parties in federal cases from PACER, with nested attorney information. Filter by `docket` to list the parties of a case. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a party by ID\",\"description\":\"Parties in federal cases from PACER, with nested attorney information. Filter by `docket` to list the parties of a case. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/parties/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a party by ID"
+  },
+  {
+   "key": "GET /attorneys/",
+   "searchable": "GET /attorneys/ List attorneys Attorneys appearing in federal cases from PACER, with nested `parties_represented`. Filter by `docket` to list the attorneys of a case. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id date_created date_modified name docket parties_represented filter_nested_results order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List attorneys\",\"description\":\"Attorneys appearing in federal cases from PACER, with nested `parties_represented`. Filter by `docket` to list the attorneys of a case. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/attorneys/\",\"query\":{\"id?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"name?\":\"string\",\"docket?\":\"string\",\"parties_represented?\":\"string\",\"filter_nested_results?\":\"boolean\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists attorneys"
+  },
+  {
+   "key": "GET /attorneys/{id}/",
+   "searchable": "GET /attorneys/{id}/ Get an attorney by ID Attorneys appearing in federal cases from PACER, with nested `parties_represented`. Filter by `docket` to list the attorneys of a case. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get an attorney by ID\",\"description\":\"Attorneys appearing in federal cases from PACER, with nested `parties_represented`. Filter by `docket` to list the attorneys of a case. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/attorneys/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an attorney by ID"
+  },
+  {
+   "key": "GET /originating-court-information/",
+   "searchable": "GET /originating-court-information/ List originating court information records Information gathered at an appellate court about a case in the lower court or agency; one-to-one with a docket, generally only for appellate cases from PACER. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List originating court information records\",\"description\":\"Information gathered at an appellate court about a case in the lower court or agency; one-to-one with a docket, generally only for appellate cases from PACER. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/originating-court-information/\",\"query\":{\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists originating court information records"
+  },
+  {
+   "key": "GET /originating-court-information/{id}/",
+   "searchable": "GET /originating-court-information/{id}/ Get an originating court information record by ID Information gathered at an appellate court about a case in the lower court or agency; one-to-one with a docket, generally only for appellate cases from PACER. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get an originating court information record by ID\",\"description\":\"Information gathered at an appellate court about a case in the lower court or agency; one-to-one with a docket, generally only for appellate cases from PACER. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/originating-court-information/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an originating court information record by ID"
+  },
+  {
+   "key": "GET /bankruptcy-information/",
+   "searchable": "GET /bankruptcy-information/ List bankruptcy information records Bankruptcy-specific docket metadata (chapter, trustee, key dates); one-to-one with a docket, only for bankruptcy dockets from PACER. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List bankruptcy information records\",\"description\":\"Bankruptcy-specific docket metadata (chapter, trustee, key dates); one-to-one with a docket, only for bankruptcy dockets from PACER. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/bankruptcy-information/\",\"query\":{\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists bankruptcy information records"
+  },
+  {
+   "key": "GET /bankruptcy-information/{id}/",
+   "searchable": "GET /bankruptcy-information/{id}/ Get a bankruptcy information record by ID Bankruptcy-specific docket metadata (chapter, trustee, key dates); one-to-one with a docket, only for bankruptcy dockets from PACER. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a bankruptcy information record by ID\",\"description\":\"Bankruptcy-specific docket metadata (chapter, trustee, key dates); one-to-one with a docket, only for bankruptcy dockets from PACER. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/bankruptcy-information/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a bankruptcy information record by ID"
+  },
+  {
+   "key": "GET /fjc-integrated-database/",
+   "searchable": "GET /fjc-integrated-database/ List FJC Integrated Database records Records from the Federal Judicial Center Integrated Database. Experimental quality: may be incomplete or out of date. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. dataset_source date_created date_modified circuit district origin date_filed jurisdiction title section subsection arbitration_at_filing arbitration_at_termination class_action plaintiff defendant termination_class_action_status procedural_progress disposition judgment pro_se order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List FJC Integrated Database records\",\"description\":\"Records from the Federal Judicial Center Integrated Database. Experimental quality: may be incomplete or out of date. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/fjc-integrated-database/\",\"query\":{\"dataset_source?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"circuit?\":\"string\",\"district?\":\"string\",\"origin?\":\"string\",\"date_filed?\":\"string\",\"jurisdiction?\":\"string\",\"title?\":\"string\",\"section?\":\"string\",\"subsection?\":\"string\",\"arbitration_at_filing?\":\"string\",\"arbitration_at_termination?\":\"string\",\"class_action?\":\"boolean\",\"plaintiff?\":\"string\",\"defendant?\":\"string\",\"termination_class_action_status?\":\"string\",\"procedural_progress?\":\"string\",\"disposition?\":\"string\",\"judgment?\":\"string\",\"pro_se?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists FJC integrated database records"
+  },
+  {
+   "key": "GET /fjc-integrated-database/{id}/",
+   "searchable": "GET /fjc-integrated-database/{id}/ Get an FJC Integrated Database record by ID Records from the Federal Judicial Center Integrated Database. Experimental quality: may be incomplete or out of date. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get an FJC Integrated Database record by ID\",\"description\":\"Records from the Federal Judicial Center Integrated Database. Experimental quality: may be incomplete or out of date. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/fjc-integrated-database/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an FJC integrated database record by ID"
+  },
+  {
+   "key": "GET /recap-query/",
+   "searchable": "GET /recap-query/ Check which PACER documents are in the RECAP Archive Fast lookup of whether PACER documents with known IDs are available. Provide a court ID and a comma-separated list of pacer_doc_id values; returns one entry per document found, up to 300 items. The fourth digit of a PACER document ID must be normalized to zero. Court IDs match PACER subdomains except azb->arb, cofc->uscfc, neb->nebraskab, nysb-mega->nysb. Only available to select users (contact Free Law Project for access). docket_entry__docket__court pacer_doc_id__in",
+   "content": "{\"summary\":\"Check which PACER documents are in the RECAP Archive\",\"description\":\"Fast lookup of whether PACER documents with known IDs are available. Provide a court ID and a comma-separated list of pacer_doc_id values; returns one entry per document found, up to 300 items. The fourth digit of a PACER document ID must be normalized to zero. Court IDs match PACER subdomains except azb->arb, cofc->uscfc, neb->nebraskab, nysb-mega->nysb. Only available to select users (contact Free Law Project for access).\",\"api\":{\"method\":\"GET\",\"path\":\"/recap-query/\",\"query\":{\"docket_entry__docket__court\":\"string\",\"pacer_doc_id__in\":\"string\"}}}",
+   "hitl": false,
+   "label": "checks which PACER documents are in the RECAP Archive"
+  },
+  {
+   "key": "GET /people/",
+   "searchable": "GET /people/ List people (judges and appointers) People in the judge database: judges and those who appoint them, with biographical data and links to positions, educations, ABA ratings and political affiliations. Records with `is_alias_of` set are nicknames of another person. `race` and `gender` are best guesses, not self-reported. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. Example: `educations__school__name__contains=Rochester`. id date_created date_modified date_dob date_dod name_first name_middle name_last name_suffix is_alias_of fjc_id ftm_eid dob_city dob_state dod_city dod_state gender educations political_affiliations sources aba_ratings positions opinion_clusters_participating_judges opinion_clusters_non_participating_judges opinions_written opinions_joined race order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List people (judges and appointers)\",\"description\":\"People in the judge database: judges and those who appoint them, with biographical data and links to positions, educations, ABA ratings and political affiliations. Records with `is_alias_of` set are nicknames of another person. `race` and `gender` are best guesses, not self-reported. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. Example: `educations__school__name__contains=Rochester`.\",\"api\":{\"method\":\"GET\",\"path\":\"/people/\",\"query\":{\"id?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"date_dob?\":\"string\",\"date_dod?\":\"string\",\"name_first?\":\"string\",\"name_middle?\":\"string\",\"name_last?\":\"string\",\"name_suffix?\":\"string\",\"is_alias_of?\":\"string\",\"fjc_id?\":\"string\",\"ftm_eid?\":\"string\",\"dob_city?\":\"string\",\"dob_state?\":\"string\",\"dod_city?\":\"string\",\"dod_state?\":\"string\",\"gender?\":\"string\",\"educations?\":\"string\",\"political_affiliations?\":\"string\",\"sources?\":\"string\",\"aba_ratings?\":\"string\",\"positions?\":\"string\",\"opinion_clusters_participating_judges?\":\"string\",\"opinion_clusters_non_participating_judges?\":\"string\",\"opinions_written?\":\"string\",\"opinions_joined?\":\"string\",\"race?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists people (judges and appointers)"
+  },
+  {
+   "key": "GET /people/{id}/",
+   "searchable": "GET /people/{id}/ Get a person (judge or appointer) by ID People in the judge database: judges and those who appoint them, with biographical data and links to positions, educations, ABA ratings and political affiliations. Records with `is_alias_of` set are nicknames of another person. `race` and `gender` are best guesses, not self-reported. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a person (judge or appointer) by ID\",\"description\":\"People in the judge database: judges and those who appoint them, with biographical data and links to positions, educations, ABA ratings and political affiliations. Records with `is_alias_of` set are nicknames of another person. `race` and `gender` are best guesses, not self-reported. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/people/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a person (judge or appointer) by ID"
+  },
+  {
+   "key": "GET /positions/",
+   "searchable": "GET /positions/ List positions held by people Positions a person has held (judgeships, presidency, private practice, etc.). Filter with `person=<id>`. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id position_type person appointer predecessor job_title date_created date_modified date_nominated date_elected date_recess_appointment date_referred_to_judicial_committee date_judicial_committee_action date_hearing date_confirmation date_start date_retirement date_termination judicial_committee_action nomination_process voice_vote votes_yes votes_no how_selected termination_reason location_city location_state court retention_events order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List positions held by people\",\"description\":\"Positions a person has held (judgeships, presidency, private practice, etc.). Filter with `person=<id>`. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/positions/\",\"query\":{\"id?\":\"string\",\"position_type?\":\"string\",\"person?\":\"string\",\"appointer?\":\"string\",\"predecessor?\":\"string\",\"job_title?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"date_nominated?\":\"string\",\"date_elected?\":\"string\",\"date_recess_appointment?\":\"string\",\"date_referred_to_judicial_committee?\":\"string\",\"date_judicial_committee_action?\":\"string\",\"date_hearing?\":\"string\",\"date_confirmation?\":\"string\",\"date_start?\":\"string\",\"date_retirement?\":\"string\",\"date_termination?\":\"string\",\"judicial_committee_action?\":\"string\",\"nomination_process?\":\"string\",\"voice_vote?\":\"boolean\",\"votes_yes?\":\"string\",\"votes_no?\":\"string\",\"how_selected?\":\"string\",\"termination_reason?\":\"string\",\"location_city?\":\"string\",\"location_state?\":\"string\",\"court?\":\"string\",\"retention_events?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists positions held by people"
+  },
+  {
+   "key": "GET /positions/{id}/",
+   "searchable": "GET /positions/{id}/ Get a position by ID Positions a person has held (judgeships, presidency, private practice, etc.). Filter with `person=<id>`. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a position by ID\",\"description\":\"Positions a person has held (judgeships, presidency, private practice, etc.). Filter with `person=<id>`. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/positions/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a position by ID"
+  },
+  {
+   "key": "GET /political-affiliations/",
+   "searchable": "GET /political-affiliations/ List political affiliations Political affiliations of people, with source and start/end dates. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id date_created date_modified date_start date_end political_party source person order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List political affiliations\",\"description\":\"Political affiliations of people, with source and start/end dates. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/political-affiliations/\",\"query\":{\"id?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"date_start?\":\"string\",\"date_end?\":\"string\",\"political_party?\":\"string\",\"source?\":\"string\",\"person?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists political affiliations"
+  },
+  {
+   "key": "GET /political-affiliations/{id}/",
+   "searchable": "GET /political-affiliations/{id}/ Get a political affiliation by ID Political affiliations of people, with source and start/end dates. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a political affiliation by ID\",\"description\":\"Political affiliations of people, with source and start/end dates. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/political-affiliations/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a political affiliation by ID"
+  },
+  {
+   "key": "GET /educations/",
+   "searchable": "GET /educations/ List education records Educational history of people: school, degree level and year. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id date_created date_modified degree_year degree_detail degree_level person school order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List education records\",\"description\":\"Educational history of people: school, degree level and year. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/educations/\",\"query\":{\"id?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"degree_year?\":\"string\",\"degree_detail?\":\"string\",\"degree_level?\":\"string\",\"person?\":\"string\",\"school?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists education records"
+  },
+  {
+   "key": "GET /educations/{id}/",
+   "searchable": "GET /educations/{id}/ Get an education record by ID Educational history of people: school, degree level and year. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get an education record by ID\",\"description\":\"Educational history of people: school, degree level and year. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/educations/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an education record by ID"
+  },
+  {
+   "key": "GET /schools/",
+   "searchable": "GET /schools/ List schools Schools referenced by education records (based on Department of Education data). Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id date_created date_modified name ein educations order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List schools\",\"description\":\"Schools referenced by education records (based on Department of Education data). Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/schools/\",\"query\":{\"id?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"name?\":\"string\",\"ein?\":\"string\",\"educations?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists schools"
+  },
+  {
+   "key": "GET /schools/{id}/",
+   "searchable": "GET /schools/{id}/ Get a school by ID Schools referenced by education records (based on Department of Education data). Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a school by ID\",\"description\":\"Schools referenced by education records (based on Department of Education data). Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/schools/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a school by ID"
+  },
+  {
+   "key": "GET /aba-ratings/",
+   "searchable": "GET /aba-ratings/ List ABA ratings American Bar Association ratings given to judges, mostly federal nominees. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id date_created date_modified year_rated rating person order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List ABA ratings\",\"description\":\"American Bar Association ratings given to judges, mostly federal nominees. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/aba-ratings/\",\"query\":{\"id?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"year_rated?\":\"string\",\"rating?\":\"string\",\"person?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists ABA ratings"
+  },
+  {
+   "key": "GET /aba-ratings/{id}/",
+   "searchable": "GET /aba-ratings/{id}/ Get an ABA rating by ID American Bar Association ratings given to judges, mostly federal nominees. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get an ABA rating by ID\",\"description\":\"American Bar Association ratings given to judges, mostly federal nominees. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/aba-ratings/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an ABA rating by ID"
+  },
+  {
+   "key": "GET /retention-events/",
+   "searchable": "GET /retention-events/ List retention events Events that keep a judge in a position, such as retention votes or reappointments. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id position date_created date_modified date_retention retention_type votes_yes votes_no unopposed won order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List retention events\",\"description\":\"Events that keep a judge in a position, such as retention votes or reappointments. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/retention-events/\",\"query\":{\"id?\":\"string\",\"position?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"date_retention?\":\"string\",\"retention_type?\":\"string\",\"votes_yes?\":\"string\",\"votes_no?\":\"string\",\"unopposed?\":\"boolean\",\"won?\":\"boolean\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists retention events"
+  },
+  {
+   "key": "GET /retention-events/{id}/",
+   "searchable": "GET /retention-events/{id}/ Get a retention event by ID Events that keep a judge in a position, such as retention votes or reappointments. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a retention event by ID\",\"description\":\"Events that keep a judge in a position, such as retention votes or reappointments. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/retention-events/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a retention event by ID"
+  },
+  {
+   "key": "GET /sources/",
+   "searchable": "GET /sources/ List sources of judge data Sources that explain how the judge database was built. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id date_modified person order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List sources of judge data\",\"description\":\"Sources that explain how the judge database was built. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/sources/\",\"query\":{\"id?\":\"string\",\"date_modified?\":\"string\",\"person?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists sources of judge data"
+  },
+  {
+   "key": "GET /sources/{id}/",
+   "searchable": "GET /sources/{id}/ Get a source record by ID Sources that explain how the judge database was built. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a source record by ID\",\"description\":\"Sources that explain how the judge database was built. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/sources/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a source record by ID"
+  },
+  {
+   "key": "GET /financial-disclosures/",
+   "searchable": "GET /financial-disclosures/ List financial disclosures Financial disclosure data of federal judges (read-only). The main disclosure document, linking judges (`person`) to the investments, gifts, debts and other rows. Example: `person=1213&fields=gifts`. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id person date_created date_modified addendum_content_raw has_been_extracted agreements debts gifts investments non_investment_incomes positions reimbursements spouse_incomes order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List financial disclosures\",\"description\":\"Financial disclosure data of federal judges (read-only). The main disclosure document, linking judges (`person`) to the investments, gifts, debts and other rows. Example: `person=1213&fields=gifts`. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/financial-disclosures/\",\"query\":{\"id?\":\"string\",\"person?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"addendum_content_raw?\":\"string\",\"has_been_extracted?\":\"boolean\",\"agreements?\":\"string\",\"debts?\":\"string\",\"gifts?\":\"string\",\"investments?\":\"string\",\"non_investment_incomes?\":\"string\",\"positions?\":\"string\",\"reimbursements?\":\"string\",\"spouse_incomes?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists financial disclosures"
+  },
+  {
+   "key": "GET /financial-disclosures/{id}/",
+   "searchable": "GET /financial-disclosures/{id}/ Get a financial disclosure by ID Financial disclosure data of federal judges (read-only). The main disclosure document, linking judges (`person`) to the investments, gifts, debts and other rows. Example: `person=1213&fields=gifts`. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a financial disclosure by ID\",\"description\":\"Financial disclosure data of federal judges (read-only). The main disclosure document, linking judges (`person`) to the investments, gifts, debts and other rows. Example: `person=1213&fields=gifts`. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/financial-disclosures/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a financial disclosure by ID"
+  },
+  {
+   "key": "GET /investments/",
+   "searchable": "GET /investments/ List disclosed investments Financial disclosure data of federal judges (read-only). Source and type of investment income. Value fields use form value codes (e.g. J = $1-15,000, P4 = above $50,000,000); codes are listed in the OPTIONS response. `has_inferred_values` marks rows inferred from the form layout. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id date_created date_modified redacted description gross_value_code income_during_reporting_period_code transaction_during_reporting_period transaction_value_code financial_disclosure order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List disclosed investments\",\"description\":\"Financial disclosure data of federal judges (read-only). Source and type of investment income. Value fields use form value codes (e.g. J = $1-15,000, P4 = above $50,000,000); codes are listed in the OPTIONS response. `has_inferred_values` marks rows inferred from the form layout. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/investments/\",\"query\":{\"id?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"redacted?\":\"boolean\",\"description?\":\"string\",\"gross_value_code?\":\"string\",\"income_during_reporting_period_code?\":\"string\",\"transaction_during_reporting_period?\":\"string\",\"transaction_value_code?\":\"string\",\"financial_disclosure?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists disclosed investments"
+  },
+  {
+   "key": "GET /investments/{id}/",
+   "searchable": "GET /investments/{id}/ Get an investment by ID Financial disclosure data of federal judges (read-only). Source and type of investment income. Value fields use form value codes (e.g. J = $1-15,000, P4 = above $50,000,000); codes are listed in the OPTIONS response. `has_inferred_values` marks rows inferred from the form layout. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get an investment by ID\",\"description\":\"Financial disclosure data of federal judges (read-only). Source and type of investment income. Value fields use form value codes (e.g. J = $1-15,000, P4 = above $50,000,000); codes are listed in the OPTIONS response. `has_inferred_values` marks rows inferred from the form layout. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/investments/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an investment by ID"
+  },
+  {
+   "key": "GET /disclosure-positions/",
+   "searchable": "GET /disclosure-positions/ List disclosed positions Financial disclosure data of federal judges (read-only). Positions held as officer, director, trustee, partner, employee or consultant of an organisation. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id date_created date_modified redacted position organization_name financial_disclosure order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List disclosed positions\",\"description\":\"Financial disclosure data of federal judges (read-only). Positions held as officer, director, trustee, partner, employee or consultant of an organisation. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/disclosure-positions/\",\"query\":{\"id?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"redacted?\":\"boolean\",\"position?\":\"string\",\"organization_name?\":\"string\",\"financial_disclosure?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists disclosed positions"
+  },
+  {
+   "key": "GET /disclosure-positions/{id}/",
+   "searchable": "GET /disclosure-positions/{id}/ Get a disclosed position by ID Financial disclosure data of federal judges (read-only). Positions held as officer, director, trustee, partner, employee or consultant of an organisation. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a disclosed position by ID\",\"description\":\"Financial disclosure data of federal judges (read-only). Positions held as officer, director, trustee, partner, employee or consultant of an organisation. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/disclosure-positions/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a disclosed position by ID"
+  },
+  {
+   "key": "GET /agreements/",
+   "searchable": "GET /agreements/ List disclosed agreements Financial disclosure data of federal judges (read-only). Agreements or arrangements of the filer during the reporting period. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id date_created date_modified redacted parties_and_terms date_raw financial_disclosure order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List disclosed agreements\",\"description\":\"Financial disclosure data of federal judges (read-only). Agreements or arrangements of the filer during the reporting period. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/agreements/\",\"query\":{\"id?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"redacted?\":\"boolean\",\"parties_and_terms?\":\"string\",\"date_raw?\":\"string\",\"financial_disclosure?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists disclosed agreements"
+  },
+  {
+   "key": "GET /agreements/{id}/",
+   "searchable": "GET /agreements/{id}/ Get a disclosed agreement by ID Financial disclosure data of federal judges (read-only). Agreements or arrangements of the filer during the reporting period. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a disclosed agreement by ID\",\"description\":\"Financial disclosure data of federal judges (read-only). Agreements or arrangements of the filer during the reporting period. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/agreements/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a disclosed agreement by ID"
+  },
+  {
+   "key": "GET /non-investment-incomes/",
+   "searchable": "GET /non-investment-incomes/ List disclosed non-investment income Financial disclosure data of federal judges (read-only). Earned or other non-investment income of $200 or more from one source. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id date_created date_modified redacted date_raw source_type income_amount financial_disclosure order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List disclosed non-investment income\",\"description\":\"Financial disclosure data of federal judges (read-only). Earned or other non-investment income of $200 or more from one source. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/non-investment-incomes/\",\"query\":{\"id?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"redacted?\":\"boolean\",\"date_raw?\":\"string\",\"source_type?\":\"string\",\"income_amount?\":\"string\",\"financial_disclosure?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists disclosed non-investment income"
+  },
+  {
+   "key": "GET /non-investment-incomes/{id}/",
+   "searchable": "GET /non-investment-incomes/{id}/ Get a non-investment income row by ID Financial disclosure data of federal judges (read-only). Earned or other non-investment income of $200 or more from one source. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a non-investment income row by ID\",\"description\":\"Financial disclosure data of federal judges (read-only). Earned or other non-investment income of $200 or more from one source. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/non-investment-incomes/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a non-investment income row by ID"
+  },
+  {
+   "key": "GET /spouse-incomes/",
+   "searchable": "GET /spouse-incomes/ List disclosed spouse income Financial disclosure data of federal judges (read-only). Source and type of the filer's spouse's non-investment income. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id date_created date_modified redacted date_raw source_type financial_disclosure order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List disclosed spouse income\",\"description\":\"Financial disclosure data of federal judges (read-only). Source and type of the filer's spouse's non-investment income. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/spouse-incomes/\",\"query\":{\"id?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"redacted?\":\"boolean\",\"date_raw?\":\"string\",\"source_type?\":\"string\",\"financial_disclosure?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists disclosed spouse income"
+  },
+  {
+   "key": "GET /spouse-incomes/{id}/",
+   "searchable": "GET /spouse-incomes/{id}/ Get a spouse income row by ID Financial disclosure data of federal judges (read-only). Source and type of the filer's spouse's non-investment income. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a spouse income row by ID\",\"description\":\"Financial disclosure data of federal judges (read-only). Source and type of the filer's spouse's non-investment income. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/spouse-incomes/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a spouse income row by ID"
+  },
+  {
+   "key": "GET /reimbursements/",
+   "searchable": "GET /reimbursements/ List disclosed reimbursements Financial disclosure data of federal judges (read-only). Travel-related reimbursements over $415 from one source. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id date_created date_modified redacted date_raw location source purpose items_paid_or_provided financial_disclosure order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List disclosed reimbursements\",\"description\":\"Financial disclosure data of federal judges (read-only). Travel-related reimbursements over $415 from one source. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/reimbursements/\",\"query\":{\"id?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"redacted?\":\"boolean\",\"date_raw?\":\"string\",\"location?\":\"string\",\"source?\":\"string\",\"purpose?\":\"string\",\"items_paid_or_provided?\":\"string\",\"financial_disclosure?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists disclosed reimbursements"
+  },
+  {
+   "key": "GET /reimbursements/{id}/",
+   "searchable": "GET /reimbursements/{id}/ Get a reimbursement by ID Financial disclosure data of federal judges (read-only). Travel-related reimbursements over $415 from one source. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a reimbursement by ID\",\"description\":\"Financial disclosure data of federal judges (read-only). Travel-related reimbursements over $415 from one source. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/reimbursements/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a reimbursement by ID"
+  },
+  {
+   "key": "GET /gifts/",
+   "searchable": "GET /gifts/ List disclosed gifts Financial disclosure data of federal judges (read-only). Gifts over $415 in value from one source, with source, description and value. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id date_created date_modified source description value redacted financial_disclosure order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List disclosed gifts\",\"description\":\"Financial disclosure data of federal judges (read-only). Gifts over $415 in value from one source, with source, description and value. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/gifts/\",\"query\":{\"id?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"source?\":\"string\",\"description?\":\"string\",\"value?\":\"string\",\"redacted?\":\"boolean\",\"financial_disclosure?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists disclosed gifts"
+  },
+  {
+   "key": "GET /gifts/{id}/",
+   "searchable": "GET /gifts/{id}/ Get a gift by ID Financial disclosure data of federal judges (read-only). Gifts over $415 in value from one source, with source, description and value. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a gift by ID\",\"description\":\"Financial disclosure data of federal judges (read-only). Gifts over $415 in value from one source, with source, description and value. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/gifts/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a gift by ID"
+  },
+  {
+   "key": "GET /debts/",
+   "searchable": "GET /debts/ List disclosed debts Financial disclosure data of federal judges (read-only). Liabilities owed during the reporting period; `value_code` uses form value codes. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id date_created date_modified redacted creditor_name description value_code financial_disclosure order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List disclosed debts\",\"description\":\"Financial disclosure data of federal judges (read-only). Liabilities owed during the reporting period; `value_code` uses form value codes. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/debts/\",\"query\":{\"id?\":\"string\",\"date_created?\":\"string\",\"date_modified?\":\"string\",\"redacted?\":\"boolean\",\"creditor_name?\":\"string\",\"description?\":\"string\",\"value_code?\":\"string\",\"financial_disclosure?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists disclosed debts"
+  },
+  {
+   "key": "GET /debts/{id}/",
+   "searchable": "GET /debts/{id}/ Get a debt by ID Financial disclosure data of federal judges (read-only). Liabilities owed during the reporting period; `value_code` uses form value codes. Returns a single object. Use `fields` / `omit` to trim large fields. id fields omit",
+   "content": "{\"summary\":\"Get a debt by ID\",\"description\":\"Financial disclosure data of federal judges (read-only). Liabilities owed during the reporting period; `value_code` uses form value codes. Returns a single object. Use `fields` / `omit` to trim large fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/debts/{id}/\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a debt by ID"
+  },
+  {
+   "key": "POST /citation-lookup/",
+   "searchable": "POST /citation-lookup/ Look up and verify legal citations Parses citations out of a block of text (or takes one volume/reporter/page triad) and looks each up in CourtListener; useful to detect hallucinated citations. Send either `text`, or `volume` + `reporter` + `page`. Returns an array, one item per citation, with `citation`, `normalized_citations`, `start_index`, `end_index`, `status` (200 found, 404 not found, 400 invalid reporter, 300 multiple matches, 429 too many citations in this request), `error_message` and matching `clusters`. Text is limited to 64,000 characters. Only a limited number of citations are looked up per request (later ones get status 429; resend starting at the next start_index); throttled by number of citations (default 60 per minute, a 429 response carries a `wait_until` time) and also counts against the general API limit. Does not look up statutes, law journals, id. or supra citations, or citations without volume or page. No filtering, pagination, ordering or field selection. Submitted data is not kept. text volume reporter page",
+   "content": "{\"summary\":\"Look up and verify legal citations\",\"description\":\"Parses citations out of a block of text (or takes one volume/reporter/page triad) and looks each up in CourtListener; useful to detect hallucinated citations. Send either `text`, or `volume` + `reporter` + `page`. Returns an array, one item per citation, with `citation`, `normalized_citations`, `start_index`, `end_index`, `status` (200 found, 404 not found, 400 invalid reporter, 300 multiple matches, 429 too many citations in this request), `error_message` and matching `clusters`. Text is limited to 64,000 characters. Only a limited number of citations are looked up per request (later ones get status 429; resend starting at the next start_index); throttled by number of citations (default 60 per minute, a 429 response carries a `wait_until` time) and also counts against the general API limit. Does not look up statutes, law journals, id. or supra citations, or citations without volume or page. No filtering, pagination, ordering or field selection. Submitted data is not kept.\",\"api\":{\"method\":\"POST\",\"path\":\"/citation-lookup/\",\"body\":{\"text?\":\"string\",\"volume?\":\"string\",\"reporter?\":\"string\",\"page?\":\"string\"}}}",
+   "hitl": true,
+   "label": "looks up and verify legal citations"
+  },
+  {
+   "key": "GET /alerts/",
+   "searchable": "GET /alerts/ List search alerts Lists your search alerts. Deep pagination only supports ordering by date_created. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id name query rate order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List search alerts\",\"description\":\"Lists your search alerts. Deep pagination only supports ordering by date_created. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/alerts/\",\"query\":{\"id?\":\"string\",\"name?\":\"string\",\"query?\":\"string\",\"rate?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists search alerts"
+  },
+  {
+   "key": "POST /alerts/",
+   "searchable": "POST /alerts/ Create a search alert Creates an alert that emails you or fires a webhook when new items match a search query. The number of alerts is limited by membership level (403 with a `detail` message when exceeded). On creation the query is estimated over the last 100 days and returned as `estimated_hits`; queries averaging more than 30 hits per day, or invalid queries, are rejected with 400. name query rate alert_type",
+   "content": "{\"summary\":\"Create a search alert\",\"description\":\"Creates an alert that emails you or fires a webhook when new items match a search query. The number of alerts is limited by membership level (403 with a `detail` message when exceeded). On creation the query is estimated over the last 100 days and returned as `estimated_hits`; queries averaging more than 30 hits per day, or invalid queries, are rejected with 400.\",\"api\":{\"method\":\"POST\",\"path\":\"/alerts/\",\"body\":{\"name\":\"string\",\"query\":\"string\",\"rate\":[\"rt\",\"dly\",\"wly\",\"mly\"],\"alert_type?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a search alert"
+  },
+  {
+   "key": "GET /alerts/{id}/",
+   "searchable": "GET /alerts/{id}/ Get a search alert by ID Returns one of your search alerts. id",
+   "content": "{\"summary\":\"Get a search alert by ID\",\"description\":\"Returns one of your search alerts.\",\"api\":{\"method\":\"GET\",\"path\":\"/alerts/{id}/\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets a search alert by ID"
+  },
+  {
+   "key": "DELETE /alerts/{id}/",
+   "searchable": "DELETE /alerts/{id}/ Delete a search alert Deletes a search alert. id",
+   "content": "{\"summary\":\"Delete a search alert\",\"description\":\"Deletes a search alert.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/alerts/{id}/\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes a search alert"
+  },
+  {
+   "key": "PATCH /alerts/{id}/",
+   "searchable": "PATCH /alerts/{id}/ Update a search alert Changes fields of a search alert. `estimated_hits` is re-computed and returned only when `query` changes; over-broad or invalid queries are rejected with 400. id name query rate alert_type",
+   "content": "{\"summary\":\"Update a search alert\",\"description\":\"Changes fields of a search alert. `estimated_hits` is re-computed and returned only when `query` changes; over-broad or invalid queries are rejected with 400.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/alerts/{id}/\",\"path_params\":{\"id\":\"integer\"},\"body\":{\"name?\":\"string\",\"query?\":\"string\",\"rate?\":[\"rt\",\"dly\",\"wly\",\"mly\"],\"alert_type?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a search alert"
+  },
+  {
+   "key": "GET /docket-alerts/",
+   "searchable": "GET /docket-alerts/ List docket alerts Lists your docket alerts (subscriptions to updates on a case). Deep pagination only supports ordering by date_created. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id alert_type docket order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List docket alerts\",\"description\":\"Lists your docket alerts (subscriptions to updates on a case). Deep pagination only supports ordering by date_created. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/docket-alerts/\",\"query\":{\"id?\":\"string\",\"alert_type?\":\"string\",\"docket?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists docket alerts"
+  },
+  {
+   "key": "POST /docket-alerts/",
+   "searchable": "POST /docket-alerts/ Create a docket alert Subscribes you to a docket: you are notified by email or webhook as soon as new information about the case arrives. docket alert_type",
+   "content": "{\"summary\":\"Create a docket alert\",\"description\":\"Subscribes you to a docket: you are notified by email or webhook as soon as new information about the case arrives.\",\"api\":{\"method\":\"POST\",\"path\":\"/docket-alerts/\",\"body\":{\"docket\":\"integer\",\"alert_type?\":[0,1]}}}",
+   "hitl": true,
+   "label": "creates a docket alert"
+  },
+  {
+   "key": "GET /docket-alerts/{id}/",
+   "searchable": "GET /docket-alerts/{id}/ Get a docket alert by ID Returns one of your docket alerts. id",
+   "content": "{\"summary\":\"Get a docket alert by ID\",\"description\":\"Returns one of your docket alerts.\",\"api\":{\"method\":\"GET\",\"path\":\"/docket-alerts/{id}/\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets a docket alert by ID"
+  },
+  {
+   "key": "DELETE /docket-alerts/{id}/",
+   "searchable": "DELETE /docket-alerts/{id}/ Delete a docket alert Unsubscribes from a docket by deleting the alert. id",
+   "content": "{\"summary\":\"Delete a docket alert\",\"description\":\"Unsubscribes from a docket by deleting the alert.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/docket-alerts/{id}/\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes a docket alert"
+  },
+  {
+   "key": "PATCH /docket-alerts/{id}/",
+   "searchable": "PATCH /docket-alerts/{id}/ Update a docket alert Changes a docket alert, e.g. `alert_type=0` to turn a subscription into an unsubscription (for @recap.email auto-subscribe users). id docket alert_type",
+   "content": "{\"summary\":\"Update a docket alert\",\"description\":\"Changes a docket alert, e.g. `alert_type=0` to turn a subscription into an unsubscription (for @recap.email auto-subscribe users).\",\"api\":{\"method\":\"PATCH\",\"path\":\"/docket-alerts/{id}/\",\"path_params\":{\"id\":\"integer\"},\"body\":{\"docket?\":\"integer\",\"alert_type?\":[0,1]}}}",
+   "hitl": true,
+   "label": "updates a docket alert"
+  },
+  {
+   "key": "GET /tags/",
+   "searchable": "GET /tags/ List tags Lists tags (collections of dockets) that you created or that are public. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id user name published order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List tags\",\"description\":\"Lists tags (collections of dockets) that you created or that are public. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/tags/\",\"query\":{\"id?\":\"string\",\"user?\":\"string\",\"name?\":\"string\",\"published?\":\"boolean\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists tags"
+  },
+  {
+   "key": "POST /tags/",
+   "searchable": "POST /tags/ Create a tag Creates a tag for organising dockets. Associate dockets with it through the docket-tags endpoint. name title description published",
+   "content": "{\"summary\":\"Create a tag\",\"description\":\"Creates a tag for organising dockets. Associate dockets with it through the docket-tags endpoint.\",\"api\":{\"method\":\"POST\",\"path\":\"/tags/\",\"body\":{\"name\":\"string\",\"title?\":\"string\",\"description?\":\"string\",\"published?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates a tag"
+  },
+  {
+   "key": "GET /tags/{id}/",
+   "searchable": "GET /tags/{id}/ Get a tag by ID Returns one tag, including its read-only `view_count`. id",
+   "content": "{\"summary\":\"Get a tag by ID\",\"description\":\"Returns one tag, including its read-only `view_count`.\",\"api\":{\"method\":\"GET\",\"path\":\"/tags/{id}/\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets a tag by ID"
+  },
+  {
+   "key": "DELETE /tags/{id}/",
+   "searchable": "DELETE /tags/{id}/ Delete a tag Deletes a tag. id",
+   "content": "{\"summary\":\"Delete a tag\",\"description\":\"Deletes a tag.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/tags/{id}/\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes a tag"
+  },
+  {
+   "key": "PATCH /tags/{id}/",
+   "searchable": "PATCH /tags/{id}/ Update a tag Changes fields of a tag, e.g. `published=true` to make it public. id name title description published",
+   "content": "{\"summary\":\"Update a tag\",\"description\":\"Changes fields of a tag, e.g. `published=true` to make it public.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/tags/{id}/\",\"path_params\":{\"id\":\"integer\"},\"body\":{\"name?\":\"string\",\"title?\":\"string\",\"description?\":\"string\",\"published?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates a tag"
+  },
+  {
+   "key": "GET /docket-tags/",
+   "searchable": "GET /docket-tags/ List docket-tag links Lists the links between your tags and dockets. Filter with `tag=<tag id>` to see all dockets tagged with a tag. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. id docket tag order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List docket-tag links\",\"description\":\"Lists the links between your tags and dockets. Filter with `tag=<tag id>` to see all dockets tagged with a tag. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/docket-tags/\",\"query\":{\"id?\":\"string\",\"docket?\":\"string\",\"tag?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists docket-tag links"
+  },
+  {
+   "key": "POST /docket-tags/",
+   "searchable": "POST /docket-tags/ Tag a docket Adds a docket to one of your tags. tag docket",
+   "content": "{\"summary\":\"Tag a docket\",\"description\":\"Adds a docket to one of your tags.\",\"api\":{\"method\":\"POST\",\"path\":\"/docket-tags/\",\"body\":{\"tag\":\"integer\",\"docket\":\"integer\"}}}",
+   "hitl": true,
+   "label": "tags a docket"
+  },
+  {
+   "key": "DELETE /docket-tags/{id}/",
+   "searchable": "DELETE /docket-tags/{id}/ Untag a docket Removes a docket from a tag by deleting the docket-tag link. id",
+   "content": "{\"summary\":\"Untag a docket\",\"description\":\"Removes a docket from a tag by deleting the docket-tag link.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/docket-tags/{id}/\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "untags a docket"
+  },
+  {
+   "key": "GET /prayers/",
+   "searchable": "GET /prayers/ List your open document requests (prayers) Lists your Pray and Pay prayers that are still waiting (status 1). Granted prayers (status 2) no longer appear. recap_document date_created_after date_created_before order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List your open document requests (prayers)\",\"description\":\"Lists your Pray and Pay prayers that are still waiting (status 1). Granted prayers (status 2) no longer appear.\",\"api\":{\"method\":\"GET\",\"path\":\"/prayers/\",\"query\":{\"recap_document?\":\"integer\",\"date_created_after?\":\"string\",\"date_created_before?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists your open document requests (prayers)"
+  },
+  {
+   "key": "POST /prayers/",
+   "searchable": "POST /prayers/ Request a PACER document (create a prayer) Creates a Pray and Pay prayer for a PACER document that is not yet in the RECAP Archive; you are notified by email or webhook when someone buys it. New prayers have status 1 (waiting). Daily quota applies (higher for members). Prayers cannot be modified, only deleted. recap_document",
+   "content": "{\"summary\":\"Request a PACER document (create a prayer)\",\"description\":\"Creates a Pray and Pay prayer for a PACER document that is not yet in the RECAP Archive; you are notified by email or webhook when someone buys it. New prayers have status 1 (waiting). Daily quota applies (higher for members). Prayers cannot be modified, only deleted.\",\"api\":{\"method\":\"POST\",\"path\":\"/prayers/\",\"body\":{\"recap_document\":\"integer\"}}}",
+   "hitl": true,
+   "label": "requests a PACER document (create a prayer)"
+  },
+  {
+   "key": "DELETE /prayers/{id}/",
+   "searchable": "DELETE /prayers/{id}/ Delete a prayer Deletes a prayer before it is granted. Granted prayers cannot be deleted. id",
+   "content": "{\"summary\":\"Delete a prayer\",\"description\":\"Deletes a prayer before it is granted. Granted prayers cannot be deleted.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/prayers/{id}/\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes a prayer"
+  },
+  {
+   "key": "GET /recap-fetch/",
+   "searchable": "GET /recap-fetch/ List PACER fetch requests Lists your RECAP Fetch requests so you can poll their status: 1 awaiting processing, 2 processed successfully, 3 error, 4 in progress, 5 failed but will be retried, 6 failed validity tests, 7 insufficient metadata. Deep pagination also supports ordering by date_completed. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint. status request_type court docket pacer_case_id docket_number recap_document order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List PACER fetch requests\",\"description\":\"Lists your RECAP Fetch requests so you can poll their status: 1 awaiting processing, 2 processed successfully, 3 error, 4 in progress, 5 failed but will be retried, 6 failed validity tests, 7 insufficient metadata. Deep pagination also supports ordering by date_completed. Supports filtering, ordering (`order_by`), counting (`count=on`), field selection (`fields` / `omit`) and pagination; any filter can be negated by adding `!` before the `=` (e.g. `court__jurisdiction!=F`). Results come in a `{count, next, previous, results}` envelope; follow `next` to paginate. Field definitions are returned by an HTTP OPTIONS request to this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/recap-fetch/\",\"query\":{\"status?\":\"string\",\"request_type?\":\"string\",\"court?\":\"string\",\"docket?\":\"string\",\"pacer_case_id?\":\"string\",\"docket_number?\":\"string\",\"recap_document?\":\"string\",\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists PACER fetch requests"
+  },
+  {
+   "key": "POST /recap-fetch/",
+   "searchable": "POST /recap-fetch/ Buy a docket, PDF or attachment page from PACER Asynchronously purchases PACER content with YOUR PACER credentials and adds it to CourtListener (you pay the PACER bill). Responds at once with a request ID; poll the request or use the Fetch webhook. Limit: 30 requests per minute (separate from the general limit). Needs the PACER username and password in the body in addition to the CourtListener token; they are used once to log in and not stored. PACER accounts with MFA are not supported. Never request sealed items. request_type 1 = docket (identify it by `docket`, or `docket_number` + `court`, or `pacer_case_id` + `court`), 2 = PDF (give `recap_document`), 3 = attachment page (give `recap_document`). Further docket options exist (see OPTIONS on this endpoint). PUT, PATCH and DELETE are not supported. request_type pacer_username pacer_password client_code recap_document docket docket_number pacer_case_id court show_parties_and_counsel de_date_end",
+   "content": "{\"summary\":\"Buy a docket, PDF or attachment page from PACER\",\"description\":\"Asynchronously purchases PACER content with YOUR PACER credentials and adds it to CourtListener (you pay the PACER bill). Responds at once with a request ID; poll the request or use the Fetch webhook. Limit: 30 requests per minute (separate from the general limit). Needs the PACER username and password in the body in addition to the CourtListener token; they are used once to log in and not stored. PACER accounts with MFA are not supported. Never request sealed items. request_type 1 = docket (identify it by `docket`, or `docket_number` + `court`, or `pacer_case_id` + `court`), 2 = PDF (give `recap_document`), 3 = attachment page (give `recap_document`). Further docket options exist (see OPTIONS on this endpoint). PUT, PATCH and DELETE are not supported.\",\"api\":{\"method\":\"POST\",\"path\":\"/recap-fetch/\",\"body\":{\"request_type\":[1,2,3],\"pacer_username\":\"string\",\"pacer_password\":\"string\",\"client_code?\":\"string\",\"recap_document?\":\"integer\",\"docket?\":\"integer\",\"docket_number?\":\"string\",\"pacer_case_id?\":\"string\",\"court?\":\"string\",\"show_parties_and_counsel?\":\"boolean\",\"de_date_end?\":\"string\"}}}",
+   "hitl": true,
+   "label": "buys a docket, PDF or attachment page from PACER"
+  },
+  {
+   "key": "GET /recap-fetch/{id}/",
+   "searchable": "GET /recap-fetch/{id}/ Get a PACER fetch request by ID Returns one RECAP Fetch request with its `status` and `message`; use it to poll an asynchronous purchase. id",
+   "content": "{\"summary\":\"Get a PACER fetch request by ID\",\"description\":\"Returns one RECAP Fetch request with its `status` and `message`; use it to poll an asynchronous purchase.\",\"api\":{\"method\":\"GET\",\"path\":\"/recap-fetch/{id}/\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets a PACER fetch request by ID"
+  },
+  {
+   "key": "GET /visualizations/",
+   "searchable": "GET /visualizations/ List Supreme Court citation visualizations Lists visualizations that are public or that you created. The feature is largely deprecated since late 2025: visualizations can only be displayed through their embed links. order_by cursor page count fields omit",
+   "content": "{\"summary\":\"List Supreme Court citation visualizations\",\"description\":\"Lists visualizations that are public or that you created. The feature is largely deprecated since late 2025: visualizations can only be displayed through their embed links.\",\"api\":{\"method\":\"GET\",\"path\":\"/visualizations/\",\"query\":{\"order_by?\":\"string\",\"cursor?\":\"string\",\"page?\":\"integer\",\"count?\":[\"on\"],\"fields?\":\"string\",\"omit?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists supreme Court citation visualizations"
+  },
+  {
+   "key": "POST /visualizations/",
+   "searchable": "POST /visualizations/ Create a citation network visualization Creates a Supreme Court citation network between two opinion clusters. Fails if there is no connection between them or the network is too large. Private by default. title cluster_start cluster_end",
+   "content": "{\"summary\":\"Create a citation network visualization\",\"description\":\"Creates a Supreme Court citation network between two opinion clusters. Fails if there is no connection between them or the network is too large. Private by default.\",\"api\":{\"method\":\"POST\",\"path\":\"/visualizations/\",\"body\":{\"title\":\"string\",\"cluster_start\":\"string\",\"cluster_end\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a citation network visualization"
+  },
+  {
+   "key": "GET /visualizations/{id}/",
+   "searchable": "GET /visualizations/{id}/ Get a visualization by ID Returns one visualization with its nested JSON data and clusters. id",
+   "content": "{\"summary\":\"Get a visualization by ID\",\"description\":\"Returns one visualization with its nested JSON data and clusters.\",\"api\":{\"method\":\"GET\",\"path\":\"/visualizations/{id}/\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets a visualization by ID"
+  },
+  {
+   "key": "DELETE /visualizations/{id}/",
+   "searchable": "DELETE /visualizations/{id}/ Delete a visualization Hard-deletes a visualization. id",
+   "content": "{\"summary\":\"Delete a visualization\",\"description\":\"Hard-deletes a visualization.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/visualizations/{id}/\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes a visualization"
+  },
+  {
+   "key": "PATCH /visualizations/{id}/",
+   "searchable": "PATCH /visualizations/{id}/ Update a visualization Changes non-read-only fields of a visualization, e.g. `published=True` to make it public or `deleted=True` to soft-delete it. id title published deleted",
+   "content": "{\"summary\":\"Update a visualization\",\"description\":\"Changes non-read-only fields of a visualization, e.g. `published=True` to make it public or `deleted=True` to soft-delete it.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/visualizations/{id}/\",\"path_params\":{\"id\":\"integer\"},\"body\":{\"title?\":\"string\",\"published?\":\"boolean\",\"deleted?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates a visualization"
+  },
+  {
+   "key": "GET /api-usage/",
+   "searchable": "GET /api-usage/ Get your API usage and rate limits Returns `current_usage` (one row per scope and rate: scope user/citations/fetch/api_usage, rate, used, limit, remaining, window_seconds, reset_at, blocked; fullest first), `historical_usage` (daily request counts for the last 15 days plus `total`) and `membership` (level, is_active, or null). Requires authentication. Takes no parameters. Has its own throttle (10/minute, 120/hour) and never counts against the limits it reports, so it works even when other requests are throttled.",
+   "content": "{\"summary\":\"Get your API usage and rate limits\",\"description\":\"Returns `current_usage` (one row per scope and rate: scope user/citations/fetch/api_usage, rate, used, limit, remaining, window_seconds, reset_at, blocked; fullest first), `historical_usage` (daily request counts for the last 15 days plus `total`) and `membership` (level, is_active, or null). Requires authentication. Takes no parameters. Has its own throttle (10/minute, 120/hour) and never counts against the limits it reports, so it works even when other requests are throttled.\",\"api\":{\"method\":\"GET\",\"path\":\"/api-usage/\"}}",
+   "hitl": false,
+   "label": "gets your API usage and rate limits"
+  }
+ ]
+}

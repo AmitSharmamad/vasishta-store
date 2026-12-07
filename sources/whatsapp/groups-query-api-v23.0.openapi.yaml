@@ -1,0 +1,319 @@
+---
+openapi: 3.1.0
+info:
+  title: 'WhatsApp Business Cloud API - Groups Query API'
+  version: v23.0
+  description: |
+    The Groups API gives you simple functions to control groups through their lifecycle.
+    
+    When you create a new group, an invite link is created for inviting participants to the group.
+    Since you cannot manually add participants to the group, simply send a message with your invite link to WhatsApp users who you would like to join the group.
+  contact:
+    name: WhatsApp Business API Support
+    url: >
+      https://developers.facebook.com/docs/business-messaging/whatsapp/groups/
+servers:
+  - 
+    url: https://graph.facebook.com
+    description: WhatsApp Business Cloud API
+paths:
+  /{Version}/{group_id}:
+    get:
+      responses:
+        200:
+          description: Group information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GroupInfo'
+      summary: Get Group Info
+      description: Retrieve metadata about a single group
+      operationId: getGroupInfo
+      parameters:
+        - 
+          name: User-Agent
+          in: header
+          description: >
+            The user agent string identifying the
+            client software making the request.
+          required: false
+          schema:
+            type: string
+            default: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            example: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+        - 
+          name: Authorization
+          in: header
+          description: |
+            Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+          required: true
+          schema:
+            type: string
+            example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+            pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+        - 
+          name: Version
+          in: path
+          required: true
+          schema:
+            type: string
+        - 
+          name: group_id
+          in: path
+          description: Group ID
+          required: true
+          schema:
+            type: string
+          example: >
+            Y2FwaV9ncm91cDoxOTUwNTU1MDA3OToxMjAzNjMzOTQzMjAdOTY0MTUZD
+        - 
+          name: fields
+          in: query
+          description: Comma-separated list of fields to return
+          schema:
+            type: string
+          example: >
+            subject,description,participants,join_approval_mode
+    post:
+      responses:
+        200:
+          description: Group settings updated successfully
+      summary: Update Group Settings
+      description: >
+        Update the subject, description, and
+        photo of a group
+      operationId: updateGroupSettings
+      parameters:
+        - 
+          name: User-Agent
+          in: header
+          description: >
+            The user agent string identifying the
+            client software making the request.
+          required: false
+          schema:
+            type: string
+            default: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            example: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+        - 
+          name: Authorization
+          in: header
+          description: |
+            Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+          required: true
+          schema:
+            type: string
+            example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+            pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+        - 
+          name: Content-Type
+          in: header
+          description: Media type of the request body
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+            enum:
+              - application/json
+              - application/x-www-form-urlencoded
+              - multipart/form-data
+        - 
+          name: Version
+          in: path
+          required: true
+          schema:
+            type: string
+        - 
+          name: group_id
+          in: path
+          description: Group ID
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - messaging_product
+              properties:
+                messaging_product:
+                  type: string
+                  enum:
+                    - whatsapp
+                subject:
+                  type: string
+                  description: The new subject for the group
+                  example: Watch Enthusiasts
+                  maxLength: 128
+                description:
+                  type: string
+                  description: The new description for the group
+                  example: >
+                    Join our community to discuss the latest
+                    timepieces, share watch reviews, and
+                    connect with fellow horology
+                    enthusiasts.
+                  maxLength: 2048
+                profile_picture_file:
+                  type: string
+                  description: >
+                    Path to an image file for group profile
+                    picture
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                messaging_product:
+                  type: string
+                  enum:
+                    - whatsapp
+                file:
+                  type: string
+                  format: binary
+                  description: >
+                    Image file for group profile picture
+                    (JPEG, max 5MB, square format, min
+                    192x192)
+        required: true
+    delete:
+      responses:
+        200:
+          description: Group deletion successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+      summary: Delete Group
+      description: >
+        Delete the group and remove all
+        participants, including the business
+      operationId: deleteGroup
+      parameters:
+        - 
+          name: User-Agent
+          in: header
+          description: >
+            The user agent string identifying the
+            client software making the request.
+          required: false
+          schema:
+            type: string
+            default: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            example: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+        - 
+          name: Authorization
+          in: header
+          description: |
+            Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+          required: true
+          schema:
+            type: string
+            example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+            pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+        - 
+          name: Content-Type
+          in: header
+          description: Media type of the request body
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+            enum:
+              - application/json
+              - application/x-www-form-urlencoded
+              - multipart/form-data
+        - 
+          name: Version
+          in: path
+          required: true
+          schema:
+            type: string
+        - 
+          name: group_id
+          in: path
+          description: Group ID
+          required: true
+          schema:
+            type: string
+components:
+  schemas:
+    GroupInfo:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Group ID
+        messaging_product:
+          type: string
+          example: whatsapp
+        join_approval_mode:
+          type: string
+          description: Join approval mode for the group
+          enum:
+            - approval_required
+            - auto_approve
+        subject:
+          type: string
+          description: Group subject
+          example: Artificial Intelligence Insights
+        description:
+          type: string
+          description: Group description
+          example: >
+            Explore AI developments, share
+            knowledge, and discuss the future of
+            artificial intelligence with fellow
+            enthusiasts and experts.
+        suspended:
+          type: boolean
+          description: >
+            Returns true if the group has been
+            suspended by WhatsApp
+        creation_timestamp:
+          type: integer
+          description: >
+            UNIX timestamp in seconds at which the
+            group was created
+          example: 683731200
+        participants:
+          type: array
+          description: List of participants in the group
+          items:
+            type: object
+            properties:
+              wa_id:
+                type: string
+                description: WhatsApp user ID
+        total_participant_count:
+          type: integer
+          description: >
+            Total number of participants in the
+            group, excluding your business
+          example: 6
+  securitySchemes:
+    bearerAuth:
+      type: http
+      description: |
+        System user access token with whatsapp_business_management permission. Format: Bearer YOUR_SYSTEM_USER_ACCESS_TOKEN
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - 
+    bearerAuth: [ ]

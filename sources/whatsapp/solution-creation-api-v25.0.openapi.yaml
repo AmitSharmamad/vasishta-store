@@ -1,0 +1,430 @@
+---
+openapi: 3.1.0
+info:
+  title: 'WhatsApp Business Multi-Partner Solutions - Solution Creation API'
+  version: v25.0
+  description: |
+    API for creating Multi-Partner Solutions that enable collaborative WhatsApp Business messaging
+    between solution owners and partner applications.
+    
+    
+    This endpoint allows solution owners to create Multi-Partner Solutions by defining permission
+    distribution between the owner app and a partner app. Solutions enable structured partnerships
+    where messaging capabilities can be delegated while maintaining proper access controls and
+    business boundaries.
+  termsOfService: https://developers.facebook.com/terms
+  contact:
+    name: WhatsApp Business Messaging Team
+    url: https://developers.facebook.com/support
+  license:
+    name: Meta Platform Terms
+    url: https://developers.facebook.com/terms
+servers:
+  - 
+    url: https://graph.facebook.com
+    description: Production Graph API server
+tags:
+  - 
+    name: Multi-Partner Solutions
+    description: |
+      APIs for managing Multi-Partner Solutions that enable collaborative WhatsApp Business
+      messaging between solution owners and partner applications.
+  - 
+    name: WhatsApp Business API
+    description: |
+      WhatsApp Business Platform APIs for messaging, account management, and partner integrations.
+paths:
+  /{Version}/{Application-ID}/whatsapp_business_solution:
+    post:
+      responses:
+        200:
+          description: |
+            Multi-Partner Solution created successfully. The solution is created with INITIATED status
+            and can be managed through subsequent API calls or Partner Dashboard.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WhatsAppBusinessSolutionCreateResponse'
+              examples:
+                successful_creation:
+                  summary: Successful solution creation
+                  value:
+                    solution_id: '1234567890123456'
+        400:
+          description: |
+            Bad Request - Invalid parameters provided. This includes validation failures
+            for permission logic, malformed IDs, or constraint violations.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              examples:
+                invalid_permissions:
+                  summary: Invalid permission combination
+                  value:
+                    error:
+                      message: >
+                        Invalid Permissions for either of the
+                        partners
+                      type: OAuthException
+                      code: 100
+                      fbtrace_id: A1B2C3D4E5F6G7H8
+                invalid_app_id:
+                  summary: Invalid partner application ID
+                  value:
+                    error:
+                      message: >
+                        Invalid parameter value for
+                        partner_app_id
+                      type: OAuthException
+                      code: 100
+                      fbtrace_id: A1B2C3D4E5F6G7H8
+        401:
+          description: |
+            Unauthorized - Authentication required or invalid access token provided.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              examples:
+                invalid_token:
+                  summary: Invalid or expired access token
+                  value:
+                    error:
+                      message: Invalid OAuth access token
+                      type: OAuthException
+                      code: 190
+                      error_subcode: 463
+                      fbtrace_id: A1B2C3D4E5F6G7H8
+        403:
+          description: |
+            Forbidden - Insufficient permissions or missing required capabilities.
+            App may lack whatsapp_business_management permission or required granular scopes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              examples:
+                insufficient_permissions:
+                  summary: Missing required permissions
+                  value:
+                    error:
+                      message: >
+                        Insufficient permissions for this
+                        operation
+                      type: OAuthException
+                      code: 200
+                      fbtrace_id: A1B2C3D4E5F6G7H8
+                      error_user_title: Permission Denied
+                      error_user_msg: >
+                        Your app doesn't have permission to
+                        access this resource
+        404:
+          description: |
+            Not Found - Application ID not found or not accessible to the requesting entity.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              examples:
+                app_not_found:
+                  summary: Application not found
+                  value:
+                    error:
+                      message: Application not found
+                      type: GraphMethodException
+                      code: 803
+                      fbtrace_id: A1B2C3D4E5F6G7H8
+        422:
+          description: |
+            Unprocessable Entity - Request is well-formed but contains business logic violations.
+            This includes cases where both partners have MESSAGING permission or neither has it.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              examples:
+                business_logic_violation:
+                  summary: Business logic constraint violation
+                  value:
+                    error:
+                      message: >
+                        Invalid Permissions for either of the
+                        partners
+                      type: GraphMethodException
+                      code: 100
+                      fbtrace_id: A1B2C3D4E5F6G7H8
+        500:
+          description: |
+            Internal Server Error - Unexpected server-side error occurred.
+            These errors are typically transient and should be retried.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              examples:
+                server_error:
+                  summary: Internal server error
+                  value:
+                    error:
+                      message: An unexpected error occurred
+                      type: GraphMethodException
+                      code: 2
+                      is_transient: true
+                      fbtrace_id: A1B2C3D4E5F6G7H8
+      summary: Create Multi-Partner Solution
+      description: |
+        Create a new Multi-Partner Solution that defines permission distribution between
+        a solution owner app and a partner app for WhatsApp Business messaging collaboration.
+        
+        
+        **Permission Logic:**
+        - Only one partner (owner or partner app) can have MESSAGING permission
+        - At least one partner must have MESSAGING permission
+        - Both partners automatically receive default solution partner permissions
+        - Empty permission arrays indicate no configurable permissions for that partner
+        
+        
+        **Solution Lifecycle:**
+        - Solutions are created with INITIATED status
+        - Require subsequent activation workflow through solution management
+        - Can be managed through Partner Dashboard or solution management APIs
+        
+        
+        **Rate Limiting:**
+        Standard Graph API rate limits apply with WhatsApp Business Management throttling.
+        Use appropriate retry logic with exponential backoff for rate-limited requests.
+        
+        
+        **Validation:**
+        - Partner app must be accessible and have proper capabilities
+        - Permission combinations are validated against business logic rules
+        - Solution names must meet length and content requirements
+      operationId: createWhatsAppBusinessSolution
+      tags:
+        - Multi-Partner Solutions
+        - WhatsApp Business API
+      parameters:
+        - 
+          name: User-Agent
+          in: header
+          description: >
+            The user agent string identifying the
+            client software making the request.
+          required: false
+          schema:
+            type: string
+            default: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            example: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+        - 
+          name: Authorization
+          in: header
+          description: |
+            Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+          required: true
+          schema:
+            type: string
+            example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+            pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+        - 
+          name: Version
+          in: path
+          description: |
+            Graph API version to use for this request. Determines API behavior and available features.
+            Use the latest stable version for new integrations.
+          required: true
+          schema:
+            type: string
+            pattern: '^v[0-9]+\.[0-9]+$'
+          example: v25.0
+        - 
+          name: Application-ID
+          in: path
+          description: |
+            Your Facebook Application ID that will serve as the solution owner.
+            This application will be the primary owner of the created solution.
+          required: true
+          schema:
+            type: string
+            pattern: '^[0-9]+$'
+          example: '1234567890123456'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WhatsAppBusinessSolutionCreateRequest'
+            examples:
+              owner_has_messaging:
+                summary: Owner app has messaging permission
+                description: >
+                  Solution where the owner app handles
+                  messaging operations
+                value:
+                  owner_permissions:
+                    - MESSAGING
+                  partner_app_id: '9876543210987654'
+                  partner_permissions: [ ]
+                  solution_name: Owner-Managed Messaging Solution
+              partner_has_messaging:
+                summary: Partner app has messaging permission
+                description: >
+                  Solution where the partner app handles
+                  messaging operations
+                value:
+                  owner_permissions: [ ]
+                  partner_app_id: '9876543210987654'
+                  partner_permissions:
+                    - MESSAGING
+                  solution_name: Partner-Managed Messaging Solution
+        required: true
+components:
+  schemas:
+    WhatsAppBusinessSolutionCreateRequest:
+      type: object
+      description: >
+        Request payload for creating a
+        Multi-Partner Solution
+      required:
+        - owner_permissions
+        - partner_app_id
+        - partner_permissions
+        - solution_name
+      properties:
+        owner_permissions:
+          type: array
+          description: |
+            Configurable permissions granted to the solution owner app. Currently supports
+            only MESSAGING permission. Use empty array if owner should not have configurable permissions.
+          example:
+            - MESSAGING
+          maxItems: 1
+          items:
+            $ref: '#/components/schemas/WhatsAppBusinessAccountConfigurablePermissionTask'
+        partner_app_id:
+          type: string
+          description: |
+            Facebook Application ID of the partner app that will participate in this solution.
+            Must be a valid application ID accessible to the requesting entity.
+          example: '9876543210987654'
+          pattern: '^[0-9]+$'
+        partner_permissions:
+          type: array
+          description: |
+            Configurable permissions granted to the partner app. Currently supports
+            only MESSAGING permission. Use empty array if partner should not have configurable permissions.
+          example: [ ]
+          maxItems: 1
+          items:
+            $ref: '#/components/schemas/WhatsAppBusinessAccountConfigurablePermissionTask'
+        solution_name:
+          type: string
+          description: |
+            Human-readable name for the Multi-Partner Solution. Used for identification
+            and management purposes in partner dashboards and solution management interfaces.
+          example: E-commerce Integration Solution
+          maxLength: 75
+          minLength: 2
+    WhatsAppBusinessSolutionCreateResponse:
+      type: object
+      description: >
+        Successful response containing the
+        created solution identifier
+      required:
+        - solution_id
+      properties:
+        solution_id:
+          type: string
+          description: |
+            Unique identifier for the newly created Multi-Partner Solution.
+            Use this ID for subsequent solution management operations.
+          example: '1234567890123456'
+          pattern: '^[0-9]+$'
+    WhatsAppBusinessAccountConfigurablePermissionTask:
+      type: string
+      description: |
+        Configurable permission tasks for WhatsApp Business Account access in Multi-Partner Solutions.
+        Currently only MESSAGING permission is configurable through this API.
+      example: MESSAGING
+      enum:
+        - MESSAGING
+    GraphAPIError:
+      type: object
+      description: >
+        Standard Graph API error response
+        structure
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          required:
+            - message
+            - type
+            - code
+          properties:
+            message:
+              type: string
+              description: >
+                Human-readable error message describing
+                the issue
+              example: >
+                Invalid parameter value for
+                owner_permissions
+            type:
+              type: string
+              description: >
+                Error type classification for
+                programmatic handling
+              example: OAuthException
+            code:
+              type: integer
+              description: >
+                Numeric error code for specific error
+                identification
+              example: 100
+            error_subcode:
+              type: integer
+              description: >
+                More specific error subcode when
+                applicable
+              example: 33
+            fbtrace_id:
+              type: string
+              description: >
+                Facebook trace ID for debugging and
+                support purposes
+              example: A1B2C3D4E5F6G7H8
+            is_transient:
+              type: boolean
+              description: >
+                Indicates whether this error is
+                temporary and the request should be
+                retried
+              example: false
+            error_user_title:
+              type: string
+              description: >
+                User-friendly error title for display
+                purposes
+              example: Permission Denied
+            error_user_msg:
+              type: string
+              description: >
+                User-friendly error message for display
+                purposes
+              example: >
+                Your app doesn't have permission to
+                access this resource
+  securitySchemes:
+    bearerAuth:
+      type: http
+      description: |
+        System user access token with whatsapp_business_management permission. Format: Bearer YOUR_SYSTEM_USER_ACCESS_TOKEN
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - 
+    bearerAuth: [ ]

@@ -1,0 +1,1027 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.resend.com",
+  "version": "1.5.1"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.resend.com"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "GET /emails",
+   "searchable": "GET /emails Retrieve a list of emails limit after before",
+   "content": "{\"summary\":\"Retrieve a list of emails\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/emails\",\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of emails"
+  },
+  {
+   "key": "POST /emails",
+   "searchable": "POST /emails Send an email Idempotency-Key from to subject bcc cc reply_to html text template headers scheduled_at attachments tags topic_id",
+   "content": "{\"summary\":\"Send an email\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/emails\",\"body\":{\"from\":\"string\",\"to\":[\"string\",[\"string\"]],\"subject\":\"string\",\"bcc?\":[\"string\",[\"string\"]],\"cc?\":[\"string\",[\"string\"]],\"reply_to?\":[\"string\",[\"string\"]],\"html?\":\"string\",\"text?\":\"string\",\"template?\":{\"id\":\"string\",\"variables?\":{\"[key]\":[\"string\",\"number\"]}},\"headers?\":{},\"scheduled_at?\":\"string\",\"attachments?\":[{\"content?\":\"string\",\"filename?\":\"string\",\"path?\":\"string\",\"content_type?\":\"string\",\"content_id?\":\"string\"}],\"tags?\":[{\"name?\":\"string\",\"value?\":\"string\"}],\"topic_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "sends an email"
+  },
+  {
+   "key": "GET /emails/{email_id}",
+   "searchable": "GET /emails/{email_id} Retrieve a single email email_id",
+   "content": "{\"summary\":\"Retrieve a single email\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/emails/{email_id}\",\"path_params\":{\"email_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single email"
+  },
+  {
+   "key": "PATCH /emails/{email_id}",
+   "searchable": "PATCH /emails/{email_id} Update a single email email_id",
+   "content": "{\"summary\":\"Update a single email\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/emails/{email_id}\",\"path_params\":{\"email_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a single email"
+  },
+  {
+   "key": "POST /emails/{email_id}/cancel",
+   "searchable": "POST /emails/{email_id}/cancel Cancel the schedule of the e-mail. email_id",
+   "content": "{\"summary\":\"Cancel the schedule of the e-mail.\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/emails/{email_id}/cancel\",\"path_params\":{\"email_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "cancels the schedule of the e-mail"
+  },
+  {
+   "key": "POST /emails/{email_id}/share",
+   "searchable": "POST /emails/{email_id}/share Create a shareable link for a sent or received email. email_id expires_in",
+   "content": "{\"summary\":\"Create a shareable link for a sent or received email.\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/emails/{email_id}/share\",\"path_params\":{\"email_id\":\"string\"},\"body\":{\"expires_in?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a shareable link for a sent or received email"
+  },
+  {
+   "key": "POST /emails/batch",
+   "searchable": "POST /emails/batch Trigger up to 100 batch emails at once. Idempotency-Key",
+   "content": "{\"summary\":\"Trigger up to 100 batch emails at once.\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/emails/batch\",\"body\":[{\"from\":\"string\",\"to\":[\"string\",[\"string\"]],\"subject\":\"string\",\"bcc?\":[\"string\",[\"string\"]],\"cc?\":[\"string\",[\"string\"]],\"reply_to?\":[\"string\",[\"string\"]],\"html?\":\"string\",\"text?\":\"string\",\"template?\":{\"id\":\"string\",\"variables?\":{\"[key]\":[\"string\",\"number\"]}},\"headers?\":{},\"scheduled_at?\":\"string\",\"attachments?\":[{\"content?\":\"string\",\"filename?\":\"string\",\"path?\":\"string\",\"content_type?\":\"string\",\"content_id?\":\"string\"}],\"tags?\":[{\"name?\":\"string\",\"value?\":\"string\"}],\"topic_id?\":\"string\"}]}}",
+   "hitl": true,
+   "label": "triggers up to 100 batch emails at once"
+  },
+  {
+   "key": "GET /emails/{email_id}/attachments",
+   "searchable": "GET /emails/{email_id}/attachments Retrieve a list of attachments for a sent email email_id limit after before",
+   "content": "{\"summary\":\"Retrieve a list of attachments for a sent email\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/emails/{email_id}/attachments\",\"path_params\":{\"email_id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of attachments for a sent email"
+  },
+  {
+   "key": "GET /emails/{email_id}/attachments/{attachment_id}",
+   "searchable": "GET /emails/{email_id}/attachments/{attachment_id} Retrieve a single attachment for a sent email email_id attachment_id",
+   "content": "{\"summary\":\"Retrieve a single attachment for a sent email\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/emails/{email_id}/attachments/{attachment_id}\",\"path_params\":{\"email_id\":\"string\",\"attachment_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single attachment for a sent email"
+  },
+  {
+   "key": "GET /emails/receiving",
+   "searchable": "GET /emails/receiving Retrieve a list of received emails limit after before to start_date end_date",
+   "content": "{\"summary\":\"Retrieve a list of received emails\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/emails/receiving\",\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\",\"to?\":[\"string\"],\"start_date?\":\"string\",\"end_date?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of received emails"
+  },
+  {
+   "key": "GET /emails/receiving/{email_id}",
+   "searchable": "GET /emails/receiving/{email_id} Retrieve a single received email email_id",
+   "content": "{\"summary\":\"Retrieve a single received email\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/emails/receiving/{email_id}\",\"path_params\":{\"email_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single received email"
+  },
+  {
+   "key": "GET /emails/receiving/{email_id}/attachments",
+   "searchable": "GET /emails/receiving/{email_id}/attachments Retrieve a list of attachments for a received email email_id limit after before",
+   "content": "{\"summary\":\"Retrieve a list of attachments for a received email\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/emails/receiving/{email_id}/attachments\",\"path_params\":{\"email_id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of attachments for a received email"
+  },
+  {
+   "key": "GET /emails/receiving/{email_id}/attachments/{attachment_id}",
+   "searchable": "GET /emails/receiving/{email_id}/attachments/{attachment_id} Retrieve a single attachment for a received email email_id attachment_id",
+   "content": "{\"summary\":\"Retrieve a single attachment for a received email\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/emails/receiving/{email_id}/attachments/{attachment_id}\",\"path_params\":{\"email_id\":\"string\",\"attachment_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single attachment for a received email"
+  },
+  {
+   "key": "GET /emails/metrics",
+   "searchable": "GET /emails/metrics Retrieve account-level email metrics start_date end_date timezone granularity metrics dimensions domain_id email_id broadcast_id",
+   "content": "{\"summary\":\"Retrieve account-level email metrics\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/emails/metrics\",\"query\":{\"start_date?\":\"string\",\"end_date?\":\"string\",\"timezone?\":\"string\",\"granularity?\":[\"hourly\",\"daily\",\"weekly\",\"monthly\"],\"metrics?\":[[\"received\",\"delivered\",\"complained\",\"suppressed\",\"bounced\",\"bounced_transient\",\"bounced_permanent\",\"bounced_undetermined\",\"opened\",\"clicked\",\"unsubscribed\",\"delivery_delayed\",\"failed\",\"sent\",\"unique_opened\",\"unique_clicked\",\"delivery_rate\",\"open_rate\",\"click_rate\",\"bounce_rate\",\"complaint_rate\",\"unsubscribe_rate\"]],\"dimensions?\":[[\"period\",\"domain\",\"email\",\"broadcast\"]],\"domain_id?\":[\"string\"],\"email_id?\":[\"string\"],\"broadcast_id?\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "retrieves account-level email metrics"
+  },
+  {
+   "key": "GET /domains",
+   "searchable": "GET /domains Retrieve a list of domains limit after before",
+   "content": "{\"summary\":\"Retrieve a list of domains\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/domains\",\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of domains"
+  },
+  {
+   "key": "POST /domains",
+   "searchable": "POST /domains Create a new domain name region custom_return_path open_tracking click_tracking tls capabilities tracking_subdomain",
+   "content": "{\"summary\":\"Create a new domain\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/domains\",\"body\":{\"name\":\"string\",\"region?\":[\"us-east-1\",\"eu-west-1\",\"sa-east-1\",\"ap-northeast-1\"],\"custom_return_path?\":\"string\",\"open_tracking?\":\"boolean\",\"click_tracking?\":\"boolean\",\"tls?\":[\"opportunistic\",\"enforced\"],\"capabilities?\":{\"sending?\":[\"enabled\",\"disabled\"],\"receiving?\":[\"enabled\",\"disabled\"]},\"tracking_subdomain?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a new domain"
+  },
+  {
+   "key": "GET /domains/{domain_id}",
+   "searchable": "GET /domains/{domain_id} Retrieve a single domain domain_id",
+   "content": "{\"summary\":\"Retrieve a single domain\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/domains/{domain_id}\",\"path_params\":{\"domain_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single domain"
+  },
+  {
+   "key": "DELETE /domains/{domain_id}",
+   "searchable": "DELETE /domains/{domain_id} Remove an existing domain domain_id",
+   "content": "{\"summary\":\"Remove an existing domain\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/domains/{domain_id}\",\"path_params\":{\"domain_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes an existing domain"
+  },
+  {
+   "key": "PATCH /domains/{domain_id}",
+   "searchable": "PATCH /domains/{domain_id} Update an existing domain domain_id open_tracking click_tracking tls capabilities tracking_subdomain",
+   "content": "{\"summary\":\"Update an existing domain\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/domains/{domain_id}\",\"path_params\":{\"domain_id\":\"string\"},\"body\":{\"open_tracking?\":\"boolean\",\"click_tracking?\":\"boolean\",\"tls?\":[\"opportunistic\",\"enforced\"],\"capabilities?\":{\"sending?\":[\"enabled\",\"disabled\"],\"receiving?\":[\"enabled\",\"disabled\"]},\"tracking_subdomain?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates an existing domain"
+  },
+  {
+   "key": "POST /domains/{domain_id}/verify",
+   "searchable": "POST /domains/{domain_id}/verify Verify an existing domain Triggers verification of the domain's DNS records including DKIM, SPF, and the tracking CNAME (if a tracking subdomain is configured). Pass `scope` to limit the check to specific records. domain_id scope",
+   "content": "{\"summary\":\"Verify an existing domain\",\"description\":\"Triggers verification of the domain's DNS records including DKIM, SPF, and the tracking CNAME (if a tracking subdomain is configured). Pass `scope` to limit the check to specific records.\",\"api\":{\"method\":\"POST\",\"path\":\"/domains/{domain_id}/verify\",\"path_params\":{\"domain_id\":\"string\"},\"body\":{\"scope?\":[[\"forge\"]]}}}",
+   "hitl": true,
+   "label": "verifies an existing domain"
+  },
+  {
+   "key": "POST /domains/{domain_id}/forge",
+   "searchable": "POST /domains/{domain_id}/forge Enable Forge for a domain Put a domain's sending on Resend Forge. The domain must be a sending domain: receive-only domains, domains on a dedicated IP, and domains with legacy DKIM get a `forge_unavailable` error. The response includes the DNS record Forge needs. Add it to your DNS and call the verify domain endpoint with `scope: [\"forge\"]`, then poll the retrieve domain endpoint until the Forge record's `status` is `verified`. The domain keeps sending through its current records while the Forge record verifies, so there is no interruption. Calling this endpoint again just returns the current state. domain_id custom_return_path",
+   "content": "{\"summary\":\"Enable Forge for a domain\",\"description\":\"Put a domain's sending on Resend Forge. The domain must be a sending domain: receive-only domains, domains on a dedicated IP, and domains with legacy DKIM get a `forge_unavailable` error. The response includes the DNS record Forge needs. Add it to your DNS and call the verify domain endpoint with `scope: [\\\"forge\\\"]`, then poll the retrieve domain endpoint until the Forge record's `status` is `verified`. The domain keeps sending through its current records while the Forge record verifies, so there is no interruption. Calling this endpoint again just returns the current state.\",\"api\":{\"method\":\"POST\",\"path\":\"/domains/{domain_id}/forge\",\"path_params\":{\"domain_id\":\"string\"},\"body\":{\"custom_return_path?\":\"string\"}}}",
+   "hitl": true,
+   "label": "enables forge for a domain"
+  },
+  {
+   "key": "POST /domains/claim",
+   "searchable": "POST /domains/claim Claim a domain Start a claim for a domain that another Resend account has already verified. The domain is recreated under your account with fresh DKIM keys, so the previous account's DNS records cannot be reused. Returns a TXT record to add to your DNS to prove ownership. Uses the same request body as creating a domain. name region custom_return_path open_tracking click_tracking tracking_subdomain",
+   "content": "{\"summary\":\"Claim a domain\",\"description\":\"Start a claim for a domain that another Resend account has already verified. The domain is recreated under your account with fresh DKIM keys, so the previous account's DNS records cannot be reused. Returns a TXT record to add to your DNS to prove ownership. Uses the same request body as creating a domain.\",\"api\":{\"method\":\"POST\",\"path\":\"/domains/claim\",\"body\":{\"name\":\"string\",\"region?\":[\"us-east-1\",\"eu-west-1\",\"sa-east-1\",\"ap-northeast-1\"],\"custom_return_path?\":\"string\",\"open_tracking?\":\"boolean\",\"click_tracking?\":\"boolean\",\"tracking_subdomain?\":\"string\"}}}",
+   "hitl": true,
+   "label": "claims a domain"
+  },
+  {
+   "key": "GET /domains/{domain_id}/claim",
+   "searchable": "GET /domains/{domain_id}/claim Retrieve a domain claim Retrieve the latest claim for the placeholder domain created by the claim. domain_id",
+   "content": "{\"summary\":\"Retrieve a domain claim\",\"description\":\"Retrieve the latest claim for the placeholder domain created by the claim.\",\"api\":{\"method\":\"GET\",\"path\":\"/domains/{domain_id}/claim\",\"path_params\":{\"domain_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a domain claim"
+  },
+  {
+   "key": "POST /domains/{domain_id}/claim/verify",
+   "searchable": "POST /domains/{domain_id}/claim/verify Verify a domain claim Trigger asynchronous DNS verification and ownership transfer for a domain claim. The claim stays `pending` while verification runs; poll the retrieve endpoint for status. Once `completed`, the transferred domain has new DKIM records that must be added to DNS and verified via the standard domain verify endpoint. domain_id",
+   "content": "{\"summary\":\"Verify a domain claim\",\"description\":\"Trigger asynchronous DNS verification and ownership transfer for a domain claim. The claim stays `pending` while verification runs; poll the retrieve endpoint for status. Once `completed`, the transferred domain has new DKIM records that must be added to DNS and verified via the standard domain verify endpoint.\",\"api\":{\"method\":\"POST\",\"path\":\"/domains/{domain_id}/claim/verify\",\"path_params\":{\"domain_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "verifies a domain claim"
+  },
+  {
+   "key": "GET /api-keys",
+   "searchable": "GET /api-keys Retrieve a list of API keys limit after before",
+   "content": "{\"summary\":\"Retrieve a list of API keys\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/api-keys\",\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of API keys"
+  },
+  {
+   "key": "POST /api-keys",
+   "searchable": "POST /api-keys Create a new API key name permission domain_id",
+   "content": "{\"summary\":\"Create a new API key\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/api-keys\",\"body\":{\"name\":\"string\",\"permission?\":[\"full_access\",\"sending_access\"],\"domain_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a new API key"
+  },
+  {
+   "key": "DELETE /api-keys/{api_key_id}",
+   "searchable": "DELETE /api-keys/{api_key_id} Remove an existing API key api_key_id",
+   "content": "{\"summary\":\"Remove an existing API key\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api-keys/{api_key_id}\",\"path_params\":{\"api_key_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes an existing API key"
+  },
+  {
+   "key": "PATCH /api-keys/{api_key_id}",
+   "searchable": "PATCH /api-keys/{api_key_id} Update an existing API key api_key_id name",
+   "content": "{\"summary\":\"Update an existing API key\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/api-keys/{api_key_id}\",\"path_params\":{\"api_key_id\":\"string\"},\"body\":{\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates an existing API key"
+  },
+  {
+   "key": "GET /oauth/grants",
+   "searchable": "GET /oauth/grants Retrieve a list of OAuth grants limit after before",
+   "content": "{\"summary\":\"Retrieve a list of OAuth grants\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/oauth/grants\",\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of OAuth grants"
+  },
+  {
+   "key": "DELETE /oauth/grants/{oauth_grant_id}",
+   "searchable": "DELETE /oauth/grants/{oauth_grant_id} Revoke an OAuth grant oauth_grant_id",
+   "content": "{\"summary\":\"Revoke an OAuth grant\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/oauth/grants/{oauth_grant_id}\",\"path_params\":{\"oauth_grant_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "revokes an OAuth grant"
+  },
+  {
+   "key": "GET /templates",
+   "searchable": "GET /templates Retrieve a list of templates limit after before",
+   "content": "{\"summary\":\"Retrieve a list of templates\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/templates\",\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of templates"
+  },
+  {
+   "key": "POST /templates",
+   "searchable": "POST /templates Create a template name alias from subject reply_to html text variables",
+   "content": "{\"summary\":\"Create a template\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/templates\",\"body\":{\"name\":\"string\",\"alias?\":\"string\",\"from?\":\"string\",\"subject?\":\"string\",\"reply_to?\":[\"string\"],\"html\":\"string\",\"text?\":\"string\",\"variables?\":[{\"key\":\"string\",\"type\":[\"string\",\"number\",\"boolean\",\"object\",\"list\"],\"fallback_value?\":[\"string\",\"number\",\"boolean\",{},[\"any\"]]}]}}}",
+   "hitl": true,
+   "label": "creates a template"
+  },
+  {
+   "key": "GET /templates/{id}",
+   "searchable": "GET /templates/{id} Retrieve a single template id",
+   "content": "{\"summary\":\"Retrieve a single template\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/templates/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single template"
+  },
+  {
+   "key": "DELETE /templates/{id}",
+   "searchable": "DELETE /templates/{id} Remove an existing template id",
+   "content": "{\"summary\":\"Remove an existing template\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/templates/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes an existing template"
+  },
+  {
+   "key": "PATCH /templates/{id}",
+   "searchable": "PATCH /templates/{id} Update an existing template id name alias from subject reply_to html text variables",
+   "content": "{\"summary\":\"Update an existing template\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/templates/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"name?\":\"string\",\"alias?\":\"string\",\"from?\":\"string\",\"subject?\":\"string\",\"reply_to?\":[\"string\"],\"html?\":\"string\",\"text?\":\"string\",\"variables?\":[{\"key\":\"string\",\"type\":[\"string\",\"number\",\"boolean\",\"object\",\"list\"],\"fallback_value?\":[\"string\",\"number\",\"boolean\",{},[\"any\"]]}]}}}",
+   "hitl": true,
+   "label": "updates an existing template"
+  },
+  {
+   "key": "POST /templates/{id}/publish",
+   "searchable": "POST /templates/{id}/publish Publish a template id",
+   "content": "{\"summary\":\"Publish a template\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/templates/{id}/publish\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "publishes a template"
+  },
+  {
+   "key": "POST /templates/{id}/duplicate",
+   "searchable": "POST /templates/{id}/duplicate Duplicate a template id",
+   "content": "{\"summary\":\"Duplicate a template\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/templates/{id}/duplicate\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "duplicates a template"
+  },
+  {
+   "key": "GET /audiences",
+   "searchable": "GET /audiences Retrieve a list of audiences Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.",
+   "content": "{\"summary\":\"Retrieve a list of audiences\",\"description\":\"Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.\",\"api\":{\"method\":\"GET\",\"path\":\"/audiences\"}}",
+   "hitl": false,
+   "label": "retrieves a list of audiences"
+  },
+  {
+   "key": "POST /audiences",
+   "searchable": "POST /audiences Create a list of contacts Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future. name",
+   "content": "{\"summary\":\"Create a list of contacts\",\"description\":\"Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.\",\"api\":{\"method\":\"POST\",\"path\":\"/audiences\",\"body\":{\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a list of contacts"
+  },
+  {
+   "key": "GET /audiences/{id}",
+   "searchable": "GET /audiences/{id} Retrieve a single audience Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future. id",
+   "content": "{\"summary\":\"Retrieve a single audience\",\"description\":\"Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.\",\"api\":{\"method\":\"GET\",\"path\":\"/audiences/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single audience"
+  },
+  {
+   "key": "DELETE /audiences/{id}",
+   "searchable": "DELETE /audiences/{id} Remove an existing audience Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future. id",
+   "content": "{\"summary\":\"Remove an existing audience\",\"description\":\"Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/audiences/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes an existing audience"
+  },
+  {
+   "key": "GET /contacts",
+   "searchable": "GET /contacts Retrieve a list of contacts limit after before",
+   "content": "{\"summary\":\"Retrieve a list of contacts\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/contacts\",\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of contacts"
+  },
+  {
+   "key": "POST /contacts",
+   "searchable": "POST /contacts Create a new contact email first_name last_name unsubscribed properties segments topics audience_id",
+   "content": "{\"summary\":\"Create a new contact\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/contacts\",\"body\":{\"email\":\"string\",\"first_name?\":\"string\",\"last_name?\":\"string\",\"unsubscribed?\":\"boolean\",\"properties?\":{\"[key]\":\"any\"},\"segments?\":[{\"id?\":\"string\"}],\"topics?\":[{\"id?\":\"string\",\"subscription?\":[\"opt_in\",\"opt_out\"]}],\"audience_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a new contact"
+  },
+  {
+   "key": "GET /contacts/imports",
+   "searchable": "GET /contacts/imports Retrieve a list of contact imports status limit after before",
+   "content": "{\"summary\":\"Retrieve a list of contact imports\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/contacts/imports\",\"query\":{\"status?\":[\"queued\",\"in_progress\",\"completed\",\"failed\"],\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of contact imports"
+  },
+  {
+   "key": "POST /contacts/imports",
+   "searchable": "POST /contacts/imports Create a contact import file column_map on_conflict segments topics",
+   "content": "{\"summary\":\"Create a contact import\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/contacts/imports\",\"body\":{\"file\":\"string\",\"column_map?\":\"string\",\"on_conflict?\":[\"upsert\",\"skip\"],\"segments?\":\"string\",\"topics?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a contact import"
+  },
+  {
+   "key": "GET /contacts/imports/{id}",
+   "searchable": "GET /contacts/imports/{id} Retrieve a single contact import id",
+   "content": "{\"summary\":\"Retrieve a single contact import\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/contacts/imports/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single contact import"
+  },
+  {
+   "key": "GET /contacts/{id}",
+   "searchable": "GET /contacts/{id} Retrieve a single contact by ID or email id",
+   "content": "{\"summary\":\"Retrieve a single contact by ID or email\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/contacts/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single contact by ID or email"
+  },
+  {
+   "key": "DELETE /contacts/{id}",
+   "searchable": "DELETE /contacts/{id} Remove an existing contact by ID or email id",
+   "content": "{\"summary\":\"Remove an existing contact by ID or email\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/contacts/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes an existing contact by ID or email"
+  },
+  {
+   "key": "PATCH /contacts/{id}",
+   "searchable": "PATCH /contacts/{id} Update a single contact by ID or email id email first_name last_name unsubscribed properties",
+   "content": "{\"summary\":\"Update a single contact by ID or email\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/contacts/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"email?\":\"string\",\"first_name?\":\"string\",\"last_name?\":\"string\",\"unsubscribed?\":\"boolean\",\"properties?\":{\"[key]\":\"any\"}}}}",
+   "hitl": true,
+   "label": "updates a single contact by ID or email"
+  },
+  {
+   "key": "GET /broadcasts",
+   "searchable": "GET /broadcasts Retrieve a list of broadcasts limit after before",
+   "content": "{\"summary\":\"Retrieve a list of broadcasts\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/broadcasts\",\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of broadcasts"
+  },
+  {
+   "key": "POST /broadcasts",
+   "searchable": "POST /broadcasts Create a broadcast name segment_id audience_id from subject reply_to preview_text html text topic_id send scheduled_at",
+   "content": "{\"summary\":\"Create a broadcast\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/broadcasts\",\"body\":{\"name?\":\"string\",\"segment_id\":\"string\",\"audience_id?\":\"string\",\"from\":\"string\",\"subject\":\"string\",\"reply_to?\":[\"string\"],\"preview_text?\":\"string\",\"html?\":\"string\",\"text?\":\"string\",\"topic_id?\":\"string\",\"send?\":\"boolean\",\"scheduled_at?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a broadcast"
+  },
+  {
+   "key": "GET /broadcasts/{id}",
+   "searchable": "GET /broadcasts/{id} Retrieve a single broadcast id",
+   "content": "{\"summary\":\"Retrieve a single broadcast\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/broadcasts/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single broadcast"
+  },
+  {
+   "key": "DELETE /broadcasts/{id}",
+   "searchable": "DELETE /broadcasts/{id} Remove an existing broadcast that is in the draft status id",
+   "content": "{\"summary\":\"Remove an existing broadcast that is in the draft status\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/broadcasts/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes an existing broadcast that is in the draft status"
+  },
+  {
+   "key": "PATCH /broadcasts/{id}",
+   "searchable": "PATCH /broadcasts/{id} Update an existing broadcast id name audience_id segment_id from subject reply_to preview_text html text topic_id",
+   "content": "{\"summary\":\"Update an existing broadcast\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/broadcasts/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"name?\":\"string\",\"audience_id?\":\"string\",\"segment_id?\":\"string\",\"from?\":\"string\",\"subject?\":\"string\",\"reply_to?\":[\"string\"],\"preview_text?\":\"string\",\"html?\":\"string\",\"text?\":\"string\",\"topic_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates an existing broadcast"
+  },
+  {
+   "key": "POST /broadcasts/{id}/send",
+   "searchable": "POST /broadcasts/{id}/send Send or schedule a broadcast id scheduled_at",
+   "content": "{\"summary\":\"Send or schedule a broadcast\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/broadcasts/{id}/send\",\"path_params\":{\"id\":\"string\"},\"body\":{\"scheduled_at?\":\"string\"}}}",
+   "hitl": true,
+   "label": "sends or schedules a broadcast"
+  },
+  {
+   "key": "POST /broadcasts/{id}/cancel",
+   "searchable": "POST /broadcasts/{id}/cancel Cancel a broadcast Cancels a broadcast that is queued or scheduled. Canceling a queued broadcast stops it mid-send; emails already sent are not affected, but no further emails will go out. id",
+   "content": "{\"summary\":\"Cancel a broadcast\",\"description\":\"Cancels a broadcast that is queued or scheduled. Canceling a queued broadcast stops it mid-send; emails already sent are not affected, but no further emails will go out.\",\"api\":{\"method\":\"POST\",\"path\":\"/broadcasts/{id}/cancel\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "cancels a broadcast"
+  },
+  {
+   "key": "POST /broadcasts/{id}/duplicate",
+   "searchable": "POST /broadcasts/{id}/duplicate Duplicate a broadcast Creates a new draft broadcast with the same segment, topic, sender, subject, reply-to, preview text, and content as the source. The copy is named after the source with \" (copy)\" appended, truncated to 70 characters. id",
+   "content": "{\"summary\":\"Duplicate a broadcast\",\"description\":\"Creates a new draft broadcast with the same segment, topic, sender, subject, reply-to, preview text, and content as the source. The copy is named after the source with \\\" (copy)\\\" appended, truncated to 70 characters.\",\"api\":{\"method\":\"POST\",\"path\":\"/broadcasts/{id}/duplicate\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "duplicates a broadcast"
+  },
+  {
+   "key": "GET /broadcasts/{id}/recipients",
+   "searchable": "GET /broadcasts/{id}/recipients Retrieve broadcast recipients Retrieve the recipients of a broadcast for a given event type, such as who opened, clicked, or bounced. id type email bounce_type limit after before",
+   "content": "{\"summary\":\"Retrieve broadcast recipients\",\"description\":\"Retrieve the recipients of a broadcast for a given event type, such as who opened, clicked, or bounced.\",\"api\":{\"method\":\"GET\",\"path\":\"/broadcasts/{id}/recipients\",\"path_params\":{\"id\":\"string\"},\"query\":{\"type\":[\"sent\",\"delivered\",\"opened\",\"clicked\",\"bounced\",\"complained\",\"unsubscribed\",\"suppressed\"],\"email?\":\"string\",\"bounce_type?\":[\"permanent\",\"transient\",\"undetermined\"],\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves broadcast recipients"
+  },
+  {
+   "key": "GET /broadcasts/{id}/clicked-links",
+   "searchable": "GET /broadcasts/{id}/clicked-links Retrieve a broadcast's clicked links id limit after before",
+   "content": "{\"summary\":\"Retrieve a broadcast's clicked links\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/broadcasts/{id}/clicked-links\",\"path_params\":{\"id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a broadcast's clicked links"
+  },
+  {
+   "key": "GET /webhooks",
+   "searchable": "GET /webhooks Retrieve a list of webhooks limit after before",
+   "content": "{\"summary\":\"Retrieve a list of webhooks\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/webhooks\",\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of webhooks"
+  },
+  {
+   "key": "POST /webhooks",
+   "searchable": "POST /webhooks Create a new webhook endpoint events",
+   "content": "{\"summary\":\"Create a new webhook\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/webhooks\",\"body\":{\"endpoint\":\"string\",\"events\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "creates a new webhook"
+  },
+  {
+   "key": "GET /webhooks/{webhook_id}",
+   "searchable": "GET /webhooks/{webhook_id} Retrieve a single webhook webhook_id",
+   "content": "{\"summary\":\"Retrieve a single webhook\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/webhooks/{webhook_id}\",\"path_params\":{\"webhook_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single webhook"
+  },
+  {
+   "key": "DELETE /webhooks/{webhook_id}",
+   "searchable": "DELETE /webhooks/{webhook_id} Remove an existing webhook webhook_id",
+   "content": "{\"summary\":\"Remove an existing webhook\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/webhooks/{webhook_id}\",\"path_params\":{\"webhook_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes an existing webhook"
+  },
+  {
+   "key": "PATCH /webhooks/{webhook_id}",
+   "searchable": "PATCH /webhooks/{webhook_id} Update an existing webhook webhook_id endpoint events status",
+   "content": "{\"summary\":\"Update an existing webhook\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/webhooks/{webhook_id}\",\"path_params\":{\"webhook_id\":\"string\"},\"body\":{\"endpoint?\":\"string\",\"events?\":[\"string\"],\"status?\":[\"enabled\",\"disabled\"]}}}",
+   "hitl": true,
+   "label": "updates an existing webhook"
+  },
+  {
+   "key": "POST /webhooks/{webhook_id}/signing-secret/rotate",
+   "searchable": "POST /webhooks/{webhook_id}/signing-secret/rotate Rotate a webhook signing secret Generates a new signing secret for the webhook and returns it. Payloads delivered after the rotation are signed with the new secret. The previous secret keeps verifying payloads for 24 hours, so both secrets are accepted during that window. A webhook that does not exist or was removed returns a 404 not_found. webhook_id",
+   "content": "{\"summary\":\"Rotate a webhook signing secret\",\"description\":\"Generates a new signing secret for the webhook and returns it. Payloads delivered after the rotation are signed with the new secret. The previous secret keeps verifying payloads for 24 hours, so both secrets are accepted during that window. A webhook that does not exist or was removed returns a 404 not_found.\",\"api\":{\"method\":\"POST\",\"path\":\"/webhooks/{webhook_id}/signing-secret/rotate\",\"path_params\":{\"webhook_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "rotates a webhook signing secret"
+  },
+  {
+   "key": "GET /webhooks/{webhook_id}/events",
+   "searchable": "GET /webhooks/{webhook_id}/events Retrieve a list of webhook events webhook_id limit after",
+   "content": "{\"summary\":\"Retrieve a list of webhook events\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/webhooks/{webhook_id}/events\",\"path_params\":{\"webhook_id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of webhook events"
+  },
+  {
+   "key": "GET /webhooks/{webhook_id}/events/{event_id}",
+   "searchable": "GET /webhooks/{webhook_id}/events/{event_id} Retrieve a single webhook event webhook_id event_id",
+   "content": "{\"summary\":\"Retrieve a single webhook event\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/webhooks/{webhook_id}/events/{event_id}\",\"path_params\":{\"webhook_id\":\"string\",\"event_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single webhook event"
+  },
+  {
+   "key": "POST /webhooks/{webhook_id}/events/{event_id}/replay",
+   "searchable": "POST /webhooks/{webhook_id}/events/{event_id}/replay Replay a webhook event Queues one more delivery of the event to the webhook. The event must be retrievable through the get event endpoint and the webhook must be enabled; a disabled webhook returns a 422 validation_error. A manual replay does not schedule automatic retries. webhook_id event_id",
+   "content": "{\"summary\":\"Replay a webhook event\",\"description\":\"Queues one more delivery of the event to the webhook. The event must be retrievable through the get event endpoint and the webhook must be enabled; a disabled webhook returns a 422 validation_error. A manual replay does not schedule automatic retries.\",\"api\":{\"method\":\"POST\",\"path\":\"/webhooks/{webhook_id}/events/{event_id}/replay\",\"path_params\":{\"webhook_id\":\"string\",\"event_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "replays a webhook event"
+  },
+  {
+   "key": "GET /webhooks/{webhook_id}/events/{event_id}/attempts",
+   "searchable": "GET /webhooks/{webhook_id}/events/{event_id}/attempts Retrieve a list of webhook event attempts webhook_id event_id limit after",
+   "content": "{\"summary\":\"Retrieve a list of webhook event attempts\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/webhooks/{webhook_id}/events/{event_id}/attempts\",\"path_params\":{\"webhook_id\":\"string\",\"event_id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of webhook event attempts"
+  },
+  {
+   "key": "GET /segments",
+   "searchable": "GET /segments Retrieve a list of segments limit after before",
+   "content": "{\"summary\":\"Retrieve a list of segments\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/segments\",\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of segments"
+  },
+  {
+   "key": "POST /segments",
+   "searchable": "POST /segments Create a new segment name audience_id filter",
+   "content": "{\"summary\":\"Create a new segment\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/segments\",\"body\":{\"name\":\"string\",\"audience_id?\":\"string\",\"filter?\":{}}}}",
+   "hitl": true,
+   "label": "creates a new segment"
+  },
+  {
+   "key": "GET /segments/{id}",
+   "searchable": "GET /segments/{id} Retrieve a single segment id",
+   "content": "{\"summary\":\"Retrieve a single segment\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/segments/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single segment"
+  },
+  {
+   "key": "DELETE /segments/{id}",
+   "searchable": "DELETE /segments/{id} Remove an existing segment id",
+   "content": "{\"summary\":\"Remove an existing segment\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/segments/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes an existing segment"
+  },
+  {
+   "key": "PATCH /segments/{id}",
+   "searchable": "PATCH /segments/{id} Update an existing segment id name",
+   "content": "{\"summary\":\"Update an existing segment\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/segments/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates an existing segment"
+  },
+  {
+   "key": "GET /segments/{id}/contacts",
+   "searchable": "GET /segments/{id}/contacts Retrieve a list of contacts in a segment id limit after before",
+   "content": "{\"summary\":\"Retrieve a list of contacts in a segment\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/segments/{id}/contacts\",\"path_params\":{\"id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of contacts in a segment"
+  },
+  {
+   "key": "GET /topics",
+   "searchable": "GET /topics Retrieve a list of topics limit after before",
+   "content": "{\"summary\":\"Retrieve a list of topics\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/topics\",\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of topics"
+  },
+  {
+   "key": "POST /topics",
+   "searchable": "POST /topics Create a new topic name default_subscription description visibility",
+   "content": "{\"summary\":\"Create a new topic\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/topics\",\"body\":{\"name\":\"string\",\"default_subscription\":[\"opt_in\",\"opt_out\"],\"description?\":\"string\",\"visibility?\":[\"public\",\"private\"]}}}",
+   "hitl": true,
+   "label": "creates a new topic"
+  },
+  {
+   "key": "GET /topics/{id}",
+   "searchable": "GET /topics/{id} Retrieve a single topic id",
+   "content": "{\"summary\":\"Retrieve a single topic\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/topics/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single topic"
+  },
+  {
+   "key": "DELETE /topics/{id}",
+   "searchable": "DELETE /topics/{id} Remove an existing topic id",
+   "content": "{\"summary\":\"Remove an existing topic\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/topics/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes an existing topic"
+  },
+  {
+   "key": "PATCH /topics/{id}",
+   "searchable": "PATCH /topics/{id} Update an existing topic id name description visibility",
+   "content": "{\"summary\":\"Update an existing topic\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/topics/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"name?\":\"string\",\"description?\":\"string\",\"visibility?\":[\"public\",\"private\"]}}}",
+   "hitl": true,
+   "label": "updates an existing topic"
+  },
+  {
+   "key": "GET /contact-properties",
+   "searchable": "GET /contact-properties Retrieve a list of contact properties limit after before",
+   "content": "{\"summary\":\"Retrieve a list of contact properties\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/contact-properties\",\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of contact properties"
+  },
+  {
+   "key": "POST /contact-properties",
+   "searchable": "POST /contact-properties Create a new contact property key type fallback_value",
+   "content": "{\"summary\":\"Create a new contact property\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/contact-properties\",\"body\":{\"key\":\"string\",\"type\":[\"string\",\"number\"],\"fallback_value?\":[\"string\",\"number\"]}}}",
+   "hitl": true,
+   "label": "creates a new contact property"
+  },
+  {
+   "key": "GET /contact-properties/{id}",
+   "searchable": "GET /contact-properties/{id} Retrieve a single contact property id",
+   "content": "{\"summary\":\"Retrieve a single contact property\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/contact-properties/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single contact property"
+  },
+  {
+   "key": "DELETE /contact-properties/{id}",
+   "searchable": "DELETE /contact-properties/{id} Remove an existing contact property id",
+   "content": "{\"summary\":\"Remove an existing contact property\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/contact-properties/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes an existing contact property"
+  },
+  {
+   "key": "PATCH /contact-properties/{id}",
+   "searchable": "PATCH /contact-properties/{id} Update an existing contact property id fallback_value",
+   "content": "{\"summary\":\"Update an existing contact property\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/contact-properties/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"fallback_value?\":[\"string\",\"number\"]}}}",
+   "hitl": true,
+   "label": "updates an existing contact property"
+  },
+  {
+   "key": "GET /contacts/{contact_id}/segments",
+   "searchable": "GET /contacts/{contact_id}/segments Retrieve a list of segments for a contact contact_id limit after before",
+   "content": "{\"summary\":\"Retrieve a list of segments for a contact\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/contacts/{contact_id}/segments\",\"path_params\":{\"contact_id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of segments for a contact"
+  },
+  {
+   "key": "POST /contacts/{contact_id}/segments/{segment_id}",
+   "searchable": "POST /contacts/{contact_id}/segments/{segment_id} Add a contact to a segment contact_id segment_id",
+   "content": "{\"summary\":\"Add a contact to a segment\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/contacts/{contact_id}/segments/{segment_id}\",\"path_params\":{\"contact_id\":\"string\",\"segment_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds a contact to a segment"
+  },
+  {
+   "key": "DELETE /contacts/{contact_id}/segments/{segment_id}",
+   "searchable": "DELETE /contacts/{contact_id}/segments/{segment_id} Remove a contact from a segment contact_id segment_id",
+   "content": "{\"summary\":\"Remove a contact from a segment\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/contacts/{contact_id}/segments/{segment_id}\",\"path_params\":{\"contact_id\":\"string\",\"segment_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes a contact from a segment"
+  },
+  {
+   "key": "GET /contacts/{contact_id}/topics",
+   "searchable": "GET /contacts/{contact_id}/topics Retrieve topics for a contact contact_id limit after before",
+   "content": "{\"summary\":\"Retrieve topics for a contact\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/contacts/{contact_id}/topics\",\"path_params\":{\"contact_id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves topics for a contact"
+  },
+  {
+   "key": "PATCH /contacts/{contact_id}/topics",
+   "searchable": "PATCH /contacts/{contact_id}/topics Update topics for a contact contact_id topics",
+   "content": "{\"summary\":\"Update topics for a contact\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/contacts/{contact_id}/topics\",\"path_params\":{\"contact_id\":\"string\"},\"body\":{\"topics\":[{\"id?\":\"string\",\"subscription?\":[\"opt_in\",\"opt_out\"]}]}}}",
+   "hitl": true,
+   "label": "updates topics for a contact"
+  },
+  {
+   "key": "GET /logs",
+   "searchable": "GET /logs Retrieve a list of logs limit after before",
+   "content": "{\"summary\":\"Retrieve a list of logs\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/logs\",\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of logs"
+  },
+  {
+   "key": "GET /logs/{log_id}",
+   "searchable": "GET /logs/{log_id} Retrieve a single log log_id",
+   "content": "{\"summary\":\"Retrieve a single log\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/logs/{log_id}\",\"path_params\":{\"log_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single log"
+  },
+  {
+   "key": "GET /automations",
+   "searchable": "GET /automations Retrieve a list of automations status limit after before",
+   "content": "{\"summary\":\"Retrieve a list of automations\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/automations\",\"query\":{\"status?\":[\"enabled\",\"disabled\"],\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of automations"
+  },
+  {
+   "key": "POST /automations",
+   "searchable": "POST /automations Create an automation name status steps connections",
+   "content": "{\"summary\":\"Create an automation\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/automations\",\"body\":{\"name\":\"string\",\"status?\":[\"enabled\",\"disabled\"],\"steps\":[{\"key\":\"string\",\"type\":[\"trigger\",\"send_email\",\"delay\",\"wait_for_event\",\"condition\",\"contact_update\",\"contact_delete\",\"add_to_segment\"],\"config\":{}}],\"connections\":[{\"from\":\"string\",\"to\":\"string\",\"type?\":[\"default\",\"condition_met\",\"condition_not_met\",\"timeout\",\"event_received\"]}]}}}",
+   "hitl": true,
+   "label": "creates an automation"
+  },
+  {
+   "key": "GET /automations/{automation_id}",
+   "searchable": "GET /automations/{automation_id} Retrieve a single automation automation_id",
+   "content": "{\"summary\":\"Retrieve a single automation\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/automations/{automation_id}\",\"path_params\":{\"automation_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single automation"
+  },
+  {
+   "key": "DELETE /automations/{automation_id}",
+   "searchable": "DELETE /automations/{automation_id} Delete an automation automation_id",
+   "content": "{\"summary\":\"Delete an automation\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/automations/{automation_id}\",\"path_params\":{\"automation_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes an automation"
+  },
+  {
+   "key": "PATCH /automations/{automation_id}",
+   "searchable": "PATCH /automations/{automation_id} Update an automation automation_id name status steps connections",
+   "content": "{\"summary\":\"Update an automation\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/automations/{automation_id}\",\"path_params\":{\"automation_id\":\"string\"},\"body\":{\"name?\":\"string\",\"status?\":[\"enabled\",\"disabled\"],\"steps?\":[{\"key\":\"string\",\"type\":[\"trigger\",\"send_email\",\"delay\",\"wait_for_event\",\"condition\",\"contact_update\",\"contact_delete\",\"add_to_segment\"],\"config\":{}}],\"connections?\":[{\"from\":\"string\",\"to\":\"string\",\"type?\":[\"default\",\"condition_met\",\"condition_not_met\",\"timeout\",\"event_received\"]}]}}}",
+   "hitl": true,
+   "label": "updates an automation"
+  },
+  {
+   "key": "POST /automations/{automation_id}/duplicate",
+   "searchable": "POST /automations/{automation_id}/duplicate Duplicate an automation automation_id",
+   "content": "{\"summary\":\"Duplicate an automation\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/automations/{automation_id}/duplicate\",\"path_params\":{\"automation_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "duplicates an automation"
+  },
+  {
+   "key": "POST /automations/{automation_id}/stop",
+   "searchable": "POST /automations/{automation_id}/stop Stop an automation automation_id",
+   "content": "{\"summary\":\"Stop an automation\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/automations/{automation_id}/stop\",\"path_params\":{\"automation_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "stops an automation"
+  },
+  {
+   "key": "GET /automations/{automation_id}/runs",
+   "searchable": "GET /automations/{automation_id}/runs Retrieve a list of automation runs automation_id status limit after before",
+   "content": "{\"summary\":\"Retrieve a list of automation runs\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/automations/{automation_id}/runs\",\"path_params\":{\"automation_id\":\"string\"},\"query\":{\"status?\":\"string\",\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of automation runs"
+  },
+  {
+   "key": "GET /automations/{automation_id}/runs/{run_id}",
+   "searchable": "GET /automations/{automation_id}/runs/{run_id} Retrieve a single automation run automation_id run_id",
+   "content": "{\"summary\":\"Retrieve a single automation run\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/automations/{automation_id}/runs/{run_id}\",\"path_params\":{\"automation_id\":\"string\",\"run_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single automation run"
+  },
+  {
+   "key": "POST /automations/{automation_id}/runs/{run_id}/cancel",
+   "searchable": "POST /automations/{automation_id}/runs/{run_id}/cancel Cancel an automation run Stops a running automation run. Steps that have not started yet are skipped. Returns 422 if the run has already finished. automation_id run_id",
+   "content": "{\"summary\":\"Cancel an automation run\",\"description\":\"Stops a running automation run. Steps that have not started yet are skipped. Returns 422 if the run has already finished.\",\"api\":{\"method\":\"POST\",\"path\":\"/automations/{automation_id}/runs/{run_id}/cancel\",\"path_params\":{\"automation_id\":\"string\",\"run_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "cancels an automation run"
+  },
+  {
+   "key": "GET /events",
+   "searchable": "GET /events Retrieve a list of events limit after before",
+   "content": "{\"summary\":\"Retrieve a list of events\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/events\",\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of events"
+  },
+  {
+   "key": "POST /events",
+   "searchable": "POST /events Create an event name schema",
+   "content": "{\"summary\":\"Create an event\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/events\",\"body\":{\"name\":\"string\",\"schema?\":\"any\"}}}",
+   "hitl": true,
+   "label": "creates an event"
+  },
+  {
+   "key": "POST /events/send",
+   "searchable": "POST /events/send Send an event event contact_id email payload",
+   "content": "{\"summary\":\"Send an event\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/events/send\",\"body\":{\"event\":\"string\",\"contact_id?\":\"string\",\"email?\":\"string\",\"payload?\":{}}}}",
+   "hitl": true,
+   "label": "sends an event"
+  },
+  {
+   "key": "GET /events/{identifier}",
+   "searchable": "GET /events/{identifier} Retrieve a single event identifier",
+   "content": "{\"summary\":\"Retrieve a single event\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{identifier}\",\"path_params\":{\"identifier\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single event"
+  },
+  {
+   "key": "DELETE /events/{identifier}",
+   "searchable": "DELETE /events/{identifier} Delete an event identifier",
+   "content": "{\"summary\":\"Delete an event\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/events/{identifier}\",\"path_params\":{\"identifier\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes an event"
+  },
+  {
+   "key": "PATCH /events/{identifier}",
+   "searchable": "PATCH /events/{identifier} Update an event identifier schema",
+   "content": "{\"summary\":\"Update an event\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/events/{identifier}\",\"path_params\":{\"identifier\":\"string\"},\"body\":{\"schema\":\"any\"}}}",
+   "hitl": true,
+   "label": "updates an event"
+  },
+  {
+   "key": "GET /suppressions",
+   "searchable": "GET /suppressions Retrieve a list of suppressions origin limit after before",
+   "content": "{\"summary\":\"Retrieve a list of suppressions\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/suppressions\",\"query\":{\"origin?\":[\"bounce\",\"complaint\",\"manual\"],\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of suppressions"
+  },
+  {
+   "key": "POST /suppressions",
+   "searchable": "POST /suppressions Create a suppression email",
+   "content": "{\"summary\":\"Create a suppression\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/suppressions\",\"body\":{\"email\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a suppression"
+  },
+  {
+   "key": "POST /suppressions/batch/add",
+   "searchable": "POST /suppressions/batch/add Add up to 100 suppressions at once emails",
+   "content": "{\"summary\":\"Add up to 100 suppressions at once\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/suppressions/batch/add\",\"body\":{\"emails\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "adds up to 100 suppressions at once"
+  },
+  {
+   "key": "POST /suppressions/batch/remove",
+   "searchable": "POST /suppressions/batch/remove Remove up to 100 suppressions at once emails ids",
+   "content": "{\"summary\":\"Remove up to 100 suppressions at once\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/suppressions/batch/remove\",\"body\":{\"emails?\":[\"string\"],\"ids?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "removes up to 100 suppressions at once"
+  },
+  {
+   "key": "GET /suppressions/{suppression}",
+   "searchable": "GET /suppressions/{suppression} Retrieve a single suppression by ID or email suppression",
+   "content": "{\"summary\":\"Retrieve a single suppression by ID or email\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/suppressions/{suppression}\",\"path_params\":{\"suppression\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single suppression by ID or email"
+  },
+  {
+   "key": "DELETE /suppressions/{suppression}",
+   "searchable": "DELETE /suppressions/{suppression} Remove a single suppression by ID or email suppression",
+   "content": "{\"summary\":\"Remove a single suppression by ID or email\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/suppressions/{suppression}\",\"path_params\":{\"suppression\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes a single suppression by ID or email"
+  },
+  {
+   "key": "GET /usage",
+   "searchable": "GET /usage Retrieve account usage Retrieve your account's current usage and plan limits.",
+   "content": "{\"summary\":\"Retrieve account usage\",\"description\":\"Retrieve your account's current usage and plan limits.\",\"api\":{\"method\":\"GET\",\"path\":\"/usage\"}}",
+   "hitl": false,
+   "label": "retrieves account usage"
+  },
+  {
+   "key": "GET /inboxes",
+   "searchable": "GET /inboxes Retrieve a list of inboxes Returns the inboxes of the team, newest first. The list items carry fewer fields than a single inbox. Retrieve an inbox to get all its fields. The `after` and `before` cursors take an inbox ID, and only one of them can be passed, or the request returns a 422. A value that is not a UUID returns a 422, and an unknown ID returns a 404. limit after before",
+   "content": "{\"summary\":\"Retrieve a list of inboxes\",\"description\":\"Returns the inboxes of the team, newest first. The list items carry fewer fields than a single inbox. Retrieve an inbox to get all its fields. The `after` and `before` cursors take an inbox ID, and only one of them can be passed, or the request returns a 422. A value that is not a UUID returns a 422, and an unknown ID returns a 404.\",\"api\":{\"method\":\"GET\",\"path\":\"/inboxes\",\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of inboxes"
+  },
+  {
+   "key": "POST /inboxes",
+   "searchable": "POST /inboxes Create an inbox Creates an inbox that sends and receives email at an address on one of your domains. The domain must belong to the team. Without `forwarding`, the domain must have receiving enabled, with DKIM and SPF verified and the inbound MX record verified or pending. With `forwarding` set to `true`, the domain only needs DKIM and SPF verified for sending, and Resend generates a `receiving_address` on the team inbound domain, and a team without an inbound domain gets a 422. A domain that does not meet these rules returns a 422 validation_error. An address or receiving address that is already in use returns a 409. A team that has reached the inbox limit of its plan returns a 403 validation_error. A blocked account returns a 451. email_address name from_name forwarding",
+   "content": "{\"summary\":\"Create an inbox\",\"description\":\"Creates an inbox that sends and receives email at an address on one of your domains. The domain must belong to the team. Without `forwarding`, the domain must have receiving enabled, with DKIM and SPF verified and the inbound MX record verified or pending. With `forwarding` set to `true`, the domain only needs DKIM and SPF verified for sending, and Resend generates a `receiving_address` on the team inbound domain, and a team without an inbound domain gets a 422. A domain that does not meet these rules returns a 422 validation_error. An address or receiving address that is already in use returns a 409. A team that has reached the inbox limit of its plan returns a 403 validation_error. A blocked account returns a 451.\",\"api\":{\"method\":\"POST\",\"path\":\"/inboxes\",\"body\":{\"email_address\":\"string\",\"name?\":\"string\",\"from_name?\":\"string\",\"forwarding?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates an inbox"
+  },
+  {
+   "key": "GET /inboxes/{inbox_id}",
+   "searchable": "GET /inboxes/{inbox_id} Retrieve a single inbox by ID or email address inbox_id",
+   "content": "{\"summary\":\"Retrieve a single inbox by ID or email address\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/inboxes/{inbox_id}\",\"path_params\":{\"inbox_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single inbox by ID or email address"
+  },
+  {
+   "key": "DELETE /inboxes/{inbox_id}",
+   "searchable": "DELETE /inboxes/{inbox_id} Remove an existing inbox by ID or email address Removes the inbox. An inbox that does not exist or was already removed returns a 404 not_found. inbox_id",
+   "content": "{\"summary\":\"Remove an existing inbox by ID or email address\",\"description\":\"Removes the inbox. An inbox that does not exist or was already removed returns a 404 not_found.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/inboxes/{inbox_id}\",\"path_params\":{\"inbox_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes an existing inbox by ID or email address"
+  },
+  {
+   "key": "PATCH /inboxes/{inbox_id}",
+   "searchable": "PATCH /inboxes/{inbox_id} Update an existing inbox by ID or email address Updates the internal name of the inbox or the name recipients see when mail is sent from it. At least one of `name` or `from_name` is required. inbox_id",
+   "content": "{\"summary\":\"Update an existing inbox by ID or email address\",\"description\":\"Updates the internal name of the inbox or the name recipients see when mail is sent from it. At least one of `name` or `from_name` is required.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/inboxes/{inbox_id}\",\"path_params\":{\"inbox_id\":\"string\"},\"body\":[\"any\",\"any\"]}}",
+   "hitl": true,
+   "label": "updates an existing inbox by ID or email address"
+  },
+  {
+   "key": "GET /inboxes/{inbox_id}/agent",
+   "searchable": "GET /inboxes/{inbox_id}/agent Retrieve the agent settings for an inbox Returns the agent settings of the inbox. An inbox without a configured agent returns empty settings: `instructions` and `tone` are null and `actions` is an empty array. inbox_id",
+   "content": "{\"summary\":\"Retrieve the agent settings for an inbox\",\"description\":\"Returns the agent settings of the inbox. An inbox without a configured agent returns empty settings: `instructions` and `tone` are null and `actions` is an empty array.\",\"api\":{\"method\":\"GET\",\"path\":\"/inboxes/{inbox_id}/agent\",\"path_params\":{\"inbox_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves the agent settings for an inbox"
+  },
+  {
+   "key": "PATCH /inboxes/{inbox_id}/agent",
+   "searchable": "PATCH /inboxes/{inbox_id}/agent Update the agent settings for an inbox Updates the agent settings of the inbox. The agent is created when the inbox has none. Omitted fields keep their current value. inbox_id",
+   "content": "{\"summary\":\"Update the agent settings for an inbox\",\"description\":\"Updates the agent settings of the inbox. The agent is created when the inbox has none. Omitted fields keep their current value.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/inboxes/{inbox_id}/agent\",\"path_params\":{\"inbox_id\":\"string\"},\"body\":[\"any\",\"any\",\"any\"]}}",
+   "hitl": true,
+   "label": "updates the agent settings for an inbox"
+  },
+  {
+   "key": "GET /inboxes/{inbox_id}/labels",
+   "searchable": "GET /inboxes/{inbox_id}/labels Retrieve a list of inbox labels Returns every label on the inbox, oldest first. The list is not paginated. inbox_id",
+   "content": "{\"summary\":\"Retrieve a list of inbox labels\",\"description\":\"Returns every label on the inbox, oldest first. The list is not paginated.\",\"api\":{\"method\":\"GET\",\"path\":\"/inboxes/{inbox_id}/labels\",\"path_params\":{\"inbox_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of inbox labels"
+  },
+  {
+   "key": "POST /inboxes/{inbox_id}/labels",
+   "searchable": "POST /inboxes/{inbox_id}/labels Create a label on an inbox A label is a named, colored tag that belongs to one inbox. An inbox can have at most 100 labels. Label names are unique per inbox, compared without case. A duplicate name or a full inbox returns a 422 validation_error. inbox_id name color",
+   "content": "{\"summary\":\"Create a label on an inbox\",\"description\":\"A label is a named, colored tag that belongs to one inbox. An inbox can have at most 100 labels. Label names are unique per inbox, compared without case. A duplicate name or a full inbox returns a 422 validation_error.\",\"api\":{\"method\":\"POST\",\"path\":\"/inboxes/{inbox_id}/labels\",\"path_params\":{\"inbox_id\":\"string\"},\"body\":{\"name\":\"string\",\"color?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a label on an inbox"
+  },
+  {
+   "key": "DELETE /inboxes/{inbox_id}/labels/{label_id}",
+   "searchable": "DELETE /inboxes/{inbox_id}/labels/{label_id} Remove an existing inbox label Deletes the label and removes it from every thread that carries it. inbox_id label_id",
+   "content": "{\"summary\":\"Remove an existing inbox label\",\"description\":\"Deletes the label and removes it from every thread that carries it.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/inboxes/{inbox_id}/labels/{label_id}\",\"path_params\":{\"inbox_id\":\"string\",\"label_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes an existing inbox label"
+  },
+  {
+   "key": "PATCH /inboxes/{inbox_id}/labels/{label_id}",
+   "searchable": "PATCH /inboxes/{inbox_id}/labels/{label_id} Update an existing inbox label Renames or recolors a label. Omitted fields keep their current value. A new name must not match another label on the inbox, compared without case, or the request returns a 422 validation_error. inbox_id label_id name color",
+   "content": "{\"summary\":\"Update an existing inbox label\",\"description\":\"Renames or recolors a label. Omitted fields keep their current value. A new name must not match another label on the inbox, compared without case, or the request returns a 422 validation_error.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/inboxes/{inbox_id}/labels/{label_id}\",\"path_params\":{\"inbox_id\":\"string\",\"label_id\":\"string\"},\"body\":{\"name?\":\"string\",\"color?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates an existing inbox label"
+  },
+  {
+   "key": "GET /inboxes/{inbox_id}/threads",
+   "searchable": "GET /inboxes/{inbox_id}/threads Retrieve a list of inbox threads Returns the threads in an inbox, most recently active first. A thread is a conversation made up of one or more emails. The `after` and `before` cursors take a thread ID, and only one of them can be passed. A cursor that is not a UUID, such as a date, returns a 422 validation_error. A cursor thread that is not in the selected folders returns a 404. To find threads by text, sender, recipient, attachment, or date, use the search threads endpoint. inbox_id folders labels read limit after before",
+   "content": "{\"summary\":\"Retrieve a list of inbox threads\",\"description\":\"Returns the threads in an inbox, most recently active first. A thread is a conversation made up of one or more emails. The `after` and `before` cursors take a thread ID, and only one of them can be passed. A cursor that is not a UUID, such as a date, returns a 422 validation_error. A cursor thread that is not in the selected folders returns a 404. To find threads by text, sender, recipient, attachment, or date, use the search threads endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/inboxes/{inbox_id}/threads\",\"path_params\":{\"inbox_id\":\"string\"},\"query\":{\"folders?\":[[\"inbox\",\"archive\",\"spam\",\"sent\",\"trash\"]],\"labels?\":[\"string\"],\"read?\":\"boolean\",\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of inbox threads"
+  },
+  {
+   "key": "GET /inboxes/{inbox_id}/threads/search",
+   "searchable": "GET /inboxes/{inbox_id}/threads/search Search the threads of an inbox Finds threads by the text of their emails, who sent or received them, whether they have attachments, and their dates. Results are ordered by latest activity, newest first, and paginate like the list threads endpoint, so a cursor that is not a thread ID returns a 422. Search can be up to about a minute behind new emails. Different parameters combine, so a thread must match all of them. `folders`, `labels`, and `read` apply to the thread. `query`, `from`, `to`, `cc`, `bcc`, `has_attachment`, `start_date`, and `end_date` must all match the same email in the thread. When any of these email filters is set, the matching email must itself be in one of `folders`. For `sent`, that means an email the inbox sent. When more than 10,000 threads match, search covers the 10,000 with the newest matching email. inbox_id query from to cc bcc has_attachment start_date end_date folders labels read limit after before",
+   "content": "{\"summary\":\"Search the threads of an inbox\",\"description\":\"Finds threads by the text of their emails, who sent or received them, whether they have attachments, and their dates. Results are ordered by latest activity, newest first, and paginate like the list threads endpoint, so a cursor that is not a thread ID returns a 422. Search can be up to about a minute behind new emails. Different parameters combine, so a thread must match all of them. `folders`, `labels`, and `read` apply to the thread. `query`, `from`, `to`, `cc`, `bcc`, `has_attachment`, `start_date`, and `end_date` must all match the same email in the thread. When any of these email filters is set, the matching email must itself be in one of `folders`. For `sent`, that means an email the inbox sent. When more than 10,000 threads match, search covers the 10,000 with the newest matching email.\",\"api\":{\"method\":\"GET\",\"path\":\"/inboxes/{inbox_id}/threads/search\",\"path_params\":{\"inbox_id\":\"string\"},\"query\":{\"query?\":\"string\",\"from?\":[\"string\"],\"to?\":[\"string\"],\"cc?\":[\"string\"],\"bcc?\":[\"string\"],\"has_attachment?\":\"boolean\",\"start_date?\":\"string\",\"end_date?\":\"string\",\"folders?\":[[\"inbox\",\"archive\",\"spam\",\"sent\",\"trash\"]],\"labels?\":[\"string\"],\"read?\":\"boolean\",\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches the threads of an inbox"
+  },
+  {
+   "key": "GET /inboxes/{inbox_id}/threads/{thread_id}",
+   "searchable": "GET /inboxes/{inbox_id}/threads/{thread_id} Retrieve a single inbox thread Returns the thread summary. The emails in the thread are listed with the list thread emails endpoint. inbox_id thread_id",
+   "content": "{\"summary\":\"Retrieve a single inbox thread\",\"description\":\"Returns the thread summary. The emails in the thread are listed with the list thread emails endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/inboxes/{inbox_id}/threads/{thread_id}\",\"path_params\":{\"inbox_id\":\"string\",\"thread_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single inbox thread"
+  },
+  {
+   "key": "DELETE /inboxes/{inbox_id}/threads/{thread_id}",
+   "searchable": "DELETE /inboxes/{inbox_id}/threads/{thread_id} Remove an existing inbox thread Moves the thread to `trash` and schedules it for deletion in 30 days. This is reversible. To restore the thread, update its `folder` to `inbox`, `archive`, or `spam`, which also clears the deletion deadline. inbox_id thread_id",
+   "content": "{\"summary\":\"Remove an existing inbox thread\",\"description\":\"Moves the thread to `trash` and schedules it for deletion in 30 days. This is reversible. To restore the thread, update its `folder` to `inbox`, `archive`, or `spam`, which also clears the deletion deadline.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/inboxes/{inbox_id}/threads/{thread_id}\",\"path_params\":{\"inbox_id\":\"string\",\"thread_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes an existing inbox thread"
+  },
+  {
+   "key": "PATCH /inboxes/{inbox_id}/threads/{thread_id}",
+   "searchable": "PATCH /inboxes/{inbox_id}/threads/{thread_id} Update an existing inbox thread Marks a thread read or unread, or moves it to a folder. At least one of `read` or `folder` is required. To change the labels of a thread, use the add, set, and remove thread labels endpoints. This endpoint ignores the removed `add_label_ids` and `remove_label_ids` fields, so a body with only those fields returns a 422 validation_error. Moving a thread out of `trash` restores it and clears its deletion deadline. The changes apply in this order: `read`, then `folder`. They are not atomic. inbox_id thread_id",
+   "content": "{\"summary\":\"Update an existing inbox thread\",\"description\":\"Marks a thread read or unread, or moves it to a folder. At least one of `read` or `folder` is required. To change the labels of a thread, use the add, set, and remove thread labels endpoints. This endpoint ignores the removed `add_label_ids` and `remove_label_ids` fields, so a body with only those fields returns a 422 validation_error. Moving a thread out of `trash` restores it and clears its deletion deadline. The changes apply in this order: `read`, then `folder`. They are not atomic.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/inboxes/{inbox_id}/threads/{thread_id}\",\"path_params\":{\"inbox_id\":\"string\",\"thread_id\":\"string\"},\"body\":[\"any\",\"any\"]}}",
+   "hitl": true,
+   "label": "updates an existing inbox thread"
+  },
+  {
+   "key": "PUT /inboxes/{inbox_id}/threads/{thread_id}/labels",
+   "searchable": "PUT /inboxes/{inbox_id}/threads/{thread_id}/labels Set the labels of an inbox thread Replaces every label on the thread with the given labels, in one atomic change. Labels on the thread that are not in the list are taken off it. The labels themselves are kept. An empty array takes every label off the thread. The response lists every label on the thread after the change. A label ID that is not a label of the inbox returns a 404 `Label not found.`, and nothing changes. A thread that does not exist in the inbox returns a 404 `Thread not found.`. inbox_id thread_id labels",
+   "content": "{\"summary\":\"Set the labels of an inbox thread\",\"description\":\"Replaces every label on the thread with the given labels, in one atomic change. Labels on the thread that are not in the list are taken off it. The labels themselves are kept. An empty array takes every label off the thread. The response lists every label on the thread after the change. A label ID that is not a label of the inbox returns a 404 `Label not found.`, and nothing changes. A thread that does not exist in the inbox returns a 404 `Thread not found.`.\",\"api\":{\"method\":\"PUT\",\"path\":\"/inboxes/{inbox_id}/threads/{thread_id}/labels\",\"path_params\":{\"inbox_id\":\"string\",\"thread_id\":\"string\"},\"body\":{\"labels\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "sets the labels of an inbox thread"
+  },
+  {
+   "key": "POST /inboxes/{inbox_id}/threads/{thread_id}/labels",
+   "searchable": "POST /inboxes/{inbox_id}/threads/{thread_id}/labels Add labels to an inbox thread Applies one or more labels to the thread. Labels already on the thread stay on it. The response lists every label on the thread after the change. A label ID that is not a label of the inbox returns a 404 `Label not found.`, and nothing changes. A thread that does not exist in the inbox returns a 404 `Thread not found.`. To replace the labels of the thread, use the set thread labels endpoint. inbox_id thread_id labels",
+   "content": "{\"summary\":\"Add labels to an inbox thread\",\"description\":\"Applies one or more labels to the thread. Labels already on the thread stay on it. The response lists every label on the thread after the change. A label ID that is not a label of the inbox returns a 404 `Label not found.`, and nothing changes. A thread that does not exist in the inbox returns a 404 `Thread not found.`. To replace the labels of the thread, use the set thread labels endpoint.\",\"api\":{\"method\":\"POST\",\"path\":\"/inboxes/{inbox_id}/threads/{thread_id}/labels\",\"path_params\":{\"inbox_id\":\"string\",\"thread_id\":\"string\"},\"body\":{\"labels\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "adds labels to an inbox thread"
+  },
+  {
+   "key": "DELETE /inboxes/{inbox_id}/threads/{thread_id}/labels/{label_id}",
+   "searchable": "DELETE /inboxes/{inbox_id}/threads/{thread_id}/labels/{label_id} Remove a label from an inbox thread Takes one label off the thread. The label itself is kept, and stays on every other thread that carries it. To delete the label, use the remove inbox label endpoint. The response lists every label on the thread after the change. A label that is not on the thread returns a 200 with the current labels. A label ID that is not a label of the inbox returns a 404 `Label not found.`. A thread that does not exist in the inbox returns a 404 `Thread not found.`. inbox_id thread_id label_id",
+   "content": "{\"summary\":\"Remove a label from an inbox thread\",\"description\":\"Takes one label off the thread. The label itself is kept, and stays on every other thread that carries it. To delete the label, use the remove inbox label endpoint. The response lists every label on the thread after the change. A label that is not on the thread returns a 200 with the current labels. A label ID that is not a label of the inbox returns a 404 `Label not found.`. A thread that does not exist in the inbox returns a 404 `Thread not found.`.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/inboxes/{inbox_id}/threads/{thread_id}/labels/{label_id}\",\"path_params\":{\"inbox_id\":\"string\",\"thread_id\":\"string\",\"label_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes a label from an inbox thread"
+  },
+  {
+   "key": "GET /inboxes/{inbox_id}/threads/{thread_id}/emails",
+   "searchable": "GET /inboxes/{inbox_id}/threads/{thread_id}/emails Retrieve a list of thread emails Returns the messages of a thread, oldest first. Pass the `id` of the last message as `after` to get the next, newer page. Pass the `id` of the first message as `before` to get the previous, older page. Passing both `after` and `before`, or a cursor that is not a UUID, returns a 422. A cursor that is not a message of the thread returns a 404. inbox_id thread_id limit after before",
+   "content": "{\"summary\":\"Retrieve a list of thread emails\",\"description\":\"Returns the messages of a thread, oldest first. Pass the `id` of the last message as `after` to get the next, newer page. Pass the `id` of the first message as `before` to get the previous, older page. Passing both `after` and `before`, or a cursor that is not a UUID, returns a 422. A cursor that is not a message of the thread returns a 404.\",\"api\":{\"method\":\"GET\",\"path\":\"/inboxes/{inbox_id}/threads/{thread_id}/emails\",\"path_params\":{\"inbox_id\":\"string\",\"thread_id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of thread emails"
+  },
+  {
+   "key": "GET /inboxes/{inbox_id}/threads/{thread_id}/emails/{email_id}",
+   "searchable": "GET /inboxes/{inbox_id}/threads/{thread_id}/emails/{email_id} Retrieve a single thread email inbox_id thread_id email_id",
+   "content": "{\"summary\":\"Retrieve a single thread email\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/inboxes/{inbox_id}/threads/{thread_id}/emails/{email_id}\",\"path_params\":{\"inbox_id\":\"string\",\"thread_id\":\"string\",\"email_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single thread email"
+  },
+  {
+   "key": "POST /inboxes/{inbox_id}/threads/{thread_id}/emails/{email_id}/reply",
+   "searchable": "POST /inboxes/{inbox_id}/threads/{thread_id}/emails/{email_id}/reply Reply to a thread email Sends a reply from the inbox address right away, with no stored draft. The `to` recipients come from the message you reply to. For a message the inbox received, the reply goes to its `Reply-To` addresses, or to its sender when it has no `Reply-To`. For a message the inbox sent, the reply goes to that message's `to` recipients. Set `reply_all` to also copy the other recipients of the message. The reply threads under the message through the `In-Reply-To` and `References` headers. When no recipient can be found for the reply, the request returns a 422. The whole email, encoded, can be at most 40 MB, or the request returns a 422. Idempotency-Key inbox_id thread_id email_id",
+   "content": "{\"summary\":\"Reply to a thread email\",\"description\":\"Sends a reply from the inbox address right away, with no stored draft. The `to` recipients come from the message you reply to. For a message the inbox received, the reply goes to its `Reply-To` addresses, or to its sender when it has no `Reply-To`. For a message the inbox sent, the reply goes to that message's `to` recipients. Set `reply_all` to also copy the other recipients of the message. The reply threads under the message through the `In-Reply-To` and `References` headers. When no recipient can be found for the reply, the request returns a 422. The whole email, encoded, can be at most 40 MB, or the request returns a 422.\",\"api\":{\"method\":\"POST\",\"path\":\"/inboxes/{inbox_id}/threads/{thread_id}/emails/{email_id}/reply\",\"path_params\":{\"inbox_id\":\"string\",\"thread_id\":\"string\",\"email_id\":\"string\"},\"body\":[\"any\",\"any\"]}}",
+   "hitl": true,
+   "label": "creates reply to a thread email"
+  },
+  {
+   "key": "POST /inboxes/{inbox_id}/threads/{thread_id}/emails/{email_id}/forward",
+   "searchable": "POST /inboxes/{inbox_id}/threads/{thread_id}/emails/{email_id}/forward Forward a thread email Forwards a message from the inbox address right away, with no stored draft. The original message is quoted under a forwarded-message banner, below the optional `html` or `text` note. The attachments of the original message are sent with the forward, together with any `attachments` you add. The request returns a 422 when they exceed 25 MB of `content` in total. An original attachment that was sent from a URL (`path`) cannot be forwarded, and the request returns a 422. The whole email, encoded, can be at most 40 MB, or the request returns a 422. Idempotency-Key inbox_id thread_id email_id to cc bcc html text subject attachments headers",
+   "content": "{\"summary\":\"Forward a thread email\",\"description\":\"Forwards a message from the inbox address right away, with no stored draft. The original message is quoted under a forwarded-message banner, below the optional `html` or `text` note. The attachments of the original message are sent with the forward, together with any `attachments` you add. The request returns a 422 when they exceed 25 MB of `content` in total. An original attachment that was sent from a URL (`path`) cannot be forwarded, and the request returns a 422. The whole email, encoded, can be at most 40 MB, or the request returns a 422.\",\"api\":{\"method\":\"POST\",\"path\":\"/inboxes/{inbox_id}/threads/{thread_id}/emails/{email_id}/forward\",\"path_params\":{\"inbox_id\":\"string\",\"thread_id\":\"string\",\"email_id\":\"string\"},\"body\":{\"to\":[\"string\",[\"string\"]],\"cc?\":[\"string\",[\"string\"],\"null\"],\"bcc?\":[\"string\",[\"string\"],\"null\"],\"html?\":\"string\",\"text?\":\"string\",\"subject?\":\"string\",\"attachments?\":\"any\",\"headers?\":{\"[key]\":\"string\"}}}}",
+   "hitl": true,
+   "label": "forwards a thread email"
+  },
+  {
+   "key": "GET /inboxes/{inbox_id}/drafts",
+   "searchable": "GET /inboxes/{inbox_id}/drafts Retrieve a list of drafts Returns the unsent drafts on the inbox, most recently updated first. The `after` and `before` cursors take a Draft ID from the current page, and only one of them can be passed. A cursor that is not a UUID, or both cursors together, return a 422. A cursor that is not an unsent draft on this inbox returns a 404. inbox_id limit after before",
+   "content": "{\"summary\":\"Retrieve a list of drafts\",\"description\":\"Returns the unsent drafts on the inbox, most recently updated first. The `after` and `before` cursors take a Draft ID from the current page, and only one of them can be passed. A cursor that is not a UUID, or both cursors together, return a 422. A cursor that is not an unsent draft on this inbox returns a 404.\",\"api\":{\"method\":\"GET\",\"path\":\"/inboxes/{inbox_id}/drafts\",\"path_params\":{\"inbox_id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a list of drafts"
+  },
+  {
+   "key": "POST /inboxes/{inbox_id}/drafts",
+   "searchable": "POST /inboxes/{inbox_id}/drafts Create a draft Creates an unsent draft on the inbox. Omit `thread_id` and `reply_to_email_id` for a draft that starts a new thread. Pass both together for a reply draft in an existing thread. A reply draft without `to` is addressed to the sender of the email it replies to, or to its Reply-To when set. For an email the inbox sent, it defaults to that email's `to` recipients. Send `to: []` to leave it empty. At least one of `to`, `cc`, `bcc`, `subject`, `text`, `html` or `attachments` must be non-empty. The combined recipients of `to`, `cc` and `bcc` cannot exceed 50. Attachments are stored on the draft, so a `path` file is downloaded when the request is made. Returns 201 for a new draft. Only one unsent reply draft can target an email, so a reply draft request for an email that already has one returns 200 with the ID of the existing draft. An unknown `thread_id`, or a `reply_to_email_id` that is not in that thread, returns a 404. That request ignores every other field, except `attachments`, which replaces the attachments of the existing draft when sent. A reply draft created without `subject` stores an empty subject. When it is sent, it takes the thread subject, prefixed with `Re:` when it does not already start with it. Idempotency-Key inbox_id to cc bcc subject html text attachments thread_id reply_to_email_id",
+   "content": "{\"summary\":\"Create a draft\",\"description\":\"Creates an unsent draft on the inbox. Omit `thread_id` and `reply_to_email_id` for a draft that starts a new thread. Pass both together for a reply draft in an existing thread. A reply draft without `to` is addressed to the sender of the email it replies to, or to its Reply-To when set. For an email the inbox sent, it defaults to that email's `to` recipients. Send `to: []` to leave it empty. At least one of `to`, `cc`, `bcc`, `subject`, `text`, `html` or `attachments` must be non-empty. The combined recipients of `to`, `cc` and `bcc` cannot exceed 50. Attachments are stored on the draft, so a `path` file is downloaded when the request is made. Returns 201 for a new draft. Only one unsent reply draft can target an email, so a reply draft request for an email that already has one returns 200 with the ID of the existing draft. An unknown `thread_id`, or a `reply_to_email_id` that is not in that thread, returns a 404. That request ignores every other field, except `attachments`, which replaces the attachments of the existing draft when sent. A reply draft created without `subject` stores an empty subject. When it is sent, it takes the thread subject, prefixed with `Re:` when it does not already start with it.\",\"api\":{\"method\":\"POST\",\"path\":\"/inboxes/{inbox_id}/drafts\",\"path_params\":{\"inbox_id\":\"string\"},\"body\":{\"to?\":[\"string\",[\"string\"],\"null\"],\"cc?\":[\"string\",[\"string\"],\"null\"],\"bcc?\":[\"string\",[\"string\"],\"null\"],\"subject?\":\"any\",\"html?\":\"any\",\"text?\":\"any\",\"attachments?\":\"any\",\"thread_id?\":\"string\",\"reply_to_email_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a draft"
+  },
+  {
+   "key": "GET /inboxes/{inbox_id}/drafts/{draft_id}",
+   "searchable": "GET /inboxes/{inbox_id}/drafts/{draft_id} Retrieve a single draft inbox_id draft_id",
+   "content": "{\"summary\":\"Retrieve a single draft\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/inboxes/{inbox_id}/drafts/{draft_id}\",\"path_params\":{\"inbox_id\":\"string\",\"draft_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a single draft"
+  },
+  {
+   "key": "DELETE /inboxes/{inbox_id}/drafts/{draft_id}",
+   "searchable": "DELETE /inboxes/{inbox_id}/drafts/{draft_id} Remove an existing draft Discards an unsent draft. A draft that was already sent, or that changed during the request, returns a 409. inbox_id draft_id",
+   "content": "{\"summary\":\"Remove an existing draft\",\"description\":\"Discards an unsent draft. A draft that was already sent, or that changed during the request, returns a 409.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/inboxes/{inbox_id}/drafts/{draft_id}\",\"path_params\":{\"inbox_id\":\"string\",\"draft_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes an existing draft"
+  },
+  {
+   "key": "PATCH /inboxes/{inbox_id}/drafts/{draft_id}",
+   "searchable": "PATCH /inboxes/{inbox_id}/drafts/{draft_id} Update an existing draft Updates the content of an unsent draft. Omitted fields are left unchanged. Send at least one of `to`, `cc`, `bcc`, `subject`, `text`, `html` or `attachments`. Sending `attachments` replaces every attachment on the draft. A request that sets `text` or `html` replaces the whole body. The body part you omit from that request becomes `null`. The merged draft must still contain at least one non-empty field, and its combined recipients cannot exceed 50. A draft that was already sent, or that changed during the request, returns a 409. The response holds only the Draft ID. Retrieve the draft to read its content. inbox_id draft_id",
+   "content": "{\"summary\":\"Update an existing draft\",\"description\":\"Updates the content of an unsent draft. Omitted fields are left unchanged. Send at least one of `to`, `cc`, `bcc`, `subject`, `text`, `html` or `attachments`. Sending `attachments` replaces every attachment on the draft. A request that sets `text` or `html` replaces the whole body. The body part you omit from that request becomes `null`. The merged draft must still contain at least one non-empty field, and its combined recipients cannot exceed 50. A draft that was already sent, or that changed during the request, returns a 409. The response holds only the Draft ID. Retrieve the draft to read its content.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/inboxes/{inbox_id}/drafts/{draft_id}\",\"path_params\":{\"inbox_id\":\"string\",\"draft_id\":\"string\"},\"body\":[\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\"]}}",
+   "hitl": true,
+   "label": "updates an existing draft"
+  },
+  {
+   "key": "POST /inboxes/{inbox_id}/drafts/{draft_id}/send",
+   "searchable": "POST /inboxes/{inbox_id}/drafts/{draft_id}/send Send a draft Sends the draft from the inbox address. A reply draft is sent in its thread. A draft without a thread starts a new thread. The draft must have at least one `to` recipient and `html` or `text`, or the request returns a 422. A standalone draft also needs a non-empty `subject`. A reply draft with an empty `subject` is sent with the thread subject, prefixed with `Re:` when it does not already start with it. A draft that was already sent returns a 409. The request body is optional and takes only `headers`. The whole email, encoded, can be at most 40 MB, or the request returns a 422. Idempotency-Key inbox_id draft_id headers",
+   "content": "{\"summary\":\"Send a draft\",\"description\":\"Sends the draft from the inbox address. A reply draft is sent in its thread. A draft without a thread starts a new thread. The draft must have at least one `to` recipient and `html` or `text`, or the request returns a 422. A standalone draft also needs a non-empty `subject`. A reply draft with an empty `subject` is sent with the thread subject, prefixed with `Re:` when it does not already start with it. A draft that was already sent returns a 409. The request body is optional and takes only `headers`. The whole email, encoded, can be at most 40 MB, or the request returns a 422.\",\"api\":{\"method\":\"POST\",\"path\":\"/inboxes/{inbox_id}/drafts/{draft_id}/send\",\"path_params\":{\"inbox_id\":\"string\",\"draft_id\":\"string\"},\"body\":{\"headers?\":{\"[key]\":\"string\"}}}}",
+   "hitl": true,
+   "label": "sends a draft"
+  }
+ ]
+}

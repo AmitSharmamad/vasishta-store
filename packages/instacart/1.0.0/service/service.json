@@ -1,0 +1,42 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://connect.instacart.com",
+  "version": "v1"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "connect.instacart.com"
+  ],
+  "allowed_headers": [
+   "Accept-Language"
+  ],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "POST /idp/v1/products/products_link",
+   "searchable": "POST /idp/v1/products/products_link Create a shopping list page Creates a shopping list page on Instacart Marketplace and generates a shareable link (answered as products_link_url). When users click the link, they can select a store, add products to their cart, and check out. Each request must include an array of line items; at minimum a product name for each. If a line item includes a UPC, Instacart searches by UPC first. Best practice: cache the generated URL and reuse it; only generate a new one when the list changes. A 429 means the per-second rate limit was exceeded. Accept-Language title image_url link_type expires_in instructions line_items landing_page_configuration",
+   "content": "{\"summary\":\"Create a shopping list page\",\"description\":\"Creates a shopping list page on Instacart Marketplace and generates a shareable link (answered as products_link_url). When users click the link, they can select a store, add products to their cart, and check out. Each request must include an array of line items; at minimum a product name for each. If a line item includes a UPC, Instacart searches by UPC first. Best practice: cache the generated URL and reuse it; only generate a new one when the list changes. A 429 means the per-second rate limit was exceeded.\",\"api\":{\"method\":\"POST\",\"path\":\"/idp/v1/products/products_link\",\"body\":{\"title\":\"string\",\"image_url?\":\"string\",\"link_type?\":[\"shopping_list\",\"recipe\"],\"expires_in?\":\"integer\",\"instructions?\":[\"string\"],\"line_items\":[{\"name\":\"string\",\"display_text?\":\"string\",\"product_ids?\":[\"integer\"],\"upcs?\":[\"string\"],\"quantity?\":\"number\",\"unit?\":\"string\",\"line_item_measurements?\":[{\"quantity?\":\"number\",\"unit?\":\"string\"}],\"filters?\":{\"brand_filters?\":[\"string\"],\"health_filters?\":[[\"ORGANIC\",\"GLUTEN_FREE\",\"FAT_FREE\",\"VEGAN\",\"KOSHER\",\"SUGAR_FREE\",\"LOW_FAT\"]]}}],\"landing_page_configuration?\":{\"partner_linkback_url?\":\"string\",\"enable_pantry_items?\":\"boolean\"}}}}",
+   "hitl": true,
+   "label": "creates a shopping list page"
+  },
+  {
+   "key": "POST /idp/v1/products/recipe",
+   "searchable": "POST /idp/v1/products/recipe Create a recipe page Creates a recipe page on Instacart Marketplace and generates a link to the page (answered as products_link_url). When a user clicks the link, they can select a store, add ingredients as products to a cart, and check out. Each request must include an array of ingredients; at minimum a product name for each (only the name in the name attribute). Best practice: cache the generated recipe page URL and reuse it unless the recipe changes. Accept-Language title image_url author servings cooking_time external_reference_id content_creator_credit_info expires_in instructions ingredients landing_page_configuration",
+   "content": "{\"summary\":\"Create a recipe page\",\"description\":\"Creates a recipe page on Instacart Marketplace and generates a link to the page (answered as products_link_url). When a user clicks the link, they can select a store, add ingredients as products to a cart, and check out. Each request must include an array of ingredients; at minimum a product name for each (only the name in the name attribute). Best practice: cache the generated recipe page URL and reuse it unless the recipe changes.\",\"api\":{\"method\":\"POST\",\"path\":\"/idp/v1/products/recipe\",\"body\":{\"title\":\"string\",\"image_url?\":\"string\",\"author?\":\"string\",\"servings?\":\"integer\",\"cooking_time?\":\"integer\",\"external_reference_id?\":\"string\",\"content_creator_credit_info?\":\"string\",\"expires_in?\":\"integer\",\"instructions?\":[\"string\"],\"ingredients\":[{\"name\":\"string\",\"display_text?\":\"string\",\"product_ids?\":[\"integer\"],\"upcs?\":[\"string\"],\"measurements?\":[{\"quantity?\":\"number\",\"unit?\":\"string\"}],\"filters?\":{\"brand_filters?\":[\"string\"],\"health_filters?\":[[\"ORGANIC\",\"GLUTEN_FREE\",\"FAT_FREE\",\"VEGAN\",\"KOSHER\",\"SUGAR_FREE\",\"LOW_FAT\"]]}}],\"landing_page_configuration?\":{\"partner_linkback_url?\":\"string\",\"enable_pantry_items?\":\"boolean\"}}}}",
+   "hitl": true,
+   "label": "creates a recipe page"
+  },
+  {
+   "key": "GET /idp/v1/retailers",
+   "searchable": "GET /idp/v1/retailers Get nearby retailers Gets a list of nearby retailers based on the specified postal code and country code. Each retailer has retailer_key, name and retailer_logo_url. postal_code country_code Accept-Language",
+   "content": "{\"summary\":\"Get nearby retailers\",\"description\":\"Gets a list of nearby retailers based on the specified postal code and country code. Each retailer has retailer_key, name and retailer_logo_url.\",\"api\":{\"method\":\"GET\",\"path\":\"/idp/v1/retailers\",\"query\":{\"postal_code\":\"string\",\"country_code\":[\"US\",\"CA\"]}}}",
+   "hitl": false,
+   "label": "gets nearby retailers"
+  }
+ ]
+}

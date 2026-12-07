@@ -1,0 +1,86 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://hacker-news.firebaseio.com/v0",
+  "version": "v0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "hacker-news.firebaseio.com"
+  ],
+  "allowed_headers": [],
+  "type": "public"
+ },
+ "documents": [
+  {
+   "key": "GET /item/{id}.json",
+   "searchable": "GET /item/{id}.json Get an item Stories, comments, jobs, Ask HNs and polls are all items, identified by unique integer ids. Properties (only id is always present): id, deleted (true if deleted), type (job, story, comment, poll or pollopt), by (author's username), time (Unix time), text (comment, story or poll text, HTML), dead, parent (a comment's parent: another comment or the story), poll (a pollopt's poll), kids (ids of the item's comments in ranked display order), url, score (story score or pollopt votes), title (HTML), parts (a poll's pollopts in display order), descendants (total comment count of a story or poll). id print",
+   "content": "{\"summary\":\"Get an item\",\"description\":\"Stories, comments, jobs, Ask HNs and polls are all items, identified by unique integer ids. Properties (only id is always present): id, deleted (true if deleted), type (job, story, comment, poll or pollopt), by (author's username), time (Unix time), text (comment, story or poll text, HTML), dead, parent (a comment's parent: another comment or the story), poll (a pollopt's poll), kids (ids of the item's comments in ranked display order), url, score (story score or pollopt votes), title (HTML), parts (a poll's pollopts in display order), descendants (total comment count of a story or poll).\",\"api\":{\"method\":\"GET\",\"path\":\"/item/{id}.json\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"print?\":[\"pretty\"]}}}",
+   "hitl": false,
+   "label": "gets an item"
+  },
+  {
+   "key": "GET /user/{id}.json",
+   "searchable": "GET /user/{id}.json Get a user Only users that have public activity (comments or story submissions) on the site are available. Properties: id (username), created (Unix time), karma, about (optional self-description, HTML), submitted (list of the user's stories, polls and comments). id print",
+   "content": "{\"summary\":\"Get a user\",\"description\":\"Only users that have public activity (comments or story submissions) on the site are available. Properties: id (username), created (Unix time), karma, about (optional self-description, HTML), submitted (list of the user's stories, polls and comments).\",\"api\":{\"method\":\"GET\",\"path\":\"/user/{id}.json\",\"path_params\":{\"id\":\"string\"},\"query\":{\"print?\":[\"pretty\"]}}}",
+   "hitl": false,
+   "label": "gets a user"
+  },
+  {
+   "key": "GET /maxitem.json",
+   "searchable": "GET /maxitem.json Get the largest item id The current largest item id. Walk backward from here to discover all items. print",
+   "content": "{\"summary\":\"Get the largest item id\",\"description\":\"The current largest item id. Walk backward from here to discover all items.\",\"api\":{\"method\":\"GET\",\"path\":\"/maxitem.json\",\"query\":{\"print?\":[\"pretty\"]}}}",
+   "hitl": false,
+   "label": "gets the largest item id"
+  },
+  {
+   "key": "GET /topstories.json",
+   "searchable": "GET /topstories.json List top stories Up to 500 top stories (also contains jobs). Answers a JSON array of item ids; read each with /item/{id}.json. print",
+   "content": "{\"summary\":\"List top stories\",\"description\":\"Up to 500 top stories (also contains jobs). Answers a JSON array of item ids; read each with /item/{id}.json.\",\"api\":{\"method\":\"GET\",\"path\":\"/topstories.json\",\"query\":{\"print?\":[\"pretty\"]}}}",
+   "hitl": false,
+   "label": "lists top stories"
+  },
+  {
+   "key": "GET /newstories.json",
+   "searchable": "GET /newstories.json List new stories Up to 500 new stories. Answers a JSON array of item ids; read each with /item/{id}.json. print",
+   "content": "{\"summary\":\"List new stories\",\"description\":\"Up to 500 new stories. Answers a JSON array of item ids; read each with /item/{id}.json.\",\"api\":{\"method\":\"GET\",\"path\":\"/newstories.json\",\"query\":{\"print?\":[\"pretty\"]}}}",
+   "hitl": false,
+   "label": "lists new stories"
+  },
+  {
+   "key": "GET /beststories.json",
+   "searchable": "GET /beststories.json List best stories The best stories. Answers a JSON array of item ids; read each with /item/{id}.json. print",
+   "content": "{\"summary\":\"List best stories\",\"description\":\"The best stories. Answers a JSON array of item ids; read each with /item/{id}.json.\",\"api\":{\"method\":\"GET\",\"path\":\"/beststories.json\",\"query\":{\"print?\":[\"pretty\"]}}}",
+   "hitl": false,
+   "label": "lists best stories"
+  },
+  {
+   "key": "GET /askstories.json",
+   "searchable": "GET /askstories.json List Ask HN stories Up to 200 of the latest Ask HN stories. Answers a JSON array of item ids; read each with /item/{id}.json. print",
+   "content": "{\"summary\":\"List Ask HN stories\",\"description\":\"Up to 200 of the latest Ask HN stories. Answers a JSON array of item ids; read each with /item/{id}.json.\",\"api\":{\"method\":\"GET\",\"path\":\"/askstories.json\",\"query\":{\"print?\":[\"pretty\"]}}}",
+   "hitl": false,
+   "label": "lists ask HN stories"
+  },
+  {
+   "key": "GET /showstories.json",
+   "searchable": "GET /showstories.json List Show HN stories Up to 200 of the latest Show HN stories. Answers a JSON array of item ids; read each with /item/{id}.json. print",
+   "content": "{\"summary\":\"List Show HN stories\",\"description\":\"Up to 200 of the latest Show HN stories. Answers a JSON array of item ids; read each with /item/{id}.json.\",\"api\":{\"method\":\"GET\",\"path\":\"/showstories.json\",\"query\":{\"print?\":[\"pretty\"]}}}",
+   "hitl": false,
+   "label": "lists show HN stories"
+  },
+  {
+   "key": "GET /jobstories.json",
+   "searchable": "GET /jobstories.json List job stories Up to 200 of the latest Job stories. Answers a JSON array of item ids; read each with /item/{id}.json. print",
+   "content": "{\"summary\":\"List job stories\",\"description\":\"Up to 200 of the latest Job stories. Answers a JSON array of item ids; read each with /item/{id}.json.\",\"api\":{\"method\":\"GET\",\"path\":\"/jobstories.json\",\"query\":{\"print?\":[\"pretty\"]}}}",
+   "hitl": false,
+   "label": "lists job stories"
+  },
+  {
+   "key": "GET /updates.json",
+   "searchable": "GET /updates.json List changed items and profiles The item and profile changes: an object with `items` (ids of changed items) and `profiles` (usernames of changed profiles). print",
+   "content": "{\"summary\":\"List changed items and profiles\",\"description\":\"The item and profile changes: an object with `items` (ids of changed items) and `profiles` (usernames of changed profiles).\",\"api\":{\"method\":\"GET\",\"path\":\"/updates.json\",\"query\":{\"print?\":[\"pretty\"]}}}",
+   "hitl": false,
+   "label": "lists changed items and profiles"
+  }
+ ]
+}

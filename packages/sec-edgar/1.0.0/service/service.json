@@ -1,0 +1,53 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://data.sec.gov",
+  "version": "1.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "data.sec.gov"
+  ],
+  "allowed_headers": [
+   "User-Agent"
+  ],
+  "type": "public"
+ },
+ "documents": [
+  {
+   "key": "GET /submissions/CIK{cik}.json",
+   "searchable": "GET /submissions/CIK{cik}.json Get the filing history of an entity Returns an entity's current filing history plus metadata such as current name, former names, tickers and exchanges, SIC code and addresses. `filings.recent` holds at least one year of filings or the 1,000 most recent (whichever is more) as compact columnar arrays. If the entity has more filings, `filings.files` lists additional JSON files with the date range each one covers. cik User-Agent",
+   "content": "{\"summary\":\"Get the filing history of an entity\",\"description\":\"Returns an entity's current filing history plus metadata such as current name, former names, tickers and exchanges, SIC code and addresses. `filings.recent` holds at least one year of filings or the 1,000 most recent (whichever is more) as compact columnar arrays. If the entity has more filings, `filings.files` lists additional JSON files with the date range each one covers.\",\"api\":{\"method\":\"GET\",\"path\":\"/submissions/CIK{cik}.json\",\"path_params\":{\"cik\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the filing history of an entity"
+  },
+  {
+   "key": "GET /submissions/CIK{cik}-submissions-{page}.json",
+   "searchable": "GET /submissions/CIK{cik}-submissions-{page}.json Get an older page of an entity filing history Returns one of the additional filing-history files named in `filings.files[].name` of the main submissions response (for example CIK0000320193-submissions-001.json), in the same columnar layout as `filings.recent`. The URL pattern is taken from those file names; the docs only say that `files` contains an array of additional JSON files. cik page User-Agent",
+   "content": "{\"summary\":\"Get an older page of an entity filing history\",\"description\":\"Returns one of the additional filing-history files named in `filings.files[].name` of the main submissions response (for example CIK0000320193-submissions-001.json), in the same columnar layout as `filings.recent`. The URL pattern is taken from those file names; the docs only say that `files` contains an array of additional JSON files.\",\"api\":{\"method\":\"GET\",\"path\":\"/submissions/CIK{cik}-submissions-{page}.json\",\"path_params\":{\"cik\":\"string\",\"page\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an older page of an entity filing history"
+  },
+  {
+   "key": "GET /api/xbrl/companyconcept/CIK{cik}/{taxonomy}/{tag}.json",
+   "searchable": "GET /api/xbrl/companyconcept/CIK{cik}/{taxonomy}/{tag}.json Get all disclosures of one XBRL concept for a company Returns all the XBRL disclosures from a single company (CIK) and concept (a taxonomy and tag) in one JSON document, with a separate array of facts for each unit of measure the company disclosed (e.g. USD and CAD). Only facts in non-custom taxonomies that apply to the entire filing entity are included. cik taxonomy tag User-Agent",
+   "content": "{\"summary\":\"Get all disclosures of one XBRL concept for a company\",\"description\":\"Returns all the XBRL disclosures from a single company (CIK) and concept (a taxonomy and tag) in one JSON document, with a separate array of facts for each unit of measure the company disclosed (e.g. USD and CAD). Only facts in non-custom taxonomies that apply to the entire filing entity are included.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/xbrl/companyconcept/CIK{cik}/{taxonomy}/{tag}.json\",\"path_params\":{\"cik\":\"string\",\"taxonomy\":\"string\",\"tag\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all disclosures of one XBRL concept for a company"
+  },
+  {
+   "key": "GET /api/xbrl/companyfacts/CIK{cik}.json",
+   "searchable": "GET /api/xbrl/companyfacts/CIK{cik}.json Get all XBRL facts for a company Returns all the company-concept data for a company in a single call: every XBRL fact in non-custom taxonomies, grouped by taxonomy, tag and unit. Responses can be several megabytes. cik User-Agent",
+   "content": "{\"summary\":\"Get all XBRL facts for a company\",\"description\":\"Returns all the company-concept data for a company in a single call: every XBRL fact in non-custom taxonomies, grouped by taxonomy, tag and unit. Responses can be several megabytes.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/xbrl/companyfacts/CIK{cik}.json\",\"path_params\":{\"cik\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all XBRL facts for a company"
+  },
+  {
+   "key": "GET /api/xbrl/frames/{taxonomy}/{tag}/{unit}/{period}.json",
+   "searchable": "GET /api/xbrl/frames/{taxonomy}/{tag}/{unit}/{period}.json Get one XBRL fact per company for a period Aggregates one fact for each reporting entity: the last filed fact that most closely fits the calendar period requested. Supports annual, quarterly and instantaneous data. Frames are assembled by the dates that best align with a calendar quarter or year, so start and end dates of facts within a frame differ between companies. taxonomy tag unit period User-Agent",
+   "content": "{\"summary\":\"Get one XBRL fact per company for a period\",\"description\":\"Aggregates one fact for each reporting entity: the last filed fact that most closely fits the calendar period requested. Supports annual, quarterly and instantaneous data. Frames are assembled by the dates that best align with a calendar quarter or year, so start and end dates of facts within a frame differ between companies.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/xbrl/frames/{taxonomy}/{tag}/{unit}/{period}.json\",\"path_params\":{\"taxonomy\":\"string\",\"tag\":\"string\",\"unit\":\"string\",\"period\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets one XBRL fact per company for a period"
+  }
+ ]
+}

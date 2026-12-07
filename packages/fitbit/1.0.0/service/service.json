@@ -1,0 +1,882 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.fitbit.com",
+  "version": "1"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.fitbit.com"
+  ],
+  "allowed_headers": [],
+  "type": "oauth",
+  "grant": "authorization_code",
+  "authorize_url": "https://www.fitbit.com/oauth2/authorize",
+  "token_url": "https://api.fitbit.com/oauth2/token",
+  "scopes": [
+   "activity",
+   "heartrate",
+   "sleep",
+   "weight",
+   "nutrition",
+   "profile",
+   "settings"
+  ]
+ },
+ "documents": [
+  {
+   "key": "POST /oauth2/token",
+   "searchable": "POST /oauth2/token Get OAuth 2 access token Retrieves an OAuth 2 access token. Authorization code client_id expires_in grant_type redirect_uri refresh_token state",
+   "content": "{\"summary\":\"Get OAuth 2 access token\",\"description\":\"Retrieves an OAuth 2 access token.\",\"api\":{\"method\":\"POST\",\"path\":\"/oauth2/token\",\"query\":{\"code?\":\"string\",\"client_id\":\"string\",\"expires_in?\":\"string\",\"grant_type\":\"string\",\"redirect_uri?\":\"string\",\"refresh_token?\":\"string\",\"state?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets OAuth 2 access token"
+  },
+  {
+   "key": "POST /1.1/oauth2/introspect",
+   "searchable": "POST /1.1/oauth2/introspect Retrieve the active state of an OAuth 2.0 token Retrieves the active state of an OAuth 2.0 token. It follows https://tools.ietf.org/html/rfc7662. token",
+   "content": "{\"summary\":\"Retrieve the active state of an OAuth 2.0 token\",\"description\":\"Retrieves the active state of an OAuth 2.0 token. It follows https://tools.ietf.org/html/rfc7662.\",\"api\":{\"method\":\"POST\",\"path\":\"/1.1/oauth2/introspect\",\"body\":{\"token\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves the active state of an OAuth 2.0 token"
+  },
+  {
+   "key": "POST /oauth2/revoke",
+   "searchable": "POST /oauth2/revoke Revokes consent of the access token or refresh token Revokes consent of the access token or refresh token token",
+   "content": "{\"summary\":\"Revokes consent of the access token or refresh token\",\"description\":\"Revokes consent of the access token or refresh token\",\"api\":{\"method\":\"POST\",\"path\":\"/oauth2/revoke\",\"body\":{\"token\":\"string\"}}}",
+   "hitl": true,
+   "label": "revokes consent of the access token or refresh token"
+  },
+  {
+   "key": "GET /1/user/-/activities/active-zone-minutes/date/{date}/1d/{detail-level}.json",
+   "searchable": "GET /1/user/-/activities/active-zone-minutes/date/{date}/1d/{detail-level}.json Get AZM Intraday by Date Returns the active zone minutes intraday data for a 24 hour period by specifying a date and/or time range. date detail-level",
+   "content": "{\"summary\":\"Get AZM Intraday by Date\",\"description\":\"Returns the active zone minutes intraday data for a 24 hour period by specifying a date and/or time range.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/active-zone-minutes/date/{date}/1d/{detail-level}.json\",\"path_params\":{\"date\":\"string\",\"detail-level\":[\"1min\",\"5min\",\"15min\"]}}}",
+   "hitl": false,
+   "label": "gets AZM intraday by date"
+  },
+  {
+   "key": "GET /1/user/-/activities/active-zone-minutes/date/{date}/1d/{detail-level}/time/{start-time}/{end-time}.json",
+   "searchable": "GET /1/user/-/activities/active-zone-minutes/date/{date}/1d/{detail-level}/time/{start-time}/{end-time}.json Get AZM Intraday by Date Returns the active zone minutes intraday data for a 24 hour period by specifying a date and/or time range. date detail-level start-time end-time",
+   "content": "{\"summary\":\"Get AZM Intraday by Date\",\"description\":\"Returns the active zone minutes intraday data for a 24 hour period by specifying a date and/or time range.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/active-zone-minutes/date/{date}/1d/{detail-level}/time/{start-time}/{end-time}.json\",\"path_params\":{\"date\":\"string\",\"detail-level\":[\"1min\",\"5min\",\"15min\"],\"start-time\":\"string\",\"end-time\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets AZM intraday by date"
+  },
+  {
+   "key": "GET /1/user/-/activities/active-zone-minutes/date/{start-date}/{end-date}/{detail-level}.json",
+   "searchable": "GET /1/user/-/activities/active-zone-minutes/date/{start-date}/{end-date}/{detail-level}.json Get AZM Intraday by Interval Returns the active zone minutes intraday data for a 24 hour period by specifying a date range and/or time range. start-date end-date detail-level",
+   "content": "{\"summary\":\"Get AZM Intraday by Interval\",\"description\":\"Returns the active zone minutes intraday data for a 24 hour period by specifying a date range and/or time range.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/active-zone-minutes/date/{start-date}/{end-date}/{detail-level}.json\",\"path_params\":{\"start-date\":\"string\",\"end-date\":\"string\",\"detail-level\":[\"1min\",\"5min\",\"15min\"]}}}",
+   "hitl": false,
+   "label": "gets AZM intraday by interval"
+  },
+  {
+   "key": "GET /1/user/-/activities/active-zone-minutes/date/{start-date}/{end-date}/time/{start-time}/{end-time}.json",
+   "searchable": "GET /1/user/-/activities/active-zone-minutes/date/{start-date}/{end-date}/time/{start-time}/{end-time}.json Get AZM Intraday by Interval Returns the active zone minutes intraday data for a 24 hour period by specifying a date range and/or time range. start-date end-date detail-level start-time end-time",
+   "content": "{\"summary\":\"Get AZM Intraday by Interval\",\"description\":\"Returns the active zone minutes intraday data for a 24 hour period by specifying a date range and/or time range.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/active-zone-minutes/date/{start-date}/{end-date}/time/{start-time}/{end-time}.json\",\"path_params\":{\"start-date\":\"string\",\"end-date\":\"string\",\"start-time\":\"string\",\"end-time\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets AZM intraday by interval"
+  },
+  {
+   "key": "GET /1/user/-/activities/active-zone-minutes/date/{date}/{period}.json",
+   "searchable": "GET /1/user/-/activities/active-zone-minutes/date/{date}/{period}.json Get AZM Time Series by Date Returns the daily summary values over a period of time by specifying a date and time period. date period",
+   "content": "{\"summary\":\"Get AZM Time Series by Date\",\"description\":\"Returns the daily summary values over a period of time by specifying a date and time period.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/active-zone-minutes/date/{date}/{period}.json\",\"path_params\":{\"date\":\"string\",\"period\":[\"1d\",\"7d\",\"30d\",\"1w\",\"1m\",\"3m\",\"6m\",\"1y\"]}}}",
+   "hitl": false,
+   "label": "gets AZM time series by date"
+  },
+  {
+   "key": "GET /1/user/-/activities/active-zone-minutes/date/{start-date}/{end-date}.json",
+   "searchable": "GET /1/user/-/activities/active-zone-minutes/date/{start-date}/{end-date}.json Get AZM Time Series by Interval Returns the daily summary values over an interval by specifying a date range. start-date end-date",
+   "content": "{\"summary\":\"Get AZM Time Series by Interval\",\"description\":\"Returns the daily summary values over an interval by specifying a date range.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/active-zone-minutes/date/{start-date}/{end-date}.json\",\"path_params\":{\"start-date\":\"string\",\"end-date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets AZM time series by interval"
+  },
+  {
+   "key": "GET /1/user/-/activities/date/{date}.json",
+   "searchable": "GET /1/user/-/activities/date/{date}.json Get Activity Summary by Date  Retrieves a summary and list of a user's activities and activity log entries for a given day. date",
+   "content": "{\"summary\":\"Get Activity Summary by Date \",\"description\":\"Retrieves a summary and list of a user's activities and activity log entries for a given day.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/date/{date}.json\",\"path_params\":{\"date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets activity summary by date"
+  },
+  {
+   "key": "GET /1/user/-/activities/{resource-path}/date/{base-date}/{end-date}.json",
+   "searchable": "GET /1/user/-/activities/{resource-path}/date/{base-date}/{end-date}.json Get Activity Resource by Date Range Returns activities time series data in the specified range for a given resource. resource-path base-date end-date",
+   "content": "{\"summary\":\"Get Activity Resource by Date Range\",\"description\":\"Returns activities time series data in the specified range for a given resource.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/{resource-path}/date/{base-date}/{end-date}.json\",\"path_params\":{\"resource-path\":[\"calories\",\"caloriesBMR\",\"steps\",\"distance\",\"floors\",\"elevation\",\"minutesSedentary\",\"minutesLightlyActive\",\"minutesFairlyActive\",\"minutesVeryActive\",\"activityCalories\"],\"base-date\":\"string\",\"end-date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets activity resource by date range"
+  },
+  {
+   "key": "GET /1/user/-/activities/tracker/{resource-path}/date/{base-date}/{end-date}.json",
+   "searchable": "GET /1/user/-/activities/tracker/{resource-path}/date/{base-date}/{end-date}.json Get Activity Tracker Resource by Date Range Time Series Returns time series data in the specified range for a given resource. resource-path base-date end-date",
+   "content": "{\"summary\":\"Get Activity Tracker Resource by Date Range Time Series\",\"description\":\"Returns time series data in the specified range for a given resource.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/tracker/{resource-path}/date/{base-date}/{end-date}.json\",\"path_params\":{\"resource-path\":[\"calories\",\"caloriesBMR\",\"steps\",\"distance\",\"floors\",\"elevation\",\"minutesSedentary\",\"minutesLightlyActive\",\"minutesFairlyActive\",\"minutesVeryActive\",\"activityCalories\"],\"base-date\":\"string\",\"end-date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets activity tracker resource by date range time series"
+  },
+  {
+   "key": "GET /1/user/-/activities/{resource-path}/date/{date}/{period}.json",
+   "searchable": "GET /1/user/-/activities/{resource-path}/date/{date}/{period}.json Get Activity Time Series Returns time series data in the specified range for a given resource in the format requested using units in the unit system that corresponds to the Accept-Language header provided. resource-path date period",
+   "content": "{\"summary\":\"Get Activity Time Series\",\"description\":\"Returns time series data in the specified range for a given resource in the format requested using units in the unit system that corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/{resource-path}/date/{date}/{period}.json\",\"path_params\":{\"resource-path\":[\"calories\",\"caloriesBMR\",\"steps\",\"distance\",\"floors\",\"elevation\",\"minutesSedentary\",\"minutesLightlyActive\",\"minutesFairlyActive\",\"minutesVeryActive\",\"activityCalories\"],\"date\":\"string\",\"period\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets activity time series"
+  },
+  {
+   "key": "GET /1/user/-/activities/tracker/{resource-path}/date/{date}/{period}.json",
+   "searchable": "GET /1/user/-/activities/tracker/{resource-path}/date/{date}/{period}.json Get Activity Time Series Returns time series data in the specified range for a given resource in the format requested using units in the unit system that corresponds to the Accept-Language header provided. resource-path date period",
+   "content": "{\"summary\":\"Get Activity Time Series\",\"description\":\"Returns time series data in the specified range for a given resource in the format requested using units in the unit system that corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/tracker/{resource-path}/date/{date}/{period}.json\",\"path_params\":{\"resource-path\":[\"calories\",\"caloriesBMR\",\"steps\",\"distance\",\"floors\",\"elevation\",\"minutesSedentary\",\"minutesLightlyActive\",\"minutesFairlyActive\",\"minutesVeryActive\",\"activityCalories\"],\"date\":\"string\",\"period\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets activity time series"
+  },
+  {
+   "key": "GET /1/user/-/activities/{resource-path}/date/{base-date}/{end-date}/{detail-level}.json",
+   "searchable": "GET /1/user/-/activities/{resource-path}/date/{base-date}/{end-date}/{detail-level}.json Get Activity Intraday Time Series Returns the Activity Intraday Time Series for a given resource in the format requested. resource-path base-date end-date detail-level",
+   "content": "{\"summary\":\"Get Activity Intraday Time Series\",\"description\":\"Returns the Activity Intraday Time Series for a given resource in the format requested.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/{resource-path}/date/{base-date}/{end-date}/{detail-level}.json\",\"path_params\":{\"resource-path\":[\"calories\",\"steps\",\"distance\",\"floors\",\"elevation\"],\"base-date\":\"string\",\"end-date\":\"string\",\"detail-level\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets activity intraday time series"
+  },
+  {
+   "key": "GET /1/user/-/activities/{resource-path}/date/{date}/1d/{detail-level}.json",
+   "searchable": "GET /1/user/-/activities/{resource-path}/date/{date}/1d/{detail-level}.json Get Intraday Time Series Returns the Intraday Time Series for a given resource in the format requested. resource-path date detail-level",
+   "content": "{\"summary\":\"Get Intraday Time Series\",\"description\":\"Returns the Intraday Time Series for a given resource in the format requested.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/{resource-path}/date/{date}/1d/{detail-level}.json\",\"path_params\":{\"resource-path\":[\"calories\",\"steps\",\"distance\",\"floors\",\"elevation\"],\"date\":\"string\",\"detail-level\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets intraday time series"
+  },
+  {
+   "key": "GET /1/user/-/activities/{resource-path}/date/{date}/{end-date}/{detail-level}/time/{start-time}/{end-time}.json",
+   "searchable": "GET /1/user/-/activities/{resource-path}/date/{date}/{end-date}/{detail-level}/time/{start-time}/{end-time}.json Get Activity Intraday Time Series Returns the Intraday Time Series for a given resource in the format requested. resource-path date end-date detail-level start-time end-time",
+   "content": "{\"summary\":\"Get Activity Intraday Time Series\",\"description\":\"Returns the Intraday Time Series for a given resource in the format requested.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/{resource-path}/date/{date}/{end-date}/{detail-level}/time/{start-time}/{end-time}.json\",\"path_params\":{\"resource-path\":[\"calories\",\"steps\",\"distance\",\"floors\",\"elevation\"],\"date\":\"string\",\"end-date\":\"string\",\"detail-level\":\"string\",\"start-time\":\"string\",\"end-time\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets activity intraday time series"
+  },
+  {
+   "key": "GET /1/user/-/activities/{resource-path}/date/{date}/1d/{detail-level}/time/{start-time}/{end-time}.json",
+   "searchable": "GET /1/user/-/activities/{resource-path}/date/{date}/1d/{detail-level}/time/{start-time}/{end-time}.json Get Intraday Time Series Returns the Intraday Time Series for a given resource in the format requested. resource-path date detail-level start-time end-time",
+   "content": "{\"summary\":\"Get Intraday Time Series\",\"description\":\"Returns the Intraday Time Series for a given resource in the format requested.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/{resource-path}/date/{date}/1d/{detail-level}/time/{start-time}/{end-time}.json\",\"path_params\":{\"resource-path\":[\"calories\",\"steps\",\"distance\",\"floors\",\"elevation\"],\"date\":\"string\",\"detail-level\":\"string\",\"start-time\":\"string\",\"end-time\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets intraday time series"
+  },
+  {
+   "key": "GET /1/user/-/activities.json",
+   "searchable": "GET /1/user/-/activities.json Get Lifetime Stats Updates a user's daily activity goals and returns a response using units in the unit system which corresponds to the Accept-Language header provided.",
+   "content": "{\"summary\":\"Get Lifetime Stats\",\"description\":\"Updates a user's daily activity goals and returns a response using units in the unit system which corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities.json\"}}",
+   "hitl": false,
+   "label": "gets lifetime stats"
+  },
+  {
+   "key": "POST /1/user/-/activities.json",
+   "searchable": "POST /1/user/-/activities.json Log Activity The Log Activity endpoint creates log entry for an activity or user's private custom activity using units in the unit system which corresponds to the Accept-Language header provided (or using optional custom distanceUnit) and get a response in the format requested. activityId activityName manualCalories startTime durationMillis date distance distanceUnit",
+   "content": "{\"summary\":\"Log Activity\",\"description\":\"The Log Activity endpoint creates log entry for an activity or user's private custom activity using units in the unit system which corresponds to the Accept-Language header provided (or using optional custom distanceUnit) and get a response in the format requested.\",\"api\":{\"method\":\"POST\",\"path\":\"/1/user/-/activities.json\",\"query\":{\"activityId\":\"integer\",\"activityName?\":\"string\",\"manualCalories\":\"integer\",\"startTime\":\"string\",\"durationMillis\":\"integer\",\"date\":\"string\",\"distance\":\"integer\",\"distanceUnit?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "logs activity"
+  },
+  {
+   "key": "DELETE /1/user/-/activities/{activity-log-id}.json",
+   "searchable": "DELETE /1/user/-/activities/{activity-log-id}.json Delete Activity Log Deletes a user's activity log entry with the given ID. activity-log-id",
+   "content": "{\"summary\":\"Delete Activity Log\",\"description\":\"Deletes a user's activity log entry with the given ID.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/1/user/-/activities/{activity-log-id}.json\",\"path_params\":{\"activity-log-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes activity Log"
+  },
+  {
+   "key": "GET /1/user/-/activities/list.json",
+   "searchable": "GET /1/user/-/activities/list.json Get Activity Log List Retreives a list of user's activity log entries before or after a given day with offset and limit using units in the unit system which corresponds to the Accept-Language header provided. beforeDate afterDate sort offset limit",
+   "content": "{\"summary\":\"Get Activity Log List\",\"description\":\"Retreives a list of user's activity log entries before or after a given day with offset and limit using units in the unit system which corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/list.json\",\"query\":{\"beforeDate?\":\"string\",\"afterDate?\":\"string\",\"sort\":\"string\",\"offset\":\"integer\",\"limit\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets activity log list"
+  },
+  {
+   "key": "GET /1/user/-/activities/{log-id}.tcx",
+   "searchable": "GET /1/user/-/activities/{log-id}.tcx Get Activity TCX Retreives the details of a user's location and heart rate data during a logged exercise activity. log-id includePartialTCX",
+   "content": "{\"summary\":\"Get Activity TCX\",\"description\":\"Retreives the details of a user's location and heart rate data during a logged exercise activity.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/{log-id}.tcx\",\"path_params\":{\"log-id\":\"string\"},\"query\":{\"includePartialTCX?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets activity TCX"
+  },
+  {
+   "key": "GET /1/activities.json",
+   "searchable": "GET /1/activities.json Browse Activity Types Retreives a tree of all valid Fitbit public activities from the activities catelog as well as private custom activities the user created in the format requested.",
+   "content": "{\"summary\":\"Browse Activity Types\",\"description\":\"Retreives a tree of all valid Fitbit public activities from the activities catelog as well as private custom activities the user created in the format requested.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/activities.json\"}}",
+   "hitl": false,
+   "label": "browses activity types"
+  },
+  {
+   "key": "GET /1/activities/{activity-id}.json",
+   "searchable": "GET /1/activities/{activity-id}.json Get Activity Type Returns the detail of a specific activity in the Fitbit activities database in the format requested. If activity has levels, it also returns a list of activity level details. activity-id",
+   "content": "{\"summary\":\"Get Activity Type\",\"description\":\"Returns the detail of a specific activity in the Fitbit activities database in the format requested. If activity has levels, it also returns a list of activity level details.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/activities/{activity-id}.json\",\"path_params\":{\"activity-id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets activity type"
+  },
+  {
+   "key": "GET /1/user/-/activities/frequent.json",
+   "searchable": "GET /1/user/-/activities/frequent.json Get Frequent Activities Retreives a list of a user's frequent activities in the format requested using units in the unit system which corresponds to the Accept-Language header provided.",
+   "content": "{\"summary\":\"Get Frequent Activities\",\"description\":\"Retreives a list of a user's frequent activities in the format requested using units in the unit system which corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/frequent.json\"}}",
+   "hitl": false,
+   "label": "gets frequent activities"
+  },
+  {
+   "key": "GET /1/user/-/activities/recent.json",
+   "searchable": "GET /1/user/-/activities/recent.json Get Recent Activity Types Retreives a list of a user's recent activities types logged with some details of the last activity log of that type using units in the unit system which corresponds to the Accept-Language header provided.",
+   "content": "{\"summary\":\"Get Recent Activity Types\",\"description\":\"Retreives a list of a user's recent activities types logged with some details of the last activity log of that type using units in the unit system which corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/recent.json\"}}",
+   "hitl": false,
+   "label": "gets recent activity types"
+  },
+  {
+   "key": "GET /1/user/-/activities/favorite.json",
+   "searchable": "GET /1/user/-/activities/favorite.json Get Favorite Activities Returns a list of a user's favorite activities.",
+   "content": "{\"summary\":\"Get Favorite Activities\",\"description\":\"Returns a list of a user's favorite activities.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/favorite.json\"}}",
+   "hitl": false,
+   "label": "gets favorite activities"
+  },
+  {
+   "key": "POST /1/user/-/activities/favorite/{activity-id}.json",
+   "searchable": "POST /1/user/-/activities/favorite/{activity-id}.json Add Favorite Activity Adds the activity with the given ID to user's list of favorite activities. activity-id",
+   "content": "{\"summary\":\"Add Favorite Activity\",\"description\":\"Adds the activity with the given ID to user's list of favorite activities.\",\"api\":{\"method\":\"POST\",\"path\":\"/1/user/-/activities/favorite/{activity-id}.json\",\"path_params\":{\"activity-id\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds favorite activity"
+  },
+  {
+   "key": "DELETE /1/user/-/activities/favorite/{activity-id}.json",
+   "searchable": "DELETE /1/user/-/activities/favorite/{activity-id}.json Delete Favorite Activity Removes the activity with the given ID from a user's list of favorite activities. activity-id",
+   "content": "{\"summary\":\"Delete Favorite Activity\",\"description\":\"Removes the activity with the given ID from a user's list of favorite activities.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/1/user/-/activities/favorite/{activity-id}.json\",\"path_params\":{\"activity-id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes favorite activity"
+  },
+  {
+   "key": "GET /1/user/-/activities/goals/{period}.json",
+   "searchable": "GET /1/user/-/activities/goals/{period}.json Get Activity Goals Retreives a user's current daily or weekly activity goals using measurement units as defined in the unit system, which corresponds to the Accept-Language header provided. period",
+   "content": "{\"summary\":\"Get Activity Goals\",\"description\":\"Retreives a user's current daily or weekly activity goals using measurement units as defined in the unit system, which corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/goals/{period}.json\",\"path_params\":{\"period\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets activity goals"
+  },
+  {
+   "key": "POST /1/user/-/activities/goals/{period}.json",
+   "searchable": "POST /1/user/-/activities/goals/{period}.json Update Activity Goals Updates a user's daily or weekly activity goals and returns a response using units in the unit system which corresponds to the Accept-Language header provided. period type value",
+   "content": "{\"summary\":\"Update Activity Goals\",\"description\":\"Updates a user's daily or weekly activity goals and returns a response using units in the unit system which corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"POST\",\"path\":\"/1/user/-/activities/goals/{period}.json\",\"path_params\":{\"period\":\"string\"},\"query\":{\"type\":\"string\",\"value\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates activity goals"
+  },
+  {
+   "key": "GET /1/user/-/body/log/fat/date/{date}.json",
+   "searchable": "GET /1/user/-/body/log/fat/date/{date}.json Get Body Fat Logs Retreives a list of all user's body fat log entries for a given day in the format requested. date",
+   "content": "{\"summary\":\"Get Body Fat Logs\",\"description\":\"Retreives a list of all user's body fat log entries for a given day in the format requested.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/body/log/fat/date/{date}.json\",\"path_params\":{\"date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets body fat logs"
+  },
+  {
+   "key": "GET /1/user/-/body/log/fat/date/{date}/{period}.json",
+   "searchable": "GET /1/user/-/body/log/fat/date/{date}/{period}.json Get Body Fat Logs Retreives a list of all user's body fat log entries for a given day in the format requested. date period",
+   "content": "{\"summary\":\"Get Body Fat Logs\",\"description\":\"Retreives a list of all user's body fat log entries for a given day in the format requested.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/body/log/fat/date/{date}/{period}.json\",\"path_params\":{\"date\":\"string\",\"period\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets body fat logs"
+  },
+  {
+   "key": "GET /1/user/-/body/log/fat/date/{base-date}/{end-date}.json",
+   "searchable": "GET /1/user/-/body/log/fat/date/{base-date}/{end-date}.json Get Body Fat Logs Retreives a list of all user's body fat log entries for a given day in the format requested. base-date end-date",
+   "content": "{\"summary\":\"Get Body Fat Logs\",\"description\":\"Retreives a list of all user's body fat log entries for a given day in the format requested.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/body/log/fat/date/{base-date}/{end-date}.json\",\"path_params\":{\"base-date\":\"string\",\"end-date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets body fat logs"
+  },
+  {
+   "key": "POST /1/user/-/body/log/fat.json",
+   "searchable": "POST /1/user/-/body/log/fat.json Log Body Fat Creates a log entry for body fat and returns a response in the format requested. fat date time",
+   "content": "{\"summary\":\"Log Body Fat\",\"description\":\"Creates a log entry for body fat and returns a response in the format requested.\",\"api\":{\"method\":\"POST\",\"path\":\"/1/user/-/body/log/fat.json\",\"query\":{\"fat\":\"integer\",\"date\":\"string\",\"time\":\"string\"}}}",
+   "hitl": true,
+   "label": "logs body Fat"
+  },
+  {
+   "key": "DELETE /1/user/-/body/log/fat/{body-fat-log-id}.json",
+   "searchable": "DELETE /1/user/-/body/log/fat/{body-fat-log-id}.json Delete Body Fat Log Deletes a user's body fat log entry with the given ID. body-fat-log-id",
+   "content": "{\"summary\":\"Delete Body Fat Log\",\"description\":\"Deletes a user's body fat log entry with the given ID.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/1/user/-/body/log/fat/{body-fat-log-id}.json\",\"path_params\":{\"body-fat-log-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes body Fat Log"
+  },
+  {
+   "key": "GET /1/user/-/body/log/{goal-type}/goal.json",
+   "searchable": "GET /1/user/-/body/log/{goal-type}/goal.json Get Body Goals Retreives a user's current body fat percentage or weight goal using units in the unit systems that corresponds to the Accept-Language header providedin the format requested. goal-type",
+   "content": "{\"summary\":\"Get Body Goals\",\"description\":\"Retreives a user's current body fat percentage or weight goal using units in the unit systems that corresponds to the Accept-Language header providedin the format requested.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/body/log/{goal-type}/goal.json\",\"path_params\":{\"goal-type\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets body goals"
+  },
+  {
+   "key": "POST /1/user/-/body/log/fat/goal.json",
+   "searchable": "POST /1/user/-/body/log/fat/goal.json Update Body Fat Goal Updates user's fat percentage goal. fat",
+   "content": "{\"summary\":\"Update Body Fat Goal\",\"description\":\"Updates user's fat percentage goal.\",\"api\":{\"method\":\"POST\",\"path\":\"/1/user/-/body/log/fat/goal.json\",\"query\":{\"fat\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates body fat goal"
+  },
+  {
+   "key": "POST /1/user/-/body/log/weight/goal.json",
+   "searchable": "POST /1/user/-/body/log/weight/goal.json Update Weight Goal Updates user's fat percentage goal. startDate startWeight weight",
+   "content": "{\"summary\":\"Update Weight Goal\",\"description\":\"Updates user's fat percentage goal.\",\"api\":{\"method\":\"POST\",\"path\":\"/1/user/-/body/log/weight/goal.json\",\"query\":{\"startDate\":\"string\",\"startWeight\":\"string\",\"weight?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates weight goal"
+  },
+  {
+   "key": "GET /1/user/-/body/log/weight/date/{date}.json",
+   "searchable": "GET /1/user/-/body/log/weight/date/{date}.json Get Weight Logs Retreives a list of all user's body weight log entries for a given day using units in the unit systems which corresponds to the Accept-Language header provided. date",
+   "content": "{\"summary\":\"Get Weight Logs\",\"description\":\"Retreives a list of all user's body weight log entries for a given day using units in the unit systems which corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/body/log/weight/date/{date}.json\",\"path_params\":{\"date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets weight logs"
+  },
+  {
+   "key": "GET /1/user/-/body/log/weight/date/{date}/{period}.json",
+   "searchable": "GET /1/user/-/body/log/weight/date/{date}/{period}.json Get Body Fat Logs Retreives a list of all user's body weight log entries for a given day in the format requested. date period",
+   "content": "{\"summary\":\"Get Body Fat Logs\",\"description\":\"Retreives a list of all user's body weight log entries for a given day in the format requested.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/body/log/weight/date/{date}/{period}.json\",\"path_params\":{\"date\":\"string\",\"period\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets body fat logs"
+  },
+  {
+   "key": "GET /1/user/-/body/log/weight/date/{base-date}/{end-date}.json",
+   "searchable": "GET /1/user/-/body/log/weight/date/{base-date}/{end-date}.json Get Body Fat Logs Retreives a list of all user's body fat log entries for a given day in the format requested. base-date end-date",
+   "content": "{\"summary\":\"Get Body Fat Logs\",\"description\":\"Retreives a list of all user's body fat log entries for a given day in the format requested.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/body/log/weight/date/{base-date}/{end-date}.json\",\"path_params\":{\"base-date\":\"string\",\"end-date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets body fat logs"
+  },
+  {
+   "key": "POST /1/user/-/body/log/weight.json",
+   "searchable": "POST /1/user/-/body/log/weight.json Log Weight Creates log entry for a body weight using units in the unit systems that corresponds to the Accept-Language header provided and gets a response in the format requested. weight date time",
+   "content": "{\"summary\":\"Log Weight\",\"description\":\"Creates log entry for a body weight using units in the unit systems that corresponds to the Accept-Language header provided and gets a response in the format requested.\",\"api\":{\"method\":\"POST\",\"path\":\"/1/user/-/body/log/weight.json\",\"query\":{\"weight\":\"integer\",\"date\":\"string\",\"time?\":\"string\"}}}",
+   "hitl": true,
+   "label": "logs weight"
+  },
+  {
+   "key": "DELETE /1/user/-/body/log/weight/{body-weight-log-id}.json",
+   "searchable": "DELETE /1/user/-/body/log/weight/{body-weight-log-id}.json Delete Weight Log Deletes a user's body weight log entrywith the given ID. body-weight-log-id",
+   "content": "{\"summary\":\"Delete Weight Log\",\"description\":\"Deletes a user's body weight log entrywith the given ID.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/1/user/-/body/log/weight/{body-weight-log-id}.json\",\"path_params\":{\"body-weight-log-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes weight Log"
+  },
+  {
+   "key": "GET /1/user/-/body/{resource-path}/date/{date}/{period}.json",
+   "searchable": "GET /1/user/-/body/{resource-path}/date/{date}/{period}.json Get Body Time Series Returns time series data in the specified range for a given resource in the format requested using units in the unit system that corresponds to the Accept-Language header provided. resource-path date period",
+   "content": "{\"summary\":\"Get Body Time Series\",\"description\":\"Returns time series data in the specified range for a given resource in the format requested using units in the unit system that corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/body/{resource-path}/date/{date}/{period}.json\",\"path_params\":{\"resource-path\":[\"bmi\",\"fat\",\"weight\"],\"date\":\"string\",\"period\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets body time series"
+  },
+  {
+   "key": "GET /1/user/-/body/{resource-path}/date/{base-date}/{end-date}.json",
+   "searchable": "GET /1/user/-/body/{resource-path}/date/{base-date}/{end-date}.json Get Body Time Series Returns time series data in the specified range for a given resource in the format requested using units in the unit system that corresponds to the Accept-Language header provided. resource-path base-date end-date",
+   "content": "{\"summary\":\"Get Body Time Series\",\"description\":\"Returns time series data in the specified range for a given resource in the format requested using units in the unit system that corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/body/{resource-path}/date/{base-date}/{end-date}.json\",\"path_params\":{\"resource-path\":[\"bmi\",\"fat\",\"weight\"],\"base-date\":\"string\",\"end-date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets body time series"
+  },
+  {
+   "key": "GET /1/user/-/br/date/{date}.json",
+   "searchable": "GET /1/user/-/br/date/{date}.json Get Breathing Rate Summary by Date This endpoint returns average breathing rate data for a single date. Breathing Rate data applies specifically to a user’s “main sleep,” which is the longest single period of time during which they were asleep on a given date. date",
+   "content": "{\"summary\":\"Get Breathing Rate Summary by Date\",\"description\":\"This endpoint returns average breathing rate data for a single date. Breathing Rate data applies specifically to a user’s “main sleep,” which is the longest single period of time during which they were asleep on a given date.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/br/date/{date}.json\",\"path_params\":{\"date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets breathing rate summary by date"
+  },
+  {
+   "key": "GET /1/user/-/br/date/{startDate}/{endDate}.json",
+   "searchable": "GET /1/user/-/br/date/{startDate}/{endDate}.json Get Breathing Rate Summary by Interval This endpoint returns average breathing rate data for a date range. Breathing Rate data applies specifically to a user’s “main sleep,” which is the longest single period of time during which they were asleep on a given date. startDate endDate",
+   "content": "{\"summary\":\"Get Breathing Rate Summary by Interval\",\"description\":\"This endpoint returns average breathing rate data for a date range. Breathing Rate data applies specifically to a user’s “main sleep,” which is the longest single period of time during which they were asleep on a given date.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/br/date/{startDate}/{endDate}.json\",\"path_params\":{\"startDate\":\"string\",\"endDate\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets breathing rate summary by interval"
+  },
+  {
+   "key": "GET /1/user/-/br/date/{date}/all.json",
+   "searchable": "GET /1/user/-/br/date/{date}/all.json Get Breathing Rate Intraday by Date This endpoint returns intraday breathing rate data for a single date. It measures the average breathing rate throughout the day and categories your breathing rate by sleep stage. Sleep stages vary between light sleep, deep sleep, REM sleep, and full sleep. date",
+   "content": "{\"summary\":\"Get Breathing Rate Intraday by Date\",\"description\":\"This endpoint returns intraday breathing rate data for a single date. It measures the average breathing rate throughout the day and categories your breathing rate by sleep stage. Sleep stages vary between light sleep, deep sleep, REM sleep, and full sleep.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/br/date/{date}/all.json\",\"path_params\":{\"date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets breathing rate intraday by date"
+  },
+  {
+   "key": "GET /1/user/-/br/date/{startDate}/{endDate}/all.json",
+   "searchable": "GET /1/user/-/br/date/{startDate}/{endDate}/all.json Get Breathing Rate Intraday by Interval This endpoint returns intraday breathing rate data for a date range. It measures the average breathing rate throughout the day and categories your breathing rate by sleep stage. Sleep stages vary between light sleep, deep sleep, REM sleep, and full sleep. startDate endDate",
+   "content": "{\"summary\":\"Get Breathing Rate Intraday by Interval\",\"description\":\"This endpoint returns intraday breathing rate data for a date range. It measures the average breathing rate throughout the day and categories your breathing rate by sleep stage. Sleep stages vary between light sleep, deep sleep, REM sleep, and full sleep.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/br/date/{startDate}/{endDate}/all.json\",\"path_params\":{\"startDate\":\"string\",\"endDate\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets breathing rate intraday by interval"
+  },
+  {
+   "key": "GET /1/user/-/cardioscore/date/{date}.json",
+   "searchable": "GET /1/user/-/cardioscore/date/{date}.json Get VO2 Max Summary by Date This endpoint returns the Cardio Fitness Score (VO2 Max) data for a single date. VO2 Max values will be shown as a range if no run data is available or a single numeric value if the user uses a GPS for runs. date",
+   "content": "{\"summary\":\"Get VO2 Max Summary by Date\",\"description\":\"This endpoint returns the Cardio Fitness Score (VO2 Max) data for a single date. VO2 Max values will be shown as a range if no run data is available or a single numeric value if the user uses a GPS for runs.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/cardioscore/date/{date}.json\",\"path_params\":{\"date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets VO2 max summary by date"
+  },
+  {
+   "key": "GET /1/user/-/cardioscore/date/{startDate}/{endDate}.json",
+   "searchable": "GET /1/user/-/cardioscore/date/{startDate}/{endDate}.json Get VO2 Max Summary by Interval This endpoint returns the Cardio Fitness Score (VO2 Max) data for a date range. VO2 Max values will be shown as a range if no run data is available or a single numeric value if the user uses a GPS for runs. startDate endDate",
+   "content": "{\"summary\":\"Get VO2 Max Summary by Interval\",\"description\":\"This endpoint returns the Cardio Fitness Score (VO2 Max) data for a date range. VO2 Max values will be shown as a range if no run data is available or a single numeric value if the user uses a GPS for runs.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/cardioscore/date/{startDate}/{endDate}.json\",\"path_params\":{\"startDate\":\"string\",\"endDate\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets VO2 max summary by interval"
+  },
+  {
+   "key": "GET /1/user/-/devices.json",
+   "searchable": "GET /1/user/-/devices.json Get Devices Returns a list of the Fitbit devices connected to a user's account.",
+   "content": "{\"summary\":\"Get Devices\",\"description\":\"Returns a list of the Fitbit devices connected to a user's account.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/devices.json\"}}",
+   "hitl": false,
+   "label": "gets devices"
+  },
+  {
+   "key": "GET /1/user/-/devices/tracker/{tracker-id}/alarms.json",
+   "searchable": "GET /1/user/-/devices/tracker/{tracker-id}/alarms.json Get Alarms Returns alarms for a device tracker-id",
+   "content": "{\"summary\":\"Get Alarms\",\"description\":\"Returns alarms for a device\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/devices/tracker/{tracker-id}/alarms.json\",\"path_params\":{\"tracker-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets alarms"
+  },
+  {
+   "key": "POST /1/user/-/devices/tracker/{tracker-id}/alarms.json",
+   "searchable": "POST /1/user/-/devices/tracker/{tracker-id}/alarms.json Add Alarm Adds the alarm settings to a given ID for a given device. tracker-id time enabled recurring weekDays",
+   "content": "{\"summary\":\"Add Alarm\",\"description\":\"Adds the alarm settings to a given ID for a given device.\",\"api\":{\"method\":\"POST\",\"path\":\"/1/user/-/devices/tracker/{tracker-id}/alarms.json\",\"path_params\":{\"tracker-id\":\"integer\"},\"query\":{\"time\":\"string\",\"enabled\":\"boolean\",\"recurring\":\"string\",\"weekDays\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds alarm"
+  },
+  {
+   "key": "POST /1/user/-/devices/tracker/{tracker-id}/alarms/{alarm-id}.json",
+   "searchable": "POST /1/user/-/devices/tracker/{tracker-id}/alarms/{alarm-id}.json Update Alarm Updates the alarm entry with a given ID for a given device. It also gets a response in the format requested. tracker-id alarm-id time enabled recurring weekDays snoozeLength snoozeCount",
+   "content": "{\"summary\":\"Update Alarm\",\"description\":\"Updates the alarm entry with a given ID for a given device. It also gets a response in the format requested.\",\"api\":{\"method\":\"POST\",\"path\":\"/1/user/-/devices/tracker/{tracker-id}/alarms/{alarm-id}.json\",\"path_params\":{\"tracker-id\":\"integer\",\"alarm-id\":\"integer\"},\"query\":{\"time\":\"string\",\"enabled\":\"boolean\",\"recurring\":\"string\",\"weekDays\":\"string\",\"snoozeLength\":\"integer\",\"snoozeCount\":\"integer\"}}}",
+   "hitl": true,
+   "label": "updates alarm"
+  },
+  {
+   "key": "DELETE /1/user/-/devices/tracker/{tracker-id}/alarms/{alarm-id}.json",
+   "searchable": "DELETE /1/user/-/devices/tracker/{tracker-id}/alarms/{alarm-id}.json Delete Alarm Deletes the user's device alarm entry with the given ID for a given device. tracker-id alarm-id",
+   "content": "{\"summary\":\"Delete Alarm\",\"description\":\"Deletes the user's device alarm entry with the given ID for a given device.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/1/user/-/devices/tracker/{tracker-id}/alarms/{alarm-id}.json\",\"path_params\":{\"tracker-id\":\"integer\",\"alarm-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes alarm"
+  },
+  {
+   "key": "GET /1/user/-/ecg/list.json",
+   "searchable": "GET /1/user/-/ecg/list.json Get ECG Log List This endpoint is used for querying the user's on-device ECG readings. beforeDate afterDate sort offset limit",
+   "content": "{\"summary\":\"Get ECG Log List\",\"description\":\"This endpoint is used for querying the user's on-device ECG readings.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/ecg/list.json\",\"query\":{\"beforeDate?\":\"string\",\"afterDate?\":\"string\",\"sort\":\"string\",\"offset\":\"integer\",\"limit\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets ECG Log List"
+  },
+  {
+   "key": "GET /1.1/user/-/friends.json",
+   "searchable": "GET /1.1/user/-/friends.json Get Friends Returns data of a user's friends in the format requested using units in the unit system which corresponds to the Accept-Language header provided.",
+   "content": "{\"summary\":\"Get Friends\",\"description\":\"Returns data of a user's friends in the format requested using units in the unit system which corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/1.1/user/-/friends.json\"}}",
+   "hitl": false,
+   "label": "gets friends"
+  },
+  {
+   "key": "GET /1.1/user/-/leaderboard/friends.json",
+   "searchable": "GET /1.1/user/-/leaderboard/friends.json Get Friends Leaderboard Returns data of a user's friends in the format requested using units in the unit system which corresponds to the Accept-Language header provided.",
+   "content": "{\"summary\":\"Get Friends Leaderboard\",\"description\":\"Returns data of a user's friends in the format requested using units in the unit system which corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/1.1/user/-/leaderboard/friends.json\"}}",
+   "hitl": false,
+   "label": "gets friends leaderboard"
+  },
+  {
+   "key": "GET /1/user/-/activities/heart/date/{date}/{period}.json",
+   "searchable": "GET /1/user/-/activities/heart/date/{date}/{period}.json Get Heart Rate Time Series Returns the time series data in the specified range for a given resource in the format requested using units in the unit systems that corresponds to the Accept-Language header provided. date period",
+   "content": "{\"summary\":\"Get Heart Rate Time Series\",\"description\":\"Returns the time series data in the specified range for a given resource in the format requested using units in the unit systems that corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/heart/date/{date}/{period}.json\",\"path_params\":{\"date\":\"string\",\"period\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets heart rate time series"
+  },
+  {
+   "key": "GET /1/user/-/activities/heart/date/{base-date}/{end-date}.json",
+   "searchable": "GET /1/user/-/activities/heart/date/{base-date}/{end-date}.json Get Heart Rate Time Series Returns the time series data in the specified range for a given resource in the format requested using units in the unit systems that corresponds to the Accept-Language header provided. base-date end-date",
+   "content": "{\"summary\":\"Get Heart Rate Time Series\",\"description\":\"Returns the time series data in the specified range for a given resource in the format requested using units in the unit systems that corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/heart/date/{base-date}/{end-date}.json\",\"path_params\":{\"base-date\":\"string\",\"end-date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets heart rate time series"
+  },
+  {
+   "key": "GET /1/user/-/activities/heart/date/{date}/{end-date}/{detail-level}.json",
+   "searchable": "GET /1/user/-/activities/heart/date/{date}/{end-date}/{detail-level}.json Get Heart Rate Intraday Time Series Returns the intraday time series for a given resource in the format requested. If your application has the appropriate access, your calls to a time series endpoint for a specific day (by using start and end dates on the same day or a period of 1d), the response will include extended intraday values with a one-minute detail level for that day. Unlike other time series calls that allow fetching data of other users, intraday data is available only for and to the authorized user. date end-date detail-level",
+   "content": "{\"summary\":\"Get Heart Rate Intraday Time Series\",\"description\":\"Returns the intraday time series for a given resource in the format requested. If your application has the appropriate access, your calls to a time series endpoint for a specific day (by using start and end dates on the same day or a period of 1d), the response will include extended intraday values with a one-minute detail level for that day. Unlike other time series calls that allow fetching data of other users, intraday data is available only for and to the authorized user.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/heart/date/{date}/{end-date}/{detail-level}.json\",\"path_params\":{\"date\":\"string\",\"end-date\":\"string\",\"detail-level\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets heart rate intraday time series"
+  },
+  {
+   "key": "GET /1/user/-/activities/heart/date/{date}/{end-date}/{detail-level}/time/{start-time}/{end-time}.json",
+   "searchable": "GET /1/user/-/activities/heart/date/{date}/{end-date}/{detail-level}/time/{start-time}/{end-time}.json Get Heart Rate Intraday Time Series Returns the intraday time series for a given resource in the format requested. If your application has the appropriate access, your calls to a time series endpoint for a specific day (by using start and end dates on the same day or a period of 1d), the response will include extended intraday values with a one-minute detail level for that day. Unlike other time series calls that allow fetching data of other users, intraday data is available only for and to the authorized user. date end-date detail-level start-time end-time",
+   "content": "{\"summary\":\"Get Heart Rate Intraday Time Series\",\"description\":\"Returns the intraday time series for a given resource in the format requested. If your application has the appropriate access, your calls to a time series endpoint for a specific day (by using start and end dates on the same day or a period of 1d), the response will include extended intraday values with a one-minute detail level for that day. Unlike other time series calls that allow fetching data of other users, intraday data is available only for and to the authorized user.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/heart/date/{date}/{end-date}/{detail-level}/time/{start-time}/{end-time}.json\",\"path_params\":{\"date\":\"string\",\"end-date\":\"string\",\"detail-level\":\"string\",\"start-time\":\"string\",\"end-time\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets heart rate intraday time series"
+  },
+  {
+   "key": "GET /1/user/-/activities/heart/date/{date}/1d/{detail-level}.json",
+   "searchable": "GET /1/user/-/activities/heart/date/{date}/1d/{detail-level}.json Get Heart Rate Intraday Time Series Returns the intraday time series for a given resource in the format requested. If your application has the appropriate access, your calls to a time series endpoint for a specific day (by using start and end dates on the same day or a period of 1d), the response will include extended intraday values with a one-minute detail level for that day. Unlike other time series calls that allow fetching data of other users, intraday data is available only for and to the authorized user. date detail-level",
+   "content": "{\"summary\":\"Get Heart Rate Intraday Time Series\",\"description\":\"Returns the intraday time series for a given resource in the format requested. If your application has the appropriate access, your calls to a time series endpoint for a specific day (by using start and end dates on the same day or a period of 1d), the response will include extended intraday values with a one-minute detail level for that day. Unlike other time series calls that allow fetching data of other users, intraday data is available only for and to the authorized user.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/heart/date/{date}/1d/{detail-level}.json\",\"path_params\":{\"date\":\"string\",\"detail-level\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets heart rate intraday time series"
+  },
+  {
+   "key": "GET /1/user/-/activities/heart/date/{date}/1d/{detail-level}/time/{start-time}/{end-time}.json",
+   "searchable": "GET /1/user/-/activities/heart/date/{date}/1d/{detail-level}/time/{start-time}/{end-time}.json Get Heart Rate Intraday Time Series Returns the intraday time series for a given resource in the format requested. If your application has the appropriate access, your calls to a time series endpoint for a specific day (by using start and end dates on the same day or a period of 1d), the response will include extended intraday values with a one-minute detail level for that day. Unlike other time series calls that allow fetching data of other users, intraday data is available only for and to the authorized user. date detail-level start-time end-time",
+   "content": "{\"summary\":\"Get Heart Rate Intraday Time Series\",\"description\":\"Returns the intraday time series for a given resource in the format requested. If your application has the appropriate access, your calls to a time series endpoint for a specific day (by using start and end dates on the same day or a period of 1d), the response will include extended intraday values with a one-minute detail level for that day. Unlike other time series calls that allow fetching data of other users, intraday data is available only for and to the authorized user.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/activities/heart/date/{date}/1d/{detail-level}/time/{start-time}/{end-time}.json\",\"path_params\":{\"date\":\"string\",\"detail-level\":\"string\",\"start-time\":\"string\",\"end-time\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets heart rate intraday time series"
+  },
+  {
+   "key": "GET /1/user/-/hrv/date/{date}.json",
+   "searchable": "GET /1/user/-/hrv/date/{date}.json Get HRV Summary by Date This endpoint returns the Heart Rate Variability (HRV) data for a single date. HRV data applies specifically to a user’s “main sleep,” which is the longest single period of time asleep on a given date. date",
+   "content": "{\"summary\":\"Get HRV Summary by Date\",\"description\":\"This endpoint returns the Heart Rate Variability (HRV) data for a single date. HRV data applies specifically to a user’s “main sleep,” which is the longest single period of time asleep on a given date.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/hrv/date/{date}.json\",\"path_params\":{\"date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets HRV summary by date"
+  },
+  {
+   "key": "GET /1/user/-/hrv/date/{startDate}/{endDate}.json",
+   "searchable": "GET /1/user/-/hrv/date/{startDate}/{endDate}.json Get HRV Summary by Interval This endpoint returns the Heart Rate Variability (HRV) data for a date range. HRV data applies specifically to a user’s “main sleep,” which is the longest single period of time asleep on a given date. startDate endDate",
+   "content": "{\"summary\":\"Get HRV Summary by Interval\",\"description\":\"This endpoint returns the Heart Rate Variability (HRV) data for a date range. HRV data applies specifically to a user’s “main sleep,” which is the longest single period of time asleep on a given date.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/hrv/date/{startDate}/{endDate}.json\",\"path_params\":{\"startDate\":\"string\",\"endDate\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets HRV summary by interval"
+  },
+  {
+   "key": "GET /1/user/-/hrv/date/{date}/all.json",
+   "searchable": "GET /1/user/-/hrv/date/{date}/all.json Get HRV Intraday by Date This endpoint returns the Heart Rate Variability (HRV) intraday data for a single date. HRV data applies specifically to a user’s “main sleep,” which is the longest single period of time asleep on a given date. date",
+   "content": "{\"summary\":\"Get HRV Intraday by Date\",\"description\":\"This endpoint returns the Heart Rate Variability (HRV) intraday data for a single date. HRV data applies specifically to a user’s “main sleep,” which is the longest single period of time asleep on a given date.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/hrv/date/{date}/all.json\",\"path_params\":{\"date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets HRV intraday by date"
+  },
+  {
+   "key": "GET /1/user/-/hrv/date/{startDate}/{endDate}/all.json",
+   "searchable": "GET /1/user/-/hrv/date/{startDate}/{endDate}/all.json Get HRV Intraday by Interval This endpoint returns the Heart Rate Variability (HRV) intraday data for a single date. HRV data applies specifically to a user’s “main sleep,” which is the longest single period of time asleep on a given date. startDate endDate",
+   "content": "{\"summary\":\"Get HRV Intraday by Interval\",\"description\":\"This endpoint returns the Heart Rate Variability (HRV) intraday data for a single date. HRV data applies specifically to a user’s “main sleep,” which is the longest single period of time asleep on a given date.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/hrv/date/{startDate}/{endDate}/all.json\",\"path_params\":{\"startDate\":\"string\",\"endDate\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets HRV intraday by interval"
+  },
+  {
+   "key": "GET /1/user/-/irn/alerts/list.json",
+   "searchable": "GET /1/user/-/irn/alerts/list.json Get IRN Alerts List This endpoint returns a paginated list of Irregular Rhythm Notifications (IRN) alerts, as well as all of the alert tachograms. This endpoint will only return alerts that the user has read in the Fitbit app already, as that is meant as the primary entrypoint for viewing notifications. beforeDate afterDate sort offset limit",
+   "content": "{\"summary\":\"Get IRN Alerts List\",\"description\":\"This endpoint returns a paginated list of Irregular Rhythm Notifications (IRN) alerts, as well as all of the alert tachograms. This endpoint will only return alerts that the user has read in the Fitbit app already, as that is meant as the primary entrypoint for viewing notifications.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/irn/alerts/list.json\",\"query\":{\"beforeDate?\":\"string\",\"afterDate?\":\"string\",\"sort\":\"string\",\"offset\":\"integer\",\"limit\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets IRN alerts list"
+  },
+  {
+   "key": "GET /1/user/-/irn/profile.json",
+   "searchable": "GET /1/user/-/irn/profile.json Get IRN Profile This endpoint returns the user state for Irregular Rhythm Notifications (IRN). The user state contains most information about the user’s current engagement with the feature, including onboarding progress and algorithm processing state.",
+   "content": "{\"summary\":\"Get IRN Profile\",\"description\":\"This endpoint returns the user state for Irregular Rhythm Notifications (IRN). The user state contains most information about the user’s current engagement with the feature, including onboarding progress and algorithm processing state.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/irn/profile.json\"}}",
+   "hitl": false,
+   "label": "gets IRN Profile"
+  },
+  {
+   "key": "GET /1/foods/locales.json",
+   "searchable": "GET /1/foods/locales.json Get Food Locales Returns the food locales that the user may choose to search, log, and create food in.",
+   "content": "{\"summary\":\"Get Food Locales\",\"description\":\"Returns the food locales that the user may choose to search, log, and create food in.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/foods/locales.json\"}}",
+   "hitl": false,
+   "label": "gets food locales"
+  },
+  {
+   "key": "GET /1/user/-/foods/log/goal.json",
+   "searchable": "GET /1/user/-/foods/log/goal.json Get Food Goals Returns a user's current daily calorie consumption goal and/or foodPlan value in the format requested.",
+   "content": "{\"summary\":\"Get Food Goals\",\"description\":\"Returns a user's current daily calorie consumption goal and/or foodPlan value in the format requested.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/foods/log/goal.json\"}}",
+   "hitl": false,
+   "label": "gets food goals"
+  },
+  {
+   "key": "POST /1/user/-/foods/log/goal.json",
+   "searchable": "POST /1/user/-/foods/log/goal.json Update Food Goal Updates a user's daily calories consumption goal or food plan and returns a response in the format requested. calories intensity personalized",
+   "content": "{\"summary\":\"Update Food Goal\",\"description\":\"Updates a user's daily calories consumption goal or food plan and returns a response in the format requested.\",\"api\":{\"method\":\"POST\",\"path\":\"/1/user/-/foods/log/goal.json\",\"query\":{\"calories\":\"integer\",\"intensity?\":\"string\",\"personalized?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates food goal"
+  },
+  {
+   "key": "GET /1/user/-/foods/log/date/{date}.json",
+   "searchable": "GET /1/user/-/foods/log/date/{date}.json Get Food Logs Retreives a summary and list of a user's food log entries for a given day in the format requested. date",
+   "content": "{\"summary\":\"Get Food Logs\",\"description\":\"Retreives a summary and list of a user's food log entries for a given day in the format requested.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/foods/log/date/{date}.json\",\"path_params\":{\"date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets food logs"
+  },
+  {
+   "key": "GET /1/user/-/foods/log/water/date/{date}.json",
+   "searchable": "GET /1/user/-/foods/log/water/date/{date}.json Get Water Logs Retreives a summary and list of a user's water log entries for a given day in the requested using units in the unit system that corresponds to the Accept-Language header provided. date",
+   "content": "{\"summary\":\"Get Water Logs\",\"description\":\"Retreives a summary and list of a user's water log entries for a given day in the requested using units in the unit system that corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/foods/log/water/date/{date}.json\",\"path_params\":{\"date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets water logs"
+  },
+  {
+   "key": "GET /1/user/-/foods/log/water/goal.json",
+   "searchable": "GET /1/user/-/foods/log/water/goal.json Get Water Goal Retreives a summary and list of a user's water goal entries for a given day in the requested using units in the unit system that corresponds to the Accept-Language header provided.",
+   "content": "{\"summary\":\"Get Water Goal\",\"description\":\"Retreives a summary and list of a user's water goal entries for a given day in the requested using units in the unit system that corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/foods/log/water/goal.json\"}}",
+   "hitl": false,
+   "label": "gets water goal"
+  },
+  {
+   "key": "POST /1/user/-/foods/log/water/goal.json",
+   "searchable": "POST /1/user/-/foods/log/water/goal.json Update Water Goal Updates a user's daily calories consumption goal or food plan and returns a response in the format requested. target",
+   "content": "{\"summary\":\"Update Water Goal\",\"description\":\"Updates a user's daily calories consumption goal or food plan and returns a response in the format requested.\",\"api\":{\"method\":\"POST\",\"path\":\"/1/user/-/foods/log/water/goal.json\",\"query\":{\"target\":\"integer\"}}}",
+   "hitl": true,
+   "label": "updates water goal"
+  },
+  {
+   "key": "GET /1/user/-/foods/log/{resource-path}/date/{base-date}/{end-date}.json",
+   "searchable": "GET /1/user/-/foods/log/{resource-path}/date/{base-date}/{end-date}.json Get Food or Water Time Series Updates a user's daily activity goals and returns a response using units in the unit system which corresponds to the Accept-Language header provided. resource-path base-date end-date",
+   "content": "{\"summary\":\"Get Food or Water Time Series\",\"description\":\"Updates a user's daily activity goals and returns a response using units in the unit system which corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/foods/log/{resource-path}/date/{base-date}/{end-date}.json\",\"path_params\":{\"resource-path\":[\"caloriesIn\",\"water\"],\"base-date\":\"string\",\"end-date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets food or water time series"
+  },
+  {
+   "key": "GET /1/user/-/foods/log/{resource-path}/date/{date}/{period}.json",
+   "searchable": "GET /1/user/-/foods/log/{resource-path}/date/{date}/{period}.json Get Food or Water Time Series Updates a user's daily activity goals and returns a response using units in the unit system which corresponds to the Accept-Language header provided. resource-path date period",
+   "content": "{\"summary\":\"Get Food or Water Time Series\",\"description\":\"Updates a user's daily activity goals and returns a response using units in the unit system which corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/foods/log/{resource-path}/date/{date}/{period}.json\",\"path_params\":{\"resource-path\":[\"caloriesIn\",\"water\"],\"date\":\"string\",\"period\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets food or water time series"
+  },
+  {
+   "key": "POST /1/user/-/foods/log.json",
+   "searchable": "POST /1/user/-/foods/log.json Log Food Creates food log entries for users with or without foodId value. foodId foodName mealTypeId unitId amount date favorite brandName calories",
+   "content": "{\"summary\":\"Log Food\",\"description\":\"Creates food log entries for users with or without foodId value.\",\"api\":{\"method\":\"POST\",\"path\":\"/1/user/-/foods/log.json\",\"query\":{\"foodId\":\"string\",\"foodName?\":\"string\",\"mealTypeId\":\"string\",\"unitId\":\"string\",\"amount\":\"string\",\"date\":\"string\",\"favorite?\":\"boolean\",\"brandName?\":\"string\",\"calories?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "logs food"
+  },
+  {
+   "key": "POST /1/user/-/foods/log/{food-log-id}.json",
+   "searchable": "POST /1/user/-/foods/log/{food-log-id}.json Edit Food Log The Edit Food Log endpoint changes the quantity or calories consumed for a user's food log entry with the given Food Log ID. food-log-id mealTypeId unitId amount calories",
+   "content": "{\"summary\":\"Edit Food Log\",\"description\":\"The Edit Food Log endpoint changes the quantity or calories consumed for a user's food log entry with the given Food Log ID.\",\"api\":{\"method\":\"POST\",\"path\":\"/1/user/-/foods/log/{food-log-id}.json\",\"path_params\":{\"food-log-id\":\"string\"},\"query\":{\"mealTypeId\":\"string\",\"unitId\":\"string\",\"amount\":\"string\",\"calories?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "edits food Log"
+  },
+  {
+   "key": "DELETE /1/user/-/foods/log/{food-log-id}.json",
+   "searchable": "DELETE /1/user/-/foods/log/{food-log-id}.json Delete Food Log Deletes a user's food log entry with the given ID. food-log-id",
+   "content": "{\"summary\":\"Delete Food Log\",\"description\":\"Deletes a user's food log entry with the given ID.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/1/user/-/foods/log/{food-log-id}.json\",\"path_params\":{\"food-log-id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes food Log"
+  },
+  {
+   "key": "POST /1/user/-/foods/log/water.json",
+   "searchable": "POST /1/user/-/foods/log/water.json Log Water Creates a log entry for water using units in the unit systems that corresponds to the Accept-Language header provided. date amount unit",
+   "content": "{\"summary\":\"Log Water\",\"description\":\"Creates a log entry for water using units in the unit systems that corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"POST\",\"path\":\"/1/user/-/foods/log/water.json\",\"query\":{\"date\":\"string\",\"amount\":\"integer\",\"unit?\":\"string\"}}}",
+   "hitl": true,
+   "label": "logs water"
+  },
+  {
+   "key": "POST /1/user/-/foods/log/water/{water-log-id}.json",
+   "searchable": "POST /1/user/-/foods/log/water/{water-log-id}.json Update Water Log Updates a user's water log entry with the given ID. water-log-id amount unit",
+   "content": "{\"summary\":\"Update Water Log\",\"description\":\"Updates a user's water log entry with the given ID.\",\"api\":{\"method\":\"POST\",\"path\":\"/1/user/-/foods/log/water/{water-log-id}.json\",\"path_params\":{\"water-log-id\":\"string\"},\"query\":{\"amount\":\"string\",\"unit?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates water Log"
+  },
+  {
+   "key": "DELETE /1/user/-/foods/log/water/{water-log-id}.json",
+   "searchable": "DELETE /1/user/-/foods/log/water/{water-log-id}.json Delete Water Log Deletes a user's water log entry with the given ID. water-log-id",
+   "content": "{\"summary\":\"Delete Water Log\",\"description\":\"Deletes a user's water log entry with the given ID.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/1/user/-/foods/log/water/{water-log-id}.json\",\"path_params\":{\"water-log-id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes water Log"
+  },
+  {
+   "key": "GET /1/user/-/foods/log/favorite.json",
+   "searchable": "GET /1/user/-/foods/log/favorite.json Get Favorite Foods Returns a list of a user's favorite foods in the format requested. A favorite food in the list provides a quick way to log the food via the Log Food endpoint.",
+   "content": "{\"summary\":\"Get Favorite Foods\",\"description\":\"Returns a list of a user's favorite foods in the format requested. A favorite food in the list provides a quick way to log the food via the Log Food endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/foods/log/favorite.json\"}}",
+   "hitl": false,
+   "label": "gets favorite foods"
+  },
+  {
+   "key": "GET /1/user/-/foods/log/frequent.json",
+   "searchable": "GET /1/user/-/foods/log/frequent.json Get Frequent Foods Returns a list of a user's frequent foods in the format requested. A frequent food in the list provides a quick way to log the food via the Log Food endpoint.",
+   "content": "{\"summary\":\"Get Frequent Foods\",\"description\":\"Returns a list of a user's frequent foods in the format requested. A frequent food in the list provides a quick way to log the food via the Log Food endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/foods/log/frequent.json\"}}",
+   "hitl": false,
+   "label": "gets frequent foods"
+  },
+  {
+   "key": "POST /1/user/-/foods/log/favorite/{food-id}.json",
+   "searchable": "POST /1/user/-/foods/log/favorite/{food-id}.json Add Favorite Food Updates a user's daily activity goals and returns a response using units in the unit system which corresponds to the Accept-Language header provided. food-id",
+   "content": "{\"summary\":\"Add Favorite Food\",\"description\":\"Updates a user's daily activity goals and returns a response using units in the unit system which corresponds to the Accept-Language header provided.\",\"api\":{\"method\":\"POST\",\"path\":\"/1/user/-/foods/log/favorite/{food-id}.json\",\"path_params\":{\"food-id\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds favorite food"
+  },
+  {
+   "key": "DELETE /1/user/-/foods/log/favorite/{food-id}.json",
+   "searchable": "DELETE /1/user/-/foods/log/favorite/{food-id}.json Delete Favorite Food Deletes a food with the given ID to the user's list of favorite foods. food-id",
+   "content": "{\"summary\":\"Delete Favorite Food\",\"description\":\"Deletes a food with the given ID to the user's list of favorite foods.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/1/user/-/foods/log/favorite/{food-id}.json\",\"path_params\":{\"food-id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes favorite food"
+  },
+  {
+   "key": "GET /1/user/-/meals.json",
+   "searchable": "GET /1/user/-/meals.json Get Meals Returns a list of meals created by user in the user's food log in the format requested. User creates and manages meals on the Food Log tab on the website.",
+   "content": "{\"summary\":\"Get Meals\",\"description\":\"Returns a list of meals created by user in the user's food log in the format requested. User creates and manages meals on the Food Log tab on the website.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/meals.json\"}}",
+   "hitl": false,
+   "label": "gets meals"
+  },
+  {
+   "key": "POST /1/user/-/meals.json",
+   "searchable": "POST /1/user/-/meals.json Create Meal Creates a meal with the given food contained in the post body. name description mealFoods",
+   "content": "{\"summary\":\"Create Meal\",\"description\":\"Creates a meal with the given food contained in the post body.\",\"api\":{\"method\":\"POST\",\"path\":\"/1/user/-/meals.json\",\"body\":{\"name?\":\"string\",\"description?\":\"string\",\"mealFoods?\":[{\"foodId?\":\"integer\",\"amount?\":\"integer\",\"unitId?\":\"integer\"}]}}}",
+   "hitl": true,
+   "label": "creates meal"
+  },
+  {
+   "key": "POST /1/user/-/meals/{meal-id}.json",
+   "searchable": "POST /1/user/-/meals/{meal-id}.json Update Meal Replaces an existing meal with the contents of the request. The response contains the updated meal. name description mealFoods",
+   "content": "{\"summary\":\"Update Meal\",\"description\":\"Replaces an existing meal with the contents of the request. The response contains the updated meal.\",\"api\":{\"method\":\"POST\",\"path\":\"/1/user/-/meals/{meal-id}.json\",\"path_params\":{\"meal-id\":\"string\"},\"body\":{\"name?\":\"string\",\"description?\":\"string\",\"mealFoods?\":[{\"foodId?\":\"integer\",\"amount?\":\"integer\",\"unitId?\":\"integer\"}]}}}",
+   "hitl": true,
+   "label": "updates meal"
+  },
+  {
+   "key": "DELETE /1/user/-/meals/{meal-id}.json",
+   "searchable": "DELETE /1/user/-/meals/{meal-id}.json Delete Meal Deletes a user's meal with the given meal id. meal-id",
+   "content": "{\"summary\":\"Delete Meal\",\"description\":\"Deletes a user's meal with the given meal id.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/1/user/-/meals/{meal-id}.json\",\"path_params\":{\"meal-id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes meal"
+  },
+  {
+   "key": "GET /1/user/-/foods/log/recent.json",
+   "searchable": "GET /1/user/-/foods/log/recent.json Get Recent Foods Returns a list of a user's frequent foods in the format requested. A frequent food in the list provides a quick way to log the food via the Log Food endpoint.",
+   "content": "{\"summary\":\"Get Recent Foods\",\"description\":\"Returns a list of a user's frequent foods in the format requested. A frequent food in the list provides a quick way to log the food via the Log Food endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/foods/log/recent.json\"}}",
+   "hitl": false,
+   "label": "gets recent foods"
+  },
+  {
+   "key": "POST /1/user/-/foods.json",
+   "searchable": "POST /1/user/-/foods.json Create Food Creates a new private food for a user and returns a response in the format requested. The created food is found via the Search Foods call. name defaultFoodMeasurementUnitId defaultServingSize calories formType description",
+   "content": "{\"summary\":\"Create Food\",\"description\":\"Creates a new private food for a user and returns a response in the format requested. The created food is found via the Search Foods call.\",\"api\":{\"method\":\"POST\",\"path\":\"/1/user/-/foods.json\",\"query\":{\"name\":\"string\",\"defaultFoodMeasurementUnitId\":\"string\",\"defaultServingSize\":\"string\",\"calories\":\"string\",\"formType?\":\"string\",\"description?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates food"
+  },
+  {
+   "key": "DELETE /1/user/-/foods/{food-id}.json",
+   "searchable": "DELETE /1/user/-/foods/{food-id}.json Delete Custom Food Deletes custom food for a user and returns a response in the format requested. food-id",
+   "content": "{\"summary\":\"Delete Custom Food\",\"description\":\"Deletes custom food for a user and returns a response in the format requested.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/1/user/-/foods/{food-id}.json\",\"path_params\":{\"food-id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes custom food"
+  },
+  {
+   "key": "GET /1/foods/{food-id}.json",
+   "searchable": "GET /1/foods/{food-id}.json Get Food Returns the details of a specific food in the Fitbit food databases or a private food that an authorized user has entered in the format requested. food-id",
+   "content": "{\"summary\":\"Get Food\",\"description\":\"Returns the details of a specific food in the Fitbit food databases or a private food that an authorized user has entered in the format requested.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/foods/{food-id}.json\",\"path_params\":{\"food-id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets food"
+  },
+  {
+   "key": "GET /1/foods/units.json",
+   "searchable": "GET /1/foods/units.json Get Food Units Returns a list of all valid Fitbit food units in the format requested.",
+   "content": "{\"summary\":\"Get Food Units\",\"description\":\"Returns a list of all valid Fitbit food units in the format requested.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/foods/units.json\"}}",
+   "hitl": false,
+   "label": "gets food units"
+  },
+  {
+   "key": "GET /1/foods/search.json",
+   "searchable": "GET /1/foods/search.json Search Foods Returns a list of public foods from the Fitbit food database and private food the user created in the format requested. query",
+   "content": "{\"summary\":\"Search Foods\",\"description\":\"Returns a list of public foods from the Fitbit food database and private food the user created in the format requested.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/foods/search.json\",\"query\":{\"query\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches foods"
+  },
+  {
+   "key": "DELETE /1.2/user/-/sleep/{log-id}.json",
+   "searchable": "DELETE /1.2/user/-/sleep/{log-id}.json Delete Sleep Log Deletes a user's sleep log entry with the given ID. log-id",
+   "content": "{\"summary\":\"Delete Sleep Log\",\"description\":\"Deletes a user's sleep log entry with the given ID.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/1.2/user/-/sleep/{log-id}.json\",\"path_params\":{\"log-id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes sleep Log"
+  },
+  {
+   "key": "GET /1.2/user/-/sleep/date/{date}.json",
+   "searchable": "GET /1.2/user/-/sleep/date/{date}.json Get Sleep Log The Get Sleep Logs by Date endpoint returns a summary and list of a user's sleep log entries (including naps) as well as detailed sleep entry data for a given day. date",
+   "content": "{\"summary\":\"Get Sleep Log\",\"description\":\"The Get Sleep Logs by Date endpoint returns a summary and list of a user's sleep log entries (including naps) as well as detailed sleep entry data for a given day.\",\"api\":{\"method\":\"GET\",\"path\":\"/1.2/user/-/sleep/date/{date}.json\",\"path_params\":{\"date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets sleep Log"
+  },
+  {
+   "key": "GET /1.2/user/-/sleep/date/{base-date}/{end-date}.json",
+   "searchable": "GET /1.2/user/-/sleep/date/{base-date}/{end-date}.json Get Sleep Logs by Date Range The Get Sleep Logs by Date Range endpoint returns a list of a user's sleep log entries (including naps) as well as detailed sleep entry data for a given date range (inclusive of start and end dates). base-date end-date",
+   "content": "{\"summary\":\"Get Sleep Logs by Date Range\",\"description\":\"The Get Sleep Logs by Date Range endpoint returns a list of a user's sleep log entries (including naps) as well as detailed sleep entry data for a given date range (inclusive of start and end dates).\",\"api\":{\"method\":\"GET\",\"path\":\"/1.2/user/-/sleep/date/{base-date}/{end-date}.json\",\"path_params\":{\"base-date\":\"string\",\"end-date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets sleep logs by date range"
+  },
+  {
+   "key": "GET /1.2/user/-/sleep/list.json",
+   "searchable": "GET /1.2/user/-/sleep/list.json Get Sleep Logs List The Get Sleep Logs List endpoint returns a list of a user's sleep logs (including naps) before or after a given day with offset, limit, and sort order. beforeDate afterDate sort offset limit",
+   "content": "{\"summary\":\"Get Sleep Logs List\",\"description\":\"The Get Sleep Logs List endpoint returns a list of a user's sleep logs (including naps) before or after a given day with offset, limit, and sort order.\",\"api\":{\"method\":\"GET\",\"path\":\"/1.2/user/-/sleep/list.json\",\"query\":{\"beforeDate?\":\"string\",\"afterDate?\":\"string\",\"sort\":\"string\",\"offset\":\"integer\",\"limit\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets sleep logs list"
+  },
+  {
+   "key": "GET /1.2/user/-/sleep/goal.json",
+   "searchable": "GET /1.2/user/-/sleep/goal.json Get Sleep Goal Returns the user's sleep goal.",
+   "content": "{\"summary\":\"Get Sleep Goal\",\"description\":\"Returns the user's sleep goal.\",\"api\":{\"method\":\"GET\",\"path\":\"/1.2/user/-/sleep/goal.json\"}}",
+   "hitl": false,
+   "label": "gets sleep goal"
+  },
+  {
+   "key": "POST /1.2/user/-/sleep/goal.json",
+   "searchable": "POST /1.2/user/-/sleep/goal.json Update Sleep Goal Create or update the user's sleep goal and get a response in the JSON format. minDuration",
+   "content": "{\"summary\":\"Update Sleep Goal\",\"description\":\"Create or update the user's sleep goal and get a response in the JSON format.\",\"api\":{\"method\":\"POST\",\"path\":\"/1.2/user/-/sleep/goal.json\",\"query\":{\"minDuration\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates sleep goal"
+  },
+  {
+   "key": "POST /1.2/user/-/sleep.json",
+   "searchable": "POST /1.2/user/-/sleep.json Log Sleep Creates a log entry for a sleep event and returns a response in the format requested. startTime duration date",
+   "content": "{\"summary\":\"Log Sleep\",\"description\":\"Creates a log entry for a sleep event and returns a response in the format requested.\",\"api\":{\"method\":\"POST\",\"path\":\"/1.2/user/-/sleep.json\",\"query\":{\"startTime\":\"string\",\"duration\":\"integer\",\"date\":\"string\"}}}",
+   "hitl": true,
+   "label": "logs sleep"
+  },
+  {
+   "key": "GET /1/user/-/spo2/date/{date}.json",
+   "searchable": "GET /1/user/-/spo2/date/{date}.json Get SpO2 Summary by Date This endpoint returns the SpO2 summary data for a single date. SpO2 applies specifically to a user’s “main sleep”, which is the longest single period of time asleep on a given date. date",
+   "content": "{\"summary\":\"Get SpO2 Summary by Date\",\"description\":\"This endpoint returns the SpO2 summary data for a single date. SpO2 applies specifically to a user’s “main sleep”, which is the longest single period of time asleep on a given date.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/spo2/date/{date}.json\",\"path_params\":{\"date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets spO2 summary by date"
+  },
+  {
+   "key": "GET /1/user/-/spo2/date/{startDate}/{endDate}.json",
+   "searchable": "GET /1/user/-/spo2/date/{startDate}/{endDate}.json Get SpO2 Summary by Interval This endpoint returns the SpO2 summary data for a date range. SpO2 applies specifically to a user’s “main sleep”, which is the longest single period of time asleep on a given date. startDate endDate",
+   "content": "{\"summary\":\"Get SpO2 Summary by Interval\",\"description\":\"This endpoint returns the SpO2 summary data for a date range. SpO2 applies specifically to a user’s “main sleep”, which is the longest single period of time asleep on a given date.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/spo2/date/{startDate}/{endDate}.json\",\"path_params\":{\"startDate\":\"string\",\"endDate\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets spO2 summary by interval"
+  },
+  {
+   "key": "GET /1/user/-/spo2/date/{date}/all.json",
+   "searchable": "GET /1/user/-/spo2/date/{date}/all.json Get SpO2 Intraday by Date This endpoint returns the SpO2 intraday data for a single date. SpO2 applies specifically to a user’s “main sleep”, which is the longest single period of time asleep on a given date. date",
+   "content": "{\"summary\":\"Get SpO2 Intraday by Date\",\"description\":\"This endpoint returns the SpO2 intraday data for a single date. SpO2 applies specifically to a user’s “main sleep”, which is the longest single period of time asleep on a given date.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/spo2/date/{date}/all.json\",\"path_params\":{\"date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets spO2 intraday by date"
+  },
+  {
+   "key": "GET /1/user/-/spo2/date/{startDate}/{endDate}/all.json",
+   "searchable": "GET /1/user/-/spo2/date/{startDate}/{endDate}/all.json Get SpO2 Intraday by Interval This endpoint returns the SpO2 intraday data for a specified date range. SpO2 applies specifically to a user’s “main sleep”, which is the longest single period of time asleep on a given date. startDate endDate",
+   "content": "{\"summary\":\"Get SpO2 Intraday by Interval\",\"description\":\"This endpoint returns the SpO2 intraday data for a specified date range. SpO2 applies specifically to a user’s “main sleep”, which is the longest single period of time asleep on a given date.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/spo2/date/{startDate}/{endDate}/all.json\",\"path_params\":{\"startDate\":\"string\",\"endDate\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets spO2 intraday by interval"
+  },
+  {
+   "key": "GET /1/user/-/{collection-path}/apiSubscriptions.json",
+   "searchable": "GET /1/user/-/{collection-path}/apiSubscriptions.json Get a List of Subscriptions Retreives a list of a user's subscriptions for your application in the format requested. You can either fetch subscriptions for a specific collection or the entire list of subscriptions for the user. For best practice, make sure that your application maintains this list on your side and use this endpoint only to periodically ensure data consistency. collection-path",
+   "content": "{\"summary\":\"Get a List of Subscriptions\",\"description\":\"Retreives a list of a user's subscriptions for your application in the format requested. You can either fetch subscriptions for a specific collection or the entire list of subscriptions for the user. For best practice, make sure that your application maintains this list on your side and use this endpoint only to periodically ensure data consistency.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/{collection-path}/apiSubscriptions.json\",\"path_params\":{\"collection-path\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of subscriptions"
+  },
+  {
+   "key": "POST /1/user/-/{collection-path}/apiSubscriptions/{subscription-id}.json",
+   "searchable": "POST /1/user/-/{collection-path}/apiSubscriptions/{subscription-id}.json Add a Subscription Adds a subscription in your application so that users can get notifications and return a response in the format requested. The subscription-id value provides a way to associate an update with a particular user stream in your application. collection-path subscription-id",
+   "content": "{\"summary\":\"Add a Subscription\",\"description\":\"Adds a subscription in your application so that users can get notifications and return a response in the format requested. The subscription-id value provides a way to associate an update with a particular user stream in your application.\",\"api\":{\"method\":\"POST\",\"path\":\"/1/user/-/{collection-path}/apiSubscriptions/{subscription-id}.json\",\"path_params\":{\"collection-path\":\"string\",\"subscription-id\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds a Subscription"
+  },
+  {
+   "key": "DELETE /1/user/-/{collection-path}/apiSubscriptions/{subscription-id}.json",
+   "searchable": "DELETE /1/user/-/{collection-path}/apiSubscriptions/{subscription-id}.json Delete a Subscription Deletes a subscription for a user.. collection-path subscription-id",
+   "content": "{\"summary\":\"Delete a Subscription\",\"description\":\"Deletes a subscription for a user..\",\"api\":{\"method\":\"DELETE\",\"path\":\"/1/user/-/{collection-path}/apiSubscriptions/{subscription-id}.json\",\"path_params\":{\"collection-path\":\"string\",\"subscription-id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a Subscription"
+  },
+  {
+   "key": "GET /1/user/-/temp/core/date/{date}.json",
+   "searchable": "GET /1/user/-/temp/core/date/{date}.json Get Temperature (Core) Summary by Date Returns the Temperature (Core) data for a single date. Temperature (Core) data applies specifically to data logged manually by the user throughout the day. date",
+   "content": "{\"summary\":\"Get Temperature (Core) Summary by Date\",\"description\":\"Returns the Temperature (Core) data for a single date. Temperature (Core) data applies specifically to data logged manually by the user throughout the day.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/temp/core/date/{date}.json\",\"path_params\":{\"date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets temperature (Core) summary by date"
+  },
+  {
+   "key": "GET /1/user/-/temp/core/date/{startDate}/{endDate}.json",
+   "searchable": "GET /1/user/-/temp/core/date/{startDate}/{endDate}.json Get Temperature (Core) Summary by Interval Returns Temperature (Core) data for a date range. Temperature (Core) data applies specifically to data logged manually by the user throughout the day and the maximum date range cannot exceed 30 days. startDate endDate",
+   "content": "{\"summary\":\"Get Temperature (Core) Summary by Interval\",\"description\":\"Returns Temperature (Core) data for a date range. Temperature (Core) data applies specifically to data logged manually by the user throughout the day and the maximum date range cannot exceed 30 days.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/temp/core/date/{startDate}/{endDate}.json\",\"path_params\":{\"startDate\":\"string\",\"endDate\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets temperature (Core) summary by interval"
+  },
+  {
+   "key": "GET /1/user/-/temp/skin/date/{date}.json",
+   "searchable": "GET /1/user/-/temp/skin/date/{date}.json Get Temperature (Skin) Summary by Date Returns the Temperature (Skin) data for a single date. Temperature (Skin) data applies specifically to a user’s “main sleep”, which is the longest single period of time asleep on a given date. date",
+   "content": "{\"summary\":\"Get Temperature (Skin) Summary by Date\",\"description\":\"Returns the Temperature (Skin) data for a single date. Temperature (Skin) data applies specifically to a user’s “main sleep”, which is the longest single period of time asleep on a given date.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/temp/skin/date/{date}.json\",\"path_params\":{\"date\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets temperature (Skin) summary by date"
+  },
+  {
+   "key": "GET /1/user/-/temp/skin/date/{startDate}/{endDate}.json",
+   "searchable": "GET /1/user/-/temp/skin/date/{startDate}/{endDate}.json Get Temperature (Skin) Summary by Interval Returns Temperature (Skin) data for a date range. It only returns a value for dates on which the Fitbit device was able to record Temperature (skin) data and the maximum date range cannot exceed 30 days. startDate endDate",
+   "content": "{\"summary\":\"Get Temperature (Skin) Summary by Interval\",\"description\":\"Returns Temperature (Skin) data for a date range. It only returns a value for dates on which the Fitbit device was able to record Temperature (skin) data and the maximum date range cannot exceed 30 days.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/temp/skin/date/{startDate}/{endDate}.json\",\"path_params\":{\"startDate\":\"string\",\"endDate\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets temperature (Skin) summary by interval"
+  },
+  {
+   "key": "GET /1/user/-/badges.json",
+   "searchable": "GET /1/user/-/badges.json Get Badges Retrieves the user's badges in the format requested. Response includes all badges for the user as seen on the Fitbit website badge locker (both activity and weight related.) The endpoint returns weight and distance badges based on the user's unit profile preference as on the website.",
+   "content": "{\"summary\":\"Get Badges\",\"description\":\"Retrieves the user's badges in the format requested. Response includes all badges for the user as seen on the Fitbit website badge locker (both activity and weight related.) The endpoint returns weight and distance badges based on the user's unit profile preference as on the website.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/badges.json\"}}",
+   "hitl": false,
+   "label": "gets badges"
+  },
+  {
+   "key": "GET /1/user/-/profile.json",
+   "searchable": "GET /1/user/-/profile.json Get Profile Returns a user's profile. The authenticated owner receives all values. However, the authenticated user's access to other users' data is subject to those users' privacy settings. Numerical values are returned in the unit system specified in the Accept-Language header.",
+   "content": "{\"summary\":\"Get Profile\",\"description\":\"Returns a user's profile. The authenticated owner receives all values. However, the authenticated user's access to other users' data is subject to those users' privacy settings. Numerical values are returned in the unit system specified in the Accept-Language header.\",\"api\":{\"method\":\"GET\",\"path\":\"/1/user/-/profile.json\"}}",
+   "hitl": false,
+   "label": "gets profile"
+  }
+ ]
+}

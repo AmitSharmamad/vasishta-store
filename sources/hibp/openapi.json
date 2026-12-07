@@ -1,0 +1,737 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Have I Been Pwned API",
+  "version": "v3",
+  "description": "Have I Been Pwned API v3: breaches and pastes for an email address, domain search and domain verification, the breach catalogue, stealer logs and subscription status. Paths are case-insensitive. Authenticated calls send the subscription key in the `hibp-api-key` header (a 32-character hexadecimal string) and must send a `user-agent` header naming the consuming application. The Pwned Passwords range API is on another host (https://api.pwnedpasswords.com/range/{first 5 hash chars}), needs no key and answers plain text; it is not part of this document."
+ },
+ "servers": [
+  {
+   "url": "https://haveibeenpwned.com/api/v3"
+  }
+ ],
+ "security": [
+  {
+   "hibpApiKey": []
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "hibpApiKey": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "hibp-api-key",
+    "description": "HIBP subscription key, sent as-is with no prefix."
+   }
+  }
+ },
+ "paths": {
+  "/breachedAccount/{account}": {
+   "get": {
+    "operationId": "getBreachesForAccount",
+    "summary": "Get all breaches for an email address",
+    "description": "Searches directly for an email address and returns the breaches it appears in. Plans: Core, Pro, High RPM. The address is not case-sensitive, is trimmed of white space and must be URL encoded. By default only the breach `Name` is returned; pass truncateResponse=false for the full breach model. Breaches flagged sensitive or retired are never returned; unverified breaches are returned unless IncludeUnverified=false. Rate limited to the subscription's requests per minute. A test key (00000000000000000000000000000000) can query addresses on hibp-integration-tests.com. Returns HTTP 404 (empty body) when no publicly disclosable results match; 401 for a missing or invalid key; 403 for a missing user agent or a resource the account cannot access; 429 when the rate limit is exceeded (a retry-after header gives the seconds to wait).",
+    "parameters": [
+     {
+      "name": "account",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The email address to search for, URL encoded."
+     },
+     {
+      "name": "truncateResponse",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Set to false to return the full breach model for each breach instead of only its name."
+     },
+     {
+      "name": "Domain",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filters the result set to only breaches against the domain specified."
+     },
+     {
+      "name": "IncludeUnverified",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Set to false to exclude breaches flagged as unverified. Verified and unverified breaches are both returned by default."
+     },
+     {
+      "name": "user-agent",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the consuming application. Authenticated requests must send it; a missing user agent can result in HTTP 403."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/breachedAccount/range/{hashPrefix}": {
+   "get": {
+    "operationId": "getBreachesForHashRange",
+    "summary": "Get all breaches for an email hash range using k-anonymity",
+    "description": "Privacy-preserving email search. Plans: Pro, High RPM. Trim and lowercase the email address, take its SHA-1 hash and send the first 6 characters (not case-sensitive). The answer is an array of `{hashSuffix, websites}` for every address in that range; match the remaining hash suffix client-side. `websites` lists breach names. Responses typically hold hundreds of suffixes. Returns HTTP 404 if the range is empty or no public results remain. Sensitive and retired breaches are not returned. Per the terms of use, results that do not match the searched address must be discarded immediately and not stored.",
+    "parameters": [
+     {
+      "name": "hashPrefix",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "First 6 characters of the SHA-1 hash of the trimmed, lowercased email address."
+     },
+     {
+      "name": "user-agent",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the consuming application. Authenticated requests must send it; a missing user agent can result in HTTP 403."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/breachedDomain/{domain}": {
+   "get": {
+    "operationId": "getBreachedAccountsForDomain",
+    "summary": "Get all breached email addresses for a domain",
+    "description": "Returns every breached email alias on a domain with the names of the breaches each appeared in, as an object of alias -> array of breach names. Plans: Core, Pro. The domain must already be verified on the account's domain search dashboard, else HTTP 403. Returns 404 if the domain has no breached addresses. Includes sensitive breaches. When the domain exceeds the subscription's size or monitored-domain allowance the answer may contain only subscription-free breaches, or 403 if none. No formal rate limit, but querying more often than needed (ideally only after a new breach is added; see the latest breach endpoint) may result in HTTP 429.",
+    "parameters": [
+     {
+      "name": "domain",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The verified domain name to search, for example example.com."
+     },
+     {
+      "name": "user-agent",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the consuming application. Authenticated requests must send it; a missing user agent can result in HTTP 403."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/subscribedDomains": {
+   "get": {
+    "operationId": "listSubscribedDomains",
+    "summary": "List all subscribed domains",
+    "description": "Returns the domains that were verified and added to the domain search dashboard for this API key. Plans: Core, Pro. Each item has DomainName, PwnCount, PwnCountExcludingSpamLists, PwnCountExcludingSpamListsAtLastSubscriptionRenewal and NextSubscriptionRenewal (counts are null if no search has been performed yet).",
+    "parameters": [
+     {
+      "name": "user-agent",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the consuming application. Authenticated requests must send it; a missing user agent can result in HTTP 403."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/subscribedDomains/{domain}": {
+   "delete": {
+    "operationId": "removeSubscribedDomain",
+    "summary": "Remove a subscribed domain",
+    "description": "Removes a domain from the dashboard associated with the API key. Plan: Pro. Removes only this account's monitoring and domain-search access; it does not delete breach data, affect other accounts or remove separately added subdomains, and does not cancel or change the subscription. Returns HTTP 200 with no body, also when the domain is not on the account (safe to repeat). Invalid domains return 400, invalid or inactive subscriptions 401, subscriptions without API domain-management access 403. To search the domain again it must be added and verified again.",
+    "parameters": [
+     {
+      "name": "domain",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The domain name to remove."
+     },
+     {
+      "name": "user-agent",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the consuming application. Authenticated requests must send it; a missing user agent can result in HTTP 403."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/domainVerification/generateDnsToken": {
+   "post": {
+    "operationId": "generateDnsVerificationToken",
+    "summary": "Generate a DNS verification token for a domain",
+    "description": "Step 1 of verifying a domain by DNS. Plan: Pro. Returns `{\"txtRecordValue\": \"hibp-verify=dweb_...\"}`, the value to set in a TXT record on the domain at your DNS provider; then call verifyDnsToken. Returns HTTP 400 for an invalid domain, or with `Domain has already been verified.` if it is already verified on the account.",
+    "parameters": [
+     {
+      "name": "user-agent",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the consuming application. Authenticated requests must send it; a missing user agent can result in HTTP 403."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "DomainName"
+        ],
+        "properties": {
+         "DomainName": {
+          "type": "string",
+          "description": "The domain to verify."
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/domainVerification/verifyDnsToken": {
+   "post": {
+    "operationId": "verifyDnsVerificationToken",
+    "summary": "Verify the DNS token of a domain",
+    "description": "Checks that the hibp-verify TXT record from generateDnsToken is set, and if so verifies the domain on the account. Plan: Pro. Returns HTTP 200 on success; on failure the body gives the reason (for example no hibp-verify TXT records found). DNS changes may take time to propagate; retry later. HTTP 400 if the domain is invalid or already verified. The TXT record can be removed after verification.",
+    "parameters": [
+     {
+      "name": "user-agent",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the consuming application. Authenticated requests must send it; a missing user agent can result in HTTP 403."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "DomainName"
+        ],
+        "properties": {
+         "DomainName": {
+          "type": "string",
+          "description": "The domain to verify."
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/domainVerification/generateMetaTag": {
+   "post": {
+    "operationId": "generateMetaTagVerification",
+    "summary": "Generate a verification meta tag for a domain",
+    "description": "Step 1 of verifying a domain by a meta tag. Plan: Pro. Returns `{\"metaTag\": \"<meta name=\\\"hibp-verify\\\" content=\\\"dweb_...\\\">\"}` to place inside the <head> of the domain's HTTPS home page; then call verifyMetaTag. HTTP 400 for an invalid or disallowed domain or one already verified.",
+    "parameters": [
+     {
+      "name": "user-agent",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the consuming application. Authenticated requests must send it; a missing user agent can result in HTTP 403."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "DomainName"
+        ],
+        "properties": {
+         "DomainName": {
+          "type": "string",
+          "description": "The domain to verify."
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/domainVerification/verifyMetaTag": {
+   "post": {
+    "operationId": "verifyMetaTagVerification",
+    "summary": "Verify the meta tag of a domain",
+    "description": "Fetches https://{domain}/ (for an apex domain, one 301/302 redirect to https://www.{domain}/ is followed; JavaScript is not run) and checks for the generated meta tag. Plan: Pro. HTTP 200 with an empty body confirms the domain is verified; the tag can then be removed. HTTP 404 with a message if the home page could not be retrieved or the tag was not found in its head; HTTP 400 for an invalid or disallowed domain or one already verified.",
+    "parameters": [
+     {
+      "name": "user-agent",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the consuming application. Authenticated requests must send it; a missing user agent can result in HTTP 403."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "DomainName"
+        ],
+        "properties": {
+         "DomainName": {
+          "type": "string",
+          "description": "The domain to verify."
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/domainVerification/sendEmail": {
+   "post": {
+    "operationId": "sendDomainVerificationEmail",
+    "summary": "Send a domain verification email",
+    "description": "Sends an approval email to one of five pre-defined aliases at the domain; the recipient must click the link in it to complete verification. Plan: Pro. HTTP 200 confirms only that the email was sent. The email includes the subscription owner's email address. HTTP 400 if the alias is not valid or the domain is already verified (no email is sent then).",
+    "parameters": [
+     {
+      "name": "user-agent",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the consuming application. Authenticated requests must send it; a missing user agent can result in HTTP 403."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "DomainName",
+         "EmailAlias"
+        ],
+        "properties": {
+         "DomainName": {
+          "type": "string",
+          "description": "The domain to verify."
+         },
+         "EmailAlias": {
+          "type": "string",
+          "enum": [
+           "admin",
+           "hostmaster",
+           "info",
+           "security",
+           "webmaster"
+          ],
+          "description": "The alias at the domain the approval email is sent to."
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/breaches": {
+   "get": {
+    "operationId": "listBreaches",
+    "summary": "List all breached sites in the system",
+    "description": "Returns the full breach model of every breach in the system (over 1,000). No API key required. Each breach has Name, Title, Domain, BreachDate, AddedDate, ModifiedDate, PwnCount, Description, LogoPath, DataClasses and the flags IsVerified, IsFabricated, IsSensitive, IsRetired, IsSpamList, IsMalware, IsStealerLog, IsSubscriptionFree.",
+    "parameters": [
+     {
+      "name": "Domain",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filters the result set to only breaches against the domain specified."
+     },
+     {
+      "name": "IsSpamList",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Filters the result set to only breaches that either are or are not flagged as a spam list."
+     },
+     {
+      "name": "IncludeUnverified",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Set to false to exclude unverified breaches. Both are included by default."
+     },
+     {
+      "name": "user-agent",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the consuming application. Not required on this unauthenticated endpoint, but recommended."
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/breach/{name}": {
+   "get": {
+    "operationId": "getBreach",
+    "summary": "Get a single breached site by name",
+    "description": "Returns one breach by its stable `Name` (which may differ from its `Title`). No API key required.",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The breach Name, for example Adobe."
+     },
+     {
+      "name": "user-agent",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the consuming application. Not required on this unauthenticated endpoint, but recommended."
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/latestBreach": {
+   "get": {
+    "operationId": "getLatestBreach",
+    "summary": "Get the most recently added breach",
+    "description": "Returns the most recently added breach by its AddedDate (not necessarily the most recent breach to occur). No API key required; heavily cached, so it is the efficient way to watch for new breaches before running email or domain searches.",
+    "parameters": [
+     {
+      "name": "user-agent",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the consuming application. Not required on this unauthenticated endpoint, but recommended."
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/dataClasses": {
+   "get": {
+    "operationId": "listDataClasses",
+    "summary": "List all data classes in the system",
+    "description": "Returns an alphabetically ordered string array of the data classes (attributes of records compromised in breaches, such as `Email addresses` and `Passwords`). No API key required.",
+    "parameters": [
+     {
+      "name": "user-agent",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the consuming application. Not required on this unauthenticated endpoint, but recommended."
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/dataClasses/descriptions": {
+   "get": {
+    "operationId": "listDataClassDescriptions",
+    "summary": "List data classes with their descriptions",
+    "description": "Returns the same alphabetically ordered data classes as objects with `name` and a human-readable `description`. No API key required.",
+    "parameters": [
+     {
+      "name": "user-agent",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the consuming application. Not required on this unauthenticated endpoint, but recommended."
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/stealerLogsByEmail/{account}": {
+   "get": {
+    "operationId": "getStealerLogDomainsForEmail",
+    "summary": "Get all stealer log domains for an email address",
+    "description": "Returns an alphabetically sorted array of the website domains an email address was captured against by info stealers. Plan: Pro. The address must be on a domain already verified on the domain search dashboard, else HTTP 403. HTTP 404 if there are no stealer log entries for the address. Passwords are never returned.",
+    "parameters": [
+     {
+      "name": "account",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The email address to search for, URL encoded."
+     },
+     {
+      "name": "user-agent",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the consuming application. Authenticated requests must send it; a missing user agent can result in HTTP 403."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/stealerLogsByWebsiteDomain/{domain}": {
+   "get": {
+    "operationId": "getStealerLogEmailsForWebsiteDomain",
+    "summary": "Get all stealer log email addresses for a website domain",
+    "description": "Returns an alphabetically sorted array of the email addresses captured by info stealers while logging in to a website domain. Plan: Pro. The domain must already be verified on the domain search dashboard, else HTTP 403. Has its own rate limit, separate from and much lower than the subscription's requests per minute.",
+    "parameters": [
+     {
+      "name": "domain",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The website domain, for example netflix.com."
+     },
+     {
+      "name": "user-agent",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the consuming application. Authenticated requests must send it; a missing user agent can result in HTTP 403."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/stealerLogsByEmailDomain/{domain}": {
+   "get": {
+    "operationId": "getStealerLogAliasesForEmailDomain",
+    "summary": "Get all stealer log email aliases for an email domain",
+    "description": "Returns an object of email alias -> array of website domains for every address on an email domain that appears in stealer logs, both sorted alphabetically. Plan: Pro. The domain must already be verified on the domain search dashboard, else HTTP 403. Has its own rate limit, separate from and much lower than the subscription's requests per minute.",
+    "parameters": [
+     {
+      "name": "domain",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The email domain, for example example.com."
+     },
+     {
+      "name": "user-agent",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the consuming application. Authenticated requests must send it; a missing user agent can result in HTTP 403."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/pasteAccount/{account}": {
+   "get": {
+    "operationId": "getPastesForAccount",
+    "summary": "Get all pastes for an email address",
+    "description": "Returns the pastes an email address appears in. Plans: Core, Pro, High RPM. The address is not case-sensitive, is trimmed and must be URL encoded. Each paste has Source, Id, Title, Date and EmailCount. Returns HTTP 404 (empty body) when no publicly disclosable results match; 401 for a missing or invalid key; 403 for a missing user agent or a resource the account cannot access; 429 when the rate limit is exceeded (a retry-after header gives the seconds to wait).",
+    "parameters": [
+     {
+      "name": "account",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The email address to search for, URL encoded."
+     },
+     {
+      "name": "user-agent",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the consuming application. Authenticated requests must send it; a missing user agent can result in HTTP 403."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/subscription/status": {
+   "get": {
+    "operationId": "getSubscriptionStatus",
+    "summary": "Get the subscription status",
+    "description": "Returns details of the subscription behind the API key: SubscriptionName, Description, SubscribedUntil, Rpm (requests per minute for the email breach search), DomainSearchMaxBreachedAccounts, MaxBreachedDomains (null = no limit), IncludesStealerLogs, IncludesBulkDomainAdd, IncludesAutoSubdomainVerification, IncludesCustomerDomains, IncludesKAnon. Plans: Core, Pro, High RPM.",
+    "parameters": [
+     {
+      "name": "user-agent",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the consuming application. Authenticated requests must send it; a missing user agent can result in HTTP 403."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ }
+}

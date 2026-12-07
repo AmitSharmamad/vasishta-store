@@ -1,0 +1,849 @@
+---
+openapi: 3.1.0
+info:
+  title: 'WhatsApp Business Cloud API - Business Compliance Information API'
+  version: v23.0
+  description: |
+    Retrieve WhatsApp Business Account compliance information for regulatory requirements.
+    Returns business entity details, registration status, and contact information
+    for grievance officers and customer care (primarily for India-based businesses).
+    This endpoint allows businesses to retrieve comprehensive compliance information including entity
+    details, registration status, and required contact information for regulatory compliance purposes.
+  termsOfService: https://developers.facebook.com/terms
+  contact:
+    name: WhatsApp Business Messaging Team
+    url: https://developers.facebook.com/support
+  license:
+    name: Meta Platform Terms
+    url: https://developers.facebook.com/terms
+servers:
+  - 
+    url: https://graph.facebook.com
+    description: Production Graph API server
+tags:
+  - 
+    name: Business Compliance
+    description: >
+      APIs for retrieving WhatsApp Business
+      Account compliance information
+paths:
+  /{Version}/{Phone-Number-ID}/business_compliance_info:
+    get:
+      responses:
+        200:
+          description: >
+            Successfully retrieved business
+            compliance information
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/BusinessComplianceInfo'
+              examples:
+                complete_compliance_info:
+                  summary: >
+                    Complete compliance information with all
+                    details
+                  value:
+                    data:
+                      - 
+                        whatsapp_business_account_id: '1234567890123456'
+                        messaging_product: whatsapp
+                        entity_name: Lucky Shrub Private Limited
+                        entity_type: Partnership
+                        entity_type_custom: ''
+                        is_registered: true
+                        grievance_officer_details:
+                          name: Chandravati P.
+                          email: 'chandravati@luckyshrub.com'
+                          mobile_number: '+913854559033'
+                          landline_number: '+913857614343'
+                        customer_care_details:
+                          email: 'support@luckyshrub.com'
+                          mobile_number: '+913854559033'
+                          landline_number: '+913857614343'
+                minimal_compliance_info:
+                  summary: >
+                    Minimal compliance information for
+                    unregistered business
+                  value:
+                    data:
+                      - 
+                        whatsapp_business_account_id: '2345678901234567'
+                        messaging_product: whatsapp
+                        entity_name: ''
+                        entity_type: ''
+                        entity_type_custom: ''
+                        is_registered: false
+                        grievance_officer_details: ''
+                        customer_care_details: ''
+        400:
+          description: 'Bad Request - Invalid parameters or malformed request'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: 'Invalid parameter: phone_number_id must be a valid numeric string'
+                  type: OAuthException
+                  code: 100
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+        401:
+          description: 'Unauthorized - Invalid or missing access token'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: Invalid OAuth access token
+                  type: OAuthException
+                  code: 190
+                  error_subcode: 463
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+        403:
+          description: 'Forbidden - Insufficient permissions or access denied'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    Your app doesn't have permission to
+                    access this WhatsApp Business Account
+                  type: OAuthException
+                  code: 200
+                  error_subcode: 1349174
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+                  error_user_title: Permission Denied
+                  error_user_msg: >
+                    Your app doesn't have permission to
+                    access this resource
+        404:
+          description: 'Not Found - Phone number ID does not exist or is not accessible'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    WhatsApp Business Account phone number
+                    not found
+                  type: GraphMethodException
+                  code: 803
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+        422:
+          description: 'Unprocessable Entity - Request parameters are valid but cannot be processed'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    The requested fields are not available
+                    for this phone number
+                  type: GraphMethodException
+                  code: 100
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+        429:
+          description: 'Too Many Requests - Rate limit exceeded'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: Application request limit reached
+                  type: OAuthException
+                  code: 4
+                  error_subcode: 2446079
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+                  is_transient: true
+        500:
+          description: 'Internal Server Error - Unexpected server error'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    An unexpected error occurred. Please
+                    retry your request
+                  type: GraphMethodException
+                  code: 2
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+                  is_transient: true
+      summary: Get Business Compliance Information
+      description: |
+        Retrieve comprehensive business compliance information for a WhatsApp Business Account phone number,
+        including entity details, registration status, and required contact information for regulatory compliance.
+        
+        
+        **Use Cases:**
+        - Retrieve business compliance information for regulatory reporting
+        - Verify business entity registration status and contact details
+        - Access grievance officer and customer care information
+        - Support compliance audits and regulatory verification processes
+        
+        
+        **Rate Limiting:**
+        Standard Graph API rate limits apply. Use appropriate retry logic with exponential backoff.
+        
+        
+        **Caching:**
+        Compliance information can be cached for moderate periods, but should be refreshed regularly
+        to ensure accuracy for regulatory purposes. Implement appropriate cache invalidation strategies.
+      operationId: getBusinessComplianceInfo
+      tags:
+        - Business Compliance
+      parameters:
+        - 
+          name: User-Agent
+          in: header
+          description: >
+            The user agent string identifying the
+            client software making the request.
+          required: false
+          schema:
+            type: string
+            default: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            example: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+        - 
+          name: Authorization
+          in: header
+          description: |
+            Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+          required: true
+          schema:
+            type: string
+            example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+            pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+        - 
+          name: Version
+          in: path
+          description: |
+            Graph API version to use for this request. Determines the API behavior and available features.
+          required: true
+          schema:
+            type: string
+            pattern: '^v[0-9]+\.[0-9]+$'
+          example: v23.0
+        - 
+          name: Phone-Number-ID
+          in: path
+          description: |
+            Your WhatsApp Business Account phone number ID. This ID can be found in your
+            WhatsApp Business Manager or through phone number management APIs.
+          required: true
+          schema:
+            type: string
+            pattern: '^[0-9]+$'
+          example: '1234567890123456'
+        - 
+          name: fields
+          in: query
+          description: |
+            Comma-separated list of fields to include in the response. If not specified,
+            default fields will be returned. Available fields: messaging_product, entity_name,
+            entity_type, entity_type_custom, is_registered, grievance_officer_details, customer_care_details
+          required: false
+          schema:
+            type: string
+          example: >
+            entity_name,entity_type,is_registered,grievance_officer_details
+    post:
+      responses:
+        200:
+          description: >
+            Successfully updated business compliance
+            information
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - success
+                properties:
+                  success:
+                    type: boolean
+                    description: >
+                      Indicates whether the compliance
+                      information was successfully updated
+                    example: true
+              examples:
+                successful_update:
+                  summary: Successful compliance information update
+                  value:
+                    success: true
+        400:
+          description: 'Bad Request - Invalid parameters or validation errors'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              examples:
+                invalid_entity_type:
+                  summary: Invalid entity type parameter
+                  value:
+                    error:
+                      message: 'Invalid parameter: entity_type must be a valid enum value'
+                      type: OAuthException
+                      code: 100
+                      fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+                missing_entity_type_custom:
+                  summary: >
+                    Missing entity_type_custom for OTHER
+                    entity type
+                  value:
+                    error:
+                      message: >
+                        Entity_type_custom is mandatory for
+                        OTHER entity type
+                      type: OAuthException
+                      code: 100
+                      fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+                invalid_is_registered_usage:
+                  summary: Invalid is_registered usage
+                  value:
+                    error:
+                      message: >
+                        is_registered required only when
+                        entity_type is set to Other or
+                        Partnership
+                      type: OAuthException
+                      code: 100
+                      fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+        401:
+          description: 'Unauthorized - Invalid or missing access token'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: Invalid OAuth access token
+                  type: OAuthException
+                  code: 190
+                  error_subcode: 463
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+        403:
+          description: 'Forbidden - Insufficient permissions or access denied'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    Your app doesn't have permission to
+                    access this WhatsApp Business Account
+                  type: OAuthException
+                  code: 200
+                  error_subcode: 1349174
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+                  error_user_title: Permission Denied
+                  error_user_msg: >
+                    Your app doesn't have permission to
+                    access this resource
+        404:
+          description: 'Not Found - Phone number ID does not exist or is not accessible'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    WhatsApp Business Account phone number
+                    not found
+                  type: GraphMethodException
+                  code: 803
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+        422:
+          description: 'Unprocessable Entity - Request parameters are valid but cannot be processed'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              examples:
+                validation_failure:
+                  summary: Validation failure
+                  value:
+                    error:
+                      message: >
+                        Entity type custom can only be used with
+                        OTHER entity type
+                      type: GraphMethodException
+                      code: 100
+                      fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+                phone_number_validation:
+                  summary: Phone number validation error
+                  value:
+                    error:
+                      message: >
+                        Invalid phone number format. Must
+                        include country code
+                      type: GraphMethodException
+                      code: 100
+                      fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+        429:
+          description: 'Too Many Requests - Rate limit exceeded'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: Application request limit reached
+                  type: OAuthException
+                  code: 4
+                  error_subcode: 2446079
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+                  is_transient: true
+        500:
+          description: 'Internal Server Error - Unexpected server error'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    An unexpected error occurred. Please
+                    retry your request
+                  type: GraphMethodException
+                  code: 2
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+                  is_transient: true
+      summary: Update Business Compliance Information
+      description: |
+        Create or update comprehensive business compliance information for a WhatsApp Business Account phone number,
+        including entity details, registration status, and required contact information for regulatory compliance.
+        
+        
+        **Use Cases:**
+        - Set business compliance information for regulatory reporting
+        - Update business entity registration status and details
+        - Configure grievance officer and customer care contact information
+        - Ensure compliance data accuracy for regulatory purposes
+        - Support compliance setup for new business operations
+        
+        
+        **Rate Limiting:**
+        Standard Graph API rate limits apply. Use appropriate retry logic with exponential backoff.
+        
+        
+        **Validation Rules:**
+        - `entity_name` is required and must be between 2 and 128 characters
+        - `entity_type` is required and must be a valid entity type enum value
+        - `entity_type_custom` is mandatory when `entity_type` is "Other"
+        - `entity_type_custom` cannot be used with non-"Other" entity types
+        - `is_registered` can only be used with "Other" or "Partnership" entity types
+        - `grievance_officer_details` is required with complete contact information
+        - `customer_care_details` is required with contact information
+        - Phone numbers must be valid international format with country code
+        - Email addresses must be valid format and under 128 characters
+      operationId: updateBusinessComplianceInfo
+      tags:
+        - Business Compliance
+      parameters:
+        - 
+          name: User-Agent
+          in: header
+          description: >
+            The user agent string identifying the
+            client software making the request.
+          required: false
+          schema:
+            type: string
+            default: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            example: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+        - 
+          name: Authorization
+          in: header
+          description: |
+            Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+          required: true
+          schema:
+            type: string
+            example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+            pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+        - 
+          name: Version
+          in: path
+          description: |
+            Graph API version to use for this request. Determines the API behavior and available features.
+          required: true
+          schema:
+            type: string
+            pattern: '^v[0-9]+\.[0-9]+$'
+          example: v23.0
+        - 
+          name: Phone-Number-ID
+          in: path
+          description: |
+            Your WhatsApp Business Account phone number ID. This ID can be found in your
+            WhatsApp Business Manager or through phone number management APIs.
+          required: true
+          schema:
+            type: string
+            pattern: '^[0-9]+$'
+          example: '1234567890123456'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusinessComplianceInfoUpdateRequest'
+            examples:
+              complete_update:
+                summary: Complete compliance information update
+                value:
+                  messaging_product: whatsapp
+                  entity_name: Lucky Shrub Private Limited
+                  entity_type: PARTNERSHIP
+                  is_registered: true
+                  grievance_officer_details:
+                    name: Chandravati P.
+                    email: 'chandravati@luckyshrub.com'
+                    mobile_number: '+913854559033'
+                    landline_number: '+913857614343'
+                  customer_care_details:
+                    email: 'support@luckyshrub.com'
+                    mobile_number: '+913854559033'
+                    landline_number: '+913857614343'
+              custom_entity_update:
+                summary: >
+                  Custom entity type compliance
+                  information
+                value:
+                  messaging_product: whatsapp
+                  entity_name: Innovative Tech Solutions
+                  entity_type: OTHER
+                  entity_type_custom: Limited Liability Partnership
+                  is_registered: true
+                  grievance_officer_details:
+                    name: Rajesh Kumar
+                    email: 'rajesh@innovativetech.com'
+                    mobile_number: '+918901234567'
+                  customer_care_details:
+                    email: 'support@innovativetech.com'
+                    mobile_number: '+918901234567'
+        required: true
+components:
+  schemas:
+    BusinessComplianceInfo:
+      type: object
+      description: >
+        WhatsApp Business Account compliance
+        information and regulatory details
+      required:
+        - whatsapp_business_account_id
+      properties:
+        whatsapp_business_account_id:
+          type: string
+          description: >
+            Unique identifier for the WhatsApp
+            Business Account
+          example: '1234567890123456'
+        messaging_product:
+          type: string
+          description: >
+            Messaging product identifier, always
+            'whatsapp' for WhatsApp Business
+          example: whatsapp
+          enum:
+            - whatsapp
+        entity_name:
+          type: string
+          description: Legal name of the business entity
+          example: Lucky Shrub Private Limited
+        entity_type:
+          type: string
+          description: >
+            Type of business entity (e.g.,
+            Partnership, Private Limited Company,
+            etc.)
+          example: Partnership
+        entity_type_custom:
+          type: string
+          description: >
+            Custom entity type description when
+            standard types don't apply
+          example: Limited Liability Partnership
+        is_registered:
+          type: boolean
+          description: >
+            Whether the business entity is
+            officially registered with regulatory
+            authorities
+          example: true
+        grievance_officer_details:
+          $ref: '#/components/schemas/GrievanceOfficerDetails'
+        customer_care_details:
+          $ref: '#/components/schemas/CustomerCareDetails'
+    GrievanceOfficerDetails:
+      type: object
+      description: >
+        Contact information for the designated
+        grievance officer
+      properties:
+        name:
+          type: string
+          description: Full name of the grievance officer
+          example: Chandravati P.
+        email:
+          type: string
+          format: email
+          description: >
+            Email address for grievance officer
+            contact
+          example: 'chandravati@luckyshrub.com'
+        mobile_number:
+          type: string
+          description: >
+            Mobile phone number for grievance
+            officer (with country code)
+          example: '+913854559033'
+          pattern: '^\\+[1-9]\\d{1,14}$'
+        landline_number:
+          type: string
+          description: >
+            Landline phone number for grievance
+            officer (with country code)
+          example: '+913857614343'
+          pattern: '^\\+[1-9]\\d{1,14}$'
+    CustomerCareDetails:
+      type: object
+      description: >
+        Contact information for customer care
+        and support
+      properties:
+        email:
+          type: string
+          format: email
+          description: Email address for customer care contact
+          example: 'support@luckyshrub.com'
+        mobile_number:
+          type: string
+          description: >
+            Mobile phone number for customer care
+            (with country code)
+          example: '+913854559033'
+          pattern: '^\\+[1-9]\\d{1,14}$'
+        landline_number:
+          type: string
+          description: >
+            Landline phone number for customer care
+            (with country code)
+          example: '+913857614343'
+          pattern: '^\\+[1-9]\\d{1,14}$'
+    GraphAPIError:
+      type: object
+      description: Standard Graph API error response
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          required:
+            - message
+            - type
+            - code
+          properties:
+            message:
+              type: string
+              description: Human-readable error message
+              example: Invalid parameter
+            type:
+              type: string
+              description: Error category type
+              example: OAuthException
+            code:
+              type: integer
+              description: Numeric error code
+              example: 100
+            error_subcode:
+              type: integer
+              description: >
+                More specific error subcode when
+                available
+              example: 33
+            fbtrace_id:
+              type: string
+              description: >
+                Unique identifier for debugging and
+                support requests with Meta
+              example: AXsgnV2Cm3ZMGF3dF_cfYIn
+            is_transient:
+              type: boolean
+              description: >
+                Indicates whether this error is
+                temporary and the request should be
+                retried
+              example: false
+            error_user_title:
+              type: string
+              description: >
+                User-friendly error title for display
+                purposes
+              example: Permission Denied
+            error_user_msg:
+              type: string
+              description: >
+                User-friendly error message for display
+                purposes
+              example: >
+                Your app doesn't have permission to
+                access this resource
+    BusinessComplianceInfoUpdateRequest:
+      type: object
+      description: >
+        Request object for updating WhatsApp
+        Business Account compliance information
+      required:
+        - messaging_product
+        - entity_name
+        - entity_type
+        - grievance_officer_details
+        - customer_care_details
+      properties:
+        messaging_product:
+          type: string
+          description: "Messaging product identifier, must be 'whatsapp'"
+          example: whatsapp
+          enum:
+            - whatsapp
+        entity_name:
+          type: string
+          description: Legal name of the business entity
+          example: Lucky Shrub Private Limited
+          maxLength: 128
+          minLength: 2
+        entity_type:
+          $ref: '#/components/schemas/BusinessEntityType'
+        entity_type_custom:
+          type: string
+          description: >
+            Custom entity type description when
+            entity_type is "OTHER". Required for
+            OTHER entity type.
+          example: Limited Liability Partnership
+          maxLength: 1024
+        is_registered:
+          type: boolean
+          description: >
+            Whether the business entity is
+            officially registered with regulatory
+            authorities. Can only be used with
+            "OTHER" or "PARTNERSHIP" entity types.
+          example: true
+        grievance_officer_details:
+          $ref: '#/components/schemas/GrievanceOfficerUpdateDetails'
+        customer_care_details:
+          $ref: '#/components/schemas/CustomerCareUpdateDetails'
+    BusinessEntityType:
+      type: string
+      description: >
+        Type of business entity for compliance
+        purposes
+      example: PARTNERSHIP
+      enum:
+        - LIMITED_LIABILITY_PARTNERSHIP
+        - SOLE_PROPRIETORSHIP
+        - PARTNERSHIP
+        - PUBLIC_COMPANY
+        - PRIVATE_COMPANY
+        - OTHER
+    GrievanceOfficerUpdateDetails:
+      type: object
+      description: >
+        Contact information for the designated
+        grievance officer
+      required:
+        - name
+        - email
+      properties:
+        name:
+          type: string
+          description: Full name of the grievance officer
+          example: Chandravati P.
+          maxLength: 128
+        email:
+          type: string
+          format: email
+          description: >
+            Email address for grievance officer
+            contact
+          example: 'chandravati@luckyshrub.com'
+          maxLength: 128
+        mobile_number:
+          type: string
+          description: >
+            Mobile phone number for grievance
+            officer (with country code)
+          example: '+913854559033'
+          maxLength: 20
+          pattern: '^\\+[1-9]\\d{1,14}$'
+        landline_number:
+          type: string
+          description: >
+            Landline phone number for grievance
+            officer (with country code)
+          example: '+913857614343'
+          maxLength: 20
+          pattern: '^\\+[1-9]\\d{1,14}$'
+    CustomerCareUpdateDetails:
+      type: object
+      description: >
+        Contact information for customer care
+        and support
+      required:
+        - email
+      properties:
+        email:
+          type: string
+          format: email
+          description: Email address for customer care contact
+          example: 'support@luckyshrub.com'
+          maxLength: 128
+        mobile_number:
+          type: string
+          description: >
+            Mobile phone number for customer care
+            (with country code)
+          example: '+913854559033'
+          maxLength: 20
+          pattern: '^\\+[1-9]\\d{1,14}$'
+        landline_number:
+          type: string
+          description: >
+            Landline phone number for customer care
+            (with country code)
+          example: '+913857614343'
+          maxLength: 20
+          pattern: '^\\+[1-9]\\d{1,14}$'
+  securitySchemes:
+    bearerAuth:
+      type: http
+      description: |
+        System user access token with whatsapp_business_management permission. Format: Bearer YOUR_SYSTEM_USER_ACCESS_TOKEN
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - 
+    bearerAuth: [ ]

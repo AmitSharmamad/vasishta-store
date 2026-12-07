@@ -1,0 +1,368 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "News API",
+    "version": "v2",
+    "description": "Search worldwide news articles and live top headlines from news sources and blogs."
+  },
+  "servers": [
+    {
+      "url": "https://newsapi.org/v2"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Api-Key",
+        "description": "The API key in the X-Api-Key header. The docs also accept it as the `apiKey` query parameter or in the Authorization header (with or without `Bearer`), and recommend a header so the key is not visible in logs."
+      }
+    }
+  },
+  "security": [
+    {
+      "apiKey": []
+    }
+  ],
+  "paths": {
+    "/everything": {
+      "get": {
+        "operationId": "searchEverything",
+        "summary": "Search articles",
+        "description": "Search through millions of articles from over 150,000 large and small news sources and blogs. Suits article discovery and analysis. Answers status, totalResults and articles; page through with `page`. Each article has source (id, name), author, title, description, url, urlToImage, publishedAt (UTC) and content (truncated to 200 chars). Errors answer with status `error`, a `code` and a `message`; HTTP 400 bad request, 401 key missing or wrong, 429 rate limited (back off), 500 server error.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Keywords or phrases to search for in the article title and body. Surround phrases with quotes (\") for exact match. Prepend words or phrases that must appear with +, e.g. +bitcoin; prepend words that must not appear with -, e.g. -bitcoin. Or use AND / OR / NOT, optionally grouped with parentheses, e.g. crypto AND (ethereum OR litecoin) NOT bitcoin. Max length: 500 chars."
+          },
+          {
+            "in": "query",
+            "name": "searchIn",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The fields to restrict the q search to: title, description, content. Several can be given separated by a comma, e.g. title,content. Default: all fields are searched."
+          },
+          {
+            "in": "query",
+            "name": "sources",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "A comma-separated string of identifiers (maximum 20) for the news sources or blogs you want headlines from. Use /top-headlines/sources to find them."
+          },
+          {
+            "in": "query",
+            "name": "domains",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "A comma-separated string of domains (e.g. bbc.co.uk, techcrunch.com, engadget.com) to restrict the search to."
+          },
+          {
+            "in": "query",
+            "name": "excludeDomains",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "A comma-separated string of domains (e.g. bbc.co.uk, techcrunch.com, engadget.com) to remove from the results."
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "A date and optional time for the oldest article allowed, ISO 8601 (e.g. 2026-12-07 or 2026-12-07T11:44:22). Default: the oldest according to your plan."
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "A date and optional time for the newest article allowed, ISO 8601 (e.g. 2026-12-07 or 2026-12-07T11:44:22). Default: the newest according to your plan."
+          },
+          {
+            "in": "query",
+            "name": "language",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar",
+                "de",
+                "en",
+                "es",
+                "fr",
+                "he",
+                "it",
+                "nl",
+                "no",
+                "pt",
+                "ru",
+                "sv",
+                "ud",
+                "zh"
+              ]
+            },
+            "description": "The 2-letter ISO-639-1 code of the language you want to get headlines for. Default: all languages returned."
+          },
+          {
+            "in": "query",
+            "name": "sortBy",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "relevancy",
+                "popularity",
+                "publishedAt"
+              ]
+            },
+            "description": "The order to sort the articles in: relevancy (articles more closely related to q come first), popularity (articles from popular sources and publishers come first), publishedAt (newest articles come first). Default: publishedAt."
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100
+            },
+            "description": "The number of results to return per page. Default: 100. Maximum: 100."
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Use this to page through the results. Default: 1."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/top-headlines": {
+      "get": {
+        "operationId": "getTopHeadlines",
+        "summary": "Get top headlines",
+        "description": "Live top and breaking headlines for a country, a specific category in a country, a single source, or multiple sources; keywords can be searched too. Articles are sorted by the earliest date published first. `sources` cannot be mixed with `country` or `category`. Answers status, totalResults and articles. Each article has source (id, name), author, title, description, url, urlToImage, publishedAt (UTC) and content (truncated to 200 chars). Errors answer with status `error`, a `code` and a `message`; HTTP 400 bad request, 401 key missing or wrong, 429 rate limited (back off), 500 server error.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "country",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "us"
+              ]
+            },
+            "description": "The 2-letter ISO 3166-1 code of the country you want to get headlines for. The docs list one possible option: us. Cannot be mixed with the sources param."
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "business",
+                "entertainment",
+                "general",
+                "health",
+                "science",
+                "sports",
+                "technology"
+              ]
+            },
+            "description": "The category you want to get headlines for. Cannot be mixed with the sources param."
+          },
+          {
+            "in": "query",
+            "name": "sources",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "A comma-separated string of identifiers for the news sources or blogs you want headlines from. Use /top-headlines/sources to find them. Cannot be mixed with the country or category params."
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Keywords or a phrase to search for."
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100
+            },
+            "description": "The number of results to return per page (request). 20 is the default, 100 is the maximum."
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Use this to page through the results if the total results found is greater than the page size."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/top-headlines/sources": {
+      "get": {
+        "operationId": "listSources",
+        "summary": "List news sources",
+        "description": "Returns the subset of news publishers that top headlines (/top-headlines) are available from. Answers status and sources; each source has id (usable with the other endpoints), name, description, url, category, language and country. Errors answer with status `error`, a `code` and a `message`; HTTP 400 bad request, 401 key missing or wrong, 429 rate limited (back off), 500 server error.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "business",
+                "entertainment",
+                "general",
+                "health",
+                "science",
+                "sports",
+                "technology"
+              ]
+            },
+            "description": "Find sources that display news of this category. Default: all categories."
+          },
+          {
+            "in": "query",
+            "name": "language",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar",
+                "de",
+                "en",
+                "es",
+                "fr",
+                "he",
+                "it",
+                "nl",
+                "no",
+                "pt",
+                "ru",
+                "sv",
+                "ud",
+                "zh"
+              ]
+            },
+            "description": "Find sources that display news in a specific language. Default: all languages."
+          },
+          {
+            "in": "query",
+            "name": "country",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ae",
+                "ar",
+                "at",
+                "au",
+                "be",
+                "bg",
+                "br",
+                "ca",
+                "ch",
+                "cn",
+                "co",
+                "cu",
+                "cz",
+                "de",
+                "eg",
+                "fr",
+                "gb",
+                "gr",
+                "hk",
+                "hu",
+                "id",
+                "ie",
+                "il",
+                "in",
+                "it",
+                "jp",
+                "kr",
+                "lt",
+                "lv",
+                "ma",
+                "mx",
+                "my",
+                "ng",
+                "nl",
+                "no",
+                "nz",
+                "ph",
+                "pl",
+                "pt",
+                "ro",
+                "rs",
+                "ru",
+                "sa",
+                "se",
+                "sg",
+                "si",
+                "sk",
+                "th",
+                "tr",
+                "tw",
+                "ua",
+                "us",
+                "ve",
+                "za"
+              ]
+            },
+            "description": "Find sources that display news in a specific country. Default: all countries."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  }
+}

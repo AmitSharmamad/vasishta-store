@@ -1,0 +1,1102 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "The Guardian Open Platform Content API",
+    "version": "v1",
+    "description": "The Guardian's Content API: search all Guardian content, tags, sections and editions, and read single items. The vendor's documentation names no version number. The key is rate-limited per day and per second."
+  },
+  "servers": [
+    {
+      "url": "https://content.guardianapis.com"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKey": {
+        "type": "apiKey",
+        "in": "query",
+        "name": "api-key",
+        "description": "The API key used for the query; sent with every request."
+      }
+    }
+  },
+  "security": [
+    {
+      "apiKey": []
+    }
+  ],
+  "paths": {
+    "/search": {
+      "get": {
+        "operationId": "searchContent",
+        "summary": "Search content",
+        "description": "Returns all pieces of content in the API, filtered by the parameters. Results are a paginated list, 10 per page by default; page with `page` and `page-size` (1 to 50). There is a limit to how deep `page` can go (several thousand results); to go further, call /content/{id}/next with the id of the last result seen. The response holds status, total, startIndex, pageSize, currentPage, pages, orderBy and results (id, type, sectionId, sectionName, webPublicationDate, webTitle, webUrl, apiUrl); it contains minimal detail by default and the show-* parameters expose more.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Request content containing this free text. Supports AND, OR and NOT operators (AND binds tighter than OR; OR is the default; parentheses group), and exact phrase queries using double quotes, e.g. `sausages`, `\"pork sausages\"`, `sausages AND (mash OR chips)`, `sausages AND NOT (saveloy OR battered)`."
+          },
+          {
+            "in": "query",
+            "name": "query-fields",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Specify in which indexed fields query terms should be searched on. Comma separated list, e.g. `body`, `body,thumbnail`."
+          },
+          {
+            "in": "query",
+            "name": "section",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content in those sections, e.g. football. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "reference",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content with those references, e.g. isbn/9780718178949. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "reference-type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content with references of those types, e.g. isbn. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content with those tags, e.g. technology/apple. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "rights",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "syndicatable",
+                "subscription-databases"
+              ]
+            },
+            "description": "Return only content with those rights."
+          },
+          {
+            "in": "query",
+            "name": "ids",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content with those IDs, e.g. technology/2014/feb/17/flappy-bird-clones-apple-google."
+          },
+          {
+            "in": "query",
+            "name": "production-office",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content from those production offices, e.g. aus. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content in those languages. ISO language codes, e.g. en, fr. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "star-rating",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "description": "Return only content with a given star rating, 1 to 5."
+          },
+          {
+            "in": "query",
+            "name": "from-date",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content published on or after that date, yyyy-mm-dd, e.g. 2014-02-16."
+          },
+          {
+            "in": "query",
+            "name": "to-date",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content published on or before that date, yyyy-mm-dd, e.g. 2014-02-17."
+          },
+          {
+            "in": "query",
+            "name": "use-date",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "published",
+                "first-publication",
+                "newspaper-edition",
+                "last-modified"
+              ]
+            },
+            "description": "Changes which type of date is used to filter the results using from-date and to-date: published (the date the content has been last published, default), first-publication, newspaper-edition (the date the content appeared in print), last-modified."
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Return only the result set from a particular page, e.g. 5."
+          },
+          {
+            "in": "query",
+            "name": "page-size",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "description": "Modify the number of items displayed per page, 1 to 50. Default 10."
+          },
+          {
+            "in": "query",
+            "name": "order-by",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "newest",
+                "oldest",
+                "relevance"
+              ]
+            },
+            "description": "Returns results in the specified order: newest (default when q is not given), oldest, relevance (default where q is specified)."
+          },
+          {
+            "in": "query",
+            "name": "order-date",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "published",
+                "newspaper-edition",
+                "last-modified"
+              ]
+            },
+            "description": "Changes which type of date is used to order the results: published (the date the content appeared on the web, default), newspaper-edition (the date the content appeared in print), last-modified."
+          },
+          {
+            "in": "query",
+            "name": "show-fields",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Add fields associated with the content. Comma separated list of: trailText, headline, showInRelatedContent, body, lastModified, hasStoryPackage, score, standfirst, shortUrl, thumbnail, wordcount, commentable, isPremoderated, allowUgc, byline, publication, internalPageCode, productionOffice, shouldHideAdverts, liveBloggingNow, commentCloseDate, starRating, or `all`."
+          },
+          {
+            "in": "query",
+            "name": "show-tags",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Add associated metadata tags. Comma separated list of: blog, contributor, keyword, newspaper-book, newspaper-book-section, publication, series, tone, type, or `all`."
+          },
+          {
+            "in": "query",
+            "name": "show-section",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "Add associated metadata section, e.g. true."
+          },
+          {
+            "in": "query",
+            "name": "show-blocks",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Add associated blocks (single block for content, one or more for liveblogs). Comma separated list of: main, body, all, body:latest (limit defaults to 20), body:latest:10, body:oldest, body:oldest:10, body:<block ID>, body:around:<block ID> (that block and 20 either side), body:around:<block ID>:10, body:key-events, body:published-since:<timestamp ms>."
+          },
+          {
+            "in": "query",
+            "name": "show-elements",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Add associated media elements such as images and audio. Comma separated list of: audio, image, video, all."
+          },
+          {
+            "in": "query",
+            "name": "show-references",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Add associated reference data such as ISBNs. Comma separated list of: author, bisac-prefix, esa-cricket-match, esa-football-match, esa-football-team, esa-football-tournament, isbn, imdb, musicbrainz, musicbrainzgenre, opta-cricket-match, opta-football-match, opta-football-team, opta-football-tournament, pa-football-competition, pa-football-match, pa-football-team, r1-film, reuters-index-ric, reuters-stock-ric, witness-assignment."
+          },
+          {
+            "in": "query",
+            "name": "show-rights",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Add associated rights. Comma separated list of: syndicatable, subscription-databases, all."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "xml"
+              ]
+            },
+            "description": "The format to return the results in: json or xml. Use json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/content/{id}/next": {
+      "get": {
+        "operationId": "getNextContent",
+        "summary": "List the content after an item in a search",
+        "description": "Deep pagination. Start a search with /search, take the `id` of the last result, and call this with the same query parameters and ordering preserved to get the results that follow that item. Repeat with the id of the last result seen; a response with fewer results than the page size means the end has been reached. The id is the item's path and contains slashes, e.g. food/2022/jul/04/peperonata-sausages-recipe-rachel-roddy; the slashes are sent as they are, not percent-encoded.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The id (path) of the last piece of content seen, e.g. food/2022/jul/04/peperonata-sausages-recipe-rachel-roddy. Contains slashes."
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Request content containing this free text. Supports AND, OR and NOT operators (AND binds tighter than OR; OR is the default; parentheses group), and exact phrase queries using double quotes, e.g. `sausages`, `\"pork sausages\"`, `sausages AND (mash OR chips)`, `sausages AND NOT (saveloy OR battered)`."
+          },
+          {
+            "in": "query",
+            "name": "query-fields",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Specify in which indexed fields query terms should be searched on. Comma separated list, e.g. `body`, `body,thumbnail`."
+          },
+          {
+            "in": "query",
+            "name": "section",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content in those sections, e.g. football. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "reference",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content with those references, e.g. isbn/9780718178949. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "reference-type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content with references of those types, e.g. isbn. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content with those tags, e.g. technology/apple. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "rights",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "syndicatable",
+                "subscription-databases"
+              ]
+            },
+            "description": "Return only content with those rights."
+          },
+          {
+            "in": "query",
+            "name": "ids",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content with those IDs, e.g. technology/2014/feb/17/flappy-bird-clones-apple-google."
+          },
+          {
+            "in": "query",
+            "name": "production-office",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content from those production offices, e.g. aus. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content in those languages. ISO language codes, e.g. en, fr. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "star-rating",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "description": "Return only content with a given star rating, 1 to 5."
+          },
+          {
+            "in": "query",
+            "name": "from-date",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content published on or after that date, yyyy-mm-dd, e.g. 2014-02-16."
+          },
+          {
+            "in": "query",
+            "name": "to-date",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content published on or before that date, yyyy-mm-dd, e.g. 2014-02-17."
+          },
+          {
+            "in": "query",
+            "name": "use-date",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "published",
+                "first-publication",
+                "newspaper-edition",
+                "last-modified"
+              ]
+            },
+            "description": "Changes which type of date is used to filter the results using from-date and to-date: published (the date the content has been last published, default), first-publication, newspaper-edition (the date the content appeared in print), last-modified."
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Return only the result set from a particular page, e.g. 5."
+          },
+          {
+            "in": "query",
+            "name": "page-size",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "description": "Modify the number of items displayed per page, 1 to 50. Default 10."
+          },
+          {
+            "in": "query",
+            "name": "order-by",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "newest",
+                "oldest",
+                "relevance"
+              ]
+            },
+            "description": "Returns results in the specified order: newest (default when q is not given), oldest, relevance (default where q is specified)."
+          },
+          {
+            "in": "query",
+            "name": "order-date",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "published",
+                "newspaper-edition",
+                "last-modified"
+              ]
+            },
+            "description": "Changes which type of date is used to order the results: published (the date the content appeared on the web, default), newspaper-edition (the date the content appeared in print), last-modified."
+          },
+          {
+            "in": "query",
+            "name": "show-fields",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Add fields associated with the content. Comma separated list of: trailText, headline, showInRelatedContent, body, lastModified, hasStoryPackage, score, standfirst, shortUrl, thumbnail, wordcount, commentable, isPremoderated, allowUgc, byline, publication, internalPageCode, productionOffice, shouldHideAdverts, liveBloggingNow, commentCloseDate, starRating, or `all`."
+          },
+          {
+            "in": "query",
+            "name": "show-tags",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Add associated metadata tags. Comma separated list of: blog, contributor, keyword, newspaper-book, newspaper-book-section, publication, series, tone, type, or `all`."
+          },
+          {
+            "in": "query",
+            "name": "show-section",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "Add associated metadata section, e.g. true."
+          },
+          {
+            "in": "query",
+            "name": "show-blocks",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Add associated blocks (single block for content, one or more for liveblogs). Comma separated list of: main, body, all, body:latest (limit defaults to 20), body:latest:10, body:oldest, body:oldest:10, body:<block ID>, body:around:<block ID> (that block and 20 either side), body:around:<block ID>:10, body:key-events, body:published-since:<timestamp ms>."
+          },
+          {
+            "in": "query",
+            "name": "show-elements",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Add associated media elements such as images and audio. Comma separated list of: audio, image, video, all."
+          },
+          {
+            "in": "query",
+            "name": "show-references",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Add associated reference data such as ISBNs. Comma separated list of: author, bisac-prefix, esa-cricket-match, esa-football-match, esa-football-team, esa-football-tournament, isbn, imdb, musicbrainz, musicbrainzgenre, opta-cricket-match, opta-football-match, opta-football-team, opta-football-tournament, pa-football-competition, pa-football-match, pa-football-team, r1-film, reuters-index-ric, reuters-stock-ric, witness-assignment."
+          },
+          {
+            "in": "query",
+            "name": "show-rights",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Add associated rights. Comma separated list of: syndicatable, subscription-databases, all."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "xml"
+              ]
+            },
+            "description": "The format to return the results in: json or xml. Use json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/tags": {
+      "get": {
+        "operationId": "searchTags",
+        "summary": "Search tags",
+        "description": "Returns all tags in the API; all Guardian content is manually categorised using these tags, of which there are more than 50,000. Tag types are keyword, series, contributor, tone, type and blog. Paginated, 10 per page by default. Each result has id, type, webTitle, webUrl, apiUrl, sectionId, sectionName.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Request tags containing exactly this free text, e.g. sausages."
+          },
+          {
+            "in": "query",
+            "name": "web-title",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Request tags starting with this free text, e.g. sausa."
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only tags of that type (the docs name the types keyword, series, contributor, tone, type, blog)."
+          },
+          {
+            "in": "query",
+            "name": "section",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only tags in those sections, e.g. football. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "reference",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only tags with those references, e.g. isbn/9780349108391. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "reference-type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only tags with references of those types, e.g. isbn. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Returns results only for that page index, e.g. 5."
+          },
+          {
+            "in": "query",
+            "name": "page-size",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Modify the number of items displayed per page. Default 10."
+          },
+          {
+            "in": "query",
+            "name": "show-references",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Show associated reference data such as ISBNs. Comma separated list of: author, bisac-prefix, esa-cricket-match, esa-football-match, esa-football-team, esa-football-tournament, isbn, imdb, musicbrainz, musicbrainzgenre, opta-cricket-match, opta-football-match, opta-football-team, opta-football-tournament, pa-football-competition, pa-football-match, pa-football-team, r1-film, reuters-index-ric, reuters-stock-ric, witness-assignment (the docs' example also uses `all`)."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "xml"
+              ]
+            },
+            "description": "The format to return the results in: json or xml. Use json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/sections": {
+      "get": {
+        "operationId": "listSections",
+        "summary": "List sections",
+        "description": "Returns all sections in the API; sections logically group content. Each result has id, webTitle, webUrl, apiUrl and editions (each with a code). A section's id can be read as a single item with /{id}.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return section based on the query term specified, e.g. business."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "xml"
+              ]
+            },
+            "description": "The format to return the results in: json or xml. Use json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/editions": {
+      "get": {
+        "operationId": "listEditions",
+        "summary": "List editions",
+        "description": "Returns all editions in the API. Editions are the regionalised front pages of the Guardian site (the example response lists au, europe, international, uk, us). Each result has id, path, edition, webTitle, webUrl, apiUrl.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return edition based on the query term specified, e.g. UK."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "xml"
+              ]
+            },
+            "description": "The format to return the results in: json or xml. Use json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/{id}": {
+      "get": {
+        "operationId": "getItem",
+        "summary": "Get a single item",
+        "description": "Returns all the data held for a single item id, where an item is a piece of content, a tag, or a section. The path matches the path on theguardian.com, so the id contains slashes that are sent as they are, not percent-encoded: a piece of content (technology/2014/feb/18/doge-such-questions-very-answered), a tag (world/france), a section (lifeandstyle). For a piece of content the answer has `content`; for a tag or section it lists the content stored for it, and may have `leadContent` (the pieces editors identified as lead for the tag). The response contains minimal detail by default; more is exposed by parameters. The docs say many, though not all, of the content search parameters (filters, ordering, show-*) are shared with this endpoint, without saying which are not.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The ID for an item is the path to that item on the site, e.g. sport/2022/oct/07/cricket-jos-buttler-primed-for-england-comeback-while-phil-salt-stays-focused, world/france, lifeandstyle. Contains slashes."
+          },
+          {
+            "in": "query",
+            "name": "show-story-package",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "When true display a list of content that has been identified as being about the same story as the requested content item. When a content item is in a package its hasStoryPackage field is true."
+          },
+          {
+            "in": "query",
+            "name": "show-editors-picks",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "When true display a list of content that is chosen by editors on tags, sections and the home page; the main list of content found on the equivalent path on the site."
+          },
+          {
+            "in": "query",
+            "name": "show-most-viewed",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "When true display most viewed content. For section most viewed set id to the section id. (The docs say overall most viewed uses id '/', which this path cannot express.)"
+          },
+          {
+            "in": "query",
+            "name": "show-related",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "When true returns content items related to the main content item."
+          },
+          {
+            "in": "query",
+            "name": "section",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content in those sections, e.g. football. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "reference",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content with those references, e.g. isbn/9780718178949. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "reference-type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content with references of those types, e.g. isbn. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content with those tags, e.g. technology/apple. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "rights",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "syndicatable",
+                "subscription-databases"
+              ]
+            },
+            "description": "Return only content with those rights."
+          },
+          {
+            "in": "query",
+            "name": "ids",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content with those IDs, e.g. technology/2014/feb/17/flappy-bird-clones-apple-google."
+          },
+          {
+            "in": "query",
+            "name": "production-office",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content from those production offices, e.g. aus. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content in those languages. ISO language codes, e.g. en, fr. Values can be combined with boolean operators: `,` is AND, `|` is OR, `-` is NOT; group with `()`, e.g. `(A,B)|(C,D)`."
+          },
+          {
+            "in": "query",
+            "name": "star-rating",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "description": "Return only content with a given star rating, 1 to 5."
+          },
+          {
+            "in": "query",
+            "name": "from-date",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content published on or after that date, yyyy-mm-dd, e.g. 2014-02-16."
+          },
+          {
+            "in": "query",
+            "name": "to-date",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Return only content published on or before that date, yyyy-mm-dd, e.g. 2014-02-17."
+          },
+          {
+            "in": "query",
+            "name": "use-date",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "published",
+                "first-publication",
+                "newspaper-edition",
+                "last-modified"
+              ]
+            },
+            "description": "Changes which type of date is used to filter the results using from-date and to-date: published (the date the content has been last published, default), first-publication, newspaper-edition (the date the content appeared in print), last-modified."
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Return only the result set from a particular page, e.g. 5."
+          },
+          {
+            "in": "query",
+            "name": "page-size",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "description": "Modify the number of items displayed per page, 1 to 50. Default 10."
+          },
+          {
+            "in": "query",
+            "name": "order-by",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "newest",
+                "oldest",
+                "relevance"
+              ]
+            },
+            "description": "Returns results in the specified order: newest (default when q is not given), oldest, relevance (default where q is specified)."
+          },
+          {
+            "in": "query",
+            "name": "order-date",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "published",
+                "newspaper-edition",
+                "last-modified"
+              ]
+            },
+            "description": "Changes which type of date is used to order the results: published (the date the content appeared on the web, default), newspaper-edition (the date the content appeared in print), last-modified."
+          },
+          {
+            "in": "query",
+            "name": "show-fields",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Add fields associated with the content. Comma separated list of: trailText, headline, showInRelatedContent, body, lastModified, hasStoryPackage, score, standfirst, shortUrl, thumbnail, wordcount, commentable, isPremoderated, allowUgc, byline, publication, internalPageCode, productionOffice, shouldHideAdverts, liveBloggingNow, commentCloseDate, starRating, or `all`."
+          },
+          {
+            "in": "query",
+            "name": "show-tags",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Add associated metadata tags. Comma separated list of: blog, contributor, keyword, newspaper-book, newspaper-book-section, publication, series, tone, type, or `all`."
+          },
+          {
+            "in": "query",
+            "name": "show-section",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "Add associated metadata section, e.g. true."
+          },
+          {
+            "in": "query",
+            "name": "show-blocks",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Add associated blocks (single block for content, one or more for liveblogs). Comma separated list of: main, body, all, body:latest (limit defaults to 20), body:latest:10, body:oldest, body:oldest:10, body:<block ID>, body:around:<block ID> (that block and 20 either side), body:around:<block ID>:10, body:key-events, body:published-since:<timestamp ms>."
+          },
+          {
+            "in": "query",
+            "name": "show-elements",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Add associated media elements such as images and audio. Comma separated list of: audio, image, video, all."
+          },
+          {
+            "in": "query",
+            "name": "show-references",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Add associated reference data such as ISBNs. Comma separated list of: author, bisac-prefix, esa-cricket-match, esa-football-match, esa-football-team, esa-football-tournament, isbn, imdb, musicbrainz, musicbrainzgenre, opta-cricket-match, opta-football-match, opta-football-team, opta-football-tournament, pa-football-competition, pa-football-match, pa-football-team, r1-film, reuters-index-ric, reuters-stock-ric, witness-assignment."
+          },
+          {
+            "in": "query",
+            "name": "show-rights",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Add associated rights. Comma separated list of: syndicatable, subscription-databases, all."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "xml"
+              ]
+            },
+            "description": "The format to return the results in: json or xml. Use json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  }
+}

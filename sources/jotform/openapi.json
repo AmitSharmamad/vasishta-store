@@ -1,0 +1,1912 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Jotform API",
+  "version": "v1",
+  "description": "Written from the endpoint models behind https://api.jotform.com/docs/. EU accounts use https://eu-api.jotform.com and HIPAA accounts https://hipaa-api.jotform.com; Enterprise accounts use their own domain."
+ },
+ "servers": [
+  {
+   "url": "https://api.jotform.com"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "apiKey": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "APIKEY",
+    "description": "Jotform API key, sent as the APIKEY header (the docs also allow an apiKey query parameter)."
+   }
+  }
+ },
+ "security": [
+  {
+   "apiKey": []
+  }
+ ],
+ "paths": {
+  "/user": {
+   "get": {
+    "operationId": "getUser",
+    "summary": "Get user information",
+    "description": "Get user account details for this Jotform user. Including user account type, avatar URL, name, email, website URL. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/user/forms": {
+   "get": {
+    "operationId": "listUserForms",
+    "summary": "List the user's forms",
+    "description": "Get a list of forms for this account. Includes basic details such as title of the form, when it was created, number of new and total submissions. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Start of each result set for form list. Useful for pagination. Default is 0. Example: 20"
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Number of results in each result set for form list. Default is 20. Maximum is 1000. Example: 30"
+     },
+     {
+      "in": "query",
+      "name": "filter",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filters the query results to fetch a specific form range. Example: {\"new\":\"1\"} You can also use gt(greater than), lt(less than), ne(not equal to) commands to get more advanced filtering : Example: {\"created_at:gt\":\"2013-01-01 00:00:00\"} A JSON object passed as a string. Filterable fields: id, title, created_at, status, new, updated_at."
+     },
+     {
+      "in": "query",
+      "name": "orderby",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "id",
+        "username",
+        "title",
+        "status",
+        "created_at",
+        "updated_at",
+        "new",
+        "count",
+        "slug"
+       ]
+      },
+      "description": "Order results by a form field name: id, username, title, status(ENABLED, DISABLED, DELETED), created_at, updated_at, new (unread submissions count), count (all submissions count), slug (used in form URL). Example: created_at"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "put": {
+    "operationId": "createUserFormsJson",
+    "summary": "Create new forms for the user (JSON)",
+    "description": "Create new forms with questions, properties and email settings. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\"questions\":[{\"type\":\"control_head\",\"text\":\"Form Title\",\"order\":\"1\",\"name\":\"Header\"}],\"properties\":{\"title\":\"New Form\",\"height\":\"600\"}}",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "Questions, properties and emails of new form. (documented as the JSON body \"formContent\"; the vendor gives an example rather than a field list)"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createUserForm",
+    "summary": "Create a new form for the user (form-encoded)",
+    "description": "Create new forms with questions, properties and email settings. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own.",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "questions[1][type]": {
+          "type": "string",
+          "description": "Question field type"
+         },
+         "questions[1][text]": {
+          "type": "string",
+          "description": "Label of your question"
+         },
+         "questions[1][order]": {
+          "type": "string",
+          "description": "Order defines the location of the question in the form."
+         },
+         "questions[1][name]": {
+          "type": "string",
+          "description": "Slug of question label"
+         },
+         "properties[title]": {
+          "type": "string",
+          "description": "Form Title"
+         },
+         "questions[2][type]": {
+          "type": "string",
+          "description": "Question field type"
+         },
+         "questions[2][text]": {
+          "type": "string",
+          "description": "Label of your question"
+         },
+         "questions[2][order]": {
+          "type": "string",
+          "description": "Order defines the location of the question in the form."
+         },
+         "questions[2][name]": {
+          "type": "string",
+          "description": "Slug of question label"
+         },
+         "properties[height]": {
+          "type": "string",
+          "description": "Height of form"
+         },
+         "emails[1][type]": {
+          "type": "string",
+          "description": "Is this email a notification or a autoresponder? Notifications are sent to the owner of the form and autoresponders are sent to the person who fills the form."
+         },
+         "emails[1][from]": {
+          "type": "string",
+          "description": "From email address on emails. This will only work if the email address is validated on the account."
+         },
+         "emails[1][to]": {
+          "type": "string",
+          "description": "Recipient email address for the emails. If there are more than one email addresses separate them with a comma."
+         },
+         "emails[1][subject]": {
+          "type": "string",
+          "description": "Subject of the email"
+         },
+         "emails[1][html]": {
+          "type": "string",
+          "description": "Send email in HTML or plan text format. Set it to 1 if the email is HTML."
+         },
+         "emails[1][body]": {
+          "type": "string",
+          "description": "Email contents"
+         }
+        },
+        "required": [
+         "questions[1][type]",
+         "questions[1][text]",
+         "questions[1][order]",
+         "questions[1][name]",
+         "properties[title]"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/user/submissions": {
+   "get": {
+    "operationId": "listUserSubmissions",
+    "summary": "List the user's submissions",
+    "description": "Get a list of all submissions for all forms on this account. The answers array has the submission data. Created_at is the date of the submission. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Start of each result set for submission data. Useful for pagination. Default is 0. Example: 20"
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Number of results in each result set for submission data. Default is 20. Maximum is 1000. Example: 30"
+     },
+     {
+      "in": "query",
+      "name": "filter",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filters the query results to fetch a specific submissions range. Example: {\"new\":\"1\"} You can also use gt(greater than), lt(less than), ne(not equal to), formIDs and fullText commands to get more advanced filtering : Example: {\"created_at:gt\":\"2013-01-01 00:00:00\"} Example: {\"formIDs\":[\"your-form-id\",\"your-form-id#2\"]} Example: {\"fullText\":\"John Brown\"} A JSON object passed as a string. Filterable fields: id, form_id, IP, created_at, status, new, flag, updated_at."
+     },
+     {
+      "in": "query",
+      "name": "orderby",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "id",
+        "form_id",
+        "IP",
+        "created_at",
+        "status",
+        "new",
+        "flag",
+        "updated_at"
+       ]
+      },
+      "description": "Order results by a submission field name: id, form_id, IP, created_at, status, new, flag, updated_at. Example: created_at"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/user/folders": {
+   "get": {
+    "operationId": "listUserFolders",
+    "summary": "List the user's folders",
+    "description": "Get a list of form folders for this account. Returns name of the folder and owner of the folder for shared folders. (IMPORTANT: This endpoint is deprecated. Refer to the 'label' endpoints section for the updated endpoints.) The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/user/history": {
+   "get": {
+    "operationId": "getUserHistory",
+    "summary": "Get the user's activity history",
+    "description": "User activity log about things like forms created/modified/deleted, account logins and other operations. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "action",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "all",
+        "userCreation",
+        "userLogin",
+        "formCreation",
+        "formUpdate",
+        "formDelete",
+        "formPurge"
+       ]
+      },
+      "description": "Filter results by activity performed. Default is 'all'."
+     },
+     {
+      "in": "query",
+      "name": "date",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "lastWeek",
+        "lastMonth",
+        "last3Months",
+        "last6Months",
+        "lastYear",
+        "all"
+       ]
+      },
+      "description": "Limit results by a date range. If you'd like to limit results by specific dates you can use startDate and endDate fields instead. Example: lastWeek"
+     },
+     {
+      "in": "query",
+      "name": "sortBy",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "ASC",
+        "DESC"
+       ]
+      },
+      "description": "Lists results by ascending and descending order Example: ASC"
+     },
+     {
+      "in": "query",
+      "name": "startDate",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Limit results to only after a specific date. Format: MM/DD/YYYY. Example: 01/31/2013"
+     },
+     {
+      "in": "query",
+      "name": "endDate",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Limit results to only before a specific date. Format: MM/DD/YYYY. Example: 12/31/2013"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/user/settings": {
+   "get": {
+    "operationId": "getUserSettings",
+    "summary": "Get user settings",
+    "description": "Get user's time zone and language. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "post": {
+    "operationId": "updateUserSettings",
+    "summary": "Update user settings",
+    "description": "Update user's settings like time zone and language. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "description": "User's name Example: John Smith"
+         },
+         "email": {
+          "type": "string",
+          "description": "User's email Example: john@smith.com"
+         },
+         "website": {
+          "type": "string",
+          "description": "User's website Example: www.johnsmith.com"
+         },
+         "time_zone": {
+          "type": "string",
+          "description": "User's time zone Example: UTC"
+         },
+         "company": {
+          "type": "string",
+          "description": "User's company Example: Interlogy, LLC."
+         },
+         "securityQuestion": {
+          "type": "string",
+          "description": "User's security question Example: What was your first car?"
+         },
+         "securityAnswer": {
+          "type": "string",
+          "description": "User's security answer Example: Ford"
+         },
+         "industry": {
+          "type": "string",
+          "description": "User's industry Example: Education",
+          "enum": [
+           "Education",
+           "Web Design",
+           "Religious",
+           "Non-Profit",
+           "Event Organizer",
+           "Marketing",
+           "Web Development",
+           "Consultancy",
+           "Photography",
+           "Social Media",
+           "Small Business",
+           "Sports",
+           "Real Estate",
+           "Human Resources",
+           "Other"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/user/subusers": {
+   "get": {
+    "operationId": "listSubusers",
+    "summary": "List sub-user accounts",
+    "description": "Get a list of sub users for this accounts and list of forms and form folders with access privileges. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/user/usage": {
+   "get": {
+    "operationId": "getUserUsage",
+    "summary": "Get monthly user usage",
+    "description": "Get number of form submissions received this month. Also, get number of SSL form submissions, payment form submissions and upload space used by user. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/user/reports": {
+   "get": {
+    "operationId": "listUserReports",
+    "summary": "List the user's reports",
+    "description": "List of URLS for reports in this account. Includes reports for all of the forms. ie. Excel, CSV, printable charts, embeddable HTML tables. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/form/{id}": {
+   "get": {
+    "operationId": "getForm",
+    "summary": "Get form details",
+    "description": "Get basic information about a form. Use /form/{id}/questions to get the list of questions. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID is the numbers you see on a form URL: https://www.jotformpro.com/form/30693660548966. Example: 30693660548966"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteForm",
+    "summary": "Delete a form",
+    "description": "Delete an existing form. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID: You can get form IDs when you call /user/forms. Question ID: You can get question IDs when you call /form/{id}/questions."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/form/{id}/files": {
+   "get": {
+    "operationId": "listFormFiles",
+    "summary": "List form uploads",
+    "description": "List of files uploaded on a form. Here is how you can access a particular file: https://www.jotform.com/uploads/{username}/{form-id}/{submission-id}/{file-name}. Size and file type is also included. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID is the numbers you see on a form URL: https://www.jotformpro.com/form/30693660548966."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/form/{id}/questions": {
+   "get": {
+    "operationId": "listFormQuestions",
+    "summary": "List form questions",
+    "description": "Get a list of all questions on a form. Type describes question field type. Order is the question order in the form. Text field is the question label. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID is the numbers you see on a form URL: https://www.jotformpro.com/form/30693660548966."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createFormQuestion",
+    "summary": "Add a new question to a form",
+    "description": "Add new question to specified form. Form questions might have various properties. Examples: Is it required? Are there any validations such as 'numeric only'? The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID: You can get form IDs when you call /user/forms. Question ID: You can get question IDs when you call /form/{id}/questions."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "question[type]": {
+          "type": "string",
+          "description": "Type describes question field type. Most commonly used types are control_textbox, control_textarea, control_dropdown control_radio, control_checkbox, control_fileupload, control_fullname, control_email and control_datetime"
+         },
+         "question[text]": {
+          "type": "string",
+          "description": "Label of your question"
+         },
+         "question[order]": {
+          "type": "string",
+          "description": "Order defines the location of the question in the form."
+         },
+         "question[name]": {
+          "type": "string",
+          "description": "Slug of question label"
+         }
+        },
+        "required": [
+         "question[type]"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "put": {
+    "operationId": "createFormQuestions",
+    "summary": "Add new questions to a form",
+    "description": "Add new questions to specified form. Form questions might have various properties. Examples: Is it required? Are there any validations such as 'numeric only'? The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\"questions\":{\"1\":{\"type\":\"control_head\",\"text\":\"Text 1\",\"order\":\"1\",\"name\":\"Header1\"}}}",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID: You can get form IDs when you call /user/forms. Question ID: You can get question IDs when you call /form/{id}/questions."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "New question's properties (documented as the JSON body \"questions\"; the vendor gives an example rather than a field list)"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/form/{id}/properties": {
+   "get": {
+    "operationId": "getFormProperties",
+    "summary": "Get form properties",
+    "description": "Get a list of all properties on a form. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID is the numbers you see on a form URL: https://www.jotformpro.com/form/30693660548966."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "post": {
+    "operationId": "updateFormProperties",
+    "summary": "Edit properties of a form (form-encoded)",
+    "description": "Edit a form property or add a new one. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID: You can get form IDs when you call /user/forms. Question ID: You can get question IDs when you call /form/{id}/questions."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "properties[thankurl]": {
+          "type": "string",
+          "description": "Redirect user to a page after submission"
+         },
+         "properties[activeRedirect]": {
+          "type": "string",
+          "description": "What happens when someone submits the form. default shows them a default thank you message. thanktext and thankurl allows you to customize the thank you message or redirect user to another page.",
+          "enum": [
+           "default",
+           "thanktext",
+           "thankurl"
+          ]
+         },
+         "properties[formWidth]": {
+          "type": "string",
+          "description": "Resize form width"
+         },
+         "properties[labelWidth]": {
+          "type": "string",
+          "description": "Resize question label width"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "put": {
+    "operationId": "setFormProperties",
+    "summary": "Edit properties of a form (JSON)",
+    "description": "Edit a form property or add a new one. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\"properties\":{\"activeRedirect\":\"default\",\"formWidth\":\"650\",\"labelWidth\":\"150\"}}",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID: You can get form IDs when you call /user/forms. Question ID: You can get question IDs when you call /form/{id}/questions."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "New properties like label width and style. (documented as the JSON body \"formProperties\"; the vendor gives an example rather than a field list)"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/form/{id}/properties/{key}": {
+   "get": {
+    "operationId": "getFormProperty",
+    "summary": "Get a form property",
+    "description": "Get a specific property of the form. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID is the numbers you see on a form URL: https://www.jotformpro.com/form/30693660548966."
+     },
+     {
+      "in": "path",
+      "name": "key",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Property key You can find property descriptions at property list of the form."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/form/{id}/reports": {
+   "get": {
+    "operationId": "listFormReports",
+    "summary": "List form reports",
+    "description": "Get all the reports of a specific form. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID is the numbers you see on a form URL: https://www.jotformpro.com/form/30693660548966."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createFormReport",
+    "summary": "Create a report",
+    "description": "Create new report of a form with intended fields, type and title. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID is the numbers you see on a form URL: https://www.jotformpro.com/form/30693660548966."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "title": {
+          "type": "string",
+          "description": "Report title"
+         },
+         "list_type": {
+          "type": "string",
+          "description": "Report type",
+          "enum": [
+           "csv",
+           "excel",
+           "grid",
+           "table",
+           "rss"
+          ]
+         },
+         "fields": {
+          "type": "string",
+          "description": "Report fields. User IP, submission date (dt) and question IDs."
+         }
+        },
+        "required": [
+         "title",
+         "list_type"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/form/{id}/submissions": {
+   "get": {
+    "operationId": "listFormSubmissions",
+    "summary": "List form submissions",
+    "description": "List of form responses. answers array has the submitted data. Created_at is the date of the submission. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID is the numbers you see on a form URL: https://www.jotformpro.com/form/30693660548966."
+     },
+     {
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Start of each result set for form list. Useful for pagination. Default is 0. Example: 20"
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Number of results in each result set for form list. Default is 20. Maximum is 1000. Example: 30"
+     },
+     {
+      "in": "query",
+      "name": "filter",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filters the query results to fetch a specific submissions range. Example: {\"id:gt\":\"31974353596870\"} You can also use gt(greater than), lt(less than), ne(not equal to) commands to get more advanced filtering : Example: {\"created_at:gt\":\"2013-01-01 00:00:00\"} Example: {\"workflowStatus:ne\":\"Approve\"} A JSON object passed as a string. Filterable fields: id, form_id, IP, created_at, status, new, flag, updated_at, workflowStatus."
+     },
+     {
+      "in": "query",
+      "name": "orderby",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "id",
+        "username",
+        "title",
+        "status",
+        "created_at",
+        "updated_at",
+        "new",
+        "count",
+        "slug"
+       ]
+      },
+      "description": "Order results by a form field name: id, username, title, status(ENABLED, DISABLED, DELETED), created_at, updated_at, new (unread submissions count), count (all submissions count), slug (used in form URL). Example: created_at"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createFormSubmission",
+    "summary": "Add a submission to the form",
+    "description": "Submit data to this form using the API. You should get a list of question IDs from form/{id}/questions and send the submission data with qid. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID is the numbers you see on a form URL: https://www.jotformpro.com/form/30693660548966."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "submission[1]": {
+          "type": "string",
+          "description": "Data entered in question 1. You should first get a list of question IDs from form/{id}/questions. Or, look at the source code of the form. Example: john@example.com"
+         },
+         "submission[2][first]": {
+          "type": "string",
+          "description": "Data entered in question 2. In this example the second question is a full name question. So, there are two fields in this question: firstName and lastName. These fields can be found by looking at the source code of the form. Example: John"
+         },
+         "submission[2][last]": {
+          "type": "string",
+          "description": "Data entered in the second part of question 2. Example: Smith"
+         },
+         "submission[3]": {
+          "type": "string",
+          "description": "Data entered in question 3. (You should get a list of question IDs from form/{id}/questions) Example: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+         }
+        },
+        "required": [
+         "submission[1]"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "put": {
+    "operationId": "createFormSubmissions",
+    "summary": "Add submissions to the form",
+    "description": "Submit data to this form using the API. You should get a list of question IDs from form/{id}/questions and send the submission data with qid. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: [{\"1\":{\"text\":\"answer of Question 1\"},\"2\":{\"text\":\"answer of Question 2\"}}]",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID is the numbers you see on a form URL: https://www.jotformpro.com/form/30693660548966."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "array",
+        "description": "Submission data with question IDs. (documented as the JSON body \"submission\"; the vendor gives an example rather than a field list)",
+        "items": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/form/{id}/question/{qid}": {
+   "get": {
+    "operationId": "getFormQuestion",
+    "summary": "Get details about a question",
+    "description": "Form questions might have various properties. Examples: Is it required? Are there any validations such as 'numeric only'? The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID is the numbers you see on a form URL: https://www.jotformpro.com/form/30693660548966."
+     },
+     {
+      "in": "path",
+      "name": "qid",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Identifier for each question on a form. You can get a list of question IDs from /form/{id}/questions end point."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteFormQuestion",
+    "summary": "Delete a form question",
+    "description": "Delete a single form question. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID: You can get form IDs when you call /user/forms. Example: 31974353596870"
+     },
+     {
+      "in": "path",
+      "name": "qid",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Question ID: You can get question IDs when you call /form/{id}/questions. Example: 2"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "post": {
+    "operationId": "updateFormQuestion",
+    "summary": "Edit the properties of a single question",
+    "description": "Edit a question property or add a new one. Form questions might have various properties. Examples: Is it required? Are there any validations such as 'numeric only'? The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID: You can get form IDs when you call /user/forms. Question ID: You can get question IDs when you call /form/{id}/questions."
+     },
+     {
+      "in": "path",
+      "name": "qid",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Identifier for each question on a form. You can get a list of question IDs from /form/{id}/questions end point."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "question[text]": {
+          "type": "string",
+          "description": "Label of your question"
+         },
+         "question[order]": {
+          "type": "string",
+          "description": "Order defines the location of the question in the form."
+         },
+         "question[name]": {
+          "type": "string",
+          "description": "Slug of question label"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/report/{id}": {
+   "get": {
+    "operationId": "getReport",
+    "summary": "Get report details",
+    "description": "Get more information about a data report. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Report ID. You can get a list of reports from /user/reports. For example, you can see the report ID in this report URL: https://www.jotform.com/rss/31753290421044 Example: 31753290421044"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteReport",
+    "summary": "Delete a report",
+    "description": "Delete an existing report. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Report ID. You can get a list of reports from /user/reports. For example, you can see the report ID in this report URL: https://www.jotform.com/rss/31753290421044"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/submission/{id}": {
+   "get": {
+    "operationId": "getSubmission",
+    "summary": "Get submission data",
+    "description": "Similar to /form/{form-id}/submissions. But only get a single submission. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Submission ID. You can get submission IDs when you call /form/{id}/submissions. View submissions directly on a browser: https://www.jotform.com/submission/235194815571509962. Example: 235194815571509962"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteSubmission",
+    "summary": "Delete submission data",
+    "description": "Delete a single submission. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Submission ID. You can get submission IDs when you call /form/{id}/submissions. View submissions directly on a browser: https://www.jotform.com/submission/235194815571509962. Example: 235194815571509962"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "post": {
+    "operationId": "updateSubmission",
+    "summary": "Edit submission data",
+    "description": "Edit a single submission. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Submission ID. You can get submission IDs when you call /form/{id}/submissions. View submissions directly on a browser: https://www.jotform.com/submission/235194815571509962. Example: 235194815571509962"
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "submission[1][first]": {
+          "type": "string",
+          "description": "Data entered in question 1. In this example the first question is a full name question. So, there are two fields in this question: firstName and lastName. These fields can be found by looking at the source code of the form. Example: John"
+         },
+         "submission[new]": {
+          "type": "string",
+          "description": "new is 1 if this submission is not read"
+         },
+         "submission[flag]": {
+          "type": "string",
+          "description": "flag is 1 if this submission is marked as flagged."
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/form/{id}/webhooks": {
+   "get": {
+    "operationId": "listFormWebhooks",
+    "summary": "List webhooks for a form",
+    "description": "Webhooks can be used to send form submission data as an instant notification. Returns list of webhooks for this form. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID is the numbers you see on a form URL: https://www.jotformpro.com/form/30693660548966."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createFormWebhook",
+    "summary": "Add a new webhook",
+    "description": "Webhooks can be used to send form submission data as an instant notification. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID is the numbers you see on a form URL: https://www.jotformpro.com/form/30693660548966."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "webhookURL": {
+          "type": "string",
+          "description": "Webhook URL is where form data will be posted when form is submitted. Example: http://my.web.tld/handle.php"
+         }
+        },
+        "required": [
+         "webhookURL"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/form/{id}/webhooks/{whid}": {
+   "delete": {
+    "operationId": "deleteFormWebhook",
+    "summary": "Delete a webhook of a form",
+    "description": "Delete a webhook of a specific form The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID is the numbers you see on a form URL: https://www.jotformpro.com/form/30693660548966."
+     },
+     {
+      "in": "path",
+      "name": "whid",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Webhook URL is where form data will be posted when form is submitted. You can get webhook IDs when you call /form/{formID}/webhooks. Example: 0"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/folder/{id}": {
+   "get": {
+    "operationId": "getFolder",
+    "summary": "Get folder details",
+    "description": "Get a list of forms in a folder, and other details about the form such as folder color. (IMPORTANT: This endpoint is deprecated. Refer to the 'label' endpoints section for the updated endpoints.) The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Folder ID. Get a list of folders from /user/folders"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateFolder",
+    "summary": "Update a folder",
+    "description": "Update a folder with specified parameters. Also you can add forms to the folder. (IMPORTANT: This endpoint is deprecated. Refer to the 'label' endpoints section for the updated endpoints.) The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\"name\": \"someFolderName\", \"color\": \"#FFFFFF\", \"forms\": [\"someFormID\", \"anotherFormID\"]}",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "ID of the folder"
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "Name, color, parent of the specified folder. Also you can move forms to the specified folder. (documented as the JSON body \"folderContent\"; the vendor gives an example rather than a field list)"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteFolder",
+    "summary": "Delete a folder",
+    "description": "Delete a folder and its subfolders. (IMPORTANT: This endpoint is deprecated. Refer to the 'label' endpoints section for the updated endpoints.) The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "ID of the folder"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/folder": {
+   "post": {
+    "operationId": "createFolder",
+    "summary": "Create a folder",
+    "description": "Create a folder with specified parameters. (IMPORTANT: This endpoint is deprecated. Refer to the 'label' endpoints section for the updated endpoints.) The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "description": "Name of the folder"
+         },
+         "parent": {
+          "type": "string",
+          "description": "Parent id of the folder to be created"
+         },
+         "color": {
+          "type": "string",
+          "description": "Color of the folder Example: #FFFFFF"
+         }
+        },
+        "required": [
+         "name"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/user/labels": {
+   "get": {
+    "operationId": "listUserLabels",
+    "summary": "List the user's labels",
+    "description": "Get all labels in a user\u2019s account, with optional support for including related resources via parameter. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "addResources",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Includes related label resources. The vendor page labels this a URL parameter; it is not part of the path, so it is sent in the query string."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/form/{id}/clone": {
+   "post": {
+    "operationId": "cloneForm",
+    "summary": "Clone a form",
+    "description": "Clone a single form. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Form ID. You can get form IDs when you call /user/forms. Example: 31974353596870"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/form": {
+   "put": {
+    "operationId": "createFormsJson",
+    "summary": "Create new forms (JSON)",
+    "description": "Create new forms with questions, properties and email settings. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\"questions\":[{\"type\":\"control_head\",\"text\":\"Form Title\",\"order\":\"1\",\"name\":\"Header\"}],\"properties\":{\"title\":\"New Form\",\"height\":\"600\"}}",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "Questions, properties and emails of new form. (documented as the JSON body \"formContent\"; the vendor gives an example rather than a field list)"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createForm",
+    "summary": "Create a new form (form-encoded)",
+    "description": "Create new forms with questions, properties and email settings. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Field names use bracket notation (for example submission[3] or questions[1][type]); the listed fields are the vendor's examples and the numbers are question IDs or indexes of your own.",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "questions[1][type]": {
+          "type": "string",
+          "description": "Question field type"
+         },
+         "questions[1][text]": {
+          "type": "string",
+          "description": "Label of your question"
+         },
+         "questions[1][order]": {
+          "type": "string",
+          "description": "Order defines the location of the question in the form."
+         },
+         "questions[1][name]": {
+          "type": "string",
+          "description": "Slug of question label"
+         },
+         "properties[title]": {
+          "type": "string",
+          "description": "Form Title"
+         },
+         "questions[2][type]": {
+          "type": "string",
+          "description": "Question field type"
+         },
+         "questions[2][text]": {
+          "type": "string",
+          "description": "Label of your question"
+         },
+         "questions[2][order]": {
+          "type": "string",
+          "description": "Order defines the location of the question in the form."
+         },
+         "questions[2][name]": {
+          "type": "string",
+          "description": "Slug of question label"
+         },
+         "properties[height]": {
+          "type": "string",
+          "description": "Height of form"
+         },
+         "emails[1][type]": {
+          "type": "string",
+          "description": "Is this email a notification or a autoresponder? Notifications are sent to the owner of the form and autoresponders are sent to the person who fills the form."
+         },
+         "emails[1][from]": {
+          "type": "string",
+          "description": "From email address on emails. This will only work if the email address is validated on the account."
+         },
+         "emails[1][to]": {
+          "type": "string",
+          "description": "Recipient email address for the emails. If there are more than one email addresses separate them with a comma."
+         },
+         "emails[1][subject]": {
+          "type": "string",
+          "description": "Subject of the email"
+         },
+         "emails[1][html]": {
+          "type": "string",
+          "description": "Send email in HTML or plan text format. Set it to 1 if the email is HTML."
+         },
+         "emails[1][body]": {
+          "type": "string",
+          "description": "Email contents"
+         }
+        },
+        "required": [
+         "questions[1][type]",
+         "questions[1][text]",
+         "questions[1][order]",
+         "questions[1][name]",
+         "properties[title]"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/label/{id}": {
+   "get": {
+    "operationId": "getLabel",
+    "summary": "Get label details",
+    "description": "Get the details of a label, including its name and color. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Label ID"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateLabel",
+    "summary": "Update a label",
+    "description": "Update an existing label with specified parameters, such as name and color The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\"name\": \"Workplace Operations\", \"color\": \"#23FFDD\"}",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "ID of the label"
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "description": "New name of the label."
+         },
+         "color": {
+          "type": "string",
+          "description": "New color of the label, for example #23FFDD."
+         }
+        },
+        "description": "Properties to be updated such as name and color."
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteLabel",
+    "summary": "Delete a label",
+    "description": "Delete a label along with all its sublabels. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "ID of the label"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/label/{id}/resources": {
+   "get": {
+    "operationId": "listLabelResources",
+    "summary": "List label resources",
+    "description": "Get a list of assets in a label and their associated information. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. The vendor's example call adds the query string offset=0&limit=30&orderby=created_at&status=active; these are not in the parameter table.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Label ID"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/label": {
+   "post": {
+    "operationId": "createLabel",
+    "summary": "Create a label",
+    "description": "Create a label by defining attributes such as name and color. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "description": "Name of the label"
+         },
+         "color": {
+          "type": "string",
+          "description": "Color of the label Example: #FFFFFF"
+         },
+         "parent": {
+          "type": "string",
+          "description": "Parent label ID"
+         }
+        },
+        "required": [
+         "name"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/label/{id}/add-resources": {
+   "put": {
+    "operationId": "addLabelResources",
+    "summary": "Add resources to a label",
+    "description": "Add the specified assets, identified by their IDs and types, into a label. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\"resources\":[{\"id\":\"251464995493876\",\"type\":\"form\"},{\"id\":\"251453701279861\",\"type\":\"workflow\"},{\"id\":\"251453319010041\",\"type\":\"sheet\"},{\"id\":\"251453041327852\",\"type\":\"portal\"}]}",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "ID of the label"
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "Resources to be added to the label, in JSON format. (documented as the JSON body \"resources\"; the vendor gives an example rather than a field list)"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/label/{id}/remove-resources": {
+   "put": {
+    "operationId": "removeLabelResources",
+    "summary": "Remove resources from a label",
+    "description": "Remove the specified assets, identified by their IDs and types, from a label. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining. Vendor example body: {\"resources\":[{\"id\":\"251464995493876\",\"type\":\"form\"},{\"id\":\"251453701279861\",\"type\":\"workflow\"},{\"id\":\"251453319010041\",\"type\":\"sheet\"},{\"id\":\"251453041327852\",\"type\":\"portal\"}]}",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "ID of the label"
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "Resources to be removed from the label, in JSON format. (documented as the JSON body \"resources\"; the vendor gives an example rather than a field list)"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/system/plan/{planName}": {
+   "get": {
+    "operationId": "getPlan",
+    "summary": "Get details of a plan",
+    "description": "Get limit and prices of a plan. The answer is JSON with responseCode, message and content; limit-left is the number of daily API calls remaining.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "planName",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the requested plan. FREE, BRONZE etc."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ }
+}

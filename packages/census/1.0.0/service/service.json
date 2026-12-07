@@ -1,0 +1,823 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.census.gov",
+  "version": "1.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.census.gov"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "query",
+  "name": "key"
+ },
+ "documents": [
+  {
+   "key": "GET /data.json",
+   "searchable": "GET /data.json List all datasets Discovery file (DCAT catalogue, about 5 MB) of every dataset and vintage in the Census Data API, with title, description, c_vintage, c_dataset path segments, and links to its variables, geography, groups and examples documents.",
+   "content": "{\"summary\":\"List all datasets\",\"description\":\"Discovery file (DCAT catalogue, about 5 MB) of every dataset and vintage in the Census Data API, with title, description, c_vintage, c_dataset path segments, and links to its variables, geography, groups and examples documents.\",\"api\":{\"method\":\"GET\",\"path\":\"/data.json\"}}",
+   "hitl": false,
+   "label": "lists all datasets"
+  },
+  {
+   "key": "GET /data/{year}.json",
+   "searchable": "GET /data/{year}.json List the datasets of a vintage Discovery catalogue limited to one vintage year, e.g. /data/2019.json. Same structure as /data.json. Not described in the user guide; checked live. year",
+   "content": "{\"summary\":\"List the datasets of a vintage\",\"description\":\"Discovery catalogue limited to one vintage year, e.g. /data/2019.json. Same structure as /data.json. Not described in the user guide; checked live.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}.json\",\"path_params\":{\"year\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists the datasets of a vintage"
+  },
+  {
+   "key": "GET /data/timeseries.json",
+   "searchable": "GET /data/timeseries.json List the time series datasets Discovery catalogue of the time series datasets (data for many points in time in one dataset), served under /data/timeseries/.",
+   "content": "{\"summary\":\"List the time series datasets\",\"description\":\"Discovery catalogue of the time series datasets (data for many points in time in one dataset), served under /data/timeseries/.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries.json\"}}",
+   "hitl": false,
+   "label": "lists the time series datasets"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs1",
+   "searchable": "GET /data/{year}/acs/acs1 Query ACS 1-Year Detailed Tables ACS 1-year estimates, detailed tables. American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query ACS 1-Year Detailed Tables\",\"description\":\"ACS 1-year estimates, detailed tables. American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs1\",\"path_params\":{\"year\":[2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2021,2022,2023,2024,2025]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries ACS 1-Year detailed tables"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs1/variables.json",
+   "searchable": "GET /data/{year}/acs/acs1/variables.json List the variables of ACS 1-Year Detailed Tables Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of ACS 1-Year Detailed Tables\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs1/variables.json\",\"path_params\":{\"year\":[2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2021,2022,2023,2024,2025]}}}",
+   "hitl": false,
+   "label": "lists the variables of ACS 1-Year Detailed Tables"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs1/geography.json",
+   "searchable": "GET /data/{year}/acs/acs1/geography.json List the geography levels of ACS 1-Year Detailed Tables Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of ACS 1-Year Detailed Tables\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs1/geography.json\",\"path_params\":{\"year\":[2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2021,2022,2023,2024,2025]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of ACS 1-Year Detailed Tables"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs1/groups.json",
+   "searchable": "GET /data/{year}/acs/acs1/groups.json List the tables (groups) of ACS 1-Year Detailed Tables Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the tables (groups) of ACS 1-Year Detailed Tables\",\"description\":\"Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs1/groups.json\",\"path_params\":{\"year\":[2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2021,2022,2023,2024,2025]}}}",
+   "hitl": false,
+   "label": "lists the tables (groups) of ACS 1-Year Detailed Tables"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs1/groups/{group}.json",
+   "searchable": "GET /data/{year}/acs/acs1/groups/{group}.json List the variables of one table of ACS 1-Year Detailed Tables Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live. year group",
+   "content": "{\"summary\":\"List the variables of one table of ACS 1-Year Detailed Tables\",\"description\":\"Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs1/groups/{group}.json\",\"path_params\":{\"year\":[2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2021,2022,2023,2024,2025],\"group\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the variables of one table of ACS 1-Year Detailed Tables"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs5",
+   "searchable": "GET /data/{year}/acs/acs5 Query ACS 5-Year Detailed Tables ACS 5-year estimates, detailed tables. American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query ACS 5-Year Detailed Tables\",\"description\":\"ACS 5-year estimates, detailed tables. American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs5\",\"path_params\":{\"year\":[2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries ACS 5-Year detailed tables"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs5/variables.json",
+   "searchable": "GET /data/{year}/acs/acs5/variables.json List the variables of ACS 5-Year Detailed Tables Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of ACS 5-Year Detailed Tables\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs5/variables.json\",\"path_params\":{\"year\":[2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024]}}}",
+   "hitl": false,
+   "label": "lists the variables of ACS 5-Year Detailed Tables"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs5/geography.json",
+   "searchable": "GET /data/{year}/acs/acs5/geography.json List the geography levels of ACS 5-Year Detailed Tables Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of ACS 5-Year Detailed Tables\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs5/geography.json\",\"path_params\":{\"year\":[2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of ACS 5-Year Detailed Tables"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs5/groups.json",
+   "searchable": "GET /data/{year}/acs/acs5/groups.json List the tables (groups) of ACS 5-Year Detailed Tables Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the tables (groups) of ACS 5-Year Detailed Tables\",\"description\":\"Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs5/groups.json\",\"path_params\":{\"year\":[2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024]}}}",
+   "hitl": false,
+   "label": "lists the tables (groups) of ACS 5-Year Detailed Tables"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs5/groups/{group}.json",
+   "searchable": "GET /data/{year}/acs/acs5/groups/{group}.json List the variables of one table of ACS 5-Year Detailed Tables Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live. year group",
+   "content": "{\"summary\":\"List the variables of one table of ACS 5-Year Detailed Tables\",\"description\":\"Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs5/groups/{group}.json\",\"path_params\":{\"year\":[2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],\"group\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the variables of one table of ACS 5-Year Detailed Tables"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs1/profile",
+   "searchable": "GET /data/{year}/acs/acs1/profile Query ACS 1-Year Data Profiles ACS 1-year data profiles (variables such as DP05_0001E). American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query ACS 1-Year Data Profiles\",\"description\":\"ACS 1-year data profiles (variables such as DP05_0001E). American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs1/profile\",\"path_params\":{\"year\":[2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2021,2022,2023,2024,2025]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries ACS 1-Year data profiles"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs1/profile/variables.json",
+   "searchable": "GET /data/{year}/acs/acs1/profile/variables.json List the variables of ACS 1-Year Data Profiles Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of ACS 1-Year Data Profiles\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs1/profile/variables.json\",\"path_params\":{\"year\":[2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2021,2022,2023,2024,2025]}}}",
+   "hitl": false,
+   "label": "lists the variables of ACS 1-Year Data Profiles"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs1/profile/geography.json",
+   "searchable": "GET /data/{year}/acs/acs1/profile/geography.json List the geography levels of ACS 1-Year Data Profiles Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of ACS 1-Year Data Profiles\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs1/profile/geography.json\",\"path_params\":{\"year\":[2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2021,2022,2023,2024,2025]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of ACS 1-Year Data Profiles"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs1/profile/groups.json",
+   "searchable": "GET /data/{year}/acs/acs1/profile/groups.json List the tables (groups) of ACS 1-Year Data Profiles Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the tables (groups) of ACS 1-Year Data Profiles\",\"description\":\"Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs1/profile/groups.json\",\"path_params\":{\"year\":[2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2021,2022,2023,2024,2025]}}}",
+   "hitl": false,
+   "label": "lists the tables (groups) of ACS 1-Year Data Profiles"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs1/profile/groups/{group}.json",
+   "searchable": "GET /data/{year}/acs/acs1/profile/groups/{group}.json List the variables of one table of ACS 1-Year Data Profiles Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live. year group",
+   "content": "{\"summary\":\"List the variables of one table of ACS 1-Year Data Profiles\",\"description\":\"Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs1/profile/groups/{group}.json\",\"path_params\":{\"year\":[2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2021,2022,2023,2024,2025],\"group\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the variables of one table of ACS 1-Year Data Profiles"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs5/profile",
+   "searchable": "GET /data/{year}/acs/acs5/profile Query ACS 5-Year Data Profiles ACS 5-year data profiles (variables such as DP05_0001E). American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query ACS 5-Year Data Profiles\",\"description\":\"ACS 5-year data profiles (variables such as DP05_0001E). American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs5/profile\",\"path_params\":{\"year\":[2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries ACS 5-Year data profiles"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs5/profile/variables.json",
+   "searchable": "GET /data/{year}/acs/acs5/profile/variables.json List the variables of ACS 5-Year Data Profiles Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of ACS 5-Year Data Profiles\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs5/profile/variables.json\",\"path_params\":{\"year\":[2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024]}}}",
+   "hitl": false,
+   "label": "lists the variables of ACS 5-Year Data Profiles"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs5/profile/geography.json",
+   "searchable": "GET /data/{year}/acs/acs5/profile/geography.json List the geography levels of ACS 5-Year Data Profiles Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of ACS 5-Year Data Profiles\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs5/profile/geography.json\",\"path_params\":{\"year\":[2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of ACS 5-Year Data Profiles"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs5/profile/groups.json",
+   "searchable": "GET /data/{year}/acs/acs5/profile/groups.json List the tables (groups) of ACS 5-Year Data Profiles Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the tables (groups) of ACS 5-Year Data Profiles\",\"description\":\"Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs5/profile/groups.json\",\"path_params\":{\"year\":[2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024]}}}",
+   "hitl": false,
+   "label": "lists the tables (groups) of ACS 5-Year Data Profiles"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs5/profile/groups/{group}.json",
+   "searchable": "GET /data/{year}/acs/acs5/profile/groups/{group}.json List the variables of one table of ACS 5-Year Data Profiles Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live. year group",
+   "content": "{\"summary\":\"List the variables of one table of ACS 5-Year Data Profiles\",\"description\":\"Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs5/profile/groups/{group}.json\",\"path_params\":{\"year\":[2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],\"group\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the variables of one table of ACS 5-Year Data Profiles"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs1/subject",
+   "searchable": "GET /data/{year}/acs/acs1/subject Query ACS 1-Year Subject Tables ACS 1-year subject tables (e.g. group S0101). American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query ACS 1-Year Subject Tables\",\"description\":\"ACS 1-year subject tables (e.g. group S0101). American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs1/subject\",\"path_params\":{\"year\":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2021,2022,2023,2024,2025]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries ACS 1-Year subject tables"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs1/subject/variables.json",
+   "searchable": "GET /data/{year}/acs/acs1/subject/variables.json List the variables of ACS 1-Year Subject Tables Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of ACS 1-Year Subject Tables\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs1/subject/variables.json\",\"path_params\":{\"year\":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2021,2022,2023,2024,2025]}}}",
+   "hitl": false,
+   "label": "lists the variables of ACS 1-Year Subject Tables"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs1/subject/geography.json",
+   "searchable": "GET /data/{year}/acs/acs1/subject/geography.json List the geography levels of ACS 1-Year Subject Tables Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of ACS 1-Year Subject Tables\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs1/subject/geography.json\",\"path_params\":{\"year\":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2021,2022,2023,2024,2025]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of ACS 1-Year Subject Tables"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs1/subject/groups.json",
+   "searchable": "GET /data/{year}/acs/acs1/subject/groups.json List the tables (groups) of ACS 1-Year Subject Tables Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the tables (groups) of ACS 1-Year Subject Tables\",\"description\":\"Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs1/subject/groups.json\",\"path_params\":{\"year\":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2021,2022,2023,2024,2025]}}}",
+   "hitl": false,
+   "label": "lists the tables (groups) of ACS 1-Year Subject Tables"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs1/subject/groups/{group}.json",
+   "searchable": "GET /data/{year}/acs/acs1/subject/groups/{group}.json List the variables of one table of ACS 1-Year Subject Tables Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live. year group",
+   "content": "{\"summary\":\"List the variables of one table of ACS 1-Year Subject Tables\",\"description\":\"Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs1/subject/groups/{group}.json\",\"path_params\":{\"year\":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2021,2022,2023,2024,2025],\"group\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the variables of one table of ACS 1-Year Subject Tables"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs5/subject",
+   "searchable": "GET /data/{year}/acs/acs5/subject Query ACS 5-Year Subject Tables ACS 5-year subject tables (e.g. group S0101). American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query ACS 5-Year Subject Tables\",\"description\":\"ACS 5-year subject tables (e.g. group S0101). American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs5/subject\",\"path_params\":{\"year\":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries ACS 5-Year subject tables"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs5/subject/variables.json",
+   "searchable": "GET /data/{year}/acs/acs5/subject/variables.json List the variables of ACS 5-Year Subject Tables Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of ACS 5-Year Subject Tables\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs5/subject/variables.json\",\"path_params\":{\"year\":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024]}}}",
+   "hitl": false,
+   "label": "lists the variables of ACS 5-Year Subject Tables"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs5/subject/geography.json",
+   "searchable": "GET /data/{year}/acs/acs5/subject/geography.json List the geography levels of ACS 5-Year Subject Tables Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of ACS 5-Year Subject Tables\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs5/subject/geography.json\",\"path_params\":{\"year\":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of ACS 5-Year Subject Tables"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs5/subject/groups.json",
+   "searchable": "GET /data/{year}/acs/acs5/subject/groups.json List the tables (groups) of ACS 5-Year Subject Tables Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the tables (groups) of ACS 5-Year Subject Tables\",\"description\":\"Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs5/subject/groups.json\",\"path_params\":{\"year\":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024]}}}",
+   "hitl": false,
+   "label": "lists the tables (groups) of ACS 5-Year Subject Tables"
+  },
+  {
+   "key": "GET /data/{year}/acs/acs5/subject/groups/{group}.json",
+   "searchable": "GET /data/{year}/acs/acs5/subject/groups/{group}.json List the variables of one table of ACS 5-Year Subject Tables Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live. year group",
+   "content": "{\"summary\":\"List the variables of one table of ACS 5-Year Subject Tables\",\"description\":\"Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acs5/subject/groups/{group}.json\",\"path_params\":{\"year\":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],\"group\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the variables of one table of ACS 5-Year Subject Tables"
+  },
+  {
+   "key": "GET /data/{year}/acs/acsse",
+   "searchable": "GET /data/{year}/acs/acsse Query ACS 1-Year Supplemental Estimates ACS 1-year supplemental estimates. American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query ACS 1-Year Supplemental Estimates\",\"description\":\"ACS 1-year supplemental estimates. American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acsse\",\"path_params\":{\"year\":[2014,2015,2016,2017,2018,2019,2021,2022,2023,2024,2025]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries ACS 1-Year supplemental estimates"
+  },
+  {
+   "key": "GET /data/{year}/acs/acsse/variables.json",
+   "searchable": "GET /data/{year}/acs/acsse/variables.json List the variables of ACS 1-Year Supplemental Estimates Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of ACS 1-Year Supplemental Estimates\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acsse/variables.json\",\"path_params\":{\"year\":[2014,2015,2016,2017,2018,2019,2021,2022,2023,2024,2025]}}}",
+   "hitl": false,
+   "label": "lists the variables of ACS 1-Year Supplemental Estimates"
+  },
+  {
+   "key": "GET /data/{year}/acs/acsse/geography.json",
+   "searchable": "GET /data/{year}/acs/acsse/geography.json List the geography levels of ACS 1-Year Supplemental Estimates Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of ACS 1-Year Supplemental Estimates\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acsse/geography.json\",\"path_params\":{\"year\":[2014,2015,2016,2017,2018,2019,2021,2022,2023,2024,2025]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of ACS 1-Year Supplemental Estimates"
+  },
+  {
+   "key": "GET /data/{year}/acs/acsse/groups.json",
+   "searchable": "GET /data/{year}/acs/acsse/groups.json List the tables (groups) of ACS 1-Year Supplemental Estimates Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the tables (groups) of ACS 1-Year Supplemental Estimates\",\"description\":\"Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acsse/groups.json\",\"path_params\":{\"year\":[2014,2015,2016,2017,2018,2019,2021,2022,2023,2024,2025]}}}",
+   "hitl": false,
+   "label": "lists the tables (groups) of ACS 1-Year Supplemental Estimates"
+  },
+  {
+   "key": "GET /data/{year}/acs/acsse/groups/{group}.json",
+   "searchable": "GET /data/{year}/acs/acsse/groups/{group}.json List the variables of one table of ACS 1-Year Supplemental Estimates Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live. year group",
+   "content": "{\"summary\":\"List the variables of one table of ACS 1-Year Supplemental Estimates\",\"description\":\"Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/acsse/groups/{group}.json\",\"path_params\":{\"year\":[2014,2015,2016,2017,2018,2019,2021,2022,2023,2024,2025],\"group\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the variables of one table of ACS 1-Year Supplemental Estimates"
+  },
+  {
+   "key": "GET /data/{year}/acs/flows",
+   "searchable": "GET /data/{year}/acs/flows Query ACS Migration Flows ACS 5-year migration flows between geographies. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query ACS Migration Flows\",\"description\":\"ACS 5-year migration flows between geographies. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/flows\",\"path_params\":{\"year\":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries ACS migration flows"
+  },
+  {
+   "key": "GET /data/{year}/acs/flows/variables.json",
+   "searchable": "GET /data/{year}/acs/flows/variables.json List the variables of ACS Migration Flows Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of ACS Migration Flows\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/flows/variables.json\",\"path_params\":{\"year\":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022]}}}",
+   "hitl": false,
+   "label": "lists the variables of ACS migration flows"
+  },
+  {
+   "key": "GET /data/{year}/acs/flows/geography.json",
+   "searchable": "GET /data/{year}/acs/flows/geography.json List the geography levels of ACS Migration Flows Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of ACS Migration Flows\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/acs/flows/geography.json\",\"path_params\":{\"year\":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of ACS Migration Flows"
+  },
+  {
+   "key": "GET /data/{year}/dec/pl",
+   "searchable": "GET /data/{year}/dec/pl Query Decennial Census Redistricting Data (PL 94-171) Decennial Census redistricting data. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query Decennial Census Redistricting Data (PL 94-171)\",\"description\":\"Decennial Census redistricting data. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/dec/pl\",\"path_params\":{\"year\":[2000,2010,2020]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries decennial census redistricting data (PL 94-171)"
+  },
+  {
+   "key": "GET /data/{year}/dec/pl/variables.json",
+   "searchable": "GET /data/{year}/dec/pl/variables.json List the variables of Decennial Census Redistricting Data (PL 94-171) Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of Decennial Census Redistricting Data (PL 94-171)\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/dec/pl/variables.json\",\"path_params\":{\"year\":[2000,2010,2020]}}}",
+   "hitl": false,
+   "label": "lists the variables of decennial census redistricting data (PL 94-171)"
+  },
+  {
+   "key": "GET /data/{year}/dec/pl/geography.json",
+   "searchable": "GET /data/{year}/dec/pl/geography.json List the geography levels of Decennial Census Redistricting Data (PL 94-171) Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of Decennial Census Redistricting Data (PL 94-171)\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/dec/pl/geography.json\",\"path_params\":{\"year\":[2000,2010,2020]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of Decennial Census Redistricting Data (PL 94-171)"
+  },
+  {
+   "key": "GET /data/{year}/dec/pl/groups.json",
+   "searchable": "GET /data/{year}/dec/pl/groups.json List the tables (groups) of Decennial Census Redistricting Data (PL 94-171) Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the tables (groups) of Decennial Census Redistricting Data (PL 94-171)\",\"description\":\"Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/dec/pl/groups.json\",\"path_params\":{\"year\":[2000,2010,2020]}}}",
+   "hitl": false,
+   "label": "lists the tables (groups) of Decennial Census Redistricting Data (PL 94-171)"
+  },
+  {
+   "key": "GET /data/{year}/dec/pl/groups/{group}.json",
+   "searchable": "GET /data/{year}/dec/pl/groups/{group}.json List the variables of one table of Decennial Census Redistricting Data (PL 94-171) Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live. year group",
+   "content": "{\"summary\":\"List the variables of one table of Decennial Census Redistricting Data (PL 94-171)\",\"description\":\"Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/dec/pl/groups/{group}.json\",\"path_params\":{\"year\":[2000,2010,2020],\"group\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the variables of one table of Decennial Census Redistricting Data (PL 94-171)"
+  },
+  {
+   "key": "GET /data/{year}/dec/dhc",
+   "searchable": "GET /data/{year}/dec/dhc Query Decennial Census Demographic and Housing Characteristics 2020 Decennial Census Demographic and Housing Characteristics file. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query Decennial Census Demographic and Housing Characteristics\",\"description\":\"2020 Decennial Census Demographic and Housing Characteristics file. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/dec/dhc\",\"path_params\":{\"year\":[2020]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries decennial census demographic and housing characteristics"
+  },
+  {
+   "key": "GET /data/{year}/dec/dhc/variables.json",
+   "searchable": "GET /data/{year}/dec/dhc/variables.json List the variables of Decennial Census Demographic and Housing Characteristics Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of Decennial Census Demographic and Housing Characteristics\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/dec/dhc/variables.json\",\"path_params\":{\"year\":[2020]}}}",
+   "hitl": false,
+   "label": "lists the variables of decennial census demographic and housing characteristics"
+  },
+  {
+   "key": "GET /data/{year}/dec/dhc/geography.json",
+   "searchable": "GET /data/{year}/dec/dhc/geography.json List the geography levels of Decennial Census Demographic and Housing Characteristics Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of Decennial Census Demographic and Housing Characteristics\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/dec/dhc/geography.json\",\"path_params\":{\"year\":[2020]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of decennial census demographic and housing characteristics"
+  },
+  {
+   "key": "GET /data/{year}/dec/dhc/groups.json",
+   "searchable": "GET /data/{year}/dec/dhc/groups.json List the tables (groups) of Decennial Census Demographic and Housing Characteristics Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the tables (groups) of Decennial Census Demographic and Housing Characteristics\",\"description\":\"Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/dec/dhc/groups.json\",\"path_params\":{\"year\":[2020]}}}",
+   "hitl": false,
+   "label": "lists the tables (groups) of decennial census demographic and housing characteristics"
+  },
+  {
+   "key": "GET /data/{year}/dec/dhc/groups/{group}.json",
+   "searchable": "GET /data/{year}/dec/dhc/groups/{group}.json List the variables of one table of Decennial Census Demographic and Housing Characteristics Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live. year group",
+   "content": "{\"summary\":\"List the variables of one table of Decennial Census Demographic and Housing Characteristics\",\"description\":\"Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/dec/dhc/groups/{group}.json\",\"path_params\":{\"year\":[2020],\"group\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the variables of one table of decennial census demographic and housing…"
+  },
+  {
+   "key": "GET /data/{year}/dec/dp",
+   "searchable": "GET /data/{year}/dec/dp Query Decennial Census Demographic Profile 2020 Decennial Census Demographic Profile. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query Decennial Census Demographic Profile\",\"description\":\"2020 Decennial Census Demographic Profile. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/dec/dp\",\"path_params\":{\"year\":[2020]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries decennial census demographic profile"
+  },
+  {
+   "key": "GET /data/{year}/dec/dp/variables.json",
+   "searchable": "GET /data/{year}/dec/dp/variables.json List the variables of Decennial Census Demographic Profile Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of Decennial Census Demographic Profile\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/dec/dp/variables.json\",\"path_params\":{\"year\":[2020]}}}",
+   "hitl": false,
+   "label": "lists the variables of decennial census demographic profile"
+  },
+  {
+   "key": "GET /data/{year}/dec/dp/geography.json",
+   "searchable": "GET /data/{year}/dec/dp/geography.json List the geography levels of Decennial Census Demographic Profile Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of Decennial Census Demographic Profile\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/dec/dp/geography.json\",\"path_params\":{\"year\":[2020]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of decennial census demographic profile"
+  },
+  {
+   "key": "GET /data/{year}/dec/dp/groups.json",
+   "searchable": "GET /data/{year}/dec/dp/groups.json List the tables (groups) of Decennial Census Demographic Profile Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the tables (groups) of Decennial Census Demographic Profile\",\"description\":\"Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/dec/dp/groups.json\",\"path_params\":{\"year\":[2020]}}}",
+   "hitl": false,
+   "label": "lists the tables (groups) of decennial census demographic profile"
+  },
+  {
+   "key": "GET /data/{year}/dec/dp/groups/{group}.json",
+   "searchable": "GET /data/{year}/dec/dp/groups/{group}.json List the variables of one table of Decennial Census Demographic Profile Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live. year group",
+   "content": "{\"summary\":\"List the variables of one table of Decennial Census Demographic Profile\",\"description\":\"Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/dec/dp/groups/{group}.json\",\"path_params\":{\"year\":[2020],\"group\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the variables of one table of decennial census demographic profile"
+  },
+  {
+   "key": "GET /data/{year}/dec/sf1",
+   "searchable": "GET /data/{year}/dec/sf1 Query Decennial Census Summary File 1 Decennial Census Summary File 1 (2000 and 2010). Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query Decennial Census Summary File 1\",\"description\":\"Decennial Census Summary File 1 (2000 and 2010). Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/dec/sf1\",\"path_params\":{\"year\":[2000,2010]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries decennial census summary file 1"
+  },
+  {
+   "key": "GET /data/{year}/dec/sf1/variables.json",
+   "searchable": "GET /data/{year}/dec/sf1/variables.json List the variables of Decennial Census Summary File 1 Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of Decennial Census Summary File 1\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/dec/sf1/variables.json\",\"path_params\":{\"year\":[2000,2010]}}}",
+   "hitl": false,
+   "label": "lists the variables of decennial census summary file 1"
+  },
+  {
+   "key": "GET /data/{year}/dec/sf1/geography.json",
+   "searchable": "GET /data/{year}/dec/sf1/geography.json List the geography levels of Decennial Census Summary File 1 Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of Decennial Census Summary File 1\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/dec/sf1/geography.json\",\"path_params\":{\"year\":[2000,2010]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of decennial census summary file 1"
+  },
+  {
+   "key": "GET /data/{year}/dec/sf1/groups.json",
+   "searchable": "GET /data/{year}/dec/sf1/groups.json List the tables (groups) of Decennial Census Summary File 1 Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the tables (groups) of Decennial Census Summary File 1\",\"description\":\"Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/dec/sf1/groups.json\",\"path_params\":{\"year\":[2000,2010]}}}",
+   "hitl": false,
+   "label": "lists the tables (groups) of decennial census summary file 1"
+  },
+  {
+   "key": "GET /data/{year}/dec/sf1/groups/{group}.json",
+   "searchable": "GET /data/{year}/dec/sf1/groups/{group}.json List the variables of one table of Decennial Census Summary File 1 Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live. year group",
+   "content": "{\"summary\":\"List the variables of one table of Decennial Census Summary File 1\",\"description\":\"Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/dec/sf1/groups/{group}.json\",\"path_params\":{\"year\":[2000,2010],\"group\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the variables of one table of decennial census summary file 1"
+  },
+  {
+   "key": "GET /data/{year}/pep/population",
+   "searchable": "GET /data/{year}/pep/population Query Population Estimates: Population Population Estimates Program: population totals. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query Population Estimates: Population\",\"description\":\"Population Estimates Program: population totals. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/pep/population\",\"path_params\":{\"year\":[2015,2016,2017,2018,2019,2021]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries population estimates: population"
+  },
+  {
+   "key": "GET /data/{year}/pep/population/variables.json",
+   "searchable": "GET /data/{year}/pep/population/variables.json List the variables of Population Estimates: Population Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of Population Estimates: Population\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/pep/population/variables.json\",\"path_params\":{\"year\":[2015,2016,2017,2018,2019,2021]}}}",
+   "hitl": false,
+   "label": "lists the variables of population estimates: population"
+  },
+  {
+   "key": "GET /data/{year}/pep/population/geography.json",
+   "searchable": "GET /data/{year}/pep/population/geography.json List the geography levels of Population Estimates: Population Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of Population Estimates: Population\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/pep/population/geography.json\",\"path_params\":{\"year\":[2015,2016,2017,2018,2019,2021]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of population estimates: population"
+  },
+  {
+   "key": "GET /data/{year}/pep/charagegroups",
+   "searchable": "GET /data/{year}/pep/charagegroups Query Population Estimates by Age Group, Sex, Race and Hispanic Origin Population Estimates Program: estimates by age group, sex, race and Hispanic origin. Example: get=NAME,POP&HISP=2&for=state:*. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query Population Estimates by Age Group, Sex, Race and Hispanic Origin\",\"description\":\"Population Estimates Program: estimates by age group, sex, race and Hispanic origin. Example: get=NAME,POP&HISP=2&for=state:*. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/pep/charagegroups\",\"path_params\":{\"year\":[2015,2016,2017,2018,2019]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries population estimates by age group, sex, race and hispanic origin"
+  },
+  {
+   "key": "GET /data/{year}/pep/charagegroups/variables.json",
+   "searchable": "GET /data/{year}/pep/charagegroups/variables.json List the variables of Population Estimates by Age Group, Sex, Race and Hispanic Origin Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of Population Estimates by Age Group, Sex, Race and Hispanic Origin\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/pep/charagegroups/variables.json\",\"path_params\":{\"year\":[2015,2016,2017,2018,2019]}}}",
+   "hitl": false,
+   "label": "lists the variables of population estimates by age group, sex, race and hispanic origin"
+  },
+  {
+   "key": "GET /data/{year}/pep/charagegroups/geography.json",
+   "searchable": "GET /data/{year}/pep/charagegroups/geography.json List the geography levels of Population Estimates by Age Group, Sex, Race and Hispanic Origin Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of Population Estimates by Age Group, Sex, Race and Hispanic Origin\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/pep/charagegroups/geography.json\",\"path_params\":{\"year\":[2015,2016,2017,2018,2019]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of population estimates by age group, sex, race and hispanic…"
+  },
+  {
+   "key": "GET /data/{year}/pep/charv",
+   "searchable": "GET /data/{year}/pep/charv Query Population Estimates by Age, Sex, Race and Hispanic Origin (Vintage 2023) Population Estimates Program characteristics, vintage 2023. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query Population Estimates by Age, Sex, Race and Hispanic Origin (Vintage 2023)\",\"description\":\"Population Estimates Program characteristics, vintage 2023. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/pep/charv\",\"path_params\":{\"year\":[2023]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries population estimates by age, sex, race and hispanic origin (Vintage 2023)"
+  },
+  {
+   "key": "GET /data/{year}/pep/charv/variables.json",
+   "searchable": "GET /data/{year}/pep/charv/variables.json List the variables of Population Estimates by Age, Sex, Race and Hispanic Origin (Vintage 2023) Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of Population Estimates by Age, Sex, Race and Hispanic Origin (Vintage 2023)\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/pep/charv/variables.json\",\"path_params\":{\"year\":[2023]}}}",
+   "hitl": false,
+   "label": "lists the variables of population estimates by age, sex, race and hispanic origin…"
+  },
+  {
+   "key": "GET /data/{year}/pep/charv/geography.json",
+   "searchable": "GET /data/{year}/pep/charv/geography.json List the geography levels of Population Estimates by Age, Sex, Race and Hispanic Origin (Vintage 2023) Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of Population Estimates by Age, Sex, Race and Hispanic Origin (Vintage 2023)\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/pep/charv/geography.json\",\"path_params\":{\"year\":[2023]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of population estimates by age, sex, race and hispanic origin…"
+  },
+  {
+   "key": "GET /data/{year}/cbp",
+   "searchable": "GET /data/{year}/cbp Query County Business Patterns County Business Patterns (predicate examples from the user guide: NAICS2017=23*, PAYANN=400000:500000). Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query County Business Patterns\",\"description\":\"County Business Patterns (predicate examples from the user guide: NAICS2017=23*, PAYANN=400000:500000). Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/cbp\",\"path_params\":{\"year\":[1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries county business patterns"
+  },
+  {
+   "key": "GET /data/{year}/cbp/variables.json",
+   "searchable": "GET /data/{year}/cbp/variables.json List the variables of County Business Patterns Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of County Business Patterns\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/cbp/variables.json\",\"path_params\":{\"year\":[1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023]}}}",
+   "hitl": false,
+   "label": "lists the variables of county business patterns"
+  },
+  {
+   "key": "GET /data/{year}/cbp/geography.json",
+   "searchable": "GET /data/{year}/cbp/geography.json List the geography levels of County Business Patterns Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of County Business Patterns\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/cbp/geography.json\",\"path_params\":{\"year\":[1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of county business patterns"
+  },
+  {
+   "key": "GET /data/{year}/nonemp",
+   "searchable": "GET /data/{year}/nonemp Query Nonemployer Statistics Nonemployer Statistics. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query Nonemployer Statistics\",\"description\":\"Nonemployer Statistics. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/nonemp\",\"path_params\":{\"year\":[1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries nonemployer statistics"
+  },
+  {
+   "key": "GET /data/{year}/nonemp/variables.json",
+   "searchable": "GET /data/{year}/nonemp/variables.json List the variables of Nonemployer Statistics Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of Nonemployer Statistics\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/nonemp/variables.json\",\"path_params\":{\"year\":[1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024]}}}",
+   "hitl": false,
+   "label": "lists the variables of nonemployer statistics"
+  },
+  {
+   "key": "GET /data/{year}/nonemp/geography.json",
+   "searchable": "GET /data/{year}/nonemp/geography.json List the geography levels of Nonemployer Statistics Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of Nonemployer Statistics\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/nonemp/geography.json\",\"path_params\":{\"year\":[1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of Nonemployer Statistics"
+  },
+  {
+   "key": "GET /data/{year}/ecnbasic",
+   "searchable": "GET /data/{year}/ecnbasic Query Economic Census Summary Statistics Economic Census: summary statistics for the U.S., states and selected geographies. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query Economic Census Summary Statistics\",\"description\":\"Economic Census: summary statistics for the U.S., states and selected geographies. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/ecnbasic\",\"path_params\":{\"year\":[2012,2017,2022]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries economic census summary statistics"
+  },
+  {
+   "key": "GET /data/{year}/ecnbasic/variables.json",
+   "searchable": "GET /data/{year}/ecnbasic/variables.json List the variables of Economic Census Summary Statistics Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of Economic Census Summary Statistics\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/ecnbasic/variables.json\",\"path_params\":{\"year\":[2012,2017,2022]}}}",
+   "hitl": false,
+   "label": "lists the variables of economic census summary statistics"
+  },
+  {
+   "key": "GET /data/{year}/ecnbasic/geography.json",
+   "searchable": "GET /data/{year}/ecnbasic/geography.json List the geography levels of Economic Census Summary Statistics Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of Economic Census Summary Statistics\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/ecnbasic/geography.json\",\"path_params\":{\"year\":[2012,2017,2022]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of economic census summary statistics"
+  },
+  {
+   "key": "GET /data/{year}/abscs",
+   "searchable": "GET /data/{year}/abscs Query Annual Business Survey Company Summary Annual Business Survey: company summary. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query Annual Business Survey Company Summary\",\"description\":\"Annual Business Survey: company summary. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/abscs\",\"path_params\":{\"year\":[2017,2018,2019,2020,2021,2022,2023,2024]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries annual business survey company summary"
+  },
+  {
+   "key": "GET /data/{year}/abscs/variables.json",
+   "searchable": "GET /data/{year}/abscs/variables.json List the variables of Annual Business Survey Company Summary Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of Annual Business Survey Company Summary\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/abscs/variables.json\",\"path_params\":{\"year\":[2017,2018,2019,2020,2021,2022,2023,2024]}}}",
+   "hitl": false,
+   "label": "lists the variables of annual business survey company summary"
+  },
+  {
+   "key": "GET /data/{year}/abscs/geography.json",
+   "searchable": "GET /data/{year}/abscs/geography.json List the geography levels of Annual Business Survey Company Summary Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of Annual Business Survey Company Summary\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/abscs/geography.json\",\"path_params\":{\"year\":[2017,2018,2019,2020,2021,2022,2023,2024]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of annual business survey company summary"
+  },
+  {
+   "key": "GET /data/{year}/pdb/tract",
+   "searchable": "GET /data/{year}/pdb/tract Query Planning Database (Tract Level) Planning Database at census tract level. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query Planning Database (Tract Level)\",\"description\":\"Planning Database at census tract level. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/pdb/tract\",\"path_params\":{\"year\":[2015,2016,2018,2019,2020,2021,2022,2023,2024,2025,2026]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries planning database (Tract level)"
+  },
+  {
+   "key": "GET /data/{year}/pdb/tract/variables.json",
+   "searchable": "GET /data/{year}/pdb/tract/variables.json List the variables of Planning Database (Tract Level) Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of Planning Database (Tract Level)\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/pdb/tract/variables.json\",\"path_params\":{\"year\":[2015,2016,2018,2019,2020,2021,2022,2023,2024,2025,2026]}}}",
+   "hitl": false,
+   "label": "lists the variables of planning database (Tract level)"
+  },
+  {
+   "key": "GET /data/{year}/pdb/tract/geography.json",
+   "searchable": "GET /data/{year}/pdb/tract/geography.json List the geography levels of Planning Database (Tract Level) Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of Planning Database (Tract Level)\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/pdb/tract/geography.json\",\"path_params\":{\"year\":[2015,2016,2018,2019,2020,2021,2022,2023,2024,2025,2026]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of Planning Database (Tract Level)"
+  },
+  {
+   "key": "GET /data/{year}/geoinfo",
+   "searchable": "GET /data/{year}/geoinfo Query Geography Information Geography Information dataset. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. year get for in ucgid descriptive",
+   "content": "{\"summary\":\"Query Geography Information\",\"description\":\"Geography Information dataset. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/geoinfo\",\"path_params\":{\"year\":[2020,2021,2022,2023,2024,2025]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries geography information"
+  },
+  {
+   "key": "GET /data/{year}/geoinfo/variables.json",
+   "searchable": "GET /data/{year}/geoinfo/variables.json List the variables of Geography Information Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the variables of Geography Information\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/geoinfo/variables.json\",\"path_params\":{\"year\":[2020,2021,2022,2023,2024,2025]}}}",
+   "hitl": false,
+   "label": "lists the variables of geography information"
+  },
+  {
+   "key": "GET /data/{year}/geoinfo/geography.json",
+   "searchable": "GET /data/{year}/geoinfo/geography.json List the geography levels of Geography Information Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked. year",
+   "content": "{\"summary\":\"List the geography levels of Geography Information\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/{year}/geoinfo/geography.json\",\"path_params\":{\"year\":[2020,2021,2022,2023,2024,2025]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of Geography Information"
+  },
+  {
+   "key": "GET /data/timeseries/poverty/saipe",
+   "searchable": "GET /data/timeseries/poverty/saipe Query Small Area Income and Poverty Estimates (SAIPE) Time series of Small Area Income and Poverty Estimates for states and counties. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. get for in ucgid time descriptive",
+   "content": "{\"summary\":\"Query Small Area Income and Poverty Estimates (SAIPE)\",\"description\":\"Time series of Small Area Income and Poverty Estimates for states and counties. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/poverty/saipe\",\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"time?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries small area income and poverty estimates (SAIPE)"
+  },
+  {
+   "key": "GET /data/timeseries/poverty/saipe/variables.json",
+   "searchable": "GET /data/timeseries/poverty/saipe/variables.json List the variables of Small Area Income and Poverty Estimates (SAIPE) Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+   "content": "{\"summary\":\"List the variables of Small Area Income and Poverty Estimates (SAIPE)\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/poverty/saipe/variables.json\"}}",
+   "hitl": false,
+   "label": "lists the variables of small area income and poverty estimates (SAIPE)"
+  },
+  {
+   "key": "GET /data/timeseries/poverty/saipe/geography.json",
+   "searchable": "GET /data/timeseries/poverty/saipe/geography.json List the geography levels of Small Area Income and Poverty Estimates (SAIPE) Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+   "content": "{\"summary\":\"List the geography levels of Small Area Income and Poverty Estimates (SAIPE)\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/poverty/saipe/geography.json\"}}",
+   "hitl": false,
+   "label": "lists the geography levels of small area income and poverty estimates (SAIPE)"
+  },
+  {
+   "key": "GET /data/timeseries/healthins/sahie",
+   "searchable": "GET /data/timeseries/healthins/sahie Query Small Area Health Insurance Estimates (SAHIE) Time series of Small Area Health Insurance Estimates. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. get for in ucgid time descriptive",
+   "content": "{\"summary\":\"Query Small Area Health Insurance Estimates (SAHIE)\",\"description\":\"Time series of Small Area Health Insurance Estimates. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/healthins/sahie\",\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"time?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries small area health insurance estimates (SAHIE)"
+  },
+  {
+   "key": "GET /data/timeseries/healthins/sahie/variables.json",
+   "searchable": "GET /data/timeseries/healthins/sahie/variables.json List the variables of Small Area Health Insurance Estimates (SAHIE) Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+   "content": "{\"summary\":\"List the variables of Small Area Health Insurance Estimates (SAHIE)\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/healthins/sahie/variables.json\"}}",
+   "hitl": false,
+   "label": "lists the variables of small area health insurance estimates (SAHIE)"
+  },
+  {
+   "key": "GET /data/timeseries/healthins/sahie/geography.json",
+   "searchable": "GET /data/timeseries/healthins/sahie/geography.json List the geography levels of Small Area Health Insurance Estimates (SAHIE) Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+   "content": "{\"summary\":\"List the geography levels of Small Area Health Insurance Estimates (SAHIE)\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/healthins/sahie/geography.json\"}}",
+   "hitl": false,
+   "label": "lists the geography levels of small area health insurance estimates (SAHIE)"
+  },
+  {
+   "key": "GET /data/timeseries/intltrade/exports/hs",
+   "searchable": "GET /data/timeseries/intltrade/exports/hs Query International Trade: Monthly Exports by HS Code Time series of monthly U.S. exports by Harmonized System (HS) code. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. get for in ucgid time descriptive",
+   "content": "{\"summary\":\"Query International Trade: Monthly Exports by HS Code\",\"description\":\"Time series of monthly U.S. exports by Harmonized System (HS) code. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/intltrade/exports/hs\",\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"time?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries international trade: monthly exports by HS code"
+  },
+  {
+   "key": "GET /data/timeseries/intltrade/exports/hs/variables.json",
+   "searchable": "GET /data/timeseries/intltrade/exports/hs/variables.json List the variables of International Trade: Monthly Exports by HS Code Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+   "content": "{\"summary\":\"List the variables of International Trade: Monthly Exports by HS Code\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/intltrade/exports/hs/variables.json\"}}",
+   "hitl": false,
+   "label": "lists the variables of international trade: monthly exports by HS code"
+  },
+  {
+   "key": "GET /data/timeseries/intltrade/exports/hs/geography.json",
+   "searchable": "GET /data/timeseries/intltrade/exports/hs/geography.json List the geography levels of International Trade: Monthly Exports by HS Code Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+   "content": "{\"summary\":\"List the geography levels of International Trade: Monthly Exports by HS Code\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/intltrade/exports/hs/geography.json\"}}",
+   "hitl": false,
+   "label": "lists the geography levels of international trade: monthly exports by HS code"
+  },
+  {
+   "key": "GET /data/timeseries/intltrade/imports/hs",
+   "searchable": "GET /data/timeseries/intltrade/imports/hs Query International Trade: Monthly Imports by HS Code Time series of monthly U.S. imports by Harmonized System (HS) code. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. get for in ucgid time descriptive",
+   "content": "{\"summary\":\"Query International Trade: Monthly Imports by HS Code\",\"description\":\"Time series of monthly U.S. imports by Harmonized System (HS) code. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/intltrade/imports/hs\",\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"time?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries international trade: monthly imports by HS code"
+  },
+  {
+   "key": "GET /data/timeseries/intltrade/imports/hs/variables.json",
+   "searchable": "GET /data/timeseries/intltrade/imports/hs/variables.json List the variables of International Trade: Monthly Imports by HS Code Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+   "content": "{\"summary\":\"List the variables of International Trade: Monthly Imports by HS Code\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/intltrade/imports/hs/variables.json\"}}",
+   "hitl": false,
+   "label": "lists the variables of international trade: monthly imports by HS code"
+  },
+  {
+   "key": "GET /data/timeseries/intltrade/imports/hs/geography.json",
+   "searchable": "GET /data/timeseries/intltrade/imports/hs/geography.json List the geography levels of International Trade: Monthly Imports by HS Code Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+   "content": "{\"summary\":\"List the geography levels of International Trade: Monthly Imports by HS Code\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/intltrade/imports/hs/geography.json\"}}",
+   "hitl": false,
+   "label": "lists the geography levels of international trade: monthly imports by HS code"
+  },
+  {
+   "key": "GET /data/timeseries/bds",
+   "searchable": "GET /data/timeseries/bds Query Business Dynamics Statistics Time series of Business Dynamics Statistics. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. get for in ucgid time descriptive",
+   "content": "{\"summary\":\"Query Business Dynamics Statistics\",\"description\":\"Time series of Business Dynamics Statistics. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/bds\",\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"time?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries business dynamics statistics"
+  },
+  {
+   "key": "GET /data/timeseries/bds/variables.json",
+   "searchable": "GET /data/timeseries/bds/variables.json List the variables of Business Dynamics Statistics Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+   "content": "{\"summary\":\"List the variables of Business Dynamics Statistics\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/bds/variables.json\"}}",
+   "hitl": false,
+   "label": "lists the variables of business dynamics statistics"
+  },
+  {
+   "key": "GET /data/timeseries/bds/geography.json",
+   "searchable": "GET /data/timeseries/bds/geography.json List the geography levels of Business Dynamics Statistics Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+   "content": "{\"summary\":\"List the geography levels of Business Dynamics Statistics\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/bds/geography.json\"}}",
+   "hitl": false,
+   "label": "lists the geography levels of business dynamics statistics"
+  },
+  {
+   "key": "GET /data/timeseries/qwi/sa",
+   "searchable": "GET /data/timeseries/qwi/sa Query Quarterly Workforce Indicators (Sex by Age) Time series of LEHD Quarterly Workforce Indicators by sex and age. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. get for in ucgid time descriptive",
+   "content": "{\"summary\":\"Query Quarterly Workforce Indicators (Sex by Age)\",\"description\":\"Time series of LEHD Quarterly Workforce Indicators by sex and age. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/qwi/sa\",\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"time?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries quarterly workforce indicators (Sex by age)"
+  },
+  {
+   "key": "GET /data/timeseries/qwi/sa/variables.json",
+   "searchable": "GET /data/timeseries/qwi/sa/variables.json List the variables of Quarterly Workforce Indicators (Sex by Age) Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+   "content": "{\"summary\":\"List the variables of Quarterly Workforce Indicators (Sex by Age)\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/qwi/sa/variables.json\"}}",
+   "hitl": false,
+   "label": "lists the variables of quarterly workforce indicators (Sex by age)"
+  },
+  {
+   "key": "GET /data/timeseries/qwi/sa/geography.json",
+   "searchable": "GET /data/timeseries/qwi/sa/geography.json List the geography levels of Quarterly Workforce Indicators (Sex by Age) Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+   "content": "{\"summary\":\"List the geography levels of Quarterly Workforce Indicators (Sex by Age)\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/qwi/sa/geography.json\"}}",
+   "hitl": false,
+   "label": "lists the geography levels of Quarterly Workforce Indicators (Sex by Age)"
+  },
+  {
+   "key": "GET /data/timeseries/idb/5year",
+   "searchable": "GET /data/timeseries/idb/5year Query International Database (5-Year Age Groups) Time series International Database: population by 5-year age groups and sex and other demographic variables for countries. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. get for in ucgid time descriptive",
+   "content": "{\"summary\":\"Query International Database (5-Year Age Groups)\",\"description\":\"Time series International Database: population by 5-year age groups and sex and other demographic variables for countries. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/idb/5year\",\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"time?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries international database (5-Year age groups)"
+  },
+  {
+   "key": "GET /data/timeseries/idb/5year/variables.json",
+   "searchable": "GET /data/timeseries/idb/5year/variables.json List the variables of International Database (5-Year Age Groups) Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+   "content": "{\"summary\":\"List the variables of International Database (5-Year Age Groups)\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/idb/5year/variables.json\"}}",
+   "hitl": false,
+   "label": "lists the variables of international database (5-Year age groups)"
+  },
+  {
+   "key": "GET /data/timeseries/idb/5year/geography.json",
+   "searchable": "GET /data/timeseries/idb/5year/geography.json List the geography levels of International Database (5-Year Age Groups) Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+   "content": "{\"summary\":\"List the geography levels of International Database (5-Year Age Groups)\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/idb/5year/geography.json\"}}",
+   "hitl": false,
+   "label": "lists the geography levels of International Database (5-Year Age Groups)"
+  },
+  {
+   "key": "GET /data/timeseries/pseo/earnings",
+   "searchable": "GET /data/timeseries/pseo/earnings Query Post-Secondary Employment Outcomes: Earnings Time series of Post-Secondary Employment Outcomes (PSEO) earnings. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. get for in ucgid time descriptive",
+   "content": "{\"summary\":\"Query Post-Secondary Employment Outcomes: Earnings\",\"description\":\"Time series of Post-Secondary Employment Outcomes (PSEO) earnings. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/pseo/earnings\",\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"time?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries post-Secondary employment outcomes: earnings"
+  },
+  {
+   "key": "GET /data/timeseries/pseo/earnings/variables.json",
+   "searchable": "GET /data/timeseries/pseo/earnings/variables.json List the variables of Post-Secondary Employment Outcomes: Earnings Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+   "content": "{\"summary\":\"List the variables of Post-Secondary Employment Outcomes: Earnings\",\"description\":\"Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/pseo/earnings/variables.json\"}}",
+   "hitl": false,
+   "label": "lists the variables of Post-Secondary employment outcomes: earnings"
+  },
+  {
+   "key": "GET /data/timeseries/pseo/earnings/geography.json",
+   "searchable": "GET /data/timeseries/pseo/earnings/geography.json List the geography levels of Post-Secondary Employment Outcomes: Earnings Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+   "content": "{\"summary\":\"List the geography levels of Post-Secondary Employment Outcomes: Earnings\",\"description\":\"Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/pseo/earnings/geography.json\"}}",
+   "hitl": false,
+   "label": "lists the geography levels of Post-Secondary Employment Outcomes: Earnings"
+  },
+  {
+   "key": "GET /data/timeseries/eits/{program}",
+   "searchable": "GET /data/timeseries/eits/{program} Query an Economic Indicators time series Economic Indicators Time Series (EITS); pick the program with the path parameter. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing. program get for in ucgid time descriptive",
+   "content": "{\"summary\":\"Query an Economic Indicators time series\",\"description\":\"Economic Indicators Time Series (EITS); pick the program with the path parameter. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/eits/{program}\",\"path_params\":{\"program\":[\"advm3\",\"bfs\",\"ftd\",\"ftdadv\",\"hv\",\"m3\",\"marts\",\"mhs\",\"mhs2\",\"mrts\",\"mrtsadv\",\"mtis\",\"mwts\",\"mwtsadv\",\"qfr\",\"qpr\",\"qss\",\"qtax\",\"resconst\",\"ressales\",\"vip\"]},\"query\":{\"get\":\"string\",\"for?\":\"string\",\"in?\":\"string\",\"ucgid?\":\"string\",\"time?\":\"string\",\"descriptive?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "queries an Economic Indicators time series"
+  },
+  {
+   "key": "GET /data/timeseries/eits/{program}/variables.json",
+   "searchable": "GET /data/timeseries/eits/{program}/variables.json List the variables of an Economic Indicators time series Returns every variable of the chosen EITS dataset with label, predicate type and whether it is required. No key was needed when checked. program",
+   "content": "{\"summary\":\"List the variables of an Economic Indicators time series\",\"description\":\"Returns every variable of the chosen EITS dataset with label, predicate type and whether it is required. No key was needed when checked.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/eits/{program}/variables.json\",\"path_params\":{\"program\":[\"advm3\",\"bfs\",\"ftd\",\"ftdadv\",\"hv\",\"m3\",\"marts\",\"mhs\",\"mhs2\",\"mrts\",\"mrtsadv\",\"mtis\",\"mwts\",\"mwtsadv\",\"qfr\",\"qpr\",\"qss\",\"qtax\",\"resconst\",\"ressales\",\"vip\"]}}}",
+   "hitl": false,
+   "label": "lists the variables of an Economic Indicators time series"
+  },
+  {
+   "key": "GET /data/timeseries/eits/{program}/geography.json",
+   "searchable": "GET /data/timeseries/eits/{program}/geography.json List the geography levels of an Economic Indicators time series Returns the geographic levels the chosen EITS dataset supports. program",
+   "content": "{\"summary\":\"List the geography levels of an Economic Indicators time series\",\"description\":\"Returns the geographic levels the chosen EITS dataset supports.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/timeseries/eits/{program}/geography.json\",\"path_params\":{\"program\":[\"advm3\",\"bfs\",\"ftd\",\"ftdadv\",\"hv\",\"m3\",\"marts\",\"mhs\",\"mhs2\",\"mrts\",\"mrtsadv\",\"mtis\",\"mwts\",\"mwtsadv\",\"qfr\",\"qpr\",\"qss\",\"qtax\",\"resconst\",\"ressales\",\"vip\"]}}}",
+   "hitl": false,
+   "label": "lists the geography levels of an Economic Indicators time series"
+  }
+ ]
+}

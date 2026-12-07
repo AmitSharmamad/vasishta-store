@@ -1,0 +1,1002 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.twitch.tv/helix",
+  "version": "helix"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.twitch.tv",
+   "id.twitch.tv"
+  ],
+  "allowed_headers": [
+   "Client-Id"
+  ],
+  "type": "oauth",
+  "grant": "authorization_code",
+  "authorize_url": "https://id.twitch.tv/oauth2/authorize",
+  "token_url": "https://id.twitch.tv/oauth2/token",
+  "scopes": [
+   "user:read:email",
+   "user:read:follows",
+   "channel:read:subscriptions",
+   "moderator:read:followers",
+   "clips:edit"
+  ]
+ },
+ "documents": [
+  {
+   "key": "GET /channels/ads",
+   "searchable": "GET /channels/ads Get Ad Schedule Returns ad schedule related information, including snooze, when the last ad was run, when the next ad is scheduled, and if the channel is currently in pre-roll free time. Note After an ad starts, a new ad cannot be run until the cooldown period ends. The cooldown is 8 minutes by default and is never shorter than the ad. Authorization: Requires one of the following: - A user access token that includes the channel:read:ads scope. The User ID associated with the token must match the _broadcaster_id_ in the query parameter. - An app access token. The application, through prior authorization, must have been granted: - The channel:read:ads scope for the user represented by the *broadcaster_id* query parameter. broadcaster_id",
+   "content": "{\"summary\":\"Get Ad Schedule\",\"description\":\"Returns ad schedule related information, including snooze, when the last ad was run, when the next ad is scheduled, and if the channel is currently in pre-roll free time. Note After an ad starts, a new ad cannot be run until the cooldown period ends. The cooldown is 8 minutes by default and is never shorter than the ad. Authorization: Requires one of the following: - A user access token that includes the channel:read:ads scope. The User ID associated with the token must match the _broadcaster_id_ in the query parameter. - An app access token. The application, through prior authorization, must have been granted: - The channel:read:ads scope for the user represented by the *broadcaster_id* query parameter.\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/ads\",\"query\":{\"broadcaster_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets ad Schedule"
+  },
+  {
+   "key": "POST /channels/ads/schedule/snooze",
+   "searchable": "POST /channels/ads/schedule/snooze Snooze Next Ad If available, pushes back the timestamp of the upcoming automatic mid-roll ad by 5 minutes. This endpoint duplicates the snooze functionality in the creator dashboard's Ads Manager. Authorization: Requires one of the following: - A user access token that includes the channel:manage:ads scope. The user ID associated with the token must match the _broadcaster_id_ in the query parameter. - An app access token. The application, through prior authorization, must have been granted: - The channel:manage:ads scope for the user represented by the *broadcaster_id* query parameter. broadcaster_id",
+   "content": "{\"summary\":\"Snooze Next Ad\",\"description\":\"If available, pushes back the timestamp of the upcoming automatic mid-roll ad by 5 minutes. This endpoint duplicates the snooze functionality in the creator dashboard's Ads Manager. Authorization: Requires one of the following: - A user access token that includes the channel:manage:ads scope. The user ID associated with the token must match the _broadcaster_id_ in the query parameter. - An app access token. The application, through prior authorization, must have been granted: - The channel:manage:ads scope for the user represented by the *broadcaster_id* query parameter.\",\"api\":{\"method\":\"POST\",\"path\":\"/channels/ads/schedule/snooze\",\"query\":{\"broadcaster_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "snoozes next Ad"
+  },
+  {
+   "key": "POST /channels/commercial",
+   "searchable": "POST /channels/commercial Start Commercial Starts a commercial on the specified channel. Note Only partners and affiliates may run commercials and they must be streaming live at the time. Note Only the broadcaster may start a commercial; the broadcaster's editors and moderators may not start commercials on behalf of the broadcaster. Authorization: Requires one of the following: - A user access token that includes the channel:edit:commercial scope. - An app access token. The application, through prior authorization, must have been granted: - The channel:edit:commercial scope for the user represented by the *broadcaster_id* body field. broadcaster_id length",
+   "content": "{\"summary\":\"Start Commercial\",\"description\":\"Starts a commercial on the specified channel. Note Only partners and affiliates may run commercials and they must be streaming live at the time. Note Only the broadcaster may start a commercial; the broadcaster's editors and moderators may not start commercials on behalf of the broadcaster. Authorization: Requires one of the following: - A user access token that includes the channel:edit:commercial scope. - An app access token. The application, through prior authorization, must have been granted: - The channel:edit:commercial scope for the user represented by the *broadcaster_id* body field.\",\"api\":{\"method\":\"POST\",\"path\":\"/channels/commercial\",\"body\":{\"broadcaster_id\":\"string\",\"length\":\"integer\"}}}",
+   "hitl": true,
+   "label": "starts commercial"
+  },
+  {
+   "key": "GET /analytics/extensions",
+   "searchable": "GET /analytics/extensions Get Extension Analytics Gets an analytics report for one or more extensions. The response contains the URLs used to download the reports (CSV files). Learn More Authorization: Requires one of the following: - A user access token that includes the analytics:read:extensions scope. Paginated: pass the cursor from the answer's pagination.cursor as after. extension_id type started_at ended_at first after",
+   "content": "{\"summary\":\"Get Extension Analytics\",\"description\":\"Gets an analytics report for one or more extensions. The response contains the URLs used to download the reports (CSV files). Learn More Authorization: Requires one of the following: - A user access token that includes the analytics:read:extensions scope. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/analytics/extensions\",\"query\":{\"extension_id?\":\"string\",\"type?\":[\"overview_v2\"],\"started_at?\":\"string\",\"ended_at?\":\"string\",\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets extension analytics"
+  },
+  {
+   "key": "GET /analytics/games",
+   "searchable": "GET /analytics/games Get Game Analytics Gets an analytics report for one or more games. The response contains the URLs used to download the reports (CSV files). Learn more Authorization: Requires one of the following: - A user access token that includes the analytics:read:games scope. Paginated: pass the cursor from the answer's pagination.cursor as after. game_id type started_at ended_at first after",
+   "content": "{\"summary\":\"Get Game Analytics\",\"description\":\"Gets an analytics report for one or more games. The response contains the URLs used to download the reports (CSV files). Learn more Authorization: Requires one of the following: - A user access token that includes the analytics:read:games scope. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/analytics/games\",\"query\":{\"game_id?\":\"string\",\"type?\":[\"overview_v2\"],\"started_at?\":\"string\",\"ended_at?\":\"string\",\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets game analytics"
+  },
+  {
+   "key": "GET /bits/cheermotes",
+   "searchable": "GET /bits/cheermotes Get Cheermotes Gets a list of Cheermotes that users can use to cheer Bits in any Bits-enabled channel's chat room. Cheermotes are animated emotes that viewers can assign Bits to. Authorization: Requires one of the following: - A user access token. - An app access token. broadcaster_id",
+   "content": "{\"summary\":\"Get Cheermotes\",\"description\":\"Gets a list of Cheermotes that users can use to cheer Bits in any Bits-enabled channel's chat room. Cheermotes are animated emotes that viewers can assign Bits to. Authorization: Requires one of the following: - A user access token. - An app access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/bits/cheermotes\",\"query\":{\"broadcaster_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets cheermotes"
+  },
+  {
+   "key": "GET /bits/custom_power_ups",
+   "searchable": "GET /bits/custom_power_ups Get Custom Power-up Gets a list of Custom Power-ups that the specified broadcaster created. Note A channel may offer a maximum of 50 Custom Power-ups, which includes both enabled and disabled Power-ups. Authorization: Requires one of the following: - A user access token that includes the bits:read scope. broadcaster_id id",
+   "content": "{\"summary\":\"Get Custom Power-up\",\"description\":\"Gets a list of Custom Power-ups that the specified broadcaster created. Note A channel may offer a maximum of 50 Custom Power-ups, which includes both enabled and disabled Power-ups. Authorization: Requires one of the following: - A user access token that includes the bits:read scope.\",\"api\":{\"method\":\"GET\",\"path\":\"/bits/custom_power_ups\",\"query\":{\"broadcaster_id\":\"string\",\"id?\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "gets custom power-up"
+  },
+  {
+   "key": "GET /bits/leaderboard",
+   "searchable": "GET /bits/leaderboard Get Bits Leaderboard Gets the Bits leaderboard for the authenticated broadcaster. Authorization: Requires one of the following: - A user access token that includes the bits:read scope. count period started_at user_id",
+   "content": "{\"summary\":\"Get Bits Leaderboard\",\"description\":\"Gets the Bits leaderboard for the authenticated broadcaster. Authorization: Requires one of the following: - A user access token that includes the bits:read scope.\",\"api\":{\"method\":\"GET\",\"path\":\"/bits/leaderboard\",\"query\":{\"count?\":\"integer\",\"period?\":[\"day\",\"week\",\"month\",\"year\",\"all\"],\"started_at?\":\"string\",\"user_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets bits leaderboard"
+  },
+  {
+   "key": "GET /extensions/transactions",
+   "searchable": "GET /extensions/transactions Get Extension Transactions Gets an extension's list of transactions. A transaction records the exchange of a currency (for example, Bits) for a digital product. Authorization: Requires one of the following: - An app access token. Paginated: pass the cursor from the answer's pagination.cursor as after. extension_id id first after",
+   "content": "{\"summary\":\"Get Extension Transactions\",\"description\":\"Gets an extension's list of transactions. A transaction records the exchange of a currency (for example, Bits) for a digital product. Authorization: Requires one of the following: - An app access token. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/extensions/transactions\",\"query\":{\"extension_id\":\"string\",\"id?\":\"string\",\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets extension transactions"
+  },
+  {
+   "key": "GET /content_classification_labels",
+   "searchable": "GET /content_classification_labels Get Content Classification Labels Gets information about Twitch content classification labels. Authorization: Requires one of the following: - A user access token. - An app access token. locale",
+   "content": "{\"summary\":\"Get Content Classification Labels\",\"description\":\"Gets information about Twitch content classification labels. Authorization: Requires one of the following: - A user access token. - An app access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/content_classification_labels\",\"query\":{\"locale?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets content classification labels"
+  },
+  {
+   "key": "GET /channel_points/custom_rewards",
+   "searchable": "GET /channel_points/custom_rewards Get Custom Reward Gets a list of custom rewards that the specified broadcaster created. Note A channel may offer a maximum of 50 rewards, which includes both enabled and disabled rewards. Authorization: Requires one of the following: - A user access token that includes the channel:read:redemptions or channel:manage:redemptions scope. broadcaster_id id only_manageable_rewards",
+   "content": "{\"summary\":\"Get Custom Reward\",\"description\":\"Gets a list of custom rewards that the specified broadcaster created. Note A channel may offer a maximum of 50 rewards, which includes both enabled and disabled rewards. Authorization: Requires one of the following: - A user access token that includes the channel:read:redemptions or channel:manage:redemptions scope.\",\"api\":{\"method\":\"GET\",\"path\":\"/channel_points/custom_rewards\",\"query\":{\"broadcaster_id\":\"string\",\"id?\":[\"string\"],\"only_manageable_rewards?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets custom reward"
+  },
+  {
+   "key": "POST /channel_points/custom_rewards",
+   "searchable": "POST /channel_points/custom_rewards Create Custom Rewards Creates a Custom Reward in the broadcaster's channel. The maximum number of custom rewards per channel is 50, which includes both enabled and disabled rewards. Authorization: Requires one of the following: - A user access token that includes the channel:manage:redemptions scope. broadcaster_id title cost prompt is_enabled background_color is_user_input_required is_max_per_stream_enabled max_per_stream is_max_per_user_per_stream_enabled max_per_user_per_stream is_global_cooldown_enabled global_cooldown_seconds should_redemptions_skip_request_queue",
+   "content": "{\"summary\":\"Create Custom Rewards\",\"description\":\"Creates a Custom Reward in the broadcaster's channel. The maximum number of custom rewards per channel is 50, which includes both enabled and disabled rewards. Authorization: Requires one of the following: - A user access token that includes the channel:manage:redemptions scope.\",\"api\":{\"method\":\"POST\",\"path\":\"/channel_points/custom_rewards\",\"query\":{\"broadcaster_id\":\"string\"},\"body\":{\"title\":\"string\",\"cost\":\"integer\",\"prompt?\":\"string\",\"is_enabled?\":\"boolean\",\"background_color?\":\"string\",\"is_user_input_required?\":\"boolean\",\"is_max_per_stream_enabled?\":\"boolean\",\"max_per_stream?\":\"integer\",\"is_max_per_user_per_stream_enabled?\":\"boolean\",\"max_per_user_per_stream?\":\"integer\",\"is_global_cooldown_enabled?\":\"boolean\",\"global_cooldown_seconds?\":\"integer\",\"should_redemptions_skip_request_queue?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates custom rewards"
+  },
+  {
+   "key": "DELETE /channel_points/custom_rewards",
+   "searchable": "DELETE /channel_points/custom_rewards Delete Custom Reward Deletes a custom reward that the broadcaster created. The app used to create the reward is the only app that may delete it. Deleting the reward starts an asynchronous update that marks the reward's UNFULFILLED redemptions as FULFILLED. The update doesn't start if a bulk update of the channel's redemptions, or of this reward's redemptions, is already in progress, but the reward is still deleted. Authorization: Requires one of the following: - A user access token that includes the channel:manage:redemptions scope. broadcaster_id id",
+   "content": "{\"summary\":\"Delete Custom Reward\",\"description\":\"Deletes a custom reward that the broadcaster created. The app used to create the reward is the only app that may delete it. Deleting the reward starts an asynchronous update that marks the reward's UNFULFILLED redemptions as FULFILLED. The update doesn't start if a bulk update of the channel's redemptions, or of this reward's redemptions, is already in progress, but the reward is still deleted. Authorization: Requires one of the following: - A user access token that includes the channel:manage:redemptions scope.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/channel_points/custom_rewards\",\"query\":{\"broadcaster_id\":\"string\",\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes custom reward"
+  },
+  {
+   "key": "PATCH /channel_points/custom_rewards",
+   "searchable": "PATCH /channel_points/custom_rewards Update Custom Reward Updates a custom reward. The app used to create the reward is the only app that may update the reward. Note Each limit setting is updated as a pair: *is_max_per_stream_enabled* with *max_per_stream*, *is_max_per_user_per_stream_enabled* with *max_per_user_per_stream*, and *is_global_cooldown_enabled* with *global_cooldown_seconds*. If you specify one field of a pair, also specify the other; the field you omit is set to false or 0. For example, specifying only *max_per_stream* turns off the per-stream limit. Authorization: Requires one of the following: - A user access token that includes the channel:manage:redemptions scope. broadcaster_id id title prompt cost background_color is_enabled is_user_input_required is_max_per_stream_enabled max_per_stream is_max_per_user_per_stream_enabled max_per_user_per_stream is_global_cooldown_enabled global_cooldown_seconds is_paused should_redemptions_skip_request_queue",
+   "content": "{\"summary\":\"Update Custom Reward\",\"description\":\"Updates a custom reward. The app used to create the reward is the only app that may update the reward. Note Each limit setting is updated as a pair: *is_max_per_stream_enabled* with *max_per_stream*, *is_max_per_user_per_stream_enabled* with *max_per_user_per_stream*, and *is_global_cooldown_enabled* with *global_cooldown_seconds*. If you specify one field of a pair, also specify the other; the field you omit is set to false or 0. For example, specifying only *max_per_stream* turns off the per-stream limit. Authorization: Requires one of the following: - A user access token that includes the channel:manage:redemptions scope.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/channel_points/custom_rewards\",\"query\":{\"broadcaster_id\":\"string\",\"id\":\"string\"},\"body\":{\"title?\":\"string\",\"prompt?\":\"string\",\"cost?\":\"integer\",\"background_color?\":\"string\",\"is_enabled?\":\"boolean\",\"is_user_input_required?\":\"boolean\",\"is_max_per_stream_enabled?\":\"boolean\",\"max_per_stream?\":\"integer\",\"is_max_per_user_per_stream_enabled?\":\"boolean\",\"max_per_user_per_stream?\":\"integer\",\"is_global_cooldown_enabled?\":\"boolean\",\"global_cooldown_seconds?\":\"integer\",\"is_paused?\":\"boolean\",\"should_redemptions_skip_request_queue?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates custom reward"
+  },
+  {
+   "key": "GET /channel_points/custom_rewards/redemptions",
+   "searchable": "GET /channel_points/custom_rewards/redemptions Get Custom Reward Redemption Gets a list of redemptions for the specified custom reward. The app used to create the reward is the only app that may get the redemptions. Authorization: Requires one of the following: - A user access token that includes the channel:read:redemptions or channel:manage:redemptions scope. Paginated: pass the cursor from the answer's pagination.cursor as after. broadcaster_id reward_id status id sort after first",
+   "content": "{\"summary\":\"Get Custom Reward Redemption\",\"description\":\"Gets a list of redemptions for the specified custom reward. The app used to create the reward is the only app that may get the redemptions. Authorization: Requires one of the following: - A user access token that includes the channel:read:redemptions or channel:manage:redemptions scope. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/channel_points/custom_rewards/redemptions\",\"query\":{\"broadcaster_id\":\"string\",\"reward_id\":\"string\",\"status?\":[\"CANCELED\",\"FULFILLED\",\"UNFULFILLED\"],\"id?\":[\"string\"],\"sort?\":[\"OLDEST\",\"NEWEST\"],\"after?\":\"string\",\"first?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets custom reward redemption"
+  },
+  {
+   "key": "PATCH /channel_points/custom_rewards/redemptions",
+   "searchable": "PATCH /channel_points/custom_rewards/redemptions Update Redemption Status Updates a redemption's status. You may update a redemption only if its status is UNFULFILLED. The app used to create the reward is the only app that may update the redemption. Authorization: Requires one of the following: - A user access token that includes the channel:manage:redemptions scope. id broadcaster_id reward_id status",
+   "content": "{\"summary\":\"Update Redemption Status\",\"description\":\"Updates a redemption's status. You may update a redemption only if its status is UNFULFILLED. The app used to create the reward is the only app that may update the redemption. Authorization: Requires one of the following: - A user access token that includes the channel:manage:redemptions scope.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/channel_points/custom_rewards/redemptions\",\"query\":{\"id\":[\"string\"],\"broadcaster_id\":\"string\",\"reward_id\":\"string\"},\"body\":{\"status\":[\"CANCELED\",\"FULFILLED\"]}}}",
+   "hitl": true,
+   "label": "updates redemption status"
+  },
+  {
+   "key": "GET /channels",
+   "searchable": "GET /channels Get Channel Information Gets information about one or more channels. Authorization: Requires one of the following: - A user access token. - An app access token. broadcaster_id",
+   "content": "{\"summary\":\"Get Channel Information\",\"description\":\"Gets information about one or more channels. Authorization: Requires one of the following: - A user access token. - An app access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/channels\",\"query\":{\"broadcaster_id\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "gets channel information"
+  },
+  {
+   "key": "PATCH /channels",
+   "searchable": "PATCH /channels Modify Channel Information Updates a channel's properties. Authorization: Requires one of the following: - A user access token that includes the channel:manage:broadcast or user:edit:broadcast scope. broadcaster_id game_id broadcaster_language title delay tags content_classification_labels is_branded_content",
+   "content": "{\"summary\":\"Modify Channel Information\",\"description\":\"Updates a channel's properties. Authorization: Requires one of the following: - A user access token that includes the channel:manage:broadcast or user:edit:broadcast scope.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/channels\",\"query\":{\"broadcaster_id\":\"string\"},\"body\":{\"game_id?\":\"string\",\"broadcaster_language?\":\"string\",\"title?\":\"string\",\"delay?\":\"integer\",\"tags?\":[\"string\"],\"content_classification_labels?\":[{\"id\":[\"DebatedSocialIssuesAndPolitics\",\"DrugsIntoxication\",\"SexualThemes\",\"ViolentGraphic\",\"Gambling\",\"ProfanityVulgarity\"],\"is_enabled\":\"boolean\"}],\"is_branded_content?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "modifies channel information"
+  },
+  {
+   "key": "GET /channels/editors",
+   "searchable": "GET /channels/editors Get Channel Editors Gets the broadcaster's list editors. Authorization: Requires one of the following: - A user access token that includes the channel:read:editors scope. broadcaster_id",
+   "content": "{\"summary\":\"Get Channel Editors\",\"description\":\"Gets the broadcaster's list editors. Authorization: Requires one of the following: - A user access token that includes the channel:read:editors scope.\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/editors\",\"query\":{\"broadcaster_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets channel editors"
+  },
+  {
+   "key": "GET /channels/followed",
+   "searchable": "GET /channels/followed Get Followed Channels Gets a list of broadcasters that the specified user follows. You can also use this endpoint to see whether a user follows a specific broadcaster. Authorization: Requires one of the following: - A user access token that includes the user:read:follows scope. Paginated: pass the cursor from the answer's pagination.cursor as after. user_id broadcaster_id first after",
+   "content": "{\"summary\":\"Get Followed Channels\",\"description\":\"Gets a list of broadcasters that the specified user follows. You can also use this endpoint to see whether a user follows a specific broadcaster. Authorization: Requires one of the following: - A user access token that includes the user:read:follows scope. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/followed\",\"query\":{\"user_id\":\"string\",\"broadcaster_id?\":\"string\",\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets followed channels"
+  },
+  {
+   "key": "GET /channels/followers",
+   "searchable": "GET /channels/followers Get Channel Followers Gets a list of users that follow the specified broadcaster. You can also use this endpoint to see whether a specific user follows the broadcaster. Note This endpoint will return specific follower information only if the moderator:read:followers scope is provided, and its User ID requirements are met. If the scope is not provided, or the user is not the broadcaster or a moderator for the specified channel, only the total follower count will be included in the response. Authorization: Requires one of the following: - A user access token that includes the moderator:read:followers scope. The User ID in the access token must comply with one of the following: - The User ID in the access token must match the *broadcaster_id* in the query parameter. - The User ID in the access token must be a moderator on for the specified broadcaster. Paginated: pass the cursor from the answer's pagination.cursor as after. user_id broadcaster_id first after",
+   "content": "{\"summary\":\"Get Channel Followers\",\"description\":\"Gets a list of users that follow the specified broadcaster. You can also use this endpoint to see whether a specific user follows the broadcaster. Note This endpoint will return specific follower information only if the moderator:read:followers scope is provided, and its User ID requirements are met. If the scope is not provided, or the user is not the broadcaster or a moderator for the specified channel, only the total follower count will be included in the response. Authorization: Requires one of the following: - A user access token that includes the moderator:read:followers scope. The User ID in the access token must comply with one of the following: - The User ID in the access token must match the *broadcaster_id* in the query parameter. - The User ID in the access token must be a moderator on for the specified broadcaster. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/followers\",\"query\":{\"user_id?\":\"string\",\"broadcaster_id\":\"string\",\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets channel followers"
+  },
+  {
+   "key": "GET /charity/campaigns",
+   "searchable": "GET /charity/campaigns Get Charity Campaign Gets information about the charity campaign that a broadcaster is running. For example, the campaign's fundraising goal and the current amount of donations. To receive events when progress is made towards the campaign's goal or the broadcaster changes the fundraising goal, subscribe to the channel.charity_campaign.progress subscription type. Authorization: Requires one of the following: - A user access token that includes the channel:read:charity scope. broadcaster_id",
+   "content": "{\"summary\":\"Get Charity Campaign\",\"description\":\"Gets information about the charity campaign that a broadcaster is running. For example, the campaign's fundraising goal and the current amount of donations. To receive events when progress is made towards the campaign's goal or the broadcaster changes the fundraising goal, subscribe to the channel.charity_campaign.progress subscription type. Authorization: Requires one of the following: - A user access token that includes the channel:read:charity scope.\",\"api\":{\"method\":\"GET\",\"path\":\"/charity/campaigns\",\"query\":{\"broadcaster_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charity campaign"
+  },
+  {
+   "key": "GET /charity/donations",
+   "searchable": "GET /charity/donations Get Charity Campaign Donations Gets the list of donations that users have made to the broadcaster's active charity campaign. To receive events as donations occur, subscribe to the channel.charity_campaign.donate subscription type. Authorization: Requires one of the following: - A user access token that includes the channel:read:charity scope. Paginated: pass the cursor from the answer's pagination.cursor as after. broadcaster_id first after",
+   "content": "{\"summary\":\"Get Charity Campaign Donations\",\"description\":\"Gets the list of donations that users have made to the broadcaster's active charity campaign. To receive events as donations occur, subscribe to the channel.charity_campaign.donate subscription type. Authorization: Requires one of the following: - A user access token that includes the channel:read:charity scope. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/charity/donations\",\"query\":{\"broadcaster_id\":\"string\",\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charity campaign donations"
+  },
+  {
+   "key": "POST /chat/announcements",
+   "searchable": "POST /chat/announcements Send Chat Announcement Sends an announcement to the broadcaster's chat room. Rate Limits: One announcement may be sent every 2 seconds. NOTE: When sending announcements during a Shared Chat session, behaviors differ depending on your authentication token type: - When using an *App Access Token*, announcements will only be sent to the source channel (defined by the _broadcaster_id_ parameter) by default. Announcements can be sent to all channels by using the *for_source_only* parameter and setting it to `false`. - When using a *User Access Token*, announcements will be sent to all channels in the shared chat session, including the source channel. This behavior cannot be changed with this token type. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:announcements scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:announcements, user:bot scopes for the user represented by the *moderator_id* query parameter. - The channel:bot scope for the user represented by the *broadcaster_id* query parameter. broadcaster_id moderator_id message color for_source_only",
+   "content": "{\"summary\":\"Send Chat Announcement\",\"description\":\"Sends an announcement to the broadcaster's chat room. Rate Limits: One announcement may be sent every 2 seconds. NOTE: When sending announcements during a Shared Chat session, behaviors differ depending on your authentication token type: - When using an *App Access Token*, announcements will only be sent to the source channel (defined by the _broadcaster_id_ parameter) by default. Announcements can be sent to all channels by using the *for_source_only* parameter and setting it to `false`. - When using a *User Access Token*, announcements will be sent to all channels in the shared chat session, including the source channel. This behavior cannot be changed with this token type. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:announcements scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:announcements, user:bot scopes for the user represented by the *moderator_id* query parameter. - The channel:bot scope for the user represented by the *broadcaster_id* query parameter.\",\"api\":{\"method\":\"POST\",\"path\":\"/chat/announcements\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\"},\"body\":{\"message\":\"string\",\"color?\":[\"blue\",\"green\",\"orange\",\"purple\",\"primary\"],\"for_source_only?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "sends chat announcement"
+  },
+  {
+   "key": "GET /chat/badges",
+   "searchable": "GET /chat/badges Get Channel Chat Badges Gets the broadcaster's list of custom chat badges. The list is empty if the broadcaster hasn't created custom chat badges. For information about custom badges, see subscriber badges and Bits badges. Authorization: Requires one of the following: - A user access token. - An app access token. broadcaster_id",
+   "content": "{\"summary\":\"Get Channel Chat Badges\",\"description\":\"Gets the broadcaster's list of custom chat badges. The list is empty if the broadcaster hasn't created custom chat badges. For information about custom badges, see subscriber badges and Bits badges. Authorization: Requires one of the following: - A user access token. - An app access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/chat/badges\",\"query\":{\"broadcaster_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets channel chat badges"
+  },
+  {
+   "key": "GET /chat/badges/global",
+   "searchable": "GET /chat/badges/global Get Global Chat Badges Gets Twitch's list of chat badges, which users may use in any channel's chat room. For information about chat badges, see Twitch Chat Badges Guide. Authorization: Requires one of the following: - A user access token. - An app access token.",
+   "content": "{\"summary\":\"Get Global Chat Badges\",\"description\":\"Gets Twitch's list of chat badges, which users may use in any channel's chat room. For information about chat badges, see Twitch Chat Badges Guide. Authorization: Requires one of the following: - A user access token. - An app access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/chat/badges/global\"}}",
+   "hitl": false,
+   "label": "gets global chat badges"
+  },
+  {
+   "key": "GET /chat/chatters",
+   "searchable": "GET /chat/chatters Get Chatters Gets the list of users that are connected to the broadcaster's chat session. To determine whether a user is a moderator or VIP, use the Get Moderators and Get VIPs endpoints. You can check the roles of up to 100 users. Note There is a delay between when users join and leave a chat and when the list is updated accordingly. Authorization: Requires one of the following: - A user access token that includes the moderator:read:chatters scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:read:chatters scope for the user represented by the *moderator_id* query parameter. Paginated: pass the cursor from the answer's pagination.cursor as after. broadcaster_id moderator_id first after",
+   "content": "{\"summary\":\"Get Chatters\",\"description\":\"Gets the list of users that are connected to the broadcaster's chat session. To determine whether a user is a moderator or VIP, use the Get Moderators and Get VIPs endpoints. You can check the roles of up to 100 users. Note There is a delay between when users join and leave a chat and when the list is updated accordingly. Authorization: Requires one of the following: - A user access token that includes the moderator:read:chatters scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:read:chatters scope for the user represented by the *moderator_id* query parameter. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/chat/chatters\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\",\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets chatters"
+  },
+  {
+   "key": "GET /chat/color",
+   "searchable": "GET /chat/color Get User Chat Color Gets the color used for the user's name in chat. Authorization: Requires one of the following: - A user access token. - An app access token. user_id",
+   "content": "{\"summary\":\"Get User Chat Color\",\"description\":\"Gets the color used for the user's name in chat. Authorization: Requires one of the following: - A user access token. - An app access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/chat/color\",\"query\":{\"user_id\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "gets user chat color"
+  },
+  {
+   "key": "PUT /chat/color",
+   "searchable": "PUT /chat/color Update User Chat Color Updates the color used for the user's name in chat. Authorization: Requires one of the following: - A user access token that includes the user:manage:chat_color scope. user_id color",
+   "content": "{\"summary\":\"Update User Chat Color\",\"description\":\"Updates the color used for the user's name in chat. Authorization: Requires one of the following: - A user access token that includes the user:manage:chat_color scope.\",\"api\":{\"method\":\"PUT\",\"path\":\"/chat/color\",\"query\":{\"user_id\":\"string\",\"color\":[\"(any hex code)\",\"blue\",\"blue_violet\",\"cadet_blue\",\"chocolate\",\"coral\",\"dodger_blue\",\"firebrick\",\"golden_rod\",\"green\",\"hot_pink\",\"orange_red\",\"red\",\"sea_green\",\"spring_green\",\"yellow_green\"]}}}",
+   "hitl": true,
+   "label": "updates user chat color"
+  },
+  {
+   "key": "GET /chat/emotes",
+   "searchable": "GET /chat/emotes Get Channel Emotes Gets the broadcaster's list of custom emotes. Broadcasters create these custom emotes for users who subscribe to or follow the channel or cheer Bits in the channel's chat window. Learn More For information about the custom emotes, see subscriber emotes, Bits tier emotes, and follower emotes. NOTE: With the exception of custom follower emotes, users may use custom emotes in any Twitch chat. Authorization: Requires one of the following: - A user access token. - An app access token. broadcaster_id",
+   "content": "{\"summary\":\"Get Channel Emotes\",\"description\":\"Gets the broadcaster's list of custom emotes. Broadcasters create these custom emotes for users who subscribe to or follow the channel or cheer Bits in the channel's chat window. Learn More For information about the custom emotes, see subscriber emotes, Bits tier emotes, and follower emotes. NOTE: With the exception of custom follower emotes, users may use custom emotes in any Twitch chat. Authorization: Requires one of the following: - A user access token. - An app access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/chat/emotes\",\"query\":{\"broadcaster_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets channel emotes"
+  },
+  {
+   "key": "GET /chat/emotes/global",
+   "searchable": "GET /chat/emotes/global Get Global Emotes Gets the list of global emotes. Global emotes are Twitch-created emotes that users can use in any Twitch chat. Learn More Authorization: Requires one of the following: - A user access token. - An app access token.",
+   "content": "{\"summary\":\"Get Global Emotes\",\"description\":\"Gets the list of global emotes. Global emotes are Twitch-created emotes that users can use in any Twitch chat. Learn More Authorization: Requires one of the following: - A user access token. - An app access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/chat/emotes/global\"}}",
+   "hitl": false,
+   "label": "gets global emotes"
+  },
+  {
+   "key": "GET /chat/emotes/set",
+   "searchable": "GET /chat/emotes/set Get Emote Sets Gets emotes for one or more specified emote sets. An emote set groups emotes that have a similar context. For example, Twitch places all the subscriber emotes that a broadcaster uploads for their channel in the same emote set. Learn More Authorization: Requires one of the following: - A user access token. - An app access token. emote_set_id",
+   "content": "{\"summary\":\"Get Emote Sets\",\"description\":\"Gets emotes for one or more specified emote sets. An emote set groups emotes that have a similar context. For example, Twitch places all the subscriber emotes that a broadcaster uploads for their channel in the same emote set. Learn More Authorization: Requires one of the following: - A user access token. - An app access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/chat/emotes/set\",\"query\":{\"emote_set_id\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "gets emote sets"
+  },
+  {
+   "key": "GET /chat/emotes/user",
+   "searchable": "GET /chat/emotes/user Get User Emotes Retrieves emotes available to the user across all channels. Authorization: Requires one of the following: - A user access token that includes the user:read:emotes scope. The User ID associated with the token must match the *user_id* in the query parameter. Paginated: pass the cursor from the answer's pagination.cursor as after. user_id after broadcaster_id",
+   "content": "{\"summary\":\"Get User Emotes\",\"description\":\"Retrieves emotes available to the user across all channels. Authorization: Requires one of the following: - A user access token that includes the user:read:emotes scope. The User ID associated with the token must match the *user_id* in the query parameter. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/chat/emotes/user\",\"query\":{\"user_id\":\"string\",\"after?\":\"string\",\"broadcaster_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets user emotes"
+  },
+  {
+   "key": "POST /chat/messages",
+   "searchable": "POST /chat/messages Send Chat Message Sends a message to the broadcaster's chat room. NOTE: When sending messages to a Shared Chat session, behaviors differ depending on your authentication token type: - When using an *App Access Token*, messages will only be sent to the source channel (defined by the _broadcaster_id_ parameter) by default starting on May 19, 2025. Messages can be sent to all channels by using the *for_source_only* parameter and setting it to `false`. - When using a *User Access Token*, messages will be sent to all channels in the shared chat session, including the source channel. This behavior cannot be changed with this token type. Authorization: Requires one of the following: - A user access token that includes the user:write:chat scope. - An app access token. The application, through prior authorization, must have been granted: - The user:write:chat, user:bot scopes for the user represented by the *sender_id* body field. - The channel:bot scope for the user represented by the *broadcaster_id* body field. Not required if the user in *sender_id* is the broadcaster or already has moderator status. broadcaster_id sender_id message reply_parent_message_id for_source_only pin",
+   "content": "{\"summary\":\"Send Chat Message\",\"description\":\"Sends a message to the broadcaster's chat room. NOTE: When sending messages to a Shared Chat session, behaviors differ depending on your authentication token type: - When using an *App Access Token*, messages will only be sent to the source channel (defined by the _broadcaster_id_ parameter) by default starting on May 19, 2025. Messages can be sent to all channels by using the *for_source_only* parameter and setting it to `false`. - When using a *User Access Token*, messages will be sent to all channels in the shared chat session, including the source channel. This behavior cannot be changed with this token type. Authorization: Requires one of the following: - A user access token that includes the user:write:chat scope. - An app access token. The application, through prior authorization, must have been granted: - The user:write:chat, user:bot scopes for the user represented by the *sender_id* body field. - The channel:bot scope for the user represented by the *broadcaster_id* body field. Not required if the user in *sender_id* is the broadcaster or already has moderator status.\",\"api\":{\"method\":\"POST\",\"path\":\"/chat/messages\",\"body\":{\"broadcaster_id\":\"string\",\"sender_id\":\"string\",\"message\":\"string\",\"reply_parent_message_id?\":\"string\",\"for_source_only?\":\"boolean\",\"pin?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "sends chat message"
+  },
+  {
+   "key": "GET /chat/pins",
+   "searchable": "GET /chat/pins Get Pinned Chat Message Gets the currently pinned message for the specified broadcaster's chat room, including message fragments. Only one mod-pinned message can be active per channel at a time. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:chat_messages or moderator:read:chat_messages scope. - An app access token. The application, through prior authorization, must have been granted: - All of the following, for the user represented by the *moderator_id* query parameter: - moderator:manage:chat_messages or moderator:read:chat_messages - user:bot - The channel:bot scope for the user represented by the *broadcaster_id* query parameter. broadcaster_id moderator_id",
+   "content": "{\"summary\":\"Get Pinned Chat Message\",\"description\":\"Gets the currently pinned message for the specified broadcaster's chat room, including message fragments. Only one mod-pinned message can be active per channel at a time. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:chat_messages or moderator:read:chat_messages scope. - An app access token. The application, through prior authorization, must have been granted: - All of the following, for the user represented by the *moderator_id* query parameter: - moderator:manage:chat_messages or moderator:read:chat_messages - user:bot - The channel:bot scope for the user represented by the *broadcaster_id* query parameter.\",\"api\":{\"method\":\"GET\",\"path\":\"/chat/pins\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets pinned chat message"
+  },
+  {
+   "key": "PUT /chat/pins",
+   "searchable": "PUT /chat/pins Pin Chat Message Pins a chat message to the top of the specified broadcaster's chat room. Only one mod-pinned message can be active per channel at a time. If a mod-pinned message already exists, it is automatically replaced. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:chat_messages scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:chat_messages, user:bot scopes for the user represented by the *moderator_id* query parameter. - The channel:bot scope for the user represented by the *broadcaster_id* query parameter. broadcaster_id moderator_id message_id duration_seconds",
+   "content": "{\"summary\":\"Pin Chat Message\",\"description\":\"Pins a chat message to the top of the specified broadcaster's chat room. Only one mod-pinned message can be active per channel at a time. If a mod-pinned message already exists, it is automatically replaced. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:chat_messages scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:chat_messages, user:bot scopes for the user represented by the *moderator_id* query parameter. - The channel:bot scope for the user represented by the *broadcaster_id* query parameter.\",\"api\":{\"method\":\"PUT\",\"path\":\"/chat/pins\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\",\"message_id\":\"string\",\"duration_seconds?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "pins chat message"
+  },
+  {
+   "key": "DELETE /chat/pins",
+   "searchable": "DELETE /chat/pins Unpin Chat Message Unpins a pinned chat message from the specified broadcaster's chat room. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:chat_messages scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:chat_messages, user:bot scopes for the user represented by the *moderator_id* query parameter. - The channel:bot scope for the user represented by the *broadcaster_id* query parameter. broadcaster_id moderator_id message_id",
+   "content": "{\"summary\":\"Unpin Chat Message\",\"description\":\"Unpins a pinned chat message from the specified broadcaster's chat room. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:chat_messages scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:chat_messages, user:bot scopes for the user represented by the *moderator_id* query parameter. - The channel:bot scope for the user represented by the *broadcaster_id* query parameter.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/chat/pins\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\",\"message_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "unpins chat message"
+  },
+  {
+   "key": "PATCH /chat/pins",
+   "searchable": "PATCH /chat/pins Update Pinned Chat Message Updates the duration of an existing pinned chat message. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:chat_messages scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:chat_messages, user:bot scopes for the user represented by the *moderator_id* query parameter. - The channel:bot scope for the user represented by the *broadcaster_id* query parameter. broadcaster_id moderator_id message_id duration_seconds",
+   "content": "{\"summary\":\"Update Pinned Chat Message\",\"description\":\"Updates the duration of an existing pinned chat message. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:chat_messages scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:chat_messages, user:bot scopes for the user represented by the *moderator_id* query parameter. - The channel:bot scope for the user represented by the *broadcaster_id* query parameter.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/chat/pins\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\",\"message_id\":\"string\",\"duration_seconds?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "updates pinned chat message"
+  },
+  {
+   "key": "GET /chat/settings",
+   "searchable": "GET /chat/settings Get Chat Settings Gets the broadcaster's chat settings. For an overview of chat settings, see Chat Commands for Broadcasters and Moderators and Moderator Preferences. Authorization: Requires one of the following: - A user access token. - An app access token. broadcaster_id moderator_id",
+   "content": "{\"summary\":\"Get Chat Settings\",\"description\":\"Gets the broadcaster's chat settings. For an overview of chat settings, see Chat Commands for Broadcasters and Moderators and Moderator Preferences. Authorization: Requires one of the following: - A user access token. - An app access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/chat/settings\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets chat settings"
+  },
+  {
+   "key": "PATCH /chat/settings",
+   "searchable": "PATCH /chat/settings Update Chat Settings Updates the broadcaster's chat settings. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:chat_settings scope. The User ID associated with the token must match the *moderator_id* in the query parameter. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:chat_settings scope for the user represented by the *moderator_id* query parameter. broadcaster_id moderator_id emote_mode follower_mode follower_mode_duration non_moderator_chat_delay non_moderator_chat_delay_duration slow_mode slow_mode_wait_time subscriber_mode unique_chat_mode",
+   "content": "{\"summary\":\"Update Chat Settings\",\"description\":\"Updates the broadcaster's chat settings. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:chat_settings scope. The User ID associated with the token must match the *moderator_id* in the query parameter. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:chat_settings scope for the user represented by the *moderator_id* query parameter.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/chat/settings\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\"},\"body\":{\"emote_mode?\":\"boolean\",\"follower_mode?\":\"boolean\",\"follower_mode_duration?\":\"integer\",\"non_moderator_chat_delay?\":\"boolean\",\"non_moderator_chat_delay_duration?\":[2,4,6],\"slow_mode?\":\"boolean\",\"slow_mode_wait_time?\":\"integer\",\"subscriber_mode?\":\"boolean\",\"unique_chat_mode?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates chat settings"
+  },
+  {
+   "key": "POST /chat/shoutouts",
+   "searchable": "POST /chat/shoutouts Send a Shoutout Sends a Shoutout to the specified broadcaster. Typically, you send Shoutouts when you or one of your moderators notice another broadcaster in your chat, the other broadcaster is coming up in conversation, or after they raid your broadcast. Twitch's Shoutout feature is a great way for you to show support for other broadcasters and help them grow. Viewers who do not follow the other broadcaster will see a pop-up Follow button in your chat that they can click to follow the other broadcaster. Learn More Rate Limits: The broadcaster may send a Shoutout once every 2 minutes. They may send the same broadcaster a Shoutout once every 60 minutes. To receive notifications when a Shoutout is sent or received, subscribe to the channel.shoutout.create and channel.shoutout.receive subscription types. The channel.shoutout.create event includes cooldown periods that indicate when the broadcaster may send another Shoutout without exceeding the endpoint's rate limit. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:shoutouts scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:shoutouts, user:bot scopes for the user represented by the *moderator_id* query parameter. - The channel:bot scope for the user represented by the *from_broadcaster_id* query parameter. from_broadcaster_id to_broadcaster_id moderator_id",
+   "content": "{\"summary\":\"Send a Shoutout\",\"description\":\"Sends a Shoutout to the specified broadcaster. Typically, you send Shoutouts when you or one of your moderators notice another broadcaster in your chat, the other broadcaster is coming up in conversation, or after they raid your broadcast. Twitch's Shoutout feature is a great way for you to show support for other broadcasters and help them grow. Viewers who do not follow the other broadcaster will see a pop-up Follow button in your chat that they can click to follow the other broadcaster. Learn More Rate Limits: The broadcaster may send a Shoutout once every 2 minutes. They may send the same broadcaster a Shoutout once every 60 minutes. To receive notifications when a Shoutout is sent or received, subscribe to the channel.shoutout.create and channel.shoutout.receive subscription types. The channel.shoutout.create event includes cooldown periods that indicate when the broadcaster may send another Shoutout without exceeding the endpoint's rate limit. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:shoutouts scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:shoutouts, user:bot scopes for the user represented by the *moderator_id* query parameter. - The channel:bot scope for the user represented by the *from_broadcaster_id* query parameter.\",\"api\":{\"method\":\"POST\",\"path\":\"/chat/shoutouts\",\"query\":{\"from_broadcaster_id\":\"string\",\"to_broadcaster_id\":\"string\",\"moderator_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "sends a Shoutout"
+  },
+  {
+   "key": "GET /shared_chat/session",
+   "searchable": "GET /shared_chat/session Get Shared Chat Session Retrieves the active shared chat session for a channel. Authorization: Requires one of the following: - A user access token. broadcaster_id",
+   "content": "{\"summary\":\"Get Shared Chat Session\",\"description\":\"Retrieves the active shared chat session for a channel. Authorization: Requires one of the following: - A user access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/shared_chat/session\",\"query\":{\"broadcaster_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets shared chat session"
+  },
+  {
+   "key": "GET /clips",
+   "searchable": "GET /clips Get Clips Gets one or more video clips that were captured from streams. For information about clips, see How to use clips. You must specify exactly one of the *broadcaster_id*, *game_id* and *id* query parameters; the request fails if you specify none of them or more than one. When using pagination for clips, note that the maximum number of results returned over multiple requests will be approximately 1,000. If additional results are necessary, paginate over different query parameters such as multiple *started_at* and *ended_at* timeframes to refine the search. Authorization: Requires one of the following: - A user access token. - An app access token. Paginated: pass the cursor from the answer's pagination.cursor as after. broadcaster_id game_id id started_at ended_at first after is_featured",
+   "content": "{\"summary\":\"Get Clips\",\"description\":\"Gets one or more video clips that were captured from streams. For information about clips, see How to use clips. You must specify exactly one of the *broadcaster_id*, *game_id* and *id* query parameters; the request fails if you specify none of them or more than one. When using pagination for clips, note that the maximum number of results returned over multiple requests will be approximately 1,000. If additional results are necessary, paginate over different query parameters such as multiple *started_at* and *ended_at* timeframes to refine the search. Authorization: Requires one of the following: - A user access token. - An app access token. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/clips\",\"query\":{\"broadcaster_id?\":\"string\",\"game_id?\":\"string\",\"id?\":[\"string\"],\"started_at?\":\"string\",\"ended_at?\":\"string\",\"first?\":\"integer\",\"after?\":\"string\",\"is_featured?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets clips"
+  },
+  {
+   "key": "POST /clips",
+   "searchable": "POST /clips Create Clip Creates a clip from the broadcaster's stream. This API captures up to 90 seconds of the broadcaster's stream. The 90 seconds spans the point in the stream from when you called the API. For example, if you call the API at the 4:00 minute mark, the API captures from approximately the 2:35 mark to approximately the 4:05 minute mark. Twitch tries its best to capture 90 seconds of the stream, but the actual length may be less. This may occur if you begin capturing the clip near the beginning or end of the stream. By default, Twitch publishes up to the last 30 seconds of the 90 seconds window and provides a default title for the clip. To specify the title and the portion of the 90 seconds window that's used for the clip, use the URL in the response's `edit_url` field. You can specify a clip that's from 5 seconds to 60 seconds in length. The URL is valid for up to 24 hours or until the clip is published, whichever comes first. Creating a clip is an asynchronous process that can take a short amount of time to complete. To determine whether the clip was successfully created, call Get Clips using the clip ID that this request returned. If Get Clips returns the clip, the clip was successfully created. If after 60 seconds Get Clips hasn't returned the clip, assume it failed. Authorization: Requires one of the following: - A user access token that includes the clips:edit scope. broadcaster_id title duration",
+   "content": "{\"summary\":\"Create Clip\",\"description\":\"Creates a clip from the broadcaster's stream. This API captures up to 90 seconds of the broadcaster's stream. The 90 seconds spans the point in the stream from when you called the API. For example, if you call the API at the 4:00 minute mark, the API captures from approximately the 2:35 mark to approximately the 4:05 minute mark. Twitch tries its best to capture 90 seconds of the stream, but the actual length may be less. This may occur if you begin capturing the clip near the beginning or end of the stream. By default, Twitch publishes up to the last 30 seconds of the 90 seconds window and provides a default title for the clip. To specify the title and the portion of the 90 seconds window that's used for the clip, use the URL in the response's `edit_url` field. You can specify a clip that's from 5 seconds to 60 seconds in length. The URL is valid for up to 24 hours or until the clip is published, whichever comes first. Creating a clip is an asynchronous process that can take a short amount of time to complete. To determine whether the clip was successfully created, call Get Clips using the clip ID that this request returned. If Get Clips returns the clip, the clip was successfully created. If after 60 seconds Get Clips hasn't returned the clip, assume it failed. Authorization: Requires one of the following: - A user access token that includes the clips:edit scope.\",\"api\":{\"method\":\"POST\",\"path\":\"/clips\",\"query\":{\"broadcaster_id\":\"string\",\"title?\":\"string\",\"duration?\":\"number\"}}}",
+   "hitl": true,
+   "label": "creates clip"
+  },
+  {
+   "key": "GET /clips/downloads",
+   "searchable": "GET /clips/downloads Get Clips Download Provides URLs to download the video file(s) for the specified clips. For information about clips, see How to use clips. These links are temporary and should have a long-term expectation to expire. Rate Limits: Limited to 100 requests per minute. Authorization: Requires one of the following: - A user access token that includes the editor:manage:clips or channel:manage:clips scope. - An app access token. The application, through prior authorization, must have been granted: - The editor:manage:clips or channel:manage:clips scope for the user represented by the *editor_id* query parameter. editor_id broadcaster_id clip_id",
+   "content": "{\"summary\":\"Get Clips Download\",\"description\":\"Provides URLs to download the video file(s) for the specified clips. For information about clips, see How to use clips. These links are temporary and should have a long-term expectation to expire. Rate Limits: Limited to 100 requests per minute. Authorization: Requires one of the following: - A user access token that includes the editor:manage:clips or channel:manage:clips scope. - An app access token. The application, through prior authorization, must have been granted: - The editor:manage:clips or channel:manage:clips scope for the user represented by the *editor_id* query parameter.\",\"api\":{\"method\":\"GET\",\"path\":\"/clips/downloads\",\"query\":{\"editor_id\":\"string\",\"broadcaster_id\":\"string\",\"clip_id\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "gets clips download"
+  },
+  {
+   "key": "POST /videos/clips",
+   "searchable": "POST /videos/clips Create Clip From VOD Creates a clip from the broadcaster's VOD. Creates a clip from a broadcaster's VOD on behalf of the broadcaster or an editor of the channel. Since a live stream is actively creating a VOD, this endpoint can also be used to create a clip from earlier in the current stream. The duration of a clip can be from 5 seconds to 60 seconds in length, with a default of 30 seconds if not specified. *vod_offset* indicates where the clip will end. In other words, the clip will start at (*vod_offset* - *duration*) and end at *vod_offset*. This means that the value of *vod_offset* must greater than or equal to the value of *duration*. The URL in the response's `edit_url` field allows you to edit the clip's title, feature the clip, create a portrait version of the clip, download the clip media, and share the clip directly to social platforms. Authorization: Requires one of the following: - A user access token that includes the editor:manage:clips or channel:manage:clips scope. - An app access token. The application, through prior authorization, must have been granted: - The editor:manage:clips or channel:manage:clips scope for the user represented by the *editor_id* query parameter. editor_id broadcaster_id vod_id vod_offset duration title",
+   "content": "{\"summary\":\"Create Clip From VOD\",\"description\":\"Creates a clip from the broadcaster's VOD. Creates a clip from a broadcaster's VOD on behalf of the broadcaster or an editor of the channel. Since a live stream is actively creating a VOD, this endpoint can also be used to create a clip from earlier in the current stream. The duration of a clip can be from 5 seconds to 60 seconds in length, with a default of 30 seconds if not specified. *vod_offset* indicates where the clip will end. In other words, the clip will start at (*vod_offset* - *duration*) and end at *vod_offset*. This means that the value of *vod_offset* must greater than or equal to the value of *duration*. The URL in the response's `edit_url` field allows you to edit the clip's title, feature the clip, create a portrait version of the clip, download the clip media, and share the clip directly to social platforms. Authorization: Requires one of the following: - A user access token that includes the editor:manage:clips or channel:manage:clips scope. - An app access token. The application, through prior authorization, must have been granted: - The editor:manage:clips or channel:manage:clips scope for the user represented by the *editor_id* query parameter.\",\"api\":{\"method\":\"POST\",\"path\":\"/videos/clips\",\"query\":{\"editor_id\":\"string\",\"broadcaster_id\":\"string\",\"vod_id\":\"string\",\"vod_offset\":\"integer\",\"duration?\":\"number\",\"title\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates clip from VOD"
+  },
+  {
+   "key": "GET /eventsub/conduits",
+   "searchable": "GET /eventsub/conduits Get Conduits Gets the conduits for a client ID. Authorization: Requires one of the following: - An app access token.",
+   "content": "{\"summary\":\"Get Conduits\",\"description\":\"Gets the conduits for a client ID. Authorization: Requires one of the following: - An app access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/eventsub/conduits\"}}",
+   "hitl": false,
+   "label": "gets conduits"
+  },
+  {
+   "key": "POST /eventsub/conduits",
+   "searchable": "POST /eventsub/conduits Create Conduits Creates a new conduit. Authorization: Requires one of the following: - An app access token. shard_count",
+   "content": "{\"summary\":\"Create Conduits\",\"description\":\"Creates a new conduit. Authorization: Requires one of the following: - An app access token.\",\"api\":{\"method\":\"POST\",\"path\":\"/eventsub/conduits\",\"body\":{\"shard_count\":\"integer\"}}}",
+   "hitl": true,
+   "label": "creates conduits"
+  },
+  {
+   "key": "DELETE /eventsub/conduits",
+   "searchable": "DELETE /eventsub/conduits Delete Conduit Deletes a specified conduit. Note that it may take some time for Eventsub subscriptions on a deleted conduit to show as disabled when calling Get Eventsub Subscriptions. Authorization: Requires one of the following: - An app access token. id",
+   "content": "{\"summary\":\"Delete Conduit\",\"description\":\"Deletes a specified conduit. Note that it may take some time for Eventsub subscriptions on a deleted conduit to show as disabled when calling Get Eventsub Subscriptions. Authorization: Requires one of the following: - An app access token.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/eventsub/conduits\",\"query\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes conduit"
+  },
+  {
+   "key": "PATCH /eventsub/conduits",
+   "searchable": "PATCH /eventsub/conduits Update Conduits Updates a conduit's shard count. To delete shards, update the count to a lower number, and the shards above the count will be deleted. For example, if the existing shard count is 100, by resetting shard count to 50, shards 50-99 are deleted. Authorization: Requires one of the following: - An app access token. id shard_count",
+   "content": "{\"summary\":\"Update Conduits\",\"description\":\"Updates a conduit's shard count. To delete shards, update the count to a lower number, and the shards above the count will be deleted. For example, if the existing shard count is 100, by resetting shard count to 50, shards 50-99 are deleted. Authorization: Requires one of the following: - An app access token.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/eventsub/conduits\",\"body\":{\"id\":\"string\",\"shard_count\":\"integer\"}}}",
+   "hitl": true,
+   "label": "updates conduits"
+  },
+  {
+   "key": "GET /eventsub/conduits/shards",
+   "searchable": "GET /eventsub/conduits/shards Get Conduit Shards Gets a list of shards for a conduit. The list includes only shards that you've assigned a transport to using Update Conduit Shards, so it's empty for a new conduit. Authorization: Requires one of the following: - An app access token. Paginated: pass the cursor from the answer's pagination.cursor as after. conduit_id status after",
+   "content": "{\"summary\":\"Get Conduit Shards\",\"description\":\"Gets a list of shards for a conduit. The list includes only shards that you've assigned a transport to using Update Conduit Shards, so it's empty for a new conduit. Authorization: Requires one of the following: - An app access token. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/eventsub/conduits/shards\",\"query\":{\"conduit_id\":\"string\",\"status?\":[\"enabled\",\"webhook_callback_verification_pending\",\"webhook_callback_verification_failed\",\"notification_failures_exceeded\",\"websocket_disconnected\",\"websocket_failed_ping_pong\",\"websocket_received_inbound_traffic\",\"websocket_connection_unused\",\"websocket_internal_error\",\"websocket_network_timeout\",\"websocket_network_error\",\"websocket_failed_to_reconnect\"],\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets conduit shards"
+  },
+  {
+   "key": "PATCH /eventsub/conduits/shards",
+   "searchable": "PATCH /eventsub/conduits/shards Update Conduit Shards Updates shard(s) for a conduit. You can update up to 100 shards in a single request. Note Shard IDs are indexed starting at 0, so a conduit with a `shard_count` of 5 will have shards with IDs 0 through 4. Authorization: Requires one of the following: - An app access token. conduit_id shards",
+   "content": "{\"summary\":\"Update Conduit Shards\",\"description\":\"Updates shard(s) for a conduit. You can update up to 100 shards in a single request. Note Shard IDs are indexed starting at 0, so a conduit with a `shard_count` of 5 will have shards with IDs 0 through 4. Authorization: Requires one of the following: - An app access token.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/eventsub/conduits/shards\",\"body\":{\"conduit_id\":\"string\",\"shards\":[{\"id\":\"string\",\"transport\":{\"method\":[\"webhook\",\"websocket\"],\"callback?\":\"string\",\"secret?\":\"string\",\"session_id?\":\"string\"}}]}}}",
+   "hitl": true,
+   "label": "updates conduit shards"
+  },
+  {
+   "key": "GET /entitlements/drops",
+   "searchable": "GET /entitlements/drops Get Drops Entitlements Gets an organization's list of entitlements that have been granted to a game, a user, or both. The following table identifies the request parameters that you may specify based on the type of access token used. | Access token type | Parameter | Description | | --- | --- | --- | | App | None | If you don't specify request parameters, the request returns all entitlements that your organization owns. | | App | user_id | The request returns all entitlements for any game that the organization granted to the specified user. | | App | user_id, game_id | The request returns all entitlements that the specified game granted to the specified user. | | App | game_id | The request returns all entitlements that the specified game granted to all entitled users. | | User | None | If you don't specify request parameters, the request returns all entitlements for any game that the organization granted to the user identified in the access token. | | User | user_id | The ID must match the user identified in the access token. The request returns the same entitlements as specifying no parameters. | | User | user_id, game_id | The user ID must match the user identified in the access token. The request returns the same entitlements as specifying only game_id. | | User | game_id | The request returns all entitlements that the specified game granted to the user identified in the access token. | Except when you specify *id*, or both a user and a game (*user_id* and *game_id*, or *game_id* with a user access token), the response includes only entitlements granted in the last 6 months. Note Entitlements returned in the response body data are not guaranteed to be sorted by any field returned by the API. To retrieve CLAIMED or FULFILLED entitlements, use the *fulfillment_status* query parameter to filter results. To retrieve entitlements for a specific game, use the *game_id* query parameter to filter results. Authorization: Requires one of the following: - A user access token. The Client ID associated with the access token must be owned by a user who is a member of the organization that holds ownership of the game. - An app access token. The Client ID associated with the access token must be owned by a user who is a member of the organization that holds ownership of the game. Paginated: pass the cursor from the answer's pagination.cursor as after. id user_id game_id fulfillment_status after first",
+   "content": "{\"summary\":\"Get Drops Entitlements\",\"description\":\"Gets an organization's list of entitlements that have been granted to a game, a user, or both. The following table identifies the request parameters that you may specify based on the type of access token used. | Access token type | Parameter | Description | | --- | --- | --- | | App | None | If you don't specify request parameters, the request returns all entitlements that your organization owns. | | App | user_id | The request returns all entitlements for any game that the organization granted to the specified user. | | App | user_id, game_id | The request returns all entitlements that the specified game granted to the specified user. | | App | game_id | The request returns all entitlements that the specified game granted to all entitled users. | | User | None | If you don't specify request parameters, the request returns all entitlements for any game that the organization granted to the user identified in the access token. | | User | user_id | The ID must match the user identified in the access token. The request returns the same entitlements as specifying no parameters. | | User | user_id, game_id | The user ID must match the user identified in the access token. The request returns the same entitlements as specifying only game_id. | | User | game_id | The request returns all entitlements that the specified game granted to the user identified in the access token. | Except when you specify *id*, or both a user and a game (*user_id* and *game_id*, or *game_id* with a user access token), the response includes only entitlements granted in the last 6 months. Note Entitlements returned in the response body data are not guaranteed to be sorted by any field returned by the API. To retrieve CLAIMED or FULFILLED entitlements, use the *fulfillment_status* query parameter to filter results. To retrieve entitlements for a specific game, use the *game_id* query parameter to filter results. Authorization: Requires one of the following: - A user access token. The Client ID associated with the access token must be owned by a user who is a member of the organization that holds ownership of the game. - An app access token. The Client ID associated with the access token must be owned by a user who is a member of the organization that holds ownership of the game. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/entitlements/drops\",\"query\":{\"id?\":[\"string\"],\"user_id?\":\"string\",\"game_id?\":\"string\",\"fulfillment_status?\":[\"CLAIMED\",\"FULFILLED\"],\"after?\":\"string\",\"first?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets drops entitlements"
+  },
+  {
+   "key": "PATCH /entitlements/drops",
+   "searchable": "PATCH /entitlements/drops Update Drops Entitlements Updates the Drop entitlement's fulfillment status. The following table identifies which entitlements are updated based on the type of access token used. | Access token type | Data that's updated | | --- | --- | | App | Updates all entitlements with benefits owned by the organization in the access token. | | User | Updates all entitlements owned by the user in the access token and where the benefits are owned by the organization in the access token. | Authorization: Requires one of the following: - A user access token. The Client ID associated with the access token must be owned by a user who is a member of the organization that holds ownership of the game. - An app access token. The Client ID associated with the access token must be owned by a user who is a member of the organization that holds ownership of the game. entitlement_ids fulfillment_status",
+   "content": "{\"summary\":\"Update Drops Entitlements\",\"description\":\"Updates the Drop entitlement's fulfillment status. The following table identifies which entitlements are updated based on the type of access token used. | Access token type | Data that's updated | | --- | --- | | App | Updates all entitlements with benefits owned by the organization in the access token. | | User | Updates all entitlements owned by the user in the access token and where the benefits are owned by the organization in the access token. | Authorization: Requires one of the following: - A user access token. The Client ID associated with the access token must be owned by a user who is a member of the organization that holds ownership of the game. - An app access token. The Client ID associated with the access token must be owned by a user who is a member of the organization that holds ownership of the game.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/entitlements/drops\",\"body\":{\"entitlement_ids\":[\"string\"],\"fulfillment_status\":[\"CLAIMED\",\"FULFILLED\"]}}}",
+   "hitl": true,
+   "label": "updates drops entitlements"
+  },
+  {
+   "key": "GET /eventsub/subscriptions",
+   "searchable": "GET /eventsub/subscriptions Get EventSub Subscriptions Gets a list of EventSub subscriptions that the client in the access token created. Authorization: Requires one of the following: - An app access token. Returns the subscriptions that use webhooks or conduits. - A user access token. Returns the subscriptions that use WebSockets and that the user created. The token may include any scopes. Paginated: pass the cursor from the answer's pagination.cursor as after. status type user_id subscription_id conduit_id after",
+   "content": "{\"summary\":\"Get EventSub Subscriptions\",\"description\":\"Gets a list of EventSub subscriptions that the client in the access token created. Authorization: Requires one of the following: - An app access token. Returns the subscriptions that use webhooks or conduits. - A user access token. Returns the subscriptions that use WebSockets and that the user created. The token may include any scopes. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/eventsub/subscriptions\",\"query\":{\"status?\":[\"enabled\",\"webhook_callback_verification_pending\",\"webhook_callback_verification_failed\",\"notification_failures_exceeded\",\"authorization_revoked\",\"moderator_removed\",\"guest_star_moderator_removed\",\"user_removed\",\"chat_user_banned\",\"version_removed\",\"beta_maintenance\",\"websocket_disconnected\",\"websocket_failed_ping_pong\",\"websocket_received_inbound_traffic\",\"websocket_connection_unused\",\"websocket_internal_error\",\"websocket_network_timeout\",\"websocket_network_error\",\"websocket_failed_to_reconnect\",\"conduit_deleted\"],\"type?\":\"string\",\"user_id?\":\"string\",\"subscription_id?\":\"string\",\"conduit_id?\":\"string\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets eventSub Subscriptions"
+  },
+  {
+   "key": "POST /eventsub/subscriptions",
+   "searchable": "POST /eventsub/subscriptions Create EventSub Subscription Creates an EventSub subscription. Authorization: Requires one of the following: - An app access token. Required if you use webhooks or conduits to receive events. If the subscription type requires user authorization, the user must have granted your app (Client ID) permissions to receive those events before you subscribe to them. For example, to subscribe to channel.subscribe events, your app must get a user access token that includes the channel:read:subscriptions scope, which adds the required permission to your App Access Token's Client ID. - A user access token. Required if you use WebSockets to receive events. If the subscription type requires user authorization, the token must include the required scope. However, if the subscription type doesn't include user authorization, the token may include any scopes or no scopes. type version condition transport is_batching_enabled",
+   "content": "{\"summary\":\"Create EventSub Subscription\",\"description\":\"Creates an EventSub subscription. Authorization: Requires one of the following: - An app access token. Required if you use webhooks or conduits to receive events. If the subscription type requires user authorization, the user must have granted your app (Client ID) permissions to receive those events before you subscribe to them. For example, to subscribe to channel.subscribe events, your app must get a user access token that includes the channel:read:subscriptions scope, which adds the required permission to your App Access Token's Client ID. - A user access token. Required if you use WebSockets to receive events. If the subscription type requires user authorization, the token must include the required scope. However, if the subscription type doesn't include user authorization, the token may include any scopes or no scopes.\",\"api\":{\"method\":\"POST\",\"path\":\"/eventsub/subscriptions\",\"body\":{\"type\":\"string\",\"version\":\"string\",\"condition\":{},\"transport\":{\"method\":[\"webhook\",\"websocket\",\"conduit\"],\"callback?\":\"string\",\"secret?\":\"string\",\"session_id?\":\"string\",\"conduit_id?\":\"string\"},\"is_batching_enabled?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates eventSub Subscription"
+  },
+  {
+   "key": "DELETE /eventsub/subscriptions",
+   "searchable": "DELETE /eventsub/subscriptions Delete EventSub Subscription Deletes an EventSub subscription. Authorization: Requires one of the following: - An app access token. Required to delete subscriptions that use webhooks or conduits. - A user access token. Required to delete subscriptions that use WebSockets. The token must be for the user who created the subscription, and may include any scopes. id",
+   "content": "{\"summary\":\"Delete EventSub Subscription\",\"description\":\"Deletes an EventSub subscription. Authorization: Requires one of the following: - An app access token. Required to delete subscriptions that use webhooks or conduits. - A user access token. Required to delete subscriptions that use WebSockets. The token must be for the user who created the subscription, and may include any scopes.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/eventsub/subscriptions\",\"query\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes eventSub Subscription"
+  },
+  {
+   "key": "GET /bits/extensions",
+   "searchable": "GET /bits/extensions Get Extension Bits Products Gets the list of Bits products that belongs to the extension. The Client ID in the App Access Token identifies the extension. Authorization: Requires one of the following: - An app access token. The client ID in the app access token must be the extension's client ID. should_include_all",
+   "content": "{\"summary\":\"Get Extension Bits Products\",\"description\":\"Gets the list of Bits products that belongs to the extension. The Client ID in the App Access Token identifies the extension. Authorization: Requires one of the following: - An app access token. The client ID in the app access token must be the extension's client ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/bits/extensions\",\"query\":{\"should_include_all?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets extension bits products"
+  },
+  {
+   "key": "PUT /bits/extensions",
+   "searchable": "PUT /bits/extensions Update Extension Bits Product Adds or updates a Bits product that the extension created. If the SKU doesn't exist, the product is added. You may update all fields except the *sku* field. Authorization: Requires one of the following: - An app access token. The client ID in the app access token must match the extension's client ID. sku cost display_name in_development expiration is_broadcast",
+   "content": "{\"summary\":\"Update Extension Bits Product\",\"description\":\"Adds or updates a Bits product that the extension created. If the SKU doesn't exist, the product is added. You may update all fields except the *sku* field. Authorization: Requires one of the following: - An app access token. The client ID in the app access token must match the extension's client ID.\",\"api\":{\"method\":\"PUT\",\"path\":\"/bits/extensions\",\"body\":{\"sku\":\"string\",\"cost\":{\"amount\":\"integer\",\"type\":[\"bits\"]},\"display_name\":\"string\",\"in_development?\":\"boolean\",\"expiration?\":\"string\",\"is_broadcast?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates extension bits product"
+  },
+  {
+   "key": "GET /extensions/live",
+   "searchable": "GET /extensions/live Get Extension Live Channels Gets a list of broadcasters that are streaming live and have installed or activated the extension. It may take a few minutes for the list to include or remove broadcasters that have recently gone live or stopped broadcasting. If the extension requires configuration through the configuration service, the list includes only broadcasters whose broadcaster and developer configuration segments have the required versions. Authorization: Requires one of the following: - A user access token. - An app access token. Paginated: pass the cursor from the answer's pagination.cursor as after. extension_id first after",
+   "content": "{\"summary\":\"Get Extension Live Channels\",\"description\":\"Gets a list of broadcasters that are streaming live and have installed or activated the extension. It may take a few minutes for the list to include or remove broadcasters that have recently gone live or stopped broadcasting. If the extension requires configuration through the configuration service, the list includes only broadcasters whose broadcaster and developer configuration segments have the required versions. Authorization: Requires one of the following: - A user access token. - An app access token. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/extensions/live\",\"query\":{\"extension_id\":\"string\",\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets extension live channels"
+  },
+  {
+   "key": "GET /extensions/released",
+   "searchable": "GET /extensions/released Get Released Extensions Returns the extension if its `state` is Released. Authorization: Requires one of the following: - A user access token. - An app access token. extension_id extension_version",
+   "content": "{\"summary\":\"Get Released Extensions\",\"description\":\"Returns the extension if its `state` is Released. Authorization: Requires one of the following: - A user access token. - An app access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/extensions/released\",\"query\":{\"extension_id\":\"string\",\"extension_version?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets released extensions"
+  },
+  {
+   "key": "GET /games",
+   "searchable": "GET /games Get Games Gets information about specified categories or games. You may get up to 100 categories or games by specifying their ID or name. You may specify all IDs, all names, or a combination of IDs and names. If you specify a combination of IDs and names, the total number of IDs and names must not exceed 100. You must specify at least one *id*, *name*, or *igdb_id* query parameter. Authorization: Requires one of the following: - A user access token. - An app access token. id name igdb_id",
+   "content": "{\"summary\":\"Get Games\",\"description\":\"Gets information about specified categories or games. You may get up to 100 categories or games by specifying their ID or name. You may specify all IDs, all names, or a combination of IDs and names. If you specify a combination of IDs and names, the total number of IDs and names must not exceed 100. You must specify at least one *id*, *name*, or *igdb_id* query parameter. Authorization: Requires one of the following: - A user access token. - An app access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/games\",\"query\":{\"id?\":[\"string\"],\"name?\":[\"string\"],\"igdb_id?\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "gets games"
+  },
+  {
+   "key": "GET /games/top",
+   "searchable": "GET /games/top Get Top Games Gets information about the categories and games that have the most viewers on Twitch. Authorization: Requires one of the following: - A user access token. - An app access token. Paginated: pass the cursor from the answer's pagination.cursor as after. first after",
+   "content": "{\"summary\":\"Get Top Games\",\"description\":\"Gets information about the categories and games that have the most viewers on Twitch. Authorization: Requires one of the following: - A user access token. - An app access token. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/games/top\",\"query\":{\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets top Games"
+  },
+  {
+   "key": "GET /goals",
+   "searchable": "GET /goals Get Creator Goals Gets the broadcaster's list of active goals. Use this endpoint to get the current progress of each goal. Instead of polling for the progress of a goal, consider subscribing to receive notifications when a goal makes progress using the channel.goal.progress subscription type. Read More Authorization: Requires one of the following: - A user access token that includes the channel:read:goals scope. broadcaster_id",
+   "content": "{\"summary\":\"Get Creator Goals\",\"description\":\"Gets the broadcaster's list of active goals. Use this endpoint to get the current progress of each goal. Instead of polling for the progress of a goal, consider subscribing to receive notifications when a goal makes progress using the channel.goal.progress subscription type. Read More Authorization: Requires one of the following: - A user access token that includes the channel:read:goals scope.\",\"api\":{\"method\":\"GET\",\"path\":\"/goals\",\"query\":{\"broadcaster_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets creator goals"
+  },
+  {
+   "key": "GET /guest_star/channel_settings",
+   "searchable": "GET /guest_star/channel_settings Get Channel Guest Star Settings Gets the channel settings for configuration of the Guest Star feature for a particular host. Authorization: Requires one of the following: - A user access token that includes the channel:read:guest_star or channel:manage:guest_star scope. For requests by the broadcaster (*moderator_id* matches *broadcaster_id*). - A user access token that includes the moderator:read:guest_star or moderator:manage:guest_star scope. For requests by a moderator (*moderator_id* doesn't match *broadcaster_id*). broadcaster_id moderator_id",
+   "content": "{\"summary\":\"Get Channel Guest Star Settings\",\"description\":\"Gets the channel settings for configuration of the Guest Star feature for a particular host. Authorization: Requires one of the following: - A user access token that includes the channel:read:guest_star or channel:manage:guest_star scope. For requests by the broadcaster (*moderator_id* matches *broadcaster_id*). - A user access token that includes the moderator:read:guest_star or moderator:manage:guest_star scope. For requests by a moderator (*moderator_id* doesn't match *broadcaster_id*).\",\"api\":{\"method\":\"GET\",\"path\":\"/guest_star/channel_settings\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets channel guest star settings"
+  },
+  {
+   "key": "PATCH /guest_star/channel_settings",
+   "searchable": "PATCH /guest_star/channel_settings Update Channel Guest Star Settings Mutates the channel settings for configuration of the Guest Star feature for a particular host. Note Query parameter _broadcaster_id_ must match the `user_id` in the User-Access token Authorization: Requires one of the following: - A user access token that includes the channel:manage:guest_star scope. broadcaster_id is_moderator_send_live_enabled slot_count is_browser_source_audio_enabled group_layout regenerate_browser_sources",
+   "content": "{\"summary\":\"Update Channel Guest Star Settings\",\"description\":\"Mutates the channel settings for configuration of the Guest Star feature for a particular host. Note Query parameter _broadcaster_id_ must match the `user_id` in the User-Access token Authorization: Requires one of the following: - A user access token that includes the channel:manage:guest_star scope.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guest_star/channel_settings\",\"query\":{\"broadcaster_id\":\"string\"},\"body\":{\"is_moderator_send_live_enabled?\":\"boolean\",\"slot_count?\":\"integer\",\"is_browser_source_audio_enabled?\":\"boolean\",\"group_layout?\":[\"TILED\",\"SCREENSHARE\"],\"regenerate_browser_sources?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates channel guest star settings"
+  },
+  {
+   "key": "GET /guest_star/invites",
+   "searchable": "GET /guest_star/invites Get Guest Star Invites Provides the caller with a list of pending invites to a Guest Star session. Note Query parameter _moderator_id_ must match the `user_id` in the User-Access token Authorization: Requires one of the following: - A user access token that includes the channel:read:guest_star or channel:manage:guest_star scope. For requests by the broadcaster (*moderator_id* matches *broadcaster_id*). - A user access token that includes the moderator:read:guest_star or moderator:manage:guest_star scope. For requests by a moderator (*moderator_id* doesn't match *broadcaster_id*). broadcaster_id moderator_id session_id",
+   "content": "{\"summary\":\"Get Guest Star Invites\",\"description\":\"Provides the caller with a list of pending invites to a Guest Star session. Note Query parameter _moderator_id_ must match the `user_id` in the User-Access token Authorization: Requires one of the following: - A user access token that includes the channel:read:guest_star or channel:manage:guest_star scope. For requests by the broadcaster (*moderator_id* matches *broadcaster_id*). - A user access token that includes the moderator:read:guest_star or moderator:manage:guest_star scope. For requests by a moderator (*moderator_id* doesn't match *broadcaster_id*).\",\"api\":{\"method\":\"GET\",\"path\":\"/guest_star/invites\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\",\"session_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets guest star invites"
+  },
+  {
+   "key": "POST /guest_star/invites",
+   "searchable": "POST /guest_star/invites Send Guest Star Invite Sends an invite to a specified guest on behalf of the broadcaster for a Guest Star session in progress. Authorization: Requires one of the following: - A user access token that includes the channel:manage:guest_star scope. For requests by the broadcaster (*moderator_id* matches *broadcaster_id*). - A user access token that includes the moderator:manage:guest_star scope. For requests by a moderator (*moderator_id* doesn't match *broadcaster_id*). broadcaster_id moderator_id session_id guest_id",
+   "content": "{\"summary\":\"Send Guest Star Invite\",\"description\":\"Sends an invite to a specified guest on behalf of the broadcaster for a Guest Star session in progress. Authorization: Requires one of the following: - A user access token that includes the channel:manage:guest_star scope. For requests by the broadcaster (*moderator_id* matches *broadcaster_id*). - A user access token that includes the moderator:manage:guest_star scope. For requests by a moderator (*moderator_id* doesn't match *broadcaster_id*).\",\"api\":{\"method\":\"POST\",\"path\":\"/guest_star/invites\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\",\"session_id\":\"string\",\"guest_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "sends guest star invite"
+  },
+  {
+   "key": "DELETE /guest_star/invites",
+   "searchable": "DELETE /guest_star/invites Delete Guest Star Invite Revokes a previously sent invite for a Guest Star session. Authorization: Requires one of the following: - A user access token that includes the channel:manage:guest_star scope. For requests by the broadcaster (*moderator_id* matches *broadcaster_id*). - A user access token that includes the moderator:manage:guest_star scope. For requests by a moderator (*moderator_id* doesn't match *broadcaster_id*). broadcaster_id moderator_id session_id guest_id",
+   "content": "{\"summary\":\"Delete Guest Star Invite\",\"description\":\"Revokes a previously sent invite for a Guest Star session. Authorization: Requires one of the following: - A user access token that includes the channel:manage:guest_star scope. For requests by the broadcaster (*moderator_id* matches *broadcaster_id*). - A user access token that includes the moderator:manage:guest_star scope. For requests by a moderator (*moderator_id* doesn't match *broadcaster_id*).\",\"api\":{\"method\":\"DELETE\",\"path\":\"/guest_star/invites\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\",\"session_id\":\"string\",\"guest_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes guest star invite"
+  },
+  {
+   "key": "GET /guest_star/session",
+   "searchable": "GET /guest_star/session Get Guest Star Session Gets information about an ongoing Guest Star session for a particular channel. Note Guests must be either invited or assigned a slot within the session Authorization: Requires one of the following: - A user access token that includes the channel:read:guest_star or channel:manage:guest_star scope. For requests by the broadcaster (*moderator_id* matches *broadcaster_id*). - A user access token that includes the moderator:read:guest_star or moderator:manage:guest_star scope. For requests by a moderator (*moderator_id* doesn't match *broadcaster_id*). broadcaster_id moderator_id",
+   "content": "{\"summary\":\"Get Guest Star Session\",\"description\":\"Gets information about an ongoing Guest Star session for a particular channel. Note Guests must be either invited or assigned a slot within the session Authorization: Requires one of the following: - A user access token that includes the channel:read:guest_star or channel:manage:guest_star scope. For requests by the broadcaster (*moderator_id* matches *broadcaster_id*). - A user access token that includes the moderator:read:guest_star or moderator:manage:guest_star scope. For requests by a moderator (*moderator_id* doesn't match *broadcaster_id*).\",\"api\":{\"method\":\"GET\",\"path\":\"/guest_star/session\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets guest star session"
+  },
+  {
+   "key": "POST /guest_star/session",
+   "searchable": "POST /guest_star/session Create Guest Star Session Requires the broadcaster to be present in the call interface. The session ends automatically when no one in it is connected to the call interface, for example, if the broadcaster doesn't join after creating the session. If guests are connected but the broadcaster isn't, the broadcaster is removed from their slot and the session continues until the last participant leaves. Note Query parameter _broadcaster_id_ must match the `user_id` in the User-Access token Authorization: Requires one of the following: - A user access token that includes the channel:manage:guest_star scope. broadcaster_id",
+   "content": "{\"summary\":\"Create Guest Star Session\",\"description\":\"Requires the broadcaster to be present in the call interface. The session ends automatically when no one in it is connected to the call interface, for example, if the broadcaster doesn't join after creating the session. If guests are connected but the broadcaster isn't, the broadcaster is removed from their slot and the session continues until the last participant leaves. Note Query parameter _broadcaster_id_ must match the `user_id` in the User-Access token Authorization: Requires one of the following: - A user access token that includes the channel:manage:guest_star scope.\",\"api\":{\"method\":\"POST\",\"path\":\"/guest_star/session\",\"query\":{\"broadcaster_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates guest star session"
+  },
+  {
+   "key": "DELETE /guest_star/session",
+   "searchable": "DELETE /guest_star/session End Guest Star Session Performs the same action as if the host clicked the \"End Call\" button in the Guest Star UI. Programmatically ends a Guest Star session on behalf of the broadcaster. Note Query parameter _broadcaster_id_ must match the `user_id` in the User-Access token Authorization: Requires one of the following: - A user access token that includes the channel:manage:guest_star scope. broadcaster_id session_id",
+   "content": "{\"summary\":\"End Guest Star Session\",\"description\":\"Performs the same action as if the host clicked the \\\"End Call\\\" button in the Guest Star UI. Programmatically ends a Guest Star session on behalf of the broadcaster. Note Query parameter _broadcaster_id_ must match the `user_id` in the User-Access token Authorization: Requires one of the following: - A user access token that includes the channel:manage:guest_star scope.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/guest_star/session\",\"query\":{\"broadcaster_id\":\"string\",\"session_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "ends guest star session"
+  },
+  {
+   "key": "POST /guest_star/slot",
+   "searchable": "POST /guest_star/slot Assign Guest Star Slot Allows a previously invited user to be assigned a slot within the active Guest Star session, once that guest has indicated they are ready to join. Authorization: Requires one of the following: - A user access token that includes the channel:manage:guest_star scope. For requests by the broadcaster (*moderator_id* matches *broadcaster_id*). - A user access token that includes the moderator:manage:guest_star scope. For requests by a moderator (*moderator_id* doesn't match *broadcaster_id*). broadcaster_id moderator_id session_id guest_id slot_id",
+   "content": "{\"summary\":\"Assign Guest Star Slot\",\"description\":\"Allows a previously invited user to be assigned a slot within the active Guest Star session, once that guest has indicated they are ready to join. Authorization: Requires one of the following: - A user access token that includes the channel:manage:guest_star scope. For requests by the broadcaster (*moderator_id* matches *broadcaster_id*). - A user access token that includes the moderator:manage:guest_star scope. For requests by a moderator (*moderator_id* doesn't match *broadcaster_id*).\",\"api\":{\"method\":\"POST\",\"path\":\"/guest_star/slot\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\",\"session_id\":\"string\",\"guest_id\":\"string\",\"slot_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "assigns guest star slot"
+  },
+  {
+   "key": "DELETE /guest_star/slot",
+   "searchable": "DELETE /guest_star/slot Delete Guest Star Slot Allows a caller to remove a slot assignment from a user participating in an active Guest Star session. This revokes their access to the session immediately and disables their access to publish or subscribe to media within the session. Authorization: Requires one of the following: - A user access token that includes the channel:manage:guest_star scope. For requests by the broadcaster (*moderator_id* matches *broadcaster_id*). - A user access token that includes the moderator:manage:guest_star scope. For requests by a moderator (*moderator_id* doesn't match *broadcaster_id*). broadcaster_id moderator_id session_id guest_id slot_id should_reinvite_guest",
+   "content": "{\"summary\":\"Delete Guest Star Slot\",\"description\":\"Allows a caller to remove a slot assignment from a user participating in an active Guest Star session. This revokes their access to the session immediately and disables their access to publish or subscribe to media within the session. Authorization: Requires one of the following: - A user access token that includes the channel:manage:guest_star scope. For requests by the broadcaster (*moderator_id* matches *broadcaster_id*). - A user access token that includes the moderator:manage:guest_star scope. For requests by a moderator (*moderator_id* doesn't match *broadcaster_id*).\",\"api\":{\"method\":\"DELETE\",\"path\":\"/guest_star/slot\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\",\"session_id\":\"string\",\"guest_id\":\"string\",\"slot_id\":\"string\",\"should_reinvite_guest?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "deletes guest star slot"
+  },
+  {
+   "key": "PATCH /guest_star/slot",
+   "searchable": "PATCH /guest_star/slot Update Guest Star Slot Allows a user to update the assigned slot for a particular user within the active Guest Star session. Authorization: Requires one of the following: - A user access token that includes the channel:manage:guest_star scope. For requests by the broadcaster (*moderator_id* matches *broadcaster_id*). - A user access token that includes the moderator:manage:guest_star scope. For requests by a moderator (*moderator_id* doesn't match *broadcaster_id*). broadcaster_id moderator_id session_id source_slot_id destination_slot_id",
+   "content": "{\"summary\":\"Update Guest Star Slot\",\"description\":\"Allows a user to update the assigned slot for a particular user within the active Guest Star session. Authorization: Requires one of the following: - A user access token that includes the channel:manage:guest_star scope. For requests by the broadcaster (*moderator_id* matches *broadcaster_id*). - A user access token that includes the moderator:manage:guest_star scope. For requests by a moderator (*moderator_id* doesn't match *broadcaster_id*).\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guest_star/slot\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\",\"session_id\":\"string\",\"source_slot_id\":\"string\",\"destination_slot_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates guest star slot"
+  },
+  {
+   "key": "PATCH /guest_star/slot_settings",
+   "searchable": "PATCH /guest_star/slot_settings Update Guest Star Slot Settings Allows a user to update slot settings for a particular guest within a Guest Star session, such as allowing the user to share audio or video within the call as a host. These settings will be broadcasted to all subscribers which control their view of the guest in that slot. One or more of the optional parameters to this API can be specified at any time. Authorization: Requires one of the following: - A user access token that includes the channel:manage:guest_star scope. For requests by the broadcaster (*moderator_id* matches *broadcaster_id*). - A user access token that includes the moderator:manage:guest_star scope. For requests by a moderator (*moderator_id* doesn't match *broadcaster_id*). broadcaster_id moderator_id session_id slot_id is_audio_enabled is_video_enabled is_live",
+   "content": "{\"summary\":\"Update Guest Star Slot Settings\",\"description\":\"Allows a user to update slot settings for a particular guest within a Guest Star session, such as allowing the user to share audio or video within the call as a host. These settings will be broadcasted to all subscribers which control their view of the guest in that slot. One or more of the optional parameters to this API can be specified at any time. Authorization: Requires one of the following: - A user access token that includes the channel:manage:guest_star scope. For requests by the broadcaster (*moderator_id* matches *broadcaster_id*). - A user access token that includes the moderator:manage:guest_star scope. For requests by a moderator (*moderator_id* doesn't match *broadcaster_id*).\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guest_star/slot_settings\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\",\"session_id\":\"string\",\"slot_id\":\"string\",\"is_audio_enabled?\":\"boolean\",\"is_video_enabled?\":\"boolean\",\"is_live?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates guest star slot settings"
+  },
+  {
+   "key": "GET /hypetrain/status",
+   "searchable": "GET /hypetrain/status Get Hype Train Status Get the status of a Hype Train for the specified broadcaster. Authorization: Requires one of the following: - A user access token that includes the channel:read:hype_train scope. The User ID associated with the token must match the _broadcaster_id_ in the query parameter. broadcaster_id",
+   "content": "{\"summary\":\"Get Hype Train Status\",\"description\":\"Get the status of a Hype Train for the specified broadcaster. Authorization: Requires one of the following: - A user access token that includes the channel:read:hype_train scope. The User ID associated with the token must match the _broadcaster_id_ in the query parameter.\",\"api\":{\"method\":\"GET\",\"path\":\"/hypetrain/status\",\"query\":{\"broadcaster_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets hype train status"
+  },
+  {
+   "key": "GET /channels/vips",
+   "searchable": "GET /channels/vips Get VIPs Gets a list of the broadcaster's VIPs. Authorization: Requires one of the following: - A user access token that includes the channel:read:vips or channel:manage:vips scope. Paginated: pass the cursor from the answer's pagination.cursor as after. user_id broadcaster_id first after",
+   "content": "{\"summary\":\"Get VIPs\",\"description\":\"Gets a list of the broadcaster's VIPs. Authorization: Requires one of the following: - A user access token that includes the channel:read:vips or channel:manage:vips scope. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/vips\",\"query\":{\"user_id?\":[\"string\"],\"broadcaster_id\":\"string\",\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets VIPs"
+  },
+  {
+   "key": "POST /channels/vips",
+   "searchable": "POST /channels/vips Add Channel VIP Adds the specified user as a VIP in the broadcaster's channel. Rate Limits: The broadcaster may add a maximum of 10 VIPs within a 10-second window. Authorization: Requires one of the following: - A user access token that includes the channel:manage:vips scope. user_id broadcaster_id",
+   "content": "{\"summary\":\"Add Channel VIP\",\"description\":\"Adds the specified user as a VIP in the broadcaster's channel. Rate Limits: The broadcaster may add a maximum of 10 VIPs within a 10-second window. Authorization: Requires one of the following: - A user access token that includes the channel:manage:vips scope.\",\"api\":{\"method\":\"POST\",\"path\":\"/channels/vips\",\"query\":{\"user_id\":\"string\",\"broadcaster_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds channel VIP"
+  },
+  {
+   "key": "DELETE /channels/vips",
+   "searchable": "DELETE /channels/vips Remove Channel VIP Removes the specified user as a VIP in the broadcaster's channel. If the broadcaster is removing the user's VIP status, the ID in the *broadcaster_id* query parameter must match the user ID in the access token; otherwise, if the user is removing their VIP status themselves, the ID in the *user_id* query parameter must match the user ID in the access token. Rate Limits: The broadcaster may remove a maximum of 10 VIPs within a 10-second window. Authorization: Requires one of the following: - A user access token that includes the channel:manage:vips scope. user_id broadcaster_id",
+   "content": "{\"summary\":\"Remove Channel VIP\",\"description\":\"Removes the specified user as a VIP in the broadcaster's channel. If the broadcaster is removing the user's VIP status, the ID in the *broadcaster_id* query parameter must match the user ID in the access token; otherwise, if the user is removing their VIP status themselves, the ID in the *user_id* query parameter must match the user ID in the access token. Rate Limits: The broadcaster may remove a maximum of 10 VIPs within a 10-second window. Authorization: Requires one of the following: - A user access token that includes the channel:manage:vips scope.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/channels/vips\",\"query\":{\"user_id\":\"string\",\"broadcaster_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes channel VIP"
+  },
+  {
+   "key": "POST /moderation/automod/message",
+   "searchable": "POST /moderation/automod/message Manage Held AutoMod Messages Allow or deny the message that AutoMod flagged for review. For information about AutoMod, see How to Use AutoMod. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:automod scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:automod scope for the user represented by the *user_id* body field. user_id msg_id action",
+   "content": "{\"summary\":\"Manage Held AutoMod Messages\",\"description\":\"Allow or deny the message that AutoMod flagged for review. For information about AutoMod, see How to Use AutoMod. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:automod scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:automod scope for the user represented by the *user_id* body field.\",\"api\":{\"method\":\"POST\",\"path\":\"/moderation/automod/message\",\"body\":{\"user_id\":\"string\",\"msg_id\":\"string\",\"action\":[\"ALLOW\",\"DENY\"]}}}",
+   "hitl": true,
+   "label": "manages held AutoMod messages"
+  },
+  {
+   "key": "GET /moderation/automod/settings",
+   "searchable": "GET /moderation/automod/settings Get AutoMod Settings Gets the broadcaster's AutoMod settings. These settings are used to automatically block inappropriate or harassing messages from appearing in the broadcaster's chat room. Authorization: Requires one of the following: - A user access token that includes the moderator:read:automod_settings or moderator:manage:automod_settings scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:read:automod_settings or moderator:manage:automod_settings scope for the user represented by the *moderator_id* query parameter. broadcaster_id moderator_id",
+   "content": "{\"summary\":\"Get AutoMod Settings\",\"description\":\"Gets the broadcaster's AutoMod settings. These settings are used to automatically block inappropriate or harassing messages from appearing in the broadcaster's chat room. Authorization: Requires one of the following: - A user access token that includes the moderator:read:automod_settings or moderator:manage:automod_settings scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:read:automod_settings or moderator:manage:automod_settings scope for the user represented by the *moderator_id* query parameter.\",\"api\":{\"method\":\"GET\",\"path\":\"/moderation/automod/settings\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets autoMod Settings"
+  },
+  {
+   "key": "PUT /moderation/automod/settings",
+   "searchable": "PUT /moderation/automod/settings Update AutoMod Settings Updates the broadcaster's AutoMod settings. The settings are used to automatically block inappropriate or harassing messages from appearing in the broadcaster's chat room. Each setting, including *overall_level*, accepts a level from 0 through 4. If you set individual settings, any individual setting that you don't include is set to 0. To change only some settings, get the current settings with Get AutoMod Settings and include all of them in the request. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:automod_settings scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:automod_settings scope for the user represented by the *moderator_id* query parameter. broadcaster_id moderator_id aggression bullying disability misogyny overall_level race_ethnicity_or_religion sex_based_terms sexuality_sex_or_gender swearing",
+   "content": "{\"summary\":\"Update AutoMod Settings\",\"description\":\"Updates the broadcaster's AutoMod settings. The settings are used to automatically block inappropriate or harassing messages from appearing in the broadcaster's chat room. Each setting, including *overall_level*, accepts a level from 0 through 4. If you set individual settings, any individual setting that you don't include is set to 0. To change only some settings, get the current settings with Get AutoMod Settings and include all of them in the request. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:automod_settings scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:automod_settings scope for the user represented by the *moderator_id* query parameter.\",\"api\":{\"method\":\"PUT\",\"path\":\"/moderation/automod/settings\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\"},\"body\":{\"aggression?\":\"integer\",\"bullying?\":\"integer\",\"disability?\":\"integer\",\"misogyny?\":\"integer\",\"overall_level?\":\"integer\",\"race_ethnicity_or_religion?\":\"integer\",\"sex_based_terms?\":\"integer\",\"sexuality_sex_or_gender?\":\"integer\",\"swearing?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "updates autoMod Settings"
+  },
+  {
+   "key": "GET /moderation/banned",
+   "searchable": "GET /moderation/banned Get Banned Users Gets all users that the broadcaster banned or put in a timeout. Authorization: Requires one of the following: - A user access token that includes the moderation:read or moderator:manage:banned_users scope. - An app access token. The application, through prior authorization, must have been granted: - The moderation:read or moderator:manage:banned_users scope for the user represented by the *broadcaster_id* query parameter. Paginated: pass the cursor from the answer's pagination.cursor as after. broadcaster_id user_id first after",
+   "content": "{\"summary\":\"Get Banned Users\",\"description\":\"Gets all users that the broadcaster banned or put in a timeout. Authorization: Requires one of the following: - A user access token that includes the moderation:read or moderator:manage:banned_users scope. - An app access token. The application, through prior authorization, must have been granted: - The moderation:read or moderator:manage:banned_users scope for the user represented by the *broadcaster_id* query parameter. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/moderation/banned\",\"query\":{\"broadcaster_id\":\"string\",\"user_id?\":[\"string\"],\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets banned users"
+  },
+  {
+   "key": "POST /moderation/bans",
+   "searchable": "POST /moderation/bans Ban User Bans a user from participating in the specified broadcaster's chat room or puts them in a timeout. For information about banning or putting users in a timeout, see Ban a User and Timeout a User If the user is currently in a timeout, you can call this endpoint to change the duration of the timeout or ban them altogether. If the user is currently banned, you cannot call this method to put them in a timeout instead. To remove a ban or end a timeout, see Unban user. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:banned_users scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:banned_users, user:bot scopes for the user represented by the *moderator_id* query parameter. broadcaster_id moderator_id data",
+   "content": "{\"summary\":\"Ban User\",\"description\":\"Bans a user from participating in the specified broadcaster's chat room or puts them in a timeout. For information about banning or putting users in a timeout, see Ban a User and Timeout a User If the user is currently in a timeout, you can call this endpoint to change the duration of the timeout or ban them altogether. If the user is currently banned, you cannot call this method to put them in a timeout instead. To remove a ban or end a timeout, see Unban user. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:banned_users scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:banned_users, user:bot scopes for the user represented by the *moderator_id* query parameter.\",\"api\":{\"method\":\"POST\",\"path\":\"/moderation/bans\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\"},\"body\":{\"data\":{\"user_id\":\"string\",\"duration?\":\"integer\",\"reason?\":\"string\"}}}}",
+   "hitl": true,
+   "label": "bans user"
+  },
+  {
+   "key": "DELETE /moderation/bans",
+   "searchable": "DELETE /moderation/bans Unban User Removes the ban or timeout that was placed on the specified user. To ban a user, see Ban user. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:banned_users scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:banned_users, user:bot scopes for the user represented by the *moderator_id* query parameter. broadcaster_id moderator_id user_id",
+   "content": "{\"summary\":\"Unban User\",\"description\":\"Removes the ban or timeout that was placed on the specified user. To ban a user, see Ban user. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:banned_users scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:banned_users, user:bot scopes for the user represented by the *moderator_id* query parameter.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/moderation/bans\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\",\"user_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "unbans user"
+  },
+  {
+   "key": "GET /moderation/blocked_terms",
+   "searchable": "GET /moderation/blocked_terms Get Blocked Terms Gets the broadcaster's list of blocked words or phrases. These are the terms that the broadcaster or moderator added manually or that were denied by AutoMod. The list includes the broadcaster's private terms only if the ID in *moderator_id* is the broadcaster's ID. The response doesn't indicate which terms are private. Authorization: Requires one of the following: - A user access token that includes the moderator:read:blocked_terms or moderator:manage:blocked_terms scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:read:blocked_terms or moderator:manage:blocked_terms scope for the user represented by the *moderator_id* query parameter. Paginated: pass the cursor from the answer's pagination.cursor as after. broadcaster_id moderator_id first after",
+   "content": "{\"summary\":\"Get Blocked Terms\",\"description\":\"Gets the broadcaster's list of blocked words or phrases. These are the terms that the broadcaster or moderator added manually or that were denied by AutoMod. The list includes the broadcaster's private terms only if the ID in *moderator_id* is the broadcaster's ID. The response doesn't indicate which terms are private. Authorization: Requires one of the following: - A user access token that includes the moderator:read:blocked_terms or moderator:manage:blocked_terms scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:read:blocked_terms or moderator:manage:blocked_terms scope for the user represented by the *moderator_id* query parameter. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/moderation/blocked_terms\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\",\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets blocked terms"
+  },
+  {
+   "key": "POST /moderation/blocked_terms",
+   "searchable": "POST /moderation/blocked_terms Add Blocked Term Adds a word or phrase to the broadcaster's list of blocked terms. These are the terms that the broadcaster doesn't want used in their chat room. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:blocked_terms scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:blocked_terms scope for the user represented by the *moderator_id* query parameter. broadcaster_id moderator_id text",
+   "content": "{\"summary\":\"Add Blocked Term\",\"description\":\"Adds a word or phrase to the broadcaster's list of blocked terms. These are the terms that the broadcaster doesn't want used in their chat room. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:blocked_terms scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:blocked_terms scope for the user represented by the *moderator_id* query parameter.\",\"api\":{\"method\":\"POST\",\"path\":\"/moderation/blocked_terms\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\"},\"body\":{\"text\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds blocked term"
+  },
+  {
+   "key": "DELETE /moderation/blocked_terms",
+   "searchable": "DELETE /moderation/blocked_terms Remove Blocked Term Removes the word or phrase from the broadcaster's list of blocked terms. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:blocked_terms scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:blocked_terms scope for the user represented by the *moderator_id* query parameter. broadcaster_id moderator_id id",
+   "content": "{\"summary\":\"Remove Blocked Term\",\"description\":\"Removes the word or phrase from the broadcaster's list of blocked terms. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:blocked_terms scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:blocked_terms scope for the user represented by the *moderator_id* query parameter.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/moderation/blocked_terms\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\",\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes blocked term"
+  },
+  {
+   "key": "GET /moderation/channels",
+   "searchable": "GET /moderation/channels Get Moderated Channels Gets a list of channels that the specified user has moderator privileges in. Authorization: Requires one of the following: - A user access token that includes the user:read:moderated_channels scope. That includes the user:read:moderated_channels. The user ID associated with the token must match the _user_id_ in the query parameter. - An app access token. The application, through prior authorization, must have been granted: - The user:read:moderated_channels scope for the user represented by the *user_id* query parameter. Paginated: pass the cursor from the answer's pagination.cursor as after. user_id after first",
+   "content": "{\"summary\":\"Get Moderated Channels\",\"description\":\"Gets a list of channels that the specified user has moderator privileges in. Authorization: Requires one of the following: - A user access token that includes the user:read:moderated_channels scope. That includes the user:read:moderated_channels. The user ID associated with the token must match the _user_id_ in the query parameter. - An app access token. The application, through prior authorization, must have been granted: - The user:read:moderated_channels scope for the user represented by the *user_id* query parameter. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/moderation/channels\",\"query\":{\"user_id\":\"string\",\"after?\":\"string\",\"first?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets moderated channels"
+  },
+  {
+   "key": "DELETE /moderation/chat",
+   "searchable": "DELETE /moderation/chat Delete Chat Messages Removes a single chat message or all chat messages from the broadcaster's chat room. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:chat_messages scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:chat_messages scope for the user represented by the *moderator_id* query parameter. broadcaster_id moderator_id message_id",
+   "content": "{\"summary\":\"Delete Chat Messages\",\"description\":\"Removes a single chat message or all chat messages from the broadcaster's chat room. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:chat_messages scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:chat_messages scope for the user represented by the *moderator_id* query parameter.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/moderation/chat\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\",\"message_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes chat messages"
+  },
+  {
+   "key": "POST /moderation/enforcements/status",
+   "searchable": "POST /moderation/enforcements/status Check AutoMod Status Checks whether AutoMod would flag the specified message for review. AutoMod is a moderation tool that holds inappropriate or harassing chat messages for moderators to review. Moderators approve or deny the messages that AutoMod flags; only approved messages are released to chat. AutoMod detects misspellings and evasive language automatically. For information about AutoMod, see How to Use AutoMod. Rate Limits: Rates are limited per channel based on the account type rather than per access token. Each message in the request counts toward the limits, and the request fails if checking any one of the messages would exceed a limit. | Account type | Limit per minute | Limit per hour | | - | - | - | | Normal | 5 | 50 | | Affiliate | 10 | 100 | | Partner | 30 | 300 | The above limits are in addition to the standard Twitch API rate limits. The rate limit headers in the response represent the Twitch rate limits and not the above limits. Authorization: Requires one of the following: - A user access token that includes the moderation:read scope. - An app access token. The application, through prior authorization, must have been granted: - The moderation:read scope for the user represented by the *broadcaster_id* query parameter. broadcaster_id data",
+   "content": "{\"summary\":\"Check AutoMod Status\",\"description\":\"Checks whether AutoMod would flag the specified message for review. AutoMod is a moderation tool that holds inappropriate or harassing chat messages for moderators to review. Moderators approve or deny the messages that AutoMod flags; only approved messages are released to chat. AutoMod detects misspellings and evasive language automatically. For information about AutoMod, see How to Use AutoMod. Rate Limits: Rates are limited per channel based on the account type rather than per access token. Each message in the request counts toward the limits, and the request fails if checking any one of the messages would exceed a limit. | Account type | Limit per minute | Limit per hour | | - | - | - | | Normal | 5 | 50 | | Affiliate | 10 | 100 | | Partner | 30 | 300 | The above limits are in addition to the standard Twitch API rate limits. The rate limit headers in the response represent the Twitch rate limits and not the above limits. Authorization: Requires one of the following: - A user access token that includes the moderation:read scope. - An app access token. The application, through prior authorization, must have been granted: - The moderation:read scope for the user represented by the *broadcaster_id* query parameter.\",\"api\":{\"method\":\"POST\",\"path\":\"/moderation/enforcements/status\",\"query\":{\"broadcaster_id\":\"string\"},\"body\":{\"data\":[{\"msg_id\":\"string\",\"msg_text\":\"string\"}]}}}",
+   "hitl": false,
+   "label": "checks autoMod Status"
+  },
+  {
+   "key": "GET /moderation/moderators",
+   "searchable": "GET /moderation/moderators Get Moderators Gets all users allowed to moderate the broadcaster's chat room. Authorization: Requires one of the following: - A user access token that includes the moderation:read or channel:manage:moderators scope. Paginated: pass the cursor from the answer's pagination.cursor as after. broadcaster_id user_id first after",
+   "content": "{\"summary\":\"Get Moderators\",\"description\":\"Gets all users allowed to moderate the broadcaster's chat room. Authorization: Requires one of the following: - A user access token that includes the moderation:read or channel:manage:moderators scope. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/moderation/moderators\",\"query\":{\"broadcaster_id\":\"string\",\"user_id?\":[\"string\"],\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets moderators"
+  },
+  {
+   "key": "POST /moderation/moderators",
+   "searchable": "POST /moderation/moderators Add Channel Moderator Adds a moderator to the broadcaster's chat room. Rate Limits: The broadcaster may add a maximum of 10 moderators within a 10-second window. Authorization: Requires one of the following: - A user access token that includes the channel:manage:moderators scope. broadcaster_id user_id",
+   "content": "{\"summary\":\"Add Channel Moderator\",\"description\":\"Adds a moderator to the broadcaster's chat room. Rate Limits: The broadcaster may add a maximum of 10 moderators within a 10-second window. Authorization: Requires one of the following: - A user access token that includes the channel:manage:moderators scope.\",\"api\":{\"method\":\"POST\",\"path\":\"/moderation/moderators\",\"query\":{\"broadcaster_id\":\"string\",\"user_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds channel moderator"
+  },
+  {
+   "key": "DELETE /moderation/moderators",
+   "searchable": "DELETE /moderation/moderators Remove Channel Moderator Removes a moderator from the broadcaster's chat room. Rate Limits: The broadcaster may remove a maximum of 10 moderators within a 10-second window. Authorization: Requires one of the following: - A user access token that includes the channel:manage:moderators scope. broadcaster_id user_id",
+   "content": "{\"summary\":\"Remove Channel Moderator\",\"description\":\"Removes a moderator from the broadcaster's chat room. Rate Limits: The broadcaster may remove a maximum of 10 moderators within a 10-second window. Authorization: Requires one of the following: - A user access token that includes the channel:manage:moderators scope.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/moderation/moderators\",\"query\":{\"broadcaster_id\":\"string\",\"user_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes channel moderator"
+  },
+  {
+   "key": "GET /moderation/shield_mode",
+   "searchable": "GET /moderation/shield_mode Get Shield Mode Status Gets the broadcaster's Shield Mode activation status. To receive notification when the broadcaster activates and deactivates Shield Mode, subscribe to the channel.shield_mode.begin and channel.shield_mode.end subscription types. Authorization: Requires one of the following: - A user access token that includes the moderator:read:shield_mode or moderator:manage:shield_mode scope. The user ID associated with the token must match the *moderator_id* in the query parameter. - An app access token. The application, through prior authorization, must have been granted: - The moderator:read:shield_mode or moderator:manage:shield_mode scope for the user represented by the *moderator_id* query parameter. broadcaster_id moderator_id",
+   "content": "{\"summary\":\"Get Shield Mode Status\",\"description\":\"Gets the broadcaster's Shield Mode activation status. To receive notification when the broadcaster activates and deactivates Shield Mode, subscribe to the channel.shield_mode.begin and channel.shield_mode.end subscription types. Authorization: Requires one of the following: - A user access token that includes the moderator:read:shield_mode or moderator:manage:shield_mode scope. The user ID associated with the token must match the *moderator_id* in the query parameter. - An app access token. The application, through prior authorization, must have been granted: - The moderator:read:shield_mode or moderator:manage:shield_mode scope for the user represented by the *moderator_id* query parameter.\",\"api\":{\"method\":\"GET\",\"path\":\"/moderation/shield_mode\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets shield mode status"
+  },
+  {
+   "key": "PUT /moderation/shield_mode",
+   "searchable": "PUT /moderation/shield_mode Update Shield Mode Status Activates or deactivates the broadcaster's Shield Mode. Twitch's Shield Mode feature is like a panic button that broadcasters can push to protect themselves from chat abuse coming from one or more accounts. When activated, Shield Mode applies the overrides that the broadcaster configured in the Twitch UX. If the broadcaster hasn't configured Shield Mode, it applies default overrides. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:shield_mode scope. The user ID associated with the token must match the *moderator_id* in the query parameter. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:shield_mode scope for the user represented by the *moderator_id* query parameter. broadcaster_id moderator_id is_active",
+   "content": "{\"summary\":\"Update Shield Mode Status\",\"description\":\"Activates or deactivates the broadcaster's Shield Mode. Twitch's Shield Mode feature is like a panic button that broadcasters can push to protect themselves from chat abuse coming from one or more accounts. When activated, Shield Mode applies the overrides that the broadcaster configured in the Twitch UX. If the broadcaster hasn't configured Shield Mode, it applies default overrides. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:shield_mode scope. The user ID associated with the token must match the *moderator_id* in the query parameter. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:shield_mode scope for the user represented by the *moderator_id* query parameter.\",\"api\":{\"method\":\"PUT\",\"path\":\"/moderation/shield_mode\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\"},\"body\":{\"is_active\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates shield mode status"
+  },
+  {
+   "key": "POST /moderation/suspicious_users",
+   "searchable": "POST /moderation/suspicious_users Add Suspicious Status to Chat User Adds a suspicious user status to a chatter on the broadcaster's channel. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:suspicious_users scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:suspicious_users scope for the user represented by the *moderator_id* query parameter. broadcaster_id moderator_id user_id status",
+   "content": "{\"summary\":\"Add Suspicious Status to Chat User\",\"description\":\"Adds a suspicious user status to a chatter on the broadcaster's channel. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:suspicious_users scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:suspicious_users scope for the user represented by the *moderator_id* query parameter.\",\"api\":{\"method\":\"POST\",\"path\":\"/moderation/suspicious_users\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\"},\"body\":{\"user_id\":\"string\",\"status\":[\"ACTIVE_MONITORING\",\"RESTRICTED\"]}}}",
+   "hitl": true,
+   "label": "adds suspicious status to chat user"
+  },
+  {
+   "key": "DELETE /moderation/suspicious_users",
+   "searchable": "DELETE /moderation/suspicious_users Remove Suspicious Status From Chat User Remove a suspicious user status from a chatter on broadcaster's channel. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:suspicious_users scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:suspicious_users scope for the user represented by the *moderator_id* query parameter. broadcaster_id moderator_id user_id",
+   "content": "{\"summary\":\"Remove Suspicious Status From Chat User\",\"description\":\"Remove a suspicious user status from a chatter on broadcaster's channel. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:suspicious_users scope. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:suspicious_users scope for the user represented by the *moderator_id* query parameter.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/moderation/suspicious_users\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\",\"user_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes suspicious status from chat user"
+  },
+  {
+   "key": "GET /moderation/unban_requests",
+   "searchable": "GET /moderation/unban_requests Get Unban Requests Gets a list of unban requests for a broadcaster's channel. Authorization: Requires one of the following: - A user access token that includes the moderator:read:unban_requests or moderator:manage:unban_requests scope. The User ID associated with the token must match the _moderator_id_ in the query parameter. Paginated: pass the cursor from the answer's pagination.cursor as after. broadcaster_id moderator_id status user_id after first",
+   "content": "{\"summary\":\"Get Unban Requests\",\"description\":\"Gets a list of unban requests for a broadcaster's channel. Authorization: Requires one of the following: - A user access token that includes the moderator:read:unban_requests or moderator:manage:unban_requests scope. The User ID associated with the token must match the _moderator_id_ in the query parameter. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/moderation/unban_requests\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\",\"status\":\"string\",\"user_id?\":\"string\",\"after?\":\"string\",\"first?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets unban requests"
+  },
+  {
+   "key": "PATCH /moderation/unban_requests",
+   "searchable": "PATCH /moderation/unban_requests Resolve Unban Requests Resolves an unban request by approving or denying it. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:unban_requests scope. The User ID associated with the token must match the _moderator_id_ in the query parameter. broadcaster_id moderator_id unban_request_id status resolution_text",
+   "content": "{\"summary\":\"Resolve Unban Requests\",\"description\":\"Resolves an unban request by approving or denying it. Authorization: Requires one of the following: - A user access token that includes the moderator:manage:unban_requests scope. The User ID associated with the token must match the _moderator_id_ in the query parameter.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/moderation/unban_requests\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\",\"unban_request_id\":\"string\",\"status\":\"string\",\"resolution_text?\":\"string\"}}}",
+   "hitl": true,
+   "label": "resolves unban requests"
+  },
+  {
+   "key": "POST /moderation/warnings",
+   "searchable": "POST /moderation/warnings Warn Chat User Warns a user in the specified broadcaster's chat room, preventing them from chat interaction until the warning is acknowledged. New warnings can be issued to a user when they already have a warning in the channel (new warning will replace old warning). Authorization: Requires one of the following: - A user access token that includes the moderator:manage:warnings scope. The user ID associated with the token must match the *moderator_id* in the query parameter. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:warnings scope for the user represented by the *moderator_id* query parameter. broadcaster_id moderator_id data",
+   "content": "{\"summary\":\"Warn Chat User\",\"description\":\"Warns a user in the specified broadcaster's chat room, preventing them from chat interaction until the warning is acknowledged. New warnings can be issued to a user when they already have a warning in the channel (new warning will replace old warning). Authorization: Requires one of the following: - A user access token that includes the moderator:manage:warnings scope. The user ID associated with the token must match the *moderator_id* in the query parameter. - An app access token. The application, through prior authorization, must have been granted: - The moderator:manage:warnings scope for the user represented by the *moderator_id* query parameter.\",\"api\":{\"method\":\"POST\",\"path\":\"/moderation/warnings\",\"query\":{\"broadcaster_id\":\"string\",\"moderator_id\":\"string\"},\"body\":{\"data\":{\"user_id\":\"string\",\"reason\":\"string\"}}}}",
+   "hitl": true,
+   "label": "warns chat user"
+  },
+  {
+   "key": "GET /polls",
+   "searchable": "GET /polls Get Polls Polls are available for 90 days after they're created. Authorization: Requires one of the following: - A user access token that includes the channel:read:polls or channel:manage:polls scope. Paginated: pass the cursor from the answer's pagination.cursor as after. broadcaster_id id first after",
+   "content": "{\"summary\":\"Get Polls\",\"description\":\"Polls are available for 90 days after they're created. Authorization: Requires one of the following: - A user access token that includes the channel:read:polls or channel:manage:polls scope. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/polls\",\"query\":{\"broadcaster_id\":\"string\",\"id?\":[\"string\"],\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets polls"
+  },
+  {
+   "key": "POST /polls",
+   "searchable": "POST /polls Create Poll Creates a poll that viewers in the broadcaster's channel can vote on. The poll begins as soon as it's created. You may run only one poll at a time. Authorization: Requires one of the following: - A user access token that includes the channel:manage:polls scope. broadcaster_id title choices duration channel_points_voting_enabled channel_points_per_vote",
+   "content": "{\"summary\":\"Create Poll\",\"description\":\"Creates a poll that viewers in the broadcaster's channel can vote on. The poll begins as soon as it's created. You may run only one poll at a time. Authorization: Requires one of the following: - A user access token that includes the channel:manage:polls scope.\",\"api\":{\"method\":\"POST\",\"path\":\"/polls\",\"body\":{\"broadcaster_id\":\"string\",\"title\":\"string\",\"choices\":[{\"title\":\"string\"}],\"duration\":\"integer\",\"channel_points_voting_enabled?\":\"boolean\",\"channel_points_per_vote?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "creates poll"
+  },
+  {
+   "key": "PATCH /polls",
+   "searchable": "PATCH /polls End Poll Ends an active poll. You have the option to end it or end it and archive it. Authorization: Requires one of the following: - A user access token that includes the channel:manage:polls scope. broadcaster_id id status",
+   "content": "{\"summary\":\"End Poll\",\"description\":\"Ends an active poll. You have the option to end it or end it and archive it. Authorization: Requires one of the following: - A user access token that includes the channel:manage:polls scope.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/polls\",\"body\":{\"broadcaster_id\":\"string\",\"id\":\"string\",\"status\":[\"TERMINATED\",\"ARCHIVED\"]}}}",
+   "hitl": true,
+   "label": "ends poll"
+  },
+  {
+   "key": "GET /predictions",
+   "searchable": "GET /predictions Get Predictions Gets a list of Channel Points Predictions that the broadcaster created. Authorization: Requires one of the following: - A user access token that includes the channel:read:predictions or channel:manage:predictions scope. Paginated: pass the cursor from the answer's pagination.cursor as after. broadcaster_id id first after",
+   "content": "{\"summary\":\"Get Predictions\",\"description\":\"Gets a list of Channel Points Predictions that the broadcaster created. Authorization: Requires one of the following: - A user access token that includes the channel:read:predictions or channel:manage:predictions scope. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/predictions\",\"query\":{\"broadcaster_id\":\"string\",\"id?\":[\"string\"],\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets predictions"
+  },
+  {
+   "key": "POST /predictions",
+   "searchable": "POST /predictions Create Prediction Creates a Channel Points Prediction. With a Channel Points Prediction, the broadcaster poses a question and viewers try to predict the outcome. The prediction runs as soon as it's created. The broadcaster may run only one prediction at a time. Authorization: Requires one of the following: - A user access token that includes the channel:manage:predictions scope. broadcaster_id title outcomes prediction_window",
+   "content": "{\"summary\":\"Create Prediction\",\"description\":\"Creates a Channel Points Prediction. With a Channel Points Prediction, the broadcaster poses a question and viewers try to predict the outcome. The prediction runs as soon as it's created. The broadcaster may run only one prediction at a time. Authorization: Requires one of the following: - A user access token that includes the channel:manage:predictions scope.\",\"api\":{\"method\":\"POST\",\"path\":\"/predictions\",\"body\":{\"broadcaster_id\":\"string\",\"title\":\"string\",\"outcomes\":[{\"title\":\"string\"}],\"prediction_window\":\"integer\"}}}",
+   "hitl": true,
+   "label": "creates prediction"
+  },
+  {
+   "key": "PATCH /predictions",
+   "searchable": "PATCH /predictions End Prediction Locks, resolves, or cancels a Channel Points Prediction. Authorization: Requires one of the following: - A user access token that includes the channel:manage:predictions scope. broadcaster_id id status winning_outcome_id",
+   "content": "{\"summary\":\"End Prediction\",\"description\":\"Locks, resolves, or cancels a Channel Points Prediction. Authorization: Requires one of the following: - A user access token that includes the channel:manage:predictions scope.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/predictions\",\"body\":{\"broadcaster_id\":\"string\",\"id\":\"string\",\"status\":[\"RESOLVED\",\"CANCELED\",\"LOCKED\"],\"winning_outcome_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "ends prediction"
+  },
+  {
+   "key": "POST /raids",
+   "searchable": "POST /raids Start a raid Raid another channel by sending the broadcaster's viewers to the targeted channel. When you call the API from a chat bot or extension, the Twitch UX pops up a window at the top of the chat room that identifies the number of viewers in the raid. The raid occurs when the broadcaster clicks Raid Now or after the 90-second countdown expires. To determine whether the raid successfully occurred, you must subscribe to the Channel Raid event. For more information, see Get notified when a raid begins. To cancel a pending raid, use the Cancel a raid endpoint. Rate Limit: The limit is 10 requests within a 10-minute window. Authorization: Requires one of the following: - A user access token that includes the channel:manage:raids scope. from_broadcaster_id to_broadcaster_id",
+   "content": "{\"summary\":\"Start a raid\",\"description\":\"Raid another channel by sending the broadcaster's viewers to the targeted channel. When you call the API from a chat bot or extension, the Twitch UX pops up a window at the top of the chat room that identifies the number of viewers in the raid. The raid occurs when the broadcaster clicks Raid Now or after the 90-second countdown expires. To determine whether the raid successfully occurred, you must subscribe to the Channel Raid event. For more information, see Get notified when a raid begins. To cancel a pending raid, use the Cancel a raid endpoint. Rate Limit: The limit is 10 requests within a 10-minute window. Authorization: Requires one of the following: - A user access token that includes the channel:manage:raids scope.\",\"api\":{\"method\":\"POST\",\"path\":\"/raids\",\"query\":{\"from_broadcaster_id\":\"string\",\"to_broadcaster_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "starts a raid"
+  },
+  {
+   "key": "DELETE /raids",
+   "searchable": "DELETE /raids Cancel a raid Cancel a pending raid. You can cancel a raid at any point up until the broadcaster clicks Raid Now in the Twitch UX or the 90-second countdown expires. Rate Limit: The limit is 10 requests within a 10-minute window. Authorization: Requires one of the following: - A user access token that includes the channel:manage:raids scope. broadcaster_id",
+   "content": "{\"summary\":\"Cancel a raid\",\"description\":\"Cancel a pending raid. You can cancel a raid at any point up until the broadcaster clicks Raid Now in the Twitch UX or the 90-second countdown expires. Rate Limit: The limit is 10 requests within a 10-minute window. Authorization: Requires one of the following: - A user access token that includes the channel:manage:raids scope.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/raids\",\"query\":{\"broadcaster_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "cancels a raid"
+  },
+  {
+   "key": "GET /schedule",
+   "searchable": "GET /schedule Get Channel Stream Schedule Gets the broadcaster's streaming schedule. You can get the entire schedule or specific segments of the schedule. Learn More Authorization: Requires one of the following: - A user access token. - An app access token. Paginated: pass the cursor from the answer's pagination.cursor as after. broadcaster_id id start_time utc_offset first after",
+   "content": "{\"summary\":\"Get Channel Stream Schedule\",\"description\":\"Gets the broadcaster's streaming schedule. You can get the entire schedule or specific segments of the schedule. Learn More Authorization: Requires one of the following: - A user access token. - An app access token. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/schedule\",\"query\":{\"broadcaster_id\":\"string\",\"id?\":[\"string\"],\"start_time?\":\"string\",\"utc_offset?\":\"integer\",\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets channel stream schedule"
+  },
+  {
+   "key": "GET /schedule/icalendar",
+   "searchable": "GET /schedule/icalendar Get Channel iCalendar Gets the broadcaster's streaming schedule as an iCalendar. Note The Client-Id and Authorization headers are not required. Authorization: No authorization required. broadcaster_id",
+   "content": "{\"summary\":\"Get Channel iCalendar\",\"description\":\"Gets the broadcaster's streaming schedule as an iCalendar. Note The Client-Id and Authorization headers are not required. Authorization: No authorization required.\",\"api\":{\"method\":\"GET\",\"path\":\"/schedule/icalendar\",\"query\":{\"broadcaster_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets channel iCalendar"
+  },
+  {
+   "key": "POST /schedule/segment",
+   "searchable": "POST /schedule/segment Create Channel Stream Schedule Segment Adds a single or recurring broadcast to the broadcaster's streaming schedule. For information about scheduling broadcasts, see Stream Schedule. Authorization: Requires one of the following: - A user access token that includes the channel:manage:schedule scope. broadcaster_id start_time timezone duration is_recurring category_id title",
+   "content": "{\"summary\":\"Create Channel Stream Schedule Segment\",\"description\":\"Adds a single or recurring broadcast to the broadcaster's streaming schedule. For information about scheduling broadcasts, see Stream Schedule. Authorization: Requires one of the following: - A user access token that includes the channel:manage:schedule scope.\",\"api\":{\"method\":\"POST\",\"path\":\"/schedule/segment\",\"query\":{\"broadcaster_id\":\"string\"},\"body\":{\"start_time\":\"string\",\"timezone\":\"string\",\"duration\":\"integer\",\"is_recurring?\":\"boolean\",\"category_id?\":\"string\",\"title?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates channel stream schedule segment"
+  },
+  {
+   "key": "DELETE /schedule/segment",
+   "searchable": "DELETE /schedule/segment Delete Channel Stream Schedule Segment Removes a broadcast segment from the broadcaster's streaming schedule. Note For recurring segments, removing a segment removes all segments in the recurring schedule. Authorization: Requires one of the following: - A user access token that includes the channel:manage:schedule scope. broadcaster_id id",
+   "content": "{\"summary\":\"Delete Channel Stream Schedule Segment\",\"description\":\"Removes a broadcast segment from the broadcaster's streaming schedule. Note For recurring segments, removing a segment removes all segments in the recurring schedule. Authorization: Requires one of the following: - A user access token that includes the channel:manage:schedule scope.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/schedule/segment\",\"query\":{\"broadcaster_id\":\"string\",\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes channel stream schedule segment"
+  },
+  {
+   "key": "PATCH /schedule/segment",
+   "searchable": "PATCH /schedule/segment Update Channel Stream Schedule Segment Updates a scheduled broadcast segment. For recurring segments, updating a segment's title, category, duration, and timezone, changes all segments in the recurring schedule, not just the specified segment. Authorization: Requires one of the following: - A user access token that includes the channel:manage:schedule scope. broadcaster_id id start_time duration category_id title is_canceled timezone",
+   "content": "{\"summary\":\"Update Channel Stream Schedule Segment\",\"description\":\"Updates a scheduled broadcast segment. For recurring segments, updating a segment's title, category, duration, and timezone, changes all segments in the recurring schedule, not just the specified segment. Authorization: Requires one of the following: - A user access token that includes the channel:manage:schedule scope.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/schedule/segment\",\"query\":{\"broadcaster_id\":\"string\",\"id\":\"string\"},\"body\":{\"start_time?\":\"string\",\"duration?\":\"integer\",\"category_id?\":\"string\",\"title?\":\"string\",\"is_canceled?\":\"boolean\",\"timezone?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates channel stream schedule segment"
+  },
+  {
+   "key": "PATCH /schedule/settings",
+   "searchable": "PATCH /schedule/settings Update Channel Stream Schedule Updates the broadcaster's schedule settings, such as scheduling a vacation. Authorization: Requires one of the following: - A user access token that includes the channel:manage:schedule scope. broadcaster_id is_vacation_enabled vacation_start_time vacation_end_time timezone",
+   "content": "{\"summary\":\"Update Channel Stream Schedule\",\"description\":\"Updates the broadcaster's schedule settings, such as scheduling a vacation. Authorization: Requires one of the following: - A user access token that includes the channel:manage:schedule scope.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/schedule/settings\",\"query\":{\"broadcaster_id\":\"string\",\"is_vacation_enabled?\":\"boolean\",\"vacation_start_time?\":\"string\",\"vacation_end_time?\":\"string\",\"timezone?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates channel stream schedule"
+  },
+  {
+   "key": "GET /search/categories",
+   "searchable": "GET /search/categories Search Categories Gets the games or categories that match the specified query. A category matches if its name or one of its alternative names begins with the query string, if any word in its name begins with the query string, or if each word in the query string matches the beginning of a word in its name. For example, if the query string is *love computer*, the response includes any category whose name contains words that begin with love and computer. The comparison is case insensitive, and close misspellings can also match. Authorization: Requires one of the following: - A user access token. - An app access token. Paginated: pass the cursor from the answer's pagination.cursor as after. query first after",
+   "content": "{\"summary\":\"Search Categories\",\"description\":\"Gets the games or categories that match the specified query. A category matches if its name or one of its alternative names begins with the query string, if any word in its name begins with the query string, or if each word in the query string matches the beginning of a word in its name. For example, if the query string is *love computer*, the response includes any category whose name contains words that begin with love and computer. The comparison is case insensitive, and close misspellings can also match. Authorization: Requires one of the following: - A user access token. - An app access token. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/search/categories\",\"query\":{\"query\":\"string\",\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches categories"
+  },
+  {
+   "key": "GET /search/channels",
+   "searchable": "GET /search/channels Search Channels Gets the channels that match the specified query. The fields that the API uses for comparison depends on the value that the *live_only* query parameter is set to. If *live_only* is false, the API matches on the broadcaster's login name and display name. However, if *live_only* is true, the API matches on the broadcaster's login name, display name, and the name of the category they're streaming. If *live_only* is false, the broadcaster's login name or display name must begin with the query string. If *live_only* is true, the query string can also match the beginning of any word in those names or in the category name, and a phrase matches if each of its words does. The comparison is case insensitive, and close misspellings can also match. For example, the query string *angel of death* can match names that begin with angelofdeath or angel_of_death. By default, the results include both live and offline channels. To get only live channels set the *live_only* query parameter to true. Authorization: Requires one of the following: - A user access token. - An app access token. Paginated: pass the cursor from the answer's pagination.cursor as after. query live_only first after",
+   "content": "{\"summary\":\"Search Channels\",\"description\":\"Gets the channels that match the specified query. The fields that the API uses for comparison depends on the value that the *live_only* query parameter is set to. If *live_only* is false, the API matches on the broadcaster's login name and display name. However, if *live_only* is true, the API matches on the broadcaster's login name, display name, and the name of the category they're streaming. If *live_only* is false, the broadcaster's login name or display name must begin with the query string. If *live_only* is true, the query string can also match the beginning of any word in those names or in the category name, and a phrase matches if each of its words does. The comparison is case insensitive, and close misspellings can also match. For example, the query string *angel of death* can match names that begin with angelofdeath or angel_of_death. By default, the results include both live and offline channels. To get only live channels set the *live_only* query parameter to true. Authorization: Requires one of the following: - A user access token. - An app access token. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/search/channels\",\"query\":{\"query\":\"string\",\"live_only?\":\"boolean\",\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches channels"
+  },
+  {
+   "key": "GET /streams",
+   "searchable": "GET /streams Get Streams Gets a list of all streams. The list is in descending order by the number of viewers watching the stream. Because viewers come and go during a stream, it's possible to find duplicate or missing streams in the list as you page through the results. Authorization: Requires one of the following: - A user access token. - An app access token. Paginated: pass the cursor from the answer's pagination.cursor as after. user_id user_login game_id type language first before after",
+   "content": "{\"summary\":\"Get Streams\",\"description\":\"Gets a list of all streams. The list is in descending order by the number of viewers watching the stream. Because viewers come and go during a stream, it's possible to find duplicate or missing streams in the list as you page through the results. Authorization: Requires one of the following: - A user access token. - An app access token. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/streams\",\"query\":{\"user_id?\":[\"string\"],\"user_login?\":[\"string\"],\"game_id?\":[\"string\"],\"type?\":[\"all\",\"live\"],\"language?\":[\"string\"],\"first?\":\"integer\",\"before?\":\"string\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets streams"
+  },
+  {
+   "key": "GET /streams/followed",
+   "searchable": "GET /streams/followed Get Followed Streams Gets the list of broadcasters that the user follows and that are streaming live. Authorization: Requires one of the following: - A user access token that includes the user:read:follows scope. Paginated: pass the cursor from the answer's pagination.cursor as after. user_id first after",
+   "content": "{\"summary\":\"Get Followed Streams\",\"description\":\"Gets the list of broadcasters that the user follows and that are streaming live. Authorization: Requires one of the following: - A user access token that includes the user:read:follows scope. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/streams/followed\",\"query\":{\"user_id\":\"string\",\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets followed streams"
+  },
+  {
+   "key": "GET /streams/key",
+   "searchable": "GET /streams/key Get Stream Key Gets the channel's stream key. Authorization: Requires one of the following: - A user access token that includes the channel:read:stream_key scope. broadcaster_id",
+   "content": "{\"summary\":\"Get Stream Key\",\"description\":\"Gets the channel's stream key. Authorization: Requires one of the following: - A user access token that includes the channel:read:stream_key scope.\",\"api\":{\"method\":\"GET\",\"path\":\"/streams/key\",\"query\":{\"broadcaster_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets stream Key"
+  },
+  {
+   "key": "GET /streams/markers",
+   "searchable": "GET /streams/markers Get Stream Markers Gets a list of markers from the user's most recent stream or from the specified VOD/video. A marker is an arbitrary point in a live stream that the broadcaster or editor marked, so they can return to that spot later to create video highlights. For more information on these features, see Creating Highlights and Stream Markers. You must specify exactly one of the *user_id* and *video_id* query parameters; the request fails if you specify none of them or more than one. Authorization: Requires one of the following: - A user access token that includes the user:read:broadcast or channel:manage:broadcast scope. Paginated: pass the cursor from the answer's pagination.cursor as after. user_id video_id first after",
+   "content": "{\"summary\":\"Get Stream Markers\",\"description\":\"Gets a list of markers from the user's most recent stream or from the specified VOD/video. A marker is an arbitrary point in a live stream that the broadcaster or editor marked, so they can return to that spot later to create video highlights. For more information on these features, see Creating Highlights and Stream Markers. You must specify exactly one of the *user_id* and *video_id* query parameters; the request fails if you specify none of them or more than one. Authorization: Requires one of the following: - A user access token that includes the user:read:broadcast or channel:manage:broadcast scope. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/streams/markers\",\"query\":{\"user_id?\":\"string\",\"video_id?\":\"string\",\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets stream markers"
+  },
+  {
+   "key": "POST /streams/markers",
+   "searchable": "POST /streams/markers Create Stream Marker Adds a marker to a live stream. A marker is an arbitrary point in a live stream that the broadcaster or editor wants to mark, so they can return to that spot later to create video highlights. For more information on these features, see Creating Highlights and Stream Markers. You may not add markers: - If the stream is not live. - If the stream has not enabled video on demand (VOD). - If the stream is a rerun of a past broadcast. - If the stream is a premiere. Authorization: Requires one of the following: - A user access token that includes the channel:manage:broadcast or user:edit:broadcast scope. user_id description",
+   "content": "{\"summary\":\"Create Stream Marker\",\"description\":\"Adds a marker to a live stream. A marker is an arbitrary point in a live stream that the broadcaster or editor wants to mark, so they can return to that spot later to create video highlights. For more information on these features, see Creating Highlights and Stream Markers. You may not add markers: - If the stream is not live. - If the stream has not enabled video on demand (VOD). - If the stream is a rerun of a past broadcast. - If the stream is a premiere. Authorization: Requires one of the following: - A user access token that includes the channel:manage:broadcast or user:edit:broadcast scope.\",\"api\":{\"method\":\"POST\",\"path\":\"/streams/markers\",\"body\":{\"user_id\":\"string\",\"description?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates stream marker"
+  },
+  {
+   "key": "GET /subscriptions",
+   "searchable": "GET /subscriptions Get Broadcaster Subscriptions Gets a list of users that subscribe to the specified broadcaster. Authorization: Requires one of the following: - A user access token that includes the channel:read:subscriptions scope. - An app access token. Only accessible to Twitch Extensions. The broadcaster must have granted the channel:read:subscriptions scope from within the Twitch Extensions manager. Paginated: pass the cursor from the answer's pagination.cursor as after. broadcaster_id user_id first after before",
+   "content": "{\"summary\":\"Get Broadcaster Subscriptions\",\"description\":\"Gets a list of users that subscribe to the specified broadcaster. Authorization: Requires one of the following: - A user access token that includes the channel:read:subscriptions scope. - An app access token. Only accessible to Twitch Extensions. The broadcaster must have granted the channel:read:subscriptions scope from within the Twitch Extensions manager. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/subscriptions\",\"query\":{\"broadcaster_id\":\"string\",\"user_id?\":[\"string\"],\"first?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets broadcaster subscriptions"
+  },
+  {
+   "key": "GET /subscriptions/user",
+   "searchable": "GET /subscriptions/user Check User Subscription Checks whether the user subscribes to the broadcaster's channel. Authorization: Requires one of the following: - A user access token that includes the user:read:subscriptions scope. - An app access token. The application, through prior authorization, must have been granted: - The user:read:subscriptions scope for the user represented by the *user_id* query parameter. broadcaster_id user_id",
+   "content": "{\"summary\":\"Check User Subscription\",\"description\":\"Checks whether the user subscribes to the broadcaster's channel. Authorization: Requires one of the following: - A user access token that includes the user:read:subscriptions scope. - An app access token. The application, through prior authorization, must have been granted: - The user:read:subscriptions scope for the user represented by the *user_id* query parameter.\",\"api\":{\"method\":\"GET\",\"path\":\"/subscriptions/user\",\"query\":{\"broadcaster_id\":\"string\",\"user_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "checks user subscription"
+  },
+  {
+   "key": "GET /teams",
+   "searchable": "GET /teams Get Teams Gets information about the specified Twitch team. Read More You must specify exactly one of the *name* and *id* query parameters; the request fails if you specify none of them or more than one. Authorization: Requires one of the following: - A user access token. - An app access token. name id",
+   "content": "{\"summary\":\"Get Teams\",\"description\":\"Gets information about the specified Twitch team. Read More You must specify exactly one of the *name* and *id* query parameters; the request fails if you specify none of them or more than one. Authorization: Requires one of the following: - A user access token. - An app access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/teams\",\"query\":{\"name?\":\"string\",\"id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets teams"
+  },
+  {
+   "key": "GET /teams/channel",
+   "searchable": "GET /teams/channel Get Channel Teams Gets the list of Twitch teams that the broadcaster is a member of. Authorization: Requires one of the following: - A user access token. - An app access token. broadcaster_id",
+   "content": "{\"summary\":\"Get Channel Teams\",\"description\":\"Gets the list of Twitch teams that the broadcaster is a member of. Authorization: Requires one of the following: - A user access token. - An app access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/teams/channel\",\"query\":{\"broadcaster_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets channel teams"
+  },
+  {
+   "key": "GET /authorization/users",
+   "searchable": "GET /authorization/users Get Authorization By User Gets the authorization scopes that the specified user(s) have granted the application. Authorization: Requires one of the following: - An app access token. user_id",
+   "content": "{\"summary\":\"Get Authorization By User\",\"description\":\"Gets the authorization scopes that the specified user(s) have granted the application. Authorization: Requires one of the following: - An app access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/authorization/users\",\"query\":{\"user_id\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "gets authorization by user"
+  },
+  {
+   "key": "GET /users",
+   "searchable": "GET /users Get Users Gets information about one or more users. You may look up users using their user ID, login name, or both but the sum total of the number of users you may look up is 100. For example, you may specify 50 IDs and 50 names or 100 IDs or names, but you cannot specify 100 IDs and 100 names.<br><br> If you don't specify IDs or login names, the request returns information about the user in the access token if you specify a user access token.<br><br> To include the user's verified email address in the response, you must use a user access token that includes the user:read:email scope. Authorization: Requires one of the following: - A user access token. - An app access token. id login",
+   "content": "{\"summary\":\"Get Users\",\"description\":\"Gets information about one or more users. You may look up users using their user ID, login name, or both but the sum total of the number of users you may look up is 100. For example, you may specify 50 IDs and 50 names or 100 IDs or names, but you cannot specify 100 IDs and 100 names.<br><br> If you don't specify IDs or login names, the request returns information about the user in the access token if you specify a user access token.<br><br> To include the user's verified email address in the response, you must use a user access token that includes the user:read:email scope. Authorization: Requires one of the following: - A user access token. - An app access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/users\",\"query\":{\"id?\":[\"string\"],\"login?\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "gets users"
+  },
+  {
+   "key": "PUT /users",
+   "searchable": "PUT /users Update User Updates the specified user's information. The user ID in the OAuth token identifies the user whose information you want to update. To include the user's verified email address in the response, the user access token must also include the user:read:email scope. Authorization: Requires one of the following: - A user access token that includes the user:edit scope. description",
+   "content": "{\"summary\":\"Update User\",\"description\":\"Updates the specified user's information. The user ID in the OAuth token identifies the user whose information you want to update. To include the user's verified email address in the response, the user access token must also include the user:read:email scope. Authorization: Requires one of the following: - A user access token that includes the user:edit scope.\",\"api\":{\"method\":\"PUT\",\"path\":\"/users\",\"query\":{\"description?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates user"
+  },
+  {
+   "key": "GET /users/blocks",
+   "searchable": "GET /users/blocks Get User Block List Gets the list of users that the broadcaster has blocked. Read More Authorization: Requires one of the following: - A user access token that includes the user:read:blocked_users or user:manage:blocked_users scope. Paginated: pass the cursor from the answer's pagination.cursor as after. broadcaster_id user_id first after",
+   "content": "{\"summary\":\"Get User Block List\",\"description\":\"Gets the list of users that the broadcaster has blocked. Read More Authorization: Requires one of the following: - A user access token that includes the user:read:blocked_users or user:manage:blocked_users scope. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/users/blocks\",\"query\":{\"broadcaster_id\":\"string\",\"user_id?\":[\"string\"],\"first?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets user block list"
+  },
+  {
+   "key": "PUT /users/blocks",
+   "searchable": "PUT /users/blocks Block User Blocks the specified user from interacting with or having contact with the broadcaster. The User ID in the OAuth token identifies the broadcaster who is blocking the user. To learn more about blocking users, see Block Other Users on Twitch. Authorization: Requires one of the following: - A user access token that includes the user:manage:blocked_users scope. target_user_id source_context reason",
+   "content": "{\"summary\":\"Block User\",\"description\":\"Blocks the specified user from interacting with or having contact with the broadcaster. The User ID in the OAuth token identifies the broadcaster who is blocking the user. To learn more about blocking users, see Block Other Users on Twitch. Authorization: Requires one of the following: - A user access token that includes the user:manage:blocked_users scope.\",\"api\":{\"method\":\"PUT\",\"path\":\"/users/blocks\",\"query\":{\"target_user_id\":\"string\",\"source_context?\":[\"chat\",\"whisper\"],\"reason?\":[\"harassment\",\"spam\",\"other\"]}}}",
+   "hitl": true,
+   "label": "blocks user"
+  },
+  {
+   "key": "DELETE /users/blocks",
+   "searchable": "DELETE /users/blocks Unblock User Removes the user from the broadcaster's list of blocked users. The user ID in the OAuth token identifies the broadcaster who's removing the block. Authorization: Requires one of the following: - A user access token that includes the user:manage:blocked_users scope. target_user_id",
+   "content": "{\"summary\":\"Unblock User\",\"description\":\"Removes the user from the broadcaster's list of blocked users. The user ID in the OAuth token identifies the broadcaster who's removing the block. Authorization: Requires one of the following: - A user access token that includes the user:manage:blocked_users scope.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/users/blocks\",\"query\":{\"target_user_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "unblocks user"
+  },
+  {
+   "key": "GET /users/extensions",
+   "searchable": "GET /users/extensions Get User Active Extensions Gets the active extensions that the broadcaster has installed for each configuration. Note An active extension version that isn't released (for example, one in Hosted Test) is included only if you specify a user access token and that user is on the version's Testing Account Allowlist. The account that created the version is on the allowlist automatically, and no scope is required. If the version isn't included, its slot contains only the `active` field, set to false. Authorization: Requires one of the following: - A user access token. - An app access token. user_id",
+   "content": "{\"summary\":\"Get User Active Extensions\",\"description\":\"Gets the active extensions that the broadcaster has installed for each configuration. Note An active extension version that isn't released (for example, one in Hosted Test) is included only if you specify a user access token and that user is on the version's Testing Account Allowlist. The account that created the version is on the allowlist automatically, and no scope is required. If the version isn't included, its slot contains only the `active` field, set to false. Authorization: Requires one of the following: - A user access token. - An app access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/users/extensions\",\"query\":{\"user_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets user active extensions"
+  },
+  {
+   "key": "PUT /users/extensions",
+   "searchable": "PUT /users/extensions Update User Extensions Updates an installed extension's information. You can update the extension's activation state, ID, and version number. The User ID in the access token identifies the broadcaster whose extensions you're updating. Note If you try to activate an extension under multiple extension types, the last write wins (and there is no guarantee of write order). Authorization: Requires one of the following: - A user access token that includes the user:edit:broadcast or channel:manage:extensions scope. data",
+   "content": "{\"summary\":\"Update User Extensions\",\"description\":\"Updates an installed extension's information. You can update the extension's activation state, ID, and version number. The User ID in the access token identifies the broadcaster whose extensions you're updating. Note If you try to activate an extension under multiple extension types, the last write wins (and there is no guarantee of write order). Authorization: Requires one of the following: - A user access token that includes the user:edit:broadcast or channel:manage:extensions scope.\",\"api\":{\"method\":\"PUT\",\"path\":\"/users/extensions\",\"body\":{\"data\":{}}}}",
+   "hitl": true,
+   "label": "updates user extensions"
+  },
+  {
+   "key": "GET /users/extensions/list",
+   "searchable": "GET /users/extensions/list Get User Extensions Gets a list of all extensions (both active and inactive) that the broadcaster has installed. The user ID in the access token identifies the broadcaster. Authorization: Requires one of the following: - A user access token that includes the user:read:broadcast, user:edit:broadcast, or channel:manage:extensions scope.",
+   "content": "{\"summary\":\"Get User Extensions\",\"description\":\"Gets a list of all extensions (both active and inactive) that the broadcaster has installed. The user ID in the access token identifies the broadcaster. Authorization: Requires one of the following: - A user access token that includes the user:read:broadcast, user:edit:broadcast, or channel:manage:extensions scope.\",\"api\":{\"method\":\"GET\",\"path\":\"/users/extensions/list\"}}",
+   "hitl": false,
+   "label": "gets user extensions"
+  },
+  {
+   "key": "GET /videos",
+   "searchable": "GET /videos Get Videos You may get videos by ID, by user, or by game/category. You must specify exactly one of the *id*, *user_id* and *game_id* query parameters; the request fails if you specify none of them or more than one. You may apply several filters to get a subset of the videos. The filters are applied as an AND operation to each video. For example, if *language* is set to de and *game_id* is set to 21779, the response includes only videos that show playing League of Legends by users that stream in German. The filters apply only if you get videos by user ID or game ID. Authorization: Requires one of the following: - A user access token. - An app access token. Paginated: pass the cursor from the answer's pagination.cursor as after. id user_id game_id language period sort type first after before",
+   "content": "{\"summary\":\"Get Videos\",\"description\":\"You may get videos by ID, by user, or by game/category. You must specify exactly one of the *id*, *user_id* and *game_id* query parameters; the request fails if you specify none of them or more than one. You may apply several filters to get a subset of the videos. The filters are applied as an AND operation to each video. For example, if *language* is set to de and *game_id* is set to 21779, the response includes only videos that show playing League of Legends by users that stream in German. The filters apply only if you get videos by user ID or game ID. Authorization: Requires one of the following: - A user access token. - An app access token. Paginated: pass the cursor from the answer's pagination.cursor as after.\",\"api\":{\"method\":\"GET\",\"path\":\"/videos\",\"query\":{\"id?\":[\"string\"],\"user_id?\":\"string\",\"game_id?\":\"string\",\"language?\":\"string\",\"period?\":[\"all\",\"day\",\"month\",\"week\"],\"sort?\":[\"time\",\"trending\",\"views\"],\"type?\":[\"all\",\"archive\",\"highlight\",\"upload\"],\"first?\":\"integer\",\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets videos"
+  },
+  {
+   "key": "DELETE /videos",
+   "searchable": "DELETE /videos Delete Videos You may delete past broadcasts, highlights, or uploads. The user in the access token must own the videos or be an editor for the channel that owns them. Authorization: Requires one of the following: - A user access token that includes the channel:manage:videos scope. id",
+   "content": "{\"summary\":\"Delete Videos\",\"description\":\"You may delete past broadcasts, highlights, or uploads. The user in the access token must own the videos or be an editor for the channel that owns them. Authorization: Requires one of the following: - A user access token that includes the channel:manage:videos scope.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/videos\",\"query\":{\"id\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "deletes videos"
+  },
+  {
+   "key": "POST /whispers",
+   "searchable": "POST /whispers Send Whisper NOTE: The user sending the whisper must have a verified phone number (see the Phone Number setting in your Security and Privacy settings). NOTE: The API may silently drop whispers that it suspects of violating Twitch policies. (The API does not indicate that it dropped the whisper; it returns a 204 status code as if it succeeded.) Rate Limits: You may whisper to a maximum of 40 unique recipients per day. Within the per day limit, you may whisper a maximum of 3 whispers per second and a maximum of 100 whispers per minute. Authorization: Requires one of the following: - A user access token that includes the user:manage:whispers scope. from_user_id to_user_id message",
+   "content": "{\"summary\":\"Send Whisper\",\"description\":\"NOTE: The user sending the whisper must have a verified phone number (see the Phone Number setting in your Security and Privacy settings). NOTE: The API may silently drop whispers that it suspects of violating Twitch policies. (The API does not indicate that it dropped the whisper; it returns a 204 status code as if it succeeded.) Rate Limits: You may whisper to a maximum of 40 unique recipients per day. Within the per day limit, you may whisper a maximum of 3 whispers per second and a maximum of 100 whispers per minute. Authorization: Requires one of the following: - A user access token that includes the user:manage:whispers scope.\",\"api\":{\"method\":\"POST\",\"path\":\"/whispers\",\"query\":{\"from_user_id\":\"string\",\"to_user_id\":\"string\"},\"body\":{\"message\":\"string\"}}}",
+   "hitl": true,
+   "label": "sends whisper"
+  }
+ ]
+}

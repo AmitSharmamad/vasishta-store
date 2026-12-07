@@ -1,0 +1,894 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.todoist.com",
+  "version": "1"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.todoist.com"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "GET /api/v1/labels/search",
+   "searchable": "GET /api/v1/labels/search Search Labels Search user labels by name, sorted by `order_key`.\n\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination. query cursor limit",
+   "content": "{\"summary\":\"Search Labels\",\"description\":\"Search user labels by name, sorted by `order_key`.\\n\\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/labels/search\",\"query\":{\"query\":\"string\",\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "searches labels"
+  },
+  {
+   "key": "GET /api/v1/labels",
+   "searchable": "GET /api/v1/labels Get Labels Get all user labels, sorted by `order_key`.\n\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination. cursor limit",
+   "content": "{\"summary\":\"Get Labels\",\"description\":\"Get all user labels, sorted by `order_key`.\\n\\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/labels\",\"query\":{\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets labels"
+  },
+  {
+   "key": "POST /api/v1/labels",
+   "searchable": "POST /api/v1/labels Create Label Create a personal label.\n\nPremium limits apply to personal label creation. Free users who exceed the\nplan limit receive a premium-only error. name color is_favorite order_key",
+   "content": "{\"summary\":\"Create Label\",\"description\":\"Create a personal label.\\n\\nPremium limits apply to personal label creation. Free users who exceed the\\nplan limit receive a premium-only error.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/labels\",\"body\":{\"name\":\"string\",\"color?\":[[\"berry_red\",\"red\",\"orange\",\"yellow\",\"olive_green\",\"lime_green\",\"green\",\"mint_green\",\"teal\",\"sky_blue\",\"light_blue\",\"blue\",\"grape\",\"violet\",\"lavender\",\"magenta\",\"salmon\",\"charcoal\",\"grey\",\"taupe\"],[30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49]],\"is_favorite?\":\"boolean\",\"order_key?\":[\"string\",\"null\"]}}}",
+   "hitl": true,
+   "label": "creates label"
+  },
+  {
+   "key": "POST /api/v1/workspaces/invitations/delete",
+   "searchable": "POST /api/v1/workspaces/invitations/delete Delete Invitation Deletes a workspace invitation. Only admins can delete invitations. workspace_id user_email",
+   "content": "{\"summary\":\"Delete Invitation\",\"description\":\"Deletes a workspace invitation. Only admins can delete invitations.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/workspaces/invitations/delete\",\"body\":{\"workspace_id\":\"integer\",\"user_email\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes invitation"
+  },
+  {
+   "key": "GET /api/v1/workspaces/invitations/all",
+   "searchable": "GET /api/v1/workspaces/invitations/all All Invitations Return a list containing details of all pending invitation to a workspace.\n\nThis list is not paginated. All workspace members can access this list. workspace_id",
+   "content": "{\"summary\":\"All Invitations\",\"description\":\"Return a list containing details of all pending invitation to a workspace.\\n\\nThis list is not paginated. All workspace members can access this list.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/workspaces/invitations/all\",\"query\":{\"workspace_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads all Invitations"
+  },
+  {
+   "key": "PUT /api/v1/workspaces/invitations/{invite_code}/accept",
+   "searchable": "PUT /api/v1/workspaces/invitations/{invite_code}/accept Accept Invitation Accept a workspace invitation. Usable by authenticated users only. invite_code",
+   "content": "{\"summary\":\"Accept Invitation\",\"description\":\"Accept a workspace invitation. Usable by authenticated users only.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v1/workspaces/invitations/{invite_code}/accept\",\"path_params\":{\"invite_code\":\"string\"}}}",
+   "hitl": true,
+   "label": "accepts invitation"
+  },
+  {
+   "key": "PUT /api/v1/workspaces/invitations/{invite_code}/reject",
+   "searchable": "PUT /api/v1/workspaces/invitations/{invite_code}/reject Reject Invitation Reject a workspace invitation. Usable by authenticated users only. invite_code",
+   "content": "{\"summary\":\"Reject Invitation\",\"description\":\"Reject a workspace invitation. Usable by authenticated users only.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v1/workspaces/invitations/{invite_code}/reject\",\"path_params\":{\"invite_code\":\"string\"}}}",
+   "hitl": true,
+   "label": "rejects invitation"
+  },
+  {
+   "key": "GET /api/v1/workspaces/{workspace_id}/projects/archived",
+   "searchable": "GET /api/v1/workspaces/{workspace_id}/projects/archived Archived Projects Return archived projects in a workspace.\n\nWorkspace guests cannot list archived projects and receive a `FORBIDDEN`\nerror. Results are paginated by `cursor` and `limit`. workspace_id cursor limit",
+   "content": "{\"summary\":\"Archived Projects\",\"description\":\"Return archived projects in a workspace.\\n\\nWorkspace guests cannot list archived projects and receive a `FORBIDDEN`\\nerror. Results are paginated by `cursor` and `limit`.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/workspaces/{workspace_id}/projects/archived\",\"path_params\":{\"workspace_id\":\"integer\"},\"query\":{\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads archived Projects"
+  },
+  {
+   "key": "GET /api/v1/workspaces/{workspace_id}/projects/active",
+   "searchable": "GET /api/v1/workspaces/{workspace_id}/projects/active Active Projects Returns all active workspace projects, including those visible but not joined by the user.\n\n_For guests, returns all joined workspace projects only._ workspace_id cursor limit",
+   "content": "{\"summary\":\"Active Projects\",\"description\":\"Returns all active workspace projects, including those visible but not joined by the user.\\n\\n_For guests, returns all joined workspace projects only._\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/workspaces/{workspace_id}/projects/active\",\"path_params\":{\"workspace_id\":\"integer\"},\"query\":{\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads active Projects"
+  },
+  {
+   "key": "POST /api/v1/workspaces/{workspace_id}/users/invite",
+   "searchable": "POST /api/v1/workspaces/{workspace_id}/users/invite Invite Workspace Users Invites users to a workspace by email. workspace_id email_list role app",
+   "content": "{\"summary\":\"Invite Workspace Users\",\"description\":\"Invites users to a workspace by email.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/workspaces/{workspace_id}/users/invite\",\"path_params\":{\"workspace_id\":\"integer\"},\"body\":{\"email_list?\":[[\"string\"],\"null\"],\"role?\":[[\"ADMIN\",\"MEMBER\",\"GUEST\"],\"null\"],\"app?\":[\"todoist\",\"comms\",\"automations\"]}}}",
+   "hitl": true,
+   "label": "invites workspace users"
+  },
+  {
+   "key": "POST /api/v1/templates/user/preview",
+   "searchable": "POST /api/v1/templates/user/preview Preview User Template Stages and previews a project CSV sent as multipart `file` or a raw CSV body.\n\nRequires `data:read_write` because the upload is stored. The response includes\nthe filename for a subsequent import and the graph for editing; project names\ncome from the filename or the `X-File-Name` header for raw bodies. resolve_dates resolve_dates file",
+   "content": "{\"summary\":\"Preview User Template\",\"description\":\"Stages and previews a project CSV sent as multipart `file` or a raw CSV body.\\n\\nRequires `data:read_write` because the upload is stored. The response includes\\nthe filename for a subsequent import and the graph for editing; project names\\ncome from the filename or the `X-File-Name` header for raw bodies.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/templates/user/preview\",\"query\":{\"resolve_dates?\":\"boolean\"},\"body\":{\"resolve_dates?\":\"boolean\",\"file\":\"string\"}}}",
+   "hitl": false,
+   "label": "previews user template"
+  },
+  {
+   "key": "POST /api/v1/templates/user/import",
+   "searchable": "POST /api/v1/templates/user/import Import User Template From File Creates a personal template from CSV or a content graph. Requires `data:read_write`.\n\nTask assignees and assignment actors are discarded from personal templates.\n\nWith `content` unset, the request's file (either a multipart `file` or a\npreviously-uploaded `uploaded_file_name`, or a raw CSV body) becomes the\ntemplate's content. Send content graphs in an `application/json` body.\nWith `content` set, an uploaded file is ignored and `uploaded_file_name` must be unset.\nImport creates a personal template; update it to associate a workspace. template_type name description color uploaded_file_name template_type name description color uploaded_file_name content",
+   "content": "{\"summary\":\"Import User Template From File\",\"description\":\"Creates a personal template from CSV or a content graph. Requires `data:read_write`.\\n\\nTask assignees and assignment actors are discarded from personal templates.\\n\\nWith `content` unset, the request's file (either a multipart `file` or a\\npreviously-uploaded `uploaded_file_name`, or a raw CSV body) becomes the\\ntemplate's content. Send content graphs in an `application/json` body.\\nWith `content` set, an uploaded file is ignored and `uploaded_file_name` must be unset.\\nImport creates a personal template; update it to associate a workspace.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/templates/user/import\",\"query\":{\"template_type?\":\"string\",\"name?\":\"string\",\"description?\":\"string\",\"color?\":[[\"berry_red\",\"red\",\"orange\",\"yellow\",\"olive_green\",\"lime_green\",\"green\",\"mint_green\",\"teal\",\"sky_blue\",\"light_blue\",\"blue\",\"grape\",\"violet\",\"lavender\",\"magenta\",\"salmon\",\"charcoal\",\"grey\",\"taupe\"],[30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49]],\"uploaded_file_name?\":[\"string\",\"null\"]},\"body\":{\"template_type\":\"string\",\"name\":\"string\",\"description\":\"string\",\"color\":[[\"berry_red\",\"red\",\"orange\",\"yellow\",\"olive_green\",\"lime_green\",\"green\",\"mint_green\",\"teal\",\"sky_blue\",\"light_blue\",\"blue\",\"grape\",\"violet\",\"lavender\",\"magenta\",\"salmon\",\"charcoal\",\"grey\",\"taupe\"],[30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49]],\"uploaded_file_name?\":[\"string\",\"null\"],\"content?\":[{\"projects?\":[{\"view_style?\":[\"list\",\"board\",\"calendar\",\"table\"],\"description?\":\"string\",\"icon?\":[[\"briefcase\",\"folder\",\"diagram\",\"headset\",\"microphone\",\"flag\",\"bullseye\",\"house\",\"heart\",\"airplane\",\"gift\",\"pin\",\"school_cap\",\"lightbulb\",\"star\",\"command_prompt\",\"laptop\",\"envelope\",\"calendar\",\"person\",\"sofa\",\"cup_and_heat_waves\",\"paintpalette\",\"broom\",\"sun_max\",\"moon\",\"beach_umbrella\",\"pizza\",\"checkmark_line_3\",\"basketball\",\"face_smiling\",\"dog\",\"dollarsign\",\"smartphone\",\"person_2\",\"chart_line_uptrend_xyaxis_in_square\",\"laboratory_flask\",\"telescope\",\"book\",\"document\",\"sparkles\",\"video\",\"paintbrush\",\"puzzlepiece_extension\",\"clock\",\"pills\",\"birthday_cake\",\"stethoscope\",\"apple\"],\"null\"]}],\"project_view_options_defaults?\":[{\"calendar_settings\":{\"layout?\":[\"WEEK\",\"MONTH\"],\"visible_day_count?\":[[1,3,7],\"null\"],\"color?\":[[\"PRIORITY\",\"LABEL\",\"PROJECT\"],\"null\"]}}],\"sections?\":[{\"id\":\"string\",\"name\":\"string\",\"description?\":[\"string\",\"null\"]}],\"items?\":[{\"id\":\"string\",\"parent_id?\":[\"string\",\"null\"],\"section_id?\":[\"string\",\"null\"],\"content?\":\"string\",\"description?\":\"string\",\"priority?\":\"integer\",\"labels?\":[\"string\"],\"due?\":[[{\"date\":\"string\",\"lang?\":[\"string\",\"null\"],\"string?\":[\"string\",\"null\"],\"timezone?\":[\"string\",\"null\"],\"is_recurring?\":\"boolean\"},{\"string\":\"string\",\"lang?\":[\"string\",\"null\"],\"date_type?\":[[\"floating_date\",\"floating_datetime\",\"fixed_datetime\"],\"null\"],\"time?\":[\"string\",\"null\"],\"timezone?\":[\"string\",\"null\"]}],\"null\"],\"deadline?\":[[{\"date\":\"string\",\"lang?\":[\"string\",\"null\"]},{\"string\":\"string\",\"lang?\":[\"string\",\"null\"]}],\"null\"],\"duration?\":[{\"amount\":\"integer\",\"unit\":[\"minute\",\"day\"]},\"null\"],\"responsible_uid?\":[\"string\",\"null\"],\"assigned_by_uid?\":[\"string\",\"null\"]}],\"notes?\":[{\"content?\":\"string\",\"posted_uid?\":[\"string\",\"null\"],\"posted_at?\":[\"string\",\"null\"],\"file_attachment?\":[{\"file_name\":\"string\",\"file_url?\":[\"string\",\"null\"],\"file_size?\":[\"integer\",\"null\"],\"file_type?\":[\"string\",\"null\"],\"image?\":[\"string\",\"null\"],\"upload_state?\":[\"string\",\"null\"]},\"null\"],\"item_id\":\"string\"}],\"project_notes?\":[{\"content?\":\"string\",\"posted_uid?\":[\"string\",\"null\"],\"posted_at?\":[\"string\",\"null\"],\"file_attachment?\":[{\"file_name\":\"string\",\"file_url?\":[\"string\",\"null\"],\"file_size?\":[\"integer\",\"null\"],\"file_type?\":[\"string\",\"null\"],\"image?\":[\"string\",\"null\"],\"upload_state?\":[\"string\",\"null\"]},\"null\"]}]},\"null\"]}}}",
+   "hitl": true,
+   "label": "imports user template from file"
+  },
+  {
+   "key": "POST /api/v1/comments/{comment_id}/reactions/remove",
+   "searchable": "POST /api/v1/comments/{comment_id}/reactions/remove Remove Comment Reaction Removes the authenticated user's reaction from a task or project comment.\n\nRemoving a reaction the user has not added succeeds without changing the reactions.\nOther users' reactions are not affected. comment_id reaction",
+   "content": "{\"summary\":\"Remove Comment Reaction\",\"description\":\"Removes the authenticated user's reaction from a task or project comment.\\n\\nRemoving a reaction the user has not added succeeds without changing the reactions.\\nOther users' reactions are not affected.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/comments/{comment_id}/reactions/remove\",\"path_params\":{\"comment_id\":\"string\"},\"body\":{\"reaction\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes comment reaction"
+  },
+  {
+   "key": "POST /api/v1/labels/shared/remove",
+   "searchable": "POST /api/v1/labels/shared/remove Shared Labels Remove Remove the given shared label from all active tasks name",
+   "content": "{\"summary\":\"Shared Labels Remove\",\"description\":\"Remove the given shared label from all active tasks\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/labels/shared/remove\",\"body\":{\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes a shared"
+  },
+  {
+   "key": "POST /api/v1/labels/shared/rename",
+   "searchable": "POST /api/v1/labels/shared/rename Shared Labels Rename Rename the given shared label from all active tasks name new_name",
+   "content": "{\"summary\":\"Shared Labels Rename\",\"description\":\"Rename the given shared label from all active tasks\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/labels/shared/rename\",\"body\":{\"name\":\"string\",\"new_name\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates shared labels rename"
+  },
+  {
+   "key": "GET /api/v1/tasks/completed/by_completion_date",
+   "searchable": "GET /api/v1/tasks/completed/by_completion_date Tasks Completed By Completion Date Retrieves a list of completed tasks strictly limited by the specified completion\ndate range (up to 3 months).\n\nIt can retrieve completed items:\n\n- From all the projects the user has joined in a workspace\n- From all the projects of the user\n- That match many [supported\n  filters](https://todoist.com/help/articles/introduction-to-filters-V98wIH)\n\nBy default, the response is limited to a page containing a maximum of 50 items\n(configurable using `limit`).\n\nSubsequent pages of results can be fetched by using the `next_cursor` value from the\nresponse as the `cursor` value for the next request. since until workspace_id project_id section_id parent_id filter_query filter_lang cursor limit public_key",
+   "content": "{\"summary\":\"Tasks Completed By Completion Date\",\"description\":\"Retrieves a list of completed tasks strictly limited by the specified completion\\ndate range (up to 3 months).\\n\\nIt can retrieve completed items:\\n\\n- From all the projects the user has joined in a workspace\\n- From all the projects of the user\\n- That match many [supported\\n  filters](https://todoist.com/help/articles/introduction-to-filters-V98wIH)\\n\\nBy default, the response is limited to a page containing a maximum of 50 items\\n(configurable using `limit`).\\n\\nSubsequent pages of results can be fetched by using the `next_cursor` value from the\\nresponse as the `cursor` value for the next request.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/tasks/completed/by_completion_date\",\"query\":{\"since\":\"string\",\"until\":\"string\",\"workspace_id?\":[\"integer\",\"null\"],\"project_id?\":[\"string\",\"null\"],\"section_id?\":[\"string\",\"null\"],\"parent_id?\":[\"string\",\"null\"],\"filter_query?\":[\"string\",\"null\"],\"filter_lang?\":[\"string\",\"null\"],\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\",\"public_key?\":[\"string\",\"null\"]}}}",
+   "hitl": false,
+   "label": "reads tasks completed by completion date"
+  },
+  {
+   "key": "GET /api/v1/tasks/completed/by_due_date",
+   "searchable": "GET /api/v1/tasks/completed/by_due_date Tasks Completed By Due Date Retrieves a list of completed items strictly limited by the specified due date range\n(up to 6 weeks).\n\nIt can retrieve completed items:\n\n- From within a project, section, or parent item\n- From all the projects the user has joined in a workspace\n- From all the projects of the user\n- That match many [supported\n  filters](https://todoist.com/help/articles/introduction-to-filters-V98wIH)\n\nBy default, the response is limited to a page containing a maximum of 50 items\n(configurable using `limit`).\n\nSubsequent pages of results can be fetched by using the `next_cursor` value from the\nresponse as the `cursor` value for the next request. since until workspace_id project_id section_id parent_id filter_query filter_lang cursor limit",
+   "content": "{\"summary\":\"Tasks Completed By Due Date\",\"description\":\"Retrieves a list of completed items strictly limited by the specified due date range\\n(up to 6 weeks).\\n\\nIt can retrieve completed items:\\n\\n- From within a project, section, or parent item\\n- From all the projects the user has joined in a workspace\\n- From all the projects of the user\\n- That match many [supported\\n  filters](https://todoist.com/help/articles/introduction-to-filters-V98wIH)\\n\\nBy default, the response is limited to a page containing a maximum of 50 items\\n(configurable using `limit`).\\n\\nSubsequent pages of results can be fetched by using the `next_cursor` value from the\\nresponse as the `cursor` value for the next request.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/tasks/completed/by_due_date\",\"query\":{\"since\":\"string\",\"until\":\"string\",\"workspace_id?\":[\"integer\",\"null\"],\"project_id?\":[\"string\",\"null\"],\"section_id?\":[\"string\",\"null\"],\"parent_id?\":[\"string\",\"null\"],\"filter_query?\":[\"string\",\"null\"],\"filter_lang?\":[\"string\",\"null\"],\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads tasks completed by due date"
+  },
+  {
+   "key": "GET /api/v1/tasks/completed/stats",
+   "searchable": "GET /api/v1/tasks/completed/stats Get Productivity Stats Get comprehensive productivity statistics for the authenticated user.\nThis endpoint is used to display information about the\n[Karma system](https://www.todoist.com/help/articles/introduction-to-karma-OgWkWy).\n\nReturns detailed completion statistics including:\n\n- Daily completion counts with per-project breakdowns for the last 7 days\n- Weekly completion counts with per-project breakdowns for the last 4 weeks\n- Total completed task count\n- Karma score, trend, graph data, and update history\n- Goal settings (daily/weekly goals, ignore days, vacation mode)\n- Streak information (current, last, and maximum daily and weekly streaks)\n- Project color mappings for visualization",
+   "content": "{\"summary\":\"Get Productivity Stats\",\"description\":\"Get comprehensive productivity statistics for the authenticated user.\\nThis endpoint is used to display information about the\\n[Karma system](https://www.todoist.com/help/articles/introduction-to-karma-OgWkWy).\\n\\nReturns detailed completion statistics including:\\n\\n- Daily completion counts with per-project breakdowns for the last 7 days\\n- Weekly completion counts with per-project breakdowns for the last 4 weeks\\n- Total completed task count\\n- Karma score, trend, graph data, and update history\\n- Goal settings (daily/weekly goals, ignore days, vacation mode)\\n- Streak information (current, last, and maximum daily and weekly streaks)\\n- Project color mappings for visualization\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/tasks/completed/stats\"}}",
+   "hitl": false,
+   "label": "gets productivity stats"
+  },
+  {
+   "key": "POST /api/v1/access_tokens/migrate_personal_token",
+   "searchable": "POST /api/v1/access_tokens/migrate_personal_token Migrate Personal Token Tokens obtained via the old email/password authentication method can be\nmigrated to the new OAuth access token. Migrating your users' personal tokens\nwill allow users to see your app in their Todoist Settings page and give them\nthe ability to manage their app authorization.\n\nA successful response has `200 OK` status and `application/json` Content-Type. client_id client_secret personal_token scope",
+   "content": "{\"summary\":\"Migrate Personal Token\",\"description\":\"Tokens obtained via the old email/password authentication method can be\\nmigrated to the new OAuth access token. Migrating your users' personal tokens\\nwill allow users to see your app in their Todoist Settings page and give them\\nthe ability to manage their app authorization.\\n\\nA successful response has `200 OK` status and `application/json` Content-Type.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/access_tokens/migrate_personal_token\",\"body\":{\"client_id\":\"string\",\"client_secret\":\"string\",\"personal_token\":\"string\",\"scope\":\"string\"}}}",
+   "hitl": true,
+   "label": "migrates personal token"
+  },
+  {
+   "key": "GET /api/v1/usage_billing/usage_summary",
+   "searchable": "GET /api/v1/usage_billing/usage_summary Usage Billing Usage Summary Total the caller's settled usage over a window.\n\n`/history` is a ledger with one row per movement, so a total spanning more\nthan one page cannot come from it. This answers the one question the UI asks\nof the whole ledger at once: how many runs, and what they cost.\n\nOnly settled usage counts. `void`, `expiry` and `chargeback` draw the balance\ndown as well, but they reverse a grant rather than report usage.\n\nA user who has never topped up reports zero for every field.\n\n`group_by=automation` adds `groups`: the same total, one entry per\nautomation. Older usage without an automation id groups by its label.\n`group_by=user` does the same per member, for a workspace's wallet.\n\nWith `workspace_id`, total that workspace's usage. Only its admins can: a\nmember who isn't an admin gets `FORBIDDEN` (403). product category since until group_by workspace_id",
+   "content": "{\"summary\":\"Usage Billing Usage Summary\",\"description\":\"Total the caller's settled usage over a window.\\n\\n`/history` is a ledger with one row per movement, so a total spanning more\\nthan one page cannot come from it. This answers the one question the UI asks\\nof the whole ledger at once: how many runs, and what they cost.\\n\\nOnly settled usage counts. `void`, `expiry` and `chargeback` draw the balance\\ndown as well, but they reverse a grant rather than report usage.\\n\\nA user who has never topped up reports zero for every field.\\n\\n`group_by=automation` adds `groups`: the same total, one entry per\\nautomation. Older usage without an automation id groups by its label.\\n`group_by=user` does the same per member, for a workspace's wallet.\\n\\nWith `workspace_id`, total that workspace's usage. Only its admins can: a\\nmember who isn't an admin gets `FORBIDDEN` (403).\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/usage_billing/usage_summary\",\"query\":{\"product?\":\"string\",\"category?\":[\"string\",\"null\"],\"since?\":[\"string\",\"null\"],\"until?\":[\"string\",\"null\"],\"group_by?\":[[\"automation\",\"user\"],\"null\"],\"workspace_id?\":[\"integer\",\"null\"]}}}",
+   "hitl": false,
+   "label": "reads usage billing usage summary"
+  },
+  {
+   "key": "GET /api/v1/usage_billing/history",
+   "searchable": "GET /api/v1/usage_billing/history Usage Billing History List the caller's usage-billing ledger entries, newest first.\n\nUse `types` to filter the entries to list. A user who has never topped up\ngets an empty page.\n\nWith `workspace_id`, list that workspace's ledger. Only its admins can: a\nmember who isn't an admin gets `FORBIDDEN` (403).\n\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for\ndetails on using cursor-based pagination. product types cursor limit workspace_id",
+   "content": "{\"summary\":\"Usage Billing History\",\"description\":\"List the caller's usage-billing ledger entries, newest first.\\n\\nUse `types` to filter the entries to list. A user who has never topped up\\ngets an empty page.\\n\\nWith `workspace_id`, list that workspace's ledger. Only its admins can: a\\nmember who isn't an admin gets `FORBIDDEN` (403).\\n\\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for\\ndetails on using cursor-based pagination.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/usage_billing/history\",\"query\":{\"product?\":\"string\",\"types?\":[\"string\",\"null\"],\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\",\"workspace_id?\":[\"integer\",\"null\"]}}}",
+   "hitl": false,
+   "label": "reads usage billing history"
+  },
+  {
+   "key": "POST /api/v1/usage_billing/top_up",
+   "searchable": "POST /api/v1/usage_billing/top_up Usage Billing Top Up In V1, create a hosted Stripe Checkout session to top up the authenticated user's personal Todoist Wallet.\n\nWith `workspace_id`, top up that workspace's wallet instead. Only its admins can: a member who isn't an admin gets\n`FORBIDDEN` (403). The workspace needs a paid Business plan, a trial included, and pays from its Business\nsubscription's Stripe customer, in that subscription's currency, which `state` reports. The admin is recorded as\nwho paid.\n\nA wallet whose usage is billed on the user's Pro subscription needs a personal Stripe customer and an active\npersonal Todoist Pro subscription. A wallet on its own compute subscription needs Pro of any kind, including Pro\ngifted by a Business workspace, but not Pro paid only through an app store. A user with no Stripe customer gets one\nbefore Checkout opens, unless they only have a legacy one.\n\nA refused top-up returns HTTP 400 with one of these error tags:\n\n- `USAGE_BILLING_PLAN_REQUIRED` (code `615`): the user doesn't have Pro, or the workspace has no paid Business\n  plan.\n- `USAGE_BILLING_CURRENCY_MISMATCH` (code `616`): the currency isn't the one the user or workspace pays in,\n  including an unsupported one.\n- `USAGE_BILLING_TOP_UP_BELOW_MINIMUM` (code `617`): the amount is below the minimum.\n- `USAGE_BILLING_TOP_UP_UNAVAILABLE` (code `605`): any other unmet prerequisite, such as a user with only a legacy\n  Stripe customer. amount currency return_url workspace_id",
+   "content": "{\"summary\":\"Usage Billing Top Up\",\"description\":\"In V1, create a hosted Stripe Checkout session to top up the authenticated user's personal Todoist Wallet.\\n\\nWith `workspace_id`, top up that workspace's wallet instead. Only its admins can: a member who isn't an admin gets\\n`FORBIDDEN` (403). The workspace needs a paid Business plan, a trial included, and pays from its Business\\nsubscription's Stripe customer, in that subscription's currency, which `state` reports. The admin is recorded as\\nwho paid.\\n\\nA wallet whose usage is billed on the user's Pro subscription needs a personal Stripe customer and an active\\npersonal Todoist Pro subscription. A wallet on its own compute subscription needs Pro of any kind, including Pro\\ngifted by a Business workspace, but not Pro paid only through an app store. A user with no Stripe customer gets one\\nbefore Checkout opens, unless they only have a legacy one.\\n\\nA refused top-up returns HTTP 400 with one of these error tags:\\n\\n- `USAGE_BILLING_PLAN_REQUIRED` (code `615`): the user doesn't have Pro, or the workspace has no paid Business\\n  plan.\\n- `USAGE_BILLING_CURRENCY_MISMATCH` (code `616`): the currency isn't the one the user or workspace pays in,\\n  including an unsupported one.\\n- `USAGE_BILLING_TOP_UP_BELOW_MINIMUM` (code `617`): the amount is below the minimum.\\n- `USAGE_BILLING_TOP_UP_UNAVAILABLE` (code `605`): any other unmet prerequisite, such as a user with only a legacy\\n  Stripe customer.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/usage_billing/top_up\",\"body\":{\"amount\":\"integer\",\"currency\":\"string\",\"return_url\":\"string\",\"workspace_id?\":[\"integer\",\"null\"]}}}",
+   "hitl": true,
+   "label": "creates usage Billing Top Up"
+  },
+  {
+   "key": "GET /api/v1/usage_billing/state",
+   "searchable": "GET /api/v1/usage_billing/state Usage Billing State Read the caller's usage-billing credit state for a product.\n\nA user who has never topped up reads as an empty wallet: `available_units` and\n`available_amount` are 0, `is_settled_low_balance` is true, and\n`usage_block_reason` is `insufficient_credit`. There is no separate \"no\naccount\" answer, because both states send the user to the same top-up screen.\n\nWith `workspace_id`, read that workspace's wallet. Its admins see everything.\nIts members see whether runs can start and whether the balance is low, so the\napp can tell them, but not the amount: the four balance fields are `null`.\n`currency`, `min_top_up_amount` and `top_up_presets` are the Business\nsubscription's. product workspace_id",
+   "content": "{\"summary\":\"Usage Billing State\",\"description\":\"Read the caller's usage-billing credit state for a product.\\n\\nA user who has never topped up reads as an empty wallet: `available_units` and\\n`available_amount` are 0, `is_settled_low_balance` is true, and\\n`usage_block_reason` is `insufficient_credit`. There is no separate \\\"no\\naccount\\\" answer, because both states send the user to the same top-up screen.\\n\\nWith `workspace_id`, read that workspace's wallet. Its admins see everything.\\nIts members see whether runs can start and whether the balance is low, so the\\napp can tell them, but not the amount: the four balance fields are `null`.\\n`currency`, `min_top_up_amount` and `top_up_presets` are the Business\\nsubscription's.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/usage_billing/state\",\"query\":{\"product?\":\"string\",\"workspace_id?\":[\"integer\",\"null\"]}}}",
+   "hitl": false,
+   "label": "reads usage billing state"
+  },
+  {
+   "key": "GET /api/v1/workspaces/plan_details",
+   "searchable": "GET /api/v1/workspaces/plan_details Plan Details Lists details of the workspace's current plan and usage workspace_id",
+   "content": "{\"summary\":\"Plan Details\",\"description\":\"Lists details of the workspace's current plan and usage\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/workspaces/plan_details\",\"query\":{\"workspace_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads plan Details"
+  },
+  {
+   "key": "GET /api/v1/workspaces/invitations",
+   "searchable": "GET /api/v1/workspaces/invitations Invitations Return a list of user emails who have a pending invitation to a workspace.\n\nThe list is not paginated. All workspace members can access this list. workspace_id",
+   "content": "{\"summary\":\"Invitations\",\"description\":\"Return a list of user emails who have a pending invitation to a workspace.\\n\\nThe list is not paginated. All workspace members can access this list.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/workspaces/invitations\",\"query\":{\"workspace_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads invitations"
+  },
+  {
+   "key": "GET /api/v1/workspaces/users",
+   "searchable": "GET /api/v1/workspaces/users Get Workspaces Users Returns all workspace_users for a given workspace if workspace_id is\nprovided. Otherwise, returns all workspace_users for all workspaces that\nthe requesting user is part of.\n\n_Not accessible by guests._ workspace_id cursor limit sort",
+   "content": "{\"summary\":\"Get Workspaces Users\",\"description\":\"Returns all workspace_users for a given workspace if workspace_id is\\nprovided. Otherwise, returns all workspace_users for all workspaces that\\nthe requesting user is part of.\\n\\n_Not accessible by guests._\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/workspaces/users\",\"query\":{\"workspace_id?\":[\"integer\",\"null\"],\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\",\"sort?\":[\"id\",\"name\"]}}}",
+   "hitl": false,
+   "label": "gets workspaces users"
+  },
+  {
+   "key": "POST /api/v1/workspaces/join",
+   "searchable": "POST /api/v1/workspaces/join Join Join a workspace via link or via workspace ID, if the user can auto-join\nthe workspace by domain.\n\n## Joining by Domain\nThis is possible if:\n- The user is verified\n- The user has a user e-mail belonging to a domain that is set\n  as a domain name for a workspace\n- That workspace has the auto-join by domain feature enabled invite_code workspace_id",
+   "content": "{\"summary\":\"Join\",\"description\":\"Join a workspace via link or via workspace ID, if the user can auto-join\\nthe workspace by domain.\\n\\n## Joining by Domain\\nThis is possible if:\\n- The user is verified\\n- The user has a user e-mail belonging to a domain that is set\\n  as a domain name for a workspace\\n- That workspace has the auto-join by domain feature enabled\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/workspaces/join\",\"body\":{\"invite_code?\":[\"string\",\"null\"],\"workspace_id?\":[\"integer\",\"null\"]}}}",
+   "hitl": true,
+   "label": "joins"
+  },
+  {
+   "key": "POST /api/v1/workspaces/logo",
+   "searchable": "POST /api/v1/workspaces/logo Update Logo Upload an image to be used as the workspace logo. Similar to a user’s\navatar. If `delete` is set to true, it removes the logo completely and does\nnot return any `logo_*` attribute. workspace_id delete file",
+   "content": "{\"summary\":\"Update Logo\",\"description\":\"Upload an image to be used as the workspace logo. Similar to a user’s\\navatar. If `delete` is set to true, it removes the logo completely and does\\nnot return any `logo_*` attribute.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/workspaces/logo\",\"body\":{\"workspace_id\":\"integer\",\"delete?\":\"boolean\",\"file\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates logo"
+  },
+  {
+   "key": "POST /api/v1/workspaces/{workspace_id}/users/{user_id}",
+   "searchable": "POST /api/v1/workspaces/{workspace_id}/users/{user_id} Update Workspace User Updates a workspace user's role. workspace_id user_id role",
+   "content": "{\"summary\":\"Update Workspace User\",\"description\":\"Updates a workspace user's role.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/workspaces/{workspace_id}/users/{user_id}\",\"path_params\":{\"workspace_id\":\"integer\",\"user_id\":\"integer\"},\"body\":{\"role\":[\"ADMIN\",\"MEMBER\",\"GUEST\"]}}}",
+   "hitl": true,
+   "label": "updates workspace user"
+  },
+  {
+   "key": "DELETE /api/v1/workspaces/{workspace_id}/users/{user_id}",
+   "searchable": "DELETE /api/v1/workspaces/{workspace_id}/users/{user_id} Remove Workspace User Removes a user from a workspace. workspace_id user_id",
+   "content": "{\"summary\":\"Remove Workspace User\",\"description\":\"Removes a user from a workspace.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v1/workspaces/{workspace_id}/users/{user_id}\",\"path_params\":{\"workspace_id\":\"integer\",\"user_id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "removes workspace user"
+  },
+  {
+   "key": "POST /api/v1/templates/import_into_project_from_template_id",
+   "searchable": "POST /api/v1/templates/import_into_project_from_template_id Import Into Project From Template Id Import a saved template into an existing project.\n\nThe target project must exist and must not be frozen. The response includes\nthe imported objects so clients can update local state immediately.\nTasks imported from personal templates are unassigned. project_id template_id locale",
+   "content": "{\"summary\":\"Import Into Project From Template Id\",\"description\":\"Import a saved template into an existing project.\\n\\nThe target project must exist and must not be frozen. The response includes\\nthe imported objects so clients can update local state immediately.\\nTasks imported from personal templates are unassigned.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/templates/import_into_project_from_template_id\",\"body\":{\"project_id\":\"string\",\"template_id\":\"string\",\"locale?\":\"string\"}}}",
+   "hitl": true,
+   "label": "imports into project from template id"
+  },
+  {
+   "key": "POST /api/v1/templates/import_into_project_from_file",
+   "searchable": "POST /api/v1/templates/import_into_project_from_file Import Into Project From File A template can be imported in an existing project, or in a newly created one.\n\nUpload a file suitable to be passed as a template to be imported into a project. project_id file",
+   "content": "{\"summary\":\"Import Into Project From File\",\"description\":\"A template can be imported in an existing project, or in a newly created one.\\n\\nUpload a file suitable to be passed as a template to be imported into a project.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/templates/import_into_project_from_file\",\"body\":{\"project_id\":\"string\",\"file\":\"string\"}}}",
+   "hitl": true,
+   "label": "imports into project from file"
+  },
+  {
+   "key": "POST /api/v1/templates/create_project_from_file",
+   "searchable": "POST /api/v1/templates/create_project_from_file Create Project From File A template can be imported in an existing project, or in a newly created one.\n\nUpload a file suitable to be passed as a template to be imported into a project. name workspace_id file",
+   "content": "{\"summary\":\"Create Project From File\",\"description\":\"A template can be imported in an existing project, or in a newly created one.\\n\\nUpload a file suitable to be passed as a template to be imported into a project.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/templates/create_project_from_file\",\"body\":{\"name\":\"string\",\"workspace_id?\":[\"string\",\"null\"],\"file\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates project from file"
+  },
+  {
+   "key": "POST /api/v1/templates/generate_description",
+   "searchable": "POST /api/v1/templates/generate_description Generate Description Generates an AI description from a project or saved template. Supply `project_id`\nor `template_id`. Requires `data:read_write`, access to the source and the AI template descriptions feature. project_id template_id locale",
+   "content": "{\"summary\":\"Generate Description\",\"description\":\"Generates an AI description from a project or saved template. Supply `project_id`\\nor `template_id`. Requires `data:read_write`, access to the source and the AI template descriptions feature.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/templates/generate_description\",\"body\":{\"project_id?\":[\"string\",\"null\"],\"template_id?\":[\"string\",\"null\"],\"locale?\":\"string\"}}}",
+   "hitl": true,
+   "label": "generates description"
+  },
+  {
+   "key": "GET /api/v1/templates/categories",
+   "searchable": "GET /api/v1/templates/categories Categories List curated template categories. Authentication is not required. template_type locale",
+   "content": "{\"summary\":\"Categories\",\"description\":\"List curated template categories. Authentication is not required.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/templates/categories\",\"query\":{\"template_type?\":[\"setup\",\"project\",\"all\"],\"locale?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads categories"
+  },
+  {
+   "key": "GET /api/v1/templates/preview",
+   "searchable": "GET /api/v1/templates/preview Preview Project Preview a project's template graph. Requires `data:read` and project export permission.\n\nSet `resolve_dates=false` to preserve raw date strings for a template editor. project_id resolve_dates",
+   "content": "{\"summary\":\"Preview Project\",\"description\":\"Preview a project's template graph. Requires `data:read` and project export permission.\\n\\nSet `resolve_dates=false` to preserve raw date strings for a template editor.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/templates/preview\",\"query\":{\"project_id\":\"string\",\"resolve_dates?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "previews project"
+  },
+  {
+   "key": "PUT /api/v1/templates/user/{template_id}",
+   "searchable": "PUT /api/v1/templates/user/{template_id} Update User Template Updates a template's metadata and, optionally, its content.\n\nTask assignments in replacement content are retained only for workspace templates.\n\nRequires `data:read_write` and template edit permission. Omitted metadata stays\nunchanged. Supply `content` or `project_id` to replace the graph. A shared workspace\ntemplate can be edited by its author or a workspace admin; restricted templates\nremain author-only, and only the author may change sharing.\n\nIf workspace membership repeatedly changes during saving, retry the same\nrequest after the 409 `WORKSPACE_TEMPLATE_MEMBERSHIP_CHANGED` response. template_id name description project_id color workspace_id shared_with_workspace_members content",
+   "content": "{\"summary\":\"Update User Template\",\"description\":\"Updates a template's metadata and, optionally, its content.\\n\\nTask assignments in replacement content are retained only for workspace templates.\\n\\nRequires `data:read_write` and template edit permission. Omitted metadata stays\\nunchanged. Supply `content` or `project_id` to replace the graph. A shared workspace\\ntemplate can be edited by its author or a workspace admin; restricted templates\\nremain author-only, and only the author may change sharing.\\n\\nIf workspace membership repeatedly changes during saving, retry the same\\nrequest after the 409 `WORKSPACE_TEMPLATE_MEMBERSHIP_CHANGED` response.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v1/templates/user/{template_id}\",\"path_params\":{\"template_id\":\"string\"},\"body\":{\"name?\":[\"string\",\"null\"],\"description?\":[\"string\",\"null\"],\"project_id?\":[\"string\",\"null\"],\"color?\":[[[\"berry_red\",\"red\",\"orange\",\"yellow\",\"olive_green\",\"lime_green\",\"green\",\"mint_green\",\"teal\",\"sky_blue\",\"light_blue\",\"blue\",\"grape\",\"violet\",\"lavender\",\"magenta\",\"salmon\",\"charcoal\",\"grey\",\"taupe\"],[30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49]],\"null\"],\"workspace_id?\":[\"string\",\"null\"],\"shared_with_workspace_members?\":[\"boolean\",\"null\"],\"content?\":[{\"projects?\":[{\"view_style?\":[\"list\",\"board\",\"calendar\",\"table\"],\"description?\":\"string\",\"icon?\":[[\"briefcase\",\"folder\",\"diagram\",\"headset\",\"microphone\",\"flag\",\"bullseye\",\"house\",\"heart\",\"airplane\",\"gift\",\"pin\",\"school_cap\",\"lightbulb\",\"star\",\"command_prompt\",\"laptop\",\"envelope\",\"calendar\",\"person\",\"sofa\",\"cup_and_heat_waves\",\"paintpalette\",\"broom\",\"sun_max\",\"moon\",\"beach_umbrella\",\"pizza\",\"checkmark_line_3\",\"basketball\",\"face_smiling\",\"dog\",\"dollarsign\",\"smartphone\",\"person_2\",\"chart_line_uptrend_xyaxis_in_square\",\"laboratory_flask\",\"telescope\",\"book\",\"document\",\"sparkles\",\"video\",\"paintbrush\",\"puzzlepiece_extension\",\"clock\",\"pills\",\"birthday_cake\",\"stethoscope\",\"apple\"],\"null\"]}],\"project_view_options_defaults?\":[{\"calendar_settings\":{\"layout?\":[\"WEEK\",\"MONTH\"],\"visible_day_count?\":[[1,3,7],\"null\"],\"color?\":[[\"PRIORITY\",\"LABEL\",\"PROJECT\"],\"null\"]}}],\"sections?\":[{\"id\":\"string\",\"name\":\"string\",\"description?\":[\"string\",\"null\"]}],\"items?\":[{\"id\":\"string\",\"parent_id?\":[\"string\",\"null\"],\"section_id?\":[\"string\",\"null\"],\"content?\":\"string\",\"description?\":\"string\",\"priority?\":\"integer\",\"labels?\":[\"string\"],\"due?\":[[{\"date\":\"string\",\"lang?\":[\"string\",\"null\"],\"string?\":[\"string\",\"null\"],\"timezone?\":[\"string\",\"null\"],\"is_recurring?\":\"boolean\"},{\"string\":\"string\",\"lang?\":[\"string\",\"null\"],\"date_type?\":[[\"floating_date\",\"floating_datetime\",\"fixed_datetime\"],\"null\"],\"time?\":[\"string\",\"null\"],\"timezone?\":[\"string\",\"null\"]}],\"null\"],\"deadline?\":[[{\"date\":\"string\",\"lang?\":[\"string\",\"null\"]},{\"string\":\"string\",\"lang?\":[\"string\",\"null\"]}],\"null\"],\"duration?\":[{\"amount\":\"integer\",\"unit\":[\"minute\",\"day\"]},\"null\"],\"responsible_uid?\":[\"string\",\"null\"],\"assigned_by_uid?\":[\"string\",\"null\"]}],\"notes?\":[{\"content?\":\"string\",\"posted_uid?\":[\"string\",\"null\"],\"posted_at?\":[\"string\",\"null\"],\"file_attachment?\":[{\"file_name\":\"string\",\"file_url?\":[\"string\",\"null\"],\"file_size?\":[\"integer\",\"null\"],\"file_type?\":[\"string\",\"null\"],\"image?\":[\"string\",\"null\"],\"upload_state?\":[\"string\",\"null\"]},\"null\"],\"item_id\":\"string\"}],\"project_notes?\":[{\"content?\":\"string\",\"posted_uid?\":[\"string\",\"null\"],\"posted_at?\":[\"string\",\"null\"],\"file_attachment?\":[{\"file_name\":\"string\",\"file_url?\":[\"string\",\"null\"],\"file_size?\":[\"integer\",\"null\"],\"file_type?\":[\"string\",\"null\"],\"image?\":[\"string\",\"null\"],\"upload_state?\":[\"string\",\"null\"]},\"null\"]}]},\"null\"]}}}",
+   "hitl": true,
+   "label": "updates user template"
+  },
+  {
+   "key": "GET /api/v1/templates/file",
+   "searchable": "GET /api/v1/templates/file Export As File Download a project as UTF-8 CSV. Requires `data:read` and project export permission.\n\nOn v1.6+, dated tasks also get `DATE_TYPE` and `DATE_TIME` columns, and\n`TIMEZONE` holds the task's own timezone only for `fixed_datetime` dues.\nOlder versions write the exporting user's timezone on every row. With\n`use_relative_dates=false`, non-recurring dues are ISO 8601 values. project_id use_relative_dates",
+   "content": "{\"summary\":\"Export As File\",\"description\":\"Download a project as UTF-8 CSV. Requires `data:read` and project export permission.\\n\\nOn v1.6+, dated tasks also get `DATE_TYPE` and `DATE_TIME` columns, and\\n`TIMEZONE` holds the task's own timezone only for `fixed_datetime` dues.\\nOlder versions write the exporting user's timezone on every row. With\\n`use_relative_dates=false`, non-recurring dues are ISO 8601 values.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/templates/file\",\"query\":{\"project_id\":\"string\",\"use_relative_dates?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "exports as File"
+  },
+  {
+   "key": "POST /api/v1/templates/user",
+   "searchable": "POST /api/v1/templates/user Create User Template Creates a template from a project or a content graph. Requires `data:read_write`.\n\nTask assignments are retained only when the resulting template belongs to a workspace.\n\n`project_id` is always required. With `content` unset, its content is\nexported as-is. With `content` set, project_id is only used to check\naccess, set the template's source project, and (with `for_workspace`)\nderive the workspace to associate the template with - the content graph\nis used for the template's content instead of an export of the project.\n\nIf workspace membership repeatedly changes during saving, retry the same\nrequest after the 409 `WORKSPACE_TEMPLATE_MEMBERSHIP_CHANGED` response. template_type name description project_id color for_workspace content",
+   "content": "{\"summary\":\"Create User Template\",\"description\":\"Creates a template from a project or a content graph. Requires `data:read_write`.\\n\\nTask assignments are retained only when the resulting template belongs to a workspace.\\n\\n`project_id` is always required. With `content` unset, its content is\\nexported as-is. With `content` set, project_id is only used to check\\naccess, set the template's source project, and (with `for_workspace`)\\nderive the workspace to associate the template with - the content graph\\nis used for the template's content instead of an export of the project.\\n\\nIf workspace membership repeatedly changes during saving, retry the same\\nrequest after the 409 `WORKSPACE_TEMPLATE_MEMBERSHIP_CHANGED` response.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/templates/user\",\"body\":{\"template_type\":\"string\",\"name\":\"string\",\"description\":\"string\",\"project_id\":\"string\",\"color\":[[\"berry_red\",\"red\",\"orange\",\"yellow\",\"olive_green\",\"lime_green\",\"green\",\"mint_green\",\"teal\",\"sky_blue\",\"light_blue\",\"blue\",\"grape\",\"violet\",\"lavender\",\"magenta\",\"salmon\",\"charcoal\",\"grey\",\"taupe\"],[30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49]],\"for_workspace?\":\"boolean\",\"content?\":[{\"projects?\":[{\"view_style?\":[\"list\",\"board\",\"calendar\",\"table\"],\"description?\":\"string\",\"icon?\":[[\"briefcase\",\"folder\",\"diagram\",\"headset\",\"microphone\",\"flag\",\"bullseye\",\"house\",\"heart\",\"airplane\",\"gift\",\"pin\",\"school_cap\",\"lightbulb\",\"star\",\"command_prompt\",\"laptop\",\"envelope\",\"calendar\",\"person\",\"sofa\",\"cup_and_heat_waves\",\"paintpalette\",\"broom\",\"sun_max\",\"moon\",\"beach_umbrella\",\"pizza\",\"checkmark_line_3\",\"basketball\",\"face_smiling\",\"dog\",\"dollarsign\",\"smartphone\",\"person_2\",\"chart_line_uptrend_xyaxis_in_square\",\"laboratory_flask\",\"telescope\",\"book\",\"document\",\"sparkles\",\"video\",\"paintbrush\",\"puzzlepiece_extension\",\"clock\",\"pills\",\"birthday_cake\",\"stethoscope\",\"apple\"],\"null\"]}],\"project_view_options_defaults?\":[{\"calendar_settings\":{\"layout?\":[\"WEEK\",\"MONTH\"],\"visible_day_count?\":[[1,3,7],\"null\"],\"color?\":[[\"PRIORITY\",\"LABEL\",\"PROJECT\"],\"null\"]}}],\"sections?\":[{\"id\":\"string\",\"name\":\"string\",\"description?\":[\"string\",\"null\"]}],\"items?\":[{\"id\":\"string\",\"parent_id?\":[\"string\",\"null\"],\"section_id?\":[\"string\",\"null\"],\"content?\":\"string\",\"description?\":\"string\",\"priority?\":\"integer\",\"labels?\":[\"string\"],\"due?\":[[{\"date\":\"string\",\"lang?\":[\"string\",\"null\"],\"string?\":[\"string\",\"null\"],\"timezone?\":[\"string\",\"null\"],\"is_recurring?\":\"boolean\"},{\"string\":\"string\",\"lang?\":[\"string\",\"null\"],\"date_type?\":[[\"floating_date\",\"floating_datetime\",\"fixed_datetime\"],\"null\"],\"time?\":[\"string\",\"null\"],\"timezone?\":[\"string\",\"null\"]}],\"null\"],\"deadline?\":[[{\"date\":\"string\",\"lang?\":[\"string\",\"null\"]},{\"string\":\"string\",\"lang?\":[\"string\",\"null\"]}],\"null\"],\"duration?\":[{\"amount\":\"integer\",\"unit\":[\"minute\",\"day\"]},\"null\"],\"responsible_uid?\":[\"string\",\"null\"],\"assigned_by_uid?\":[\"string\",\"null\"]}],\"notes?\":[{\"content?\":\"string\",\"posted_uid?\":[\"string\",\"null\"],\"posted_at?\":[\"string\",\"null\"],\"file_attachment?\":[{\"file_name\":\"string\",\"file_url?\":[\"string\",\"null\"],\"file_size?\":[\"integer\",\"null\"],\"file_type?\":[\"string\",\"null\"],\"image?\":[\"string\",\"null\"],\"upload_state?\":[\"string\",\"null\"]},\"null\"],\"item_id\":\"string\"}],\"project_notes?\":[{\"content?\":\"string\",\"posted_uid?\":[\"string\",\"null\"],\"posted_at?\":[\"string\",\"null\"],\"file_attachment?\":[{\"file_name\":\"string\",\"file_url?\":[\"string\",\"null\"],\"file_size?\":[\"integer\",\"null\"],\"file_type?\":[\"string\",\"null\"],\"image?\":[\"string\",\"null\"],\"upload_state?\":[\"string\",\"null\"]},\"null\"]}]},\"null\"]}}}",
+   "hitl": true,
+   "label": "creates user template"
+  },
+  {
+   "key": "GET /api/v1/templates/url",
+   "searchable": "GET /api/v1/templates/url Export As Url Publish a project as a shareable template URL. Requires `data:read_write` and project export permission.\n\nThis stores a publicly accessible CSV artifact. No expiry is set on this URL.\nPass it to `https://todoist.com/api/v1/import/project_from_url?t_url=<url>` to share the template.\n\nOn v1.6+, dated tasks also get `DATE_TYPE` and `DATE_TIME` columns, and\n`TIMEZONE` holds the task's own timezone only for `fixed_datetime` dues.\nOlder versions write the exporting user's timezone on every row. With\n`use_relative_dates=false`, non-recurring dues are ISO 8601 values. project_id use_relative_dates",
+   "content": "{\"summary\":\"Export As Url\",\"description\":\"Publish a project as a shareable template URL. Requires `data:read_write` and project export permission.\\n\\nThis stores a publicly accessible CSV artifact. No expiry is set on this URL.\\nPass it to `https://todoist.com/api/v1/import/project_from_url?t_url=<url>` to share the template.\\n\\nOn v1.6+, dated tasks also get `DATE_TYPE` and `DATE_TIME` columns, and\\n`TIMEZONE` holds the task's own timezone only for `fixed_datetime` dues.\\nOlder versions write the exporting user's timezone on every row. With\\n`use_relative_dates=false`, non-recurring dues are ISO 8601 values.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/templates/url\",\"query\":{\"project_id\":\"string\",\"use_relative_dates?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "exports as Url"
+  },
+  {
+   "key": "GET /api/v1/templates/{template_id}/preview",
+   "searchable": "GET /api/v1/templates/{template_id}/preview Preview Template Preview a project or setup template without importing it.\n\nCurated templates support anonymous access and use a valid `data:read` actor when available.\nAny `UT_` ID requires `data:read` and the saved template's existing visibility permissions.\nRaw date strings are supported only for project templates. template_id locale for_workspace resolve_dates",
+   "content": "{\"summary\":\"Preview Template\",\"description\":\"Preview a project or setup template without importing it.\\n\\nCurated templates support anonymous access and use a valid `data:read` actor when available.\\nAny `UT_` ID requires `data:read` and the saved template's existing visibility permissions.\\nRaw date strings are supported only for project templates.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/templates/{template_id}/preview\",\"path_params\":{\"template_id\":\"string\"},\"query\":{\"locale?\":\"string\",\"for_workspace?\":\"boolean\",\"resolve_dates?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "previews template"
+  },
+  {
+   "key": "POST /api/v1/templates/{template_id}/use",
+   "searchable": "POST /api/v1/templates/{template_id}/use Use Template Create a project or a complete setup from a template. Requires `data:read_write`.\n\nSaved workspace templates can only be used in their associated workspace.\nReturns the created sync-style graph, with tasks in `items` and comments in `notes`. template_id locale workspace_id folder_id",
+   "content": "{\"summary\":\"Use Template\",\"description\":\"Create a project or a complete setup from a template. Requires `data:read_write`.\\n\\nSaved workspace templates can only be used in their associated workspace.\\nReturns the created sync-style graph, with tasks in `items` and comments in `notes`.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/templates/{template_id}/use\",\"path_params\":{\"template_id\":\"string\"},\"body\":{\"locale?\":\"string\",\"workspace_id?\":[\"string\",\"null\"],\"folder_id?\":[\"string\",\"null\"]}}}",
+   "hitl": true,
+   "label": "uses template"
+  },
+  {
+   "key": "POST /api/v1/payments/cancel_plan_with_redirect_to_stripe",
+   "searchable": "POST /api/v1/payments/cancel_plan_with_redirect_to_stripe Cancel Plan With Redirect To Stripe Start a hosted cancellation flow and return the redirect URL. reason_flag reason_description reason_text return_url",
+   "content": "{\"summary\":\"Cancel Plan With Redirect To Stripe\",\"description\":\"Start a hosted cancellation flow and return the redirect URL.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/payments/cancel_plan_with_redirect_to_stripe\",\"body\":{\"reason_flag?\":\"string\",\"reason_description?\":\"string\",\"reason_text?\":\"string\",\"return_url?\":\"string\"}}}",
+   "hitl": true,
+   "label": "cancels plan with redirect to stripe"
+  },
+  {
+   "key": "POST /api/v1/payments/get_subscription_info",
+   "searchable": "POST /api/v1/payments/get_subscription_info Get Subscription Info Return the current user's subscription state.",
+   "content": "{\"summary\":\"Get Subscription Info\",\"description\":\"Return the current user's subscription state.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/payments/get_subscription_info\"}}",
+   "hitl": false,
+   "label": "gets subscription info"
+  },
+  {
+   "key": "POST /api/v1/payments/reactivate_plan",
+   "searchable": "POST /api/v1/payments/reactivate_plan Reactivate Plan Reactivate a previously canceled subscription.\n\nReturns the fresh `SubscriptionInfo` after reactivation so callers can\navoid a follow-up fetch. Raises `NO_CANCELABLE_SUBSCRIPTION` if there is\nno active subscription to reactivate.",
+   "content": "{\"summary\":\"Reactivate Plan\",\"description\":\"Reactivate a previously canceled subscription.\\n\\nReturns the fresh `SubscriptionInfo` after reactivation so callers can\\navoid a follow-up fetch. Raises `NO_CANCELABLE_SUBSCRIPTION` if there is\\nno active subscription to reactivate.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/payments/reactivate_plan\"}}",
+   "hitl": true,
+   "label": "reactivates plan"
+  },
+  {
+   "key": "POST /api/v1/projects/from_template",
+   "searchable": "POST /api/v1/projects/from_template Create Project From Template Create a project from a template, returning only its ID and success status.\n\nRequires `data:read_write`. Setup templates are not supported. Workspace\ntemplates can only be imported into their associated workspace. Calendar\ndefaults are applied to the project according to the destination plan. template_id name locale workspace_id folder_id",
+   "content": "{\"summary\":\"Create Project From Template\",\"description\":\"Create a project from a template, returning only its ID and success status.\\n\\nRequires `data:read_write`. Setup templates are not supported. Workspace\\ntemplates can only be imported into their associated workspace. Calendar\\ndefaults are applied to the project according to the destination plan.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/projects/from_template\",\"body\":{\"template_id\":\"string\",\"name?\":\"string\",\"locale?\":\"string\",\"workspace_id?\":[\"string\",\"null\"],\"folder_id?\":[\"string\",\"null\"]}}}",
+   "hitl": true,
+   "label": "creates project from template"
+  },
+  {
+   "key": "GET /api/v1/projects/permissions",
+   "searchable": "GET /api/v1/projects/permissions Permissions Returns a list of all the available roles and the associated actions they can\nperform in a project.",
+   "content": "{\"summary\":\"Permissions\",\"description\":\"Returns a list of all the available roles and the associated actions they can\\nperform in a project.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/projects/permissions\"}}",
+   "hitl": false,
+   "label": "reads permissions"
+  },
+  {
+   "key": "GET /api/v1/projects/archived",
+   "searchable": "GET /api/v1/projects/archived Get Archived Get the user's archived projects. cursor limit",
+   "content": "{\"summary\":\"Get Archived\",\"description\":\"Get the user's archived projects.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/projects/archived\",\"query\":{\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets archived"
+  },
+  {
+   "key": "GET /api/v1/sections/archived",
+   "searchable": "GET /api/v1/sections/archived Get Archived Sections List the archived sections of a project, most recently archived first.\n\nWalk pages by passing the `next_cursor` value from the previous response as\n`cursor`. `last_seen_id` is an alternative; passing both is rejected. `completed_info`\nholds the completed-task count of each returned section, matched by\n`section_id`; sections with no completed tasks have no entry, so a missing\ncount means zero.\n\nReturns `FORBIDDEN` when the user cannot view the project's completed\ntasks, which includes projects not shared with them, and `NOT_FOUND` when\nthe project itself cannot be found. project_id last_seen_id cursor limit",
+   "content": "{\"summary\":\"Get Archived Sections\",\"description\":\"List the archived sections of a project, most recently archived first.\\n\\nWalk pages by passing the `next_cursor` value from the previous response as\\n`cursor`. `last_seen_id` is an alternative; passing both is rejected. `completed_info`\\nholds the completed-task count of each returned section, matched by\\n`section_id`; sections with no completed tasks have no entry, so a missing\\ncount means zero.\\n\\nReturns `FORBIDDEN` when the user cannot view the project's completed\\ntasks, which includes projects not shared with them, and `NOT_FOUND` when\\nthe project itself cannot be found.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/sections/archived\",\"query\":{\"project_id\":\"string\",\"last_seen_id?\":[\"string\",\"null\"],\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets archived sections"
+  },
+  {
+   "key": "POST /api/v1/projects/import",
+   "searchable": "POST /api/v1/projects/import Create Project From Csv Create a project from CSV and return its ID and imported objects.\n\nSend a multipart file upload or raw CSV request body. For raw CSV, pass name\nand optional workspace_id as query parameters. Invalid UTF-8 bytes are replaced. name workspace_id name workspace_id file",
+   "content": "{\"summary\":\"Create Project From Csv\",\"description\":\"Create a project from CSV and return its ID and imported objects.\\n\\nSend a multipart file upload or raw CSV request body. For raw CSV, pass name\\nand optional workspace_id as query parameters. Invalid UTF-8 bytes are replaced.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/projects/import\",\"query\":{\"name?\":\"string\",\"workspace_id?\":[\"string\",\"null\"]},\"body\":{\"name\":\"string\",\"workspace_id?\":[\"string\",\"null\"],\"file\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates project from csv"
+  },
+  {
+   "key": "GET /api/v1/projects/search",
+   "searchable": "GET /api/v1/projects/search Search Projects Search active user projects by name.\n\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination. query cursor limit",
+   "content": "{\"summary\":\"Search Projects\",\"description\":\"Search active user projects by name.\\n\\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/projects/search\",\"query\":{\"query\":\"string\",\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "searches projects"
+  },
+  {
+   "key": "GET /api/v1/sections/search",
+   "searchable": "GET /api/v1/sections/search Search Sections Search active sections by name, optionally filtered by project or workspace.\n\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination. query project_id workspace_id cursor limit",
+   "content": "{\"summary\":\"Search Sections\",\"description\":\"Search active sections by name, optionally filtered by project or workspace.\\n\\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/sections/search\",\"query\":{\"query\":\"string\",\"project_id?\":[\"string\",\"null\"],\"workspace_id?\":[\"integer\",\"null\"],\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "searches sections"
+  },
+  {
+   "key": "POST /api/v1/projects/{project_id}/import_template",
+   "searchable": "POST /api/v1/projects/{project_id}/import_template Import Project Template Import a project template, returning tasks, comments, reminders and applied defaults.\n\nRequires `data:read_write` and permission to apply templates to the project.\nThe project must be active and unfrozen. Workspace templates can only be\nimported into their associated workspace. Setup templates are rejected; use\n`/templates/{template_id}/use`. The `projects` array is empty. project_id template_id locale",
+   "content": "{\"summary\":\"Import Project Template\",\"description\":\"Import a project template, returning tasks, comments, reminders and applied defaults.\\n\\nRequires `data:read_write` and permission to apply templates to the project.\\nThe project must be active and unfrozen. Workspace templates can only be\\nimported into their associated workspace. Setup templates are rejected; use\\n`/templates/{template_id}/use`. The `projects` array is empty.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/projects/{project_id}/import_template\",\"path_params\":{\"project_id\":\"string\"},\"body\":{\"template_id\":\"string\",\"locale?\":\"string\"}}}",
+   "hitl": true,
+   "label": "imports project template"
+  },
+  {
+   "key": "GET /api/v1/projects/{project_id}/collaborators",
+   "searchable": "GET /api/v1/projects/{project_id}/collaborators Get Project Collaborators Get all collaborators for a given project.\n\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination. project_id cursor limit public_key",
+   "content": "{\"summary\":\"Get Project Collaborators\",\"description\":\"Get all collaborators for a given project.\\n\\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/projects/{project_id}/collaborators\",\"path_params\":{\"project_id\":\"string\"},\"query\":{\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\",\"public_key?\":[\"string\",\"null\"]}}}",
+   "hitl": false,
+   "label": "gets project collaborators"
+  },
+  {
+   "key": "POST /api/v1/projects/{project_id}/unarchive",
+   "searchable": "POST /api/v1/projects/{project_id}/unarchive Unarchive Project Marks a previously archived project as active again. For personal projects, this\nwill make the project visible again for the initiating user. For workspace projects,\nthis will make the project visible again for all applicable workspace users. project_id",
+   "content": "{\"summary\":\"Unarchive Project\",\"description\":\"Marks a previously archived project as active again. For personal projects, this\\nwill make the project visible again for the initiating user. For workspace projects,\\nthis will make the project visible again for all applicable workspace users.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/projects/{project_id}/unarchive\",\"path_params\":{\"project_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "unarchives project"
+  },
+  {
+   "key": "POST /api/v1/sections/{section_id}/unarchive",
+   "searchable": "POST /api/v1/sections/{section_id}/unarchive Unarchive Section Marks a section as active again. section_id",
+   "content": "{\"summary\":\"Unarchive Section\",\"description\":\"Marks a section as active again.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/sections/{section_id}/unarchive\",\"path_params\":{\"section_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "unarchives section"
+  },
+  {
+   "key": "POST /api/v1/comments/{comment_id}/reactions",
+   "searchable": "POST /api/v1/comments/{comment_id}/reactions Add Comment Reaction Adds the authenticated user's reaction to a task or project comment and returns the updated comment.\n\nAdding a reaction the user has already added leaves the reactions unchanged.\nReturns an error if the comment's stored reactions would exceed 65,535 bytes. comment_id reaction",
+   "content": "{\"summary\":\"Add Comment Reaction\",\"description\":\"Adds the authenticated user's reaction to a task or project comment and returns the updated comment.\\n\\nAdding a reaction the user has already added leaves the reactions unchanged.\\nReturns an error if the comment's stored reactions would exceed 65,535 bytes.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/comments/{comment_id}/reactions\",\"path_params\":{\"comment_id\":\"string\"},\"body\":{\"reaction\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds comment reaction"
+  },
+  {
+   "key": "POST /api/v1/projects/{project_id}/archive",
+   "searchable": "POST /api/v1/projects/{project_id}/archive Archive Project Marks a project as archived. For personal projects, this will archive it just for\nthe initiating user (leaving it visible to any other collaborators). For workspace\nprojects, this will archive it for all workspace users, removing it from view. project_id",
+   "content": "{\"summary\":\"Archive Project\",\"description\":\"Marks a project as archived. For personal projects, this will archive it just for\\nthe initiating user (leaving it visible to any other collaborators). For workspace\\nprojects, this will archive it for all workspace users, removing it from view.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/projects/{project_id}/archive\",\"path_params\":{\"project_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "archives project"
+  },
+  {
+   "key": "POST /api/v1/sections/{section_id}/archive",
+   "searchable": "POST /api/v1/sections/{section_id}/archive Archive Section Marks a section as archived. section_id",
+   "content": "{\"summary\":\"Archive Section\",\"description\":\"Marks a section as archived.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/sections/{section_id}/archive\",\"path_params\":{\"section_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "archives section"
+  },
+  {
+   "key": "POST /api/v1/projects/{project_id}/import",
+   "searchable": "POST /api/v1/projects/{project_id}/import Import Project Csv Import CSV into an existing project and return the imported objects.\n\nSend a multipart file upload or raw CSV request body. CSV is decoded as UTF-8,\nreplacing invalid bytes, and must include TYPE and CONTENT header columns. project_id file",
+   "content": "{\"summary\":\"Import Project Csv\",\"description\":\"Import CSV into an existing project and return the imported objects.\\n\\nSend a multipart file upload or raw CSV request body. CSV is decoded as UTF-8,\\nreplacing invalid bytes, and must include TYPE and CONTENT header columns.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/projects/{project_id}/import\",\"path_params\":{\"project_id\":\"string\"},\"body\":{\"file\":\"string\"}}}",
+   "hitl": true,
+   "label": "imports project Csv"
+  },
+  {
+   "key": "POST /api/v1/projects/{project_id}/join",
+   "searchable": "POST /api/v1/projects/{project_id}/join Join _Only used for workspaces_\n\nThis endpoint is used to join a workspace project by a workspace_user and\nis only usable by the workspace user. project_id",
+   "content": "{\"summary\":\"Join\",\"description\":\"_Only used for workspaces_\\n\\nThis endpoint is used to join a workspace project by a workspace_user and\\nis only usable by the workspace user.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/projects/{project_id}/join\",\"path_params\":{\"project_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "joins"
+  },
+  {
+   "key": "GET /api/v1/backups/download",
+   "searchable": "GET /api/v1/backups/download Download Backup Download a backup archive.\n\nThis endpoint requires the `data:read_write` scope. The `backups:read`\nscope only grants access to `GET /api/v1/backups`.\n\nValidates that the requested backup belongs to the authenticated user and\nredirects to a signed CloudFront URL that expires after one minute. file",
+   "content": "{\"summary\":\"Download Backup\",\"description\":\"Download a backup archive.\\n\\nThis endpoint requires the `data:read_write` scope. The `backups:read`\\nscope only grants access to `GET /api/v1/backups`.\\n\\nValidates that the requested backup belongs to the authenticated user and\\nredirects to a signed CloudFront URL that expires after one minute.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/backups/download\",\"query\":{\"file\":\"string\"}}}",
+   "hitl": false,
+   "label": "downloads backup"
+  },
+  {
+   "key": "GET /api/v1/labels/shared",
+   "searchable": "GET /api/v1/labels/shared Shared Labels Returns a set of unique strings containing [shared\nlabels](https://www.todoist.com/help/articles/introduction-to-labels-dSo2eE#h_01HE1NNWMV8MCXNVF10GT13ZEX)\nfrom active tasks. omit_personal cursor limit",
+   "content": "{\"summary\":\"Shared Labels\",\"description\":\"Returns a set of unique strings containing [shared\\nlabels](https://www.todoist.com/help/articles/introduction-to-labels-dSo2eE#h_01HE1NNWMV8MCXNVF10GT13ZEX)\\nfrom active tasks.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/labels/shared\",\"query\":{\"omit_personal?\":\"boolean\",\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads shared Labels"
+  },
+  {
+   "key": "GET /api/v1/tasks/filter",
+   "searchable": "GET /api/v1/tasks/filter Get Tasks By Filter Get all tasks matching the filter.\n\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination. query lang cursor limit",
+   "content": "{\"summary\":\"Get Tasks By Filter\",\"description\":\"Get all tasks matching the filter.\\n\\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/tasks/filter\",\"query\":{\"query\":\"string\",\"lang?\":[\"string\",\"null\"],\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets tasks by filter"
+  },
+  {
+   "key": "POST /api/v1/tasks/quick",
+   "searchable": "POST /api/v1/tasks/quick Quick Add Add a new task using Quick Add with natural language processing.\n\nQuick Add allows creating tasks with rich metadata using natural language text.\nThis endpoint uses the same parsing engine as Todoist's official clients,\nsupporting dates, projects, labels, priorities, assignees, and more in a single\ntext string.\n\n## Basic Syntax Overview\n\n- **Due dates**: Natural language like `today`, `tomorrow at 5pm`, `next Monday`\n- **Projects**: `#ProjectName` (use `#My\\\\ Project` for names with spaces)\n- **Sections**: `/SectionName` (requires a project to be specified)\n- **Labels**: `@labelname` (multiple labels supported)\n- **Priority**: `p1` to `p4`, `P1` to `P4`, or `!!1` to `!!4`\n- **Assignees**: `+Name` (requires a project to be specified)\n- **Deadlines**: `{date expression}` (e.g., `{tomorrow}`, `{in 3 days}`)\n- **Reminders**: `!30m` (30 min before), `!1h` (1 hour before), `!0mb` (at due time),\n  `!14:00` (absolute time), `!30 min before` (verbose, English only)\n- **Descriptions**: ` // description text` (must be at the end)\n\n## Examples\n\n- `\"Buy milk today at 5pm #Shopping @groceries p1\"`\n- `\"Team meeting next Monday at 10am #Work +JohnDoe !30m\"`\n- `\"Review PR {Friday} // Check the new authentication flow\"`\n- `\"Submit report tomorrow #Work /Urgent @important // Include Q3 metrics\"`\n\n## Important Notes\n\n- Natural language date parsing supports multiple languages based on account settings\n- If parsing fails for any element, the task is still created (with unparsed text\n  remaining in the content)\n- Use the `meta` parameter to see detailed parsing results for debugging\n\nFor comprehensive documentation including all supported date formats, language\nsupport, and advanced syntax, see the\n[Quick Add help article](https://www.todoist.com/help/articles/use-task-quick-add-in-todoist-va4Lhpzz). text note reminder auto_reminder meta",
+   "content": "{\"summary\":\"Quick Add\",\"description\":\"Add a new task using Quick Add with natural language processing.\\n\\nQuick Add allows creating tasks with rich metadata using natural language text.\\nThis endpoint uses the same parsing engine as Todoist's official clients,\\nsupporting dates, projects, labels, priorities, assignees, and more in a single\\ntext string.\\n\\n## Basic Syntax Overview\\n\\n- **Due dates**: Natural language like `today`, `tomorrow at 5pm`, `next Monday`\\n- **Projects**: `#ProjectName` (use `#My\\\\\\\\ Project` for names with spaces)\\n- **Sections**: `/SectionName` (requires a project to be specified)\\n- **Labels**: `@labelname` (multiple labels supported)\\n- **Priority**: `p1` to `p4`, `P1` to `P4`, or `!!1` to `!!4`\\n- **Assignees**: `+Name` (requires a project to be specified)\\n- **Deadlines**: `{date expression}` (e.g., `{tomorrow}`, `{in 3 days}`)\\n- **Reminders**: `!30m` (30 min before), `!1h` (1 hour before), `!0mb` (at due time),\\n  `!14:00` (absolute time), `!30 min before` (verbose, English only)\\n- **Descriptions**: ` // description text` (must be at the end)\\n\\n## Examples\\n\\n- `\\\"Buy milk today at 5pm #Shopping @groceries p1\\\"`\\n- `\\\"Team meeting next Monday at 10am #Work +JohnDoe !30m\\\"`\\n- `\\\"Review PR {Friday} // Check the new authentication flow\\\"`\\n- `\\\"Submit report tomorrow #Work /Urgent @important // Include Q3 metrics\\\"`\\n\\n## Important Notes\\n\\n- Natural language date parsing supports multiple languages based on account settings\\n- If parsing fails for any element, the task is still created (with unparsed text\\n  remaining in the content)\\n- Use the `meta` parameter to see detailed parsing results for debugging\\n\\nFor comprehensive documentation including all supported date formats, language\\nsupport, and advanced syntax, see the\\n[Quick Add help article](https://www.todoist.com/help/articles/use-task-quick-add-in-todoist-va4Lhpzz).\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/tasks/quick\",\"body\":{\"text\":\"string\",\"note?\":[\"string\",\"null\"],\"reminder?\":[\"string\",\"null\"],\"auto_reminder?\":\"boolean\",\"meta?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "adds quick"
+  },
+  {
+   "key": "POST /api/v1/tasks/{task_id}/reopen",
+   "searchable": "POST /api/v1/tasks/{task_id}/reopen Reopen Task Reopens a task.\n\nAny ancestor tasks or sections will also be marked as uncomplete and\nrestored from history.\n\nThe reinstated tasks and sections will appear at the end of the list within\ntheir parent, after any previously active tasks. task_id",
+   "content": "{\"summary\":\"Reopen Task\",\"description\":\"Reopens a task.\\n\\nAny ancestor tasks or sections will also be marked as uncomplete and\\nrestored from history.\\n\\nThe reinstated tasks and sections will appear at the end of the list within\\ntheir parent, after any previously active tasks.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/tasks/{task_id}/reopen\",\"path_params\":{\"task_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "reopens task"
+  },
+  {
+   "key": "POST /api/v1/tasks/{task_id}/close",
+   "searchable": "POST /api/v1/tasks/{task_id}/close Close Task Closes a task.\n\nThe command performs in the same way as our official clients:\n\nRegular tasks are marked complete and moved to history, along with their\nsubtasks. Tasks with [recurring due\ndates](https://todoist.com/help/articles/introduction-to-recurring-dates-YUYVJJAV)\nwill be scheduled to their next occurrence. task_id",
+   "content": "{\"summary\":\"Close Task\",\"description\":\"Closes a task.\\n\\nThe command performs in the same way as our official clients:\\n\\nRegular tasks are marked complete and moved to history, along with their\\nsubtasks. Tasks with [recurring due\\ndates](https://todoist.com/help/articles/introduction-to-recurring-dates-YUYVJJAV)\\nwill be scheduled to their next occurrence.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/tasks/{task_id}/close\",\"path_params\":{\"task_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "closes task"
+  },
+  {
+   "key": "POST /api/v1/tasks/{task_id}/move",
+   "searchable": "POST /api/v1/tasks/{task_id}/move Move Task Moves task to another project, section or parent. task_id project_id section_id parent_id",
+   "content": "{\"summary\":\"Move Task\",\"description\":\"Moves task to another project, section or parent.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/tasks/{task_id}/move\",\"path_params\":{\"task_id\":\"string\"},\"body\":{\"project_id?\":[\"string\",\"null\"],\"section_id?\":[\"string\",\"null\"],\"parent_id?\":[\"string\",\"null\"]}}}",
+   "hitl": true,
+   "label": "moves task"
+  },
+  {
+   "key": "GET /api/v1/labels/{label_id}",
+   "searchable": "GET /api/v1/labels/{label_id} Get Label Return a personal label by ID.\n\nReturns `NOT_FOUND` when the label does not exist or the ID is invalid. label_id",
+   "content": "{\"summary\":\"Get Label\",\"description\":\"Return a personal label by ID.\\n\\nReturns `NOT_FOUND` when the label does not exist or the ID is invalid.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/labels/{label_id}\",\"path_params\":{\"label_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets label"
+  },
+  {
+   "key": "POST /api/v1/labels/{label_id}",
+   "searchable": "POST /api/v1/labels/{label_id} Update Label Update a personal label.\n\nAt least one mutable field must be provided. Passing `null` for an optional\nfield keeps the existing value unchanged. label_id name color is_favorite order_key",
+   "content": "{\"summary\":\"Update Label\",\"description\":\"Update a personal label.\\n\\nAt least one mutable field must be provided. Passing `null` for an optional\\nfield keeps the existing value unchanged.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/labels/{label_id}\",\"path_params\":{\"label_id\":\"integer\"},\"body\":{\"name?\":[\"string\",\"null\"],\"color?\":[[[\"berry_red\",\"red\",\"orange\",\"yellow\",\"olive_green\",\"lime_green\",\"green\",\"mint_green\",\"teal\",\"sky_blue\",\"light_blue\",\"blue\",\"grape\",\"violet\",\"lavender\",\"magenta\",\"salmon\",\"charcoal\",\"grey\",\"taupe\"],[30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49]],\"null\"],\"is_favorite?\":[\"boolean\",\"null\"],\"order_key?\":[\"string\",\"null\"]}}}",
+   "hitl": true,
+   "label": "updates label"
+  },
+  {
+   "key": "DELETE /api/v1/labels/{label_id}",
+   "searchable": "DELETE /api/v1/labels/{label_id} Delete Label Deletes a personal label. All instances of the label will be removed from tasks label_id",
+   "content": "{\"summary\":\"Delete Label\",\"description\":\"Deletes a personal label. All instances of the label will be removed from tasks\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v1/labels/{label_id}\",\"path_params\":{\"label_id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes label"
+  },
+  {
+   "key": "PUT /api/v1/notification_setting",
+   "searchable": "PUT /api/v1/notification_setting Update Notification Setting Update a notification delivery preference.\n\nThe API accepts the legacy `dont_notify` flag and stores the inverse as the\nuser's delivery preference for the requested notification type and channel. notification_type service dont_notify",
+   "content": "{\"summary\":\"Update Notification Setting\",\"description\":\"Update a notification delivery preference.\\n\\nThe API accepts the legacy `dont_notify` flag and stores the inverse as the\\nuser's delivery preference for the requested notification type and channel.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v1/notification_setting\",\"body\":{\"notification_type\":[\"note_added\",\"item_assigned\",\"item_completed\",\"item_uncompleted\",\"karma_level\",\"share_invitation_sent\",\"share_invitation_accepted\",\"share_invitation_rejected\",\"share_invitation_blocked_by_project_limit\",\"user_left_project\",\"user_removed_from_project\",\"teams_workspace_upgraded\",\"teams_workspace_canceled\",\"teams_workspace_payment_failed\",\"pro_trial_started\",\"pro_trial_ended\",\"workspace_invitation_created\",\"workspace_invitation_accepted\",\"workspace_invitation_rejected\",\"project_archived\",\"project_moved\",\"removed_from_workspace\",\"workspace_deleted\",\"message\",\"workspace_user_joined_by_domain\",\"price_increase_new_pro_users\",\"price_increase_new_team\",\"price_increase_new_team_trial\",\"price_increase_android\",\"workspace_team_cohort_tagged\"],\"service\":[\"email\",\"push\"],\"dont_notify?\":[\"boolean\",\"null\"]}}}",
+   "hitl": true,
+   "label": "updates notification setting"
+  },
+  {
+   "key": "GET /api/v1/location_reminders/{reminder_id}",
+   "searchable": "GET /api/v1/location_reminders/{reminder_id} Get Location Reminder Return a single location reminder by ID. reminder_id",
+   "content": "{\"summary\":\"Get Location Reminder\",\"description\":\"Return a single location reminder by ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/location_reminders/{reminder_id}\",\"path_params\":{\"reminder_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets location reminder"
+  },
+  {
+   "key": "POST /api/v1/location_reminders/{reminder_id}",
+   "searchable": "POST /api/v1/location_reminders/{reminder_id} Update Location Reminder Update an existing location reminder. reminder_id name loc_lat loc_long loc_trigger radius notify_uid",
+   "content": "{\"summary\":\"Update Location Reminder\",\"description\":\"Update an existing location reminder.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/location_reminders/{reminder_id}\",\"path_params\":{\"reminder_id\":\"string\"},\"body\":{\"name?\":[\"string\",\"null\"],\"loc_lat?\":[\"string\",\"null\"],\"loc_long?\":[\"string\",\"null\"],\"loc_trigger?\":[[\"on_enter\",\"on_leave\"],\"null\"],\"radius?\":[\"integer\",\"null\"],\"notify_uid?\":[\"string\",\"null\"]}}}",
+   "hitl": true,
+   "label": "updates location reminder"
+  },
+  {
+   "key": "DELETE /api/v1/location_reminders/{reminder_id}",
+   "searchable": "DELETE /api/v1/location_reminders/{reminder_id} Delete Location Reminder Delete a location reminder by ID. reminder_id",
+   "content": "{\"summary\":\"Delete Location Reminder\",\"description\":\"Delete a location reminder by ID.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v1/location_reminders/{reminder_id}\",\"path_params\":{\"reminder_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes location reminder"
+  },
+  {
+   "key": "GET /api/v1/location_reminders",
+   "searchable": "GET /api/v1/location_reminders Get Location Reminders Get all active location reminders.\n\nOptionally filter by `task_id` to return only location reminders for a specific task.\n\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination)\nfor details on using cursor-based pagination. task_id cursor limit",
+   "content": "{\"summary\":\"Get Location Reminders\",\"description\":\"Get all active location reminders.\\n\\nOptionally filter by `task_id` to return only location reminders for a specific task.\\n\\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination)\\nfor details on using cursor-based pagination.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/location_reminders\",\"query\":{\"task_id?\":[\"string\",\"null\"],\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets location reminders"
+  },
+  {
+   "key": "POST /api/v1/location_reminders",
+   "searchable": "POST /api/v1/location_reminders Create Location Reminder Create a new location reminder for a task. task_id name loc_lat loc_long loc_trigger radius notify_uid",
+   "content": "{\"summary\":\"Create Location Reminder\",\"description\":\"Create a new location reminder for a task.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/location_reminders\",\"body\":{\"task_id\":\"string\",\"name\":\"string\",\"loc_lat\":\"string\",\"loc_long\":\"string\",\"loc_trigger\":[\"on_enter\",\"on_leave\"],\"radius?\":\"integer\",\"notify_uid?\":[\"string\",\"null\"]}}}",
+   "hitl": true,
+   "label": "creates location reminder"
+  },
+  {
+   "key": "DELETE /api/v1/access_tokens",
+   "searchable": "DELETE /api/v1/access_tokens Revoke Access Token Api Revoke the access tokens obtained via OAuth client_id client_secret access_token",
+   "content": "{\"summary\":\"Revoke Access Token Api\",\"description\":\"Revoke the access tokens obtained via OAuth\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v1/access_tokens\",\"query\":{\"client_id\":\"string\",\"client_secret\":\"string\",\"access_token\":\"string\"}}}",
+   "hitl": true,
+   "label": "revokes access token api"
+  },
+  {
+   "key": "GET /api/v1/id_mappings/{obj_name}/{obj_ids}",
+   "searchable": "GET /api/v1/id_mappings/{obj_name}/{obj_ids} Id Mappings Translates IDs from v1 to v2 or vice versa.\n\nIDs are not unique across object types, hence the need to specify the object type.\n\nWhen V1 ids are provided, the function will return the corresponding V2\nids, if they exist, and vice versa.\n\nWhen no objects are found, an empty list is returned. obj_name obj_ids",
+   "content": "{\"summary\":\"Id Mappings\",\"description\":\"Translates IDs from v1 to v2 or vice versa.\\n\\nIDs are not unique across object types, hence the need to specify the object type.\\n\\nWhen V1 ids are provided, the function will return the corresponding V2\\nids, if they exist, and vice versa.\\n\\nWhen no objects are found, an empty list is returned.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/id_mappings/{obj_name}/{obj_ids}\",\"path_params\":{\"obj_name\":[\"sections\",\"tasks\",\"comments\",\"reminders\",\"location_reminders\",\"projects\"],\"obj_ids\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads id Mappings"
+  },
+  {
+   "key": "GET /api/v1/workspaces/{workspace_id}",
+   "searchable": "GET /api/v1/workspaces/{workspace_id} Get Workspace Returns a workspace by ID.\n\nThe caller must be a member of the workspace. A workspace whose trial is\nstill being set up is returned too. Accepts tokens with the\n`workspaces:read` scope (implied by `data:read`) from any Doist product.\n\nErrors: `403` when the caller is not a member, `404` when the workspace\ndoes not exist. workspace_id",
+   "content": "{\"summary\":\"Get Workspace\",\"description\":\"Returns a workspace by ID.\\n\\nThe caller must be a member of the workspace. A workspace whose trial is\\nstill being set up is returned too. Accepts tokens with the\\n`workspaces:read` scope (implied by `data:read`) from any Doist product.\\n\\nErrors: `403` when the caller is not a member, `404` when the workspace\\ndoes not exist.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/workspaces/{workspace_id}\",\"path_params\":{\"workspace_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets workspace"
+  },
+  {
+   "key": "POST /api/v1/workspaces/{workspace_id}",
+   "searchable": "POST /api/v1/workspaces/{workspace_id} Update Workspace Updates an existing workspace and returns it. workspace_id name description is_link_sharing_enabled is_guest_allowed domain_name domain_discovery restrict_email_domains properties is_trial_pending invite_code is_collapsed",
+   "content": "{\"summary\":\"Update Workspace\",\"description\":\"Updates an existing workspace and returns it.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/workspaces/{workspace_id}\",\"path_params\":{\"workspace_id\":\"integer\"},\"body\":{\"name?\":[\"string\",\"null\"],\"description?\":[\"string\",\"null\"],\"is_link_sharing_enabled?\":[\"boolean\",\"null\"],\"is_guest_allowed?\":[\"boolean\",\"null\"],\"domain_name?\":[\"string\",\"null\"],\"domain_discovery?\":[\"boolean\",\"null\"],\"restrict_email_domains?\":[\"boolean\",\"null\"],\"properties?\":[{\"industry?\":[[\"agriculture\",\"arts_entertainment\",\"automotive\",\"banking_financial_services\",\"construction\",\"consulting\",\"consumer_goods\",\"education\",\"energy_utilities\",\"food_beverages\",\"government_public_sector\",\"healthcare_life_sciences\",\"information_technology\",\"insurance\",\"legal_services\",\"manufacturing\",\"media_communications\",\"non_profit\",\"pharmaceuticals\",\"real_estate\",\"retail_wholesale\",\"telecommunications\",\"transportation_logistics\",\"travel_hospitality\",\"other\"],\"null\"],\"department?\":[[\"administration\",\"customer_service\",\"finance_accounting\",\"human_resources\",\"information_technology\",\"legal\",\"marketing\",\"operations\",\"product_development\",\"research_development\",\"sales\",\"supply_chain_management\",\"engineering\",\"quality_assurance\",\"executive_management\",\"other\"],\"null\"],\"organization_size?\":[[\"size_1\",\"size_2_to_10\",\"size_11_to_50\",\"size_51_to_100\",\"size_101_to_250\",\"size_51_to_250\",\"more_than_250\"],\"null\"],\"intended_team_size?\":[[\"size_1\",\"size_2_to_10\",\"size_11_to_50\",\"more_than_50\",\"size_2_to_7\",\"size_8_to_15\",\"size_16_to_24\",\"more_than_25\"],\"null\"],\"type_of_work?\":[[\"projects\",\"processes\",\"both\"],\"null\"],\"creator_role?\":[[\"owner_founder\",\"leader\",\"individual_contributor\"],\"null\"],\"region?\":[\"string\",\"null\"],\"country?\":[\"string\",\"null\"],\"default_access_level?\":[[\"restricted\",\"team\"],\"null\"],\"desktop_workspace_modal?\":[[\"TRIAL_OFFER\"],\"null\"],\"beta_enabled?\":\"boolean\",\"acquisition_source?\":[\"string\",\"null\"],\"team_acquisition_cohort?\":[[\"type_1_unaware\",\"type_2_unconvinced\",\"type_3_reverted\"],\"null\"],\"acquisition_loop_last_show?\":[\"string\",\"null\"],\"hdyhau?\":[[\"friend\",\"social_media\",\"ai_chatbot\",\"search_engine\",\"app_store\",\"other\"],\"null\"],\"onboarding_filter_id?\":[\"integer\",\"null\"],\"created_platform?\":[[\"web\",\"ios\",\"android\"],\"null\"]},\"null\"],\"is_trial_pending?\":[\"boolean\",\"null\"],\"invite_code?\":[\"string\",\"null\"],\"is_collapsed?\":[\"boolean\",\"null\"]}}}",
+   "hitl": true,
+   "label": "updates workspace"
+  },
+  {
+   "key": "DELETE /api/v1/workspaces/{workspace_id}",
+   "searchable": "DELETE /api/v1/workspaces/{workspace_id} Delete Workspace Deletes a workspace for all of its members.\n\nOnly workspace admins may delete it; other members get `403`. Answers\n`204` on success, and also when the workspace does not exist or was\nalready deleted, so retrying is safe. Requires the `data:read_write` scope. workspace_id",
+   "content": "{\"summary\":\"Delete Workspace\",\"description\":\"Deletes a workspace for all of its members.\\n\\nOnly workspace admins may delete it; other members get `403`. Answers\\n`204` on success, and also when the workspace does not exist or was\\nalready deleted, so retrying is safe. Requires the `data:read_write` scope.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v1/workspaces/{workspace_id}\",\"path_params\":{\"workspace_id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes workspace"
+  },
+  {
+   "key": "GET /api/v1/workspaces",
+   "searchable": "GET /api/v1/workspaces Get Workspaces Returns all workspaces where the user is a member.",
+   "content": "{\"summary\":\"Get Workspaces\",\"description\":\"Returns all workspaces where the user is a member.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/workspaces\"}}",
+   "hitl": false,
+   "label": "gets workspaces"
+  },
+  {
+   "key": "POST /api/v1/workspaces",
+   "searchable": "POST /api/v1/workspaces Create Workspace Creates a new workspace and returns it. name description is_link_sharing_enabled is_guest_allowed domain_name domain_discovery restrict_email_domains properties is_trial_pending",
+   "content": "{\"summary\":\"Create Workspace\",\"description\":\"Creates a new workspace and returns it.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/workspaces\",\"body\":{\"name?\":[\"string\",\"null\"],\"description?\":[\"string\",\"null\"],\"is_link_sharing_enabled?\":\"boolean\",\"is_guest_allowed?\":\"boolean\",\"domain_name?\":[\"string\",\"null\"],\"domain_discovery?\":\"boolean\",\"restrict_email_domains?\":\"boolean\",\"properties?\":[{\"industry?\":[[\"agriculture\",\"arts_entertainment\",\"automotive\",\"banking_financial_services\",\"construction\",\"consulting\",\"consumer_goods\",\"education\",\"energy_utilities\",\"food_beverages\",\"government_public_sector\",\"healthcare_life_sciences\",\"information_technology\",\"insurance\",\"legal_services\",\"manufacturing\",\"media_communications\",\"non_profit\",\"pharmaceuticals\",\"real_estate\",\"retail_wholesale\",\"telecommunications\",\"transportation_logistics\",\"travel_hospitality\",\"other\"],\"null\"],\"department?\":[[\"administration\",\"customer_service\",\"finance_accounting\",\"human_resources\",\"information_technology\",\"legal\",\"marketing\",\"operations\",\"product_development\",\"research_development\",\"sales\",\"supply_chain_management\",\"engineering\",\"quality_assurance\",\"executive_management\",\"other\"],\"null\"],\"organization_size?\":[[\"size_1\",\"size_2_to_10\",\"size_11_to_50\",\"size_51_to_100\",\"size_101_to_250\",\"size_51_to_250\",\"more_than_250\"],\"null\"],\"intended_team_size?\":[[\"size_1\",\"size_2_to_10\",\"size_11_to_50\",\"more_than_50\",\"size_2_to_7\",\"size_8_to_15\",\"size_16_to_24\",\"more_than_25\"],\"null\"],\"type_of_work?\":[[\"projects\",\"processes\",\"both\"],\"null\"],\"creator_role?\":[[\"owner_founder\",\"leader\",\"individual_contributor\"],\"null\"],\"region?\":[\"string\",\"null\"],\"country?\":[\"string\",\"null\"],\"default_access_level?\":[[\"restricted\",\"team\"],\"null\"],\"desktop_workspace_modal?\":[[\"TRIAL_OFFER\"],\"null\"],\"beta_enabled?\":\"boolean\",\"acquisition_source?\":[\"string\",\"null\"],\"team_acquisition_cohort?\":[[\"type_1_unaware\",\"type_2_unconvinced\",\"type_3_reverted\"],\"null\"],\"acquisition_loop_last_show?\":[\"string\",\"null\"],\"hdyhau?\":[[\"friend\",\"social_media\",\"ai_chatbot\",\"search_engine\",\"app_store\",\"other\"],\"null\"],\"onboarding_filter_id?\":[\"integer\",\"null\"],\"created_platform?\":[[\"web\",\"ios\",\"android\"],\"null\"]},\"null\"],\"is_trial_pending?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates workspace"
+  },
+  {
+   "key": "GET /api/v1/activities",
+   "searchable": "GET /api/v1/activities Get Activity Logs Get activity logs.\n\nReturns a paginated list of activity events for the user. Events can be filtered by object\ntype (project, item, note, section), event type, and other criteria. Uses cursor-based\npagination for efficient navigation through results. object_type object_id parent_project_id parent_item_id include_parent_object include_child_objects initiator_id initiator_id_null event_type ensure_last_state object_event_types workspace_id annotate_notes annotate_parents cursor limit date_from date_to",
+   "content": "{\"summary\":\"Get Activity Logs\",\"description\":\"Get activity logs.\\n\\nReturns a paginated list of activity events for the user. Events can be filtered by object\\ntype (project, item, note, section), event type, and other criteria. Uses cursor-based\\npagination for efficient navigation through results.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/activities\",\"query\":{\"object_type?\":[[\"project\",\"item\",\"note\",\"section\"],\"null\"],\"object_id?\":[\"integer\",\"string\",\"null\"],\"parent_project_id?\":[\"integer\",\"string\",\"null\"],\"parent_item_id?\":[\"integer\",\"string\",\"null\"],\"include_parent_object?\":\"boolean\",\"include_child_objects?\":\"boolean\",\"initiator_id?\":[\"integer\",[\"integer\"],\"null\"],\"initiator_id_null?\":[\"boolean\",\"null\"],\"event_type?\":[\"string\",\"null\"],\"ensure_last_state?\":\"boolean\",\"object_event_types?\":[[\"string\"],\"null\"],\"workspace_id?\":[\"integer\",[[\"integer\",\"null\"]],\"null\"],\"annotate_notes?\":\"boolean\",\"annotate_parents?\":\"boolean\",\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\",\"date_from?\":[\"string\",\"null\"],\"date_to?\":[\"string\",\"null\"]}}}",
+   "hitl": false,
+   "label": "gets activity logs"
+  },
+  {
+   "key": "GET /api/v1/templates/{template_id}",
+   "searchable": "GET /api/v1/templates/{template_id} Discover Template Get one template. A `UT_` ID requires `data:read`; invisible or missing IDs return 404. template_id locale",
+   "content": "{\"summary\":\"Discover Template\",\"description\":\"Get one template. A `UT_` ID requires `data:read`; invisible or missing IDs return 404.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/templates/{template_id}\",\"path_params\":{\"template_id\":\"string\"},\"query\":{\"locale?\":\"string\"}}}",
+   "hitl": false,
+   "label": "discovers template"
+  },
+  {
+   "key": "GET /api/v1/reminders/{reminder_id}",
+   "searchable": "GET /api/v1/reminders/{reminder_id} Get Reminder Return a single reminder by ID. reminder_id",
+   "content": "{\"summary\":\"Get Reminder\",\"description\":\"Return a single reminder by ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/reminders/{reminder_id}\",\"path_params\":{\"reminder_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets reminder"
+  },
+  {
+   "key": "POST /api/v1/reminders/{reminder_id}",
+   "searchable": "POST /api/v1/reminders/{reminder_id} Update Reminder Update an existing reminder. reminder_id minute_offset due service is_urgent notify_uid",
+   "content": "{\"summary\":\"Update Reminder\",\"description\":\"Update an existing reminder.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/reminders/{reminder_id}\",\"path_params\":{\"reminder_id\":\"string\"},\"body\":{\"minute_offset?\":[\"integer\",\"null\"],\"due?\":[{\"date?\":[\"string\",\"null\"],\"string?\":[\"string\",\"null\"],\"lang?\":[\"string\",\"null\"],\"timezone?\":[\"string\",\"null\"],\"is_recurring?\":[\"boolean\",\"null\"]},\"null\"],\"service?\":[\"email\",\"push\"],\"is_urgent?\":\"boolean\",\"notify_uid?\":[\"string\",\"null\"]}}}",
+   "hitl": true,
+   "label": "updates reminder"
+  },
+  {
+   "key": "DELETE /api/v1/reminders/{reminder_id}",
+   "searchable": "DELETE /api/v1/reminders/{reminder_id} Delete Reminder Delete a reminder by ID. reminder_id",
+   "content": "{\"summary\":\"Delete Reminder\",\"description\":\"Delete a reminder by ID.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v1/reminders/{reminder_id}\",\"path_params\":{\"reminder_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes reminder"
+  },
+  {
+   "key": "GET /api/v1/templates",
+   "searchable": "GET /api/v1/templates Discover Templates Discover templates or look up a bounded batch of IDs.\n\nCurated templates are anonymous. Personal/workspace sources and any `UT_` ID\nrequire `data:read`. Pages prioritize personal, workspace, then curated\ntemplates, and rank each page by the query. Keep all filters when continuing. template_type template_source locale limit cursor query category_id ids",
+   "content": "{\"summary\":\"Discover Templates\",\"description\":\"Discover templates or look up a bounded batch of IDs.\\n\\nCurated templates are anonymous. Personal/workspace sources and any `UT_` ID\\nrequire `data:read`. Pages prioritize personal, workspace, then curated\\ntemplates, and rank each page by the query. Keep all filters when continuing.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/templates\",\"query\":{\"template_type?\":[\"setup\",\"project\",\"all\"],\"template_source?\":[\"todoist\",\"user\",\"workspace\",\"all\"],\"locale?\":\"string\",\"limit?\":\"integer\",\"cursor?\":[\"string\",\"null\"],\"query?\":[\"string\",\"null\"],\"category_id?\":[\"string\",\"null\"],\"ids?\":[\"string\",\"null\"]}}}",
+   "hitl": false,
+   "label": "discovers templates"
+  },
+  {
+   "key": "GET /api/v1/reminders",
+   "searchable": "GET /api/v1/reminders Get Reminders Get all active reminders.\n\nOptionally filter by `task_id` to return only reminders for a specific task.\n\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination)\nfor details on using cursor-based pagination. task_id cursor limit",
+   "content": "{\"summary\":\"Get Reminders\",\"description\":\"Get all active reminders.\\n\\nOptionally filter by `task_id` to return only reminders for a specific task.\\n\\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination)\\nfor details on using cursor-based pagination.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/reminders\",\"query\":{\"task_id?\":[\"string\",\"null\"],\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets reminders"
+  },
+  {
+   "key": "POST /api/v1/reminders",
+   "searchable": "POST /api/v1/reminders Create Reminder Create a new reminder for a task.\n\nFor **relative** reminders, provide `minute_offset` (minutes before the task's due time).\nFor **absolute** reminders, provide a `due` dictionary with a specific date/time.\nSupported `due` keys are `date` or `string`, with optional `lang`, `timezone`,\nand `is_recurring`.\n\nThe reminders a user can add depend on their [user plan limits](#tag/Sync/User/User-plan-limits).\nWhen `reminders` is `false` and `reminders_at_due` is `true`, only relative reminders with a\n`minute_offset` of `0` are allowed. When both are `false`, no reminder is allowed. A reminder\nthe plan doesn't allow is rejected with HTTP 403 and `error_tag` `PREMIUM_ONLY`. task_id reminder_type minute_offset due service is_urgent notify_uid",
+   "content": "{\"summary\":\"Create Reminder\",\"description\":\"Create a new reminder for a task.\\n\\nFor **relative** reminders, provide `minute_offset` (minutes before the task's due time).\\nFor **absolute** reminders, provide a `due` dictionary with a specific date/time.\\nSupported `due` keys are `date` or `string`, with optional `lang`, `timezone`,\\nand `is_recurring`.\\n\\nThe reminders a user can add depend on their [user plan limits](#tag/Sync/User/User-plan-limits).\\nWhen `reminders` is `false` and `reminders_at_due` is `true`, only relative reminders with a\\n`minute_offset` of `0` are allowed. When both are `false`, no reminder is allowed. A reminder\\nthe plan doesn't allow is rejected with HTTP 403 and `error_tag` `PREMIUM_ONLY`.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/reminders\",\"body\":{\"task_id\":\"string\",\"reminder_type?\":[\"absolute\",\"relative\"],\"minute_offset?\":[\"integer\",\"null\"],\"due?\":[{\"date?\":[\"string\",\"null\"],\"string?\":[\"string\",\"null\"],\"lang?\":[\"string\",\"null\"],\"timezone?\":[\"string\",\"null\"],\"is_recurring?\":[\"boolean\",\"null\"]},\"null\"],\"service?\":[\"email\",\"push\"],\"is_urgent?\":\"boolean\",\"notify_uid?\":[\"string\",\"null\"]}}}",
+   "hitl": true,
+   "label": "creates reminder"
+  },
+  {
+   "key": "GET /api/v1/projects/{project_id}",
+   "searchable": "GET /api/v1/projects/{project_id} Get Project Returns a project object related to the given ID project_id",
+   "content": "{\"summary\":\"Get Project\",\"description\":\"Returns a project object related to the given ID\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/projects/{project_id}\",\"path_params\":{\"project_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project"
+  },
+  {
+   "key": "POST /api/v1/projects/{project_id}",
+   "searchable": "POST /api/v1/projects/{project_id} Update Project Updates a project and returns it. project_id name description color icon is_favorite view_style child_order is_collapsed folder_id",
+   "content": "{\"summary\":\"Update Project\",\"description\":\"Updates a project and returns it.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/projects/{project_id}\",\"path_params\":{\"project_id\":\"string\"},\"body\":{\"name?\":[\"string\",\"null\"],\"description?\":[\"string\",\"null\"],\"color?\":[[[\"berry_red\",\"red\",\"orange\",\"yellow\",\"olive_green\",\"lime_green\",\"green\",\"mint_green\",\"teal\",\"sky_blue\",\"light_blue\",\"blue\",\"grape\",\"violet\",\"lavender\",\"magenta\",\"salmon\",\"charcoal\",\"grey\",\"taupe\"],[30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49]],\"null\"],\"icon?\":[[\"briefcase\",\"folder\",\"diagram\",\"headset\",\"microphone\",\"flag\",\"bullseye\",\"house\",\"heart\",\"airplane\",\"gift\",\"pin\",\"school_cap\",\"lightbulb\",\"star\",\"command_prompt\",\"laptop\",\"envelope\",\"calendar\",\"person\",\"sofa\",\"cup_and_heat_waves\",\"paintpalette\",\"broom\",\"sun_max\",\"moon\",\"beach_umbrella\",\"pizza\",\"checkmark_line_3\",\"basketball\",\"face_smiling\",\"dog\",\"dollarsign\",\"smartphone\",\"person_2\",\"chart_line_uptrend_xyaxis_in_square\",\"laboratory_flask\",\"telescope\",\"book\",\"document\",\"sparkles\",\"video\",\"paintbrush\",\"puzzlepiece_extension\",\"clock\",\"pills\",\"birthday_cake\",\"stethoscope\",\"apple\"],\"null\"],\"is_favorite?\":[\"boolean\",\"null\"],\"view_style?\":[[\"list\",\"board\",\"calendar\",\"table\"],\"null\"],\"child_order?\":[\"integer\",\"null\"],\"is_collapsed?\":[\"boolean\",\"null\"],\"folder_id?\":[\"integer\",\"null\"]}}}",
+   "hitl": true,
+   "label": "updates project"
+  },
+  {
+   "key": "DELETE /api/v1/projects/{project_id}",
+   "searchable": "DELETE /api/v1/projects/{project_id} Delete Project Deletes a project and all of its sections and tasks. project_id",
+   "content": "{\"summary\":\"Delete Project\",\"description\":\"Deletes a project and all of its sections and tasks.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v1/projects/{project_id}\",\"path_params\":{\"project_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes project"
+  },
+  {
+   "key": "GET /api/v1/sections/{section_id}",
+   "searchable": "GET /api/v1/sections/{section_id} Get Section Return the section for the given section ID section_id public_key",
+   "content": "{\"summary\":\"Get Section\",\"description\":\"Return the section for the given section ID\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/sections/{section_id}\",\"path_params\":{\"section_id\":\"string\"},\"query\":{\"public_key?\":[\"string\",\"null\"]}}}",
+   "hitl": false,
+   "label": "gets section"
+  },
+  {
+   "key": "POST /api/v1/sections/{section_id}",
+   "searchable": "POST /api/v1/sections/{section_id} Update Section Update a section. section_id name section_order is_collapsed description",
+   "content": "{\"summary\":\"Update Section\",\"description\":\"Update a section.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/sections/{section_id}\",\"path_params\":{\"section_id\":\"string\"},\"body\":{\"name?\":[\"string\",\"null\"],\"section_order?\":[\"integer\",\"null\"],\"is_collapsed?\":[\"boolean\",\"null\"],\"description?\":[\"string\",\"null\"]}}}",
+   "hitl": true,
+   "label": "updates section"
+  },
+  {
+   "key": "DELETE /api/v1/sections/{section_id}",
+   "searchable": "DELETE /api/v1/sections/{section_id} Delete Section Delete the section and all of its tasks section_id",
+   "content": "{\"summary\":\"Delete Section\",\"description\":\"Delete the section and all of its tasks\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v1/sections/{section_id}\",\"path_params\":{\"section_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes section"
+  },
+  {
+   "key": "GET /api/v1/comments/{comment_id}",
+   "searchable": "GET /api/v1/comments/{comment_id} Get Comment Returns a single comment by ID comment_id",
+   "content": "{\"summary\":\"Get Comment\",\"description\":\"Returns a single comment by ID\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/comments/{comment_id}\",\"path_params\":{\"comment_id\":[\"string\",\"null\"]}}}",
+   "hitl": false,
+   "label": "gets comment"
+  },
+  {
+   "key": "POST /api/v1/comments/{comment_id}",
+   "searchable": "POST /api/v1/comments/{comment_id} Update Comment Update a comment by ID and returns its content comment_id content",
+   "content": "{\"summary\":\"Update Comment\",\"description\":\"Update a comment by ID and returns its content\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/comments/{comment_id}\",\"path_params\":{\"comment_id\":\"string\"},\"body\":{\"content\":[\"string\",\"null\"]}}}",
+   "hitl": true,
+   "label": "updates comment"
+  },
+  {
+   "key": "DELETE /api/v1/comments/{comment_id}",
+   "searchable": "DELETE /api/v1/comments/{comment_id} Delete Comment Delete a comment by ID comment_id",
+   "content": "{\"summary\":\"Delete Comment\",\"description\":\"Delete a comment by ID\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v1/comments/{comment_id}\",\"path_params\":{\"comment_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes comment"
+  },
+  {
+   "key": "GET /api/v1/projects",
+   "searchable": "GET /api/v1/projects Get Projects Get all active user projects, optionally filtered by folder or workspace.\n\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination. folder_id workspace_id cursor limit",
+   "content": "{\"summary\":\"Get Projects\",\"description\":\"Get all active user projects, optionally filtered by folder or workspace.\\n\\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/projects\",\"query\":{\"folder_id?\":[\"integer\",\"null\"],\"workspace_id?\":[\"integer\",\"null\"],\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets projects"
+  },
+  {
+   "key": "POST /api/v1/projects",
+   "searchable": "POST /api/v1/projects Create Project Creates a new project and returns it name description parent_id color icon is_favorite view_style workspace_id",
+   "content": "{\"summary\":\"Create Project\",\"description\":\"Creates a new project and returns it\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/projects\",\"body\":{\"name\":[\"string\",\"null\"],\"description?\":[\"string\",\"null\"],\"parent_id?\":[\"string\",\"null\"],\"color?\":[[\"berry_red\",\"red\",\"orange\",\"yellow\",\"olive_green\",\"lime_green\",\"green\",\"mint_green\",\"teal\",\"sky_blue\",\"light_blue\",\"blue\",\"grape\",\"violet\",\"lavender\",\"magenta\",\"salmon\",\"charcoal\",\"grey\",\"taupe\"],[30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49]],\"icon?\":[[\"briefcase\",\"folder\",\"diagram\",\"headset\",\"microphone\",\"flag\",\"bullseye\",\"house\",\"heart\",\"airplane\",\"gift\",\"pin\",\"school_cap\",\"lightbulb\",\"star\",\"command_prompt\",\"laptop\",\"envelope\",\"calendar\",\"person\",\"sofa\",\"cup_and_heat_waves\",\"paintpalette\",\"broom\",\"sun_max\",\"moon\",\"beach_umbrella\",\"pizza\",\"checkmark_line_3\",\"basketball\",\"face_smiling\",\"dog\",\"dollarsign\",\"smartphone\",\"person_2\",\"chart_line_uptrend_xyaxis_in_square\",\"laboratory_flask\",\"telescope\",\"book\",\"document\",\"sparkles\",\"video\",\"paintbrush\",\"puzzlepiece_extension\",\"clock\",\"pills\",\"birthday_cake\",\"stethoscope\",\"apple\"],\"null\"],\"is_favorite?\":\"boolean\",\"view_style?\":[[\"list\",\"board\",\"calendar\",\"table\"],\"null\"],\"workspace_id?\":[\"integer\",\"null\"]}}}",
+   "hitl": true,
+   "label": "creates project"
+  },
+  {
+   "key": "GET /api/v1/sections",
+   "searchable": "GET /api/v1/sections Get Sections Get all active sections for the user, optionally filtered by project or workspace.\n\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination. project_id workspace_id cursor limit public_key",
+   "content": "{\"summary\":\"Get Sections\",\"description\":\"Get all active sections for the user, optionally filtered by project or workspace.\\n\\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/sections\",\"query\":{\"project_id?\":[\"string\",\"null\"],\"workspace_id?\":[\"integer\",\"null\"],\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\",\"public_key?\":[\"string\",\"null\"]}}}",
+   "hitl": false,
+   "label": "gets sections"
+  },
+  {
+   "key": "POST /api/v1/sections",
+   "searchable": "POST /api/v1/sections Create Section Create a new section name project_id order description",
+   "content": "{\"summary\":\"Create Section\",\"description\":\"Create a new section\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/sections\",\"body\":{\"name\":\"string\",\"project_id\":\"string\",\"order?\":[\"integer\",\"null\"],\"description?\":[\"string\",\"null\"]}}}",
+   "hitl": true,
+   "label": "creates section"
+  },
+  {
+   "key": "GET /api/v1/comments",
+   "searchable": "GET /api/v1/comments Get Comments Get all comments for a given task or project.\n\nExactly one of `task_id` or `project_id` arguments is required. Providing\nneither or both will return an error.\n\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination. project_id task_id cursor limit public_key",
+   "content": "{\"summary\":\"Get Comments\",\"description\":\"Get all comments for a given task or project.\\n\\nExactly one of `task_id` or `project_id` arguments is required. Providing\\nneither or both will return an error.\\n\\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/comments\",\"query\":{\"project_id?\":[\"string\",\"null\"],\"task_id?\":[\"string\",\"null\"],\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\",\"public_key?\":[\"string\",\"null\"]}}}",
+   "hitl": false,
+   "label": "gets comments"
+  },
+  {
+   "key": "POST /api/v1/comments",
+   "searchable": "POST /api/v1/comments Create Comment Creates a new comment on a project or task and returns it.\n\nExactly one of `task_id` or `project_id` arguments is required. Providing\nneither or both will return an error. content project_id task_id attachment uids_to_notify",
+   "content": "{\"summary\":\"Create Comment\",\"description\":\"Creates a new comment on a project or task and returns it.\\n\\nExactly one of `task_id` or `project_id` arguments is required. Providing\\nneither or both will return an error.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/comments\",\"body\":{\"content\":\"string\",\"project_id?\":[\"string\",\"null\"],\"task_id?\":[\"string\",\"null\"],\"attachment?\":[{},\"null\"],\"uids_to_notify?\":[[\"integer\"],\"null\"]}}}",
+   "hitl": true,
+   "label": "creates comment"
+  },
+  {
+   "key": "GET /api/v1/folders/{folder_id}",
+   "searchable": "GET /api/v1/folders/{folder_id} Get Folder Return the folder for the given folder ID. folder_id",
+   "content": "{\"summary\":\"Get Folder\",\"description\":\"Return the folder for the given folder ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/folders/{folder_id}\",\"path_params\":{\"folder_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets folder"
+  },
+  {
+   "key": "POST /api/v1/folders/{folder_id}",
+   "searchable": "POST /api/v1/folders/{folder_id} Update Folder Update an existing folder. folder_id name default_order",
+   "content": "{\"summary\":\"Update Folder\",\"description\":\"Update an existing folder.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/folders/{folder_id}\",\"path_params\":{\"folder_id\":\"integer\"},\"body\":{\"name?\":[\"string\",\"null\"],\"default_order?\":[\"integer\",\"null\"]}}}",
+   "hitl": true,
+   "label": "updates folder"
+  },
+  {
+   "key": "DELETE /api/v1/folders/{folder_id}",
+   "searchable": "DELETE /api/v1/folders/{folder_id} Delete Folder Delete a folder. Projects in the folder will be moved out of it. folder_id",
+   "content": "{\"summary\":\"Delete Folder\",\"description\":\"Delete a folder. Projects in the folder will be moved out of it.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v1/folders/{folder_id}\",\"path_params\":{\"folder_id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes folder"
+  },
+  {
+   "key": "DELETE /api/v1/filters/{filter_id}",
+   "searchable": "DELETE /api/v1/filters/{filter_id} Delete Filter Delete a personal filter.\n\nOnly available on plans that include filters. Returns a not found error if\nthe filter doesn't exist, was already deleted, or belongs to another user.\nWorkspace filters can't be deleted with this endpoint. filter_id",
+   "content": "{\"summary\":\"Delete Filter\",\"description\":\"Delete a personal filter.\\n\\nOnly available on plans that include filters. Returns a not found error if\\nthe filter doesn't exist, was already deleted, or belongs to another user.\\nWorkspace filters can't be deleted with this endpoint.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v1/filters/{filter_id}\",\"path_params\":{\"filter_id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes filter"
+  },
+  {
+   "key": "GET /api/v1/backups",
+   "searchable": "GET /api/v1/backups Get Backups Todoist creates a backup archive of users' data on a daily basis. Backup\narchives can also be accessed from the web app (Todoist Settings ->\nBackups).\n\nThis endpoint accepts the `backups:read` scope, the `data:read_write`\nscope, or a personal API token. The `backups:read` scope bypasses MFA and\nonly grants access to `GET /api/v1/backups`. When using `data:read_write`\nor a personal API token for an account with MFA enabled, the MFA token is\nrequired. mfa_token",
+   "content": "{\"summary\":\"Get Backups\",\"description\":\"Todoist creates a backup archive of users' data on a daily basis. Backup\\narchives can also be accessed from the web app (Todoist Settings ->\\nBackups).\\n\\nThis endpoint accepts the `backups:read` scope, the `data:read_write`\\nscope, or a personal API token. The `backups:read` scope bypasses MFA and\\nonly grants access to `GET /api/v1/backups`. When using `data:read_write`\\nor a personal API token for an account with MFA enabled, the MFA token is\\nrequired.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/backups\",\"query\":{\"mfa_token?\":[\"string\",\"null\"]}}}",
+   "hitl": false,
+   "label": "gets backups"
+  },
+  {
+   "key": "POST /api/v1/uploads",
+   "searchable": "POST /api/v1/uploads Upload File Upload a file to Todoist.\n\nThis endpoint accepts file uploads via two methods:\n\n1. **Multipart form-data** (recommended):\n   - Send the file as a form field with the actual file content\n   - Optionally include `project_id` as another form field\n   - The filename will be extracted from the Content-Disposition header\n\n2. **Raw binary stream**:\n   - Send the file content directly in the request body\n   - Set `Content-Type` header to the file's MIME type\n   - Set `X-File-Name` header with the desired filename\n   - Optionally include `project_id` as a query parameter\n\nThe optional `project_id` parameter can be used to apply workspace-specific\nupload limits when uploading to a workspace project. file_name project_id file",
+   "content": "{\"summary\":\"Upload File\",\"description\":\"Upload a file to Todoist.\\n\\nThis endpoint accepts file uploads via two methods:\\n\\n1. **Multipart form-data** (recommended):\\n   - Send the file as a form field with the actual file content\\n   - Optionally include `project_id` as another form field\\n   - The filename will be extracted from the Content-Disposition header\\n\\n2. **Raw binary stream**:\\n   - Send the file content directly in the request body\\n   - Set `Content-Type` header to the file's MIME type\\n   - Set `X-File-Name` header with the desired filename\\n   - Optionally include `project_id` as a query parameter\\n\\nThe optional `project_id` parameter can be used to apply workspace-specific\\nupload limits when uploading to a workspace project.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/uploads\",\"body\":{\"file_name?\":[\"string\",\"null\"],\"project_id?\":[\"string\",\"null\"],\"file\":\"string\"}}}",
+   "hitl": true,
+   "label": "uploads file"
+  },
+  {
+   "key": "DELETE /api/v1/uploads",
+   "searchable": "DELETE /api/v1/uploads Delete Upload Delete an uploaded file.\n\nThe file must belong to the authenticated user. Returns `FILE_NOT_FOUND`\nwhen the upload cannot be found. file_url",
+   "content": "{\"summary\":\"Delete Upload\",\"description\":\"Delete an uploaded file.\\n\\nThe file must belong to the authenticated user. Returns `FILE_NOT_FOUND`\\nwhen the upload cannot be found.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v1/uploads\",\"query\":{\"file_url\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes upload"
+  },
+  {
+   "key": "GET /api/v1/folders",
+   "searchable": "GET /api/v1/folders Get Folders Get all folders for a workspace.\n\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination. workspace_id cursor limit",
+   "content": "{\"summary\":\"Get Folders\",\"description\":\"Get all folders for a workspace.\\n\\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/folders\",\"query\":{\"workspace_id\":\"integer\",\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets folders"
+  },
+  {
+   "key": "POST /api/v1/folders",
+   "searchable": "POST /api/v1/folders Create Folder Create a new folder in the given workspace. name workspace_id default_order child_order",
+   "content": "{\"summary\":\"Create Folder\",\"description\":\"Create a new folder in the given workspace.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/folders\",\"body\":{\"name\":\"string\",\"workspace_id\":\"integer\",\"default_order?\":[\"integer\",\"null\"],\"child_order?\":[\"integer\",\"null\"]}}}",
+   "hitl": true,
+   "label": "creates folder"
+  },
+  {
+   "key": "PUT /api/v1/emails",
+   "searchable": "PUT /api/v1/emails Email Get Or Create Get or create an email to a Todoist object,\ncurrently only projects and tasks are supported. obj_type obj_id",
+   "content": "{\"summary\":\"Email Get Or Create\",\"description\":\"Get or create an email to a Todoist object,\\ncurrently only projects and tasks are supported.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v1/emails\",\"body\":{\"obj_type\":[\"project\",\"project_comments\",\"task\"],\"obj_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "emails get Or Create"
+  },
+  {
+   "key": "DELETE /api/v1/emails",
+   "searchable": "DELETE /api/v1/emails Email Disable Disable the current email to a Todoist object obj_type obj_id",
+   "content": "{\"summary\":\"Email Disable\",\"description\":\"Disable the current email to a Todoist object\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v1/emails\",\"query\":{\"obj_type\":[\"project\",\"project_comments\",\"task\"],\"obj_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "emails disable"
+  },
+  {
+   "key": "POST /api/v1/revoke",
+   "searchable": "POST /api/v1/revoke Revoke Token Rfc7009 Compliant Revoke an access token according to RFC 7009 OAuth Token Revocation.\n\nThis endpoint accepts form-encoded data and follows the OAuth 2.0 Token Revocation specification.\nThe client must authenticate using HTTP Basic authentication with their client credentials.\n\nAuthentication is performed via the Authorization header with the format:\nAuthorization: Basic base64(client_id:client_secret) token token_type_hint",
+   "content": "{\"summary\":\"Revoke Token Rfc7009 Compliant\",\"description\":\"Revoke an access token according to RFC 7009 OAuth Token Revocation.\\n\\nThis endpoint accepts form-encoded data and follows the OAuth 2.0 Token Revocation specification.\\nThe client must authenticate using HTTP Basic authentication with their client credentials.\\n\\nAuthentication is performed via the Authorization header with the format:\\nAuthorization: Basic base64(client_id:client_secret)\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/revoke\",\"body\":{\"token\":\"string\",\"token_type_hint?\":[\"string\",\"null\"]}}}",
+   "hitl": true,
+   "label": "revokes token rfc7009 compliant"
+  },
+  {
+   "key": "GET /api/v1/tasks/{task_id}",
+   "searchable": "GET /api/v1/tasks/{task_id} Get Task Returns a single active (non-completed) task by ID task_id public_key",
+   "content": "{\"summary\":\"Get Task\",\"description\":\"Returns a single active (non-completed) task by ID\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/tasks/{task_id}\",\"path_params\":{\"task_id\":\"string\"},\"query\":{\"public_key?\":[\"string\",\"null\"]}}}",
+   "hitl": false,
+   "label": "gets task"
+  },
+  {
+   "key": "POST /api/v1/tasks/{task_id}",
+   "searchable": "POST /api/v1/tasks/{task_id} Update Task Updates an existing task. task_id content description labels priority due_string due_date due_datetime due_lang assignee_id duration duration_unit deadline_date child_order is_collapsed day_order",
+   "content": "{\"summary\":\"Update Task\",\"description\":\"Updates an existing task.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/tasks/{task_id}\",\"path_params\":{\"task_id\":\"string\"},\"body\":{\"content?\":\"string\",\"description?\":\"string\",\"labels?\":[\"string\"],\"priority?\":\"integer\",\"due_string?\":\"string\",\"due_date?\":\"string\",\"due_datetime?\":\"string\",\"due_lang?\":\"string\",\"assignee_id?\":[\"integer\",\"null\"],\"duration?\":[\"integer\",\"null\"],\"duration_unit?\":[[\"minute\",\"day\"],\"null\"],\"deadline_date?\":[\"string\",\"null\"],\"child_order?\":\"integer\",\"is_collapsed?\":\"boolean\",\"day_order?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "updates task"
+  },
+  {
+   "key": "DELETE /api/v1/tasks/{task_id}",
+   "searchable": "DELETE /api/v1/tasks/{task_id} Delete Task Delete a task and all of its subtasks.\n\nReturns `NOT_FOUND` when the task does not exist and `FORBIDDEN` when the\nauthenticated user cannot modify the task. task_id",
+   "content": "{\"summary\":\"Delete Task\",\"description\":\"Delete a task and all of its subtasks.\\n\\nReturns `NOT_FOUND` when the task does not exist and `FORBIDDEN` when the\\nauthenticated user cannot modify the task.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v1/tasks/{task_id}\",\"path_params\":{\"task_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes task"
+  },
+  {
+   "key": "GET /api/v1/tasks",
+   "searchable": "GET /api/v1/tasks Get Tasks Get all active tasks for the user.\n\nAll provided parameters are used to narrow down the list of tasks.\n\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination. project_id section_id parent_id label ids cursor limit",
+   "content": "{\"summary\":\"Get Tasks\",\"description\":\"Get all active tasks for the user.\\n\\nAll provided parameters are used to narrow down the list of tasks.\\n\\nThis is a paginated endpoint. See the [Pagination guide](#tag/Pagination) for details on using cursor-based pagination.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/tasks\",\"query\":{\"project_id?\":[\"string\",\"null\"],\"section_id?\":[\"string\",\"null\"],\"parent_id?\":[\"string\",\"null\"],\"label?\":[\"string\",\"null\"],\"ids?\":[\"string\",\"null\"],\"cursor?\":[\"string\",\"null\"],\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets tasks"
+  },
+  {
+   "key": "POST /api/v1/tasks",
+   "searchable": "POST /api/v1/tasks Create Task Create a new task. content description project_id section_id parent_id order labels priority assignee_id due_string due_date due_datetime due_lang duration duration_unit deadline_date",
+   "content": "{\"summary\":\"Create Task\",\"description\":\"Create a new task.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v1/tasks\",\"body\":{\"content\":\"string\",\"description?\":[\"string\",\"null\"],\"project_id?\":[\"string\",\"null\"],\"section_id?\":[\"string\",\"null\"],\"parent_id?\":[\"string\",\"null\"],\"order?\":[\"integer\",\"null\"],\"labels?\":[[\"string\"],\"null\"],\"priority?\":[\"integer\",\"null\"],\"assignee_id?\":[\"integer\",\"null\"],\"due_string?\":[\"string\",\"null\"],\"due_date?\":[\"string\",\"null\"],\"due_datetime?\":[\"string\",\"null\"],\"due_lang?\":[\"string\",\"null\"],\"duration?\":[\"integer\",\"null\"],\"duration_unit?\":[[\"minute\",\"day\"],\"null\"],\"deadline_date?\":[\"string\",\"null\"]}}}",
+   "hitl": true,
+   "label": "creates task"
+  },
+  {
+   "key": "GET /api/v1/user",
+   "searchable": "GET /api/v1/user User Info Get information about the currently authenticated user.\n\nThis is the OIDC userinfo endpoint. OAuth tokens of any product audience\nare accepted as long as they carry the `user:read` scope (implied by\n`data:read`).",
+   "content": "{\"summary\":\"User Info\",\"description\":\"Get information about the currently authenticated user.\\n\\nThis is the OIDC userinfo endpoint. OAuth tokens of any product audience\\nare accepted as long as they carry the `user:read` scope (implied by\\n`data:read`).\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/user\"}}",
+   "hitl": false,
+   "label": "reads user Info"
+  }
+ ]
+}

@@ -1,0 +1,751 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.duffel.com",
+  "version": "v2"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.duffel.com"
+  ],
+  "allowed_headers": [
+   "Duffel-Version",
+   "x-duffel-device-ip",
+   "x-duffel-device-user-agent"
+  ],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "GET /air/offer_requests/{id}",
+   "searchable": "GET /air/offer_requests/{id} Get a single offer request Retrieves an offer request by its ID id view",
+   "content": "{\"summary\":\"Get a single offer request\",\"description\":\"Retrieves an offer request by its ID\",\"api\":{\"method\":\"GET\",\"path\":\"/air/offer_requests/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"view?\":[\"offers\",\"itineraries\"]}}}",
+   "hitl": false,
+   "label": "gets a single offer request"
+  },
+  {
+   "key": "GET /air/offer_requests",
+   "searchable": "GET /air/offer_requests List offer requests Retrieves a paginated list of your offer requests. The results may be returned in any order. after before limit",
+   "content": "{\"summary\":\"List offer requests\",\"description\":\"Retrieves a paginated list of your offer requests. The results may be returned in any order.\",\"api\":{\"method\":\"GET\",\"path\":\"/air/offer_requests\",\"query\":{\"after?\":\"string\",\"before?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists offer requests"
+  },
+  {
+   "key": "POST /air/offer_requests",
+   "searchable": "POST /air/offer_requests Create an offer request To search for flights, you'll need to create an offer request. An offer request describes the passengers and\nwhere and when they want to travel (in the form of a list of slices). It may also include additional filters (e.g.\na particular cabin to travel in).\n\nWe'll send your search to a range of airlines, and return your offer request back to you with a series of offers.\n\nEach offer represents a set of flights you can buy from an airline at a particular price that meet your search criteria.\n\nInside the offers, you'll see your slices, but now each slice will also include a list of one or more specific flights (called\nsegments) that the airline is *offering* to get the passengers where they want to go.\n\nWhen presenting offers to your customers, you should always show the full name of the operating carrier of each segment\n(`slices[].segments[].operating_carrier.name`). This must be displayed prominently on the first screen\nwhere the offer is presented in order to comply with [US regulations](https://www.ecfr.gov/cgi-bin/text-idx?SID=8e736a5c813a737a5c2f6700a4c9006d&mc=true&node=pt14.4.257&rgn=div5). return_offers supplier_timeout view data",
+   "content": "{\"summary\":\"Create an offer request\",\"description\":\"To search for flights, you'll need to create an offer request. An offer request describes the passengers and\\nwhere and when they want to travel (in the form of a list of slices). It may also include additional filters (e.g.\\na particular cabin to travel in).\\n\\nWe'll send your search to a range of airlines, and return your offer request back to you with a series of offers.\\n\\nEach offer represents a set of flights you can buy from an airline at a particular price that meet your search criteria.\\n\\nInside the offers, you'll see your slices, but now each slice will also include a list of one or more specific flights (called\\nsegments) that the airline is *offering* to get the passengers where they want to go.\\n\\nWhen presenting offers to your customers, you should always show the full name of the operating carrier of each segment\\n(`slices[].segments[].operating_carrier.name`). This must be displayed prominently on the first screen\\nwhere the offer is presented in order to comply with [US regulations](https://www.ecfr.gov/cgi-bin/text-idx?SID=8e736a5c813a737a5c2f6700a4c9006d&mc=true&node=pt14.4.257&rgn=div5).\",\"api\":{\"method\":\"POST\",\"path\":\"/air/offer_requests\",\"query\":{\"return_offers?\":\"boolean\",\"supplier_timeout?\":\"integer\",\"view?\":[\"offers\",\"itineraries\"]},\"body\":{\"data\":{\"airline_credit_ids?\":[\"string\"],\"cabin_class?\":[\"first\",\"business\",\"premium_economy\",\"economy\"],\"include_split_ticket?\":\"boolean\",\"max_connections?\":\"integer\",\"passengers\":[[{\"family_name?\":\"string\",\"given_name?\":\"string\",\"loyalty_programme_accounts?\":[{\"account_number?\":\"string\",\"airline_iata_code?\":\"string\"}],\"type\":[\"adult\",\"child\",\"infant_without_seat\"],\"user_id?\":\"string\"},{\"age\":\"integer\",\"family_name?\":\"string\",\"given_name?\":\"string\",\"loyalty_programme_accounts?\":[{\"account_number?\":\"string\",\"airline_iata_code?\":\"string\"}],\"user_id?\":\"string\"},{\"age?\":\"integer\",\"family_name?\":\"string\",\"fare_type\":[\"accompanying_adult\",\"contract_bulk\",\"contract_bulk_child\",\"contract_bulk_infant_with_seat\",\"contract_bulk_infant_without_seat\",\"frequent_flyer\",\"group_inclusive_tour\",\"group_inclusive_tour_child\",\"humanitarian\",\"individual_inclusive_tour_child\",\"marine\",\"seat_only\",\"student\",\"teacher\",\"tour_operator_inclusive\",\"tour_operator_inclusive_infant\",\"unaccompanied_child\",\"visiting_friends_and_family\"],\"given_name?\":\"string\",\"loyalty_programme_accounts?\":[{\"account_number?\":\"string\",\"airline_iata_code?\":\"string\"}],\"user_id?\":\"string\"}]],\"private_fares?\":{},\"slices\":[{\"arrival_time?\":{\"from?\":\"any\",\"to?\":\"any\"},\"departure_date\":\"string\",\"departure_time?\":{\"from?\":\"any\",\"to?\":\"any\"},\"destination\":\"string\",\"origin\":\"string\"}]}}}}",
+   "hitl": true,
+   "label": "creates an offer request"
+  },
+  {
+   "key": "GET /air/offers/{id}",
+   "searchable": "GET /air/offers/{id} Get a single offer You should use this API to get the complete, up-to-date information about an offer.\nThis endpoint **does not** guarantee that the offer will be available at the time of booking.\n\nDue to limitations in airlines' systems, you may see changes to the offer (e.g a changed `total_amount`).\nAdditionally, you may receive information that may have not been included in the original offer such as baggage allowances.\n\nOptionally, you can request information about additional `available_services` that you can book\nwith this offer by specifying the `return_available_services` query parameter. Each time you make this API call there's\na possibility that some of the service information will have changed, so you should always use data (e.g prices, service IDs)\nfrom the latest call to this endpoint when booking an offer.\n\nIt is recommended that you make use of this endpoint when you are ready to book an offer as search prices returned by airlines\nare not guaranteed to be available at the time of booking. Use this endpoint when the traveller is considering booking an offer\nor after updating the passenger information on an offer. id return_available_services",
+   "content": "{\"summary\":\"Get a single offer\",\"description\":\"You should use this API to get the complete, up-to-date information about an offer.\\nThis endpoint **does not** guarantee that the offer will be available at the time of booking.\\n\\nDue to limitations in airlines' systems, you may see changes to the offer (e.g a changed `total_amount`).\\nAdditionally, you may receive information that may have not been included in the original offer such as baggage allowances.\\n\\nOptionally, you can request information about additional `available_services` that you can book\\nwith this offer by specifying the `return_available_services` query parameter. Each time you make this API call there's\\na possibility that some of the service information will have changed, so you should always use data (e.g prices, service IDs)\\nfrom the latest call to this endpoint when booking an offer.\\n\\nIt is recommended that you make use of this endpoint when you are ready to book an offer as search prices returned by airlines\\nare not guaranteed to be available at the time of booking. Use this endpoint when the traveller is considering booking an offer\\nor after updating the passenger information on an offer.\",\"api\":{\"method\":\"GET\",\"path\":\"/air/offers/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"return_available_services?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets a single offer"
+  },
+  {
+   "key": "PATCH /air/offers/{offer_id}/passengers/{offer_passenger_id}",
+   "searchable": "PATCH /air/offers/{offer_id}/passengers/{offer_passenger_id} Update a single offer passenger The loyalty programme accounts of a passenger can be updated by providing their full\nname and account details in the request.\n\nAfter updating a passenger, you should re-fetch the offer to get the latest information\nas the price might have changed. offer_id offer_passenger_id data",
+   "content": "{\"summary\":\"Update a single offer passenger\",\"description\":\"The loyalty programme accounts of a passenger can be updated by providing their full\\nname and account details in the request.\\n\\nAfter updating a passenger, you should re-fetch the offer to get the latest information\\nas the price might have changed.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/air/offers/{offer_id}/passengers/{offer_passenger_id}\",\"path_params\":{\"offer_id\":\"string\",\"offer_passenger_id\":\"string\"},\"body\":{\"data\":{\"family_name\":\"string\",\"given_name\":\"string\",\"loyalty_programme_accounts?\":[{\"account_number?\":\"string\",\"airline_iata_code?\":\"string\"}]}}}}",
+   "hitl": true,
+   "label": "updates a single offer passenger"
+  },
+  {
+   "key": "POST /air/offers/{id}/actions/price",
+   "searchable": "POST /air/offers/{id}/actions/price Price an offer with intended payment methods Price the offer with intended payment methods and intended services.\nThis will return the total amount that will be charged to the customer, including any applicable surcharges. id data",
+   "content": "{\"summary\":\"Price an offer with intended payment methods\",\"description\":\"Price the offer with intended payment methods and intended services.\\nThis will return the total amount that will be charged to the customer, including any applicable surcharges.\",\"api\":{\"method\":\"POST\",\"path\":\"/air/offers/{id}/actions/price\",\"path_params\":{\"id\":\"string\"},\"body\":{\"data\":{\"intended_payment_methods\":[[{\"card_id\":\"string\",\"type\":[\"card\"]},{\"airline_credit_id\":\"string\",\"type\":[\"airline_credit\"]}]],\"intended_services\":[{\"id\":\"string\",\"quantity\":\"integer\"}]}}}}",
+   "hitl": true,
+   "label": "prices an offer with intended payment methods"
+  },
+  {
+   "key": "POST /air/offers/{id}/upsell_offers",
+   "searchable": "POST /air/offers/{id}/upsell_offers Get upsell offers for an offer Returns a list of upsell offers for the same journey as the given offer. Upsell\noffers cover higher-value fare brands and cabins that the airline makes available\nfor the itinerary you already selected, so you can present your customers with\nricher options before booking.\n\nThe offers are sorted by price in ascending order, and each one can be booked in\nthe same way as any other offer.\n\n### Errors\n\nThis endpoint can return the following errors with a `422` status:\n\n| Type | Code | Description |\n| ---- | ---- | ----------- |\n| `airline_error` | `offer_no_longer_available` | The offer has expired or has already been booked. Create a new offer request. |\n| `airline_error` | `unsupported_action` | The airline or source does not support upselling. Retrying with the same offer will not succeed. | id",
+   "content": "{\"summary\":\"Get upsell offers for an offer\",\"description\":\"Returns a list of upsell offers for the same journey as the given offer. Upsell\\noffers cover higher-value fare brands and cabins that the airline makes available\\nfor the itinerary you already selected, so you can present your customers with\\nricher options before booking.\\n\\nThe offers are sorted by price in ascending order, and each one can be booked in\\nthe same way as any other offer.\\n\\n### Errors\\n\\nThis endpoint can return the following errors with a `422` status:\\n\\n| Type | Code | Description |\\n| ---- | ---- | ----------- |\\n| `airline_error` | `offer_no_longer_available` | The offer has expired or has already been booked. Create a new offer request. |\\n| `airline_error` | `unsupported_action` | The airline or source does not support upselling. Retrying with the same offer will not succeed. |\",\"api\":{\"method\":\"POST\",\"path\":\"/air/offers/{id}/upsell_offers\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets upsell offers for an offer"
+  },
+  {
+   "key": "GET /air/offers",
+   "searchable": "GET /air/offers List offers Retrieves a list of offers for a given offer request specified by its ID. Unless you specify a `sort` parameter, the results may be returned in any order.\n\nThis endpoint does not return the complete, up-to-date information on each offer. The [Get a single offer](/docs/api/offers/get-offer-by-id) endpoint should be called for a given offer in order to get complete and up-to-date information. after before limit offer_request_id sort max_connections",
+   "content": "{\"summary\":\"List offers\",\"description\":\"Retrieves a list of offers for a given offer request specified by its ID. Unless you specify a `sort` parameter, the results may be returned in any order.\\n\\nThis endpoint does not return the complete, up-to-date information on each offer. The [Get a single offer](/docs/api/offers/get-offer-by-id) endpoint should be called for a given offer in order to get complete and up-to-date information.\",\"api\":{\"method\":\"GET\",\"path\":\"/air/offers\",\"query\":{\"after?\":\"string\",\"before?\":\"string\",\"limit?\":\"integer\",\"offer_request_id\":\"string\",\"sort?\":[\"total_amount\",\"total_duration\"],\"max_connections?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists offers"
+  },
+  {
+   "key": "GET /air/orders/{id}",
+   "searchable": "GET /air/orders/{id} Get a single order Retrieves an order by its ID id",
+   "content": "{\"summary\":\"Get a single order\",\"description\":\"Retrieves an order by its ID\",\"api\":{\"method\":\"GET\",\"path\":\"/air/orders/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a single order"
+  },
+  {
+   "key": "PATCH /air/orders/{id}",
+   "searchable": "PATCH /air/orders/{id} Update a single order Some order fields are updateable. Each field that can be updated is detailed\nin the request object. id data",
+   "content": "{\"summary\":\"Update a single order\",\"description\":\"Some order fields are updateable. Each field that can be updated is detailed\\nin the request object.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/air/orders/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"data\":{\"metadata?\":{},\"users?\":[\"string\"]}}}}",
+   "hitl": true,
+   "label": "updates a single order"
+  },
+  {
+   "key": "GET /air/orders",
+   "searchable": "GET /air/orders List orders Retrieves a paginated list of all orders. The results may be returned in\nany order, unless a sorting parameter is provided. after before limit booking_reference offer_id awaiting_payment sort owner_id[] origin_id[] destination_id[] departing_at arriving_at created_at passenger_name[] requires_action user_id",
+   "content": "{\"summary\":\"List orders\",\"description\":\"Retrieves a paginated list of all orders. The results may be returned in\\nany order, unless a sorting parameter is provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/air/orders\",\"query\":{\"after?\":\"string\",\"before?\":\"string\",\"limit?\":\"integer\",\"booking_reference?\":\"string\",\"offer_id?\":\"string\",\"awaiting_payment?\":\"boolean\",\"sort?\":[\"payment_required_by\",\"total_amount\",\"created_at\",\"next_departure\"],\"owner_id[]?\":[\"string\"],\"origin_id[]?\":[\"string\"],\"destination_id[]?\":[\"string\"],\"departing_at?\":{\"after?\":\"string\",\"before?\":\"string\"},\"arriving_at?\":{\"after?\":\"string\",\"before?\":\"string\"},\"created_at?\":{\"after?\":\"string\",\"before?\":\"string\"},\"passenger_name[]?\":[\"string\"],\"requires_action?\":\"boolean\",\"user_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists orders"
+  },
+  {
+   "key": "POST /air/orders",
+   "searchable": "POST /air/orders Create an order Creates a booking with an airline based on an offer.\n\nOrders are usually paid at the time of creation, but can be held,\nand paid for at a later date if the offer supports it (see\n`offer.payment_requirements.requires_instant_payment`).\n\nTo create an order and pay for it at the same time, specify a\n`payments` key with an appropriate value. Also, specify the `type`\nkey with a value of `\"instant\"`.\n\nTo hold the order and pay for it later, specify the type as\n`\"hold\"`, omit the `payments` key. You'll then need to\ncomplete payment after creating the order through the [Create a payment\nendpoint](/docs/api/payments/create-payment).\n\nAirlines limit the number of passengers in a single order to ≤ 9.\n\nWhen presenting an order confirmation to your customers (e.g. on screen or in an email), you should include\nthe `booking_reference` and details of the full itinerary and show the full name of the operating carrier\nof each segment (`slices[].segments[].operating_carrier.name`) in order to comply\nwith [US regulations](https://www.ecfr.gov/cgi-bin/text-idx?SID=8e736a5c813a737a5c2f6700a4c9006d&mc=true&node=pt14.4.257&rgn=div5).\n\nPlease see the [Order creation response handling](/docs/api/overview/response-handling/order-and-booking-creation) documentation for more information on possible responses and how to handle them.\n\n### Validation errors\n\n| Field        | Code                                  | Description                                                                                                                                                                  |\n| ------------ | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `payments`   | `payments_not_allowed_for_order_type` | You’ve included a `payments` key for a `hold` order, but the key should be omitted.                                                                                          |\n| `services`   | `services_not_allowed_for_order_type` | You’ve included `services` for a `hold` order, but they’re not currently supported.                                                                                          |\n| `services`   | `intended_services_conflict`          | The `services` you’ve included don’t match the `intended_services` the offer was priced with.                                                                                |\n| `type`       | `not_valid_with_selected_offer`       | The type is not valid with selected offer because either `requires_instant_payment` is `true` or the `payment_required_by` is in the past.                                   |\n| `passengers` | `duplicate_passenger_names`           | It is unsupported for one or more passengers to contain the same `given_name` and `family_name`. Include the middle name or initial within in `given_name` to differentiate. |\n\n### Fraud rejections\n\n**Note**: fraud rejections are an opt-in preview feature. This error is only returned to\norganisations that have opted in while the feature is in preview. If you would like it\nenabled, get in touch with the Duffel support team.\n\nWhen enabled, a request assessed as high risk for fraud is rejected with a `422` status and\nan error with a `type` of `fraud_error` and a `code` of `high_fraud_risk`. This rejection is\nfinal: do not retry the request.\n\nWe recommend handling this error whether or not you have opted in, so that your integration\nis ready when the feature is enabled more widely.\n\nThe reference example for this call also sends the end-user device headers x-duffel-device-ip and x-duffel-device-user-agent. data",
+   "content": "{\"summary\":\"Create an order\",\"description\":\"Creates a booking with an airline based on an offer.\\n\\nOrders are usually paid at the time of creation, but can be held,\\nand paid for at a later date if the offer supports it (see\\n`offer.payment_requirements.requires_instant_payment`).\\n\\nTo create an order and pay for it at the same time, specify a\\n`payments` key with an appropriate value. Also, specify the `type`\\nkey with a value of `\\\"instant\\\"`.\\n\\nTo hold the order and pay for it later, specify the type as\\n`\\\"hold\\\"`, omit the `payments` key. You'll then need to\\ncomplete payment after creating the order through the [Create a payment\\nendpoint](/docs/api/payments/create-payment).\\n\\nAirlines limit the number of passengers in a single order to ≤ 9.\\n\\nWhen presenting an order confirmation to your customers (e.g. on screen or in an email), you should include\\nthe `booking_reference` and details of the full itinerary and show the full name of the operating carrier\\nof each segment (`slices[].segments[].operating_carrier.name`) in order to comply\\nwith [US regulations](https://www.ecfr.gov/cgi-bin/text-idx?SID=8e736a5c813a737a5c2f6700a4c9006d&mc=true&node=pt14.4.257&rgn=div5).\\n\\nPlease see the [Order creation response handling](/docs/api/overview/response-handling/order-and-booking-creation) documentation for more information on possible responses and how to handle them.\\n\\n### Validation errors\\n\\n| Field        | Code                                  | Description                                                                                                                                                                  |\\n| ------------ | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\\n| `payments`   | `payments_not_allowed_for_order_type` | You’ve included a `payments` key for a `hold` order, but the key should be omitted.                                                                                          |\\n| `services`   | `services_not_allowed_for_order_type` | You’ve included `services` for a `hold` order, but they’re not currently supported.                                                                                          |\\n| `services`   | `intended_services_conflict`          | The `services` you’ve included don’t match the `intended_services` the offer was priced with.                                                                                |\\n| `type`       | `not_valid_with_selected_offer`       | The type is not valid with selected offer because either `requires_instant_payment` is `true` or the `payment_required_by` is in the past.                                   |\\n| `passengers` | `duplicate_passenger_names`           | It is unsupported for one or more passengers to contain the same `given_name` and `family_name`. Include the middle name or initial within in `given_name` to differentiate. |\\n\\n### Fraud rejections\\n\\n**Note**: fraud rejections are an opt-in preview feature. This error is only returned to\\norganisations that have opted in while the feature is in preview. If you would like it\\nenabled, get in touch with the Duffel support team.\\n\\nWhen enabled, a request assessed as high risk for fraud is rejected with a `422` status and\\nan error with a `type` of `fraud_error` and a `code` of `high_fraud_risk`. This rejection is\\nfinal: do not retry the request.\\n\\nWe recommend handling this error whether or not you have opted in, so that your integration\\nis ready when the feature is enabled more widely.\\n\\nThe reference example for this call also sends the end-user device headers x-duffel-device-ip and x-duffel-device-user-agent.\",\"api\":{\"method\":\"POST\",\"path\":\"/air/orders\",\"body\":{\"data\":{\"metadata?\":{},\"passengers\":[{\"born_on\":\"string\",\"email\":\"string\",\"family_name\":\"string\",\"gender\":[\"m\",\"f\"],\"given_name\":\"string\",\"id\":\"string\",\"identity_documents?\":\"any\",\"infant_passenger_id?\":\"string\",\"phone_number\":\"string\",\"title\":[\"mr\",\"ms\",\"mrs\",\"miss\",\"dr\"],\"user_id?\":\"string\"}],\"payments\":[{\"amount\":\"string\",\"currency\":\"string\",\"three_d_secure_session_id?\":\"string\",\"type\":[\"arc_bsp_cash\",\"balance\",\"card\"]}],\"selected_offers\":[\"string\"],\"services?\":[{\"id\":\"string\",\"quantity\":\"integer\"}],\"type?\":[\"instant\",\"hold\"],\"users?\":[\"string\"]}}}}",
+   "hitl": true,
+   "label": "creates an order"
+  },
+  {
+   "key": "POST /air/orders/{id}/services",
+   "searchable": "POST /air/orders/{id}/services Add a service to an order Adds services to an order.\n\nNote this feature is currently not supported for order’s of type `hold`\". id data",
+   "content": "{\"summary\":\"Add a service to an order\",\"description\":\"Adds services to an order.\\n\\nNote this feature is currently not supported for order’s of type `hold`\\\".\",\"api\":{\"method\":\"POST\",\"path\":\"/air/orders/{id}/services\",\"path_params\":{\"id\":\"string\"},\"body\":{\"data\":{\"add_services\":[{\"id\":\"string\",\"quantity\":\"integer\"}],\"payment?\":{\"amount\":\"string\",\"currency\":\"string\",\"type\":[\"balance\"]}}}}}",
+   "hitl": true,
+   "label": "adds a service to an order"
+  },
+  {
+   "key": "POST /air/orders/{id}/actions/price",
+   "searchable": "POST /air/orders/{id}/actions/price Price an order with an intended payment method Price the order with intended payment method.\nThis will return the total amount that will be charged to the customer, including any applicable surcharges. id data",
+   "content": "{\"summary\":\"Price an order with an intended payment method\",\"description\":\"Price the order with intended payment method.\\nThis will return the total amount that will be charged to the customer, including any applicable surcharges.\",\"api\":{\"method\":\"POST\",\"path\":\"/air/orders/{id}/actions/price\",\"path_params\":{\"id\":\"string\"},\"body\":{\"data\":{\"intended_payment_methods\":[[{\"card_id\":\"string\",\"type\":[\"card\"]},{\"airline_credit_id\":\"string\",\"type\":[\"airline_credit\"]}]]}}}}",
+   "hitl": true,
+   "label": "prices an order with an intended payment method"
+  },
+  {
+   "key": "GET /air/orders/{id}/available_services",
+   "searchable": "GET /air/orders/{id}/available_services List available services for an order Retrieves a list of available services for an order.\n\nNote this feature is currently not supported for orders of type `hold`. id",
+   "content": "{\"summary\":\"List available services for an order\",\"description\":\"Retrieves a list of available services for an order.\\n\\nNote this feature is currently not supported for orders of type `hold`.\",\"api\":{\"method\":\"GET\",\"path\":\"/air/orders/{id}/available_services\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists available services for an order"
+  },
+  {
+   "key": "GET /air/payments",
+   "searchable": "GET /air/payments List payments Retrieves a paginated list of payments after before limit order_id",
+   "content": "{\"summary\":\"List payments\",\"description\":\"Retrieves a paginated list of payments\",\"api\":{\"method\":\"GET\",\"path\":\"/air/payments\",\"query\":{\"after?\":\"string\",\"before?\":\"string\",\"limit?\":\"integer\",\"order_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists payments"
+  },
+  {
+   "key": "POST /air/payments",
+   "searchable": "POST /air/payments Create a payment Creates a payment for a `hold` order. A `hold` order can be paid for up\nto the time limit indicated in `payment_required_by`, after which the space held\nfor the order will be released and you will have to create a new order.\n\nBefore paying, you should always get the latest price by\n[retrieving the order](/docs/api/orders/get-order-by-id) to minimise\nthe risk that the price you have is different from the latest price.\n\nIf the price for an order has changed from the time of booking and you pass in\nthe old price, then you will get a validation error on the `amount` field with a\n`price_changed` code. The price of an order should only change if the\norder has no price guarantee or the price guarantee has expired\n(ie. `price_guaranteed_expires_at` is `null` or in the past).\n\nIf you receive a `500 Internal Server Error` when trying to create a payment\nfor a `hold` order, it may have still been created on the airline’s side.\nPlease contact Duffel support before trying the request again.\n\n### Validation errors\n\n| Field      | Code                                             | Description                                                                                                                                                    |\n| ---------- | ------------------------------------------       | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `order_id` | `order_type_not_eligible_for_payment`            | This order can't be paid for because it isn't a `hold` order.\n| `amount`   | `payment_amount_does_not_match_order_amount`     | The `amount` provided in the payment doesn't match the `total_amount` of the order.                                                                            |\n| `currency` | `payment_currency_does_not_match_order_currency` | The `currency` provided in the payment doesn't match the `total_currency` of the order.                                                                        |\n\n### Invalid states\n\nThis endpoint can return the following errors with a `type` of `invalid_state`, to indicate a reason that the order can't be paid for:\n\n* `already_paid`: The order you’re paying for has already been paid for.\n* `already_cancelled`: The order you’re attempting to pay for has been cancelled.\n* `past_payment_required_by_date`: The order’s `payment_required_by` date has elapsed.\n* `schedule_changed`: You can't pay for this order because it has been changed in some way on the airline's side. You should start again, creating a new order.\n\n### Fraud rejections\n\n**Note**: fraud rejections are an opt-in preview feature. This error is only returned to\norganisations that have opted in while the feature is in preview. If you would like it\nenabled, get in touch with the Duffel support team.\n\nWhen enabled, a request assessed as high risk for fraud is rejected with a `422` status and\nan error with a `type` of `fraud_error` and a `code` of `high_fraud_risk`. This rejection is\nfinal: do not retry the request.\n\nWe recommend handling this error whether or not you have opted in, so that your integration\nis ready when the feature is enabled more widely.\n\nThe reference example for this call also sends the end-user device headers x-duffel-device-ip and x-duffel-device-user-agent. data",
+   "content": "{\"summary\":\"Create a payment\",\"description\":\"Creates a payment for a `hold` order. A `hold` order can be paid for up\\nto the time limit indicated in `payment_required_by`, after which the space held\\nfor the order will be released and you will have to create a new order.\\n\\nBefore paying, you should always get the latest price by\\n[retrieving the order](/docs/api/orders/get-order-by-id) to minimise\\nthe risk that the price you have is different from the latest price.\\n\\nIf the price for an order has changed from the time of booking and you pass in\\nthe old price, then you will get a validation error on the `amount` field with a\\n`price_changed` code. The price of an order should only change if the\\norder has no price guarantee or the price guarantee has expired\\n(ie. `price_guaranteed_expires_at` is `null` or in the past).\\n\\nIf you receive a `500 Internal Server Error` when trying to create a payment\\nfor a `hold` order, it may have still been created on the airline’s side.\\nPlease contact Duffel support before trying the request again.\\n\\n### Validation errors\\n\\n| Field      | Code                                             | Description                                                                                                                                                    |\\n| ---------- | ------------------------------------------       | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |\\n| `order_id` | `order_type_not_eligible_for_payment`            | This order can't be paid for because it isn't a `hold` order.\\n| `amount`   | `payment_amount_does_not_match_order_amount`     | The `amount` provided in the payment doesn't match the `total_amount` of the order.                                                                            |\\n| `currency` | `payment_currency_does_not_match_order_currency` | The `currency` provided in the payment doesn't match the `total_currency` of the order.                                                                        |\\n\\n### Invalid states\\n\\nThis endpoint can return the following errors with a `type` of `invalid_state`, to indicate a reason that the order can't be paid for:\\n\\n* `already_paid`: The order you’re paying for has already been paid for.\\n* `already_cancelled`: The order you’re attempting to pay for has been cancelled.\\n* `past_payment_required_by_date`: The order’s `payment_required_by` date has elapsed.\\n* `schedule_changed`: You can't pay for this order because it has been changed in some way on the airline's side. You should start again, creating a new order.\\n\\n### Fraud rejections\\n\\n**Note**: fraud rejections are an opt-in preview feature. This error is only returned to\\norganisations that have opted in while the feature is in preview. If you would like it\\nenabled, get in touch with the Duffel support team.\\n\\nWhen enabled, a request assessed as high risk for fraud is rejected with a `422` status and\\nan error with a `type` of `fraud_error` and a `code` of `high_fraud_risk`. This rejection is\\nfinal: do not retry the request.\\n\\nWe recommend handling this error whether or not you have opted in, so that your integration\\nis ready when the feature is enabled more widely.\\n\\nThe reference example for this call also sends the end-user device headers x-duffel-device-ip and x-duffel-device-user-agent.\",\"api\":{\"method\":\"POST\",\"path\":\"/air/payments\",\"body\":{\"data\":{\"order_id\":\"string\",\"payment\":{\"amount\":\"string\",\"currency\":\"string\",\"three_d_secure_session_id?\":\"string\",\"type\":[\"arc_bsp_cash\",\"balance\",\"card\"]}}}}}",
+   "hitl": true,
+   "label": "creates a payment"
+  },
+  {
+   "key": "GET /air/payments/{id}",
+   "searchable": "GET /air/payments/{id} Get a single payment Retrieves a payment by its ID. id",
+   "content": "{\"summary\":\"Get a single payment\",\"description\":\"Retrieves a payment by its ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/air/payments/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a single payment"
+  },
+  {
+   "key": "GET /air/seat_maps",
+   "searchable": "GET /air/seat_maps Get seat maps Gets seat maps by specific parameters. At the moment we only \nsupport querying by an offer ID.\n\nA list of seat maps, one per segment, will be returned, which you can use \nto build a seat selection UI for your customers. This is not available \nfor all airlines or flights, so seat maps will not always be returned.\n\nIf there are one or more passengers, you do not have to select a seat for \neach one. Each passenger can only select one seat per segment. Two passengers \ncannot select the same seat.\n\nAs with other services when creating an order, the total amount charged\nwill be the cost of the offer and any selected services. offer_id",
+   "content": "{\"summary\":\"Get seat maps\",\"description\":\"Gets seat maps by specific parameters. At the moment we only \\nsupport querying by an offer ID.\\n\\nA list of seat maps, one per segment, will be returned, which you can use \\nto build a seat selection UI for your customers. This is not available \\nfor all airlines or flights, so seat maps will not always be returned.\\n\\nIf there are one or more passengers, you do not have to select a seat for \\neach one. Each passenger can only select one seat per segment. Two passengers \\ncannot select the same seat.\\n\\nAs with other services when creating an order, the total amount charged\\nwill be the cost of the offer and any selected services.\",\"api\":{\"method\":\"GET\",\"path\":\"/air/seat_maps\",\"query\":{\"offer_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets seat maps"
+  },
+  {
+   "key": "GET /air/order_cancellations",
+   "searchable": "GET /air/order_cancellations List order cancellations Retrieves a paginated list of order cancellations after before limit order_id",
+   "content": "{\"summary\":\"List order cancellations\",\"description\":\"Retrieves a paginated list of order cancellations\",\"api\":{\"method\":\"GET\",\"path\":\"/air/order_cancellations\",\"query\":{\"after?\":\"string\",\"before?\":\"string\",\"limit?\":\"integer\",\"order_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists order cancellations"
+  },
+  {
+   "key": "POST /air/order_cancellations",
+   "searchable": "POST /air/order_cancellations Create a pending order cancellation To begin the process of cancelling an order you need to create an order cancellation.\nThe OrderCancellation will contain the `refund_amount` due from the Airline.\n\nTo proceed, you must confirm the cancellation using\nthe [Confirm an order cancellation](/docs/api/order-cancellations/confirm-order-cancellation) endpoint. data",
+   "content": "{\"summary\":\"Create a pending order cancellation\",\"description\":\"To begin the process of cancelling an order you need to create an order cancellation.\\nThe OrderCancellation will contain the `refund_amount` due from the Airline.\\n\\nTo proceed, you must confirm the cancellation using\\nthe [Confirm an order cancellation](/docs/api/order-cancellations/confirm-order-cancellation) endpoint.\",\"api\":{\"method\":\"POST\",\"path\":\"/air/order_cancellations\",\"body\":{\"data\":{\"order_id\":\"string\"}}}}",
+   "hitl": true,
+   "label": "creates a pending order cancellation"
+  },
+  {
+   "key": "GET /air/order_cancellations/{id}",
+   "searchable": "GET /air/order_cancellations/{id} Get a single order cancellation Retrieves an order cancellation by its ID. id",
+   "content": "{\"summary\":\"Get a single order cancellation\",\"description\":\"Retrieves an order cancellation by its ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/air/order_cancellations/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a single order cancellation"
+  },
+  {
+   "key": "POST /air/order_cancellations/{id}/actions/confirm",
+   "searchable": "POST /air/order_cancellations/{id}/actions/confirm Confirm an order cancellation Once you've created a pending order cancellation, you'll know the `refund_amount`\nyou're due to get back.\n\nTo actually cancel the order, you'll need to confirm the cancellation.\nThe booking with the airline will be cancelled, and the `refund_amount`\nwill be returned to the original payment method (i.e. your Duffel\nbalance). You'll then need to refund your customer (e.g. back to their\ncredit/debit card). You can only confirm the most recent order\ncancellation that you have created. id",
+   "content": "{\"summary\":\"Confirm an order cancellation\",\"description\":\"Once you've created a pending order cancellation, you'll know the `refund_amount`\\nyou're due to get back.\\n\\nTo actually cancel the order, you'll need to confirm the cancellation.\\nThe booking with the airline will be cancelled, and the `refund_amount`\\nwill be returned to the original payment method (i.e. your Duffel\\nbalance). You'll then need to refund your customer (e.g. back to their\\ncredit/debit card). You can only confirm the most recent order\\ncancellation that you have created.\",\"api\":{\"method\":\"POST\",\"path\":\"/air/order_cancellations/{id}/actions/confirm\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "confirms an order cancellation"
+  },
+  {
+   "key": "GET /air/order_change_requests/{id}",
+   "searchable": "GET /air/order_change_requests/{id} Get a single order change request Retrieves an order change request by its ID id",
+   "content": "{\"summary\":\"Get a single order change request\",\"description\":\"Retrieves an order change request by its ID\",\"api\":{\"method\":\"GET\",\"path\":\"/air/order_change_requests/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a single order change request"
+  },
+  {
+   "key": "POST /air/order_change_requests",
+   "searchable": "POST /air/order_change_requests Create an order change request To change flights on an existing paid order, you'll need to create an\norder change request. An order change request describes the slices you\nwant to change and the details of where and when they want to travel (in the\nform of a list of slices). Any new slices will all need to use the same\ncabin class.\n\nWe'll send your search to the airline you originally booked with to search\nfor __order_change_offers__. This list will be empty if no offers are available. \n\nThese can be viewed through the\n[Get a single order change offer](/docs/api/order-change-offers/get-order-change-offer-by-id)\nendpoint.\n\nEach offer represents a set of flights you can buy from the airline to add\nto your order at a particular price that meet your search criteria.\n\nInside the offers, you'll see your slices, but now each slice will also\ninclude a list of one or more specific flights (called segments) that\nthe airline is *offering* to get the passengers where\nthey want to go.\n\nWhen presenting offers to your customers, you should always show the full\nname of the operating carrier of each segment\n(`slices[].segments[].operating_carrier.name`). This must be displayed\nprominently on the first screen where the offer is presented in order to\ncomply with [US\nregulations](https://www.ecfr.gov/cgi-bin/text-idx?SID=8e736a5c813a737a5c2f6700a4c9006d&mc=true&node=pt14.4.257&rgn=div5). data",
+   "content": "{\"summary\":\"Create an order change request\",\"description\":\"To change flights on an existing paid order, you'll need to create an\\norder change request. An order change request describes the slices you\\nwant to change and the details of where and when they want to travel (in the\\nform of a list of slices). Any new slices will all need to use the same\\ncabin class.\\n\\nWe'll send your search to the airline you originally booked with to search\\nfor __order_change_offers__. This list will be empty if no offers are available. \\n\\nThese can be viewed through the\\n[Get a single order change offer](/docs/api/order-change-offers/get-order-change-offer-by-id)\\nendpoint.\\n\\nEach offer represents a set of flights you can buy from the airline to add\\nto your order at a particular price that meet your search criteria.\\n\\nInside the offers, you'll see your slices, but now each slice will also\\ninclude a list of one or more specific flights (called segments) that\\nthe airline is *offering* to get the passengers where\\nthey want to go.\\n\\nWhen presenting offers to your customers, you should always show the full\\nname of the operating carrier of each segment\\n(`slices[].segments[].operating_carrier.name`). This must be displayed\\nprominently on the first screen where the offer is presented in order to\\ncomply with [US\\nregulations](https://www.ecfr.gov/cgi-bin/text-idx?SID=8e736a5c813a737a5c2f6700a4c9006d&mc=true&node=pt14.4.257&rgn=div5).\",\"api\":{\"method\":\"POST\",\"path\":\"/air/order_change_requests\",\"body\":{\"data\":{\"order_id\":\"string\",\"private_fares?\":{},\"slices?\":{\"add?\":[{\"cabin_class?\":[\"first\",\"business\",\"premium_economy\",\"economy\"],\"departure_date?\":\"string\",\"destination?\":\"string\",\"origin?\":\"string\"}],\"remove?\":[{\"slice_id?\":\"string\"}]}}}}}",
+   "hitl": true,
+   "label": "creates an order change request"
+  },
+  {
+   "key": "GET /air/order_change_offers",
+   "searchable": "GET /air/order_change_offers List order change offers Returns a list of order change offers for a given order change request ID after before limit order_change_request_id sort max_connections",
+   "content": "{\"summary\":\"List order change offers\",\"description\":\"Returns a list of order change offers for a given order change request ID\",\"api\":{\"method\":\"GET\",\"path\":\"/air/order_change_offers\",\"query\":{\"after?\":\"string\",\"before?\":\"string\",\"limit?\":\"integer\",\"order_change_request_id\":\"string\",\"sort?\":[\"change_total_amount\",\"total_duration\"],\"max_connections?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists order change offers"
+  },
+  {
+   "key": "GET /air/order_change_offers/{id}",
+   "searchable": "GET /air/order_change_offers/{id} Get a single order change offer Retrieves an order change offer by its ID id",
+   "content": "{\"summary\":\"Get a single order change offer\",\"description\":\"Retrieves an order change offer by its ID\",\"api\":{\"method\":\"GET\",\"path\":\"/air/order_change_offers/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a single order change offer"
+  },
+  {
+   "key": "GET /air/order_changes/{id}",
+   "searchable": "GET /air/order_changes/{id} Get a single order change Retrieves an order change by its ID id",
+   "content": "{\"summary\":\"Get a single order change\",\"description\":\"Retrieves an order change by its ID\",\"api\":{\"method\":\"GET\",\"path\":\"/air/order_changes/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a single order change"
+  },
+  {
+   "key": "POST /air/order_changes/{id}/actions/confirm",
+   "searchable": "POST /air/order_changes/{id}/actions/confirm Confirm an order change Once you've created a pending order change, you'll know the\n`change_total_amount` due for the change.\n\nTo actually change the order, you'll need to confirm the change. The\nbooking with the airline will be updated with the new slice you previously\nchose, and the `change_total_amount` will be charged to your\nspecific payment type.\n\nIf the amount of `change_total_amount` is negative, then this will be\nreturned to the `refund_to` method (e.g. your Duffel balance). You'll then\nneed to refund your customer (e.g. back to their credit/debit card).\n\n### Fraud rejections\n\n**Note**: fraud rejections are an opt-in preview feature. This error is only returned to\norganisations that have opted in while the feature is in preview. If you would like it\nenabled, get in touch with the Duffel support team.\n\nWhen enabled, a request assessed as high risk for fraud is rejected with a `422` status and\nan error with a `type` of `fraud_error` and a `code` of `high_fraud_risk`. This rejection is\nfinal: do not retry the request.\n\nWe recommend handling this error whether or not you have opted in, so that your integration\nis ready when the feature is enabled more widely. id data",
+   "content": "{\"summary\":\"Confirm an order change\",\"description\":\"Once you've created a pending order change, you'll know the\\n`change_total_amount` due for the change.\\n\\nTo actually change the order, you'll need to confirm the change. The\\nbooking with the airline will be updated with the new slice you previously\\nchose, and the `change_total_amount` will be charged to your\\nspecific payment type.\\n\\nIf the amount of `change_total_amount` is negative, then this will be\\nreturned to the `refund_to` method (e.g. your Duffel balance). You'll then\\nneed to refund your customer (e.g. back to their credit/debit card).\\n\\n### Fraud rejections\\n\\n**Note**: fraud rejections are an opt-in preview feature. This error is only returned to\\norganisations that have opted in while the feature is in preview. If you would like it\\nenabled, get in touch with the Duffel support team.\\n\\nWhen enabled, a request assessed as high risk for fraud is rejected with a `422` status and\\nan error with a `type` of `fraud_error` and a `code` of `high_fraud_risk`. This rejection is\\nfinal: do not retry the request.\\n\\nWe recommend handling this error whether or not you have opted in, so that your integration\\nis ready when the feature is enabled more widely.\",\"api\":{\"method\":\"POST\",\"path\":\"/air/order_changes/{id}/actions/confirm\",\"path_params\":{\"id\":\"string\"},\"body\":{\"data\":{\"payment?\":{\"amount\":\"string\",\"currency\":\"string\",\"three_d_secure_session_id?\":\"string\",\"type\":[\"arc_bsp_cash\",\"balance\",\"card\"]}}}}}",
+   "hitl": true,
+   "label": "confirms an order change"
+  },
+  {
+   "key": "POST /air/order_changes",
+   "searchable": "POST /air/order_changes Create a pending order change To begin the process of changing an order you need to create an order change.\nThe OrderChange will contain the `selected_order_change_offer` reference of the change you wish to make to your order.\n\nTo proceed, you must confirm the change using\nthe [Confirm an order change](/docs/api/order-changes/confirm-order-change) endpoint. data",
+   "content": "{\"summary\":\"Create a pending order change\",\"description\":\"To begin the process of changing an order you need to create an order change.\\nThe OrderChange will contain the `selected_order_change_offer` reference of the change you wish to make to your order.\\n\\nTo proceed, you must confirm the change using\\nthe [Confirm an order change](/docs/api/order-changes/confirm-order-change) endpoint.\",\"api\":{\"method\":\"POST\",\"path\":\"/air/order_changes\",\"body\":{\"data\":{\"selected_order_change_offer\":\"string\"}}}}",
+   "hitl": true,
+   "label": "creates a pending order change"
+  },
+  {
+   "key": "GET /air/airline_credits",
+   "searchable": "GET /air/airline_credits List airline credits Retrieves a paginated list of airline credits. You can filter the results by customer user ID to see credits for a specific user.\n\nAirline credits represent credit issued by an airline for a canceled or changed flight. These credits can be used as payment for future bookings. after before limit user_id",
+   "content": "{\"summary\":\"List airline credits\",\"description\":\"Retrieves a paginated list of airline credits. You can filter the results by customer user ID to see credits for a specific user.\\n\\nAirline credits represent credit issued by an airline for a canceled or changed flight. These credits can be used as payment for future bookings.\",\"api\":{\"method\":\"GET\",\"path\":\"/air/airline_credits\",\"query\":{\"after?\":\"string\",\"before?\":\"string\",\"limit?\":\"integer\",\"user_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists airline credits"
+  },
+  {
+   "key": "POST /air/airline_credits",
+   "searchable": "POST /air/airline_credits Create an airline credit Creates a new airline credit that can be used as payment for future bookings.\n\nYou can create an airline credit either for an existing customer user by providing their `user_id`, or for a new customer by providing their `given_name` and `family_name`.\n\nThe airline credit will be associated with a carrier via `airline_iata_code`. data",
+   "content": "{\"summary\":\"Create an airline credit\",\"description\":\"Creates a new airline credit that can be used as payment for future bookings.\\n\\nYou can create an airline credit either for an existing customer user by providing their `user_id`, or for a new customer by providing their `given_name` and `family_name`.\\n\\nThe airline credit will be associated with a carrier via `airline_iata_code`.\",\"api\":{\"method\":\"POST\",\"path\":\"/air/airline_credits\",\"body\":{\"data\":{\"airline_iata_code\":\"string\",\"amount\":\"string\",\"amount_currency\":\"string\",\"code\":\"string\",\"expires_at\":\"string\",\"family_name?\":\"string\",\"given_name?\":\"string\",\"issued_on\":\"string\",\"type\":[\"eticket\",\"mco\",\"emd\"],\"user_id?\":\"string\"}}}}",
+   "hitl": true,
+   "label": "creates an airline credit"
+  },
+  {
+   "key": "GET /air/airline_credits/{id}",
+   "searchable": "GET /air/airline_credits/{id} Get a single airline credit Retrieves an airline credit by its ID.\n\nThis endpoint returns detailed information about a specific airline credit, including its amount, currency, expiration date, and association with a customer user or order. id",
+   "content": "{\"summary\":\"Get a single airline credit\",\"description\":\"Retrieves an airline credit by its ID.\\n\\nThis endpoint returns detailed information about a specific airline credit, including its amount, currency, expiration date, and association with a customer user or order.\",\"api\":{\"method\":\"GET\",\"path\":\"/air/airline_credits/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a single airline credit"
+  },
+  {
+   "key": "PATCH /air/airline_initiated_changes/{id}",
+   "searchable": "PATCH /air/airline_initiated_changes/{id} Update an airline-initiated change This endpoint is only available to those airline-initiated changes that Duffel cannot accept on behalf of the customer. Duffel is unable to accept an airline-initiated change when these two conditions are true: the order was booked with the merchant's IATA number and Duffel is unable to accept the airline-initiated change programmatically.\nIn this case you, the customer, are responsible to resolve airline-initiated changes concerning this order (e.g. by contacting the airline directly). Once these have been resolved, you need to inform us of the action taken so we can mark it accordingly in our system. id data",
+   "content": "{\"summary\":\"Update an airline-initiated change\",\"description\":\"This endpoint is only available to those airline-initiated changes that Duffel cannot accept on behalf of the customer. Duffel is unable to accept an airline-initiated change when these two conditions are true: the order was booked with the merchant's IATA number and Duffel is unable to accept the airline-initiated change programmatically.\\nIn this case you, the customer, are responsible to resolve airline-initiated changes concerning this order (e.g. by contacting the airline directly). Once these have been resolved, you need to inform us of the action taken so we can mark it accordingly in our system.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/air/airline_initiated_changes/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"data\":{\"action_taken\":[\"accepted\",\"cancelled\",\"changed\"]}}}}",
+   "hitl": true,
+   "label": "updates an airline-initiated change"
+  },
+  {
+   "key": "GET /air/airline_initiated_changes",
+   "searchable": "GET /air/airline_initiated_changes List airline-initiated changes Retrieves a list of all airline-initiated changes. order_id",
+   "content": "{\"summary\":\"List airline-initiated changes\",\"description\":\"Retrieves a list of all airline-initiated changes.\",\"api\":{\"method\":\"GET\",\"path\":\"/air/airline_initiated_changes\",\"query\":{\"order_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists airline-initiated changes"
+  },
+  {
+   "key": "POST /air/airline_initiated_changes/{id}/actions/accept",
+   "searchable": "POST /air/airline_initiated_changes/{id}/actions/accept Accept the airline-initiated change Once there is an airline-initiated change you can choose to accept it. id",
+   "content": "{\"summary\":\"Accept the airline-initiated change\",\"description\":\"Once there is an airline-initiated change you can choose to accept it.\",\"api\":{\"method\":\"POST\",\"path\":\"/air/airline_initiated_changes/{id}/actions/accept\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "accepts the airline-initiated change"
+  },
+  {
+   "key": "GET /air/partial_offer_requests/{id}/fares",
+   "searchable": "GET /air/partial_offer_requests/{id}/fares Get full offer fares for selected partial offers Deprecated. This endpoint will be removed in the next major version of our API. Please take appropriate steps to remove usage of this endpoint.\n\nRetrieves an offer request with offers for fares matching selected partial offers.\n\nIdentifiers of all selected partial offers need to be provided in order to get results. id selected_partial_offer[]",
+   "content": "{\"summary\":\"Get full offer fares for selected partial offers\",\"description\":\"Deprecated. This endpoint will be removed in the next major version of our API. Please take appropriate steps to remove usage of this endpoint.\\n\\nRetrieves an offer request with offers for fares matching selected partial offers.\\n\\nIdentifiers of all selected partial offers need to be provided in order to get results.\",\"api\":{\"method\":\"GET\",\"path\":\"/air/partial_offer_requests/{id}/fares\",\"path_params\":{\"id\":\"string\"},\"query\":{\"selected_partial_offer[]\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets full offer fares for selected partial offers"
+  },
+  {
+   "key": "POST /air/partial_offer_requests",
+   "searchable": "POST /air/partial_offer_requests Create a partial offer request Deprecated. This endpoint will be removed in the next major version of our API. Please take appropriate steps to remove usage of this endpoint.\n\nTo search for and select flights separately for each slice of the journey, you'll need to create a partial offer request. A partial offer request describes the passengers and where and when they want to travel (in the form of a list of slices). It may also include additional filters (e.g.\na particular cabin to travel in).\n\nWe'll send your search to a range of airlines, and return your offer request back to you with a series of offers for the first slice in your journey. Offers returned from a partial offer request will have the partial flag set to `true`.\n\nEach partial offer represents a set of flights you can buy from an airline at a particular price that meet the criteria of a slice in your search.\n\nInside the partial offer you'll see the slice it pertains to, and each slice will also include a list of one or more specific flights (called\nsegments) that the airline is *offering* to get the passengers where they want to go. The total amount of each partial offer represents\nthe cheapest possible combination of partial offers for that itinerary.\n\nWhen presenting partial offers to your customers, you should always show the full name of the operating carrier of each segment\n(`slices[].segments[].operating_carrier.name`). This must be displayed prominently on the first screen\nwhere the offer is presented in order to comply with [US regulations](https://www.ecfr.gov/cgi-bin/text-idx?SID=8e736a5c813a737a5c2f6700a4c9006d&mc=true&node=pt14.4.257&rgn=div5). supplier_timeout data",
+   "content": "{\"summary\":\"Create a partial offer request\",\"description\":\"Deprecated. This endpoint will be removed in the next major version of our API. Please take appropriate steps to remove usage of this endpoint.\\n\\nTo search for and select flights separately for each slice of the journey, you'll need to create a partial offer request. A partial offer request describes the passengers and where and when they want to travel (in the form of a list of slices). It may also include additional filters (e.g.\\na particular cabin to travel in).\\n\\nWe'll send your search to a range of airlines, and return your offer request back to you with a series of offers for the first slice in your journey. Offers returned from a partial offer request will have the partial flag set to `true`.\\n\\nEach partial offer represents a set of flights you can buy from an airline at a particular price that meet the criteria of a slice in your search.\\n\\nInside the partial offer you'll see the slice it pertains to, and each slice will also include a list of one or more specific flights (called\\nsegments) that the airline is *offering* to get the passengers where they want to go. The total amount of each partial offer represents\\nthe cheapest possible combination of partial offers for that itinerary.\\n\\nWhen presenting partial offers to your customers, you should always show the full name of the operating carrier of each segment\\n(`slices[].segments[].operating_carrier.name`). This must be displayed prominently on the first screen\\nwhere the offer is presented in order to comply with [US regulations](https://www.ecfr.gov/cgi-bin/text-idx?SID=8e736a5c813a737a5c2f6700a4c9006d&mc=true&node=pt14.4.257&rgn=div5).\",\"api\":{\"method\":\"POST\",\"path\":\"/air/partial_offer_requests\",\"query\":{\"supplier_timeout?\":\"integer\"},\"body\":{\"data\":{\"airline_credit_ids?\":[\"string\"],\"cabin_class?\":[\"first\",\"business\",\"premium_economy\",\"economy\"],\"include_split_ticket?\":\"boolean\",\"max_connections?\":\"integer\",\"passengers\":[[{\"family_name?\":\"string\",\"given_name?\":\"string\",\"loyalty_programme_accounts?\":[{\"account_number?\":\"string\",\"airline_iata_code?\":\"string\"}],\"type\":[\"adult\",\"child\",\"infant_without_seat\"],\"user_id?\":\"string\"},{\"age\":\"integer\",\"family_name?\":\"string\",\"given_name?\":\"string\",\"loyalty_programme_accounts?\":[{\"account_number?\":\"string\",\"airline_iata_code?\":\"string\"}],\"user_id?\":\"string\"},{\"age?\":\"integer\",\"family_name?\":\"string\",\"fare_type\":[\"accompanying_adult\",\"contract_bulk\",\"contract_bulk_child\",\"contract_bulk_infant_with_seat\",\"contract_bulk_infant_without_seat\",\"frequent_flyer\",\"group_inclusive_tour\",\"group_inclusive_tour_child\",\"humanitarian\",\"individual_inclusive_tour_child\",\"marine\",\"seat_only\",\"student\",\"teacher\",\"tour_operator_inclusive\",\"tour_operator_inclusive_infant\",\"unaccompanied_child\",\"visiting_friends_and_family\"],\"given_name?\":\"string\",\"loyalty_programme_accounts?\":[{\"account_number?\":\"string\",\"airline_iata_code?\":\"string\"}],\"user_id?\":\"string\"}]],\"private_fares?\":{},\"slices\":[{\"arrival_time?\":{\"from?\":\"any\",\"to?\":\"any\"},\"departure_date\":\"string\",\"departure_time?\":{\"from?\":\"any\",\"to?\":\"any\"},\"destination\":\"string\",\"origin\":\"string\"}]}}}}",
+   "hitl": true,
+   "label": "creates a partial offer request"
+  },
+  {
+   "key": "GET /air/partial_offer_requests/{id}",
+   "searchable": "GET /air/partial_offer_requests/{id} Get a single partial offer request Deprecated. This endpoint will be removed in the next major version of our API. Please take appropriate steps to remove usage of this endpoint.\n\nRetrieves a partial offer request by its ID, only including partial offers for the current slice of multi-step search flow.\n\nIn order to view partial offers for the second slice of the itinerary, you need to provide the selected partial offer ID from the results of creating a partial offer request (which is considered the first slice of the journey).\n\nFor a multi-city search you might need to provide more than one selected partial offer ID. For example, when retrieving partial offers for the third slice, you need to provide selected partial offer IDs of two previous slices. id selected_partial_offer[]",
+   "content": "{\"summary\":\"Get a single partial offer request\",\"description\":\"Deprecated. This endpoint will be removed in the next major version of our API. Please take appropriate steps to remove usage of this endpoint.\\n\\nRetrieves a partial offer request by its ID, only including partial offers for the current slice of multi-step search flow.\\n\\nIn order to view partial offers for the second slice of the itinerary, you need to provide the selected partial offer ID from the results of creating a partial offer request (which is considered the first slice of the journey).\\n\\nFor a multi-city search you might need to provide more than one selected partial offer ID. For example, when retrieving partial offers for the third slice, you need to provide selected partial offer IDs of two previous slices.\",\"api\":{\"method\":\"GET\",\"path\":\"/air/partial_offer_requests/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"selected_partial_offer[]?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a single partial offer request"
+  },
+  {
+   "key": "POST /air/batch_offer_requests",
+   "searchable": "POST /air/batch_offer_requests Create a batch offer request A long-polling style API where you can kick off a search and then separately retrieve offers as they become available.\nThe endpoint returns immediately with an ID and the number of batches to expect.\n\nTo retrieve the offers, please refer to the Get a single batch offer request endpoint. supplier_timeout data",
+   "content": "{\"summary\":\"Create a batch offer request\",\"description\":\"A long-polling style API where you can kick off a search and then separately retrieve offers as they become available.\\nThe endpoint returns immediately with an ID and the number of batches to expect.\\n\\nTo retrieve the offers, please refer to the Get a single batch offer request endpoint.\",\"api\":{\"method\":\"POST\",\"path\":\"/air/batch_offer_requests\",\"query\":{\"supplier_timeout?\":\"integer\"},\"body\":{\"data\":{\"airline_credit_ids?\":[\"string\"],\"cabin_class?\":[\"first\",\"business\",\"premium_economy\",\"economy\"],\"include_split_ticket?\":\"boolean\",\"max_connections?\":\"integer\",\"passengers\":[[{\"family_name?\":\"string\",\"given_name?\":\"string\",\"loyalty_programme_accounts?\":[{\"account_number?\":\"string\",\"airline_iata_code?\":\"string\"}],\"type\":[\"adult\",\"child\",\"infant_without_seat\"],\"user_id?\":\"string\"},{\"age\":\"integer\",\"family_name?\":\"string\",\"given_name?\":\"string\",\"loyalty_programme_accounts?\":[{\"account_number?\":\"string\",\"airline_iata_code?\":\"string\"}],\"user_id?\":\"string\"},{\"age?\":\"integer\",\"family_name?\":\"string\",\"fare_type\":[\"accompanying_adult\",\"contract_bulk\",\"contract_bulk_child\",\"contract_bulk_infant_with_seat\",\"contract_bulk_infant_without_seat\",\"frequent_flyer\",\"group_inclusive_tour\",\"group_inclusive_tour_child\",\"humanitarian\",\"individual_inclusive_tour_child\",\"marine\",\"seat_only\",\"student\",\"teacher\",\"tour_operator_inclusive\",\"tour_operator_inclusive_infant\",\"unaccompanied_child\",\"visiting_friends_and_family\"],\"given_name?\":\"string\",\"loyalty_programme_accounts?\":[{\"account_number?\":\"string\",\"airline_iata_code?\":\"string\"}],\"user_id?\":\"string\"}]],\"private_fares?\":{},\"slices\":[{\"arrival_time?\":{\"from?\":\"any\",\"to?\":\"any\"},\"departure_date\":\"string\",\"departure_time?\":{\"from?\":\"any\",\"to?\":\"any\"},\"destination\":\"string\",\"origin\":\"string\"}]}}}}",
+   "hitl": true,
+   "label": "creates a batch offer request"
+  },
+  {
+   "key": "GET /air/batch_offer_requests/{id}",
+   "searchable": "GET /air/batch_offer_requests/{id} Get a single batch offer request A long-polling style API where you can kick off a search via \"Create a batch offer request\" and then separately retrieve offers as they become available with this endpoint.\n\nCall this endpoint repeatedly to retrieve all the offers as they become available. The `total_batches` and `remaining_batches`\nproperties can be used to estimate the remaining amount of work, although you may receive multiple batches at the same time\nif multiple batches are available. Once you get a response with `remaining_batches` of 0 you can stop requesting the\nendpoint as there are no more offers coming. id view",
+   "content": "{\"summary\":\"Get a single batch offer request\",\"description\":\"A long-polling style API where you can kick off a search via \\\"Create a batch offer request\\\" and then separately retrieve offers as they become available with this endpoint.\\n\\nCall this endpoint repeatedly to retrieve all the offers as they become available. The `total_batches` and `remaining_batches`\\nproperties can be used to estimate the remaining amount of work, although you may receive multiple batches at the same time\\nif multiple batches are available. Once you get a response with `remaining_batches` of 0 you can stop requesting the\\nendpoint as there are no more offers coming.\",\"api\":{\"method\":\"GET\",\"path\":\"/air/batch_offer_requests/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"view?\":[\"offers\",\"itineraries\"]}}}",
+   "hitl": false,
+   "label": "gets a single batch offer request"
+  },
+  {
+   "key": "POST /stays/search",
+   "searchable": "POST /stays/search Search for accommodation Returns all available accommodations that match your search criteria. You can search either by location or accommodation, but not both.\n\nEach accommodation is returned with information on the cheapest available rate.\n\nThe room and rate information is not guaranteed to be complete or accurate on this endpoint and can vary across different accommodations. `cheapest_rate_total_amount` will always be accurate. data",
+   "content": "{\"summary\":\"Search for accommodation\",\"description\":\"Returns all available accommodations that match your search criteria. You can search either by location or accommodation, but not both.\\n\\nEach accommodation is returned with information on the cheapest available rate.\\n\\nThe room and rate information is not guaranteed to be complete or accurate on this endpoint and can vary across different accommodations. `cheapest_rate_total_amount` will always be accurate.\",\"api\":{\"method\":\"POST\",\"path\":\"/stays/search\",\"body\":{\"data\":{\"accommodation?\":{\"fetch_rates?\":\"boolean\",\"ids\":[\"string\"]},\"accommodation_type_excludes?\":[[\"aparthotel\",\"apartment\",\"cabin\",\"campsite\",\"capsule_hotel\",\"farm_stay\",\"glamping\",\"guest_house\",\"holiday_park\",\"hostel\",\"hotel\",\"houseboat\",\"lodge\",\"love_hotel\",\"motel\",\"resort\",\"ryokan\",\"vacation_home\",\"villa\"]],\"accommodation_type_includes?\":[[\"aparthotel\",\"apartment\",\"cabin\",\"campsite\",\"capsule_hotel\",\"farm_stay\",\"glamping\",\"guest_house\",\"holiday_park\",\"hostel\",\"hotel\",\"houseboat\",\"lodge\",\"love_hotel\",\"motel\",\"resort\",\"ryokan\",\"vacation_home\",\"villa\"]],\"check_in_date\":\"string\",\"check_out_date\":\"string\",\"free_cancellation_only?\":\"boolean\",\"guests\":[{\"age?\":\"any\",\"type?\":[\"child\",\"adult\"]}],\"instant_payment?\":\"boolean\",\"location?\":{\"geographic_coordinates\":{\"latitude\":\"number\",\"longitude\":\"number\"},\"radius?\":\"integer\"},\"mobile?\":\"boolean\",\"negotiated_rate_ids?\":[\"string\"],\"rooms\":\"integer\"}}}}",
+   "hitl": false,
+   "label": "searches for accommodation"
+  },
+  {
+   "key": "POST /stays/search_results/{search_result_id}/actions/fetch_all_rates",
+   "searchable": "POST /stays/search_results/{search_result_id}/actions/fetch_all_rates Fetch rates for a search result Returns complete room and rate information for the selected search result for a single search result. search_result_id",
+   "content": "{\"summary\":\"Fetch rates for a search result\",\"description\":\"Returns complete room and rate information for the selected search result for a single search result.\",\"api\":{\"method\":\"POST\",\"path\":\"/stays/search_results/{search_result_id}/actions/fetch_all_rates\",\"path_params\":{\"search_result_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "fetches rates for a search result"
+  },
+  {
+   "key": "POST /stays/quotes",
+   "searchable": "POST /stays/quotes Create a quote for a rate Creates a ready-to-book Duffel Stay Quote — a prospective booking — from a given room rate. This step confirms availability of the rate and total pricing of the booking. data",
+   "content": "{\"summary\":\"Create a quote for a rate\",\"description\":\"Creates a ready-to-book Duffel Stay Quote — a prospective booking — from a given room rate. This step confirms availability of the rate and total pricing of the booking.\",\"api\":{\"method\":\"POST\",\"path\":\"/stays/quotes\",\"body\":{\"data\":{\"rate_id\":\"string\"}}}}",
+   "hitl": true,
+   "label": "creates a quote for a rate"
+  },
+  {
+   "key": "GET /stays/quotes/{id}",
+   "searchable": "GET /stays/quotes/{id} Get quote Gets a specific quote made by your organisation. id",
+   "content": "{\"summary\":\"Get quote\",\"description\":\"Gets a specific quote made by your organisation.\",\"api\":{\"method\":\"GET\",\"path\":\"/stays/quotes/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets quote"
+  },
+  {
+   "key": "GET /stays/bookings",
+   "searchable": "GET /stays/bookings List bookings Lists bookings made for your organisation.\nReturns a list of Duffel Stay Bookings. after before limit user_id",
+   "content": "{\"summary\":\"List bookings\",\"description\":\"Lists bookings made for your organisation.\\nReturns a list of Duffel Stay Bookings.\",\"api\":{\"method\":\"GET\",\"path\":\"/stays/bookings\",\"query\":{\"after?\":\"string\",\"before?\":\"string\",\"limit?\":\"integer\",\"user_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists bookings"
+  },
+  {
+   "key": "POST /stays/bookings",
+   "searchable": "POST /stays/bookings Create a booking To create a stay booking, select a quote and provide guest information. The\nbooking can be paid using the Duffel balance. This action will return a\nDuffel Stays Booking, which will have a confirmed booking status.\n\nIf an unexpected error occurs, such as a 500 HTTP status code, and the booking\nstatus cannot be determined, do not attempt to retry the action. Instead,\nplease contact [Duffel Support](mailto:help@duffel.com) for assistance with\nyour [request ID](https://duffel.com/docs/api/overview/making-requests/request-id).\nPlease see the [Booking creation response handling](/docs/api/overview/response-handling/order-and-booking-creation) documentation for more information on possible responses and how to handle them.\n\n### Fraud rejections\n\n**Note**: fraud rejections are an opt-in preview feature. This error is only returned to\norganisations that have opted in while the feature is in preview. If you would like it\nenabled, get in touch with the Duffel support team.\n\nWhen enabled, a request assessed as high risk for fraud is rejected with a `422` status and\nan error with a `type` of `fraud_error` and a `code` of `high_fraud_risk`. This rejection is\nfinal: do not retry the request.\n\nWe recommend handling this error whether or not you have opted in, so that your integration\nis ready when the feature is enabled more widely.\n\nThe reference example for this call also sends the end-user device headers x-duffel-device-ip and x-duffel-device-user-agent. data",
+   "content": "{\"summary\":\"Create a booking\",\"description\":\"To create a stay booking, select a quote and provide guest information. The\\nbooking can be paid using the Duffel balance. This action will return a\\nDuffel Stays Booking, which will have a confirmed booking status.\\n\\nIf an unexpected error occurs, such as a 500 HTTP status code, and the booking\\nstatus cannot be determined, do not attempt to retry the action. Instead,\\nplease contact [Duffel Support](mailto:help@duffel.com) for assistance with\\nyour [request ID](https://duffel.com/docs/api/overview/making-requests/request-id).\\nPlease see the [Booking creation response handling](/docs/api/overview/response-handling/order-and-booking-creation) documentation for more information on possible responses and how to handle them.\\n\\n### Fraud rejections\\n\\n**Note**: fraud rejections are an opt-in preview feature. This error is only returned to\\norganisations that have opted in while the feature is in preview. If you would like it\\nenabled, get in touch with the Duffel support team.\\n\\nWhen enabled, a request assessed as high risk for fraud is rejected with a `422` status and\\nan error with a `type` of `fraud_error` and a `code` of `high_fraud_risk`. This rejection is\\nfinal: do not retry the request.\\n\\nWe recommend handling this error whether or not you have opted in, so that your integration\\nis ready when the feature is enabled more widely.\\n\\nThe reference example for this call also sends the end-user device headers x-duffel-device-ip and x-duffel-device-user-agent.\",\"api\":{\"method\":\"POST\",\"path\":\"/stays/bookings\",\"body\":{\"data\":{\"accommodation_special_requests?\":\"any\",\"email\":\"string\",\"guests\":[{\"family_name\":\"string\",\"given_name\":\"string\",\"user_id?\":\"any\"}],\"loyalty_programme_account_number?\":\"any\",\"metadata?\":\"any\",\"payment?\":{\"three_d_secure_session_id?\":\"string\"},\"phone_number\":\"string\",\"quote_id\":\"string\",\"users?\":[\"string\"]}}}}",
+   "hitl": true,
+   "label": "creates a booking"
+  },
+  {
+   "key": "POST /stays/bookings/{booking_id}/actions/cancel",
+   "searchable": "POST /stays/bookings/{booking_id}/actions/cancel Cancel booking Cancels a specific booking made by your organisation booking_id",
+   "content": "{\"summary\":\"Cancel booking\",\"description\":\"Cancels a specific booking made by your organisation\",\"api\":{\"method\":\"POST\",\"path\":\"/stays/bookings/{booking_id}/actions/cancel\",\"path_params\":{\"booking_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "cancels booking"
+  },
+  {
+   "key": "GET /stays/bookings/{id}",
+   "searchable": "GET /stays/bookings/{id} Get booking Gets a specific booking made by your organisation. id",
+   "content": "{\"summary\":\"Get booking\",\"description\":\"Gets a specific booking made by your organisation.\",\"api\":{\"method\":\"GET\",\"path\":\"/stays/bookings/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets booking"
+  },
+  {
+   "key": "PATCH /stays/bookings/{id}",
+   "searchable": "PATCH /stays/bookings/{id} Update booking Update information on a specific booking made by your organisation. id data",
+   "content": "{\"summary\":\"Update booking\",\"description\":\"Update information on a specific booking made by your organisation.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/stays/bookings/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"data\":{\"users\":[\"string\"]}}}}",
+   "hitl": true,
+   "label": "updates booking"
+  },
+  {
+   "key": "GET /stays/brands/{id}",
+   "searchable": "GET /stays/brands/{id} Get hotel brand Gets a specific brand's details. id",
+   "content": "{\"summary\":\"Get hotel brand\",\"description\":\"Gets a specific brand's details.\",\"api\":{\"method\":\"GET\",\"path\":\"/stays/brands/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets hotel brand"
+  },
+  {
+   "key": "GET /stays/brands",
+   "searchable": "GET /stays/brands List hotel brands Lists all the hotel brands supported by Duffel Stays.",
+   "content": "{\"summary\":\"List hotel brands\",\"description\":\"Lists all the hotel brands supported by Duffel Stays.\",\"api\":{\"method\":\"GET\",\"path\":\"/stays/brands\"}}",
+   "hitl": false,
+   "label": "lists hotel brands"
+  },
+  {
+   "key": "GET /stays/chains/{id}",
+   "searchable": "GET /stays/chains/{id} Get hotel chain Gets a specific hotel chain's details. (Preview endpoint.) id",
+   "content": "{\"summary\":\"Get hotel chain\",\"description\":\"Gets a specific hotel chain's details. (Preview endpoint.)\",\"api\":{\"method\":\"GET\",\"path\":\"/stays/chains/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets hotel chain"
+  },
+  {
+   "key": "GET /stays/chains",
+   "searchable": "GET /stays/chains List hotel chains Lists all the hotel chains supported by Duffel Stays. (Preview endpoint.)",
+   "content": "{\"summary\":\"List hotel chains\",\"description\":\"Lists all the hotel chains supported by Duffel Stays. (Preview endpoint.)\",\"api\":{\"method\":\"GET\",\"path\":\"/stays/chains\"}}",
+   "hitl": false,
+   "label": "lists hotel chains"
+  },
+  {
+   "key": "POST /stays/accommodation/suggestions",
+   "searchable": "POST /stays/accommodation/suggestions Search for accommodation suggestions An endpoint to look for accommodation suggestions. It returns a list of suggestions,\nwhich is an excerpt of the actual accommodation data. data",
+   "content": "{\"summary\":\"Search for accommodation suggestions\",\"description\":\"An endpoint to look for accommodation suggestions. It returns a list of suggestions,\\nwhich is an excerpt of the actual accommodation data.\",\"api\":{\"method\":\"POST\",\"path\":\"/stays/accommodation/suggestions\",\"body\":{\"data\":{\"accommodation_type_excludes?\":[[\"aparthotel\",\"apartment\",\"cabin\",\"campsite\",\"capsule_hotel\",\"farm_stay\",\"glamping\",\"guest_house\",\"holiday_park\",\"hostel\",\"hotel\",\"houseboat\",\"lodge\",\"love_hotel\",\"motel\",\"resort\",\"ryokan\",\"vacation_home\",\"villa\"]],\"accommodation_type_includes?\":[[\"aparthotel\",\"apartment\",\"cabin\",\"campsite\",\"capsule_hotel\",\"farm_stay\",\"glamping\",\"guest_house\",\"holiday_park\",\"hostel\",\"hotel\",\"houseboat\",\"lodge\",\"love_hotel\",\"motel\",\"resort\",\"ryokan\",\"vacation_home\",\"villa\"]],\"location?\":{\"geographic_coordinates\":{\"latitude\":\"number\",\"longitude\":\"number\"},\"radius?\":\"integer\"},\"query\":\"string\"}}}}",
+   "hitl": false,
+   "label": "searches for accommodation suggestions"
+  },
+  {
+   "key": "GET /stays/accommodation/{id}",
+   "searchable": "GET /stays/accommodation/{id} Get accommodation Gets a specific accommodation's details. id",
+   "content": "{\"summary\":\"Get accommodation\",\"description\":\"Gets a specific accommodation's details.\",\"api\":{\"method\":\"GET\",\"path\":\"/stays/accommodation/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets accommodation"
+  },
+  {
+   "key": "GET /stays/accommodation",
+   "searchable": "GET /stays/accommodation List accommodation Returns a paginated list of accommodation for the given criteria after before limit latitude longitude radius accommodation_type_includes[] accommodation_type_excludes[]",
+   "content": "{\"summary\":\"List accommodation\",\"description\":\"Returns a paginated list of accommodation for the given criteria\",\"api\":{\"method\":\"GET\",\"path\":\"/stays/accommodation\",\"query\":{\"after?\":\"string\",\"before?\":\"string\",\"limit?\":\"integer\",\"latitude\":\"number\",\"longitude\":\"number\",\"radius\":\"integer\",\"accommodation_type_includes[]?\":[[\"aparthotel\",\"apartment\",\"cabin\",\"campsite\",\"capsule_hotel\",\"farm_stay\",\"glamping\",\"guest_house\",\"holiday_park\",\"hostel\",\"hotel\",\"houseboat\",\"lodge\",\"love_hotel\",\"motel\",\"resort\",\"ryokan\",\"vacation_home\",\"villa\"]],\"accommodation_type_excludes[]?\":[[\"aparthotel\",\"apartment\",\"cabin\",\"campsite\",\"capsule_hotel\",\"farm_stay\",\"glamping\",\"guest_house\",\"holiday_park\",\"hostel\",\"hotel\",\"houseboat\",\"lodge\",\"love_hotel\",\"motel\",\"resort\",\"ryokan\",\"vacation_home\",\"villa\"]]}}}",
+   "hitl": false,
+   "label": "lists accommodation"
+  },
+  {
+   "key": "GET /stays/loyalty_programmes",
+   "searchable": "GET /stays/loyalty_programmes List loyalty programmes Lists all the loyalty programmes supported by Duffel Stays.",
+   "content": "{\"summary\":\"List loyalty programmes\",\"description\":\"Lists all the loyalty programmes supported by Duffel Stays.\",\"api\":{\"method\":\"GET\",\"path\":\"/stays/loyalty_programmes\"}}",
+   "hitl": false,
+   "label": "lists loyalty programmes"
+  },
+  {
+   "key": "POST /stays/bookings/{booking_id}/payment_instructions",
+   "searchable": "POST /stays/bookings/{booking_id}/payment_instructions Create a booking payment instruction A payment instruction can be made for any booking where the rate has [payment_instruction_allowed](/docs/api/v2/search-result/schema#search-result-schema-accommodation-accommodation-rooms-accommodation-rooms-rates-accommodation-rooms-rates-payment-instruction-allowed) set to true. To create a payment instruction, you will need:\n- The booking ID of the stays booking you intend to pay for,\n- The amount and charges that the cardholder has authorised to be charged.\n- The ID for the card you wish to be used to pay for all or a portion of the stay. The card provided must be a lodged card (created with multi_use set to true).\n- The contact details for who the invoice should be issued to (Preview endpoint.) booking_id data",
+   "content": "{\"summary\":\"Create a booking payment instruction\",\"description\":\"A payment instruction can be made for any booking where the rate has [payment_instruction_allowed](/docs/api/v2/search-result/schema#search-result-schema-accommodation-accommodation-rooms-accommodation-rooms-rates-accommodation-rooms-rates-payment-instruction-allowed) set to true. To create a payment instruction, you will need:\\n- The booking ID of the stays booking you intend to pay for,\\n- The amount and charges that the cardholder has authorised to be charged.\\n- The ID for the card you wish to be used to pay for all or a portion of the stay. The card provided must be a lodged card (created with multi_use set to true).\\n- The contact details for who the invoice should be issued to (Preview endpoint.)\",\"api\":{\"method\":\"POST\",\"path\":\"/stays/bookings/{booking_id}/payment_instructions\",\"path_params\":{\"booking_id\":\"string\"},\"body\":{\"data\":{\"approved_charges\":{\"base\":\"boolean\",\"fees\":\"boolean\",\"other?\":\"any\",\"taxes\":\"boolean\"},\"card_id\":\"string\",\"invoice\":{\"address_city\":\"string\",\"address_country_code\":\"string\",\"address_line_1\":\"string\",\"address_line_2?\":\"string\",\"address_postal_code\":\"string\",\"address_region\":\"string\",\"company_name\":\"string\",\"send_to\":\"string\"},\"limit_amount\":\"string\",\"limit_currency\":\"string\"}}}}",
+   "hitl": true,
+   "label": "creates a booking payment instruction"
+  },
+  {
+   "key": "GET /stays/negotiated_rates/{id}",
+   "searchable": "GET /stays/negotiated_rates/{id} Get a negotiated rate Retrieves a negotiated rate by its ID. id",
+   "content": "{\"summary\":\"Get a negotiated rate\",\"description\":\"Retrieves a negotiated rate by its ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/stays/negotiated_rates/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a negotiated rate"
+  },
+  {
+   "key": "DELETE /stays/negotiated_rates/{id}",
+   "searchable": "DELETE /stays/negotiated_rates/{id} Delete a negotiated rate Deletes a negotiated rate by its ID. id",
+   "content": "{\"summary\":\"Delete a negotiated rate\",\"description\":\"Deletes a negotiated rate by its ID.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/stays/negotiated_rates/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a negotiated rate"
+  },
+  {
+   "key": "PATCH /stays/negotiated_rates/{id}",
+   "searchable": "PATCH /stays/negotiated_rates/{id} Update a negotiated rate Update a negotiated rate with the given parameters.\nOnly the display name, list of accommodation IDs or chain ID can be modified. id data",
+   "content": "{\"summary\":\"Update a negotiated rate\",\"description\":\"Update a negotiated rate with the given parameters.\\nOnly the display name, list of accommodation IDs or chain ID can be modified.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/stays/negotiated_rates/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"data\":{\"accommodation_ids\":\"any\",\"chain_id\":\"any\",\"display_name\":\"string\"}}}}",
+   "hitl": true,
+   "label": "updates a negotiated rate"
+  },
+  {
+   "key": "GET /stays/negotiated_rates",
+   "searchable": "GET /stays/negotiated_rates List negotiated rates Lists negotiated rates made for your organisation. after before limit",
+   "content": "{\"summary\":\"List negotiated rates\",\"description\":\"Lists negotiated rates made for your organisation.\",\"api\":{\"method\":\"GET\",\"path\":\"/stays/negotiated_rates\",\"query\":{\"after?\":\"string\",\"before?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists negotiated rates"
+  },
+  {
+   "key": "POST /stays/negotiated_rates",
+   "searchable": "POST /stays/negotiated_rates Create a negotiated rate To create a negotiated rate you need to provide the rate access code (RAC),\nthe display name, and list of accommodation IDs or chain ID the RAC has been loaded for. data",
+   "content": "{\"summary\":\"Create a negotiated rate\",\"description\":\"To create a negotiated rate you need to provide the rate access code (RAC),\\nthe display name, and list of accommodation IDs or chain ID the RAC has been loaded for.\",\"api\":{\"method\":\"POST\",\"path\":\"/stays/negotiated_rates\",\"body\":{\"data\":{\"accommodation_ids\":\"any\",\"chain_id\":\"any\",\"display_name\":\"string\",\"rate_access_code\":\"string\"}}}}",
+   "hitl": true,
+   "label": "creates a negotiated rate"
+  },
+  {
+   "key": "GET /stays/accommodation/{id}/reviews",
+   "searchable": "GET /stays/accommodation/{id}/reviews Get accommodation reviews Gets reviews for an accommodation after before limit id",
+   "content": "{\"summary\":\"Get accommodation reviews\",\"description\":\"Gets reviews for an accommodation\",\"api\":{\"method\":\"GET\",\"path\":\"/stays/accommodation/{id}/reviews\",\"path_params\":{\"id\":\"string\"},\"query\":{\"after?\":\"string\",\"before?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets accommodation reviews"
+  },
+  {
+   "key": "POST /cars/search",
+   "searchable": "POST /cars/search Search for Cars Creates a search for rental cars based on the provided criteria, such as pickup and drop-off locations, dates, and times. data",
+   "content": "{\"summary\":\"Search for Cars\",\"description\":\"Creates a search for rental cars based on the provided criteria, such as pickup and drop-off locations, dates, and times.\",\"api\":{\"method\":\"POST\",\"path\":\"/cars/search\",\"body\":{\"data\":{\"driver\":{\"age\":\"integer\",\"residence_country_code\":\"string\"},\"dropoff_date\":\"string\",\"dropoff_location\":{\"geographic_coordinates\":{\"latitude\":\"number\",\"longitude\":\"number\"},\"radius?\":\"integer\"},\"dropoff_time\":\"string\",\"pickup_date\":\"string\",\"pickup_location\":{\"geographic_coordinates\":{\"latitude\":\"number\",\"longitude\":\"number\"},\"radius?\":\"integer\"},\"pickup_time\":\"string\"}}}}",
+   "hitl": false,
+   "label": "searches for Cars"
+  },
+  {
+   "key": "POST /cars/quotes",
+   "searchable": "POST /cars/quotes Create a Quote Takes a Rate for a rental car and creates a priced Quote. data",
+   "content": "{\"summary\":\"Create a Quote\",\"description\":\"Takes a Rate for a rental car and creates a priced Quote.\",\"api\":{\"method\":\"POST\",\"path\":\"/cars/quotes\",\"body\":{\"data\":{\"rate_id\":\"string\"}}}}",
+   "hitl": true,
+   "label": "creates a Quote"
+  },
+  {
+   "key": "GET /cars/bookings/{id}",
+   "searchable": "GET /cars/bookings/{id} Get a Booking Retrieves a previously created rental car booking. id",
+   "content": "{\"summary\":\"Get a Booking\",\"description\":\"Retrieves a previously created rental car booking.\",\"api\":{\"method\":\"GET\",\"path\":\"/cars/bookings/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a Booking"
+  },
+  {
+   "key": "PATCH /cars/bookings/{id}",
+   "searchable": "PATCH /cars/bookings/{id} Update a Booking Updates a previously created rental car booking made by your organisation.\n\nUse this to set the customer users that are allowed to manage the booking. The `users` you send\nreplace the booking's existing customer users, so include every customer user that should keep\naccess. The booking's driver always keeps their own access, whether or not they are listed.\n\nEach customer user must belong to your organisation, and the same `id` can't be sent twice.\nCustomer users added this way are not notified. id data",
+   "content": "{\"summary\":\"Update a Booking\",\"description\":\"Updates a previously created rental car booking made by your organisation.\\n\\nUse this to set the customer users that are allowed to manage the booking. The `users` you send\\nreplace the booking's existing customer users, so include every customer user that should keep\\naccess. The booking's driver always keeps their own access, whether or not they are listed.\\n\\nEach customer user must belong to your organisation, and the same `id` can't be sent twice.\\nCustomer users added this way are not notified.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/cars/bookings/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"data\":{\"users\":[\"string\"]}}}}",
+   "hitl": true,
+   "label": "updates a Booking"
+  },
+  {
+   "key": "POST /cars/bookings/{id}/actions/cancel",
+   "searchable": "POST /cars/bookings/{id}/actions/cancel Cancel a Booking Cancels a booking for a rental car. id",
+   "content": "{\"summary\":\"Cancel a Booking\",\"description\":\"Cancels a booking for a rental car.\",\"api\":{\"method\":\"POST\",\"path\":\"/cars/bookings/{id}/actions/cancel\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "cancels a Booking"
+  },
+  {
+   "key": "GET /cars/bookings",
+   "searchable": "GET /cars/bookings List Bookings Lists the rental car bookings made by your organisation, newest first.\n\nThe `quote_id[]` and `user_id` filters can be combined, in which case only bookings matching both are returned. after before limit quote_id[] user_id",
+   "content": "{\"summary\":\"List Bookings\",\"description\":\"Lists the rental car bookings made by your organisation, newest first.\\n\\nThe `quote_id[]` and `user_id` filters can be combined, in which case only bookings matching both are returned.\",\"api\":{\"method\":\"GET\",\"path\":\"/cars/bookings\",\"query\":{\"after?\":\"string\",\"before?\":\"string\",\"limit?\":\"integer\",\"quote_id[]?\":[\"string\"],\"user_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists bookings"
+  },
+  {
+   "key": "POST /cars/bookings",
+   "searchable": "POST /cars/bookings Create a Booking Creates a booking for a rental car from a Quote\n\n### Fraud rejections\n\n**Note**: fraud rejections are an opt-in preview feature. This error is only returned to\norganisations that have opted in while the feature is in preview. If you would like it\nenabled, get in touch with the Duffel support team.\n\nWhen enabled, a request assessed as high risk for fraud is rejected with a `422` status and\nan error with a `type` of `fraud_error` and a `code` of `high_fraud_risk`. This rejection is\nfinal: do not retry the request.\n\nWe recommend handling this error whether or not you have opted in, so that your integration\nis ready when the feature is enabled more widely.\n\nThe reference example for this call also sends the end-user device headers x-duffel-device-ip and x-duffel-device-user-agent. data",
+   "content": "{\"summary\":\"Create a Booking\",\"description\":\"Creates a booking for a rental car from a Quote\\n\\n### Fraud rejections\\n\\n**Note**: fraud rejections are an opt-in preview feature. This error is only returned to\\norganisations that have opted in while the feature is in preview. If you would like it\\nenabled, get in touch with the Duffel support team.\\n\\nWhen enabled, a request assessed as high risk for fraud is rejected with a `422` status and\\nan error with a `type` of `fraud_error` and a `code` of `high_fraud_risk`. This rejection is\\nfinal: do not retry the request.\\n\\nWe recommend handling this error whether or not you have opted in, so that your integration\\nis ready when the feature is enabled more widely.\\n\\nThe reference example for this call also sends the end-user device headers x-duffel-device-ip and x-duffel-device-user-agent.\",\"api\":{\"method\":\"POST\",\"path\":\"/cars/bookings\",\"body\":{\"data\":{\"driver\":{\"date_of_birth\":\"string\",\"email\":\"string\",\"family_name\":\"string\",\"given_name\":\"string\",\"phone_number\":\"string\",\"user_id?\":\"any\"},\"inbound_flight_number?\":\"any\",\"metadata?\":\"any\",\"payment?\":{\"method\":[\"card\"],\"three_d_secure_session_id\":\"string\"},\"quote_id\":\"string\",\"supplier_loyalty_programme_account_number?\":\"any\",\"users?\":[\"string\"]}}}}",
+   "hitl": true,
+   "label": "creates a Booking"
+  },
+  {
+   "key": "POST /payments/three_d_secure_sessions",
+   "searchable": "POST /payments/three_d_secure_sessions Create a 3DS Session Creates a 3DS session for a given card, with the resource (i.e. offer, hold order,...) and optional services (i.e. bags, seats) you wish to pay for.\n            \nOnce created, the 3DS session will either be ready for payment or require a challenge. \n    \nFor 3DS sessions using individual cards where the cardholder is present, the cardholder may need to complete a challenge provided by the card issuer. You will need to use the UI component to render the challenge.\n\nTo learn how to integrate 3DS into your checkout, please read our [Paying with customer cards](https://duffel.com/docs/guides/paying-with-customer-cards) integration guide. data",
+   "content": "{\"summary\":\"Create a 3DS Session\",\"description\":\"Creates a 3DS session for a given card, with the resource (i.e. offer, hold order,...) and optional services (i.e. bags, seats) you wish to pay for.\\n            \\nOnce created, the 3DS session will either be ready for payment or require a challenge. \\n    \\nFor 3DS sessions using individual cards where the cardholder is present, the cardholder may need to complete a challenge provided by the card issuer. You will need to use the UI component to render the challenge.\\n\\nTo learn how to integrate 3DS into your checkout, please read our [Paying with customer cards](https://duffel.com/docs/guides/paying-with-customer-cards) integration guide.\",\"api\":{\"method\":\"POST\",\"path\":\"/payments/three_d_secure_sessions\",\"body\":{\"data\":{\"card_id\":\"string\",\"exception?\":[\"secure_corporate_payment\"],\"resource_id\":\"string\",\"services?\":[{\"id?\":\"string\",\"quantity?\":\"number\"}]}}}}",
+   "hitl": true,
+   "label": "creates a 3DS Session"
+  },
+  {
+   "key": "GET /air/webhooks/deliveries",
+   "searchable": "GET /air/webhooks/deliveries List webhook deliveries Retrieve a paginated list of webhook deliveries limit before after created_at type delivery_success endpoint_id",
+   "content": "{\"summary\":\"List webhook deliveries\",\"description\":\"Retrieve a paginated list of webhook deliveries\",\"api\":{\"method\":\"GET\",\"path\":\"/air/webhooks/deliveries\",\"query\":{\"limit?\":\"integer\",\"before?\":\"string\",\"after?\":\"string\",\"created_at?\":{\"after?\":\"string\",\"before?\":\"string\"},\"type?\":\"string\",\"delivery_success?\":\"boolean\",\"endpoint_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists webhook deliveries"
+  },
+  {
+   "key": "GET /air/webhooks/deliveries/{id}",
+   "searchable": "GET /air/webhooks/deliveries/{id} Get a single webhook delivery Retrieves a webhook delivery by its ID id",
+   "content": "{\"summary\":\"Get a single webhook delivery\",\"description\":\"Retrieves a webhook delivery by its ID\",\"api\":{\"method\":\"GET\",\"path\":\"/air/webhooks/deliveries/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a single webhook delivery"
+  },
+  {
+   "key": "POST /air/webhooks/events/{id}/actions/redeliver",
+   "searchable": "POST /air/webhooks/events/{id}/actions/redeliver Retry delivering a webhook event Send an event again to every active webhook subscribed to its type. Webhooks that already\nreceived the event will receive it again.\n\nThis returns `204` once every webhook has accepted the event. If any webhook doesn't, this\nreturns an error after trying all of them.\n\nTo find the events one webhook failed to receive, list webhook deliveries with its\n`endpoint_id` and `delivery_success=false`. id",
+   "content": "{\"summary\":\"Retry delivering a webhook event\",\"description\":\"Send an event again to every active webhook subscribed to its type. Webhooks that already\\nreceived the event will receive it again.\\n\\nThis returns `204` once every webhook has accepted the event. If any webhook doesn't, this\\nreturns an error after trying all of them.\\n\\nTo find the events one webhook failed to receive, list webhook deliveries with its\\n`endpoint_id` and `delivery_success=false`.\",\"api\":{\"method\":\"POST\",\"path\":\"/air/webhooks/events/{id}/actions/redeliver\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "retries delivering a webhook event"
+  },
+  {
+   "key": "GET /air/webhooks/events/{id}",
+   "searchable": "GET /air/webhooks/events/{id} Get a single webhook event Retrieves a webhook event by its ID. id",
+   "content": "{\"summary\":\"Get a single webhook event\",\"description\":\"Retrieves a webhook event by its ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/air/webhooks/events/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a single webhook event"
+  },
+  {
+   "key": "GET /air/webhooks/events",
+   "searchable": "GET /air/webhooks/events List webhook events Retrieve a paginated list of webhook events limit before after created_at type delivery_success",
+   "content": "{\"summary\":\"List webhook events\",\"description\":\"Retrieve a paginated list of webhook events\",\"api\":{\"method\":\"GET\",\"path\":\"/air/webhooks/events\",\"query\":{\"limit?\":\"integer\",\"before?\":\"string\",\"after?\":\"string\",\"created_at?\":{\"after?\":\"string\",\"before?\":\"string\"},\"type?\":\"string\",\"delivery_success?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists webhook events"
+  },
+  {
+   "key": "GET /air/webhooks",
+   "searchable": "GET /air/webhooks List webhooks Retrieve a paginated list of webhooks limit before after",
+   "content": "{\"summary\":\"List webhooks\",\"description\":\"Retrieve a paginated list of webhooks\",\"api\":{\"method\":\"GET\",\"path\":\"/air/webhooks\",\"query\":{\"limit?\":\"integer\",\"before?\":\"string\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists webhooks"
+  },
+  {
+   "key": "POST /air/webhooks",
+   "searchable": "POST /air/webhooks Create a webhook To start receiving notifications of events, you'll need to create a webhook that details the\nserver that will receive the notifications. The webhook will be created in live mode or test\nmode based on the access token you're using. If you're using a test mode access token, the\nwebhook will be created in test mode and will receive events related to test mode resources.\nIf you're using a live mode access token, it'll receive events related to live mode.\n\nYou can create up to 52 webhooks in live mode and 52 in test mode. Deleted webhooks don't count\ntowards this limit. Once you reach it, creating another webhook returns a `422` error.\n\nEach webhook receives every event it subscribes to, so more than one webhook can receive the\nsame event. Each webhook needs its own URL within a mode. Creating a webhook with a URL that\nanother webhook in the same mode already uses returns a `422` error.\n\nTo ensure the highest level of security we run some checks on the URL we receive, the URL must be\nfor an https server, we do not accept IP addresses and some URLs are blacklisted (e.g. https://localhost).\n\nBy default, the webhook will be active. data",
+   "content": "{\"summary\":\"Create a webhook\",\"description\":\"To start receiving notifications of events, you'll need to create a webhook that details the\\nserver that will receive the notifications. The webhook will be created in live mode or test\\nmode based on the access token you're using. If you're using a test mode access token, the\\nwebhook will be created in test mode and will receive events related to test mode resources.\\nIf you're using a live mode access token, it'll receive events related to live mode.\\n\\nYou can create up to 52 webhooks in live mode and 52 in test mode. Deleted webhooks don't count\\ntowards this limit. Once you reach it, creating another webhook returns a `422` error.\\n\\nEach webhook receives every event it subscribes to, so more than one webhook can receive the\\nsame event. Each webhook needs its own URL within a mode. Creating a webhook with a URL that\\nanother webhook in the same mode already uses returns a `422` error.\\n\\nTo ensure the highest level of security we run some checks on the URL we receive, the URL must be\\nfor an https server, we do not accept IP addresses and some URLs are blacklisted (e.g. https://localhost).\\n\\nBy default, the webhook will be active.\",\"api\":{\"method\":\"POST\",\"path\":\"/air/webhooks\",\"body\":{\"data\":{\"events\":[\"string\"],\"url\":\"string\"}}}}",
+   "hitl": true,
+   "label": "creates a webhook"
+  },
+  {
+   "key": "POST /air/webhooks/{id}/actions/ping",
+   "searchable": "POST /air/webhooks/{id}/actions/ping Ping a webhook Send a ping, a \"fake event\" notification, to the webhook with this ID. Only this webhook\nreceives the ping, even if it's inactive. If the webhook doesn't accept the ping, this returns\nan error. id",
+   "content": "{\"summary\":\"Ping a webhook\",\"description\":\"Send a ping, a \\\"fake event\\\" notification, to the webhook with this ID. Only this webhook\\nreceives the ping, even if it's inactive. If the webhook doesn't accept the ping, this returns\\nan error.\",\"api\":{\"method\":\"POST\",\"path\":\"/air/webhooks/{id}/actions/ping\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "pings a webhook"
+  },
+  {
+   "key": "DELETE /air/webhooks/{id}",
+   "searchable": "DELETE /air/webhooks/{id} Delete a webhook Delete a webhook id",
+   "content": "{\"summary\":\"Delete a webhook\",\"description\":\"Delete a webhook\",\"api\":{\"method\":\"DELETE\",\"path\":\"/air/webhooks/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a webhook"
+  },
+  {
+   "key": "PATCH /air/webhooks/{id}",
+   "searchable": "PATCH /air/webhooks/{id} Update a webhook Update a webhook id data",
+   "content": "{\"summary\":\"Update a webhook\",\"description\":\"Update a webhook\",\"api\":{\"method\":\"PATCH\",\"path\":\"/air/webhooks/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"data\":{\"active?\":\"boolean\",\"events?\":[\"string\"],\"url?\":\"string\"}}}}",
+   "hitl": true,
+   "label": "updates a webhook"
+  },
+  {
+   "key": "GET /identity/customer/user_groups",
+   "searchable": "GET /identity/customer/user_groups List Customer User Groups Retrieves a list of customer user groups",
+   "content": "{\"summary\":\"List Customer User Groups\",\"description\":\"Retrieves a list of customer user groups\",\"api\":{\"method\":\"GET\",\"path\":\"/identity/customer/user_groups\"}}",
+   "hitl": false,
+   "label": "lists customer user groups"
+  },
+  {
+   "key": "POST /identity/customer/user_groups",
+   "searchable": "POST /identity/customer/user_groups Create a Customer User Group Creates a customer user group for the organisation. data",
+   "content": "{\"summary\":\"Create a Customer User Group\",\"description\":\"Creates a customer user group for the organisation.\",\"api\":{\"method\":\"POST\",\"path\":\"/identity/customer/user_groups\",\"body\":{\"data\":{\"name\":\"string\",\"user_ids?\":[\"string\"]}}}}",
+   "hitl": true,
+   "label": "creates a customer user group"
+  },
+  {
+   "key": "GET /identity/customer/user_groups/{id}",
+   "searchable": "GET /identity/customer/user_groups/{id} Get a single customer user group Retrieves an customer user group by its ID id",
+   "content": "{\"summary\":\"Get a single customer user group\",\"description\":\"Retrieves an customer user group by its ID\",\"api\":{\"method\":\"GET\",\"path\":\"/identity/customer/user_groups/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a single customer user group"
+  },
+  {
+   "key": "DELETE /identity/customer/user_groups/{id}",
+   "searchable": "DELETE /identity/customer/user_groups/{id} Delete a single customer user group Delete an customer user group by its ID id",
+   "content": "{\"summary\":\"Delete a single customer user group\",\"description\":\"Delete an customer user group by its ID\",\"api\":{\"method\":\"DELETE\",\"path\":\"/identity/customer/user_groups/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a single customer user group"
+  },
+  {
+   "key": "PATCH /identity/customer/user_groups/{id}",
+   "searchable": "PATCH /identity/customer/user_groups/{id} Update a single customer user group Updates an customer user group by its ID id data",
+   "content": "{\"summary\":\"Update a single customer user group\",\"description\":\"Updates an customer user group by its ID\",\"api\":{\"method\":\"PATCH\",\"path\":\"/identity/customer/user_groups/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"data\":{\"name?\":\"string\",\"user_ids?\":[\"string\"]}}}}",
+   "hitl": true,
+   "label": "updates a single customer user group"
+  },
+  {
+   "key": "GET /identity/customer/users/{id}",
+   "searchable": "GET /identity/customer/users/{id} Get a single customer user Retrieves an customer user by its ID id",
+   "content": "{\"summary\":\"Get a single customer user\",\"description\":\"Retrieves an customer user by its ID\",\"api\":{\"method\":\"GET\",\"path\":\"/identity/customer/users/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a single customer user"
+  },
+  {
+   "key": "PUT /identity/customer/users/{id}",
+   "searchable": "PUT /identity/customer/users/{id} Update a single customer user Updates a customer user based on provided ID id data",
+   "content": "{\"summary\":\"Update a single customer user\",\"description\":\"Updates a customer user based on provided ID\",\"api\":{\"method\":\"PUT\",\"path\":\"/identity/customer/users/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"data\":{\"email\":\"string\",\"family_name\":\"string\",\"given_name\":\"string\",\"group_id?\":\"string\",\"phone_number?\":\"string\",\"preferred_language?\":\"string\"}}}}",
+   "hitl": true,
+   "label": "updates a single customer user"
+  },
+  {
+   "key": "GET /identity/customer/users",
+   "searchable": "GET /identity/customer/users List customer users Lists the customer users for the organisation. limit before after email",
+   "content": "{\"summary\":\"List customer users\",\"description\":\"Lists the customer users for the organisation.\",\"api\":{\"method\":\"GET\",\"path\":\"/identity/customer/users\",\"query\":{\"limit?\":\"integer\",\"before?\":\"string\",\"after?\":\"string\",\"email?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists customer users"
+  },
+  {
+   "key": "POST /identity/customer/users",
+   "searchable": "POST /identity/customer/users Create a Customer User Creates a customer user for the organisation. data",
+   "content": "{\"summary\":\"Create a Customer User\",\"description\":\"Creates a customer user for the organisation.\",\"api\":{\"method\":\"POST\",\"path\":\"/identity/customer/users\",\"body\":{\"data\":{\"email\":\"string\",\"family_name\":\"string\",\"given_name\":\"string\",\"group_id?\":\"string\",\"phone_number?\":\"string\",\"preferred_language?\":\"string\"}}}}",
+   "hitl": true,
+   "label": "creates a customer user"
+  },
+  {
+   "key": "POST /identity/component_client_keys",
+   "searchable": "POST /identity/component_client_keys Create a component client key Creates a component client key by signing the claims you send. The component\nuses the key to authenticate its first request to the Duffel API. The key\nexpires one hour after creation. If it expires before that first request,\nyour backend can call this endpoint again to create a new key.\n\nThis endpoint does not validate that the claims are correct, complete, or\nappropriate for a later request. It only signs them into a short-lived token.\nIf a claim is missing or wrong, this request will still succeed; the API call\nthat uses the key will fail.\n\nYou can omit the request body to create a key with no extra claims. data",
+   "content": "{\"summary\":\"Create a component client key\",\"description\":\"Creates a component client key by signing the claims you send. The component\\nuses the key to authenticate its first request to the Duffel API. The key\\nexpires one hour after creation. If it expires before that first request,\\nyour backend can call this endpoint again to create a new key.\\n\\nThis endpoint does not validate that the claims are correct, complete, or\\nappropriate for a later request. It only signs them into a short-lived token.\\nIf a claim is missing or wrong, this request will still succeed; the API call\\nthat uses the key will fail.\\n\\nYou can omit the request body to create a key with no extra claims.\",\"api\":{\"method\":\"POST\",\"path\":\"/identity/component_client_keys\",\"body\":{\"data\":[{\"user_id?\":\"string\"},{\"order_id?\":\"string\",\"user_id?\":\"string\"},{\"booking_id?\":\"string\",\"user_id?\":\"string\"}]}}}",
+   "hitl": true,
+   "label": "creates a component client key"
+  },
+  {
+   "key": "GET /air/airlines/{id}",
+   "searchable": "GET /air/airlines/{id} Get a single airline Retrieves an airline by its ID id",
+   "content": "{\"summary\":\"Get a single airline\",\"description\":\"Retrieves an airline by its ID\",\"api\":{\"method\":\"GET\",\"path\":\"/air/airlines/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a single airline"
+  },
+  {
+   "key": "GET /air/airlines",
+   "searchable": "GET /air/airlines List airlines Retrieves a paginated list of all airlines. The results may be returned in any order. after before limit",
+   "content": "{\"summary\":\"List airlines\",\"description\":\"Retrieves a paginated list of all airlines. The results may be returned in any order.\",\"api\":{\"method\":\"GET\",\"path\":\"/air/airlines\",\"query\":{\"after?\":\"string\",\"before?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists airlines"
+  },
+  {
+   "key": "GET /air/aircraft",
+   "searchable": "GET /air/aircraft List aircraft Retrieves a paginated list of all aircraft.  The results may be returned in any order. limit before after",
+   "content": "{\"summary\":\"List aircraft\",\"description\":\"Retrieves a paginated list of all aircraft.  The results may be returned in any order.\",\"api\":{\"method\":\"GET\",\"path\":\"/air/aircraft\",\"query\":{\"limit?\":\"integer\",\"before?\":\"string\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists aircraft"
+  },
+  {
+   "key": "GET /air/aircraft/{id}",
+   "searchable": "GET /air/aircraft/{id} Get a single aircraft Retrieves an aircraft by its ID id",
+   "content": "{\"summary\":\"Get a single aircraft\",\"description\":\"Retrieves an aircraft by its ID\",\"api\":{\"method\":\"GET\",\"path\":\"/air/aircraft/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a single aircraft"
+  },
+  {
+   "key": "GET /air/airports",
+   "searchable": "GET /air/airports List airports Retrieves a paginated list of all airports. The results may be returned in any order. after before limit iata_country_code",
+   "content": "{\"summary\":\"List airports\",\"description\":\"Retrieves a paginated list of all airports. The results may be returned in any order.\",\"api\":{\"method\":\"GET\",\"path\":\"/air/airports\",\"query\":{\"after?\":\"string\",\"before?\":\"string\",\"limit?\":\"integer\",\"iata_country_code?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists airports"
+  },
+  {
+   "key": "GET /air/airports/{id}",
+   "searchable": "GET /air/airports/{id} Get a single airport Retrieves an airport by its ID id",
+   "content": "{\"summary\":\"Get a single airport\",\"description\":\"Retrieves an airport by its ID\",\"api\":{\"method\":\"GET\",\"path\":\"/air/airports/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a single airport"
+  },
+  {
+   "key": "GET /air/cities",
+   "searchable": "GET /air/cities List cities Retrieves a paginated list of all cities. The results may be returned in any order. after before limit",
+   "content": "{\"summary\":\"List cities\",\"description\":\"Retrieves a paginated list of all cities. The results may be returned in any order.\",\"api\":{\"method\":\"GET\",\"path\":\"/air/cities\",\"query\":{\"after?\":\"string\",\"before?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists cities"
+  },
+  {
+   "key": "GET /air/cities/{id}",
+   "searchable": "GET /air/cities/{id} Get a single city Retrieves a city by its ID id",
+   "content": "{\"summary\":\"Get a single city\",\"description\":\"Retrieves a city by its ID\",\"api\":{\"method\":\"GET\",\"path\":\"/air/cities/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a single city"
+  },
+  {
+   "key": "GET /places/suggestions",
+   "searchable": "GET /places/suggestions List Place suggestions Retrieves a list of Places whose airport/city/country name or IATA code match the provided query or are within a radius of a location query rad lat lng",
+   "content": "{\"summary\":\"List Place suggestions\",\"description\":\"Retrieves a list of Places whose airport/city/country name or IATA code match the provided query or are within a radius of a location\",\"api\":{\"method\":\"GET\",\"path\":\"/places/suggestions\",\"query\":{\"query?\":\"string\",\"rad?\":\"string\",\"lat?\":\"string\",\"lng?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists place suggestions"
+  },
+  {
+   "key": "GET /air/loyalty_programmes/{id}",
+   "searchable": "GET /air/loyalty_programmes/{id} Get a single loyalty programme Retrieves a loyalty programme by its ID id",
+   "content": "{\"summary\":\"Get a single loyalty programme\",\"description\":\"Retrieves a loyalty programme by its ID\",\"api\":{\"method\":\"GET\",\"path\":\"/air/loyalty_programmes/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a single loyalty programme"
+  },
+  {
+   "key": "GET /air/loyalty_programmes",
+   "searchable": "GET /air/loyalty_programmes List loyalty programmes Retrieves a paginated list of all loyalty programmes. The results may be returned in any order. after before limit",
+   "content": "{\"summary\":\"List loyalty programmes\",\"description\":\"Retrieves a paginated list of all loyalty programmes. The results may be returned in any order.\",\"api\":{\"method\":\"GET\",\"path\":\"/air/loyalty_programmes\",\"query\":{\"after?\":\"string\",\"before?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists loyalty programmes"
+  }
+ ]
+}

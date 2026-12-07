@@ -1,0 +1,3033 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Amplitude Analytics REST APIs (Dashboard REST, Behavioral Cohorts, Chart Annotations, Releases, Taxonomy, Session Replay, User Privacy, Event Streaming Metrics)",
+  "version": "2",
+  "description": "The Amplitude Analytics APIs served from https://amplitude.com (default data residency; EU projects use https://analytics.eu.amplitude.com instead). All requests use HTTP Basic authentication with the project API key as username and the project secret key as password. Path prefixes carry each API's version (/api/1, /api/2, /api/3, /api/5)."
+ },
+ "servers": [
+  {
+   "url": "https://amplitude.com"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "basicAuth": {
+    "type": "http",
+    "scheme": "basic",
+    "description": "Username: project API key. Password: project secret key."
+   }
+  }
+ },
+ "security": [
+  {
+   "basicAuth": []
+  }
+ ],
+ "paths": {
+  "/api/3/chart/{chart_id}/query": {
+   "get": {
+    "operationId": "getChartQuery",
+    "summary": "Get results from a saved chart",
+    "description": "Returns the results of any saved chart, by chart ID, as JSON. Responses vary with the chart type. For Data Table charts do not include start or end dates. A 404 means the chart does not exist in the authenticated project's organization; 400 can mean the chart belongs to a different project. Dashboard REST limits: 5 concurrent requests per API key shared by all Dashboard REST endpoints; cost model cost = days * conditions * query-type cost (minimum 10; ranges under 7 days count as 7), at most 1,000 concurrent cost and 108,000 cost per hour; 429 when exceeded. Dates use the project time zone.\n\nDocs: https://amplitude.com/docs/apis/analytics/dashboard-rest",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "chart_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The chart ID, from the chart URL in the web app (abc123 in https://analytics.amplitude.com/demo/chart/abc123)."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/3/chart/{chart_id}/csv": {
+   "get": {
+    "operationId": "getChartCsv",
+    "summary": "Get results from a saved chart as CSV text",
+    "description": "Returns a JSON object whose data field contains the saved chart's results as CSV text: {\"data\": \"<CSV text>\"}. Dashboard REST limits: 5 concurrent requests per API key shared by all Dashboard REST endpoints; cost model cost = days * conditions * query-type cost (minimum 10; ranges under 7 days count as 7), at most 1,000 concurrent cost and 108,000 cost per hour; 429 when exceeded. Dates use the project time zone.\n\nDocs: https://amplitude.com/docs/apis/analytics/dashboard-rest",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "chart_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The chart ID, from the chart URL in the web app."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/users": {
+   "get": {
+    "operationId": "getActiveAndNewUserCounts",
+    "summary": "Get active and new user counts",
+    "description": "Returns the number of active or new users. Response data has series, seriesMeta and xValues (YYYY-MM-DD dates). Dashboard REST limits: 5 concurrent requests per API key shared by all Dashboard REST endpoints; cost model cost = days * conditions * query-type cost (minimum 10; ranges under 7 days count as 7), at most 1,000 concurrent cost and 108,000 cost per hour; 429 when exceeded. Dates use the project time zone.\n\nDocs: https://amplitude.com/docs/apis/analytics/dashboard-rest",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "start",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "First date included in data series, formatted YYYYMMDD. For example, 20221001."
+     },
+     {
+      "in": "query",
+      "name": "end",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Last date included in data series, formatted YYYYMMDD. For example, 20221001."
+     },
+     {
+      "in": "query",
+      "name": "m",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "new",
+        "active"
+       ]
+      },
+      "description": "Either new or active. Defaults to active."
+     },
+     {
+      "in": "query",
+      "name": "i",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "enum": [
+        1,
+        7,
+        30
+       ]
+      },
+      "description": "Either 1, 7, or 30 for daily, weekly, and monthly counts. Defaults to 1."
+     },
+     {
+      "in": "query",
+      "name": "s",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Segment definitions (default: none), as a JSON array; each element is an object with prop (property name; gp:name for custom user properties; userdata_cohort for a behavioral cohort), op (is, is not, contains, does not contain, less, less or equal, greater, greater or equal, set is, set is not) and values (list of strings). \"Who performed\" filters use type \"event\", event_type, optional filters, value, time_type (forEachInterval, currentInterval, allTime) and time_value."
+     },
+     {
+      "in": "query",
+      "name": "g",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The property to group by (for example platform; gp:name for custom user properties). Available only when there is a single segment. Limit: two."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/sessions/length": {
+   "get": {
+    "operationId": "getSessionLengthDistribution",
+    "summary": "Get session length distribution",
+    "description": "Returns the number of sessions for each predefined length bucket during the date range. To use custom binning give timeHistogramConfigBinMin, timeHistogramConfigBinMax and timeHistogramConfigBinTimeUnit; without timeHistogramConfigBinSize Amplitude picks the bin sizing. Invalid or missing bin parameters fall back to default bins. Session lengths have a maximum of 1 day. Dashboard REST limits: 5 concurrent requests per API key shared by all Dashboard REST endpoints; cost model cost = days * conditions * query-type cost (minimum 10; ranges under 7 days count as 7), at most 1,000 concurrent cost and 108,000 cost per hour; 429 when exceeded. Dates use the project time zone.\n\nDocs: https://amplitude.com/docs/apis/analytics/dashboard-rest",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "start",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "First date included in data series, formatted YYYYMMDD. For example, 20221001."
+     },
+     {
+      "in": "query",
+      "name": "end",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Last date included in data series, formatted YYYYMMDD. For example, 20221001."
+     },
+     {
+      "in": "query",
+      "name": "timeHistogramConfigBinTimeUnit",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "seconds",
+        "minutes",
+        "hours",
+        "days"
+       ]
+      },
+      "description": "Time unit for bucket sizes."
+     },
+     {
+      "in": "query",
+      "name": "timeHistogramConfigBinMin",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Minimum value for bucketing, as a number. For example, 0."
+     },
+     {
+      "in": "query",
+      "name": "timeHistogramConfigBinMax",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Maximum value for bucketing, as a number. For example, 600."
+     },
+     {
+      "in": "query",
+      "name": "timeHistogramConfigBinSize",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Size of each bucket, as a number. For example, 60."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/sessions/average": {
+   "get": {
+    "operationId": "getAverageSessionLength",
+    "summary": "Get average session length",
+    "description": "Returns the average session length (in seconds) for each day in the date range. Dashboard REST limits: 5 concurrent requests per API key shared by all Dashboard REST endpoints; cost model cost = days * conditions * query-type cost (minimum 10; ranges under 7 days count as 7), at most 1,000 concurrent cost and 108,000 cost per hour; 429 when exceeded. Dates use the project time zone.\n\nDocs: https://amplitude.com/docs/apis/analytics/dashboard-rest",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "start",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "First date included in data series, formatted YYYYMMDD. For example, 20221001."
+     },
+     {
+      "in": "query",
+      "name": "end",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Last date included in data series, formatted YYYYMMDD. For example, 20221001."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/sessions/peruser": {
+   "get": {
+    "operationId": "getAverageSessionsPerUser",
+    "summary": "Get average sessions per user",
+    "description": "Returns the average number of sessions per user on each day in the date range. Dashboard REST limits: 5 concurrent requests per API key shared by all Dashboard REST endpoints; cost model cost = days * conditions * query-type cost (minimum 10; ranges under 7 days count as 7), at most 1,000 concurrent cost and 108,000 cost per hour; 429 when exceeded. Dates use the project time zone.\n\nDocs: https://amplitude.com/docs/apis/analytics/dashboard-rest",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "start",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "First date included in data series, formatted YYYYMMDD. For example, 20221001."
+     },
+     {
+      "in": "query",
+      "name": "end",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Last date included in data series, formatted YYYYMMDD. For example, 20221001."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/composition": {
+   "get": {
+    "operationId": "getUserComposition",
+    "summary": "Get user composition",
+    "description": "Returns the distribution of users across values of a user property in the date range. Dashboard REST limits: 5 concurrent requests per API key shared by all Dashboard REST endpoints; cost model cost = days * conditions * query-type cost (minimum 10; ranges under 7 days count as 7), at most 1,000 concurrent cost and 108,000 cost per hour; 429 when exceeded. Dates use the project time zone.\n\nDocs: https://amplitude.com/docs/apis/analytics/dashboard-rest",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "start",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "First date included in data series, formatted YYYYMMDD. For example, 20221001."
+     },
+     {
+      "in": "query",
+      "name": "end",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Last date included in data series, formatted YYYYMMDD. For example, 20221001."
+     },
+     {
+      "in": "query",
+      "name": "p",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The property to get the composition of. Built-in values: version, country, city, region, DMA, language, platform, os, device, start_version, paying. For custom user properties use gp:name."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/events/list": {
+   "get": {
+    "operationId": "listEvents",
+    "summary": "List events",
+    "description": "Returns the list of visible events with the current week's totals, uniques, and % DAU. Each item has non_active, value (name in raw data), totals, deleted, flow_hidden, hidden, display. Dashboard REST limits: 5 concurrent requests per API key shared by all Dashboard REST endpoints; cost model cost = days * conditions * query-type cost (minimum 10; ranges under 7 days count as 7), at most 1,000 concurrent cost and 108,000 cost per hour; 429 when exceeded. Dates use the project time zone.\n\nDocs: https://amplitude.com/docs/apis/analytics/dashboard-rest",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/events/segmentation": {
+   "get": {
+    "operationId": "getEventSegmentation",
+    "summary": "Get event segmentation",
+    "description": "Returns metrics for an event with segmentation. Cost per query type equals the number of events, plus 4 per group by and event. Response data has series, seriesLabels, seriesCollapsed, xValues. Dashboard REST limits: 5 concurrent requests per API key shared by all Dashboard REST endpoints; cost model cost = days * conditions * query-type cost (minimum 10; ranges under 7 days count as 7), at most 1,000 concurrent cost and 108,000 cost per hour; 429 when exceeded. Dates use the project time zone.\n\nDocs: https://amplitude.com/docs/apis/analytics/dashboard-rest",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "e",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A full event as a JSON object: event_type (required; prefix custom events with ce:, use _active for Any Active Event, _all for Any Event, revenue_amount, verified_revenue, unverified_revenue), optional filters (list of {subprop_type: event|user, subprop_key, subprop_op, subprop_value: [..]}) and optional group_by (at most 2 of {type: event|user, value}). URL-encode special characters. Include up to two; the second event uses e2."
+     },
+     {
+      "in": "query",
+      "name": "e2",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A second full event (same format as e)."
+     },
+     {
+      "in": "query",
+      "name": "m",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "uniques",
+        "totals",
+        "pct_dau",
+        "average",
+        "histogram",
+        "sums",
+        "value_avg",
+        "formula"
+       ]
+      },
+      "description": "Non-property metrics: uniques, totals, pct_dau, average (default uniques). Property metrics: histogram, sums, value_avg (need a group by in e). formula for custom formulas (up to two events)."
+     },
+     {
+      "in": "query",
+      "name": "n",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "any",
+        "active"
+       ]
+      },
+      "description": "User type, either any or active."
+     },
+     {
+      "in": "query",
+      "name": "start",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "First date included in data series, formatted YYYYMMDD. For example, 20221001."
+     },
+     {
+      "in": "query",
+      "name": "end",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Last date included in data series, formatted YYYYMMDD. For example, 20221001."
+     },
+     {
+      "in": "query",
+      "name": "i",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "enum": [
+        -300000,
+        -3600000,
+        1,
+        7,
+        30
+       ]
+      },
+      "description": "-300000, -3600000, 1, 7, or 30 for real-time, hourly, daily, weekly, and monthly counts. Defaults to 1. Real-time shows up to 2 days of data, hourly up to 7 days, daily up to 365 days."
+     },
+     {
+      "in": "query",
+      "name": "s",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Segment definitions (default: none), as a JSON array; each element is an object with prop (property name; gp:name for custom user properties; userdata_cohort for a behavioral cohort), op (is, is not, contains, does not contain, less, less or equal, greater, greater or equal, set is, set is not) and values (list of strings). \"Who performed\" filters use type \"event\", event_type, optional filters, value, time_type (forEachInterval, currentInterval, allTime) and time_value."
+     },
+     {
+      "in": "query",
+      "name": "g",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Property to group by (country, gp:utm_campaign, ...). Include up to two by repeating the parameter."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Number of Group By values returned. Defaults to 1000; maximum 20,000."
+     },
+     {
+      "in": "query",
+      "name": "formula",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Required if m is formula. The custom formula, for example UNIQUES(A)/UNIQUES(B)."
+     },
+     {
+      "in": "query",
+      "name": "rollingWindow",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Number of days, weeks, or months to compute a rolling window over."
+     },
+     {
+      "in": "query",
+      "name": "rollingAverage",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Number of days, weeks, or months to compute a rolling average over."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/funnels": {
+   "get": {
+    "operationId": "getFunnelAnalysis",
+    "summary": "Get funnel analysis",
+    "description": "Returns funnel drop-off and conversion rates. Query-type cost is the number of events times two, plus 4 per group by and event. Response data is an array with one element per group (meta, stepByStep, cumulative, cumulativeRaw, medianTransTimes, avgTransTimes, dayFunnels, events, ...). Dashboard REST limits: 5 concurrent requests per API key shared by all Dashboard REST endpoints; cost model cost = days * conditions * query-type cost (minimum 10; ranges under 7 days count as 7), at most 1,000 concurrent cost and 108,000 cost per hour; 429 when exceeded. Dates use the project time zone.\n\nDocs: https://amplitude.com/docs/apis/analytics/dashboard-rest",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "e",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A full event as a JSON object: event_type (required; prefix custom events with ce:, use _active for Any Active Event, _all for Any Event, revenue_amount, verified_revenue, unverified_revenue), optional filters (list of {subprop_type: event|user, subprop_key, subprop_op, subprop_value: [..]}) and optional group_by (at most 2 of {type: event|user, value}). URL-encode special characters. Repeat e once for each step in the funnel."
+     },
+     {
+      "in": "query",
+      "name": "start",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "First date included in data series, formatted YYYYMMDD. For example, 20221001."
+     },
+     {
+      "in": "query",
+      "name": "end",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Last date included in data series, formatted YYYYMMDD. For example, 20221001."
+     },
+     {
+      "in": "query",
+      "name": "mode",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "ordered",
+        "unordered",
+        "sequential"
+       ]
+      },
+      "description": "ordered (given order), unordered (any order) or sequential (given order with no other events between). Defaults to ordered."
+     },
+     {
+      "in": "query",
+      "name": "n",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "new",
+        "active"
+       ]
+      },
+      "description": "Either new or active: which set of users to consider. Defaults to active."
+     },
+     {
+      "in": "query",
+      "name": "i",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "enum": [
+        -300000,
+        -3600000,
+        1,
+        7,
+        30
+       ]
+      },
+      "description": "-300000, -3600000, 1, 7, or 30 for real-time, hourly, daily, weekly, and monthly counts. Defaults to 1."
+     },
+     {
+      "in": "query",
+      "name": "s",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Segment definitions (default: none), as a JSON array; each element is an object with prop (property name; gp:name for custom user properties; userdata_cohort for a behavioral cohort), op (is, is not, contains, does not contain, less, less or equal, greater, greater or equal, set is, set is not) and values (list of strings). \"Who performed\" filters use type \"event\", event_type, optional filters, value, time_type (forEachInterval, currentInterval, allTime) and time_value."
+     },
+     {
+      "in": "query",
+      "name": "g",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Property to group by. Limit: one."
+     },
+     {
+      "in": "query",
+      "name": "cs",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Conversion window in seconds. Defaults to 2,592,000 (30 days). Rounded down to the nearest day in unordered mode."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Number of Group By values returned. Defaults to 1000, which is also the maximum."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/retention": {
+   "get": {
+    "operationId": "getRetentionAnalysis",
+    "summary": "Get retention analysis",
+    "description": "Returns user retention for specific starting and returning actions. Query-type cost is 8. Dashboard REST limits: 5 concurrent requests per API key shared by all Dashboard REST endpoints; cost model cost = days * conditions * query-type cost (minimum 10; ranges under 7 days count as 7), at most 1,000 concurrent cost and 108,000 cost per hour; 429 when exceeded. Dates use the project time zone.\n\nDocs: https://amplitude.com/docs/apis/analytics/dashboard-rest",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "se",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Full event (JSON object, see event format) for the start action. Use {\"event_type\":\"_new\"} for new users or _active for all active users."
+     },
+     {
+      "in": "query",
+      "name": "re",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Full event for the returning action. Use _all for any event or _active for any active event."
+     },
+     {
+      "in": "query",
+      "name": "start",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "First date included in data series, formatted YYYYMMDD. For example, 20221001."
+     },
+     {
+      "in": "query",
+      "name": "end",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Last date included in data series, formatted YYYYMMDD. For example, 20221001."
+     },
+     {
+      "in": "query",
+      "name": "rm",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "nday",
+        "rolling",
+        "bracket",
+        "nday_or_before"
+       ]
+      },
+      "description": "Retention type. Defaults to nday. rolling is unbounded retention."
+     },
+     {
+      "in": "query",
+      "name": "rb",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Required if rm is bracket. The days within each bracket, formatted [[start,end]] with exclusive end; for Day 0 to Day 4 use [[0,5]]."
+     },
+     {
+      "in": "query",
+      "name": "i",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "enum": [
+        1,
+        7,
+        30
+       ]
+      },
+      "description": "Either 1, 7, or 30 for daily, weekly, and monthly counts. Defaults to 1."
+     },
+     {
+      "in": "query",
+      "name": "s",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Segment definitions (default: none), as a JSON array; each element is an object with prop (property name; gp:name for custom user properties; userdata_cohort for a behavioral cohort), op (is, is not, contains, does not contain, less, less or equal, greater, greater or equal, set is, set is not) and values (list of strings). \"Who performed\" filters use type \"event\", event_type, optional filters, value, time_type (forEachInterval, currentInterval, allTime) and time_value."
+     },
+     {
+      "in": "query",
+      "name": "g",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Property to group by. Limit: one."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/useractivity": {
+   "get": {
+    "operationId": "getUserActivity",
+    "summary": "Get user activity",
+    "description": "Returns a user summary (userData) and the user's most or least recent events (events). User Activity and User Search also share a per-project limit of 10 concurrent requests and 360 queries per hour. Dashboard REST limits: 5 concurrent requests per API key shared by all Dashboard REST endpoints; cost model cost = days * conditions * query-type cost (minimum 10; ranges under 7 days count as 7), at most 1,000 concurrent cost and 108,000 cost per hour; 429 when exceeded. Dates use the project time zone.\n\nDocs: https://amplitude.com/docs/apis/analytics/dashboard-rest",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "user",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Amplitude ID of the user."
+     },
+     {
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Zero-indexed offset (from the most recent event) to start returning events from."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Number of events to return (up to 1000; zero-based, so 1 returns two events). The API may return more events to avoid partial sessions. Defaults to 1000."
+     },
+     {
+      "in": "query",
+      "name": "direction",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "earliest",
+        "latest"
+       ]
+      },
+      "description": "earliest to include the user's earliest event or latest for the most recent. Defaults to latest."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/usersearch": {
+   "get": {
+    "operationId": "searchUsers",
+    "summary": "Search for a user",
+    "description": "Searches for a user by Amplitude ID, device ID, user ID, or user ID prefix. Returns matches (amplitude_id and user_id) and type (which match type yielded the result); no match returns 200 with {\"type\":\"nomatch\",\"matches\":[]}. User Activity and User Search also share a per-project limit of 10 concurrent requests and 360 queries per hour. Dashboard REST limits: 5 concurrent requests per API key shared by all Dashboard REST endpoints; cost model cost = days * conditions * query-type cost (minimum 10; ranges under 7 days count as 7), at most 1,000 concurrent cost and 108,000 cost per hour; 429 when exceeded. Dates use the project time zone.\n\nDocs: https://amplitude.com/docs/apis/analytics/dashboard-rest",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "user",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Amplitude ID, Device ID, User ID, or User ID prefix."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/realtime": {
+   "get": {
+    "operationId": "getRealtimeActiveUsers",
+    "summary": "Get real-time active users",
+    "description": "Returns active user numbers with 5-minute granularity for the last two days (series for Today and Yesterday). The documented example request uses ?i=5 but the page lists no parameters for this endpoint. Dashboard REST limits: 5 concurrent requests per API key shared by all Dashboard REST endpoints; cost model cost = days * conditions * query-type cost (minimum 10; ranges under 7 days count as 7), at most 1,000 concurrent cost and 108,000 cost per hour; 429 when exceeded. Dates use the project time zone.\n\nDocs: https://amplitude.com/docs/apis/analytics/dashboard-rest",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/revenue/ltv": {
+   "get": {
+    "operationId": "getRevenueLtv",
+    "summary": "Get revenue lifetime value",
+    "description": "Returns the lifetime value of new users. Dashboard REST limits: 5 concurrent requests per API key shared by all Dashboard REST endpoints; cost model cost = days * conditions * query-type cost (minimum 10; ranges under 7 days count as 7), at most 1,000 concurrent cost and 108,000 cost per hour; 429 when exceeded. Dates use the project time zone.\n\nDocs: https://amplitude.com/docs/apis/analytics/dashboard-rest",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "m",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "enum": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "description": "Metric: 0 = ARPU, 1 = ARPPU, 2 = Total Revenue, 3 = Paying Users. Defaults to 0."
+     },
+     {
+      "in": "query",
+      "name": "start",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "First date included in data series, formatted YYYYMMDD. For example, 20221001."
+     },
+     {
+      "in": "query",
+      "name": "end",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Last date included in data series, formatted YYYYMMDD. For example, 20221001."
+     },
+     {
+      "in": "query",
+      "name": "i",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "enum": [
+        1,
+        7,
+        30
+       ]
+      },
+      "description": "Either 1, 7, or 30 for daily, weekly, and monthly counts. Defaults to 1."
+     },
+     {
+      "in": "query",
+      "name": "s",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Segment definitions (default: none), as a JSON array; each element is an object with prop (property name; gp:name for custom user properties; userdata_cohort for a behavioral cohort), op (is, is not, contains, does not contain, less, less or equal, greater, greater or equal, set is, set is not) and values (list of strings). \"Who performed\" filters use type \"event\", event_type, optional filters, value, time_type (forEachInterval, currentInterval, allTime) and time_value."
+     },
+     {
+      "in": "query",
+      "name": "g",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Property to group by. Limit: one."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/3/cohorts": {
+   "get": {
+    "operationId": "listCohorts",
+    "summary": "List cohorts",
+    "description": "Returns all discoverable cohorts for an app. Use the id of a cohort to request a single cohort. Limits: 5 concurrent requests across cohort downloads and the Dashboard REST API; maximum cohort size 2 million users.\n\nDocs: https://amplitude.com/docs/apis/analytics/behavioral-cohorts",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "includeSyncInfo",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Set to true to include cohort sync metadata in the response (one-time and disabled syncs are excluded)."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/5/cohorts/request/{id}": {
+   "get": {
+    "operationId": "requestCohort",
+    "summary": "Request a cohort export",
+    "description": "Step one of the asynchronous cohort download: requests a discoverable cohort by its cohort ID and returns a request_id to poll. Each request counts toward the Behavioral Cohorts Download limit of 500 requests per month (Growth and Enterprise); also limited to 60 requests per 10 minutes per app and 4 parallel requests per minute per app. Limits: 5 concurrent requests across cohort downloads and the Dashboard REST API; maximum cohort size 2 million users.\n\nDocs: https://amplitude.com/docs/apis/analytics/behavioral-cohorts",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Cohort ID."
+     },
+     {
+      "in": "query",
+      "name": "props",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "description": "Set to 1 to include user properties in the response object. Set to 0 or leave unset if the request keeps timing out."
+     },
+     {
+      "in": "query",
+      "name": "propKeys",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "One or more user properties to include in the response; repeat the parameter as needed. If undefined and props=1, all available user properties are returned."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/5/cohorts/request-status/{request_id}": {
+   "get": {
+    "operationId": "getCohortRequestStatus",
+    "summary": "Get cohort request status",
+    "description": "Step two of the cohort download: polls the status of a cohort request. Step three (GET /api/5/cohorts/request/{request_id}/file) downloads the file and is not part of this document. Limits: 5 concurrent requests across cohort downloads and the Dashboard REST API; maximum cohort size 2 million users.\n\nDocs: https://amplitude.com/docs/apis/analytics/behavioral-cohorts",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "request_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The request ID returned by the request-a-cohort call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/3/cohorts/usage": {
+   "get": {
+    "operationId": "getCohortDownloadUsage",
+    "summary": "Get cohort download usage",
+    "description": "Returns the current monthly usage and limit for the Behavioral Cohorts Download API: {\"rest_download\": {\"limit\", \"usage\", \"resets_at\"}}. Usage resets on the first of each month (UTC).\n\nDocs: https://amplitude.com/docs/apis/analytics/behavioral-cohorts",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/3/cohorts/upload": {
+   "post": {
+    "operationId": "uploadCohort",
+    "summary": "Upload a cohort",
+    "description": "Creates a new cohort, or replaces the contents of an existing one, from a set of User IDs or Amplitude IDs. A single request is limited to 100,000 identifiers. Error responses carry http_code, type, message and metadata. Limits: 5 concurrent requests across cohort downloads and the Dashboard REST API; maximum cohort size 2 million users.\n\nDocs: https://amplitude.com/docs/apis/analytics/behavioral-cohorts",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "description": "A name for the cohort."
+         },
+         "app_id": {
+          "type": "integer",
+          "description": "Identifier of the Amplitude project containing the cohort."
+         },
+         "id_type": {
+          "type": "string",
+          "description": "The kind of ID sent in ids.",
+          "enum": [
+           "BY_AMP_ID",
+           "BY_USER_ID"
+          ]
+         },
+         "cg": {
+          "type": "string",
+          "description": "Name of an existing group to create a cohort based on it."
+         },
+         "ids": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "description": "One or more user or Amplitude IDs to include in the cohort."
+         },
+         "owner": {
+          "type": "string",
+          "description": "The login email of the cohort's owner in Amplitude."
+         },
+         "published": {
+          "type": "boolean",
+          "description": "Whether the cohort is discoverable or hidden."
+         },
+         "skip_save": {
+          "type": "boolean",
+          "description": "Set to true to validate the upload without saving. Default false."
+         },
+         "skip_invalid_ids": {
+          "type": "boolean",
+          "description": "true skips invalid IDs and uploads the rest; false ends the upload if there are invalid IDs. Default true."
+         },
+         "existing_cohort_id": {
+          "type": "string",
+          "description": "The ID of an existing cohort (from the cohort URL); the uploaded IDs replace its contents."
+         }
+        },
+        "required": [
+         "name",
+         "app_id",
+         "id_type",
+         "ids",
+         "owner",
+         "published"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/3/cohorts/membership": {
+   "post": {
+    "operationId": "updateCohortMembership",
+    "summary": "Update cohort membership",
+    "description": "Adds and removes IDs to update an existing cohort's membership incrementally. The response lists skipped_ids, id_type and operation per membership entry. Limits: 5 concurrent requests across cohort downloads and the Dashboard REST API; maximum cohort size 2 million users.\n\nDocs: https://amplitude.com/docs/apis/analytics/behavioral-cohorts",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "cohort_id": {
+          "type": "string",
+          "description": "The ID of an existing cohort."
+         },
+         "count_group": {
+          "type": "string",
+          "description": "The count group of the given IDs; must match the cohort's existing count group. Defaults to User."
+         },
+         "memberships": {
+          "type": "array",
+          "description": "Objects identifying IDs to add or remove.",
+          "items": {
+           "type": "object",
+           "required": [
+            "ids",
+            "id_type",
+            "operation"
+           ],
+           "properties": {
+            "ids": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             },
+             "description": "List of IDs to add or remove."
+            },
+            "id_type": {
+             "type": "string",
+             "description": "For the User count group BY_ID is the Amplitude ID and BY_NAME the user ID; for other count groups BY_ID is the group ID and BY_NAME the group name.",
+             "enum": [
+              "BY_ID",
+              "BY_NAME"
+             ]
+            },
+            "operation": {
+             "type": "string",
+             "description": "The operation to apply to ids.",
+             "enum": [
+              "ADD",
+              "REMOVE"
+             ]
+            }
+           }
+          }
+         },
+         "skip_invalid_ids": {
+          "type": "boolean",
+          "description": "false ends the request without updating if there are invalid IDs; true skips them. Default true."
+         }
+        },
+        "required": [
+         "cohort_id",
+         "memberships"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/3/annotation-categories": {
+   "post": {
+    "operationId": "createAnnotationCategory",
+    "summary": "Create an annotation category",
+    "description": "Creates a category for organizing chart annotations. Errors: 400 invalid field, 409 category already exists.\n\nDocs: https://amplitude.com/docs/apis/analytics/chart-annotations",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "category": {
+          "type": "string",
+          "description": "The name of the category."
+         }
+        },
+        "required": [
+         "category"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "listAnnotationCategories",
+    "summary": "List annotation categories",
+    "description": "Returns all annotation categories, or only the named one. Errors: 400 invalid category, 404 category not found.\n\nDocs: https://amplitude.com/docs/apis/analytics/chart-annotations",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "category",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "If specified, returns only this category."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/3/annotation-categories/{category_id}": {
+   "get": {
+    "operationId": "getAnnotationCategory",
+    "summary": "Get an annotation category",
+    "description": "Returns an annotation category by ID. Errors: 400 invalid category ID, 404 not found.\n\nDocs: https://amplitude.com/docs/apis/analytics/chart-annotations",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "category_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "The ID of the category."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateAnnotationCategory",
+    "summary": "Update an annotation category",
+    "description": "Renames an annotation category. Errors: 400 invalid category ID, 404 not found, 409 category already exists.\n\nDocs: https://amplitude.com/docs/apis/analytics/chart-annotations",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "category_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "The ID of the category to update."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "category": {
+          "type": "string",
+          "description": "The new name of the category."
+         }
+        },
+        "required": [
+         "category"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteAnnotationCategory",
+    "summary": "Delete an annotation category",
+    "description": "Deletes an annotation category. Errors: 400 invalid category ID, 404 not found.\n\nDocs: https://amplitude.com/docs/apis/analytics/chart-annotations",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "category_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "The ID of the category to delete."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/3/annotation-categories/bulk/{category_id}": {
+   "put": {
+    "operationId": "bulkAssignAnnotationCategory",
+    "summary": "Assign a category to multiple annotations",
+    "description": "Assigns a category to multiple annotations at once. Errors: 400 invalid category ID or annotation IDs, 404 category not found.\n\nDocs: https://amplitude.com/docs/apis/analytics/chart-annotations",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "category_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "The ID of the category to assign."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "annotation_ids": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "description": "A list of annotation IDs to update."
+         }
+        },
+        "required": [
+         "annotation_ids"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/3/annotations": {
+   "post": {
+    "operationId": "createAnnotation",
+    "summary": "Create an annotation",
+    "description": "Creates a chart annotation for a single date or a time range (hourly granularity). Errors: 400 invalid field, 404 category not found.\n\nDocs: https://amplitude.com/docs/apis/analytics/chart-annotations",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "description": "The title of the annotation."
+         },
+         "start": {
+          "type": "string",
+          "description": "Start of the annotation. ISO 8601 timestamp (YYYY-MM-DDThh:mmTZD), for example 2025-11-01T07:00:00+00:00."
+         },
+         "category": {
+          "type": "string",
+          "description": "The name of the category that the annotation belongs to."
+         },
+         "chart_id": {
+          "type": "string",
+          "description": "The ID of the chart (found in the URL) to annotate. Without chart_id the annotation is global and appears on all charts for the project."
+         },
+         "details": {
+          "type": "string",
+          "description": "Details for the annotation."
+         },
+         "end": {
+          "type": "string",
+          "description": "End of the annotation. ISO 8601 timestamp (YYYY-MM-DDThh:mmTZD), for example 2025-11-01T07:00:00+00:00."
+         }
+        },
+        "required": [
+         "label",
+         "start"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "listAnnotations",
+    "summary": "List annotations",
+    "description": "Returns all chart annotations in the project, optionally filtered by category, chart and date range. Errors: 400 invalid request, 409 conflict.\n\nDocs: https://amplitude.com/docs/apis/analytics/chart-annotations",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "category",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Only annotations in this category. Does not combine with chart_id."
+     },
+     {
+      "in": "query",
+      "name": "chart_id",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Only annotations that show on this chart. Does not combine with category."
+     },
+     {
+      "in": "query",
+      "name": "start",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Only annotations that occur after this time. ISO 8601 timestamp (YYYY-MM-DDThh:mmTZD), for example 2025-11-01T07:00:00+00:00."
+     },
+     {
+      "in": "query",
+      "name": "end",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Only annotations that occur before this time (for a range annotation, its end must be before). ISO 8601 timestamp (YYYY-MM-DDThh:mmTZD), for example 2025-11-01T07:00:00+00:00."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/3/annotations/{annotation_id}": {
+   "get": {
+    "operationId": "getAnnotation",
+    "summary": "Get an annotation",
+    "description": "Returns a single chart annotation by ID. Errors: 400 invalid annotation ID, 404 not found.\n\nDocs: https://amplitude.com/docs/apis/analytics/chart-annotations",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "annotation_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "The ID of the annotation to retrieve."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateAnnotation",
+    "summary": "Update an annotation",
+    "description": "Updates an annotation. Partial updates: only the fields in the request body change. Errors: 400 invalid field, 404 annotation or category not found.\n\nDocs: https://amplitude.com/docs/apis/analytics/chart-annotations",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "annotation_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "The ID of the annotation to update."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "description": "The title of the annotation."
+         },
+         "start": {
+          "type": "string",
+          "description": "Start of the annotation. ISO 8601 timestamp (YYYY-MM-DDThh:mmTZD), for example 2025-11-01T07:00:00+00:00."
+         },
+         "category": {
+          "type": "string",
+          "description": "The name of the category that the annotation belongs to."
+         },
+         "chart_id": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "description": "The ID of the chart (found in the URL) to annotate. Without chart_id the annotation is global and appears on all charts for the project. Set to null to make the annotation global."
+         },
+         "details": {
+          "type": "string",
+          "description": "Details for the annotation."
+         },
+         "end": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "description": "End of the annotation. ISO 8601 timestamp (YYYY-MM-DDThh:mmTZD), for example 2025-11-01T07:00:00+00:00. Set to null to remove the end time."
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteAnnotation",
+    "summary": "Delete an annotation",
+    "description": "Deletes an annotation. Errors: 400 invalid annotation ID, 404 not found.\n\nDocs: https://amplitude.com/docs/apis/analytics/chart-annotations",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "annotation_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "The ID of the annotation to delete."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/release": {
+   "post": {
+    "operationId": "createRelease",
+    "summary": "Create a release",
+    "description": "Creates a release, documenting a product change. The parameters can be sent as a JSON payload (described here) or as query parameters with the same names.\n\nDocs: https://amplitude.com/docs/apis/analytics/releases",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "version": {
+          "type": "string",
+          "description": "The version of your product corresponding to this release."
+         },
+         "release_start": {
+          "type": "string",
+          "description": "Start of the release in UTC, format yyyy-MM-dd HH:mm:ss."
+         },
+         "release_end": {
+          "type": "string",
+          "description": "End of the release in UTC, format yyyy-MM-dd HH:mm:ss."
+         },
+         "title": {
+          "type": "string",
+          "description": "A name for the release."
+         },
+         "description": {
+          "type": "string",
+          "description": "A description for the release."
+         },
+         "platforms": {
+          "type": "string",
+          "description": "A list of platforms for this release (the documented example sends a string, \"iOS\")."
+         },
+         "created_by": {
+          "type": "string",
+          "description": "Name of the user creating the release."
+         },
+         "chart_visibility": {
+          "type": "string",
+          "description": "Defaults to true. When true, the release appears on charts as an annotation (the documented example sends the string \"true\")."
+         }
+        },
+        "required": [
+         "version",
+         "release_start",
+         "title"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/2/event-streaming/delivery-metrics-summary": {
+   "get": {
+    "operationId": "getEventStreamingDeliveryMetrics",
+    "summary": "Get event streaming delivery metrics",
+    "description": "Returns delivery metrics for an event streaming destination. The latest 4 hours are accurate to the minute; older data is aggregated hourly. Metrics are retained for 90 days; start or end beyond that returns 500. Limits: 4 concurrent requests and 12 requests per minute per project (429 above).\n\nDocs: https://amplitude.com/docs/apis/analytics/event-streaming-metrics",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "sync_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The ID of a streaming destination, shown under the title of the sync on the destination's settings page."
+     },
+     {
+      "in": "query",
+      "name": "time_period",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "TEN_MINUTES",
+        "ONE_HOUR",
+        "FOUR_HOURS",
+        "ONE_DAY",
+        "ONE_WEEK",
+        "TWO_WEEKS",
+        "CUSTOM"
+       ]
+      },
+      "description": "The period to retrieve data for."
+     },
+     {
+      "in": "query",
+      "name": "start",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Required if time_period is CUSTOM. Inclusive start of the interval, ISO 8601 (YYYY-MM-DDThh:mmTZD), for example 2022-10-01T07:00:00+01:00."
+     },
+     {
+      "in": "query",
+      "name": "end",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Required if time_period is CUSTOM. Exclusive end of the interval, ISO 8601."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/1/session-replays": {
+   "get": {
+    "operationId": "listSessionReplays",
+    "summary": "List session replays",
+    "description": "Returns a paginated list of session replays for the authenticated project. Pass next_page_token from the previous response as page_token, unmodified; sort_order must stay the same across pages. amplitude_id and replay_id are mutually exclusive, as are replay_id and page_token (400 otherwise).\n\nDocs: https://amplitude.com/docs/apis/analytics/session-replay",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "start_time",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Lower bound on replay start_time, inclusive. ISO 8601, for example 2024-01-01T00:00:00Z."
+     },
+     {
+      "in": "query",
+      "name": "end_time",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Upper bound on replay start_time, inclusive. ISO 8601."
+     },
+     {
+      "in": "query",
+      "name": "amplitude_id",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Only replays of this Amplitude user ID. Mutually exclusive with replay_id."
+     },
+     {
+      "in": "query",
+      "name": "replay_id",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Only these replays, each in device_id/session_id format (URL-encode / as %2F). Repeat to request up to 100 replays. With this parameter page_size is ignored and next_page_token is always null."
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Results per page. Default 50, maximum 200."
+     },
+     {
+      "in": "query",
+      "name": "page_token",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Opaque pagination cursor from a previous response's next_page_token."
+     },
+     {
+      "in": "query",
+      "name": "sort_order",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "asc",
+        "desc"
+       ]
+      },
+      "description": "asc returns oldest replays first (default); desc newest first."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/1/session-replays/files": {
+   "get": {
+    "operationId": "listSessionReplayFiles",
+    "summary": "List session replay files",
+    "description": "Returns a paginated list of presigned S3 URLs (valid 15 minutes) for the event files of one replay. Each URL points to a gzip-compressed JSON array of rrweb events (version 3; version 2 files need a second zlib step per element). 404 when no data exists for the replay_id (first page only).\n\nDocs: https://amplitude.com/docs/apis/analytics/session-replay",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "replay_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The replay identifier in device_id/session_id format (URL-encode / as %2F)."
+     },
+     {
+      "in": "query",
+      "name": "version",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2,
+        3
+       ]
+      },
+      "description": "Recording format version, 2 or 3. Default 3."
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Files per page. Default 100, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "page_token",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Opaque pagination cursor from a previous response's next_page_token."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/deletions/users": {
+   "post": {
+    "operationId": "deleteUsers",
+    "summary": "Request deletion of users",
+    "description": "Adds up to 100 users (any mix of Amplitude IDs and User IDs) to a deletion job. All events and user properties for each user are deleted when the job runs, within 30 days; requests can be revoked until three days before the scheduled run. Amplitude emails all account admins with the deletion details. Deletion does not block new events for the user. Limits: 1 request per second, 8 requests running in parallel per project. (User Privacy API v1; a v2 exists on privacy.amplitude.com.)\n\nDocs: https://amplitude.com/docs/apis/analytics/user-privacy",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "amplitude_ids": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "description": "Amplitude IDs for the users to delete."
+         },
+         "user_ids": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "description": "User IDs for the users to delete."
+         },
+         "requester": {
+          "type": "string",
+          "description": "The internal user who requested the deletion (for auditing)."
+         },
+         "ignore_invalid_id": {
+          "type": "boolean",
+          "description": "Default false: if any user is not found in the project the API returns 400 and marks no users. When true the API returns 200 with a list of invalid_ids and adds the users it found."
+         },
+         "delete_from_org": {
+          "type": "boolean",
+          "description": "Default false: delete only from the project the API key identifies. When true, deletes the users across the entire organization (one job per project that has their data) and forces ignore_invalid_id to true."
+         },
+         "include_mapped_user_ids": {
+          "type": "boolean",
+          "description": "When true, the response includes the valid user_id values that correspond to a supplied amplitude_id. Only changes the response."
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "listDeletionJobs",
+    "summary": "List deletion jobs",
+    "description": "Returns the deletion jobs scheduled in a time range. The range should include the request date plus 30 days; the largest permitted range is six months. An empty result means no jobs are scheduled in the range.\n\nDocs: https://amplitude.com/docs/apis/analytics/user-privacy",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "start_day",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "First day of the range, formatted YYYY-MM-DD."
+     },
+     {
+      "in": "query",
+      "name": "end_day",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Last day of the range, formatted YYYY-MM-DD."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/deletions/users/{amplitude_id}/{job_start_day}": {
+   "delete": {
+    "operationId": "removeUserFromDeletionJob",
+    "summary": "Remove a user from a deletion job",
+    "description": "Removes the specified Amplitude ID from a deletion job (possible until three days before the job runs). Returns amplitude_id, requester and requested_on_day.\n\nDocs: https://amplitude.com/docs/apis/analytics/user-privacy",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "amplitude_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The amplitude_id to remove from the deletion job."
+     },
+     {
+      "in": "path",
+      "name": "job_start_day",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Day the deletion is scheduled for, YYYY-MM-DD."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/taxonomy/category": {
+   "post": {
+    "operationId": "createEventCategory",
+    "summary": "Create an event category",
+    "description": "Creates an event category in the project. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "category_name": {
+          "type": "string",
+          "description": "Name of the category."
+         }
+        },
+        "required": [
+         "category_name"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "listEventCategories",
+    "summary": "List event categories",
+    "description": "Returns all event categories in the project. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/taxonomy/category/{category_name}": {
+   "get": {
+    "operationId": "getEventCategory",
+    "summary": "Get an event category",
+    "description": "Returns the ID of an event category, looked up by name. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "category_name",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The name of the category."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/taxonomy/category/{category_id}": {
+   "put": {
+    "operationId": "updateEventCategory",
+    "summary": "Update an event category",
+    "description": "Renames an event category, identified by category ID. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "category_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The ID of the category."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "category_name": {
+          "type": "string",
+          "description": "The new name of the category."
+         }
+        },
+        "required": [
+         "category_name"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteEventCategory",
+    "summary": "Delete an event category",
+    "description": "Deletes an event category by category ID. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "category_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The ID of the category."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/taxonomy/event": {
+   "post": {
+    "operationId": "createEventType",
+    "summary": "Create an event type",
+    "description": "Creates an event type. The schema must be initialized before event types can be added through the API. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "event_type": {
+          "type": "string",
+          "description": "The event name."
+         },
+         "category": {
+          "type": "string",
+          "description": "The event type's category."
+         },
+         "description": {
+          "type": "string",
+          "description": "Details about the event type."
+         },
+         "is_active": {
+          "type": "boolean",
+          "description": "Activity of the event type."
+         },
+         "is_hidden_from_dropdowns": {
+          "type": "boolean",
+          "description": "Event type is hidden from dropdowns. Only for ingested event types."
+         },
+         "is_hidden_from_persona_results": {
+          "type": "boolean",
+          "description": "Event type is hidden from persona results. Only for ingested event types."
+         },
+         "is_hidden_from_pathfinder": {
+          "type": "boolean",
+          "description": "Event type is hidden from pathfinder. Only for ingested event types."
+         },
+         "is_hidden_from_timeline": {
+          "type": "boolean",
+          "description": "Event type is hidden from timeline. Only for ingested event types."
+         },
+         "tags": {
+          "type": "string",
+          "description": "List of tags, separated by a comma."
+         },
+         "owner": {
+          "type": "string",
+          "description": "Owner of the event type."
+         }
+        },
+        "required": [
+         "event_type"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "listEventTypes",
+    "summary": "List event types",
+    "description": "Returns all event types in the project. Hidden events (visibility other than Visible) are not returned; deleted events are excluded unless showDeleted=true. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "showDeleted",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Set to true to include deleted events."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/taxonomy/event/{event_type}": {
+   "get": {
+    "operationId": "getEventType",
+    "summary": "Get an event type",
+    "description": "Returns a single event type by name. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "event_type",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The event name."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateEventType",
+    "summary": "Update an event type",
+    "description": "Updates an event type, identified by name. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "event_type",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The event name."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "new_event_type": {
+          "type": "string",
+          "description": "The event type's new name."
+         },
+         "category": {
+          "type": "string",
+          "description": "Current category name of the event type."
+         },
+         "description": {
+          "type": "string",
+          "description": "Details to add to the event type."
+         },
+         "display_name": {
+          "type": "string",
+          "description": "Display name of the event type; can be updated after the event type is ingested."
+         },
+         "is_active": {
+          "type": "boolean",
+          "description": "Activity of the event type."
+         },
+         "is_hidden_from_dropdowns": {
+          "type": "boolean",
+          "description": "Event type is hidden from dropdowns. Only for ingested event types."
+         },
+         "is_hidden_from_persona_results": {
+          "type": "boolean",
+          "description": "Event type is hidden from persona results. Only for ingested event types."
+         },
+         "is_hidden_from_pathfinder": {
+          "type": "boolean",
+          "description": "Event type is hidden from pathfinder. Only for ingested event types."
+         },
+         "is_hidden_from_timeline": {
+          "type": "boolean",
+          "description": "Event type is hidden from timeline. Only for ingested event types."
+         },
+         "tags": {
+          "type": "string",
+          "description": "List of tags, separated by a comma."
+         },
+         "owner": {
+          "type": "string",
+          "description": "Owner of the event type."
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteEventType",
+    "summary": "Delete an event type",
+    "description": "Deletes an event type by name. live: marked deleted; unexpected: added to the tracking plan then marked deleted; planned: removed from the tracking plan; transformed, deleted or not found: error. Events must be planned in the schema before they can be deleted through this API. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "event_type",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The name of the event type."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/taxonomy/event/{event_type}/restore": {
+   "post": {
+    "operationId": "restoreEventType",
+    "summary": "Restore an event type",
+    "description": "Restores a deleted event type. Returns an error if the event type is not deleted or not found. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "event_type",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The name of the event type."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/taxonomy/event-property": {
+   "post": {
+    "operationId": "createEventProperty",
+    "summary": "Create an event property",
+    "description": "Creates an event property. A 409 Conflict can mean the property exists but is deleted; restore it instead. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "event_property": {
+          "type": "string",
+          "description": "Name of the event property."
+         },
+         "event_type": {
+          "type": "string",
+          "description": "Name of the event type the event property belongs to. If the property already exists on this event type Amplitude returns 409 Conflict; if it exists but not on this event type Amplitude creates an override."
+         },
+         "description": {
+          "type": "string",
+          "description": "The property's description."
+         },
+         "type": {
+          "type": "string",
+          "description": "The property's data type.",
+          "enum": [
+           "string",
+           "number",
+           "boolean",
+           "enum",
+           "any"
+          ]
+         },
+         "regex": {
+          "type": "string",
+          "description": "Regular expression for pattern matching, for example [0-9]{5} for a zip code. Applies only to the string type."
+         },
+         "enum_values": {
+          "type": "string",
+          "description": "List of allowed values, separated by comma, for example: red, yellow, blue. Only applicable to the enum type."
+         },
+         "is_array_type": {
+          "type": "boolean",
+          "description": "Whether the property value is an array; use type to set the type of the array elements."
+         },
+         "is_required": {
+          "type": "boolean",
+          "description": "Marks the property as required; Amplitude flags events missing it on the Taxonomy page."
+         },
+         "is_hidden": {
+          "type": "boolean",
+          "description": "Hide the property from chart dropdowns. Can only be set on ingested properties."
+         },
+         "classifications": {
+          "type": "string",
+          "description": "List of classifications: PII, SENSITIVE, REVENUE. Only on shared properties (not overrides); needs Data Access Controls enabled at the account level."
+         }
+        },
+        "required": [
+         "event_property"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "listEventProperties",
+    "summary": "List event properties",
+    "description": "Returns shared or event-specific event properties: with event_type, all event properties of that event type; without it, all shared event properties in the tracking plan. Deleted properties are not returned. The documentation sends event_type as a form-encoded request body on this request, not as a query parameter. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "event_type": {
+          "type": "string",
+          "description": "Name of the event type the event properties belong to."
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/2/taxonomy/event-property/{event_property}": {
+   "get": {
+    "operationId": "getEventProperty",
+    "summary": "Get an event property",
+    "description": "Returns a single event property by name, optionally for one event type. The documentation sends event_type as a form-encoded request body on this request, not as a query parameter. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "event_property",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The event property name."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "event_type": {
+          "type": "string",
+          "description": "Name of the event type the event property belongs to."
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateEventProperty",
+    "summary": "Update an event property",
+    "description": "Updates an event property, identified by name. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "event_property",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the event property."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "event_type": {
+          "type": "string",
+          "description": "Name of the event type the event property belongs to. If the property already exists on this event type Amplitude returns 409 Conflict; if it exists but not on this event type Amplitude creates an override."
+         },
+         "overrideScope": {
+          "type": "string",
+          "description": "Only applicable when event_type is present. Absent: updates the override on it if one exists, else the shared property. \"override\": creates the override if needed, then updates it. \"shared\": removes the override if one exists, then updates the shared property.",
+          "enum": [
+           "override",
+           "shared"
+          ]
+         },
+         "description": {
+          "type": "string",
+          "description": "The property's description."
+         },
+         "new_event_property_value": {
+          "type": "string",
+          "description": "The new name of the event property."
+         },
+         "type": {
+          "type": "string",
+          "description": "The property's data type.",
+          "enum": [
+           "string",
+           "number",
+           "boolean",
+           "enum",
+           "any"
+          ]
+         },
+         "regex": {
+          "type": "string",
+          "description": "Regular expression for pattern matching, for example [0-9]{5} for a zip code. Applies only to the string type."
+         },
+         "enum_values": {
+          "type": "string",
+          "description": "List of allowed values, separated by comma, for example: red, yellow, blue. Only applicable to the enum type."
+         },
+         "is_array_type": {
+          "type": "boolean",
+          "description": "Whether the property value is an array; use type to set the type of the array elements."
+         },
+         "is_required": {
+          "type": "boolean",
+          "description": "Marks the property as required; Amplitude flags events missing it on the Taxonomy page."
+         },
+         "is_hidden": {
+          "type": "boolean",
+          "description": "Hide the property from chart dropdowns. Can only be set on ingested properties."
+         },
+         "classifications": {
+          "type": "string",
+          "description": "List of classifications: PII, SENSITIVE, REVENUE. Only on shared properties (not overrides); needs Data Access Controls enabled at the account level."
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteEventProperty",
+    "summary": "Delete an event property",
+    "description": "Deletes an event property. With event_type: removes it from that event type (error if it does not exist there). Without: acts on the global property (live: marked deleted; unexpected: added to the plan and marked deleted; planned: removed from the plan; transformed, deleted or not found: error). The documentation sends event_type as a form-encoded request body on this request, not as a query parameter. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "event_property",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The event property name."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "event_type": {
+          "type": "string",
+          "description": "Name of the event type the event property belongs to."
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/2/taxonomy/event-property/{event_property}/restore": {
+   "post": {
+    "operationId": "restoreEventProperty",
+    "summary": "Restore an event property",
+    "description": "Restores a deleted event property: for the given event type when event_type is included, otherwise the shared event property. Error if not deleted or not found. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "event_property",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The event property name."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "event_type": {
+          "type": "string",
+          "description": "The name of the event type."
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/2/taxonomy/user-property": {
+   "post": {
+    "operationId": "createUserProperty",
+    "summary": "Create a user property",
+    "description": "Creates a user property. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "user_property": {
+          "type": "string",
+          "description": "Name of the user property type."
+         },
+         "description": {
+          "type": "string",
+          "description": "The property's description."
+         },
+         "type": {
+          "type": "string",
+          "description": "The property's data type.",
+          "enum": [
+           "string",
+           "number",
+           "boolean",
+           "enum",
+           "any"
+          ]
+         },
+         "regex": {
+          "type": "string",
+          "description": "Regular expression for pattern matching, for example [0-9]{5} for a zip code. Applies only to the string type."
+         },
+         "enum_values": {
+          "type": "string",
+          "description": "List of allowed values, separated by comma, for example: red, yellow, blue. Only applicable to the enum type."
+         },
+         "is_array_type": {
+          "type": "boolean",
+          "description": "Whether the property value is an array; use type to set the type of the array elements."
+         },
+         "is_hidden": {
+          "type": "boolean",
+          "description": "Hide the property from chart dropdowns. Can only be set on ingested properties."
+         },
+         "classifications": {
+          "type": "string",
+          "description": "List of classifications: PII, SENSITIVE, REVENUE. Only on shared properties (not overrides); needs Data Access Controls enabled at the account level."
+         }
+        },
+        "required": [
+         "user_property"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "listUserProperties",
+    "summary": "List user properties",
+    "description": "Returns all user properties in the account. Custom user properties have a gp: prefix in responses. Hidden user properties are not returned; deleted ones are excluded unless showDeleted=true. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "showDeleted",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Set to true to include deleted user properties."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/taxonomy/user-property/{user_property}": {
+   "get": {
+    "operationId": "getUserProperty",
+    "summary": "Get a user property",
+    "description": "Returns a single user property by name. Deleted user properties are excluded unless showDeleted=true. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_property",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The user property name. Prefix custom user properties with gp:."
+     },
+     {
+      "in": "query",
+      "name": "showDeleted",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Set to true to include deleted user properties."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateUserProperty",
+    "summary": "Update a user property",
+    "description": "Updates a user property, identified by name. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_property",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The user property name. Prefix custom user properties with gp:."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "description": {
+          "type": "string",
+          "description": "The property's description."
+         },
+         "new_user_property_value": {
+          "type": "string",
+          "description": "The new name of the user property."
+         },
+         "type": {
+          "type": "string",
+          "description": "The property's data type.",
+          "enum": [
+           "string",
+           "number",
+           "boolean",
+           "enum",
+           "any"
+          ]
+         },
+         "regex": {
+          "type": "string",
+          "description": "Regular expression for pattern matching, for example [0-9]{5} for a zip code. Applies only to the string type."
+         },
+         "enum_values": {
+          "type": "string",
+          "description": "List of allowed values, separated by comma, for example: red, yellow, blue. Only applicable to the enum type."
+         },
+         "is_array_type": {
+          "type": "boolean",
+          "description": "Whether the property value is an array; use type to set the type of the array elements."
+         },
+         "is_hidden": {
+          "type": "boolean",
+          "description": "Hide the property from chart dropdowns. Can only be set on ingested properties."
+         },
+         "classifications": {
+          "type": "string",
+          "description": "List of classifications: PII, SENSITIVE, REVENUE. Only on shared properties (not overrides); needs Data Access Controls enabled at the account level."
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteUserProperty",
+    "summary": "Delete a user property",
+    "description": "Deletes a user property by name. live: marked deleted; unexpected: added to the plan and marked deleted; planned: removed from the plan; transformed, Amplitude user properties, deleted or not found: error. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_property",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The user property name. Prefix custom user properties with gp:."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/taxonomy/user-property/{user_property}/restore": {
+   "post": {
+    "operationId": "restoreUserProperty",
+    "summary": "Restore a user property",
+    "description": "Restores a deleted user property by name. Error if not deleted or not found. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_property",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The user property name. Prefix custom user properties with gp:."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/2/taxonomy/group-property": {
+   "post": {
+    "operationId": "createGroupProperty",
+    "summary": "Create a group property",
+    "description": "Creates a group property. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "group_property": {
+          "type": "string",
+          "description": "Name of the group property. Prefix custom group properties with grp:."
+         },
+         "group_type": {
+          "type": "string",
+          "description": "Name of the group type the group property belongs to. 404 if the group type does not exist; 409 if the property already exists on it; if it exists but not on this group type Amplitude creates an override."
+         },
+         "description": {
+          "type": "string",
+          "description": "The property's description."
+         },
+         "type": {
+          "type": "string",
+          "description": "The property's data type.",
+          "enum": [
+           "string",
+           "number",
+           "boolean",
+           "enum",
+           "any"
+          ]
+         },
+         "regex": {
+          "type": "string",
+          "description": "Regular expression for pattern matching, for example [0-9]{5} for a zip code. Applies only to the string type."
+         },
+         "enum_values": {
+          "type": "string",
+          "description": "List of allowed values, separated by comma, for example: red, yellow, blue. Only applicable to the enum type."
+         },
+         "is_array_type": {
+          "type": "boolean",
+          "description": "Whether the property value is an array; use type to set the type of the array elements."
+         },
+         "is_hidden": {
+          "type": "boolean",
+          "description": "Hide the property from chart dropdowns. Can only be set on ingested properties."
+         },
+         "classifications": {
+          "type": "string",
+          "description": "List of classifications: PII, SENSITIVE, REVENUE. Only on shared properties (not overrides); needs Data Access Controls enabled at the account level."
+         }
+        },
+        "required": [
+         "group_property"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "listGroupProperties",
+    "summary": "List group properties",
+    "description": "Returns shared or group-specific group properties: with group_type, all group properties of that group type; without it, all shared group properties in the tracking plan. The documentation sends group_type as a form-encoded request body on this request. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "group_type": {
+          "type": "string",
+          "description": "Name of the group type."
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/2/taxonomy/group-property/{group_property}": {
+   "get": {
+    "operationId": "getGroupProperty",
+    "summary": "Get a group property",
+    "description": "Returns a single group property by name. group_type is documented as a \"query or body\" parameter. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "group_property",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The group property name. Prefix custom group properties with grp:."
+     },
+     {
+      "in": "query",
+      "name": "group_type",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the group type."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "put": {
+    "operationId": "updateGroupProperty",
+    "summary": "Update a group property",
+    "description": "Updates a group property, identified by name. Amplitude-sourced group properties (names without the grp: prefix) are not editable. Taxonomy limits per project: cost model with GET = 1 and PUT, POST, DELETE = 2; at most 4 concurrent cost and 7200 cost per hour; 429 when exceeded. URL-encode special characters in names.\n\nDocs: https://amplitude.com/docs/apis/analytics/taxonomy",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "group_property",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Name of the group property. Prefix custom group properties with grp:."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "group_type": {
+          "type": "string",
+          "description": "Name of the group type the group property belongs to. 404 if the group type does not exist; 409 if the property already exists on it; if it exists but not on this group type Amplitude creates an override."
+         },
+         "overrideScope": {
+          "type": "string",
+          "description": "Only applicable when group_type is present. Absent: updates the override on it if one exists, else the shared property. \"override\": creates the override if needed, then updates it. \"shared\": removes the override if one exists, then updates the shared property.",
+          "enum": [
+           "override",
+           "shared"
+          ]
+         },
+         "description": {
+          "type": "string",
+          "description": "The property's description."
+         },
+         "new_group_property_value": {
+          "type": "string",
+          "description": "The new name of the group property."
+         },
+         "type": {
+          "type": "string",
+          "description": "The property's data type.",
+          "enum": [
+           "string",
+           "number",
+           "boolean",
+           "enum",
+           "any"
+          ]
+         },
+         "regex": {
+          "type": "string",
+          "description": "Regular expression for pattern matching, for example [0-9]{5} for a zip code. Applies only to the string type."
+         },
+         "enum_values": {
+          "type": "string",
+          "description": "List of allowed values, separated by comma, for example: red, yellow, blue. Only applicable to the enum type."
+         },
+         "is_array_type": {
+          "type": "boolean",
+          "description": "Whether the property value is an array; use type to set the type of the array elements."
+         },
+         "is_hidden": {
+          "type": "boolean",
+          "description": "Hide the property from chart dropdowns. Can only be set on ingested properties."
+         },
+         "classifications": {
+          "type": "string",
+          "description": "List of classifications: PII, SENSITIVE, REVENUE. Only on shared properties (not overrides); needs Data Access Controls enabled at the account level."
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

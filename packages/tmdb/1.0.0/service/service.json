@@ -1,0 +1,1083 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.themoviedb.org",
+  "version": "3"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.themoviedb.org"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "GET /3/authentication",
+   "searchable": "GET /3/authentication Validate Key Test your API Key to see if it's valid.",
+   "content": "{\"summary\":\"Validate Key\",\"description\":\"Test your API Key to see if it's valid.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/authentication\"}}",
+   "hitl": false,
+   "label": "validates key"
+  },
+  {
+   "key": "GET /3/account/{account_id}",
+   "searchable": "GET /3/account/{account_id} Details Get the public details of an account on TMDB. account_id session_id",
+   "content": "{\"summary\":\"Details\",\"description\":\"Get the public details of an account on TMDB.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/account/{account_id}\",\"path_params\":{\"account_id\":\"integer\"},\"query\":{\"session_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads details"
+  },
+  {
+   "key": "POST /3/account/{account_id}/favorite",
+   "searchable": "POST /3/account/{account_id}/favorite Add Favorite Mark a movie or TV show as a favourite. account_id session_id RAW_BODY",
+   "content": "{\"summary\":\"Add Favorite\",\"description\":\"Mark a movie or TV show as a favourite.\",\"api\":{\"method\":\"POST\",\"path\":\"/3/account/{account_id}/favorite\",\"path_params\":{\"account_id\":\"integer\"},\"query\":{\"session_id?\":\"string\"},\"body\":{\"RAW_BODY\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds favorite"
+  },
+  {
+   "key": "POST /3/account/{account_id}/watchlist",
+   "searchable": "POST /3/account/{account_id}/watchlist Add To Watchlist Add a movie or TV show to your watchlist. account_id session_id RAW_BODY",
+   "content": "{\"summary\":\"Add To Watchlist\",\"description\":\"Add a movie or TV show to your watchlist.\",\"api\":{\"method\":\"POST\",\"path\":\"/3/account/{account_id}/watchlist\",\"path_params\":{\"account_id\":\"integer\"},\"query\":{\"session_id?\":\"string\"},\"body\":{\"RAW_BODY\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds to Watchlist"
+  },
+  {
+   "key": "GET /3/account/{account_id}/favorite/movies",
+   "searchable": "GET /3/account/{account_id}/favorite/movies Favorite Movies Get a users list of favourite movies. account_id language page session_id sort_by",
+   "content": "{\"summary\":\"Favorite Movies\",\"description\":\"Get a users list of favourite movies.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/account/{account_id}/favorite/movies\",\"path_params\":{\"account_id\":\"integer\"},\"query\":{\"language?\":\"string\",\"page?\":\"integer\",\"session_id?\":\"string\",\"sort_by?\":[\"created_at.asc\",\"created_at.desc\"]}}}",
+   "hitl": false,
+   "label": "reads favorite Movies"
+  },
+  {
+   "key": "GET /3/account/{account_id}/favorite/tv",
+   "searchable": "GET /3/account/{account_id}/favorite/tv Favorite TV Get a users list of favourite TV shows. account_id language page session_id sort_by",
+   "content": "{\"summary\":\"Favorite TV\",\"description\":\"Get a users list of favourite TV shows.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/account/{account_id}/favorite/tv\",\"path_params\":{\"account_id\":\"integer\"},\"query\":{\"language?\":\"string\",\"page?\":\"integer\",\"session_id?\":\"string\",\"sort_by?\":[\"created_at.asc\",\"created_at.desc\"]}}}",
+   "hitl": false,
+   "label": "reads favorite TV"
+  },
+  {
+   "key": "GET /3/account/{account_id}/lists",
+   "searchable": "GET /3/account/{account_id}/lists Lists Get a users list of custom lists. account_id page session_id",
+   "content": "{\"summary\":\"Lists\",\"description\":\"Get a users list of custom lists.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/account/{account_id}/lists\",\"path_params\":{\"account_id\":\"integer\"},\"query\":{\"page?\":\"integer\",\"session_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists"
+  },
+  {
+   "key": "GET /3/account/{account_id}/rated/movies",
+   "searchable": "GET /3/account/{account_id}/rated/movies Rated Movies Get a users list of rated movies. account_id language page session_id sort_by",
+   "content": "{\"summary\":\"Rated Movies\",\"description\":\"Get a users list of rated movies.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/account/{account_id}/rated/movies\",\"path_params\":{\"account_id\":\"integer\"},\"query\":{\"language?\":\"string\",\"page?\":\"integer\",\"session_id?\":\"string\",\"sort_by?\":[\"created_at.asc\",\"created_at.desc\"]}}}",
+   "hitl": false,
+   "label": "reads rated Movies"
+  },
+  {
+   "key": "GET /3/account/{account_id}/rated/tv",
+   "searchable": "GET /3/account/{account_id}/rated/tv Rated TV Get a users list of rated TV shows. account_id language page session_id sort_by",
+   "content": "{\"summary\":\"Rated TV\",\"description\":\"Get a users list of rated TV shows.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/account/{account_id}/rated/tv\",\"path_params\":{\"account_id\":\"integer\"},\"query\":{\"language?\":\"string\",\"page?\":\"integer\",\"session_id?\":\"string\",\"sort_by?\":[\"created_at.asc\",\"created_at.desc\"]}}}",
+   "hitl": false,
+   "label": "reads rated TV"
+  },
+  {
+   "key": "GET /3/account/{account_id}/rated/tv/episodes",
+   "searchable": "GET /3/account/{account_id}/rated/tv/episodes Rated TV Episodes Get a users list of rated TV episodes. account_id language page session_id sort_by",
+   "content": "{\"summary\":\"Rated TV Episodes\",\"description\":\"Get a users list of rated TV episodes.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/account/{account_id}/rated/tv/episodes\",\"path_params\":{\"account_id\":\"integer\"},\"query\":{\"language?\":\"string\",\"page?\":\"integer\",\"session_id?\":\"string\",\"sort_by?\":[\"created_at.asc\",\"created_at.desc\"]}}}",
+   "hitl": false,
+   "label": "reads rated TV Episodes"
+  },
+  {
+   "key": "GET /3/account/{account_id}/watchlist/movies",
+   "searchable": "GET /3/account/{account_id}/watchlist/movies Watchlist Movies Get a list of movies added to a users watchlist. account_id language page session_id sort_by",
+   "content": "{\"summary\":\"Watchlist Movies\",\"description\":\"Get a list of movies added to a users watchlist.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/account/{account_id}/watchlist/movies\",\"path_params\":{\"account_id\":\"integer\"},\"query\":{\"language?\":\"string\",\"page?\":\"integer\",\"session_id?\":\"string\",\"sort_by?\":[\"created_at.asc\",\"created_at.desc\"]}}}",
+   "hitl": false,
+   "label": "reads watchlist Movies"
+  },
+  {
+   "key": "GET /3/account/{account_id}/watchlist/tv",
+   "searchable": "GET /3/account/{account_id}/watchlist/tv Watchlist TV Get a list of TV shows added to a users watchlist. account_id language page session_id sort_by",
+   "content": "{\"summary\":\"Watchlist TV\",\"description\":\"Get a list of TV shows added to a users watchlist.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/account/{account_id}/watchlist/tv\",\"path_params\":{\"account_id\":\"integer\"},\"query\":{\"language?\":\"string\",\"page?\":\"integer\",\"session_id?\":\"string\",\"sort_by?\":[\"created_at.asc\",\"created_at.desc\"]}}}",
+   "hitl": false,
+   "label": "reads watchlist TV"
+  },
+  {
+   "key": "GET /3/authentication/guest_session/new",
+   "searchable": "GET /3/authentication/guest_session/new Create Guest Session",
+   "content": "{\"summary\":\"Create Guest Session\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/3/authentication/guest_session/new\"}}",
+   "hitl": true,
+   "label": "creates guest session"
+  },
+  {
+   "key": "GET /3/authentication/token/new",
+   "searchable": "GET /3/authentication/token/new Create Request Token",
+   "content": "{\"summary\":\"Create Request Token\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/3/authentication/token/new\"}}",
+   "hitl": true,
+   "label": "creates request token"
+  },
+  {
+   "key": "POST /3/authentication/session/new",
+   "searchable": "POST /3/authentication/session/new Create Session RAW_BODY",
+   "content": "{\"summary\":\"Create Session\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/3/authentication/session/new\",\"body\":{\"RAW_BODY\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates session"
+  },
+  {
+   "key": "POST /3/authentication/session/convert/4",
+   "searchable": "POST /3/authentication/session/convert/4 Create Session (from v4 token) RAW_BODY",
+   "content": "{\"summary\":\"Create Session (from v4 token)\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/3/authentication/session/convert/4\",\"body\":{\"RAW_BODY\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates session (from v4 token)"
+  },
+  {
+   "key": "POST /3/authentication/token/validate_with_login",
+   "searchable": "POST /3/authentication/token/validate_with_login Create Session (with login) This method allows an application to validate a request token by entering a username and password. RAW_BODY",
+   "content": "{\"summary\":\"Create Session (with login)\",\"description\":\"This method allows an application to validate a request token by entering a username and password.\",\"api\":{\"method\":\"POST\",\"path\":\"/3/authentication/token/validate_with_login\",\"body\":{\"RAW_BODY\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates session (with login)"
+  },
+  {
+   "key": "DELETE /3/authentication/session",
+   "searchable": "DELETE /3/authentication/session Delete Session RAW_BODY",
+   "content": "{\"summary\":\"Delete Session\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/3/authentication/session\",\"body\":{\"RAW_BODY\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes session"
+  },
+  {
+   "key": "GET /3/certification/movie/list",
+   "searchable": "GET /3/certification/movie/list Movie Certifications Get an up to date list of the officially supported movie certifications on TMDB.",
+   "content": "{\"summary\":\"Movie Certifications\",\"description\":\"Get an up to date list of the officially supported movie certifications on TMDB.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/certification/movie/list\"}}",
+   "hitl": false,
+   "label": "reads movie Certifications"
+  },
+  {
+   "key": "GET /3/certification/tv/list",
+   "searchable": "GET /3/certification/tv/list TV Certifications",
+   "content": "{\"summary\":\"TV Certifications\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/3/certification/tv/list\"}}",
+   "hitl": false,
+   "label": "reads TV Certifications"
+  },
+  {
+   "key": "GET /3/movie/changes",
+   "searchable": "GET /3/movie/changes Movie List Get a list of all of the movie ids that have been changed in the past 24 hours. end_date page start_date",
+   "content": "{\"summary\":\"Movie List\",\"description\":\"Get a list of all of the movie ids that have been changed in the past 24 hours.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/changes\",\"query\":{\"end_date?\":\"string\",\"page?\":\"integer\",\"start_date?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads movie List"
+  },
+  {
+   "key": "GET /3/person/changes",
+   "searchable": "GET /3/person/changes People List end_date page start_date",
+   "content": "{\"summary\":\"People List\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/3/person/changes\",\"query\":{\"end_date?\":\"string\",\"page?\":\"integer\",\"start_date?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads people List"
+  },
+  {
+   "key": "GET /3/tv/changes",
+   "searchable": "GET /3/tv/changes TV List end_date page start_date",
+   "content": "{\"summary\":\"TV List\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/changes\",\"query\":{\"end_date?\":\"string\",\"page?\":\"integer\",\"start_date?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads TV List"
+  },
+  {
+   "key": "GET /3/collection/{collection_id}",
+   "searchable": "GET /3/collection/{collection_id} Details Get collection details by ID. collection_id language",
+   "content": "{\"summary\":\"Details\",\"description\":\"Get collection details by ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/collection/{collection_id}\",\"path_params\":{\"collection_id\":\"integer\"},\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads details"
+  },
+  {
+   "key": "GET /3/collection/{collection_id}/images",
+   "searchable": "GET /3/collection/{collection_id}/images Images Get the images that belong to a collection. collection_id include_image_language language",
+   "content": "{\"summary\":\"Images\",\"description\":\"Get the images that belong to a collection.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/collection/{collection_id}/images\",\"path_params\":{\"collection_id\":\"integer\"},\"query\":{\"include_image_language?\":\"string\",\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads images"
+  },
+  {
+   "key": "GET /3/collection/{collection_id}/translations",
+   "searchable": "GET /3/collection/{collection_id}/translations Translations collection_id",
+   "content": "{\"summary\":\"Translations\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/3/collection/{collection_id}/translations\",\"path_params\":{\"collection_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads translations"
+  },
+  {
+   "key": "GET /3/company/{company_id}",
+   "searchable": "GET /3/company/{company_id} Details Get the company details by ID. company_id",
+   "content": "{\"summary\":\"Details\",\"description\":\"Get the company details by ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/company/{company_id}\",\"path_params\":{\"company_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads details"
+  },
+  {
+   "key": "GET /3/company/{company_id}/alternative_names",
+   "searchable": "GET /3/company/{company_id}/alternative_names Alternative Names Get the company details by ID. company_id",
+   "content": "{\"summary\":\"Alternative Names\",\"description\":\"Get the company details by ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/company/{company_id}/alternative_names\",\"path_params\":{\"company_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads alternative Names"
+  },
+  {
+   "key": "GET /3/company/{company_id}/images",
+   "searchable": "GET /3/company/{company_id}/images Images Get the company logos by id. company_id",
+   "content": "{\"summary\":\"Images\",\"description\":\"Get the company logos by id.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/company/{company_id}/images\",\"path_params\":{\"company_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads images"
+  },
+  {
+   "key": "GET /3/configuration",
+   "searchable": "GET /3/configuration Details Query the API configuration details.",
+   "content": "{\"summary\":\"Details\",\"description\":\"Query the API configuration details.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/configuration\"}}",
+   "hitl": false,
+   "label": "reads details"
+  },
+  {
+   "key": "GET /3/configuration/countries",
+   "searchable": "GET /3/configuration/countries Countries Get the list of countries (ISO 3166-1 tags) used throughout TMDB. language",
+   "content": "{\"summary\":\"Countries\",\"description\":\"Get the list of countries (ISO 3166-1 tags) used throughout TMDB.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/configuration/countries\",\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads countries"
+  },
+  {
+   "key": "GET /3/configuration/jobs",
+   "searchable": "GET /3/configuration/jobs Jobs Get the list of the jobs and departments we use on TMDB.",
+   "content": "{\"summary\":\"Jobs\",\"description\":\"Get the list of the jobs and departments we use on TMDB.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/configuration/jobs\"}}",
+   "hitl": false,
+   "label": "reads jobs"
+  },
+  {
+   "key": "GET /3/configuration/languages",
+   "searchable": "GET /3/configuration/languages Languages Get the list of languages (ISO 639-1 tags) used throughout TMDB.",
+   "content": "{\"summary\":\"Languages\",\"description\":\"Get the list of languages (ISO 639-1 tags) used throughout TMDB.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/configuration/languages\"}}",
+   "hitl": false,
+   "label": "reads languages"
+  },
+  {
+   "key": "GET /3/configuration/primary_translations",
+   "searchable": "GET /3/configuration/primary_translations Primary Translations Get a list of the officially supported translations on TMDB.",
+   "content": "{\"summary\":\"Primary Translations\",\"description\":\"Get a list of the officially supported translations on TMDB.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/configuration/primary_translations\"}}",
+   "hitl": false,
+   "label": "reads primary Translations"
+  },
+  {
+   "key": "GET /3/configuration/timezones",
+   "searchable": "GET /3/configuration/timezones Timezones Get the list of timezones used throughout TMDB.",
+   "content": "{\"summary\":\"Timezones\",\"description\":\"Get the list of timezones used throughout TMDB.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/configuration/timezones\"}}",
+   "hitl": false,
+   "label": "reads timezones"
+  },
+  {
+   "key": "GET /3/credit/{credit_id}",
+   "searchable": "GET /3/credit/{credit_id} Details Get a movie or TV credit details by ID. credit_id language",
+   "content": "{\"summary\":\"Details\",\"description\":\"Get a movie or TV credit details by ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/credit/{credit_id}\",\"path_params\":{\"credit_id\":\"string\"},\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads details"
+  },
+  {
+   "key": "GET /3/discover/movie",
+   "searchable": "GET /3/discover/movie Movie Find movies using over 30 filters and sort options. certification certification.gte certification.lte certification_country include_adult include_video language page primary_release_year primary_release_date.gte primary_release_date.lte region release_date.gte release_date.lte sort_by vote_average.gte vote_average.lte vote_count.gte vote_count.lte watch_region with_cast with_companies with_crew with_genres with_keywords with_origin_country with_original_language with_people with_release_type with_runtime.gte with_runtime.lte with_watch_monetization_types with_watch_providers without_companies without_genres without_keywords without_watch_providers year",
+   "content": "{\"summary\":\"Movie\",\"description\":\"Find movies using over 30 filters and sort options.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/discover/movie\",\"query\":{\"certification?\":\"string\",\"certification.gte?\":\"string\",\"certification.lte?\":\"string\",\"certification_country?\":\"string\",\"include_adult?\":\"boolean\",\"include_video?\":\"boolean\",\"language?\":\"string\",\"page?\":\"integer\",\"primary_release_year?\":\"integer\",\"primary_release_date.gte?\":\"string\",\"primary_release_date.lte?\":\"string\",\"region?\":\"string\",\"release_date.gte?\":\"string\",\"release_date.lte?\":\"string\",\"sort_by?\":[\"original_title.asc\",\"original_title.desc\",\"popularity.asc\",\"popularity.desc\",\"revenue.asc\",\"revenue.desc\",\"primary_release_date.asc\",\"title.asc\",\"title.desc\",\"primary_release_date.desc\",\"vote_average.asc\",\"vote_average.desc\",\"vote_count.asc\",\"vote_count.desc\"],\"vote_average.gte?\":\"number\",\"vote_average.lte?\":\"number\",\"vote_count.gte?\":\"number\",\"vote_count.lte?\":\"number\",\"watch_region?\":\"string\",\"with_cast?\":\"string\",\"with_companies?\":\"string\",\"with_crew?\":\"string\",\"with_genres?\":\"string\",\"with_keywords?\":\"string\",\"with_origin_country?\":\"string\",\"with_original_language?\":\"string\",\"with_people?\":\"string\",\"with_release_type?\":\"integer\",\"with_runtime.gte?\":\"integer\",\"with_runtime.lte?\":\"integer\",\"with_watch_monetization_types?\":\"string\",\"with_watch_providers?\":\"string\",\"without_companies?\":\"string\",\"without_genres?\":\"string\",\"without_keywords?\":\"string\",\"without_watch_providers?\":\"string\",\"year?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads movie"
+  },
+  {
+   "key": "GET /3/discover/tv",
+   "searchable": "GET /3/discover/tv TV Find TV shows using over 30 filters and sort options. air_date.gte air_date.lte first_air_date_year first_air_date.gte first_air_date.lte include_adult include_null_first_air_dates language page screened_theatrically sort_by timezone vote_average.gte vote_average.lte vote_count.gte vote_count.lte watch_region with_companies with_genres with_keywords with_networks with_origin_country with_original_language with_runtime.gte with_runtime.lte with_status with_watch_monetization_types with_watch_providers without_companies without_genres without_keywords without_watch_providers with_type",
+   "content": "{\"summary\":\"TV\",\"description\":\"Find TV shows using over 30 filters and sort options.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/discover/tv\",\"query\":{\"air_date.gte?\":\"string\",\"air_date.lte?\":\"string\",\"first_air_date_year?\":\"integer\",\"first_air_date.gte?\":\"string\",\"first_air_date.lte?\":\"string\",\"include_adult?\":\"boolean\",\"include_null_first_air_dates?\":\"boolean\",\"language?\":\"string\",\"page?\":\"integer\",\"screened_theatrically?\":\"boolean\",\"sort_by?\":[\"first_air_date.asc\",\"first_air_date.desc\",\"name.asc\",\"name.desc\",\"original_name.asc\",\"original_name.desc\",\"popularity.asc\",\"popularity.desc\",\"vote_average.asc\",\"vote_average.desc\",\"vote_count.asc\",\"vote_count.desc\"],\"timezone?\":\"string\",\"vote_average.gte?\":\"number\",\"vote_average.lte?\":\"number\",\"vote_count.gte?\":\"number\",\"vote_count.lte?\":\"number\",\"watch_region?\":\"string\",\"with_companies?\":\"string\",\"with_genres?\":\"string\",\"with_keywords?\":\"string\",\"with_networks?\":\"integer\",\"with_origin_country?\":\"string\",\"with_original_language?\":\"string\",\"with_runtime.gte?\":\"integer\",\"with_runtime.lte?\":\"integer\",\"with_status?\":\"string\",\"with_watch_monetization_types?\":\"string\",\"with_watch_providers?\":\"string\",\"without_companies?\":\"string\",\"without_genres?\":\"string\",\"without_keywords?\":\"string\",\"without_watch_providers?\":\"string\",\"with_type?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads TV"
+  },
+  {
+   "key": "GET /3/find/{external_id}",
+   "searchable": "GET /3/find/{external_id} Find By ID Find data by external ID's. external_id external_source language",
+   "content": "{\"summary\":\"Find By ID\",\"description\":\"Find data by external ID's.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/find/{external_id}\",\"path_params\":{\"external_id\":\"string\"},\"query\":{\"external_source\":[\"imdb_id\",\"facebook_id\",\"instagram_id\",\"tvdb_id\",\"tiktok_id\",\"twitter_id\",\"wikidata_id\",\"youtube_id\"],\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "finds by ID"
+  },
+  {
+   "key": "GET /3/genre/movie/list",
+   "searchable": "GET /3/genre/movie/list Movie List Get the list of official genres for movies. language",
+   "content": "{\"summary\":\"Movie List\",\"description\":\"Get the list of official genres for movies.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/genre/movie/list\",\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads movie List"
+  },
+  {
+   "key": "GET /3/genre/tv/list",
+   "searchable": "GET /3/genre/tv/list TV List Get the list of official genres for TV shows. language",
+   "content": "{\"summary\":\"TV List\",\"description\":\"Get the list of official genres for TV shows.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/genre/tv/list\",\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads TV List"
+  },
+  {
+   "key": "GET /3/guest_session/{guest_session_id}/rated/movies",
+   "searchable": "GET /3/guest_session/{guest_session_id}/rated/movies Rated Movies Get the rated movies for a guest session. guest_session_id language page sort_by",
+   "content": "{\"summary\":\"Rated Movies\",\"description\":\"Get the rated movies for a guest session.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/guest_session/{guest_session_id}/rated/movies\",\"path_params\":{\"guest_session_id\":\"string\"},\"query\":{\"language?\":\"string\",\"page?\":\"integer\",\"sort_by?\":[\"created_at.asc\",\"created_at.desc\"]}}}",
+   "hitl": false,
+   "label": "reads rated Movies"
+  },
+  {
+   "key": "GET /3/guest_session/{guest_session_id}/rated/tv",
+   "searchable": "GET /3/guest_session/{guest_session_id}/rated/tv Rated TV Get the rated TV shows for a guest session. guest_session_id language page sort_by",
+   "content": "{\"summary\":\"Rated TV\",\"description\":\"Get the rated TV shows for a guest session.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/guest_session/{guest_session_id}/rated/tv\",\"path_params\":{\"guest_session_id\":\"string\"},\"query\":{\"language?\":\"string\",\"page?\":\"integer\",\"sort_by?\":[\"created_at.asc\",\"created_at.desc\"]}}}",
+   "hitl": false,
+   "label": "reads rated TV"
+  },
+  {
+   "key": "GET /3/guest_session/{guest_session_id}/rated/tv/episodes",
+   "searchable": "GET /3/guest_session/{guest_session_id}/rated/tv/episodes Rated TV Episodes Get the rated TV episodes for a guest session. guest_session_id language page sort_by",
+   "content": "{\"summary\":\"Rated TV Episodes\",\"description\":\"Get the rated TV episodes for a guest session.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/guest_session/{guest_session_id}/rated/tv/episodes\",\"path_params\":{\"guest_session_id\":\"string\"},\"query\":{\"language?\":\"string\",\"page?\":\"integer\",\"sort_by?\":[\"created_at.asc\",\"created_at.desc\"]}}}",
+   "hitl": false,
+   "label": "reads rated TV Episodes"
+  },
+  {
+   "key": "GET /3/keyword/{keyword_id}",
+   "searchable": "GET /3/keyword/{keyword_id} Details keyword_id",
+   "content": "{\"summary\":\"Details\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/3/keyword/{keyword_id}\",\"path_params\":{\"keyword_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads details"
+  },
+  {
+   "key": "GET /3/keyword/{keyword_id}/movies",
+   "searchable": "GET /3/keyword/{keyword_id}/movies Movies keyword_id include_adult language page",
+   "content": "{\"summary\":\"Movies\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/3/keyword/{keyword_id}/movies\",\"path_params\":{\"keyword_id\":\"string\"},\"query\":{\"include_adult?\":\"boolean\",\"language?\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads movies"
+  },
+  {
+   "key": "POST /3/list/{list_id}/add_item",
+   "searchable": "POST /3/list/{list_id}/add_item Add Movie Add a movie to a list. list_id session_id RAW_BODY",
+   "content": "{\"summary\":\"Add Movie\",\"description\":\"Add a movie to a list.\",\"api\":{\"method\":\"POST\",\"path\":\"/3/list/{list_id}/add_item\",\"path_params\":{\"list_id\":\"integer\"},\"query\":{\"session_id\":\"string\"},\"body\":{\"RAW_BODY?\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds movie"
+  },
+  {
+   "key": "GET /3/list/{list_id}/item_status",
+   "searchable": "GET /3/list/{list_id}/item_status Check Item Status Use this method to check if an item has already been added to the list. list_id language movie_id",
+   "content": "{\"summary\":\"Check Item Status\",\"description\":\"Use this method to check if an item has already been added to the list.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/list/{list_id}/item_status\",\"path_params\":{\"list_id\":\"integer\"},\"query\":{\"language?\":\"string\",\"movie_id?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "checks item status"
+  },
+  {
+   "key": "POST /3/list/{list_id}/clear",
+   "searchable": "POST /3/list/{list_id}/clear Clear Clear all items from a list. list_id session_id confirm",
+   "content": "{\"summary\":\"Clear\",\"description\":\"Clear all items from a list.\",\"api\":{\"method\":\"POST\",\"path\":\"/3/list/{list_id}/clear\",\"path_params\":{\"list_id\":\"integer\"},\"query\":{\"session_id\":\"string\",\"confirm\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "clears"
+  },
+  {
+   "key": "POST /3/list",
+   "searchable": "POST /3/list Create session_id RAW_BODY",
+   "content": "{\"summary\":\"Create\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/3/list\",\"query\":{\"session_id\":\"string\"},\"body\":{\"RAW_BODY\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates"
+  },
+  {
+   "key": "GET /3/list/{list_id}",
+   "searchable": "GET /3/list/{list_id} Details list_id language page",
+   "content": "{\"summary\":\"Details\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/3/list/{list_id}\",\"path_params\":{\"list_id\":\"integer\"},\"query\":{\"language?\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads details"
+  },
+  {
+   "key": "DELETE /3/list/{list_id}",
+   "searchable": "DELETE /3/list/{list_id} Delete Delete a list. list_id session_id",
+   "content": "{\"summary\":\"Delete\",\"description\":\"Delete a list.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/3/list/{list_id}\",\"path_params\":{\"list_id\":\"integer\"},\"query\":{\"session_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes"
+  },
+  {
+   "key": "POST /3/list/{list_id}/remove_item",
+   "searchable": "POST /3/list/{list_id}/remove_item Remove Movie Remove a movie from a list. list_id session_id RAW_BODY",
+   "content": "{\"summary\":\"Remove Movie\",\"description\":\"Remove a movie from a list.\",\"api\":{\"method\":\"POST\",\"path\":\"/3/list/{list_id}/remove_item\",\"path_params\":{\"list_id\":\"integer\"},\"query\":{\"session_id\":\"string\"},\"body\":{\"RAW_BODY\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes movie"
+  },
+  {
+   "key": "GET /3/movie/now_playing",
+   "searchable": "GET /3/movie/now_playing Now Playing Get a list of movies that are currently in theatres. language page region",
+   "content": "{\"summary\":\"Now Playing\",\"description\":\"Get a list of movies that are currently in theatres.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/now_playing\",\"query\":{\"language?\":\"string\",\"page?\":\"integer\",\"region?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads now Playing"
+  },
+  {
+   "key": "GET /3/movie/popular",
+   "searchable": "GET /3/movie/popular Popular Get a list of movies ordered by popularity. language page region",
+   "content": "{\"summary\":\"Popular\",\"description\":\"Get a list of movies ordered by popularity.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/popular\",\"query\":{\"language?\":\"string\",\"page?\":\"integer\",\"region?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads popular"
+  },
+  {
+   "key": "GET /3/movie/top_rated",
+   "searchable": "GET /3/movie/top_rated Top Rated Get a list of movies ordered by rating. language page region",
+   "content": "{\"summary\":\"Top Rated\",\"description\":\"Get a list of movies ordered by rating.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/top_rated\",\"query\":{\"language?\":\"string\",\"page?\":\"integer\",\"region?\":\"string\"}}}",
+   "hitl": false,
+   "label": "tops rated"
+  },
+  {
+   "key": "GET /3/movie/upcoming",
+   "searchable": "GET /3/movie/upcoming Upcoming Get a list of movies that are being released soon. language page region",
+   "content": "{\"summary\":\"Upcoming\",\"description\":\"Get a list of movies that are being released soon.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/upcoming\",\"query\":{\"language?\":\"string\",\"page?\":\"integer\",\"region?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads upcoming"
+  },
+  {
+   "key": "GET /3/movie/{movie_id}",
+   "searchable": "GET /3/movie/{movie_id} Details Get the top level details of a movie by ID. movie_id append_to_response language",
+   "content": "{\"summary\":\"Details\",\"description\":\"Get the top level details of a movie by ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/{movie_id}\",\"path_params\":{\"movie_id\":\"integer\"},\"query\":{\"append_to_response?\":\"string\",\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads details"
+  },
+  {
+   "key": "GET /3/movie/{movie_id}/account_states",
+   "searchable": "GET /3/movie/{movie_id}/account_states Account States Get the rating, watchlist and favourite status of an account. movie_id session_id guest_session_id",
+   "content": "{\"summary\":\"Account States\",\"description\":\"Get the rating, watchlist and favourite status of an account.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/{movie_id}/account_states\",\"path_params\":{\"movie_id\":\"integer\"},\"query\":{\"session_id?\":\"string\",\"guest_session_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads account States"
+  },
+  {
+   "key": "GET /3/movie/{movie_id}/alternative_titles",
+   "searchable": "GET /3/movie/{movie_id}/alternative_titles Alternative Titles Get the alternative titles for a movie. movie_id country",
+   "content": "{\"summary\":\"Alternative Titles\",\"description\":\"Get the alternative titles for a movie.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/{movie_id}/alternative_titles\",\"path_params\":{\"movie_id\":\"integer\"},\"query\":{\"country?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads alternative Titles"
+  },
+  {
+   "key": "GET /3/movie/{movie_id}/changes",
+   "searchable": "GET /3/movie/{movie_id}/changes Changes Get the recent changes for a movie. movie_id end_date page start_date",
+   "content": "{\"summary\":\"Changes\",\"description\":\"Get the recent changes for a movie.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/{movie_id}/changes\",\"path_params\":{\"movie_id\":\"integer\"},\"query\":{\"end_date?\":\"string\",\"page?\":\"integer\",\"start_date?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads changes"
+  },
+  {
+   "key": "GET /3/movie/{movie_id}/credits",
+   "searchable": "GET /3/movie/{movie_id}/credits Credits movie_id language",
+   "content": "{\"summary\":\"Credits\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/{movie_id}/credits\",\"path_params\":{\"movie_id\":\"integer\"},\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads credits"
+  },
+  {
+   "key": "GET /3/movie/{movie_id}/external_ids",
+   "searchable": "GET /3/movie/{movie_id}/external_ids External IDs movie_id",
+   "content": "{\"summary\":\"External IDs\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/{movie_id}/external_ids\",\"path_params\":{\"movie_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads external IDs"
+  },
+  {
+   "key": "GET /3/movie/{movie_id}/images",
+   "searchable": "GET /3/movie/{movie_id}/images Images Get the images that belong to a movie. movie_id include_image_language language",
+   "content": "{\"summary\":\"Images\",\"description\":\"Get the images that belong to a movie.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/{movie_id}/images\",\"path_params\":{\"movie_id\":\"integer\"},\"query\":{\"include_image_language?\":\"string\",\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads images"
+  },
+  {
+   "key": "GET /3/movie/{movie_id}/keywords",
+   "searchable": "GET /3/movie/{movie_id}/keywords Keywords movie_id",
+   "content": "{\"summary\":\"Keywords\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/{movie_id}/keywords\",\"path_params\":{\"movie_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads keywords"
+  },
+  {
+   "key": "GET /3/movie/latest",
+   "searchable": "GET /3/movie/latest Latest Get the newest movie ID.",
+   "content": "{\"summary\":\"Latest\",\"description\":\"Get the newest movie ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/latest\"}}",
+   "hitl": false,
+   "label": "reads latest"
+  },
+  {
+   "key": "GET /3/movie/{movie_id}/lists",
+   "searchable": "GET /3/movie/{movie_id}/lists Lists Get the lists that a movie has been added to. movie_id language page",
+   "content": "{\"summary\":\"Lists\",\"description\":\"Get the lists that a movie has been added to.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/{movie_id}/lists\",\"path_params\":{\"movie_id\":\"integer\"},\"query\":{\"language?\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists"
+  },
+  {
+   "key": "GET /3/movie/{movie_id}/recommendations",
+   "searchable": "GET /3/movie/{movie_id}/recommendations Recommendations movie_id language page",
+   "content": "{\"summary\":\"Recommendations\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/{movie_id}/recommendations\",\"path_params\":{\"movie_id\":\"integer\"},\"query\":{\"language?\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads recommendations"
+  },
+  {
+   "key": "GET /3/movie/{movie_id}/release_dates",
+   "searchable": "GET /3/movie/{movie_id}/release_dates Release Dates Get the release dates and certifications for a movie. movie_id",
+   "content": "{\"summary\":\"Release Dates\",\"description\":\"Get the release dates and certifications for a movie.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/{movie_id}/release_dates\",\"path_params\":{\"movie_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "releases dates"
+  },
+  {
+   "key": "GET /3/movie/{movie_id}/reviews",
+   "searchable": "GET /3/movie/{movie_id}/reviews Reviews Get the user reviews for a movie. movie_id language page",
+   "content": "{\"summary\":\"Reviews\",\"description\":\"Get the user reviews for a movie.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/{movie_id}/reviews\",\"path_params\":{\"movie_id\":\"integer\"},\"query\":{\"language?\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads reviews"
+  },
+  {
+   "key": "GET /3/movie/{movie_id}/similar",
+   "searchable": "GET /3/movie/{movie_id}/similar Similar Get the similar movies based on genres and keywords. movie_id language page",
+   "content": "{\"summary\":\"Similar\",\"description\":\"Get the similar movies based on genres and keywords.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/{movie_id}/similar\",\"path_params\":{\"movie_id\":\"integer\"},\"query\":{\"language?\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads similar"
+  },
+  {
+   "key": "GET /3/movie/{movie_id}/translations",
+   "searchable": "GET /3/movie/{movie_id}/translations Translations Get the translations for a movie. movie_id",
+   "content": "{\"summary\":\"Translations\",\"description\":\"Get the translations for a movie.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/{movie_id}/translations\",\"path_params\":{\"movie_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads translations"
+  },
+  {
+   "key": "GET /3/movie/{movie_id}/videos",
+   "searchable": "GET /3/movie/{movie_id}/videos Videos movie_id language",
+   "content": "{\"summary\":\"Videos\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/{movie_id}/videos\",\"path_params\":{\"movie_id\":\"integer\"},\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads videos"
+  },
+  {
+   "key": "GET /3/movie/{movie_id}/watch/providers",
+   "searchable": "GET /3/movie/{movie_id}/watch/providers Watch Providers Get the list of streaming providers we have for a movie. movie_id",
+   "content": "{\"summary\":\"Watch Providers\",\"description\":\"Get the list of streaming providers we have for a movie.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/movie/{movie_id}/watch/providers\",\"path_params\":{\"movie_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "watches providers"
+  },
+  {
+   "key": "POST /3/movie/{movie_id}/rating",
+   "searchable": "POST /3/movie/{movie_id}/rating Add Rating Rate a movie and save it to your rated list. movie_id guest_session_id session_id Content-Type RAW_BODY",
+   "content": "{\"summary\":\"Add Rating\",\"description\":\"Rate a movie and save it to your rated list.\",\"api\":{\"method\":\"POST\",\"path\":\"/3/movie/{movie_id}/rating\",\"path_params\":{\"movie_id\":\"integer\"},\"query\":{\"guest_session_id?\":\"string\",\"session_id?\":\"string\"},\"body\":{\"RAW_BODY\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds rating"
+  },
+  {
+   "key": "DELETE /3/movie/{movie_id}/rating",
+   "searchable": "DELETE /3/movie/{movie_id}/rating Delete Rating Delete a user rating. movie_id Content-Type guest_session_id session_id",
+   "content": "{\"summary\":\"Delete Rating\",\"description\":\"Delete a user rating.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/3/movie/{movie_id}/rating\",\"path_params\":{\"movie_id\":\"integer\"},\"query\":{\"guest_session_id?\":\"string\",\"session_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes rating"
+  },
+  {
+   "key": "GET /3/network/{network_id}",
+   "searchable": "GET /3/network/{network_id} Details network_id",
+   "content": "{\"summary\":\"Details\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/3/network/{network_id}\",\"path_params\":{\"network_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads details"
+  },
+  {
+   "key": "GET /3/network/{network_id}/alternative_names",
+   "searchable": "GET /3/network/{network_id}/alternative_names Alternative Names Get the alternative names of a network. network_id",
+   "content": "{\"summary\":\"Alternative Names\",\"description\":\"Get the alternative names of a network.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/network/{network_id}/alternative_names\",\"path_params\":{\"network_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads alternative Names"
+  },
+  {
+   "key": "GET /3/network/{network_id}/images",
+   "searchable": "GET /3/network/{network_id}/images Images Get the TV network logos by id. network_id",
+   "content": "{\"summary\":\"Images\",\"description\":\"Get the TV network logos by id.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/network/{network_id}/images\",\"path_params\":{\"network_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads images"
+  },
+  {
+   "key": "GET /3/person/popular",
+   "searchable": "GET /3/person/popular Popular Get a list of people ordered by popularity. language page",
+   "content": "{\"summary\":\"Popular\",\"description\":\"Get a list of people ordered by popularity.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/person/popular\",\"query\":{\"language?\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads popular"
+  },
+  {
+   "key": "GET /3/person/{person_id}",
+   "searchable": "GET /3/person/{person_id} Details Query the top level details of a person. person_id append_to_response language",
+   "content": "{\"summary\":\"Details\",\"description\":\"Query the top level details of a person.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/person/{person_id}\",\"path_params\":{\"person_id\":\"integer\"},\"query\":{\"append_to_response?\":\"string\",\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads details"
+  },
+  {
+   "key": "GET /3/person/{person_id}/changes",
+   "searchable": "GET /3/person/{person_id}/changes Changes Get the recent changes for a person. person_id end_date page start_date",
+   "content": "{\"summary\":\"Changes\",\"description\":\"Get the recent changes for a person.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/person/{person_id}/changes\",\"path_params\":{\"person_id\":\"integer\"},\"query\":{\"end_date?\":\"string\",\"page?\":\"integer\",\"start_date?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads changes"
+  },
+  {
+   "key": "GET /3/person/{person_id}/combined_credits",
+   "searchable": "GET /3/person/{person_id}/combined_credits Combined Credits Get the combined movie and TV credits that belong to a person. person_id language",
+   "content": "{\"summary\":\"Combined Credits\",\"description\":\"Get the combined movie and TV credits that belong to a person.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/person/{person_id}/combined_credits\",\"path_params\":{\"person_id\":\"string\"},\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads combined Credits"
+  },
+  {
+   "key": "GET /3/person/{person_id}/external_ids",
+   "searchable": "GET /3/person/{person_id}/external_ids External IDs Get the external ID's that belong to a person. person_id",
+   "content": "{\"summary\":\"External IDs\",\"description\":\"Get the external ID's that belong to a person.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/person/{person_id}/external_ids\",\"path_params\":{\"person_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads external IDs"
+  },
+  {
+   "key": "GET /3/person/{person_id}/images",
+   "searchable": "GET /3/person/{person_id}/images Images Get the profile images that belong to a person. person_id",
+   "content": "{\"summary\":\"Images\",\"description\":\"Get the profile images that belong to a person.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/person/{person_id}/images\",\"path_params\":{\"person_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads images"
+  },
+  {
+   "key": "GET /3/person/latest",
+   "searchable": "GET /3/person/latest Latest Get the newest created person. This is a live response and will continuously change.",
+   "content": "{\"summary\":\"Latest\",\"description\":\"Get the newest created person. This is a live response and will continuously change.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/person/latest\"}}",
+   "hitl": false,
+   "label": "reads latest"
+  },
+  {
+   "key": "GET /3/person/{person_id}/movie_credits",
+   "searchable": "GET /3/person/{person_id}/movie_credits Movie Credits Get the movie credits for a person. person_id language",
+   "content": "{\"summary\":\"Movie Credits\",\"description\":\"Get the movie credits for a person.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/person/{person_id}/movie_credits\",\"path_params\":{\"person_id\":\"integer\"},\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads movie Credits"
+  },
+  {
+   "key": "GET /3/person/{person_id}/tv_credits",
+   "searchable": "GET /3/person/{person_id}/tv_credits TV Credits Get the TV credits that belong to a person. person_id language",
+   "content": "{\"summary\":\"TV Credits\",\"description\":\"Get the TV credits that belong to a person.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/person/{person_id}/tv_credits\",\"path_params\":{\"person_id\":\"integer\"},\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads TV Credits"
+  },
+  {
+   "key": "GET /3/person/{person_id}/tagged_images",
+   "searchable": "GET /3/person/{person_id}/tagged_images Tagged Images Get the tagged images for a person. person_id page",
+   "content": "{\"summary\":\"Tagged Images\",\"description\":\"Get the tagged images for a person.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/person/{person_id}/tagged_images\",\"path_params\":{\"person_id\":\"integer\"},\"query\":{\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads tagged Images"
+  },
+  {
+   "key": "GET /3/person/{person_id}/translations",
+   "searchable": "GET /3/person/{person_id}/translations Translations Get the translations that belong to a person. person_id",
+   "content": "{\"summary\":\"Translations\",\"description\":\"Get the translations that belong to a person.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/person/{person_id}/translations\",\"path_params\":{\"person_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads translations"
+  },
+  {
+   "key": "GET /3/review/{review_id}",
+   "searchable": "GET /3/review/{review_id} Details Retrieve the details of a movie or TV show review. review_id",
+   "content": "{\"summary\":\"Details\",\"description\":\"Retrieve the details of a movie or TV show review.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/review/{review_id}\",\"path_params\":{\"review_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads details"
+  },
+  {
+   "key": "GET /3/search/collection",
+   "searchable": "GET /3/search/collection Collection Search for collections by their original, translated and alternative names. query include_adult language page region",
+   "content": "{\"summary\":\"Collection\",\"description\":\"Search for collections by their original, translated and alternative names.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/search/collection\",\"query\":{\"query\":\"string\",\"include_adult?\":\"boolean\",\"language?\":\"string\",\"page?\":\"integer\",\"region?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads collection"
+  },
+  {
+   "key": "GET /3/search/company",
+   "searchable": "GET /3/search/company Company Search for companies by their original and alternative names. query page",
+   "content": "{\"summary\":\"Company\",\"description\":\"Search for companies by their original and alternative names.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/search/company\",\"query\":{\"query\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads company"
+  },
+  {
+   "key": "GET /3/search/keyword",
+   "searchable": "GET /3/search/keyword Keyword Search for keywords by their name. query page",
+   "content": "{\"summary\":\"Keyword\",\"description\":\"Search for keywords by their name.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/search/keyword\",\"query\":{\"query\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads keyword"
+  },
+  {
+   "key": "GET /3/search/movie",
+   "searchable": "GET /3/search/movie Movie Search for movies by their original, translated and alternative titles. query include_adult language primary_release_year page region year",
+   "content": "{\"summary\":\"Movie\",\"description\":\"Search for movies by their original, translated and alternative titles.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/search/movie\",\"query\":{\"query\":\"string\",\"include_adult?\":\"boolean\",\"language?\":\"string\",\"primary_release_year?\":\"string\",\"page?\":\"integer\",\"region?\":\"string\",\"year?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads movie"
+  },
+  {
+   "key": "GET /3/search/multi",
+   "searchable": "GET /3/search/multi Multi Use multi search when you want to search for movies, TV shows and people in a single request. query include_adult language page",
+   "content": "{\"summary\":\"Multi\",\"description\":\"Use multi search when you want to search for movies, TV shows and people in a single request.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/search/multi\",\"query\":{\"query\":\"string\",\"include_adult?\":\"boolean\",\"language?\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads multi"
+  },
+  {
+   "key": "GET /3/search/person",
+   "searchable": "GET /3/search/person Person Search for people by their name and also known as names. query include_adult language page",
+   "content": "{\"summary\":\"Person\",\"description\":\"Search for people by their name and also known as names.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/search/person\",\"query\":{\"query\":\"string\",\"include_adult?\":\"boolean\",\"language?\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads person"
+  },
+  {
+   "key": "GET /3/search/tv",
+   "searchable": "GET /3/search/tv TV Search for TV shows by their original, translated and also known as names. query first_air_date_year include_adult language page year",
+   "content": "{\"summary\":\"TV\",\"description\":\"Search for TV shows by their original, translated and also known as names.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/search/tv\",\"query\":{\"query\":\"string\",\"first_air_date_year?\":\"integer\",\"include_adult?\":\"boolean\",\"language?\":\"string\",\"page?\":\"integer\",\"year?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads TV"
+  },
+  {
+   "key": "GET /3/trending/all/{time_window}",
+   "searchable": "GET /3/trending/all/{time_window} All Get the trending movies, TV shows and people. time_window language",
+   "content": "{\"summary\":\"All\",\"description\":\"Get the trending movies, TV shows and people.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/trending/all/{time_window}\",\"path_params\":{\"time_window\":[\"day\",\"week\"]},\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads all"
+  },
+  {
+   "key": "GET /3/trending/movie/{time_window}",
+   "searchable": "GET /3/trending/movie/{time_window} Movies Get the trending movies on TMDB. time_window language",
+   "content": "{\"summary\":\"Movies\",\"description\":\"Get the trending movies on TMDB.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/trending/movie/{time_window}\",\"path_params\":{\"time_window\":[\"day\",\"week\"]},\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads movies"
+  },
+  {
+   "key": "GET /3/trending/person/{time_window}",
+   "searchable": "GET /3/trending/person/{time_window} People Get the trending people on TMDB. time_window language",
+   "content": "{\"summary\":\"People\",\"description\":\"Get the trending people on TMDB.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/trending/person/{time_window}\",\"path_params\":{\"time_window\":[\"day\",\"week\"]},\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads people"
+  },
+  {
+   "key": "GET /3/trending/tv/{time_window}",
+   "searchable": "GET /3/trending/tv/{time_window} TV Get the trending TV shows on TMDB. time_window language",
+   "content": "{\"summary\":\"TV\",\"description\":\"Get the trending TV shows on TMDB.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/trending/tv/{time_window}\",\"path_params\":{\"time_window\":[\"day\",\"week\"]},\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads TV"
+  },
+  {
+   "key": "GET /3/tv/airing_today",
+   "searchable": "GET /3/tv/airing_today Airing Today Get a list of TV shows airing today. language page timezone",
+   "content": "{\"summary\":\"Airing Today\",\"description\":\"Get a list of TV shows airing today.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/airing_today\",\"query\":{\"language?\":\"string\",\"page?\":\"integer\",\"timezone?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads airing Today"
+  },
+  {
+   "key": "GET /3/tv/on_the_air",
+   "searchable": "GET /3/tv/on_the_air On The Air Get a list of TV shows that air in the next 7 days. language page timezone",
+   "content": "{\"summary\":\"On The Air\",\"description\":\"Get a list of TV shows that air in the next 7 days.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/on_the_air\",\"query\":{\"language?\":\"string\",\"page?\":\"integer\",\"timezone?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads on The Air"
+  },
+  {
+   "key": "GET /3/tv/popular",
+   "searchable": "GET /3/tv/popular Popular Get a list of TV shows ordered by popularity. language page",
+   "content": "{\"summary\":\"Popular\",\"description\":\"Get a list of TV shows ordered by popularity.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/popular\",\"query\":{\"language?\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads popular"
+  },
+  {
+   "key": "GET /3/tv/top_rated",
+   "searchable": "GET /3/tv/top_rated Top Rated Get a list of TV shows ordered by rating. language page",
+   "content": "{\"summary\":\"Top Rated\",\"description\":\"Get a list of TV shows ordered by rating.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/top_rated\",\"query\":{\"language?\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "tops rated"
+  },
+  {
+   "key": "GET /3/tv/{series_id}",
+   "searchable": "GET /3/tv/{series_id} Details Get the details of a TV show. series_id append_to_response language",
+   "content": "{\"summary\":\"Details\",\"description\":\"Get the details of a TV show.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}\",\"path_params\":{\"series_id\":\"integer\"},\"query\":{\"append_to_response?\":\"string\",\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads details"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/account_states",
+   "searchable": "GET /3/tv/{series_id}/account_states Account States Get the rating, watchlist and favourite status. series_id session_id guest_session_id",
+   "content": "{\"summary\":\"Account States\",\"description\":\"Get the rating, watchlist and favourite status.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/account_states\",\"path_params\":{\"series_id\":\"integer\"},\"query\":{\"session_id?\":\"string\",\"guest_session_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads account States"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/aggregate_credits",
+   "searchable": "GET /3/tv/{series_id}/aggregate_credits Aggregate Credits Get the aggregate credits (cast and crew) that have been added to a TV show. series_id language",
+   "content": "{\"summary\":\"Aggregate Credits\",\"description\":\"Get the aggregate credits (cast and crew) that have been added to a TV show.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/aggregate_credits\",\"path_params\":{\"series_id\":\"integer\"},\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "aggregates credits"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/alternative_titles",
+   "searchable": "GET /3/tv/{series_id}/alternative_titles Alternative Titles Get the alternative titles that have been added to a TV show. series_id",
+   "content": "{\"summary\":\"Alternative Titles\",\"description\":\"Get the alternative titles that have been added to a TV show.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/alternative_titles\",\"path_params\":{\"series_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads alternative Titles"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/changes",
+   "searchable": "GET /3/tv/{series_id}/changes Changes Get the recent changes for a TV show. series_id end_date page start_date",
+   "content": "{\"summary\":\"Changes\",\"description\":\"Get the recent changes for a TV show.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/changes\",\"path_params\":{\"series_id\":\"integer\"},\"query\":{\"end_date?\":\"string\",\"page?\":\"integer\",\"start_date?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads changes"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/content_ratings",
+   "searchable": "GET /3/tv/{series_id}/content_ratings Content Ratings Get the content ratings that have been added to a TV show. series_id",
+   "content": "{\"summary\":\"Content Ratings\",\"description\":\"Get the content ratings that have been added to a TV show.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/content_ratings\",\"path_params\":{\"series_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads content Ratings"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/credits",
+   "searchable": "GET /3/tv/{series_id}/credits Credits Get the latest season credits of a TV show. series_id language",
+   "content": "{\"summary\":\"Credits\",\"description\":\"Get the latest season credits of a TV show.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/credits\",\"path_params\":{\"series_id\":\"integer\"},\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads credits"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/episode_groups",
+   "searchable": "GET /3/tv/{series_id}/episode_groups Episode Groups Get the episode groups that have been added to a TV show. series_id",
+   "content": "{\"summary\":\"Episode Groups\",\"description\":\"Get the episode groups that have been added to a TV show.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/episode_groups\",\"path_params\":{\"series_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads episode Groups"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/external_ids",
+   "searchable": "GET /3/tv/{series_id}/external_ids External IDs Get a list of external IDs that have been added to a TV show. series_id",
+   "content": "{\"summary\":\"External IDs\",\"description\":\"Get a list of external IDs that have been added to a TV show.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/external_ids\",\"path_params\":{\"series_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads external IDs"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/images",
+   "searchable": "GET /3/tv/{series_id}/images Images Get the images that belong to a TV series. series_id include_image_language language",
+   "content": "{\"summary\":\"Images\",\"description\":\"Get the images that belong to a TV series.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/images\",\"path_params\":{\"series_id\":\"integer\"},\"query\":{\"include_image_language?\":\"string\",\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads images"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/keywords",
+   "searchable": "GET /3/tv/{series_id}/keywords Keywords Get a list of keywords that have been added to a TV show. series_id",
+   "content": "{\"summary\":\"Keywords\",\"description\":\"Get a list of keywords that have been added to a TV show.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/keywords\",\"path_params\":{\"series_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads keywords"
+  },
+  {
+   "key": "GET /3/tv/latest",
+   "searchable": "GET /3/tv/latest Latest Get the newest TV show ID.",
+   "content": "{\"summary\":\"Latest\",\"description\":\"Get the newest TV show ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/latest\"}}",
+   "hitl": false,
+   "label": "reads latest"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/lists",
+   "searchable": "GET /3/tv/{series_id}/lists Lists Get the lists that a TV series has been added to. series_id language page",
+   "content": "{\"summary\":\"Lists\",\"description\":\"Get the lists that a TV series has been added to.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/lists\",\"path_params\":{\"series_id\":\"integer\"},\"query\":{\"language?\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/recommendations",
+   "searchable": "GET /3/tv/{series_id}/recommendations Recommendations series_id language page",
+   "content": "{\"summary\":\"Recommendations\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/recommendations\",\"path_params\":{\"series_id\":\"integer\"},\"query\":{\"language?\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads recommendations"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/reviews",
+   "searchable": "GET /3/tv/{series_id}/reviews Reviews Get the reviews that have been added to a TV show. series_id language page",
+   "content": "{\"summary\":\"Reviews\",\"description\":\"Get the reviews that have been added to a TV show.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/reviews\",\"path_params\":{\"series_id\":\"integer\"},\"query\":{\"language?\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads reviews"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/screened_theatrically",
+   "searchable": "GET /3/tv/{series_id}/screened_theatrically Screened Theatrically Get the seasons and episodes that have screened theatrically. series_id",
+   "content": "{\"summary\":\"Screened Theatrically\",\"description\":\"Get the seasons and episodes that have screened theatrically.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/screened_theatrically\",\"path_params\":{\"series_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads screened Theatrically"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/similar",
+   "searchable": "GET /3/tv/{series_id}/similar Similar Get the similar TV shows. series_id language page",
+   "content": "{\"summary\":\"Similar\",\"description\":\"Get the similar TV shows.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/similar\",\"path_params\":{\"series_id\":\"string\"},\"query\":{\"language?\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads similar"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/translations",
+   "searchable": "GET /3/tv/{series_id}/translations Translations Get the translations that have been added to a TV show. series_id",
+   "content": "{\"summary\":\"Translations\",\"description\":\"Get the translations that have been added to a TV show.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/translations\",\"path_params\":{\"series_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads translations"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/videos",
+   "searchable": "GET /3/tv/{series_id}/videos Videos Get the videos that belong to a TV show. series_id include_video_language language",
+   "content": "{\"summary\":\"Videos\",\"description\":\"Get the videos that belong to a TV show.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/videos\",\"path_params\":{\"series_id\":\"integer\"},\"query\":{\"include_video_language?\":\"string\",\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads videos"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/watch/providers",
+   "searchable": "GET /3/tv/{series_id}/watch/providers Watch Providers Get the list of streaming providers we have for a TV show. series_id",
+   "content": "{\"summary\":\"Watch Providers\",\"description\":\"Get the list of streaming providers we have for a TV show.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/watch/providers\",\"path_params\":{\"series_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "watches providers"
+  },
+  {
+   "key": "POST /3/tv/{series_id}/rating",
+   "searchable": "POST /3/tv/{series_id}/rating Add Rating Rate a TV show and save it to your rated list. series_id guest_session_id session_id Content-Type RAW_BODY",
+   "content": "{\"summary\":\"Add Rating\",\"description\":\"Rate a TV show and save it to your rated list.\",\"api\":{\"method\":\"POST\",\"path\":\"/3/tv/{series_id}/rating\",\"path_params\":{\"series_id\":\"integer\"},\"query\":{\"guest_session_id?\":\"string\",\"session_id?\":\"string\"},\"body\":{\"RAW_BODY\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds rating"
+  },
+  {
+   "key": "DELETE /3/tv/{series_id}/rating",
+   "searchable": "DELETE /3/tv/{series_id}/rating Delete Rating series_id Content-Type guest_session_id session_id",
+   "content": "{\"summary\":\"Delete Rating\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/3/tv/{series_id}/rating\",\"path_params\":{\"series_id\":\"integer\"},\"query\":{\"guest_session_id?\":\"string\",\"session_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes rating"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/season/{season_number}",
+   "searchable": "GET /3/tv/{series_id}/season/{season_number} Details Query the details of a TV season. series_id season_number append_to_response language",
+   "content": "{\"summary\":\"Details\",\"description\":\"Query the details of a TV season.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/season/{season_number}\",\"path_params\":{\"series_id\":\"integer\",\"season_number\":\"integer\"},\"query\":{\"append_to_response?\":\"string\",\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads details"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/season/{season_number}/account_states",
+   "searchable": "GET /3/tv/{series_id}/season/{season_number}/account_states Account States Get the rating, watchlist and favourite status. series_id session_id guest_session_id season_number",
+   "content": "{\"summary\":\"Account States\",\"description\":\"Get the rating, watchlist and favourite status.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/season/{season_number}/account_states\",\"path_params\":{\"series_id\":\"integer\",\"season_number\":\"integer\"},\"query\":{\"session_id?\":\"string\",\"guest_session_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads account States"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/season/{season_number}/aggregate_credits",
+   "searchable": "GET /3/tv/{series_id}/season/{season_number}/aggregate_credits Aggregate Credits Get the aggregate credits (cast and crew) that have been added to a TV season. series_id language season_number",
+   "content": "{\"summary\":\"Aggregate Credits\",\"description\":\"Get the aggregate credits (cast and crew) that have been added to a TV season.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/season/{season_number}/aggregate_credits\",\"path_params\":{\"series_id\":\"integer\",\"season_number\":\"integer\"},\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "aggregates credits"
+  },
+  {
+   "key": "GET /3/tv/season/{season_id}/changes",
+   "searchable": "GET /3/tv/season/{season_id}/changes Changes Get the recent changes for a TV season. end_date page start_date season_id",
+   "content": "{\"summary\":\"Changes\",\"description\":\"Get the recent changes for a TV season.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/season/{season_id}/changes\",\"path_params\":{\"season_id\":\"integer\"},\"query\":{\"end_date?\":\"string\",\"page?\":\"integer\",\"start_date?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads changes"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/season/{season_number}/credits",
+   "searchable": "GET /3/tv/{series_id}/season/{season_number}/credits Credits series_id season_number language",
+   "content": "{\"summary\":\"Credits\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/season/{season_number}/credits\",\"path_params\":{\"series_id\":\"integer\",\"season_number\":\"integer\"},\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads credits"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/season/{season_number}/external_ids",
+   "searchable": "GET /3/tv/{series_id}/season/{season_number}/external_ids External IDs Get a list of external IDs that have been added to a TV season. series_id season_number",
+   "content": "{\"summary\":\"External IDs\",\"description\":\"Get a list of external IDs that have been added to a TV season.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/season/{season_number}/external_ids\",\"path_params\":{\"series_id\":\"integer\",\"season_number\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads external IDs"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/season/{season_number}/images",
+   "searchable": "GET /3/tv/{series_id}/season/{season_number}/images Images Get the images that belong to a TV season. series_id include_image_language language season_number",
+   "content": "{\"summary\":\"Images\",\"description\":\"Get the images that belong to a TV season.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/season/{season_number}/images\",\"path_params\":{\"series_id\":\"integer\",\"season_number\":\"integer\"},\"query\":{\"include_image_language?\":\"string\",\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads images"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/season/{season_number}/translations",
+   "searchable": "GET /3/tv/{series_id}/season/{season_number}/translations Translations Get the translations for a TV season. series_id season_number",
+   "content": "{\"summary\":\"Translations\",\"description\":\"Get the translations for a TV season.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/season/{season_number}/translations\",\"path_params\":{\"series_id\":\"integer\",\"season_number\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads translations"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/season/{season_number}/videos",
+   "searchable": "GET /3/tv/{series_id}/season/{season_number}/videos Videos Get the videos that belong to a TV season. series_id include_video_language language season_number",
+   "content": "{\"summary\":\"Videos\",\"description\":\"Get the videos that belong to a TV season.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/season/{season_number}/videos\",\"path_params\":{\"series_id\":\"integer\",\"season_number\":\"integer\"},\"query\":{\"include_video_language?\":\"string\",\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads videos"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/season/{season_number}/watch/providers",
+   "searchable": "GET /3/tv/{series_id}/season/{season_number}/watch/providers Watch Providers Get the list of streaming providers we have for a TV season. series_id language season_number",
+   "content": "{\"summary\":\"Watch Providers\",\"description\":\"Get the list of streaming providers we have for a TV season.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/season/{season_number}/watch/providers\",\"path_params\":{\"series_id\":\"integer\",\"season_number\":\"integer\"},\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "watches providers"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/season/{season_number}/episode/{episode_number}",
+   "searchable": "GET /3/tv/{series_id}/season/{season_number}/episode/{episode_number} Details Query the details of a TV episode. series_id season_number episode_number append_to_response language",
+   "content": "{\"summary\":\"Details\",\"description\":\"Query the details of a TV episode.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/season/{season_number}/episode/{episode_number}\",\"path_params\":{\"series_id\":\"integer\",\"season_number\":\"integer\",\"episode_number\":\"integer\"},\"query\":{\"append_to_response?\":\"string\",\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads details"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/season/{season_number}/episode/{episode_number}/account_states",
+   "searchable": "GET /3/tv/{series_id}/season/{season_number}/episode/{episode_number}/account_states Account States Get the rating, watchlist and favourite status. series_id session_id season_number episode_number guest_session_id",
+   "content": "{\"summary\":\"Account States\",\"description\":\"Get the rating, watchlist and favourite status.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/season/{season_number}/episode/{episode_number}/account_states\",\"path_params\":{\"series_id\":\"integer\",\"season_number\":\"integer\",\"episode_number\":\"integer\"},\"query\":{\"session_id?\":\"string\",\"guest_session_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads account States"
+  },
+  {
+   "key": "GET /3/tv/episode/{episode_id}/changes",
+   "searchable": "GET /3/tv/episode/{episode_id}/changes Changes Get the recent changes for a TV episode. episode_id",
+   "content": "{\"summary\":\"Changes\",\"description\":\"Get the recent changes for a TV episode.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/episode/{episode_id}/changes\",\"path_params\":{\"episode_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads changes"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/season/{season_number}/episode/{episode_number}/credits",
+   "searchable": "GET /3/tv/{series_id}/season/{season_number}/episode/{episode_number}/credits Credits series_id season_number language episode_number",
+   "content": "{\"summary\":\"Credits\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/season/{season_number}/episode/{episode_number}/credits\",\"path_params\":{\"series_id\":\"integer\",\"season_number\":\"integer\",\"episode_number\":\"integer\"},\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads credits"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/season/{season_number}/episode/{episode_number}/external_ids",
+   "searchable": "GET /3/tv/{series_id}/season/{season_number}/episode/{episode_number}/external_ids External IDs Get a list of external IDs that have been added to a TV episode. series_id season_number episode_number",
+   "content": "{\"summary\":\"External IDs\",\"description\":\"Get a list of external IDs that have been added to a TV episode.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/season/{season_number}/episode/{episode_number}/external_ids\",\"path_params\":{\"series_id\":\"integer\",\"season_number\":\"integer\",\"episode_number\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads external IDs"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/season/{season_number}/episode/{episode_number}/images",
+   "searchable": "GET /3/tv/{series_id}/season/{season_number}/episode/{episode_number}/images Images Get the images that belong to a TV episode. series_id include_image_language language season_number episode_number",
+   "content": "{\"summary\":\"Images\",\"description\":\"Get the images that belong to a TV episode.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/season/{season_number}/episode/{episode_number}/images\",\"path_params\":{\"series_id\":\"integer\",\"season_number\":\"integer\",\"episode_number\":\"integer\"},\"query\":{\"include_image_language?\":\"string\",\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads images"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/season/{season_number}/episode/{episode_number}/translations",
+   "searchable": "GET /3/tv/{series_id}/season/{season_number}/episode/{episode_number}/translations Translations Get the translations that have been added to a TV episode. series_id season_number episode_number",
+   "content": "{\"summary\":\"Translations\",\"description\":\"Get the translations that have been added to a TV episode.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/season/{season_number}/episode/{episode_number}/translations\",\"path_params\":{\"series_id\":\"integer\",\"season_number\":\"integer\",\"episode_number\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads translations"
+  },
+  {
+   "key": "GET /3/tv/{series_id}/season/{season_number}/episode/{episode_number}/videos",
+   "searchable": "GET /3/tv/{series_id}/season/{season_number}/episode/{episode_number}/videos Videos Get the videos that belong to a TV episode. series_id include_video_language language season_number episode_number",
+   "content": "{\"summary\":\"Videos\",\"description\":\"Get the videos that belong to a TV episode.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/{series_id}/season/{season_number}/episode/{episode_number}/videos\",\"path_params\":{\"series_id\":\"integer\",\"season_number\":\"integer\",\"episode_number\":\"integer\"},\"query\":{\"include_video_language?\":\"string\",\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads videos"
+  },
+  {
+   "key": "POST /3/tv/{series_id}/season/{season_number}/episode/{episode_number}/rating",
+   "searchable": "POST /3/tv/{series_id}/season/{season_number}/episode/{episode_number}/rating Add Rating Rate a TV episode and save it to your rated list. series_id guest_session_id session_id Content-Type season_number episode_number RAW_BODY",
+   "content": "{\"summary\":\"Add Rating\",\"description\":\"Rate a TV episode and save it to your rated list.\",\"api\":{\"method\":\"POST\",\"path\":\"/3/tv/{series_id}/season/{season_number}/episode/{episode_number}/rating\",\"path_params\":{\"series_id\":\"integer\",\"season_number\":\"integer\",\"episode_number\":\"integer\"},\"query\":{\"guest_session_id?\":\"string\",\"session_id?\":\"string\"},\"body\":{\"RAW_BODY\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds rating"
+  },
+  {
+   "key": "DELETE /3/tv/{series_id}/season/{season_number}/episode/{episode_number}/rating",
+   "searchable": "DELETE /3/tv/{series_id}/season/{season_number}/episode/{episode_number}/rating Delete Rating Delete your rating on a TV episode. series_id Content-Type guest_session_id session_id season_number episode_number",
+   "content": "{\"summary\":\"Delete Rating\",\"description\":\"Delete your rating on a TV episode.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/3/tv/{series_id}/season/{season_number}/episode/{episode_number}/rating\",\"path_params\":{\"series_id\":\"integer\",\"season_number\":\"integer\",\"episode_number\":\"integer\"},\"query\":{\"guest_session_id?\":\"string\",\"session_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes rating"
+  },
+  {
+   "key": "GET /3/tv/episode_group/{tv_episode_group_id}",
+   "searchable": "GET /3/tv/episode_group/{tv_episode_group_id} Details Get the details of a TV episode group. tv_episode_group_id",
+   "content": "{\"summary\":\"Details\",\"description\":\"Get the details of a TV episode group.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/tv/episode_group/{tv_episode_group_id}\",\"path_params\":{\"tv_episode_group_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads details"
+  },
+  {
+   "key": "GET /3/watch/providers/regions",
+   "searchable": "GET /3/watch/providers/regions Available Regions Get the list of the countries we have watch provider (OTT/streaming) data for. language",
+   "content": "{\"summary\":\"Available Regions\",\"description\":\"Get the list of the countries we have watch provider (OTT/streaming) data for.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/watch/providers/regions\",\"query\":{\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads available Regions"
+  },
+  {
+   "key": "GET /3/watch/providers/movie",
+   "searchable": "GET /3/watch/providers/movie Movie Providers Get the list of streaming providers we have for movies. language watch_region",
+   "content": "{\"summary\":\"Movie Providers\",\"description\":\"Get the list of streaming providers we have for movies.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/watch/providers/movie\",\"query\":{\"language?\":\"string\",\"watch_region?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads movie Providers"
+  },
+  {
+   "key": "GET /3/watch/providers/tv",
+   "searchable": "GET /3/watch/providers/tv TV Providers Get the list of streaming providers we have for TV shows. language watch_region",
+   "content": "{\"summary\":\"TV Providers\",\"description\":\"Get the list of streaming providers we have for TV shows.\",\"api\":{\"method\":\"GET\",\"path\":\"/3/watch/providers/tv\",\"query\":{\"language?\":\"string\",\"watch_region?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads TV Providers"
+  }
+ ]
+}

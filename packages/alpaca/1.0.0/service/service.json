@@ -1,0 +1,422 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.alpaca.markets",
+  "version": "2.0.1"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.alpaca.markets"
+  ],
+  "allowed_headers": [],
+  "type": "basic"
+ },
+ "documents": [
+  {
+   "key": "GET /v1/locates",
+   "searchable": "GET /v1/locates List Locates Returns locates filtered by status, symbol, or date range. Results are sorted by `created_at` descending, with `id` descending as the tie-breaker. This endpoint is not available in paper trading. page_token limit status symbol start end",
+   "content": "{\"summary\":\"List Locates\",\"description\":\"Returns locates filtered by status, symbol, or date range. Results are sorted by `created_at` descending, with `id` descending as the tie-breaker. This endpoint is not available in paper trading.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/locates\",\"query\":{\"page_token?\":\"string\",\"limit?\":\"integer\",\"status?\":[\"active\",\"expired\",\"rejected\"],\"symbol?\":\"string\",\"start?\":\"string\",\"end?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists locates"
+  },
+  {
+   "key": "POST /v1/locates",
+   "searchable": "POST /v1/locates Create Locate Creates a locate request for a short sale. This endpoint is not available in paper trading.\n\n**Idempotency**: Reusing the same key with the same request returns the original\nlocate response. Reusing the same key with a different request returns HTTP 422.\n Idempotency-Key all_or_none limit_price qty symbol",
+   "content": "{\"summary\":\"Create Locate\",\"description\":\"Creates a locate request for a short sale. This endpoint is not available in paper trading.\\n\\n**Idempotency**: Reusing the same key with the same request returns the original\\nlocate response. Reusing the same key with a different request returns HTTP 422.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/locates\",\"body\":{\"all_or_none?\":\"boolean\",\"limit_price?\":\"any\",\"qty\":\"integer\",\"symbol\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates locate"
+  },
+  {
+   "key": "GET /v1/locates/{locate_id}",
+   "searchable": "GET /v1/locates/{locate_id} Get Locate Returns a locate by ID. This endpoint is not available in paper trading. locate_id",
+   "content": "{\"summary\":\"Get Locate\",\"description\":\"Returns a locate by ID. This endpoint is not available in paper trading.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/locates/{locate_id}\",\"path_params\":{\"locate_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets locate"
+  },
+  {
+   "key": "GET /v1/locates/quotes",
+   "searchable": "GET /v1/locates/quotes Get Locate Quotes Returns locate availability and pricing for one or more symbols. This endpoint is not available in paper trading. symbols",
+   "content": "{\"summary\":\"Get Locate Quotes\",\"description\":\"Returns locate availability and pricing for one or more symbols. This endpoint is not available in paper trading.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/locates/quotes\",\"query\":{\"symbols\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets locate quotes"
+  },
+  {
+   "key": "GET /v2beta1/events/activities",
+   "searchable": "GET /v2beta1/events/activities Subscribe to Activity Events (SSE) The Events API sends the real-time events and provides historical queries with SSE (Server Sent Events).\n\nThis endpoint streams events on account activities.\n\nHistorical events are streamed immediately if queried, and updates are pushed as events occur.\n\nQuery parameter rules:\n- If `until` is specified, `since` is required.\n- If `until_id` is specified, `since_id` is required.\n- You cannot use `since` and `since_id` together.\nBehavior:\n- If `since` or `since_id` is not specified, this will not return any historic data.\n- If `until` or `until_id` is specified, stream will end at the specified point with status 200.\n\n---\n\nWarning: Currently, OAS-3 does not fully support responses from an SSE API.\n\nIn case the client code is generated from this OAS spec, please do not specify `since` and `until`, as the generated client may hang forever waiting for the response to end.\n\nIf you require the streaming capabilities, we recommend not using the generated clients for this specific endpoint until the OAS-3 standards define how to represent this behavior.\n\n---\n\n###  Comment messages\nAccording to the SSE specification, any line that starts with a colon is a comment which does not contain data.  It is typically a free text that does not follow any data schema. A few examples mentioned below for comment messages.\n\n#####  Slow client\n\nThe server sends a comment when the client is not consuming messages fast enough. Example: `: you are reading too slowly, dropped 10000 messages`\n\n##### Internal server error\n\nAn error message is sent as a comment when the server closes the connection on an internal server error (only sent by the v2 and v2beta1 endpoints). Example: `: internal server error`\n\n--- since until since_id until_id",
+   "content": "{\"summary\":\"Subscribe to Activity Events (SSE)\",\"description\":\"The Events API sends the real-time events and provides historical queries with SSE (Server Sent Events).\\n\\nThis endpoint streams events on account activities.\\n\\nHistorical events are streamed immediately if queried, and updates are pushed as events occur.\\n\\nQuery parameter rules:\\n- If `until` is specified, `since` is required.\\n- If `until_id` is specified, `since_id` is required.\\n- You cannot use `since` and `since_id` together.\\nBehavior:\\n- If `since` or `since_id` is not specified, this will not return any historic data.\\n- If `until` or `until_id` is specified, stream will end at the specified point with status 200.\\n\\n---\\n\\nWarning: Currently, OAS-3 does not fully support responses from an SSE API.\\n\\nIn case the client code is generated from this OAS spec, please do not specify `since` and `until`, as the generated client may hang forever waiting for the response to end.\\n\\nIf you require the streaming capabilities, we recommend not using the generated clients for this specific endpoint until the OAS-3 standards define how to represent this behavior.\\n\\n---\\n\\n###  Comment messages\\nAccording to the SSE specification, any line that starts with a colon is a comment which does not contain data.  It is typically a free text that does not follow any data schema. A few examples mentioned below for comment messages.\\n\\n#####  Slow client\\n\\nThe server sends a comment when the client is not consuming messages fast enough. Example: `: you are reading too slowly, dropped 10000 messages`\\n\\n##### Internal server error\\n\\nAn error message is sent as a comment when the server closes the connection on an internal server error (only sent by the v2 and v2beta1 endpoints). Example: `: internal server error`\\n\\n---\",\"api\":{\"method\":\"GET\",\"path\":\"/v2beta1/events/activities\",\"query\":{\"since?\":\"string\",\"until?\":\"string\",\"since_id?\":\"string\",\"until_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "subscribes to activity events (SSE)"
+  },
+  {
+   "key": "GET /v2/account",
+   "searchable": "GET /v2/account Get Account Returns your account details.",
+   "content": "{\"summary\":\"Get Account\",\"description\":\"Returns your account details.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/account\"}}",
+   "hitl": false,
+   "label": "gets account"
+  },
+  {
+   "key": "GET /v2/account/activities",
+   "searchable": "GET /v2/account/activities Retrieve Account Activities Returns a list of activities\n\nNotes:\n* Pagination is handled using the `page_token` and `page_size` parameters.\n* `page_token` represents the ID of the last item on your current page of results.\n   For example, if the ID of the last activity in your first response is `20220203000000000::045b3b8d-c566-4bef-b741-2bf598dd6ae7`, you would pass that value as `page_token` to retrieve the next page of results. activity_types category order_id date until after direction page_size page_token",
+   "content": "{\"summary\":\"Retrieve Account Activities\",\"description\":\"Returns a list of activities\\n\\nNotes:\\n* Pagination is handled using the `page_token` and `page_size` parameters.\\n* `page_token` represents the ID of the last item on your current page of results.\\n   For example, if the ID of the last activity in your first response is `20220203000000000::045b3b8d-c566-4bef-b741-2bf598dd6ae7`, you would pass that value as `page_token` to retrieve the next page of results.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/account/activities\",\"query\":{\"activity_types?\":[[\"ACATC\",\"ACATS\",\"ALLOC\",\"CFEE\",\"CGD\",\"CIL\",\"CSD\",\"CSR\",\"CSW\",\"DIV\",\"DIVCGL\",\"DIVCGS\",\"DIVFEE\",\"DIVFT\",\"DIVNRA\",\"DIVROC\",\"DIVTW\",\"DIVTXEX\",\"DIVWH\",\"DVF\",\"ECEXP\",\"EXTRD\",\"FEE\",\"FIMAT\",\"FXCNV\",\"FXTRD\",\"INT\",\"INTNRA\",\"INTTW\",\"INVPNL\",\"JNL\",\"JNLC\",\"JNLS\",\"MA\",\"MEM\",\"NC\",\"OCT\",\"OPASN\",\"OPCA\",\"OPCSH\",\"OPEXC\",\"OPEXP\",\"OPTRD\",\"PTC\",\"PTR\",\"REO\",\"REORG\",\"SC\",\"SPIN\",\"SPLIT\",\"SUB\",\"SWP\",\"TRD\",\"VOF\",\"WH\",\"FOPT\",\"FILL\",\"MISC\",\"TRANS\"]],\"category?\":[\"trade_activity\",\"non_trade_activity\"],\"order_id?\":\"string\",\"date?\":\"string\",\"until?\":\"string\",\"after?\":\"string\",\"direction?\":[\"asc\",\"desc\"],\"page_size?\":\"integer\",\"page_token?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves account activities"
+  },
+  {
+   "key": "GET /v2/account/activities/{activity_type}",
+   "searchable": "GET /v2/account/activities/{activity_type} Retrieve Account Activities of Specific Type Returns account activity entries for a specific type of activity. activity_type order_id date until after direction page_size page_token",
+   "content": "{\"summary\":\"Retrieve Account Activities of Specific Type\",\"description\":\"Returns account activity entries for a specific type of activity.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/account/activities/{activity_type}\",\"path_params\":{\"activity_type\":[\"ACATC\",\"ACATS\",\"ALLOC\",\"CFEE\",\"CGD\",\"CIL\",\"CSD\",\"CSR\",\"CSW\",\"DIV\",\"DIVCGL\",\"DIVCGS\",\"DIVFEE\",\"DIVFT\",\"DIVNRA\",\"DIVROC\",\"DIVTW\",\"DIVTXEX\",\"DIVWH\",\"DVF\",\"ECEXP\",\"EXTRD\",\"FEE\",\"FIMAT\",\"FXCNV\",\"FXTRD\",\"INT\",\"INTNRA\",\"INTTW\",\"INVPNL\",\"JNL\",\"JNLC\",\"JNLS\",\"MA\",\"MEM\",\"NC\",\"OCT\",\"OPASN\",\"OPCA\",\"OPCSH\",\"OPEXC\",\"OPEXP\",\"OPTRD\",\"PTC\",\"PTR\",\"REO\",\"REORG\",\"SC\",\"SPIN\",\"SPLIT\",\"SUB\",\"SWP\",\"TRD\",\"VOF\",\"WH\",\"FOPT\",\"FILL\",\"MISC\",\"TRANS\"]},\"query\":{\"order_id?\":\"string\",\"date?\":\"string\",\"until?\":\"string\",\"after?\":\"string\",\"direction?\":[\"asc\",\"desc\"],\"page_size?\":\"integer\",\"page_token?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves account activities of specific type"
+  },
+  {
+   "key": "GET /v2/account/configurations",
+   "searchable": "GET /v2/account/configurations Get Account Configurations gets the current account configuration values",
+   "content": "{\"summary\":\"Get Account Configurations\",\"description\":\"gets the current account configuration values\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/account/configurations\"}}",
+   "hitl": false,
+   "label": "gets account configurations"
+  },
+  {
+   "key": "PATCH /v2/account/configurations",
+   "searchable": "PATCH /v2/account/configurations Account Configurations Updates and returns the current account configuration values disable_overnight_trading fractional_trading max_margin_multiplier max_options_trading_level no_shorting ptp_no_exception_entry suspend_trade trade_confirm_email",
+   "content": "{\"summary\":\"Account Configurations\",\"description\":\"Updates and returns the current account configuration values\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v2/account/configurations\",\"body\":{\"disable_overnight_trading?\":\"boolean\",\"fractional_trading?\":\"boolean\",\"max_margin_multiplier?\":\"string\",\"max_options_trading_level?\":[0,1,2,3],\"no_shorting?\":\"boolean\",\"ptp_no_exception_entry?\":\"boolean\",\"suspend_trade?\":\"boolean\",\"trade_confirm_email?\":[\"all\",\"none\"]}}}",
+   "hitl": true,
+   "label": "updates account Configurations"
+  },
+  {
+   "key": "GET /v2/account/portfolio/history",
+   "searchable": "GET /v2/account/portfolio/history Get Account Portfolio History Returns timeseries data about equity and profit/loss (P/L) of the account in requested timespan. period timeframe intraday_reporting start pnl_reset end extended_hours cashflow_types date_start date_end",
+   "content": "{\"summary\":\"Get Account Portfolio History\",\"description\":\"Returns timeseries data about equity and profit/loss (P/L) of the account in requested timespan.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/account/portfolio/history\",\"query\":{\"period?\":\"string\",\"timeframe?\":[\"1D\",\"1H\",\"15Min\",\"5Min\",\"1Min\"],\"intraday_reporting?\":[\"market_hours\",\"extended_hours\",\"continuous\"],\"start?\":\"string\",\"pnl_reset?\":[\"no_reset\",\"per_day\"],\"end?\":\"string\",\"extended_hours?\":\"string\",\"cashflow_types?\":\"string\",\"date_start?\":\"string\",\"date_end?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets account portfolio history"
+  },
+  {
+   "key": "GET /v2/assets",
+   "searchable": "GET /v2/assets Get Assets The assets API serves as the master list of assets available for trade and data consumption from Alpaca. Assets are sorted by asset class, exchange and symbol. status asset_class exchange attributes",
+   "content": "{\"summary\":\"Get Assets\",\"description\":\"The assets API serves as the master list of assets available for trade and data consumption from Alpaca. Assets are sorted by asset class, exchange and symbol.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/assets\",\"query\":{\"status?\":\"string\",\"asset_class?\":\"string\",\"exchange?\":\"string\",\"attributes?\":[[\"ptp_no_exception\",\"ptp_with_exception\",\"ipo\",\"has_options\",\"options_late_close\",\"fractional_eh_enabled\",\"overnight_tradable\",\"overnight_halted\"]]}}}",
+   "hitl": false,
+   "label": "gets assets"
+  },
+  {
+   "key": "GET /v2/assets/{symbol_or_asset_id}",
+   "searchable": "GET /v2/assets/{symbol_or_asset_id} Get an Asset by ID or Symbol Get the asset model for a given symbol or asset_id. The symbol or asset_id should be passed in as a path parameter.\n\n**Note**: For crypto, the symbol has to follow old symbology, e.g. BTCUSD.\n\n**Note**: For coin pairs, the symbol should be separated by a slash (/), e.g. BTC/USDT. Since the slash is a special character in HTTP, use the URL encoded version instead, e.g. /v2/assets/BTC%2FUSDT symbol_or_asset_id",
+   "content": "{\"summary\":\"Get an Asset by ID or Symbol\",\"description\":\"Get the asset model for a given symbol or asset_id. The symbol or asset_id should be passed in as a path parameter.\\n\\n**Note**: For crypto, the symbol has to follow old symbology, e.g. BTCUSD.\\n\\n**Note**: For coin pairs, the symbol should be separated by a slash (/), e.g. BTC/USDT. Since the slash is a special character in HTTP, use the URL encoded version instead, e.g. /v2/assets/BTC%2FUSDT\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/assets/{symbol_or_asset_id}\",\"path_params\":{\"symbol_or_asset_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an asset by ID or symbol"
+  },
+  {
+   "key": "GET /v2/calendar",
+   "searchable": "GET /v2/calendar Get US Market Calendar The calendar API serves the full list of market days from 1970 to 2029. It can also be queried by specifying a start and/or end time to narrow down the results. In addition to the dates, the response also contains the specific open and close times for the market days, taking into account early closures.\n start end date_type",
+   "content": "{\"summary\":\"Get US Market Calendar\",\"description\":\"The calendar API serves the full list of market days from 1970 to 2029. It can also be queried by specifying a start and/or end time to narrow down the results. In addition to the dates, the response also contains the specific open and close times for the market days, taking into account early closures.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/calendar\",\"query\":{\"start?\":\"string\",\"end?\":\"string\",\"date_type?\":[\"TRADING\",\"SETTLEMENT\"]}}}",
+   "hitl": false,
+   "label": "gets US market calendar"
+  },
+  {
+   "key": "GET /v2/clock",
+   "searchable": "GET /v2/clock Get US Market Clock The clock API serves the current market timestamp, whether or not the market is currently open, as well as the times of the next market open and close.",
+   "content": "{\"summary\":\"Get US Market Clock\",\"description\":\"The clock API serves the current market timestamp, whether or not the market is currently open, as well as the times of the next market open and close.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/clock\"}}",
+   "hitl": false,
+   "label": "gets US market clock"
+  },
+  {
+   "key": "GET /v2/corporate_actions/announcements",
+   "searchable": "GET /v2/corporate_actions/announcements Retrieve Announcements This endpoint is deprecated, please use [the new corporate actions endpoint](https://docs.alpaca.markets/reference/corporateactions-1) instead. ca_types since until symbol cusip date_type",
+   "content": "{\"summary\":\"Retrieve Announcements\",\"description\":\"This endpoint is deprecated, please use [the new corporate actions endpoint](https://docs.alpaca.markets/reference/corporateactions-1) instead.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/corporate_actions/announcements\",\"query\":{\"ca_types\":[[\"Spinoff\",\"Merger\",\"Split\",\"Reorg\",\"Dividend\"]],\"since\":\"string\",\"until\":\"string\",\"symbol?\":\"string\",\"cusip?\":\"string\",\"date_type?\":[\"declaration_date\",\"ex_date\",\"record_date\",\"payable_date\"]}}}",
+   "hitl": false,
+   "label": "retrieves announcements"
+  },
+  {
+   "key": "GET /v2/corporate_actions/announcements/{id}",
+   "searchable": "GET /v2/corporate_actions/announcements/{id} Retrieve a Specific Announcement This endpoint is deprecated, please use [the new corporate actions endpoint](https://docs.alpaca.markets/reference/corporateactions-1) instead. id",
+   "content": "{\"summary\":\"Retrieve a Specific Announcement\",\"description\":\"This endpoint is deprecated, please use [the new corporate actions endpoint](https://docs.alpaca.markets/reference/corporateactions-1) instead.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/corporate_actions/announcements/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a specific announcement"
+  },
+  {
+   "key": "GET /v2/options/contracts",
+   "searchable": "GET /v2/options/contracts Get Option Contracts This endpoint allows you to retrieve a list of option contracts based on various filtering criteria.\nBy default only active contracts that expire before the upcoming weekend are returned.\n underlying_symbols show_deliverables status expiration_date expiration_date_gte expiration_date_lte root_symbol type style strike_price_gte strike_price_lte page_token limit ppind",
+   "content": "{\"summary\":\"Get Option Contracts\",\"description\":\"This endpoint allows you to retrieve a list of option contracts based on various filtering criteria.\\nBy default only active contracts that expire before the upcoming weekend are returned.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/options/contracts\",\"query\":{\"underlying_symbols?\":\"string\",\"show_deliverables?\":\"boolean\",\"status?\":[\"active\",\"inactive\"],\"expiration_date?\":\"string\",\"expiration_date_gte?\":\"string\",\"expiration_date_lte?\":\"string\",\"root_symbol?\":\"string\",\"type?\":[\"call\",\"put\"],\"style?\":[\"american\",\"european\"],\"strike_price_gte?\":\"number\",\"strike_price_lte?\":\"number\",\"page_token?\":\"string\",\"limit?\":\"integer\",\"ppind?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets option contracts"
+  },
+  {
+   "key": "GET /v2/options/contracts/{symbol_or_id}",
+   "searchable": "GET /v2/options/contracts/{symbol_or_id} Get an option contract by ID or Symbol Get an option contract by symbol or contract ID. The symbol or id should be passed in as a path parameter. symbol_or_id",
+   "content": "{\"summary\":\"Get an option contract by ID or Symbol\",\"description\":\"Get an option contract by symbol or contract ID. The symbol or id should be passed in as a path parameter.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/options/contracts/{symbol_or_id}\",\"path_params\":{\"symbol_or_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an option contract by ID or Symbol"
+  },
+  {
+   "key": "GET /v2/orders",
+   "searchable": "GET /v2/orders Get All Orders Retrieves a list of orders for the account, filtered by the supplied query parameters. status limit after until direction nested symbols side asset_class before_order_id after_order_id",
+   "content": "{\"summary\":\"Get All Orders\",\"description\":\"Retrieves a list of orders for the account, filtered by the supplied query parameters.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/orders\",\"query\":{\"status?\":[\"open\",\"closed\",\"all\"],\"limit?\":\"integer\",\"after?\":\"string\",\"until?\":\"string\",\"direction?\":[\"asc\",\"desc\"],\"nested?\":\"boolean\",\"symbols?\":\"string\",\"side?\":\"string\",\"asset_class?\":[[\"us_equity\",\"us_option\",\"crypto\",\"crypto_perp\",\"treasury\",\"event_contract\",\"corporate\",\"global_equity\",\"us_index\",\"us_equity_chain\",\"ipo\",\"all\"]],\"before_order_id?\":\"string\",\"after_order_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all Orders"
+  },
+  {
+   "key": "POST /v2/orders",
+   "searchable": "POST /v2/orders Create an Order Places a new order for the given account. An order request may be rejected if the account is not authorized for trading, or if the tradable balance is insufficient to fill the order. advanced_instructions client_order_id event_outcome expires_at extended_hours legs limit_price notional order_class position_intent qty side stop_loss stop_price symbol take_profit time_in_force trail_percent trail_price type",
+   "content": "{\"summary\":\"Create an Order\",\"description\":\"Places a new order for the given account. An order request may be rejected if the account is not authorized for trading, or if the tradable balance is insufficient to fill the order.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/orders\",\"body\":{\"advanced_instructions?\":{\"algorithm?\":[\"DMA\",\"TWAP\",\"VWAP\"],\"destination?\":[\"NYSE\",\"NASDAQ\",\"ARCA\",\"IEX\",\"MEMX\"],\"display_qty?\":\"string\",\"end_time?\":\"string\",\"max_percentage?\":\"string\",\"start_time?\":\"string\"},\"client_order_id?\":\"string\",\"event_outcome?\":[\"yes\",\"no\"],\"expires_at?\":\"string\",\"extended_hours?\":\"boolean\",\"legs?\":[{\"position_intent?\":[\"buy_to_open\",\"buy_to_close\",\"sell_to_open\",\"sell_to_close\"],\"ratio_qty\":\"string\",\"side?\":[\"buy\",\"sell\"],\"symbol\":\"string\"}],\"limit_price?\":\"string\",\"notional?\":\"string\",\"order_class?\":[\"simple\",\"bracket\",\"oco\",\"oto\",\"mleg\",\"\"],\"position_intent?\":[\"buy_to_open\",\"buy_to_close\",\"sell_to_open\",\"sell_to_close\"],\"qty?\":\"string\",\"side?\":[\"buy\",\"sell\"],\"stop_loss?\":{\"limit_price?\":\"string\",\"stop_price?\":\"string\"},\"stop_price?\":\"string\",\"symbol?\":\"string\",\"take_profit?\":{\"limit_price?\":\"string\"},\"time_in_force\":[\"day\",\"gtc\",\"opg\",\"cls\",\"ioc\",\"fok\",\"gtd\"],\"trail_percent?\":\"string\",\"trail_price?\":\"string\",\"type\":[\"market\",\"limit\",\"stop\",\"stop_limit\",\"trailing_stop\"]}}}",
+   "hitl": true,
+   "label": "creates an Order"
+  },
+  {
+   "key": "DELETE /v2/orders",
+   "searchable": "DELETE /v2/orders Delete All Orders Attempts to cancel all open orders. A response will be provided for each order that is attempted to be cancelled. If an order is no longer cancelable, the server will respond with status 500 and reject the request.",
+   "content": "{\"summary\":\"Delete All Orders\",\"description\":\"Attempts to cancel all open orders. A response will be provided for each order that is attempted to be cancelled. If an order is no longer cancelable, the server will respond with status 500 and reject the request.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/orders\"}}",
+   "hitl": true,
+   "label": "deletes all Orders"
+  },
+  {
+   "key": "GET /v2/orders/{order_id}",
+   "searchable": "GET /v2/orders/{order_id} Get Order by ID Retrieves a single order for the given order_id. order_id nested",
+   "content": "{\"summary\":\"Get Order by ID\",\"description\":\"Retrieves a single order for the given order_id.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/orders/{order_id}\",\"path_params\":{\"order_id\":\"string\"},\"query\":{\"nested?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets order by ID"
+  },
+  {
+   "key": "DELETE /v2/orders/{order_id}",
+   "searchable": "DELETE /v2/orders/{order_id} Delete Order by ID Attempts to cancel an Open Order. If the order is no longer cancelable, the request will be rejected with status 422; otherwise accepted with return status 204. order_id",
+   "content": "{\"summary\":\"Delete Order by ID\",\"description\":\"Attempts to cancel an Open Order. If the order is no longer cancelable, the request will be rejected with status 422; otherwise accepted with return status 204.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/orders/{order_id}\",\"path_params\":{\"order_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes order by ID"
+  },
+  {
+   "key": "PATCH /v2/orders/{order_id}",
+   "searchable": "PATCH /v2/orders/{order_id} Replace Order by ID Replaces a single order with updated parameters. Each parameter overrides the corresponding attribute of the existing order. The other attributes remain the same as the existing order.\n\nA success return code from a replaced order does NOT guarantee the existing open order has been replaced. If the existing open order is filled before the replacing (new) order reaches the execution venue, the replacing (new) order is rejected, and these events are sent in the trade_updates stream channel.\n\nWhile an order is being replaced, buying power is reduced by the larger of the two orders that have been placed (the old order being replaced, and the newly placed order to replace it). If you are replacing a buy entry order with a higher limit price than the original order, the buying power is calculated based on the newly placed order. If you are replacing it with a lower limit price, the buying power is calculated based on the old order.\n\nNote: Order cannot be replaced when the status is `accepted`, `pending_new`, `pending_cancel` or `pending_replace`.\n\nNote: Notional orders for non-IPO asset classes cannot be replaced. Any attempt to modify a non-IPO notional order via this endpoint will be rejected; cancel it and submit a new one instead.\n\nNote: IPO indications of interest (`asset_class: \"ipo\"`) **are** notional and **can** be replaced via this endpoint by providing a new `notional` value. `qty` and `notional` are mutually exclusive on a single replace request.\n order_id advanced_instructions client_order_id limit_price notional qty stop_price time_in_force trail",
+   "content": "{\"summary\":\"Replace Order by ID\",\"description\":\"Replaces a single order with updated parameters. Each parameter overrides the corresponding attribute of the existing order. The other attributes remain the same as the existing order.\\n\\nA success return code from a replaced order does NOT guarantee the existing open order has been replaced. If the existing open order is filled before the replacing (new) order reaches the execution venue, the replacing (new) order is rejected, and these events are sent in the trade_updates stream channel.\\n\\nWhile an order is being replaced, buying power is reduced by the larger of the two orders that have been placed (the old order being replaced, and the newly placed order to replace it). If you are replacing a buy entry order with a higher limit price than the original order, the buying power is calculated based on the newly placed order. If you are replacing it with a lower limit price, the buying power is calculated based on the old order.\\n\\nNote: Order cannot be replaced when the status is `accepted`, `pending_new`, `pending_cancel` or `pending_replace`.\\n\\nNote: Notional orders for non-IPO asset classes cannot be replaced. Any attempt to modify a non-IPO notional order via this endpoint will be rejected; cancel it and submit a new one instead.\\n\\nNote: IPO indications of interest (`asset_class: \\\"ipo\\\"`) **are** notional and **can** be replaced via this endpoint by providing a new `notional` value. `qty` and `notional` are mutually exclusive on a single replace request.\\n\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v2/orders/{order_id}\",\"path_params\":{\"order_id\":\"string\"},\"body\":{\"advanced_instructions?\":{\"algorithm?\":[\"DMA\",\"TWAP\",\"VWAP\"],\"destination?\":[\"NYSE\",\"NASDAQ\",\"ARCA\",\"IEX\",\"MEMX\"],\"display_qty?\":\"string\",\"end_time?\":\"string\",\"max_percentage?\":\"string\",\"start_time?\":\"string\"},\"client_order_id?\":\"string\",\"limit_price?\":\"string\",\"notional?\":\"string\",\"qty?\":\"string\",\"stop_price?\":\"string\",\"time_in_force?\":[\"day\",\"gtc\",\"opg\",\"cls\",\"ioc\",\"fok\",\"gtd\"],\"trail?\":\"string\"}}}",
+   "hitl": true,
+   "label": "replaces order by ID"
+  },
+  {
+   "key": "GET /v2/orders:by_client_order_id",
+   "searchable": "GET /v2/orders:by_client_order_id Get Order by Client Order ID Retrieves a single order specified by the client order ID. client_order_id",
+   "content": "{\"summary\":\"Get Order by Client Order ID\",\"description\":\"Retrieves a single order specified by the client order ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/orders:by_client_order_id\",\"query\":{\"client_order_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets order by client order ID"
+  },
+  {
+   "key": "GET /v2/positions",
+   "searchable": "GET /v2/positions All Open Positions The positions API provides information about an account's current open positions. The response will include information such as cost basis, shares traded, and market value, which will be updated live as price information is updated. Once a position is closed, it will no longer be queryable through this API\n\nRetrieves a list of the account's open positions",
+   "content": "{\"summary\":\"All Open Positions\",\"description\":\"The positions API provides information about an account's current open positions. The response will include information such as cost basis, shares traded, and market value, which will be updated live as price information is updated. Once a position is closed, it will no longer be queryable through this API\\n\\nRetrieves a list of the account's open positions\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/positions\"}}",
+   "hitl": false,
+   "label": "reads all open positions"
+  },
+  {
+   "key": "DELETE /v2/positions",
+   "searchable": "DELETE /v2/positions Close All Positions Closes (liquidates) all of the account's open long and short positions. The 207 response contains one result per position: `body` is the closing Order when `status` is 200, otherwise the error describing why that position was not closed. cancel_orders",
+   "content": "{\"summary\":\"Close All Positions\",\"description\":\"Closes (liquidates) all of the account's open long and short positions. The 207 response contains one result per position: `body` is the closing Order when `status` is 200, otherwise the error describing why that position was not closed.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/positions\",\"query\":{\"cancel_orders?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "closes all Positions"
+  },
+  {
+   "key": "GET /v2/positions/{symbol_or_asset_id}",
+   "searchable": "GET /v2/positions/{symbol_or_asset_id} Get an Open Position Retrieves the account's open position for the given symbol or assetId. symbol_or_asset_id",
+   "content": "{\"summary\":\"Get an Open Position\",\"description\":\"Retrieves the account's open position for the given symbol or assetId.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/positions/{symbol_or_asset_id}\",\"path_params\":{\"symbol_or_asset_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an open position"
+  },
+  {
+   "key": "DELETE /v2/positions/{symbol_or_asset_id}",
+   "searchable": "DELETE /v2/positions/{symbol_or_asset_id} Close a Position Closes (liquidates) the account's open position for the given symbol. Works for both long and short positions. symbol_or_asset_id qty percentage",
+   "content": "{\"summary\":\"Close a Position\",\"description\":\"Closes (liquidates) the account's open position for the given symbol. Works for both long and short positions.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/positions/{symbol_or_asset_id}\",\"path_params\":{\"symbol_or_asset_id\":\"string\"},\"query\":{\"qty?\":\"number\",\"percentage?\":\"number\"}}}",
+   "hitl": true,
+   "label": "closes a Position"
+  },
+  {
+   "key": "POST /v2/positions/{symbol_or_contract_id}/do-not-exercise",
+   "searchable": "POST /v2/positions/{symbol_or_contract_id}/do-not-exercise Do Not Exercise an Options Position This endpoint enables users to submit a do-not-exercise (DNE) instruction for a held option contract, preventing automatic exercise at expiry.\nBy default, Alpaca will automatically exercise in-the-money (ITM) contracts at expiry. This endpoint allows users to override that behavior.\nTo override this behavior and submit an exercise instruction, please contact our support team. symbol_or_contract_id",
+   "content": "{\"summary\":\"Do Not Exercise an Options Position\",\"description\":\"This endpoint enables users to submit a do-not-exercise (DNE) instruction for a held option contract, preventing automatic exercise at expiry.\\nBy default, Alpaca will automatically exercise in-the-money (ITM) contracts at expiry. This endpoint allows users to override that behavior.\\nTo override this behavior and submit an exercise instruction, please contact our support team.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/positions/{symbol_or_contract_id}/do-not-exercise\",\"path_params\":{\"symbol_or_contract_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates do not exercise an options position"
+  },
+  {
+   "key": "POST /v2/positions/{symbol_or_contract_id}/exercise",
+   "searchable": "POST /v2/positions/{symbol_or_contract_id}/exercise Exercise an Options Position This endpoint enables users to exercise a held option contract, converting it into the underlying asset based on the specified terms.\nAll available held shares of this option contract will be exercised.\nBy default, Alpaca will automatically exercise in-the-money (ITM) contracts at expiry.\nExercise requests will be processed immediately once received. Exercise requests submitted between market close and midnight will be rejected to avoid any confusion about when the exercise will settle.\nTo cancel an exercise request or to submit a Do-not-exercise (DNE) instruction, you can use the do-not-exercise endpoint or contact our support team. symbol_or_contract_id",
+   "content": "{\"summary\":\"Exercise an Options Position\",\"description\":\"This endpoint enables users to exercise a held option contract, converting it into the underlying asset based on the specified terms.\\nAll available held shares of this option contract will be exercised.\\nBy default, Alpaca will automatically exercise in-the-money (ITM) contracts at expiry.\\nExercise requests will be processed immediately once received. Exercise requests submitted between market close and midnight will be rejected to avoid any confusion about when the exercise will settle.\\nTo cancel an exercise request or to submit a Do-not-exercise (DNE) instruction, you can use the do-not-exercise endpoint or contact our support team.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/positions/{symbol_or_contract_id}/exercise\",\"path_params\":{\"symbol_or_contract_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "exercises an options position"
+  },
+  {
+   "key": "POST /v2/tokenization/mint",
+   "searchable": "POST /v2/tokenization/mint Mint a Tokenized Asset This endpoint is used by an Authorized Participant to request the minting of a tokenized asset.\n\n**Idempotency**: When the `Idempotency-Key` header is supplied, this endpoint is\nidempotent. Multiple requests with the same key and identical request body will\ncreate only one mint request. A subsequent request returns the previously created\nrequest with the same response (no duplicate is created). If the same key is used\nwith a different request body, the API returns `422 Unprocessable Entity`.\n\n**Recommended for production**: Always supply `Idempotency-Key` when requesting a\nmint. This allows safe retries on timeouts, network errors, or 5xx responses\nwithout risking duplicate requests. Use a client-generated unique value (e.g. UUID). Idempotency-Key client_request_id issuer network qty underlying_symbol wallet_address",
+   "content": "{\"summary\":\"Mint a Tokenized Asset\",\"description\":\"This endpoint is used by an Authorized Participant to request the minting of a tokenized asset.\\n\\n**Idempotency**: When the `Idempotency-Key` header is supplied, this endpoint is\\nidempotent. Multiple requests with the same key and identical request body will\\ncreate only one mint request. A subsequent request returns the previously created\\nrequest with the same response (no duplicate is created). If the same key is used\\nwith a different request body, the API returns `422 Unprocessable Entity`.\\n\\n**Recommended for production**: Always supply `Idempotency-Key` when requesting a\\nmint. This allows safe retries on timeouts, network errors, or 5xx responses\\nwithout risking duplicate requests. Use a client-generated unique value (e.g. UUID).\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/tokenization/mint\",\"body\":{\"client_request_id?\":\"string\",\"issuer\":[\"binance\",\"bitget\",\"coinbase\",\"ondo\",\"robinhood\",\"st0x\",\"xstocks\"],\"network\":[\"arbitrum\",\"base\",\"binance\",\"cronos\",\"ethereum\",\"hypercore\",\"hyperevm\",\"mantle\",\"robinhood\",\"solana\",\"ton\",\"tron\"],\"qty\":\"string\",\"underlying_symbol\":\"string\",\"wallet_address\":\"string\"}}}",
+   "hitl": true,
+   "label": "mints a tokenized asset"
+  },
+  {
+   "key": "GET /v2/tokenization/requests",
+   "searchable": "GET /v2/tokenization/requests List Tokenization Requests An Authorized Participant can use this endpoint to list the tokenization requests performed on the Instant Tokenization Network (ITN). type status underlying_symbol issuer network after before",
+   "content": "{\"summary\":\"List Tokenization Requests\",\"description\":\"An Authorized Participant can use this endpoint to list the tokenization requests performed on the Instant Tokenization Network (ITN).\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/tokenization/requests\",\"query\":{\"type?\":[\"mint\",\"redeem\"],\"status?\":[\"pending\",\"rejected\",\"completed\"],\"underlying_symbol?\":\"string\",\"issuer?\":[\"binance\",\"bitget\",\"coinbase\",\"ondo\",\"robinhood\",\"st0x\",\"xstocks\"],\"network?\":[\"arbitrum\",\"base\",\"binance\",\"cronos\",\"ethereum\",\"hypercore\",\"hyperevm\",\"mantle\",\"robinhood\",\"solana\",\"ton\",\"tron\"],\"after?\":\"string\",\"before?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists tokenization requests"
+  },
+  {
+   "key": "GET /v2/tokenization/requests/{tokenization_request_id}",
+   "searchable": "GET /v2/tokenization/requests/{tokenization_request_id} Get Tokenization Request by ID An Authorized Participant can use this endpoint to retrieve a single tokenization request, mint or redeem, by its `tokenization_request_id`. tokenization_request_id",
+   "content": "{\"summary\":\"Get Tokenization Request by ID\",\"description\":\"An Authorized Participant can use this endpoint to retrieve a single tokenization request, mint or redeem, by its `tokenization_request_id`.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/tokenization/requests/{tokenization_request_id}\",\"path_params\":{\"tokenization_request_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets tokenization request by ID"
+  },
+  {
+   "key": "GET /v2/tokenization/requests:by_client_request_id",
+   "searchable": "GET /v2/tokenization/requests:by_client_request_id Get Tokenization Request by `client_request_id` An Authorized Participant can use this endpoint to retrieve a single mint tokenization request by their own `client_request_id` -- the AP-supplied label originally passed on the mint request. If the AP has reused a `client_request_id` across multiple requests, the most recently created request is returned. client_request_id",
+   "content": "{\"summary\":\"Get Tokenization Request by `client_request_id`\",\"description\":\"An Authorized Participant can use this endpoint to retrieve a single mint tokenization request by their own `client_request_id` -- the AP-supplied label originally passed on the mint request. If the AP has reused a `client_request_id` across multiple requests, the most recently created request is returned.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/tokenization/requests:by_client_request_id\",\"query\":{\"client_request_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets tokenization request by clientrequestid"
+  },
+  {
+   "key": "GET /v2/wallets",
+   "searchable": "GET /v2/wallets Retrieve Crypto Funding Wallets Lists wallets for the account given in the path parameter. If an asset is specified and no wallet for the account and asset pair exists one will be created. If no asset is specified only existing wallets will be listed for the account. An account may have at most one wallet per asset. asset chain network",
+   "content": "{\"summary\":\"Retrieve Crypto Funding Wallets\",\"description\":\"Lists wallets for the account given in the path parameter. If an asset is specified and no wallet for the account and asset pair exists one will be created. If no asset is specified only existing wallets will be listed for the account. An account may have at most one wallet per asset.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/wallets\",\"query\":{\"asset?\":\"string\",\"chain?\":[\"SOL\",\"ETH\",\"BTC\",\"XRP\",\"ARB\"],\"network?\":[\"ethereum\",\"solana\"]}}}",
+   "hitl": false,
+   "label": "retrieves crypto funding wallets"
+  },
+  {
+   "key": "GET /v2/wallets/fees/estimate",
+   "searchable": "GET /v2/wallets/fees/estimate Returns the estimated gas fee for a proposed transaction. Returns the estimated on-chain network (gas) fee for a proposed crypto withdrawal at current chain conditions. Pass the `asset`, `from_address`, `to_address`, and `amount` you intend to send; the response reports the network fee that would be charged for the corresponding transaction. asset from_address to_address amount",
+   "content": "{\"summary\":\"Returns the estimated gas fee for a proposed transaction.\",\"description\":\"Returns the estimated on-chain network (gas) fee for a proposed crypto withdrawal at current chain conditions. Pass the `asset`, `from_address`, `to_address`, and `amount` you intend to send; the response reports the network fee that would be charged for the corresponding transaction.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/wallets/fees/estimate\",\"query\":{\"asset?\":\"string\",\"from_address?\":\"string\",\"to_address?\":\"string\",\"amount?\":\"string\"}}}",
+   "hitl": false,
+   "label": "returns the estimated gas fee for a proposed transaction"
+  },
+  {
+   "key": "GET /v2/wallets/transfers",
+   "searchable": "GET /v2/wallets/transfers Retrieve Crypto Funding Transfers Returns an array of all transfers associated with the given account across all wallets.",
+   "content": "{\"summary\":\"Retrieve Crypto Funding Transfers\",\"description\":\"Returns an array of all transfers associated with the given account across all wallets.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/wallets/transfers\"}}",
+   "hitl": false,
+   "label": "retrieves crypto funding transfers"
+  },
+  {
+   "key": "GET /v2/wallets/transfers/{transfer_id}",
+   "searchable": "GET /v2/wallets/transfers/{transfer_id} Retrieve a Crypto Funding Transfer Returns a specific wallet transfer by passing into the query the transfer_id. transfer_id",
+   "content": "{\"summary\":\"Retrieve a Crypto Funding Transfer\",\"description\":\"Returns a specific wallet transfer by passing into the query the transfer_id.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/wallets/transfers/{transfer_id}\",\"path_params\":{\"transfer_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a crypto funding transfer"
+  },
+  {
+   "key": "GET /v2/wallets/travel-rule/vasps",
+   "searchable": "GET /v2/wallets/travel-rule/vasps Search for VASPs Search for Virtual Asset Service Providers, or crypto exchanges, on Notabene's network.\nThis endpoint can be used to find the VASP DID for your beneficiary's exchange when submitting\ntravel rule information for your whitelisted wallets. Use the `q` parameter to search for exchanges. q emailDomain chainalysisName fields page per_page order includeSubsidiaryVASPs",
+   "content": "{\"summary\":\"Search for VASPs\",\"description\":\"Search for Virtual Asset Service Providers, or crypto exchanges, on Notabene's network.\\nThis endpoint can be used to find the VASP DID for your beneficiary's exchange when submitting\\ntravel rule information for your whitelisted wallets. Use the `q` parameter to search for exchanges.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/wallets/travel-rule/vasps\",\"query\":{\"q?\":\"string\",\"emailDomain?\":\"string\",\"chainalysisName?\":\"string\",\"fields?\":\"string\",\"page?\":\"integer\",\"per_page?\":\"integer\",\"order?\":\"string\",\"includeSubsidiaryVASPs?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "searches for VASPs"
+  },
+  {
+   "key": "GET /v2/wallets/whitelists",
+   "searchable": "GET /v2/wallets/whitelists An array of whitelisted addresses Returns the list of whitelisted withdrawal addresses for your account.",
+   "content": "{\"summary\":\"An array of whitelisted addresses\",\"description\":\"Returns the list of whitelisted withdrawal addresses for your account.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/wallets/whitelists\"}}",
+   "hitl": false,
+   "label": "reads an array of whitelisted addresses"
+  },
+  {
+   "key": "POST /v2/wallets/whitelists",
+   "searchable": "POST /v2/wallets/whitelists Request a new whitelisted address Submits a new whitelisted withdrawal address for your account. The chain is derived from the supplied asset symbol and address, and the same address cannot be whitelisted twice on the same chain.\n\nWhere travel rule reporting applies to your account, supply travel rule information for the destination wallet. Use the `Search VASPs` endpoint to find the VASP DID for the destination exchange. For a self-hosted wallet, set `beneficiary_is_self_hosted` to true. If the exchange is not in the directory, provide its information in `beneficiary_manual_entry`.\n\nNote that whitelisted addresses must wait at least 24 hours before they can be used as a withdrawal destination. address asset chain travel_rule_info",
+   "content": "{\"summary\":\"Request a new whitelisted address\",\"description\":\"Submits a new whitelisted withdrawal address for your account. The chain is derived from the supplied asset symbol and address, and the same address cannot be whitelisted twice on the same chain.\\n\\nWhere travel rule reporting applies to your account, supply travel rule information for the destination wallet. Use the `Search VASPs` endpoint to find the VASP DID for the destination exchange. For a self-hosted wallet, set `beneficiary_is_self_hosted` to true. If the exchange is not in the directory, provide its information in `beneficiary_manual_entry`.\\n\\nNote that whitelisted addresses must wait at least 24 hours before they can be used as a withdrawal destination.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/wallets/whitelists\",\"body\":{\"address?\":\"string\",\"asset?\":\"string\",\"chain?\":[\"SOL\",\"ETH\",\"BTC\",\"XRP\",\"ARB\"],\"travel_rule_info?\":{\"beneficiary_country_of_residence?\":\"string\",\"beneficiary_entity_name?\":\"string\",\"beneficiary_family_name?\":\"string\",\"beneficiary_geographic_address_building_number?\":\"string\",\"beneficiary_geographic_address_country?\":\"string\",\"beneficiary_geographic_address_post_code?\":\"string\",\"beneficiary_geographic_address_street_name?\":\"string\",\"beneficiary_geographic_address_town_name?\":\"string\",\"beneficiary_given_name?\":\"string\",\"beneficiary_is_self_hosted?\":\"boolean\",\"beneficiary_manual_entry?\":{\"vasp_name\":\"string\",\"vasp_website\":\"string\"},\"beneficiary_vasp_id?\":\"string\"}}}}",
+   "hitl": true,
+   "label": "requests a new whitelisted address"
+  },
+  {
+   "key": "DELETE /v2/wallets/whitelists/{whitelisted_address_id}",
+   "searchable": "DELETE /v2/wallets/whitelists/{whitelisted_address_id} Delete a whitelisted address Deletes a whitelisted withdrawal address by ID. Subsequent withdrawals targeting the deleted address will be rejected. whitelisted_address_id",
+   "content": "{\"summary\":\"Delete a whitelisted address\",\"description\":\"Deletes a whitelisted withdrawal address by ID. Subsequent withdrawals targeting the deleted address will be rejected.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/wallets/whitelists/{whitelisted_address_id}\",\"path_params\":{\"whitelisted_address_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a whitelisted address"
+  },
+  {
+   "key": "PATCH /v2/wallets/whitelists/{whitelisted_address_id}/travel-rule-info",
+   "searchable": "PATCH /v2/wallets/whitelists/{whitelisted_address_id}/travel-rule-info Update travel rule information for a whitelisted wallet You are required to supply travel rule information for the crypto wallets you're withdrawing to.\n\nIt is preferred that you use the `Search VASPs` endpoint to find the VASP DID for the exchange you are withdrawing to,\notherwise, if it's a self-hosted wallet, please set `beneficiary_is_self_hosted` to true.\n\nIf the exchange cannot be found in our directory, please supply the information manually using the `beneficiary_manual_entry` object. whitelisted_address_id travel_rule_info",
+   "content": "{\"summary\":\"Update travel rule information for a whitelisted wallet\",\"description\":\"You are required to supply travel rule information for the crypto wallets you're withdrawing to.\\n\\nIt is preferred that you use the `Search VASPs` endpoint to find the VASP DID for the exchange you are withdrawing to,\\notherwise, if it's a self-hosted wallet, please set `beneficiary_is_self_hosted` to true.\\n\\nIf the exchange cannot be found in our directory, please supply the information manually using the `beneficiary_manual_entry` object.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v2/wallets/whitelists/{whitelisted_address_id}/travel-rule-info\",\"path_params\":{\"whitelisted_address_id\":\"string\"},\"body\":{\"travel_rule_info\":{\"beneficiary_country_of_residence?\":\"string\",\"beneficiary_entity_name?\":\"string\",\"beneficiary_family_name?\":\"string\",\"beneficiary_geographic_address_building_number?\":\"string\",\"beneficiary_geographic_address_country?\":\"string\",\"beneficiary_geographic_address_post_code?\":\"string\",\"beneficiary_geographic_address_street_name?\":\"string\",\"beneficiary_geographic_address_town_name?\":\"string\",\"beneficiary_given_name?\":\"string\",\"beneficiary_is_self_hosted?\":\"boolean\",\"beneficiary_manual_entry?\":{\"vasp_name\":\"string\",\"vasp_website\":\"string\"},\"beneficiary_vasp_id?\":\"string\"}}}}",
+   "hitl": true,
+   "label": "updates travel rule information for a whitelisted wallet"
+  },
+  {
+   "key": "GET /v2/watchlists",
+   "searchable": "GET /v2/watchlists Get All Watchlists Returns the list of watchlists registered under the account.",
+   "content": "{\"summary\":\"Get All Watchlists\",\"description\":\"Returns the list of watchlists registered under the account.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/watchlists\"}}",
+   "hitl": false,
+   "label": "gets all Watchlists"
+  },
+  {
+   "key": "POST /v2/watchlists",
+   "searchable": "POST /v2/watchlists Create Watchlist Create a new watchlist with initial set of assets. name symbols",
+   "content": "{\"summary\":\"Create Watchlist\",\"description\":\"Create a new watchlist with initial set of assets.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/watchlists\",\"body\":{\"name\":\"string\",\"symbols?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "creates watchlist"
+  },
+  {
+   "key": "GET /v2/watchlists/{watchlist_id}",
+   "searchable": "GET /v2/watchlists/{watchlist_id} Get Watchlist by ID Returns a watchlist identified by the ID. watchlist_id",
+   "content": "{\"summary\":\"Get Watchlist by ID\",\"description\":\"Returns a watchlist identified by the ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/watchlists/{watchlist_id}\",\"path_params\":{\"watchlist_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets watchlist by ID"
+  },
+  {
+   "key": "PUT /v2/watchlists/{watchlist_id}",
+   "searchable": "PUT /v2/watchlists/{watchlist_id} Update Watchlist By Id Update the name and/or content of watchlist watchlist_id",
+   "content": "{\"summary\":\"Update Watchlist By Id\",\"description\":\"Update the name and/or content of watchlist\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/watchlists/{watchlist_id}\",\"path_params\":{\"watchlist_id\":\"string\"},\"body\":[\"any\",\"any\"]}}",
+   "hitl": true,
+   "label": "updates watchlist By Id"
+  },
+  {
+   "key": "POST /v2/watchlists/{watchlist_id}",
+   "searchable": "POST /v2/watchlists/{watchlist_id} Add Asset to Watchlist Append an asset for the symbol to the end of watchlist asset list watchlist_id symbol",
+   "content": "{\"summary\":\"Add Asset to Watchlist\",\"description\":\"Append an asset for the symbol to the end of watchlist asset list\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/watchlists/{watchlist_id}\",\"path_params\":{\"watchlist_id\":\"string\"},\"body\":{\"symbol?\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds asset to watchlist"
+  },
+  {
+   "key": "DELETE /v2/watchlists/{watchlist_id}",
+   "searchable": "DELETE /v2/watchlists/{watchlist_id} Delete Watchlist By Id Delete a watchlist. This is a permanent deletion. watchlist_id",
+   "content": "{\"summary\":\"Delete Watchlist By Id\",\"description\":\"Delete a watchlist. This is a permanent deletion.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/watchlists/{watchlist_id}\",\"path_params\":{\"watchlist_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes watchlist By Id"
+  },
+  {
+   "key": "DELETE /v2/watchlists/{watchlist_id}/{symbol}",
+   "searchable": "DELETE /v2/watchlists/{watchlist_id}/{symbol} Delete Symbol from Watchlist Delete one entry for an asset by symbol name watchlist_id symbol",
+   "content": "{\"summary\":\"Delete Symbol from Watchlist\",\"description\":\"Delete one entry for an asset by symbol name\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/watchlists/{watchlist_id}/{symbol}\",\"path_params\":{\"watchlist_id\":\"string\",\"symbol\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes symbol from watchlist"
+  },
+  {
+   "key": "GET /v2/watchlists:by_name",
+   "searchable": "GET /v2/watchlists:by_name Get Watchlist by Name You can also call GET, PUT, POST and DELETE with watchlist name with another endpoint /v2/watchlists:by_name and query parameter name=<watchlist_name>, instead of /v2/watchlists/{watchlist_id} endpoints\n\nReturns a watchlist by name name",
+   "content": "{\"summary\":\"Get Watchlist by Name\",\"description\":\"You can also call GET, PUT, POST and DELETE with watchlist name with another endpoint /v2/watchlists:by_name and query parameter name=<watchlist_name>, instead of /v2/watchlists/{watchlist_id} endpoints\\n\\nReturns a watchlist by name\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/watchlists:by_name\",\"query\":{\"name\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets watchlist by name"
+  },
+  {
+   "key": "PUT /v2/watchlists:by_name",
+   "searchable": "PUT /v2/watchlists:by_name Update Watchlist By Name Update the name and/or content of watchlist name",
+   "content": "{\"summary\":\"Update Watchlist By Name\",\"description\":\"Update the name and/or content of watchlist\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/watchlists:by_name\",\"query\":{\"name\":\"string\"},\"body\":[\"any\",\"any\"]}}",
+   "hitl": true,
+   "label": "updates watchlist by name"
+  },
+  {
+   "key": "POST /v2/watchlists:by_name",
+   "searchable": "POST /v2/watchlists:by_name Add Asset to Watchlist By Name Append an asset for the symbol to the end of watchlist asset list name symbol",
+   "content": "{\"summary\":\"Add Asset to Watchlist By Name\",\"description\":\"Append an asset for the symbol to the end of watchlist asset list\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/watchlists:by_name\",\"query\":{\"name\":\"string\"},\"body\":{\"symbol?\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds asset to watchlist by name"
+  },
+  {
+   "key": "DELETE /v2/watchlists:by_name",
+   "searchable": "DELETE /v2/watchlists:by_name Delete Watchlist By Name Delete a watchlist. This is a permanent deletion. name",
+   "content": "{\"summary\":\"Delete Watchlist By Name\",\"description\":\"Delete a watchlist. This is a permanent deletion.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/watchlists:by_name\",\"query\":{\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes watchlist by name"
+  },
+  {
+   "key": "GET /v3/calendar/{market}",
+   "searchable": "GET /v3/calendar/{market} Get Market Calendar This endpoint returns the market calendar. market start end timezone",
+   "content": "{\"summary\":\"Get Market Calendar\",\"description\":\"This endpoint returns the market calendar.\",\"api\":{\"method\":\"GET\",\"path\":\"/v3/calendar/{market}\",\"path_params\":{\"market\":[\"BMO\",\"BNYM\",\"BOATS\",\"BOSS\",\"BRUCE\",\"CEUX\",\"CHIX\",\"FX\",\"HKEX\",\"IEX\",\"IEXG\",\"ISE\",\"JPX\",\"KRX\",\"LSE\",\"MTA\",\"MTAA\",\"NASDAQ\",\"NYSE\",\"OCEA\",\"OPRA\",\"OTC\",\"OTCM\",\"SIFMA\",\"TADAWUL\",\"XADS\",\"XAMS\",\"XBRU\",\"XCSE\",\"XDUB\",\"XDFM\",\"XETR\",\"XETRA\",\"XHEL\",\"XHKG\",\"XKRX\",\"XLIS\",\"XLON\",\"XMIL\",\"XNAS\",\"XNYS\",\"XOSL\",\"XPAR\",\"XSAU\",\"XSTO\",\"XTKS\"]},\"query\":{\"start?\":\"string\",\"end?\":\"string\",\"timezone?\":[\"UTC\"]}}}",
+   "hitl": false,
+   "label": "gets market calendar"
+  },
+  {
+   "key": "GET /v3/clock",
+   "searchable": "GET /v3/clock Get Market Clock This API serves information about multiple markets: the current time, if it's a market day, the current phase of the market, etc.\n markets time",
+   "content": "{\"summary\":\"Get Market Clock\",\"description\":\"This API serves information about multiple markets: the current time, if it's a market day, the current phase of the market, etc.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v3/clock\",\"query\":{\"markets?\":\"string\",\"time?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets market clock"
+  }
+ ]
+}

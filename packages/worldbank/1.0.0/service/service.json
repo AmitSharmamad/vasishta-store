@@ -1,0 +1,226 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.worldbank.org/v2",
+  "version": "v2"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.worldbank.org"
+  ],
+  "allowed_headers": [],
+  "type": "public"
+ },
+ "documents": [
+  {
+   "key": "GET /country",
+   "searchable": "GET /country List countries and aggregates Lists all countries with ISO 3166-1 alpha-3 and alpha-2 codes, name, region, admin region, income level, lending type, capital city, longitude and latitude. The list also contains aggregates (regions, income levels, lending types). Where ISO codes do not exist, World Bank codes are returned (e.g. Channel Islands CHI / JG). Filter to the countries of an aggregate with region, incomelevel or lendingtype. region incomelevel lendingtype page per_page format",
+   "content": "{\"summary\":\"List countries and aggregates\",\"description\":\"Lists all countries with ISO 3166-1 alpha-3 and alpha-2 codes, name, region, admin region, income level, lending type, capital city, longitude and latitude. The list also contains aggregates (regions, income levels, lending types). Where ISO codes do not exist, World Bank codes are returned (e.g. Channel Islands CHI / JG). Filter to the countries of an aggregate with region, incomelevel or lendingtype.\",\"api\":{\"method\":\"GET\",\"path\":\"/country\",\"query\":{\"region?\":\"string\",\"incomelevel?\":\"string\",\"lendingtype?\":\"string\",\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists countries and aggregates"
+  },
+  {
+   "key": "GET /country/{country}",
+   "searchable": "GET /country/{country} Get a country or aggregate Returns one or more countries (or aggregates) with codes, region, income level, lending type, capital city and coordinates; shows which aggregate groups a country belongs to. country page per_page format",
+   "content": "{\"summary\":\"Get a country or aggregate\",\"description\":\"Returns one or more countries (or aggregates) with codes, region, income level, lending type, capital city and coordinates; shows which aggregate groups a country belongs to.\",\"api\":{\"method\":\"GET\",\"path\":\"/country/{country}\",\"path_params\":{\"country\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "gets a country or aggregate"
+  },
+  {
+   "key": "GET /country/{country}/indicator/{indicator}",
+   "searchable": "GET /country/{country}/indicator/{indicator} Get indicator data for countries Returns time series values of one or more indicators for one or more countries or aggregates (regions, income levels, lending groups), e.g. /country/br/indicator/NY.GDP.MKTP.CD?date=2006. Each observation carries indicator, country, countryiso3code, date, value, unit, obs_status (e.g. F = forecast) and decimal; the paging header includes the date of the source's last update. Several indicators can be requested at once by separating codes with semicolons, but then `source` is required and at most 60 indicators are allowed. Use date for a year, month (2012M01) or quarter (2013Q1), ranges with a colon, or YTD:2013; or use mrv / mrnev for the most recent values. country indicator date mrv mrnev gapfill frequency source footnote ctrycode scale page per_page format",
+   "content": "{\"summary\":\"Get indicator data for countries\",\"description\":\"Returns time series values of one or more indicators for one or more countries or aggregates (regions, income levels, lending groups), e.g. /country/br/indicator/NY.GDP.MKTP.CD?date=2006. Each observation carries indicator, country, countryiso3code, date, value, unit, obs_status (e.g. F = forecast) and decimal; the paging header includes the date of the source's last update. Several indicators can be requested at once by separating codes with semicolons, but then `source` is required and at most 60 indicators are allowed. Use date for a year, month (2012M01) or quarter (2013Q1), ranges with a colon, or YTD:2013; or use mrv / mrnev for the most recent values.\",\"api\":{\"method\":\"GET\",\"path\":\"/country/{country}/indicator/{indicator}\",\"path_params\":{\"country\":\"string\",\"indicator\":\"string\"},\"query\":{\"date?\":\"string\",\"mrv?\":\"integer\",\"mrnev?\":\"integer\",\"gapfill?\":[\"Y\",\"N\"],\"frequency?\":[\"Q\",\"M\",\"Y\"],\"source?\":\"integer\",\"footnote?\":[\"y\",\"n\"],\"ctrycode?\":[\"y\",\"n\"],\"scale?\":[\"y\",\"n\"],\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\",\"jsonstat\"]}}}",
+   "hitl": false,
+   "label": "gets indicator data for countries"
+  },
+  {
+   "key": "GET /indicator",
+   "searchable": "GET /indicator List indicators Lists all indicators with code, name, unit, source ID, source note, source organization and topics. There are about 16,000; page through with page / per_page. topic source page per_page format",
+   "content": "{\"summary\":\"List indicators\",\"description\":\"Lists all indicators with code, name, unit, source ID, source note, source organization and topics. There are about 16,000; page through with page / per_page.\",\"api\":{\"method\":\"GET\",\"path\":\"/indicator\",\"query\":{\"topic?\":\"integer\",\"source?\":\"integer\",\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists indicators"
+  },
+  {
+   "key": "GET /indicator/{indicator}",
+   "searchable": "GET /indicator/{indicator} Get an indicator definition Returns the definition of an indicator: code, name, unit, source, source note, source organization and topics. Indicators can belong to several sources; pass source to get it from a specific one. indicator source page per_page format",
+   "content": "{\"summary\":\"Get an indicator definition\",\"description\":\"Returns the definition of an indicator: code, name, unit, source, source note, source organization and topics. Indicators can belong to several sources; pass source to get it from a specific one.\",\"api\":{\"method\":\"GET\",\"path\":\"/indicator/{indicator}\",\"path_params\":{\"indicator\":\"string\"},\"query\":{\"source?\":\"integer\",\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "gets an indicator definition"
+  },
+  {
+   "key": "GET /source/{source}/indicator/{indicator}",
+   "searchable": "GET /source/{source}/indicator/{indicator} Get an indicator definition from a specific source URL-based form of /indicator/{indicator}?source=: returns the indicator as defined in the given source. source indicator page per_page format",
+   "content": "{\"summary\":\"Get an indicator definition from a specific source\",\"description\":\"URL-based form of /indicator/{indicator}?source=: returns the indicator as defined in the given source.\",\"api\":{\"method\":\"GET\",\"path\":\"/source/{source}/indicator/{indicator}\",\"path_params\":{\"source\":\"integer\",\"indicator\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "gets an indicator definition from a specific source"
+  },
+  {
+   "key": "GET /topic",
+   "searchable": "GET /topic List topics Lists all topics: the high-level categories (Agriculture & Rural Development, Education, Trade, ...) to which indicators are mapped. page per_page format",
+   "content": "{\"summary\":\"List topics\",\"description\":\"Lists all topics: the high-level categories (Agriculture & Rural Development, Education, Trade, ...) to which indicators are mapped.\",\"api\":{\"method\":\"GET\",\"path\":\"/topic\",\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists topics"
+  },
+  {
+   "key": "GET /topic/{topic}",
+   "searchable": "GET /topic/{topic} Get topics by ID Returns one or more topics. topic page per_page format",
+   "content": "{\"summary\":\"Get topics by ID\",\"description\":\"Returns one or more topics.\",\"api\":{\"method\":\"GET\",\"path\":\"/topic/{topic}\",\"path_params\":{\"topic\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "gets topics by ID"
+  },
+  {
+   "key": "GET /topic/{topic}/indicator",
+   "searchable": "GET /topic/{topic}/indicator List indicators under a topic Lists all indicators mapped to a topic (same as /indicator?topic=). topic page per_page format",
+   "content": "{\"summary\":\"List indicators under a topic\",\"description\":\"Lists all indicators mapped to a topic (same as /indicator?topic=).\",\"api\":{\"method\":\"GET\",\"path\":\"/topic/{topic}/indicator\",\"path_params\":{\"topic\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists indicators under a topic"
+  },
+  {
+   "key": "GET /region",
+   "searchable": "GET /region List region codes Returns the definition list of all region codes (with World Bank and ISO 2 codes). Region codes can be used in place of a country code in data queries. page per_page format",
+   "content": "{\"summary\":\"List region codes\",\"description\":\"Returns the definition list of all region codes (with World Bank and ISO 2 codes). Region codes can be used in place of a country code in data queries.\",\"api\":{\"method\":\"GET\",\"path\":\"/region\",\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists region codes"
+  },
+  {
+   "key": "GET /region/{region}",
+   "searchable": "GET /region/{region} Get regions by code Returns the definition of one or more regions. region page per_page format",
+   "content": "{\"summary\":\"Get regions by code\",\"description\":\"Returns the definition of one or more regions.\",\"api\":{\"method\":\"GET\",\"path\":\"/region/{region}\",\"path_params\":{\"region\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "gets regions by code"
+  },
+  {
+   "key": "GET /incomelevel",
+   "searchable": "GET /incomelevel List income level codes Returns the definition list of all income level codes (e.g. LIC, UMC, HIC). page per_page format",
+   "content": "{\"summary\":\"List income level codes\",\"description\":\"Returns the definition list of all income level codes (e.g. LIC, UMC, HIC).\",\"api\":{\"method\":\"GET\",\"path\":\"/incomelevel\",\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists income level codes"
+  },
+  {
+   "key": "GET /incomelevel/{incomelevel}",
+   "searchable": "GET /incomelevel/{incomelevel} Get income levels by code Returns the definition of one or more income levels. incomelevel page per_page format",
+   "content": "{\"summary\":\"Get income levels by code\",\"description\":\"Returns the definition of one or more income levels.\",\"api\":{\"method\":\"GET\",\"path\":\"/incomelevel/{incomelevel}\",\"path_params\":{\"incomelevel\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "gets income levels by code"
+  },
+  {
+   "key": "GET /lendingtype",
+   "searchable": "GET /lendingtype List lending type codes Returns the definition list of all lending type codes (e.g. IBD, IDB). The docs also show the plural form /lendingtypes for this list. page per_page format",
+   "content": "{\"summary\":\"List lending type codes\",\"description\":\"Returns the definition list of all lending type codes (e.g. IBD, IDB). The docs also show the plural form /lendingtypes for this list.\",\"api\":{\"method\":\"GET\",\"path\":\"/lendingtype\",\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists lending type codes"
+  },
+  {
+   "key": "GET /lendingtype/{lendingtype}",
+   "searchable": "GET /lendingtype/{lendingtype} Get lending types by code Returns the definition of one or more lending types. lendingtype page per_page format",
+   "content": "{\"summary\":\"Get lending types by code\",\"description\":\"Returns the definition of one or more lending types.\",\"api\":{\"method\":\"GET\",\"path\":\"/lendingtype/{lendingtype}\",\"path_params\":{\"lendingtype\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "gets lending types by code"
+  },
+  {
+   "key": "GET /languages",
+   "searchable": "GET /languages List supported languages Returns all the languages supported by the API (code, name, native form). page per_page format",
+   "content": "{\"summary\":\"List supported languages\",\"description\":\"Returns all the languages supported by the API (code, name, native form).\",\"api\":{\"method\":\"GET\",\"path\":\"/languages\",\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists supported languages"
+  },
+  {
+   "key": "GET /sources",
+   "searchable": "GET /sources List data sources Lists the source databases with last-updated date, ID, name, World Bank source code, description, URL, data availability (Y/N), metadata availability (Y/N) and number of concepts. page per_page format",
+   "content": "{\"summary\":\"List data sources\",\"description\":\"Lists the source databases with last-updated date, ID, name, World Bank source code, description, URL, data availability (Y/N), metadata availability (Y/N) and number of concepts.\",\"api\":{\"method\":\"GET\",\"path\":\"/sources\",\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists data sources"
+  },
+  {
+   "key": "GET /sources/{source}",
+   "searchable": "GET /sources/{source} Get a data source Returns information about one source database. source page per_page format",
+   "content": "{\"summary\":\"Get a data source\",\"description\":\"Returns information about one source database.\",\"api\":{\"method\":\"GET\",\"path\":\"/sources/{source}\",\"path_params\":{\"source\":\"integer\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "gets a data source"
+  },
+  {
+   "key": "GET /sources/{source}/concepts",
+   "searchable": "GET /sources/{source}/concepts List the concepts of a source Lists the concepts (dimensions, e.g. Country, Series, Time) of a source. source page per_page format",
+   "content": "{\"summary\":\"List the concepts of a source\",\"description\":\"Lists the concepts (dimensions, e.g. Country, Series, Time) of a source.\",\"api\":{\"method\":\"GET\",\"path\":\"/sources/{source}/concepts\",\"path_params\":{\"source\":\"integer\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists the concepts of a source"
+  },
+  {
+   "key": "GET /sources/{source}/concepts/metadata",
+   "searchable": "GET /sources/{source}/concepts/metadata List the metadata concepts of a source Lists all concepts of a source that have metadata (Metadata API), e.g. Country, Series, Country-Series. source page per_page format",
+   "content": "{\"summary\":\"List the metadata concepts of a source\",\"description\":\"Lists all concepts of a source that have metadata (Metadata API), e.g. Country, Series, Country-Series.\",\"api\":{\"method\":\"GET\",\"path\":\"/sources/{source}/concepts/metadata\",\"path_params\":{\"source\":\"integer\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists the metadata concepts of a source"
+  },
+  {
+   "key": "GET /sources/{source}/concepts/{concept}/metadata",
+   "searchable": "GET /sources/{source}/concepts/{concept}/metadata Get a metadata concept of a source Returns the detail (variables) of one concept of a source in the Metadata API. source concept page per_page format",
+   "content": "{\"summary\":\"Get a metadata concept of a source\",\"description\":\"Returns the detail (variables) of one concept of a source in the Metadata API.\",\"api\":{\"method\":\"GET\",\"path\":\"/sources/{source}/concepts/{concept}/metadata\",\"path_params\":{\"source\":\"integer\",\"concept\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "gets a metadata concept of a source"
+  },
+  {
+   "key": "GET /sources/{source}/metatypes",
+   "searchable": "GET /sources/{source}/metatypes List the metatypes of a source Lists the types of metadata available for a source (e.g. Region, Income Group, Periodicity, Source) with source ID, concept ID, metatype ID and detail. source page per_page format",
+   "content": "{\"summary\":\"List the metatypes of a source\",\"description\":\"Lists the types of metadata available for a source (e.g. Region, Income Group, Periodicity, Source) with source ID, concept ID, metatype ID and detail.\",\"api\":{\"method\":\"GET\",\"path\":\"/sources/{source}/metatypes\",\"path_params\":{\"source\":\"integer\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists the metatypes of a source"
+  },
+  {
+   "key": "GET /sources/{source}/concepts/{concept}/metatypes",
+   "searchable": "GET /sources/{source}/concepts/{concept}/metatypes List the metatypes of a concept Lists the metatypes that belong to one concept of a source. source concept page per_page format",
+   "content": "{\"summary\":\"List the metatypes of a concept\",\"description\":\"Lists the metatypes that belong to one concept of a source.\",\"api\":{\"method\":\"GET\",\"path\":\"/sources/{source}/concepts/{concept}/metatypes\",\"path_params\":{\"source\":\"integer\",\"concept\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists the metatypes of a concept"
+  },
+  {
+   "key": "GET /sources/{source}/{concept}/{variables}/metatypes/{metatypes}/metadata",
+   "searchable": "GET /sources/{source}/{concept}/{variables}/metatypes/{metatypes}/metadata Get metadata for concept variables Returns metadata for a combination of source, concept variables and metatypes, e.g. /sources/2/country/usa;jpn/metatypes/incomegroup/metadata gives the income group of the United States and Japan. source concept variables metatypes page per_page format",
+   "content": "{\"summary\":\"Get metadata for concept variables\",\"description\":\"Returns metadata for a combination of source, concept variables and metatypes, e.g. /sources/2/country/usa;jpn/metatypes/incomegroup/metadata gives the income group of the United States and Japan.\",\"api\":{\"method\":\"GET\",\"path\":\"/sources/{source}/{concept}/{variables}/metatypes/{metatypes}/metadata\",\"path_params\":{\"source\":\"integer\",\"concept\":\"string\",\"variables\":\"string\",\"metatypes\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "gets metadata for concept variables"
+  },
+  {
+   "key": "GET /sources/{source}/search/{keyword}",
+   "searchable": "GET /sources/{source}/search/{keyword} Search the metadata of a source Retrieves metadata of a source by keyword, e.g. /sources/2/search/solid%20fuel. source keyword page per_page format",
+   "content": "{\"summary\":\"Search the metadata of a source\",\"description\":\"Retrieves metadata of a source by keyword, e.g. /sources/2/search/solid%20fuel.\",\"api\":{\"method\":\"GET\",\"path\":\"/sources/{source}/search/{keyword}\",\"path_params\":{\"source\":\"integer\",\"keyword\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "searches the metadata of a source"
+  },
+  {
+   "key": "GET /sources/{source}/concepts/data",
+   "searchable": "GET /sources/{source}/concepts/data List the data concepts of a source Advanced data queries (beta): lists all concepts (dimensions) of a source that can be combined in a data query. source page per_page format",
+   "content": "{\"summary\":\"List the data concepts of a source\",\"description\":\"Advanced data queries (beta): lists all concepts (dimensions) of a source that can be combined in a data query.\",\"api\":{\"method\":\"GET\",\"path\":\"/sources/{source}/concepts/data\",\"path_params\":{\"source\":\"integer\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists the data concepts of a source"
+  },
+  {
+   "key": "GET /sources/{source}/concepts/{concept}/data",
+   "searchable": "GET /sources/{source}/concepts/{concept}/data Get a data concept of a source Advanced data queries (beta): returns the detail of one concept of a source, e.g. /sources/57/concepts/country/data. source concept page per_page format",
+   "content": "{\"summary\":\"Get a data concept of a source\",\"description\":\"Advanced data queries (beta): returns the detail of one concept of a source, e.g. /sources/57/concepts/country/data.\",\"api\":{\"method\":\"GET\",\"path\":\"/sources/{source}/concepts/{concept}/data\",\"path_params\":{\"source\":\"integer\",\"concept\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "gets a data concept of a source"
+  },
+  {
+   "key": "GET /sources/{source}/{concept}/data",
+   "searchable": "GET /sources/{source}/{concept}/data List the variables of a concept Advanced data queries (beta): lists all variables of a concept of a source (e.g. every country in the source) with concept ID/name and variable ID/name. source concept page per_page format",
+   "content": "{\"summary\":\"List the variables of a concept\",\"description\":\"Advanced data queries (beta): lists all variables of a concept of a source (e.g. every country in the source) with concept ID/name and variable ID/name.\",\"api\":{\"method\":\"GET\",\"path\":\"/sources/{source}/{concept}/data\",\"path_params\":{\"source\":\"integer\",\"concept\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists the variables of a concept"
+  },
+  {
+   "key": "GET /sources/{source}/{concept}/{variable}/data",
+   "searchable": "GET /sources/{source}/{concept}/{variable}/data Get a variable of a concept Advanced data queries (beta): returns one variable of a concept, e.g. /sources/57/country/ALB/data. source concept variable page per_page format",
+   "content": "{\"summary\":\"Get a variable of a concept\",\"description\":\"Advanced data queries (beta): returns one variable of a concept, e.g. /sources/57/country/ALB/data.\",\"api\":{\"method\":\"GET\",\"path\":\"/sources/{source}/{concept}/{variable}/data\",\"path_params\":{\"source\":\"integer\",\"concept\":\"string\",\"variable\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "gets a variable of a concept"
+  },
+  {
+   "key": "GET /sources/{source}/country/{country}/series/{series}/time/{time}/version/{version}/data",
+   "searchable": "GET /sources/{source}/country/{country}/series/{series}/time/{time}/version/{version}/data Get data for a country, series, time and version Advanced data query (beta) for a source with the concepts Country, Series, Time and Version, as documented for source 57 (WDI Database Archives): e.g. /sources/57/country/ALB/series/SP.POP.TOTL/time/yr1975/version/199704/data. Use all for a concept to get every value. Other sources have other concept combinations (see /sources/{source}/concepts); only this combination is shown in the docs. source country series time version page per_page format",
+   "content": "{\"summary\":\"Get data for a country, series, time and version\",\"description\":\"Advanced data query (beta) for a source with the concepts Country, Series, Time and Version, as documented for source 57 (WDI Database Archives): e.g. /sources/57/country/ALB/series/SP.POP.TOTL/time/yr1975/version/199704/data. Use all for a concept to get every value. Other sources have other concept combinations (see /sources/{source}/concepts); only this combination is shown in the docs.\",\"api\":{\"method\":\"GET\",\"path\":\"/sources/{source}/country/{country}/series/{series}/time/{time}/version/{version}/data\",\"path_params\":{\"source\":\"integer\",\"country\":\"string\",\"series\":\"string\",\"time\":\"string\",\"version\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"format\":[\"json\",\"jsonstat\"]}}}",
+   "hitl": false,
+   "label": "gets data for a country, series, time and version"
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "SEC EDGAR data APIs (data.sec.gov)",
+  "version": "1.0",
+  "description": "RESTful JSON APIs from the U.S. Securities and Exchange Commission: filing history by filer and XBRL financial statement data (forms 10-Q, 10-K, 8-K, 20-F, 40-F, 6-K and variants). No authentication or API key. Every request must declare a User-Agent header identifying the caller in the form \"Sample Company Name AdminContact@samplecompany.com\"; undeclared automated traffic is blocked. Fair-access limit: no more than 10 requests per second per user in total. No CORS. Data is updated in real time (submissions under a second, XBRL under a minute). info.version is nominal: the SEC does not version these APIs."
+ },
+ "servers": [
+  {
+   "url": "https://data.sec.gov"
+  }
+ ],
+ "security": [],
+ "paths": {
+  "/submissions/CIK{cik}.json": {
+   "get": {
+    "operationId": "getSubmissions",
+    "summary": "Get the filing history of an entity",
+    "description": "Returns an entity's current filing history plus metadata such as current name, former names, tickers and exchanges, SIC code and addresses. `filings.recent` holds at least one year of filings or the 1,000 most recent (whichever is more) as compact columnar arrays. If the entity has more filings, `filings.files` lists additional JSON files with the date range each one covers.",
+    "parameters": [
+     {
+      "name": "cik",
+      "in": "path",
+      "required": true,
+      "description": "The entity's 10-digit central index key (CIK), including leading zeros, e.g. 0000320193.",
+      "schema": {
+       "type": "string",
+       "pattern": "^[0-9]{10}$"
+      }
+     },
+     {
+      "name": "User-Agent",
+      "in": "header",
+      "required": true,
+      "description": "Required by SEC fair-access policy: identify yourself, e.g. \"Sample Company Name AdminContact@samplecompany.com\". Requests without a declared user agent are rejected.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/submissions/CIK{cik}-submissions-{page}.json": {
+   "get": {
+    "operationId": "getSubmissionsPage",
+    "summary": "Get an older page of an entity filing history",
+    "description": "Returns one of the additional filing-history files named in `filings.files[].name` of the main submissions response (for example CIK0000320193-submissions-001.json), in the same columnar layout as `filings.recent`. The URL pattern is taken from those file names; the docs only say that `files` contains an array of additional JSON files.",
+    "parameters": [
+     {
+      "name": "cik",
+      "in": "path",
+      "required": true,
+      "description": "The entity's 10-digit central index key (CIK), including leading zeros, e.g. 0000320193.",
+      "schema": {
+       "type": "string",
+       "pattern": "^[0-9]{10}$"
+      }
+     },
+     {
+      "name": "page",
+      "in": "path",
+      "required": true,
+      "description": "Three-digit sequence number from the file name in `filings.files`, e.g. 001.",
+      "schema": {
+       "type": "string",
+       "pattern": "^[0-9]{3}$"
+      }
+     },
+     {
+      "name": "User-Agent",
+      "in": "header",
+      "required": true,
+      "description": "Required by SEC fair-access policy: identify yourself, e.g. \"Sample Company Name AdminContact@samplecompany.com\". Requests without a declared user agent are rejected.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/xbrl/companyconcept/CIK{cik}/{taxonomy}/{tag}.json": {
+   "get": {
+    "operationId": "getCompanyConcept",
+    "summary": "Get all disclosures of one XBRL concept for a company",
+    "description": "Returns all the XBRL disclosures from a single company (CIK) and concept (a taxonomy and tag) in one JSON document, with a separate array of facts for each unit of measure the company disclosed (e.g. USD and CAD). Only facts in non-custom taxonomies that apply to the entire filing entity are included.",
+    "parameters": [
+     {
+      "name": "cik",
+      "in": "path",
+      "required": true,
+      "description": "The entity's 10-digit central index key (CIK), including leading zeros, e.g. 0000320193.",
+      "schema": {
+       "type": "string",
+       "pattern": "^[0-9]{10}$"
+      }
+     },
+     {
+      "name": "taxonomy",
+      "in": "path",
+      "required": true,
+      "description": "Non-custom XBRL taxonomy, e.g. us-gaap, ifrs-full, dei or srt.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "tag",
+      "in": "path",
+      "required": true,
+      "description": "XBRL concept tag within the taxonomy, e.g. AccountsPayableCurrent.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "User-Agent",
+      "in": "header",
+      "required": true,
+      "description": "Required by SEC fair-access policy: identify yourself, e.g. \"Sample Company Name AdminContact@samplecompany.com\". Requests without a declared user agent are rejected.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/xbrl/companyfacts/CIK{cik}.json": {
+   "get": {
+    "operationId": "getCompanyFacts",
+    "summary": "Get all XBRL facts for a company",
+    "description": "Returns all the company-concept data for a company in a single call: every XBRL fact in non-custom taxonomies, grouped by taxonomy, tag and unit. Responses can be several megabytes.",
+    "parameters": [
+     {
+      "name": "cik",
+      "in": "path",
+      "required": true,
+      "description": "The entity's 10-digit central index key (CIK), including leading zeros, e.g. 0000320193.",
+      "schema": {
+       "type": "string",
+       "pattern": "^[0-9]{10}$"
+      }
+     },
+     {
+      "name": "User-Agent",
+      "in": "header",
+      "required": true,
+      "description": "Required by SEC fair-access policy: identify yourself, e.g. \"Sample Company Name AdminContact@samplecompany.com\". Requests without a declared user agent are rejected.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/xbrl/frames/{taxonomy}/{tag}/{unit}/{period}.json": {
+   "get": {
+    "operationId": "getFrame",
+    "summary": "Get one XBRL fact per company for a period",
+    "description": "Aggregates one fact for each reporting entity: the last filed fact that most closely fits the calendar period requested. Supports annual, quarterly and instantaneous data. Frames are assembled by the dates that best align with a calendar quarter or year, so start and end dates of facts within a frame differ between companies.",
+    "parameters": [
+     {
+      "name": "taxonomy",
+      "in": "path",
+      "required": true,
+      "description": "Non-custom XBRL taxonomy, e.g. us-gaap, ifrs-full, dei or srt.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "tag",
+      "in": "path",
+      "required": true,
+      "description": "XBRL concept tag within the taxonomy, e.g. AccountsPayableCurrent.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "unit",
+      "in": "path",
+      "required": true,
+      "description": "Unit of measure, e.g. USD, shares, pure (the XBRL default). A numerator and denominator are joined with \"-per-\", e.g. USD-per-shares.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "period",
+      "in": "path",
+      "required": true,
+      "description": "Calendar period: CY#### for annual data (365 days +/- 30), CY####Q# for quarterly data (91 days +/- 30), CY####Q#I for instantaneous data, e.g. CY2019Q1I.",
+      "schema": {
+       "type": "string",
+       "pattern": "^CY[0-9]{4}(Q[1-4]I?)?$"
+      }
+     },
+     {
+      "name": "User-Agent",
+      "in": "header",
+      "required": true,
+      "description": "Required by SEC fair-access policy: identify yourself, e.g. \"Sample Company Name AdminContact@samplecompany.com\". Requests without a declared user agent are rejected.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {}
+ }
+}

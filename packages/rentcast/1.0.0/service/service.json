@@ -1,0 +1,88 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.rentcast.io/v1",
+  "version": "1.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.rentcast.io"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "X-Api-Key"
+ },
+ "documents": [
+  {
+   "key": "GET /properties",
+   "searchable": "GET /properties Property Records Search for property records in a geographical area, or by a specific address. address city state zipCode latitude longitude radius propertyType bedrooms bathrooms squareFootage lotSize yearBuilt saleDateRange limit offset includeTotalCount",
+   "content": "{\"summary\":\"Property Records\",\"description\":\"Search for property records in a geographical area, or by a specific address.\",\"api\":{\"method\":\"GET\",\"path\":\"/properties\",\"query\":{\"address?\":\"string\",\"city?\":\"string\",\"state?\":\"string\",\"zipCode?\":\"string\",\"latitude?\":\"number\",\"longitude?\":\"number\",\"radius?\":\"number\",\"propertyType?\":[\"Single Family\",\"Condo\",\"Townhouse\",\"Manufactured\",\"Multi-Family\",\"Apartment\",\"Land\"],\"bedrooms?\":\"string\",\"bathrooms?\":\"string\",\"squareFootage?\":\"string\",\"lotSize?\":\"string\",\"yearBuilt?\":\"string\",\"saleDateRange?\":\"string\",\"limit?\":\"integer\",\"offset?\":\"integer\",\"includeTotalCount?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads property Records"
+  },
+  {
+   "key": "GET /properties/random",
+   "searchable": "GET /properties/random Random Property Records Returns a list of property records selected at random. limit",
+   "content": "{\"summary\":\"Random Property Records\",\"description\":\"Returns a list of property records selected at random.\",\"api\":{\"method\":\"GET\",\"path\":\"/properties/random\",\"query\":{\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads random property records"
+  },
+  {
+   "key": "GET /properties/{id}",
+   "searchable": "GET /properties/{id} Property Record by Id Returns a single property record matching the specified id. id",
+   "content": "{\"summary\":\"Property Record by Id\",\"description\":\"Returns a single property record matching the specified id.\",\"api\":{\"method\":\"GET\",\"path\":\"/properties/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads property Record by Id"
+  },
+  {
+   "key": "GET /avm/value",
+   "searchable": "GET /avm/value Value Estimate Returns a property value estimate and comparable properties. address latitude longitude propertyType bedrooms bathrooms squareFootage maxRadius daysOld compCount lookupSubjectAttributes",
+   "content": "{\"summary\":\"Value Estimate\",\"description\":\"Returns a property value estimate and comparable properties.\",\"api\":{\"method\":\"GET\",\"path\":\"/avm/value\",\"query\":{\"address?\":\"string\",\"latitude?\":\"number\",\"longitude?\":\"number\",\"propertyType?\":[\"Single Family\",\"Condo\",\"Townhouse\",\"Manufactured\",\"Multi-Family\",\"Apartment\",\"Land\"],\"bedrooms?\":\"number\",\"bathrooms?\":\"number\",\"squareFootage?\":\"number\",\"maxRadius?\":\"number\",\"daysOld?\":\"integer\",\"compCount?\":\"integer\",\"lookupSubjectAttributes?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads value Estimate"
+  },
+  {
+   "key": "GET /avm/rent/long-term",
+   "searchable": "GET /avm/rent/long-term Rent Estimate Returns a property rent estimate and comparable properties. address latitude longitude propertyType bedrooms bathrooms squareFootage maxRadius daysOld compCount lookupSubjectAttributes",
+   "content": "{\"summary\":\"Rent Estimate\",\"description\":\"Returns a property rent estimate and comparable properties.\",\"api\":{\"method\":\"GET\",\"path\":\"/avm/rent/long-term\",\"query\":{\"address?\":\"string\",\"latitude?\":\"number\",\"longitude?\":\"number\",\"propertyType?\":[\"Single Family\",\"Condo\",\"Townhouse\",\"Manufactured\",\"Multi-Family\",\"Apartment\"],\"bedrooms?\":\"number\",\"bathrooms?\":\"number\",\"squareFootage?\":\"number\",\"maxRadius?\":\"number\",\"daysOld?\":\"integer\",\"compCount?\":\"integer\",\"lookupSubjectAttributes?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads rent Estimate"
+  },
+  {
+   "key": "GET /listings/sale",
+   "searchable": "GET /listings/sale Sale Listings Search for sale listings in a geographical area, or by a specific address. address city state zipCode latitude longitude radius propertyType bedrooms bathrooms squareFootage lotSize yearBuilt status price daysOld limit offset includeTotalCount",
+   "content": "{\"summary\":\"Sale Listings\",\"description\":\"Search for sale listings in a geographical area, or by a specific address.\",\"api\":{\"method\":\"GET\",\"path\":\"/listings/sale\",\"query\":{\"address?\":\"string\",\"city?\":\"string\",\"state?\":\"string\",\"zipCode?\":\"string\",\"latitude?\":\"number\",\"longitude?\":\"number\",\"radius?\":\"number\",\"propertyType?\":[\"Single Family\",\"Condo\",\"Townhouse\",\"Manufactured\",\"Multi-Family\",\"Apartment\",\"Land\"],\"bedrooms?\":\"string\",\"bathrooms?\":\"string\",\"squareFootage?\":\"string\",\"lotSize?\":\"string\",\"yearBuilt?\":\"string\",\"status?\":[\"Active\",\"Inactive\"],\"price?\":\"string\",\"daysOld?\":\"string\",\"limit?\":\"integer\",\"offset?\":\"integer\",\"includeTotalCount?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads sale Listings"
+  },
+  {
+   "key": "GET /listings/sale/{id}",
+   "searchable": "GET /listings/sale/{id} Sale Listing by Id Returns a single sale listing matching the specified id. id",
+   "content": "{\"summary\":\"Sale Listing by Id\",\"description\":\"Returns a single sale listing matching the specified id.\",\"api\":{\"method\":\"GET\",\"path\":\"/listings/sale/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads sale Listing by Id"
+  },
+  {
+   "key": "GET /listings/rental/long-term",
+   "searchable": "GET /listings/rental/long-term Rental Listings Search for rental listings in a geographical area, or by a specific address. address city state zipCode latitude longitude radius propertyType bedrooms bathrooms squareFootage lotSize yearBuilt status price daysOld limit offset includeTotalCount",
+   "content": "{\"summary\":\"Rental Listings\",\"description\":\"Search for rental listings in a geographical area, or by a specific address.\",\"api\":{\"method\":\"GET\",\"path\":\"/listings/rental/long-term\",\"query\":{\"address?\":\"string\",\"city?\":\"string\",\"state?\":\"string\",\"zipCode?\":\"string\",\"latitude?\":\"number\",\"longitude?\":\"number\",\"radius?\":\"number\",\"propertyType?\":[\"Single Family\",\"Condo\",\"Townhouse\",\"Manufactured\",\"Multi-Family\",\"Apartment\"],\"bedrooms?\":\"string\",\"bathrooms?\":\"string\",\"squareFootage?\":\"string\",\"lotSize?\":\"string\",\"yearBuilt?\":\"string\",\"status?\":[\"Active\",\"Inactive\"],\"price?\":\"string\",\"daysOld?\":\"string\",\"limit?\":\"integer\",\"offset?\":\"integer\",\"includeTotalCount?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads rental Listings"
+  },
+  {
+   "key": "GET /listings/rental/long-term/{id}",
+   "searchable": "GET /listings/rental/long-term/{id} Rental Listing by Id Returns a single rental listing matching the specified id. id",
+   "content": "{\"summary\":\"Rental Listing by Id\",\"description\":\"Returns a single rental listing matching the specified id.\",\"api\":{\"method\":\"GET\",\"path\":\"/listings/rental/long-term/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads rental Listing by Id"
+  },
+  {
+   "key": "GET /markets",
+   "searchable": "GET /markets Market Statistics Returns aggregate market statistics and listing trends for a single US zip code. zipCode dataType historyRange",
+   "content": "{\"summary\":\"Market Statistics\",\"description\":\"Returns aggregate market statistics and listing trends for a single US zip code.\",\"api\":{\"method\":\"GET\",\"path\":\"/markets\",\"query\":{\"zipCode\":\"string\",\"dataType?\":[\"All\",\"Sale\",\"Rental\"],\"historyRange?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads market Statistics"
+  }
+ ]
+}

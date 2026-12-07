@@ -1,0 +1,150 @@
+---
+openapi: 3.1.0
+info:
+  title: 'WhatsApp Cloud API - Media Upload API'
+  version: v23.0
+  description: |
+    Upload media files (images, videos, audio, documents, stickers) to WhatsApp.
+    Returns a media ID that can be used to send media messages.
+    Supports multiple file formats and multipart form-data uploads.
+  contact: { }
+servers:
+  - 
+    url: https://graph.facebook.com
+paths:
+  /{Version}/{Phone-Number-ID}/media:
+    post:
+      responses:
+        200:
+          description: >
+            Upload Image JSON / Upload Sticker File
+            (form-data) / Upload Sticker File JSON /
+            Upload Audio (form-data) / Upload Audio
+            JSON
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    example: '4490709327384033'
+              examples:
+                Upload Audio (form-data):
+                  value:
+                    id: '<MEDIA_ID>'
+                Upload Audio JSON:
+                  value:
+                    id: '4490709327384033'
+                Upload Image JSON:
+                  value:
+                    id: '4490709327384033'
+                Upload Sticker File (form-data):
+                  value:
+                    id: '<MEDIA_ID>'
+                Upload Sticker File JSON:
+                  value:
+                    id: '4490709327384033'
+      summary: Upload Image
+      description: 'This request uploads an image as .jpeg. The parameters are specified as **form-data** in the request **body**.'
+      operationId: uploadImage
+      tags:
+        - Media
+      parameters:
+        - 
+          name: User-Agent
+          in: header
+          description: >
+            The user agent string identifying the
+            client software making the request.
+          required: false
+          schema:
+            type: string
+            default: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            example: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+        - 
+          name: Authorization
+          in: header
+          description: |
+            Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+          required: true
+          schema:
+            type: string
+            example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+            pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+        - 
+          name: Version
+          in: path
+          required: true
+          schema:
+            type: string
+          example: v21.0
+        - 
+          name: Phone-Number-ID
+          in: path
+          required: true
+          schema:
+            type: string
+          example: '102290129340398'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  example: '@/local/path/file.ogg;type=ogg'
+                messaging_product:
+                  type: string
+                  example: whatsapp
+            examples:
+              Upload Audio:
+                value:
+                  file: '@/local/path/file.ogg;type=ogg'
+                  messaging_product: whatsapp
+              Upload Image:
+                value:
+                  file: '@/local/path/file.jpg;type=image/jpeg'
+                  messaging_product: whatsapp
+              Upload Sticker:
+                value:
+                  file: '@/local/path/file.webp;type=webp'
+                  messaging_product: whatsapp
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                messaging_product:
+                  type: string
+                  example: whatsapp
+    parameters:
+      - 
+        name: Version
+        in: path
+        required: true
+        schema:
+          type: string
+      - 
+        name: Phone-Number-ID
+        in: path
+        required: true
+        schema:
+          type: string
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      description: |
+        System user access token with whatsapp_business_management permission. Format: Bearer YOUR_SYSTEM_USER_ACCESS_TOKEN
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - 
+    bearerAuth: [ ]

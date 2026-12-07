@@ -1,0 +1,502 @@
+---
+openapi: 3.1.0
+info:
+  title: >
+    WhatsApp Business Account Solutions List
+    API
+  version: v25.0
+  description: |
+    API for retrieving Multi-Partner Solutions associated with a WhatsApp Business Account (WABA).
+    This endpoint allows authorized applications to retrieve a list of Multi-Partner Solutions
+    that are associated with a specific WhatsApp Business Account.
+  termsOfService: https://developers.facebook.com/terms
+  contact:
+    name: WhatsApp Business Messaging Team
+    url: https://developers.facebook.com/support
+  license:
+    name: Meta Platform Terms
+    url: https://developers.facebook.com/terms
+servers:
+  - 
+    url: https://graph.facebook.com
+    description: Production Graph API server
+tags:
+  - 
+    name: Multi-Partner Solutions
+    description: >
+      APIs for managing Multi-Partner Solution
+      details and configuration
+paths:
+  /{Version}/{WABA-ID}/solutions:
+    get:
+      responses:
+        200:
+          description: >
+            Successfully retrieved Multi-Partner
+            Solutions list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SolutionsList'
+              examples:
+                multiple_solutions:
+                  summary: >
+                    Multiple solutions with different
+                    statuses
+                  value:
+                    data:
+                      - 
+                        id: '1234567890123456'
+                        name: E-commerce Integration Solution
+                        status: ACTIVE
+                        status_for_pending_request: NONE
+                        owner_app:
+                          id: '9876543210987654'
+                          name: Solution Partner App
+                        owner_permissions:
+                          - MANAGE
+                          - DEVELOP
+                          - MANAGE_TEMPLATES
+                          - VIEW_COST
+                      - 
+                        id: '2345678901234567'
+                        name: Customer Support Solution
+                        status: DRAFT
+                        status_for_pending_request: NONE
+                    paging:
+                      cursors:
+                        before: FAKE_CURSOR_BEFORE_123ABC
+                        after: FAKE_CURSOR_AFTER_456DEF
+                      next: 'https://graph.facebook.com/v25.0/1234567890123456/solutions?limit=25&after=FAKE_CURSOR_AFTER_456DEF'
+                single_solution:
+                  summary: Single solution with minimal fields
+                  value:
+                    data:
+                      - 
+                        id: '3456789012345678'
+                        name: Analytics Integration Solution
+                        status: ACTIVE
+                        status_for_pending_request: NONE
+                    paging:
+                      cursors:
+                        before: FAKE_CURSOR_BEFORE_789GHI
+                        after: FAKE_CURSOR_AFTER_789GHI
+                empty_list:
+                  summary: No solutions found for this WABA
+                  value:
+                    data: [ ]
+                    paging:
+                      cursors: { }
+        400:
+          description: 'Bad Request - Invalid parameters or malformed request'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: 'Invalid parameter: waba_id must be a valid numeric string'
+                  type: OAuthException
+                  code: 100
+                  fbtrace_id: FAKE_TRACE_ID_123ABC456DEF
+        401:
+          description: 'Unauthorized - Invalid or missing access token'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: Invalid OAuth access token
+                  type: OAuthException
+                  code: 190
+                  error_subcode: 463
+                  fbtrace_id: FAKE_TRACE_ID_123ABC456DEF
+        403:
+          description: 'Forbidden - Insufficient permissions or access denied'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    Your app doesn't have permission to
+                    access this WhatsApp Business Account
+                  type: OAuthException
+                  code: 200
+                  error_subcode: 1349174
+                  fbtrace_id: FAKE_TRACE_ID_123ABC456DEF
+                  error_user_title: Permission Denied
+                  error_user_msg: >
+                    Your app doesn't have permission to
+                    access this resource
+        404:
+          description: 'Not Found - WABA ID does not exist or is not accessible'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: WhatsApp Business Account not found
+                  type: GraphMethodException
+                  code: 803
+                  fbtrace_id: FAKE_TRACE_ID_123ABC456DEF
+        422:
+          description: 'Unprocessable Entity - Request parameters are valid but cannot be processed'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    The requested fields are not available
+                    for this WABA
+                  type: GraphMethodException
+                  code: 100
+                  fbtrace_id: FAKE_TRACE_ID_123ABC456DEF
+        500:
+          description: 'Internal Server Error - Unexpected server error'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    An unexpected error occurred. Please
+                    retry your request
+                  type: GraphMethodException
+                  code: 2
+                  fbtrace_id: FAKE_TRACE_ID_123ABC456DEF
+                  is_transient: true
+      summary: List Multi-Partner Solutions for WABA
+      description: |
+        Retrieve a paginated list of Multi-Partner Solutions associated with the specified
+        WhatsApp Business Account. This endpoint supports field selection and cursor-based
+        pagination for efficient data retrieval.
+        
+        **Rate Limiting:**
+        Standard Graph API rate limits apply. Use appropriate retry logic with exponential backoff.
+        
+        
+        **Caching:**
+        Solution listings can be cached for short periods, but status information may change
+        frequently during transitions. Implement appropriate cache invalidation strategies.
+        
+        
+        **Pagination:**
+        This endpoint supports cursor-based pagination using `limit`, `after`, and `before`
+        parameters. Use the `paging` object in responses to navigate through result sets.
+      operationId: listWabaSolutions
+      tags:
+        - Multi-Partner Solutions
+      parameters:
+        - 
+          name: User-Agent
+          in: header
+          description: >
+            The user agent string identifying the
+            client software making the request.
+          required: false
+          schema:
+            type: string
+            default: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            example: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+        - 
+          name: Authorization
+          in: header
+          description: |
+            Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+          required: true
+          schema:
+            type: string
+            example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+            pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+        - 
+          name: Version
+          in: path
+          description: |
+            Graph API version to use for this request. Determines the API behavior and available features.
+          required: true
+          schema:
+            type: string
+            pattern: '^v[0-9]+\.[0-9]+$'
+          example: v25.0
+        - 
+          name: WABA-ID
+          in: path
+          description: |
+            WhatsApp Business Account ID for which to retrieve associated Multi-Partner Solutions.
+            This ID can be found in your WhatsApp Business Manager or through WABA management APIs.
+          required: true
+          schema:
+            type: string
+            pattern: '^[0-9]+$'
+          example: '1234567890123456'
+        - 
+          name: fields
+          in: query
+          description: |
+            Comma-separated list of fields to include in the response. If not specified,
+            default fields will be returned (name, status, status_for_pending_request).
+            Available fields: id, name, status, status_for_pending_request, owner_app, owner_permissions
+          required: false
+          schema:
+            type: string
+          example: id,name,status,owner_app
+        - 
+          name: limit
+          in: query
+          description: |
+            Maximum number of solutions to return per page. Default is 25, maximum is 100.
+          required: false
+          schema:
+            type: integer
+            default: 25
+            maximum: 100.0
+            minimum: 1.0
+          example: 25
+        - 
+          name: after
+          in: query
+          description: |
+            Cursor for pagination. Returns solutions after this cursor position.
+            Use the cursor from the previous response's `paging.cursors.after` field.
+          required: false
+          schema:
+            type: string
+          example: FAKE_CURSOR_AFTER_456DEF
+        - 
+          name: before
+          in: query
+          description: |
+            Cursor for pagination. Returns solutions before this cursor position.
+            Use the cursor from the previous response's `paging.cursors.before` field.
+          required: false
+          schema:
+            type: string
+          example: FAKE_CURSOR_BEFORE_123ABC
+components:
+  schemas:
+    WhatsAppBusinessSolution:
+      type: object
+      description: >
+        Multi-Partner Solution details and
+        configuration
+      required:
+        - id
+        - name
+        - status
+        - status_for_pending_request
+      properties:
+        id:
+          type: string
+          description: >
+            Unique identifier for the Multi-Partner
+            Solution
+          example: '1234567890123456'
+        name:
+          type: string
+          description: >
+            Human-readable name of the Multi-Partner
+            Solution
+          example: E-commerce Integration Solution
+          maxLength: 75
+          minLength: 2
+        status:
+          $ref: '#/components/schemas/WhatsAppBusinessSolutionStatus'
+        status_for_pending_request:
+          $ref: '#/components/schemas/WhatsAppBusinessSolutionPendingStatus'
+        owner_app:
+          $ref: '#/components/schemas/ApplicationNode'
+        owner_permissions:
+          type: array
+          description: >
+            List of WhatsApp Business Account
+            permissions granted to the solution
+            owner
+          example:
+            - MANAGE
+            - DEVELOP
+            - MANAGE_TEMPLATES
+          items:
+            $ref: '#/components/schemas/WhatsAppBusinessAccountPermissionTask'
+    WhatsAppBusinessSolutionStatus:
+      type: string
+      description: >
+        Current effective status of the
+        Multi-Partner Solution
+      example: ACTIVE
+      enum:
+        - DRAFT
+        - INITIATED
+        - ACTIVE
+        - REJECTED
+        - DEACTIVATED
+    WhatsAppBusinessSolutionPendingStatus:
+      type: string
+      description: >
+        Status of any pending solution status
+        transition requests
+      example: NONE
+      enum:
+        - PENDING_ACTIVATION
+        - PENDING_DEACTIVATION
+        - NONE
+    WhatsAppBusinessAccountPermissionTask:
+      type: string
+      description: >
+        Granular permission tasks for WhatsApp
+        Business Account access
+      example: MANAGE
+      enum:
+        - DEVELOP
+        - MANAGE
+        - MANAGE_EXTENSIONS
+        - MANAGE_PHONE
+        - MANAGE_PHONE_ASSETS
+        - MANAGE_TEMPLATES
+        - MESSAGING
+        - VIEW_COST
+        - VIEW_PHONE_ASSETS
+        - VIEW_TEMPLATES
+    ApplicationNode:
+      type: object
+      description: >
+        Meta application that owns the
+        Multi-Partner Solution
+      properties:
+        id:
+          type: string
+          description: >
+            Unique identifier for the Meta
+            application
+          example: '9876543210987654'
+        name:
+          type: string
+          description: Name of the Meta application
+          example: Solution Partner App
+    SolutionsList:
+      type: object
+      description: >
+        Paginated list of Multi-Partner
+        Solutions
+      required:
+        - data
+      properties:
+        data:
+          type: array
+          description: >
+            Array of Multi-Partner Solutions
+            associated with the WABA
+          items:
+            $ref: '#/components/schemas/WhatsAppBusinessSolution'
+        paging:
+          $ref: '#/components/schemas/Paging'
+    Paging:
+      type: object
+      description: >
+        Pagination information for cursor-based
+        pagination
+      properties:
+        cursors:
+          type: object
+          properties:
+            before:
+              type: string
+              description: >
+                Cursor pointing to the start of the page
+                of data that has been returned
+              example: FAKE_CURSOR_BEFORE_123ABC
+            after:
+              type: string
+              description: >
+                Cursor pointing to the end of the page
+                of data that has been returned
+              example: FAKE_CURSOR_AFTER_456DEF
+        previous:
+          type: string
+          description: >
+            Graph API endpoint URL for the previous
+            page of data
+          example: 'https://graph.facebook.com/v25.0/1234567890/solutions?limit=25&before=FAKE_CURSOR_BEFORE_123ABC'
+        next:
+          type: string
+          description: >
+            Graph API endpoint URL for the next page
+            of data
+          example: 'https://graph.facebook.com/v25.0/1234567890/solutions?limit=25&after=FAKE_CURSOR_AFTER_456DEF'
+    GraphAPIError:
+      type: object
+      description: Standard Graph API error response
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          required:
+            - message
+            - type
+            - code
+          properties:
+            message:
+              type: string
+              description: Human-readable error message
+              example: Invalid parameter
+            type:
+              type: string
+              description: Error category type
+              example: OAuthException
+            code:
+              type: integer
+              description: Numeric error code
+              example: 100
+            error_subcode:
+              type: integer
+              description: >
+                More specific error subcode when
+                available
+              example: 33
+            fbtrace_id:
+              type: string
+              description: >
+                Unique identifier for debugging and
+                support requests with Meta
+              example: FAKE_TRACE_ID_123ABC456DEF
+            is_transient:
+              type: boolean
+              description: >
+                Indicates whether this error is
+                temporary and the request should be
+                retried
+              example: false
+            error_user_title:
+              type: string
+              description: >
+                User-friendly error title for display
+                purposes
+              example: Permission Denied
+            error_user_msg:
+              type: string
+              description: >
+                User-friendly error message for display
+                purposes
+              example: >
+                Your app doesn't have permission to
+                access this resource
+  securitySchemes:
+    bearerAuth:
+      type: http
+      description: |
+        System user access token with whatsapp_business_management permission. Format: Bearer YOUR_SYSTEM_USER_ACCESS_TOKEN
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - 
+    bearerAuth: [ ]

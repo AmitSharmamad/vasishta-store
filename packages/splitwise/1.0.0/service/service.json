@@ -1,0 +1,208 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://secure.splitwise.com/api/v3.0",
+  "version": "3.0.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "secure.splitwise.com"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "GET /get_current_user",
+   "searchable": "GET /get_current_user Get information about the current user",
+   "content": "{\"summary\":\"Get information about the current user\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/get_current_user\"}}",
+   "hitl": false,
+   "label": "gets information about the current user"
+  },
+  {
+   "key": "GET /get_user/{id}",
+   "searchable": "GET /get_user/{id} Get information about another user id",
+   "content": "{\"summary\":\"Get information about another user\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/get_user/{id}\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets information about another user"
+  },
+  {
+   "key": "POST /update_user/{id}",
+   "searchable": "POST /update_user/{id} Update a user id first_name last_name email password locale default_currency",
+   "content": "{\"summary\":\"Update a user\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/update_user/{id}\",\"path_params\":{\"id\":\"integer\"},\"body\":{\"first_name?\":\"string\",\"last_name?\":\"string\",\"email?\":\"string\",\"password?\":\"string\",\"locale?\":\"string\",\"default_currency?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a user"
+  },
+  {
+   "key": "GET /get_groups",
+   "searchable": "GET /get_groups List the current user's groups **Note**: Expenses that are not associated with a group are listed in a group with ID 0.",
+   "content": "{\"summary\":\"List the current user's groups\",\"description\":\"**Note**: Expenses that are not associated with a group are listed in a group with ID 0.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/get_groups\"}}",
+   "hitl": false,
+   "label": "lists the current user's groups"
+  },
+  {
+   "key": "GET /get_group/{id}",
+   "searchable": "GET /get_group/{id} Get information about a group id",
+   "content": "{\"summary\":\"Get information about a group\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/get_group/{id}\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets information about a group"
+  },
+  {
+   "key": "POST /create_group",
+   "searchable": "POST /create_group Create a group Creates a new group. Adds the current user to the group by default.\n\n**Note**: group user parameters must be flattened into the format `users__{index}__{property}`, where\n`property` is `user_id`, `first_name`, `last_name`, or `email`.\nThe user's email or ID must be provided.\n name group_type simplify_by_default",
+   "content": "{\"summary\":\"Create a group\",\"description\":\"Creates a new group. Adds the current user to the group by default.\\n\\n**Note**: group user parameters must be flattened into the format `users__{index}__{property}`, where\\n`property` is `user_id`, `first_name`, `last_name`, or `email`.\\nThe user's email or ID must be provided.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/create_group\",\"body\":{\"name\":\"string\",\"group_type?\":[\"home\",\"trip\",\"couple\",\"other\",\"apartment\",\"house\"],\"simplify_by_default?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates a group"
+  },
+  {
+   "key": "POST /delete_group/{id}",
+   "searchable": "POST /delete_group/{id} Delete a group Delete an existing group. Destroys all associated records (expenses, etc.) id",
+   "content": "{\"summary\":\"Delete a group\",\"description\":\"Delete an existing group. Destroys all associated records (expenses, etc.)\",\"api\":{\"method\":\"POST\",\"path\":\"/delete_group/{id}\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes a group"
+  },
+  {
+   "key": "POST /undelete_group/{id}",
+   "searchable": "POST /undelete_group/{id} Restore a group Restores a deleted group.\n\n**Note**: 200 OK does not indicate a successful response. You must check the `success` value of the response.\n id",
+   "content": "{\"summary\":\"Restore a group\",\"description\":\"Restores a deleted group.\\n\\n**Note**: 200 OK does not indicate a successful response. You must check the `success` value of the response.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/undelete_group/{id}\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "restores a group"
+  },
+  {
+   "key": "POST /add_user_to_group",
+   "searchable": "POST /add_user_to_group Add a user to a group **Note**: 200 OK does not indicate a successful response. You must check the `success` value of the response.",
+   "content": "{\"summary\":\"Add a user to a group\",\"description\":\"**Note**: 200 OK does not indicate a successful response. You must check the `success` value of the response.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/add_user_to_group\",\"body\":[{\"group_id?\":\"integer\",\"user_id\":\"integer\"},{\"group_id?\":\"integer\",\"first_name\":\"string\",\"last_name\":\"string\",\"email\":\"string\"}]}}",
+   "hitl": true,
+   "label": "adds a user to a group"
+  },
+  {
+   "key": "POST /remove_user_from_group",
+   "searchable": "POST /remove_user_from_group Remove a user from a group Remove a user from a group. Does not succeed if the user has a non-zero balance.\n\n**Note:** 200 OK does not indicate a successful response. You must check the success value of the response.\n group_id user_id",
+   "content": "{\"summary\":\"Remove a user from a group\",\"description\":\"Remove a user from a group. Does not succeed if the user has a non-zero balance.\\n\\n**Note:** 200 OK does not indicate a successful response. You must check the success value of the response.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/remove_user_from_group\",\"body\":{\"group_id\":\"integer\",\"user_id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "removes a user from a group"
+  },
+  {
+   "key": "GET /get_friends",
+   "searchable": "GET /get_friends List current user's friends **Note**: `group` objects only include group balances with that friend.",
+   "content": "{\"summary\":\"List current user's friends\",\"description\":\"**Note**: `group` objects only include group balances with that friend.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/get_friends\"}}",
+   "hitl": false,
+   "label": "lists current user's friends"
+  },
+  {
+   "key": "GET /get_friend/{id}",
+   "searchable": "GET /get_friend/{id} Get details about a friend id",
+   "content": "{\"summary\":\"Get details about a friend\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/get_friend/{id}\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets details about a friend"
+  },
+  {
+   "key": "POST /create_friend",
+   "searchable": "POST /create_friend Add a friend Adds a friend. If the other user does not exist, you must supply `user_first_name`.\nIf the other user exists, `user_first_name` and `user_last_name` will be ignored.\n user_email user_first_name user_last_name",
+   "content": "{\"summary\":\"Add a friend\",\"description\":\"Adds a friend. If the other user does not exist, you must supply `user_first_name`.\\nIf the other user exists, `user_first_name` and `user_last_name` will be ignored.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/create_friend\",\"body\":{\"user_email?\":\"string\",\"user_first_name?\":\"string\",\"user_last_name?\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds a friend"
+  },
+  {
+   "key": "POST /create_friends",
+   "searchable": "POST /create_friends Add friends Add multiple friends at once.\n\nFor each user, if the other user does not exist, you must supply `users__{index}__first_name`.\n\n**Note**: user parameters must be flattened into the format `users__{index}__{property}`, where\n`property` is `first_name`, `last_name`, or `email`.\n [key]",
+   "content": "{\"summary\":\"Add friends\",\"description\":\"Add multiple friends at once.\\n\\nFor each user, if the other user does not exist, you must supply `users__{index}__first_name`.\\n\\n**Note**: user parameters must be flattened into the format `users__{index}__{property}`, where\\n`property` is `first_name`, `last_name`, or `email`.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/create_friends\",\"body\":{\"[key]\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds friends"
+  },
+  {
+   "key": "POST /delete_friend/{id}",
+   "searchable": "POST /delete_friend/{id} Delete friendship Given a friend ID, break off the friendship between the current user and the specified user.\n\n**Note**: 200 OK does not indicate a successful response. You must check the `success` value of the response.\n id",
+   "content": "{\"summary\":\"Delete friendship\",\"description\":\"Given a friend ID, break off the friendship between the current user and the specified user.\\n\\n**Note**: 200 OK does not indicate a successful response. You must check the `success` value of the response.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/delete_friend/{id}\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes friendship"
+  },
+  {
+   "key": "GET /get_currencies",
+   "searchable": "GET /get_currencies Supported currencies Returns a list of all currencies allowed by the system. These are mostly ISO 4217 codes, but we do\nsometimes use pending codes or unofficial, colloquial codes (like BTC instead of XBT for Bitcoin).",
+   "content": "{\"summary\":\"Supported currencies\",\"description\":\"Returns a list of all currencies allowed by the system. These are mostly ISO 4217 codes, but we do\\nsometimes use pending codes or unofficial, colloquial codes (like BTC instead of XBT for Bitcoin).\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/get_currencies\"}}",
+   "hitl": false,
+   "label": "reads supported currencies"
+  },
+  {
+   "key": "GET /get_expense/{id}",
+   "searchable": "GET /get_expense/{id} Get expense information id",
+   "content": "{\"summary\":\"Get expense information\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/get_expense/{id}\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets expense information"
+  },
+  {
+   "key": "GET /get_expenses",
+   "searchable": "GET /get_expenses List the current user's expenses group_id friend_id dated_after dated_before updated_after updated_before limit offset",
+   "content": "{\"summary\":\"List the current user's expenses\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/get_expenses\",\"query\":{\"group_id?\":\"integer\",\"friend_id?\":\"integer\",\"dated_after?\":\"string\",\"dated_before?\":\"string\",\"updated_after?\":\"string\",\"updated_before?\":\"string\",\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists the current user's expenses"
+  },
+  {
+   "key": "POST /create_expense",
+   "searchable": "POST /create_expense Create an expense Creates an expense. You may either split an expense equally (only with `group_id` provided),\nor supply a list of shares.\n\nWhen splitting equally, the authenticated user is assumed to be the payer.\n\nWhen providing a list of shares, each share must include `paid_share` and `owed_share`, and must be identified by one of the following:\n- `email`, `first_name`, and `last_name`\n- `user_id`\n\n**Note**: 200 OK does not indicate a successful response. The operation was successful only if `errors` is empty.",
+   "content": "{\"summary\":\"Create an expense\",\"description\":\"Creates an expense. You may either split an expense equally (only with `group_id` provided),\\nor supply a list of shares.\\n\\nWhen splitting equally, the authenticated user is assumed to be the payer.\\n\\nWhen providing a list of shares, each share must include `paid_share` and `owed_share`, and must be identified by one of the following:\\n- `email`, `first_name`, and `last_name`\\n- `user_id`\\n\\n**Note**: 200 OK does not indicate a successful response. The operation was successful only if `errors` is empty.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/create_expense\",\"body\":[{\"cost\":\"string\",\"description\":\"string\",\"details?\":\"string\",\"date?\":\"string\",\"repeat_interval?\":[\"never\",\"weekly\",\"fortnightly\",\"monthly\",\"yearly\"],\"currency_code?\":\"string\",\"category_id?\":\"integer\",\"group_id\":\"integer\",\"split_equally\":[true]},{\"cost\":\"string\",\"description\":\"string\",\"details?\":\"string\",\"date?\":\"string\",\"repeat_interval?\":[\"never\",\"weekly\",\"fortnightly\",\"monthly\",\"yearly\"],\"currency_code?\":\"string\",\"category_id?\":\"integer\",\"group_id\":\"integer\",\"users__0__user_id?\":\"integer\",\"users__0__paid_share?\":\"string\",\"users__0__owed_share?\":\"string\",\"users__1__first_name?\":\"string\",\"users__1__last_name?\":\"string\",\"users__1__email?\":\"string\",\"users__1__paid_share?\":\"string\",\"users__1__owed_share?\":\"string\"}]}}",
+   "hitl": true,
+   "label": "creates an expense"
+  },
+  {
+   "key": "POST /update_expense/{id}",
+   "searchable": "POST /update_expense/{id} Update an expense Updates an expense. Parameters are the same as in `create_expense`, but you only need to include parameters\nthat are changing from the previous values. If any values is supplied for `users__{index}__{property}`, _all_\nshares for the expense will be overwritten with the provided values.\n\n**Note**: 200 OK does not indicate a successful response. The operation was successful only if `errors` is empty.\n id cost description details date repeat_interval currency_code category_id group_id users__0__user_id users__0__paid_share users__0__owed_share users__1__first_name users__1__last_name users__1__email users__1__paid_share users__1__owed_share",
+   "content": "{\"summary\":\"Update an expense\",\"description\":\"Updates an expense. Parameters are the same as in `create_expense`, but you only need to include parameters\\nthat are changing from the previous values. If any values is supplied for `users__{index}__{property}`, _all_\\nshares for the expense will be overwritten with the provided values.\\n\\n**Note**: 200 OK does not indicate a successful response. The operation was successful only if `errors` is empty.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/update_expense/{id}\",\"path_params\":{\"id\":\"integer\"},\"body\":{\"cost\":\"string\",\"description\":\"string\",\"details?\":\"string\",\"date?\":\"string\",\"repeat_interval?\":[\"never\",\"weekly\",\"fortnightly\",\"monthly\",\"yearly\"],\"currency_code?\":\"string\",\"category_id?\":\"integer\",\"group_id\":\"integer\",\"users__0__user_id?\":\"integer\",\"users__0__paid_share?\":\"string\",\"users__0__owed_share?\":\"string\",\"users__1__first_name?\":\"string\",\"users__1__last_name?\":\"string\",\"users__1__email?\":\"string\",\"users__1__paid_share?\":\"string\",\"users__1__owed_share?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates an expense"
+  },
+  {
+   "key": "POST /delete_expense/{id}",
+   "searchable": "POST /delete_expense/{id} Delete an expense **Note**: 200 OK does not indicate a successful response. The operation was successful only if `success` is true.\n id",
+   "content": "{\"summary\":\"Delete an expense\",\"description\":\"**Note**: 200 OK does not indicate a successful response. The operation was successful only if `success` is true.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/delete_expense/{id}\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes an expense"
+  },
+  {
+   "key": "POST /undelete_expense/{id}",
+   "searchable": "POST /undelete_expense/{id} Restore an expense **Note**: 200 OK does not indicate a successful response. The operation was successful only if `success` is true.\n id",
+   "content": "{\"summary\":\"Restore an expense\",\"description\":\"**Note**: 200 OK does not indicate a successful response. The operation was successful only if `success` is true.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/undelete_expense/{id}\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "restores an expense"
+  },
+  {
+   "key": "GET /get_comments",
+   "searchable": "GET /get_comments Get expense comments expense_id",
+   "content": "{\"summary\":\"Get expense comments\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/get_comments\",\"query\":{\"expense_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets expense comments"
+  },
+  {
+   "key": "POST /create_comment",
+   "searchable": "POST /create_comment Create a comment expense_id content",
+   "content": "{\"summary\":\"Create a comment\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/create_comment\",\"body\":{\"expense_id?\":\"integer\",\"content?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a comment"
+  },
+  {
+   "key": "POST /delete_comment/{id}",
+   "searchable": "POST /delete_comment/{id} Delete a comment Deletes a comment. Returns the deleted comment. id",
+   "content": "{\"summary\":\"Delete a comment\",\"description\":\"Deletes a comment. Returns the deleted comment.\",\"api\":{\"method\":\"POST\",\"path\":\"/delete_comment/{id}\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes a comment"
+  },
+  {
+   "key": "GET /get_notifications",
+   "searchable": "GET /get_notifications Get notifications Return a list of recent activity on the users account with the most recent items first.\n`content` will be suitable for display in HTML and uses only the `<strong>`, `<strike>`, `<small>`,\n`<br>` and `<font color=\"#FFEE44\">` tags.\n\nThe `type` value indicates what the notification is about. Notification types may be added in the future\nwithout warning. Below is an incomplete list of notification types.\n\n| Type | Meaning |\n| ---- | ------- |\n| 0    | Expense added |\n| 1    | Expense updated |\n| 2\t   | Expense deleted |\n| 3\t   | Comment added |\n| 4\t   | Added to group |\n| 5\t   | Removed from group |\n| 6\t   | Group deleted |\n| 7\t   | Group settings changed |\n| 8\t   | Added as friend |\n| 9\t   | Removed as friend |\n| 10\t | News (a URL should be included) |\n| 11\t | Debt simplification |\n| 12\t | Group undeleted |\n| 13\t | Expense undeleted |\n| 14\t | Group currency conversion |\n| 15\t | Friend currency conversion |\n\n**Note**: While all parameters are optional, the server sets arbitrary (but large) limits\non the number of notifications returned if you set a very old `updated_after` value or `limit` of `0` for a\nuser with many notifications.\n updated_after limit",
+   "content": "{\"summary\":\"Get notifications\",\"description\":\"Return a list of recent activity on the users account with the most recent items first.\\n`content` will be suitable for display in HTML and uses only the `<strong>`, `<strike>`, `<small>`,\\n`<br>` and `<font color=\\\"#FFEE44\\\">` tags.\\n\\nThe `type` value indicates what the notification is about. Notification types may be added in the future\\nwithout warning. Below is an incomplete list of notification types.\\n\\n| Type | Meaning |\\n| ---- | ------- |\\n| 0    | Expense added |\\n| 1    | Expense updated |\\n| 2\\t   | Expense deleted |\\n| 3\\t   | Comment added |\\n| 4\\t   | Added to group |\\n| 5\\t   | Removed from group |\\n| 6\\t   | Group deleted |\\n| 7\\t   | Group settings changed |\\n| 8\\t   | Added as friend |\\n| 9\\t   | Removed as friend |\\n| 10\\t | News (a URL should be included) |\\n| 11\\t | Debt simplification |\\n| 12\\t | Group undeleted |\\n| 13\\t | Expense undeleted |\\n| 14\\t | Group currency conversion |\\n| 15\\t | Friend currency conversion |\\n\\n**Note**: While all parameters are optional, the server sets arbitrary (but large) limits\\non the number of notifications returned if you set a very old `updated_after` value or `limit` of `0` for a\\nuser with many notifications.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/get_notifications\",\"query\":{\"updated_after?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets notifications"
+  },
+  {
+   "key": "GET /get_categories",
+   "searchable": "GET /get_categories Supported categories Returns a list of all categories Splitwise allows for expenses. There are parent categories that represent groups of categories with subcategories for more specific categorization.\nWhen creating expenses, you must use a subcategory, not a parent category.\nIf you intend for an expense to be represented by the parent category and nothing more specific, please use the \"Other\" subcategory.",
+   "content": "{\"summary\":\"Supported categories\",\"description\":\"Returns a list of all categories Splitwise allows for expenses. There are parent categories that represent groups of categories with subcategories for more specific categorization.\\nWhen creating expenses, you must use a subcategory, not a parent category.\\nIf you intend for an expense to be represented by the parent category and nothing more specific, please use the \\\"Other\\\" subcategory.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/get_categories\"}}",
+   "hitl": false,
+   "label": "reads supported categories"
+  }
+ ]
+}

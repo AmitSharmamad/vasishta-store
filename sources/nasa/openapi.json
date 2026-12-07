@@ -1,0 +1,869 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "NASA Open APIs (api.nasa.gov)",
+  "version": "1.0",
+  "description": "The NASA APIs served from api.nasa.gov: Asteroids NeoWs, DONKI space weather, EPIC Earth imagery metadata, InSight Mars weather and TechTransfer. Default limit: 1,000 requests per hour per key across all api.nasa.gov APIs (DEMO_KEY: 30 per hour and 50 per day per IP); exceeding it blocks the key for up to an hour. X-RateLimit-Limit and X-RateLimit-Remaining response headers show usage. info.version is nominal: the catalogue itself is unversioned (NeoWs is v1, InSight ver 1.0)."
+ },
+ "servers": [
+  {
+   "url": "https://api.nasa.gov"
+  }
+ ],
+ "security": [
+  {
+   "ApiKeyQuery": []
+  }
+ ],
+ "paths": {
+  "/neo/rest/v1/feed": {
+   "get": {
+    "operationId": "getNeoFeed",
+    "summary": "List asteroids by closest approach date",
+    "description": "NeoWs feed: retrieves a list of near-Earth asteroids based on their closest approach date to Earth, grouped by date. Data comes from the NASA JPL asteroid team.",
+    "tags": [
+     "NeoWs"
+    ],
+    "parameters": [
+     {
+      "name": "start_date",
+      "in": "query",
+      "required": false,
+      "description": "Starting date for asteroid search (YYYY-MM-DD).",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "end_date",
+      "in": "query",
+      "required": false,
+      "description": "Ending date for asteroid search (YYYY-MM-DD). Default: 7 days after start_date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/neo/rest/v1/neo/{asteroid_id}": {
+   "get": {
+    "operationId": "getNeo",
+    "summary": "Get an asteroid by SPK-ID",
+    "description": "NeoWs lookup: returns a specific asteroid by its NASA JPL small body (SPK-ID) ID, including orbital data and close approaches.",
+    "tags": [
+     "NeoWs"
+    ],
+    "parameters": [
+     {
+      "name": "asteroid_id",
+      "in": "path",
+      "required": true,
+      "description": "Asteroid SPK-ID, as used by the NASA JPL small-body database (e.g. 3542519).",
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/neo/rest/v1/neo/browse": {
+   "get": {
+    "operationId": "browseNeos",
+    "summary": "Browse the near-Earth asteroid data set",
+    "description": "NeoWs browse: pages through the overall asteroid data set. The docs list no parameters; the response carries `links.next` / `links.prev` URLs (with page and size values) to follow for paging.",
+    "tags": [
+     "NeoWs"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/DONKI/CME": {
+   "get": {
+    "operationId": "listDonkiCme",
+    "summary": "List coronal mass ejections (CME)",
+    "description": "DONKI (Space Weather Database Of Notifications, Knowledge, Information) from the Space Weather Research Center. Returns coronal mass ejections (CME) recorded between startDate and endDate.",
+    "tags": [
+     "DONKI"
+    ],
+    "parameters": [
+     {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "Start date, yyyy-MM-dd (UTC). Default: 30 days prior to the current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "End date, yyyy-MM-dd (UTC). Default: current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/DONKI/GST": {
+   "get": {
+    "operationId": "listDonkiGst",
+    "summary": "List geomagnetic storms (GST)",
+    "description": "DONKI (Space Weather Database Of Notifications, Knowledge, Information) from the Space Weather Research Center. Returns geomagnetic storms (GST) recorded between startDate and endDate.",
+    "tags": [
+     "DONKI"
+    ],
+    "parameters": [
+     {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "Start date, yyyy-MM-dd (UTC). Default: 30 days prior to the current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "End date, yyyy-MM-dd (UTC). Default: current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/DONKI/FLR": {
+   "get": {
+    "operationId": "listDonkiFlr",
+    "summary": "List solar flares (FLR)",
+    "description": "DONKI (Space Weather Database Of Notifications, Knowledge, Information) from the Space Weather Research Center. Returns solar flares (FLR) recorded between startDate and endDate.",
+    "tags": [
+     "DONKI"
+    ],
+    "parameters": [
+     {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "Start date, yyyy-MM-dd (UTC). Default: 30 days prior to the current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "End date, yyyy-MM-dd (UTC). Default: current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/DONKI/SEP": {
+   "get": {
+    "operationId": "listDonkiSep",
+    "summary": "List solar energetic particle events (SEP)",
+    "description": "DONKI (Space Weather Database Of Notifications, Knowledge, Information) from the Space Weather Research Center. Returns solar energetic particle events (SEP) recorded between startDate and endDate.",
+    "tags": [
+     "DONKI"
+    ],
+    "parameters": [
+     {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "Start date, yyyy-MM-dd (UTC). Default: 30 days prior to the current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "End date, yyyy-MM-dd (UTC). Default: current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/DONKI/MPC": {
+   "get": {
+    "operationId": "listDonkiMpc",
+    "summary": "List magnetopause crossings (MPC)",
+    "description": "DONKI (Space Weather Database Of Notifications, Knowledge, Information) from the Space Weather Research Center. Returns magnetopause crossings (MPC) recorded between startDate and endDate.",
+    "tags": [
+     "DONKI"
+    ],
+    "parameters": [
+     {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "Start date, yyyy-MM-dd (UTC). Default: 30 days prior to the current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "End date, yyyy-MM-dd (UTC). Default: current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/DONKI/RBE": {
+   "get": {
+    "operationId": "listDonkiRbe",
+    "summary": "List radiation belt enhancements (RBE)",
+    "description": "DONKI (Space Weather Database Of Notifications, Knowledge, Information) from the Space Weather Research Center. Returns radiation belt enhancements (RBE) recorded between startDate and endDate.",
+    "tags": [
+     "DONKI"
+    ],
+    "parameters": [
+     {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "Start date, yyyy-MM-dd (UTC). Default: 30 days prior to the current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "End date, yyyy-MM-dd (UTC). Default: current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/DONKI/HSS": {
+   "get": {
+    "operationId": "listDonkiHss",
+    "summary": "List high speed streams (HSS)",
+    "description": "DONKI (Space Weather Database Of Notifications, Knowledge, Information) from the Space Weather Research Center. Returns high speed streams (HSS) recorded between startDate and endDate.",
+    "tags": [
+     "DONKI"
+    ],
+    "parameters": [
+     {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "Start date, yyyy-MM-dd (UTC). Default: 30 days prior to the current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "End date, yyyy-MM-dd (UTC). Default: current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/DONKI/CMEAnalysis": {
+   "get": {
+    "operationId": "listDonkiCmeAnalysis",
+    "summary": "List coronal mass ejection analyses",
+    "description": "DONKI (Space Weather Database Of Notifications, Knowledge, Information) from the Space Weather Research Center. Returns CME analyses (speed, half-angle, direction) between startDate and endDate, filtered by accuracy, completeness, minimum speed and half-angle, catalog and keyword.",
+    "tags": [
+     "DONKI"
+    ],
+    "parameters": [
+     {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "Start date, yyyy-MM-dd (UTC). Default: 30 days prior to the current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "End date, yyyy-MM-dd (UTC). Default: current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "mostAccurateOnly",
+      "in": "query",
+      "required": false,
+      "description": "Only the most accurate analysis of each CME. Default true.",
+      "schema": {
+       "type": "boolean"
+      }
+     },
+     {
+      "name": "completeEntryOnly",
+      "in": "query",
+      "required": false,
+      "description": "Only complete entries. Default true.",
+      "schema": {
+       "type": "boolean"
+      }
+     },
+     {
+      "name": "speed",
+      "in": "query",
+      "required": false,
+      "description": "Lower limit of CME speed. Default 0.",
+      "schema": {
+       "type": "number"
+      }
+     },
+     {
+      "name": "halfAngle",
+      "in": "query",
+      "required": false,
+      "description": "Lower limit of CME half-angle. Default 0.",
+      "schema": {
+       "type": "number"
+      }
+     },
+     {
+      "name": "catalog",
+      "in": "query",
+      "required": false,
+      "description": "Catalog to search. Default ALL.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "ALL",
+        "SWRC_CATALOG",
+        "JANG_ET_AL_CATALOG"
+       ]
+      }
+     },
+     {
+      "name": "keyword",
+      "in": "query",
+      "required": false,
+      "description": "Keyword filter. Default NONE (example value: swpc_annex).",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/DONKI/IPS": {
+   "get": {
+    "operationId": "listDonkiIps",
+    "summary": "List interplanetary shocks (IPS)",
+    "description": "DONKI (Space Weather Database Of Notifications, Knowledge, Information) from the Space Weather Research Center. Returns interplanetary shocks between startDate and endDate, optionally for one location and catalog.",
+    "tags": [
+     "DONKI"
+    ],
+    "parameters": [
+     {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "Start date, yyyy-MM-dd (UTC). Default: 30 days prior to the current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "End date, yyyy-MM-dd (UTC). Default: current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "location",
+      "in": "query",
+      "required": false,
+      "description": "Location of the shock. Default ALL.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "ALL",
+        "Earth",
+        "MESSENGER",
+        "STEREO A",
+        "STEREO B"
+       ]
+      }
+     },
+     {
+      "name": "catalog",
+      "in": "query",
+      "required": false,
+      "description": "Catalog to search. Default ALL.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "ALL",
+        "SWRC_CATALOG",
+        "WINSLOW_MESSENGER_ICME_CATALOG"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/DONKI/WSAEnlilSimulations": {
+   "get": {
+    "operationId": "listDonkiWsaEnlilSimulations",
+    "summary": "List WSA+Enlil simulations",
+    "description": "DONKI (Space Weather Database Of Notifications, Knowledge, Information) from the Space Weather Research Center. Returns WSA+Enlil solar wind model simulations between startDate and endDate.",
+    "tags": [
+     "DONKI"
+    ],
+    "parameters": [
+     {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "Start date, yyyy-MM-dd (UTC). Default: 7 days prior to the current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "End date, yyyy-MM-dd (UTC). Default: current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/DONKI/notifications": {
+   "get": {
+    "operationId": "listDonkiNotifications",
+    "summary": "List space weather notifications",
+    "description": "DONKI (Space Weather Database Of Notifications, Knowledge, Information) from the Space Weather Research Center. Returns space weather notifications (alerts and reports). The date range is limited to 30 days: a longer range is cut to (endDate-30) to endDate.",
+    "tags": [
+     "DONKI"
+    ],
+    "parameters": [
+     {
+      "name": "startDate",
+      "in": "query",
+      "required": false,
+      "description": "Start date, yyyy-MM-dd (UTC). Default: 7 days prior to the current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "endDate",
+      "in": "query",
+      "required": false,
+      "description": "End date, yyyy-MM-dd (UTC). Default: current UTC date.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "type",
+      "in": "query",
+      "required": false,
+      "description": "Notification type. Default all.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "all",
+        "FLR",
+        "SEP",
+        "CME",
+        "IPS",
+        "MPC",
+        "GST",
+        "RBE",
+        "report"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/EPIC/api/natural": {
+   "get": {
+    "operationId": "listEpicNaturalLatest",
+    "summary": "List the most recent natural color Earth images",
+    "description": "EPIC (Earth Polychromatic Imaging Camera on DSCOVR). Each image record has the image name, date, caption, centroid_coordinates, dscovr_j2000_position, lunar_j2000_position, sun_j2000_position and attitude_quaternions. Image files themselves are served under /EPIC/archive/{collection}/{yyyy}/{mm}/{dd}/png/{image}.png (binary, not JSON). Returns metadata on the most recent date of natural color imagery.",
+    "tags": [
+     "EPIC"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/EPIC/api/natural/date/{date}": {
+   "get": {
+    "operationId": "listEpicNaturalByDate",
+    "summary": "List natural color Earth images for a date",
+    "description": "EPIC (Earth Polychromatic Imaging Camera on DSCOVR). Each image record has the image name, date, caption, centroid_coordinates, dscovr_j2000_position, lunar_j2000_position, sun_j2000_position and attitude_quaternions. Image files themselves are served under /EPIC/archive/{collection}/{yyyy}/{mm}/{dd}/png/{image}.png (binary, not JSON). Returns metadata for natural color imagery available for a given date.",
+    "tags": [
+     "EPIC"
+    ],
+    "parameters": [
+     {
+      "name": "date",
+      "in": "path",
+      "required": true,
+      "description": "Date of the imagery, YYYY-MM-DD.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/EPIC/api/natural/all": {
+   "get": {
+    "operationId": "listEpicNaturalDates",
+    "summary": "List all dates with natural color Earth imagery",
+    "description": "EPIC (Earth Polychromatic Imaging Camera on DSCOVR). Each image record has the image name, date, caption, centroid_coordinates, dscovr_j2000_position, lunar_j2000_position, sun_j2000_position and attitude_quaternions. Image files themselves are served under /EPIC/archive/{collection}/{yyyy}/{mm}/{dd}/png/{image}.png (binary, not JSON). Returns a listing of all dates with available natural color imagery.",
+    "tags": [
+     "EPIC"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/EPIC/api/natural/available": {
+   "get": {
+    "operationId": "listEpicNaturalAvailableDates",
+    "summary": "List available dates of natural color Earth imagery",
+    "description": "EPIC (Earth Polychromatic Imaging Camera on DSCOVR). Each image record has the image name, date, caption, centroid_coordinates, dscovr_j2000_position, lunar_j2000_position, sun_j2000_position and attitude_quaternions. Image files themselves are served under /EPIC/archive/{collection}/{yyyy}/{mm}/{dd}/png/{image}.png (binary, not JSON). Alternate listing of all dates with available natural color imagery (a plain array of date strings).",
+    "tags": [
+     "EPIC"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/EPIC/api/enhanced": {
+   "get": {
+    "operationId": "listEpicEnhancedLatest",
+    "summary": "List the most recent enhanced color Earth images",
+    "description": "EPIC (Earth Polychromatic Imaging Camera on DSCOVR). Each image record has the image name, date, caption, centroid_coordinates, dscovr_j2000_position, lunar_j2000_position, sun_j2000_position and attitude_quaternions. Image files themselves are served under /EPIC/archive/{collection}/{yyyy}/{mm}/{dd}/png/{image}.png (binary, not JSON). Returns metadata on the most recent date of enhanced color imagery.",
+    "tags": [
+     "EPIC"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/EPIC/api/enhanced/date/{date}": {
+   "get": {
+    "operationId": "listEpicEnhancedByDate",
+    "summary": "List enhanced color Earth images for a date",
+    "description": "EPIC (Earth Polychromatic Imaging Camera on DSCOVR). Each image record has the image name, date, caption, centroid_coordinates, dscovr_j2000_position, lunar_j2000_position, sun_j2000_position and attitude_quaternions. Image files themselves are served under /EPIC/archive/{collection}/{yyyy}/{mm}/{dd}/png/{image}.png (binary, not JSON). Returns metadata for enhanced color imagery available for a given date.",
+    "tags": [
+     "EPIC"
+    ],
+    "parameters": [
+     {
+      "name": "date",
+      "in": "path",
+      "required": true,
+      "description": "Date of the imagery, YYYY-MM-DD.",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/EPIC/api/enhanced/all": {
+   "get": {
+    "operationId": "listEpicEnhancedDates",
+    "summary": "List all dates with enhanced color Earth imagery",
+    "description": "EPIC (Earth Polychromatic Imaging Camera on DSCOVR). Each image record has the image name, date, caption, centroid_coordinates, dscovr_j2000_position, lunar_j2000_position, sun_j2000_position and attitude_quaternions. Image files themselves are served under /EPIC/archive/{collection}/{yyyy}/{mm}/{dd}/png/{image}.png (binary, not JSON). Returns a listing of all dates with available enhanced color imagery.",
+    "tags": [
+     "EPIC"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/EPIC/api/enhanced/available": {
+   "get": {
+    "operationId": "listEpicEnhancedAvailableDates",
+    "summary": "List available dates of enhanced color Earth imagery",
+    "description": "EPIC (Earth Polychromatic Imaging Camera on DSCOVR). Each image record has the image name, date, caption, centroid_coordinates, dscovr_j2000_position, lunar_j2000_position, sun_j2000_position and attitude_quaternions. Image files themselves are served under /EPIC/archive/{collection}/{yyyy}/{mm}/{dd}/png/{image}.png (binary, not JSON). Alternate listing of all dates with available enhanced color imagery (a plain array of date strings).",
+    "tags": [
+     "EPIC"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/insight_weather/": {
+   "get": {
+    "operationId": "getInsightWeather",
+    "summary": "Get InSight Mars weather summaries",
+    "description": "Per-Sol summary weather data (temperature, wind, pressure) from the InSight lander at Elysium Planitia for each of the last seven available Sols. The service has significant missing data (docs last updated 3/30/2021; the lander had to manage power). Values may be recalculated as more data arrives. Rate limit for this API: no more than 2000 hits per hour per IP.",
+    "tags": [
+     "InSight"
+    ],
+    "parameters": [
+     {
+      "name": "ver",
+      "in": "query",
+      "required": true,
+      "description": "The version of this API. Use 1.0.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "1.0"
+       ]
+      }
+     },
+     {
+      "name": "feedtype",
+      "in": "query",
+      "required": true,
+      "description": "Format of the response. Only json works.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/techtransfer/patent/": {
+   "get": {
+    "operationId": "searchTechTransferPatents",
+    "summary": "Search NASA patents",
+    "description": "NASA Technology Transfer: searchable access to NASA's patents, software and spinoff descriptions. The docs' only example passes the search word as a bare query string with no parameter name, e.g. /techtransfer/patent/?engine&api_key=DEMO_KEY; the parameter table names it `patent`. When tried with DEMO_KEY this endpoint answered with a 302 redirect, so the exact form could not be confirmed. Returns a JSON of patents that match the string provided.",
+    "tags": [
+     "TechTransfer"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/techtransfer/patent_issued/": {
+   "get": {
+    "operationId": "searchTechTransferPatentsIssued",
+    "summary": "Search NASA patents by issuance information",
+    "description": "NASA Technology Transfer: searchable access to NASA's patents, software and spinoff descriptions. The docs' only example passes the search word as a bare query string with no parameter name, e.g. /techtransfer/patent/?engine&api_key=DEMO_KEY; the parameter table names it `patent_issued`. When tried with DEMO_KEY this endpoint answered with a 302 redirect, so the exact form could not be confirmed. Returns patent results that match the string within the information about how each patent was issued. The path segment is inferred from the parameter name; only /techtransfer/patent/ appears in an example.",
+    "tags": [
+     "TechTransfer"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/techtransfer/software/": {
+   "get": {
+    "operationId": "searchTechTransferSoftware",
+    "summary": "Search NASA software",
+    "description": "NASA Technology Transfer: searchable access to NASA's patents, software and spinoff descriptions. The docs' only example passes the search word as a bare query string with no parameter name, e.g. /techtransfer/patent/?engine&api_key=DEMO_KEY; the parameter table names it `software`. When tried with DEMO_KEY this endpoint answered with a 302 redirect, so the exact form could not be confirmed. Returns JSON of NASA software that matches the given string. The path segment is inferred from the parameter name; only /techtransfer/patent/ appears in an example.",
+    "tags": [
+     "TechTransfer"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/techtransfer/spinoff/": {
+   "get": {
+    "operationId": "searchTechTransferSpinoffs",
+    "summary": "Search NASA spinoff examples",
+    "description": "NASA Technology Transfer: searchable access to NASA's patents, software and spinoff descriptions. The docs' only example passes the search word as a bare query string with no parameter name, e.g. /techtransfer/patent/?engine&api_key=DEMO_KEY; the parameter table names it `Spinoff`. When tried with DEMO_KEY this endpoint answered with a 302 redirect, so the exact form could not be confirmed. Returns spinoff examples that match the given word. The path segment is inferred from the parameter name; only /techtransfer/patent/ appears in an example.",
+    "tags": [
+     "TechTransfer"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "ApiKeyQuery": {
+    "type": "apiKey",
+    "in": "query",
+    "name": "api_key",
+    "description": "api.nasa.gov developer key (an api.data.gov key). DEMO_KEY works for exploring with much lower limits."
+   }
+  }
+ }
+}

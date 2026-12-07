@@ -1,0 +1,160 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://haveibeenpwned.com/api/v3",
+  "version": "v3"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "haveibeenpwned.com"
+  ],
+  "allowed_headers": [
+   "user-agent"
+  ],
+  "type": "key",
+  "place": "header",
+  "name": "hibp-api-key"
+ },
+ "documents": [
+  {
+   "key": "GET /breachedAccount/{account}",
+   "searchable": "GET /breachedAccount/{account} Get all breaches for an email address Searches directly for an email address and returns the breaches it appears in. Plans: Core, Pro, High RPM. The address is not case-sensitive, is trimmed of white space and must be URL encoded. By default only the breach `Name` is returned; pass truncateResponse=false for the full breach model. Breaches flagged sensitive or retired are never returned; unverified breaches are returned unless IncludeUnverified=false. Rate limited to the subscription's requests per minute. A test key (00000000000000000000000000000000) can query addresses on hibp-integration-tests.com. Returns HTTP 404 (empty body) when no publicly disclosable results match; 401 for a missing or invalid key; 403 for a missing user agent or a resource the account cannot access; 429 when the rate limit is exceeded (a retry-after header gives the seconds to wait). account truncateResponse Domain IncludeUnverified user-agent",
+   "content": "{\"summary\":\"Get all breaches for an email address\",\"description\":\"Searches directly for an email address and returns the breaches it appears in. Plans: Core, Pro, High RPM. The address is not case-sensitive, is trimmed of white space and must be URL encoded. By default only the breach `Name` is returned; pass truncateResponse=false for the full breach model. Breaches flagged sensitive or retired are never returned; unverified breaches are returned unless IncludeUnverified=false. Rate limited to the subscription's requests per minute. A test key (00000000000000000000000000000000) can query addresses on hibp-integration-tests.com. Returns HTTP 404 (empty body) when no publicly disclosable results match; 401 for a missing or invalid key; 403 for a missing user agent or a resource the account cannot access; 429 when the rate limit is exceeded (a retry-after header gives the seconds to wait).\",\"api\":{\"method\":\"GET\",\"path\":\"/breachedAccount/{account}\",\"path_params\":{\"account\":\"string\"},\"query\":{\"truncateResponse?\":\"boolean\",\"Domain?\":\"string\",\"IncludeUnverified?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets all breaches for an email address"
+  },
+  {
+   "key": "GET /breachedAccount/range/{hashPrefix}",
+   "searchable": "GET /breachedAccount/range/{hashPrefix} Get all breaches for an email hash range using k-anonymity Privacy-preserving email search. Plans: Pro, High RPM. Trim and lowercase the email address, take its SHA-1 hash and send the first 6 characters (not case-sensitive). The answer is an array of `{hashSuffix, websites}` for every address in that range; match the remaining hash suffix client-side. `websites` lists breach names. Responses typically hold hundreds of suffixes. Returns HTTP 404 if the range is empty or no public results remain. Sensitive and retired breaches are not returned. Per the terms of use, results that do not match the searched address must be discarded immediately and not stored. hashPrefix user-agent",
+   "content": "{\"summary\":\"Get all breaches for an email hash range using k-anonymity\",\"description\":\"Privacy-preserving email search. Plans: Pro, High RPM. Trim and lowercase the email address, take its SHA-1 hash and send the first 6 characters (not case-sensitive). The answer is an array of `{hashSuffix, websites}` for every address in that range; match the remaining hash suffix client-side. `websites` lists breach names. Responses typically hold hundreds of suffixes. Returns HTTP 404 if the range is empty or no public results remain. Sensitive and retired breaches are not returned. Per the terms of use, results that do not match the searched address must be discarded immediately and not stored.\",\"api\":{\"method\":\"GET\",\"path\":\"/breachedAccount/range/{hashPrefix}\",\"path_params\":{\"hashPrefix\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all breaches for an email hash range using k-anonymity"
+  },
+  {
+   "key": "GET /breachedDomain/{domain}",
+   "searchable": "GET /breachedDomain/{domain} Get all breached email addresses for a domain Returns every breached email alias on a domain with the names of the breaches each appeared in, as an object of alias -> array of breach names. Plans: Core, Pro. The domain must already be verified on the account's domain search dashboard, else HTTP 403. Returns 404 if the domain has no breached addresses. Includes sensitive breaches. When the domain exceeds the subscription's size or monitored-domain allowance the answer may contain only subscription-free breaches, or 403 if none. No formal rate limit, but querying more often than needed (ideally only after a new breach is added; see the latest breach endpoint) may result in HTTP 429. domain user-agent",
+   "content": "{\"summary\":\"Get all breached email addresses for a domain\",\"description\":\"Returns every breached email alias on a domain with the names of the breaches each appeared in, as an object of alias -> array of breach names. Plans: Core, Pro. The domain must already be verified on the account's domain search dashboard, else HTTP 403. Returns 404 if the domain has no breached addresses. Includes sensitive breaches. When the domain exceeds the subscription's size or monitored-domain allowance the answer may contain only subscription-free breaches, or 403 if none. No formal rate limit, but querying more often than needed (ideally only after a new breach is added; see the latest breach endpoint) may result in HTTP 429.\",\"api\":{\"method\":\"GET\",\"path\":\"/breachedDomain/{domain}\",\"path_params\":{\"domain\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all breached email addresses for a domain"
+  },
+  {
+   "key": "GET /subscribedDomains",
+   "searchable": "GET /subscribedDomains List all subscribed domains Returns the domains that were verified and added to the domain search dashboard for this API key. Plans: Core, Pro. Each item has DomainName, PwnCount, PwnCountExcludingSpamLists, PwnCountExcludingSpamListsAtLastSubscriptionRenewal and NextSubscriptionRenewal (counts are null if no search has been performed yet). user-agent",
+   "content": "{\"summary\":\"List all subscribed domains\",\"description\":\"Returns the domains that were verified and added to the domain search dashboard for this API key. Plans: Core, Pro. Each item has DomainName, PwnCount, PwnCountExcludingSpamLists, PwnCountExcludingSpamListsAtLastSubscriptionRenewal and NextSubscriptionRenewal (counts are null if no search has been performed yet).\",\"api\":{\"method\":\"GET\",\"path\":\"/subscribedDomains\"}}",
+   "hitl": false,
+   "label": "lists all subscribed domains"
+  },
+  {
+   "key": "DELETE /subscribedDomains/{domain}",
+   "searchable": "DELETE /subscribedDomains/{domain} Remove a subscribed domain Removes a domain from the dashboard associated with the API key. Plan: Pro. Removes only this account's monitoring and domain-search access; it does not delete breach data, affect other accounts or remove separately added subdomains, and does not cancel or change the subscription. Returns HTTP 200 with no body, also when the domain is not on the account (safe to repeat). Invalid domains return 400, invalid or inactive subscriptions 401, subscriptions without API domain-management access 403. To search the domain again it must be added and verified again. domain user-agent",
+   "content": "{\"summary\":\"Remove a subscribed domain\",\"description\":\"Removes a domain from the dashboard associated with the API key. Plan: Pro. Removes only this account's monitoring and domain-search access; it does not delete breach data, affect other accounts or remove separately added subdomains, and does not cancel or change the subscription. Returns HTTP 200 with no body, also when the domain is not on the account (safe to repeat). Invalid domains return 400, invalid or inactive subscriptions 401, subscriptions without API domain-management access 403. To search the domain again it must be added and verified again.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/subscribedDomains/{domain}\",\"path_params\":{\"domain\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes a subscribed domain"
+  },
+  {
+   "key": "POST /domainVerification/generateDnsToken",
+   "searchable": "POST /domainVerification/generateDnsToken Generate a DNS verification token for a domain Step 1 of verifying a domain by DNS. Plan: Pro. Returns `{\"txtRecordValue\": \"hibp-verify=dweb_...\"}`, the value to set in a TXT record on the domain at your DNS provider; then call verifyDnsToken. Returns HTTP 400 for an invalid domain, or with `Domain has already been verified.` if it is already verified on the account. user-agent DomainName",
+   "content": "{\"summary\":\"Generate a DNS verification token for a domain\",\"description\":\"Step 1 of verifying a domain by DNS. Plan: Pro. Returns `{\\\"txtRecordValue\\\": \\\"hibp-verify=dweb_...\\\"}`, the value to set in a TXT record on the domain at your DNS provider; then call verifyDnsToken. Returns HTTP 400 for an invalid domain, or with `Domain has already been verified.` if it is already verified on the account.\",\"api\":{\"method\":\"POST\",\"path\":\"/domainVerification/generateDnsToken\",\"body\":{\"DomainName\":\"string\"}}}",
+   "hitl": true,
+   "label": "generates a DNS verification token for a domain"
+  },
+  {
+   "key": "POST /domainVerification/verifyDnsToken",
+   "searchable": "POST /domainVerification/verifyDnsToken Verify the DNS token of a domain Checks that the hibp-verify TXT record from generateDnsToken is set, and if so verifies the domain on the account. Plan: Pro. Returns HTTP 200 on success; on failure the body gives the reason (for example no hibp-verify TXT records found). DNS changes may take time to propagate; retry later. HTTP 400 if the domain is invalid or already verified. The TXT record can be removed after verification. user-agent DomainName",
+   "content": "{\"summary\":\"Verify the DNS token of a domain\",\"description\":\"Checks that the hibp-verify TXT record from generateDnsToken is set, and if so verifies the domain on the account. Plan: Pro. Returns HTTP 200 on success; on failure the body gives the reason (for example no hibp-verify TXT records found). DNS changes may take time to propagate; retry later. HTTP 400 if the domain is invalid or already verified. The TXT record can be removed after verification.\",\"api\":{\"method\":\"POST\",\"path\":\"/domainVerification/verifyDnsToken\",\"body\":{\"DomainName\":\"string\"}}}",
+   "hitl": true,
+   "label": "verifies the DNS token of a domain"
+  },
+  {
+   "key": "POST /domainVerification/generateMetaTag",
+   "searchable": "POST /domainVerification/generateMetaTag Generate a verification meta tag for a domain Step 1 of verifying a domain by a meta tag. Plan: Pro. Returns `{\"metaTag\": \"<meta name=\\\"hibp-verify\\\" content=\\\"dweb_...\\\">\"}` to place inside the <head> of the domain's HTTPS home page; then call verifyMetaTag. HTTP 400 for an invalid or disallowed domain or one already verified. user-agent DomainName",
+   "content": "{\"summary\":\"Generate a verification meta tag for a domain\",\"description\":\"Step 1 of verifying a domain by a meta tag. Plan: Pro. Returns `{\\\"metaTag\\\": \\\"<meta name=\\\\\\\"hibp-verify\\\\\\\" content=\\\\\\\"dweb_...\\\\\\\">\\\"}` to place inside the <head> of the domain's HTTPS home page; then call verifyMetaTag. HTTP 400 for an invalid or disallowed domain or one already verified.\",\"api\":{\"method\":\"POST\",\"path\":\"/domainVerification/generateMetaTag\",\"body\":{\"DomainName\":\"string\"}}}",
+   "hitl": true,
+   "label": "generates a verification meta tag for a domain"
+  },
+  {
+   "key": "POST /domainVerification/verifyMetaTag",
+   "searchable": "POST /domainVerification/verifyMetaTag Verify the meta tag of a domain Fetches https://{domain}/ (for an apex domain, one 301/302 redirect to https://www.{domain}/ is followed; JavaScript is not run) and checks for the generated meta tag. Plan: Pro. HTTP 200 with an empty body confirms the domain is verified; the tag can then be removed. HTTP 404 with a message if the home page could not be retrieved or the tag was not found in its head; HTTP 400 for an invalid or disallowed domain or one already verified. user-agent DomainName",
+   "content": "{\"summary\":\"Verify the meta tag of a domain\",\"description\":\"Fetches https://{domain}/ (for an apex domain, one 301/302 redirect to https://www.{domain}/ is followed; JavaScript is not run) and checks for the generated meta tag. Plan: Pro. HTTP 200 with an empty body confirms the domain is verified; the tag can then be removed. HTTP 404 with a message if the home page could not be retrieved or the tag was not found in its head; HTTP 400 for an invalid or disallowed domain or one already verified.\",\"api\":{\"method\":\"POST\",\"path\":\"/domainVerification/verifyMetaTag\",\"body\":{\"DomainName\":\"string\"}}}",
+   "hitl": true,
+   "label": "verifies the meta tag of a domain"
+  },
+  {
+   "key": "POST /domainVerification/sendEmail",
+   "searchable": "POST /domainVerification/sendEmail Send a domain verification email Sends an approval email to one of five pre-defined aliases at the domain; the recipient must click the link in it to complete verification. Plan: Pro. HTTP 200 confirms only that the email was sent. The email includes the subscription owner's email address. HTTP 400 if the alias is not valid or the domain is already verified (no email is sent then). user-agent DomainName EmailAlias",
+   "content": "{\"summary\":\"Send a domain verification email\",\"description\":\"Sends an approval email to one of five pre-defined aliases at the domain; the recipient must click the link in it to complete verification. Plan: Pro. HTTP 200 confirms only that the email was sent. The email includes the subscription owner's email address. HTTP 400 if the alias is not valid or the domain is already verified (no email is sent then).\",\"api\":{\"method\":\"POST\",\"path\":\"/domainVerification/sendEmail\",\"body\":{\"DomainName\":\"string\",\"EmailAlias\":[\"admin\",\"hostmaster\",\"info\",\"security\",\"webmaster\"]}}}",
+   "hitl": true,
+   "label": "sends a domain verification email"
+  },
+  {
+   "key": "GET /breaches",
+   "searchable": "GET /breaches List all breached sites in the system Returns the full breach model of every breach in the system (over 1,000). No API key required. Each breach has Name, Title, Domain, BreachDate, AddedDate, ModifiedDate, PwnCount, Description, LogoPath, DataClasses and the flags IsVerified, IsFabricated, IsSensitive, IsRetired, IsSpamList, IsMalware, IsStealerLog, IsSubscriptionFree. Domain IsSpamList IncludeUnverified user-agent",
+   "content": "{\"summary\":\"List all breached sites in the system\",\"description\":\"Returns the full breach model of every breach in the system (over 1,000). No API key required. Each breach has Name, Title, Domain, BreachDate, AddedDate, ModifiedDate, PwnCount, Description, LogoPath, DataClasses and the flags IsVerified, IsFabricated, IsSensitive, IsRetired, IsSpamList, IsMalware, IsStealerLog, IsSubscriptionFree.\",\"api\":{\"method\":\"GET\",\"path\":\"/breaches\",\"query\":{\"Domain?\":\"string\",\"IsSpamList?\":\"boolean\",\"IncludeUnverified?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists all breached sites in the system"
+  },
+  {
+   "key": "GET /breach/{name}",
+   "searchable": "GET /breach/{name} Get a single breached site by name Returns one breach by its stable `Name` (which may differ from its `Title`). No API key required. name user-agent",
+   "content": "{\"summary\":\"Get a single breached site by name\",\"description\":\"Returns one breach by its stable `Name` (which may differ from its `Title`). No API key required.\",\"api\":{\"method\":\"GET\",\"path\":\"/breach/{name}\",\"path_params\":{\"name\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a single breached site by name"
+  },
+  {
+   "key": "GET /latestBreach",
+   "searchable": "GET /latestBreach Get the most recently added breach Returns the most recently added breach by its AddedDate (not necessarily the most recent breach to occur). No API key required; heavily cached, so it is the efficient way to watch for new breaches before running email or domain searches. user-agent",
+   "content": "{\"summary\":\"Get the most recently added breach\",\"description\":\"Returns the most recently added breach by its AddedDate (not necessarily the most recent breach to occur). No API key required; heavily cached, so it is the efficient way to watch for new breaches before running email or domain searches.\",\"api\":{\"method\":\"GET\",\"path\":\"/latestBreach\"}}",
+   "hitl": false,
+   "label": "gets the most recently added breach"
+  },
+  {
+   "key": "GET /dataClasses",
+   "searchable": "GET /dataClasses List all data classes in the system Returns an alphabetically ordered string array of the data classes (attributes of records compromised in breaches, such as `Email addresses` and `Passwords`). No API key required. user-agent",
+   "content": "{\"summary\":\"List all data classes in the system\",\"description\":\"Returns an alphabetically ordered string array of the data classes (attributes of records compromised in breaches, such as `Email addresses` and `Passwords`). No API key required.\",\"api\":{\"method\":\"GET\",\"path\":\"/dataClasses\"}}",
+   "hitl": false,
+   "label": "lists all data classes in the system"
+  },
+  {
+   "key": "GET /dataClasses/descriptions",
+   "searchable": "GET /dataClasses/descriptions List data classes with their descriptions Returns the same alphabetically ordered data classes as objects with `name` and a human-readable `description`. No API key required. user-agent",
+   "content": "{\"summary\":\"List data classes with their descriptions\",\"description\":\"Returns the same alphabetically ordered data classes as objects with `name` and a human-readable `description`. No API key required.\",\"api\":{\"method\":\"GET\",\"path\":\"/dataClasses/descriptions\"}}",
+   "hitl": false,
+   "label": "lists data classes with their descriptions"
+  },
+  {
+   "key": "GET /stealerLogsByEmail/{account}",
+   "searchable": "GET /stealerLogsByEmail/{account} Get all stealer log domains for an email address Returns an alphabetically sorted array of the website domains an email address was captured against by info stealers. Plan: Pro. The address must be on a domain already verified on the domain search dashboard, else HTTP 403. HTTP 404 if there are no stealer log entries for the address. Passwords are never returned. account user-agent",
+   "content": "{\"summary\":\"Get all stealer log domains for an email address\",\"description\":\"Returns an alphabetically sorted array of the website domains an email address was captured against by info stealers. Plan: Pro. The address must be on a domain already verified on the domain search dashboard, else HTTP 403. HTTP 404 if there are no stealer log entries for the address. Passwords are never returned.\",\"api\":{\"method\":\"GET\",\"path\":\"/stealerLogsByEmail/{account}\",\"path_params\":{\"account\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all stealer log domains for an email address"
+  },
+  {
+   "key": "GET /stealerLogsByWebsiteDomain/{domain}",
+   "searchable": "GET /stealerLogsByWebsiteDomain/{domain} Get all stealer log email addresses for a website domain Returns an alphabetically sorted array of the email addresses captured by info stealers while logging in to a website domain. Plan: Pro. The domain must already be verified on the domain search dashboard, else HTTP 403. Has its own rate limit, separate from and much lower than the subscription's requests per minute. domain user-agent",
+   "content": "{\"summary\":\"Get all stealer log email addresses for a website domain\",\"description\":\"Returns an alphabetically sorted array of the email addresses captured by info stealers while logging in to a website domain. Plan: Pro. The domain must already be verified on the domain search dashboard, else HTTP 403. Has its own rate limit, separate from and much lower than the subscription's requests per minute.\",\"api\":{\"method\":\"GET\",\"path\":\"/stealerLogsByWebsiteDomain/{domain}\",\"path_params\":{\"domain\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all stealer log email addresses for a website domain"
+  },
+  {
+   "key": "GET /stealerLogsByEmailDomain/{domain}",
+   "searchable": "GET /stealerLogsByEmailDomain/{domain} Get all stealer log email aliases for an email domain Returns an object of email alias -> array of website domains for every address on an email domain that appears in stealer logs, both sorted alphabetically. Plan: Pro. The domain must already be verified on the domain search dashboard, else HTTP 403. Has its own rate limit, separate from and much lower than the subscription's requests per minute. domain user-agent",
+   "content": "{\"summary\":\"Get all stealer log email aliases for an email domain\",\"description\":\"Returns an object of email alias -> array of website domains for every address on an email domain that appears in stealer logs, both sorted alphabetically. Plan: Pro. The domain must already be verified on the domain search dashboard, else HTTP 403. Has its own rate limit, separate from and much lower than the subscription's requests per minute.\",\"api\":{\"method\":\"GET\",\"path\":\"/stealerLogsByEmailDomain/{domain}\",\"path_params\":{\"domain\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all stealer log email aliases for an email domain"
+  },
+  {
+   "key": "GET /pasteAccount/{account}",
+   "searchable": "GET /pasteAccount/{account} Get all pastes for an email address Returns the pastes an email address appears in. Plans: Core, Pro, High RPM. The address is not case-sensitive, is trimmed and must be URL encoded. Each paste has Source, Id, Title, Date and EmailCount. Returns HTTP 404 (empty body) when no publicly disclosable results match; 401 for a missing or invalid key; 403 for a missing user agent or a resource the account cannot access; 429 when the rate limit is exceeded (a retry-after header gives the seconds to wait). account user-agent",
+   "content": "{\"summary\":\"Get all pastes for an email address\",\"description\":\"Returns the pastes an email address appears in. Plans: Core, Pro, High RPM. The address is not case-sensitive, is trimmed and must be URL encoded. Each paste has Source, Id, Title, Date and EmailCount. Returns HTTP 404 (empty body) when no publicly disclosable results match; 401 for a missing or invalid key; 403 for a missing user agent or a resource the account cannot access; 429 when the rate limit is exceeded (a retry-after header gives the seconds to wait).\",\"api\":{\"method\":\"GET\",\"path\":\"/pasteAccount/{account}\",\"path_params\":{\"account\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all pastes for an email address"
+  },
+  {
+   "key": "GET /subscription/status",
+   "searchable": "GET /subscription/status Get the subscription status Returns details of the subscription behind the API key: SubscriptionName, Description, SubscribedUntil, Rpm (requests per minute for the email breach search), DomainSearchMaxBreachedAccounts, MaxBreachedDomains (null = no limit), IncludesStealerLogs, IncludesBulkDomainAdd, IncludesAutoSubdomainVerification, IncludesCustomerDomains, IncludesKAnon. Plans: Core, Pro, High RPM. user-agent",
+   "content": "{\"summary\":\"Get the subscription status\",\"description\":\"Returns details of the subscription behind the API key: SubscriptionName, Description, SubscribedUntil, Rpm (requests per minute for the email breach search), DomainSearchMaxBreachedAccounts, MaxBreachedDomains (null = no limit), IncludesStealerLogs, IncludesBulkDomainAdd, IncludesAutoSubdomainVerification, IncludesCustomerDomains, IncludesKAnon. Plans: Core, Pro, High RPM.\",\"api\":{\"method\":\"GET\",\"path\":\"/subscription/status\"}}",
+   "hitl": false,
+   "label": "gets the subscription status"
+  }
+ ]
+}

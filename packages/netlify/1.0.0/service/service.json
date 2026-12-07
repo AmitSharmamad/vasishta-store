@@ -1,0 +1,1335 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.netlify.com/api/v1",
+  "version": "2.65.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.netlify.com"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "GET /sites",
+   "searchable": "GET /sites List sites **Note:** Environment variable keys and values have moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [getEnvVars](#tag/environmentVariables/operation/getEnvVars) to retrieve site environment variables. name filter page per_page",
+   "content": "{\"summary\":\"List sites\",\"description\":\"**Note:** Environment variable keys and values have moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [getEnvVars](#tag/environmentVariables/operation/getEnvVars) to retrieve site environment variables.\",\"api\":{\"method\":\"GET\",\"path\":\"/sites\",\"query\":{\"name?\":\"string\",\"filter?\":[\"all\",\"owner\",\"guest\"],\"page?\":\"integer\",\"per_page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists sites"
+  },
+  {
+   "key": "POST /sites",
+   "searchable": "POST /sites Create a site **Note:** Environment variable keys and values have moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [createEnvVars](#tag/environmentVariables/operation/createEnvVars) to create environment variables for a site. configure_dns id state plan name custom_domain domain_aliases branch_deploy_custom_domain deploy_preview_custom_domain password notification_email url ssl_url admin_url screenshot_url created_at updated_at user_id session_id ssl force_ssl managed_dns deploy_url published_deploy account_id account_name account_slug git_provider deploy_hook capabilities processing_settings build_settings id_domain default_hooks_data build_image prerender functions_region prevent_non_git_prod_deploys repo",
+   "content": "{\"summary\":\"Create a site\",\"description\":\"**Note:** Environment variable keys and values have moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [createEnvVars](#tag/environmentVariables/operation/createEnvVars) to create environment variables for a site.\",\"api\":{\"method\":\"POST\",\"path\":\"/sites\",\"query\":{\"configure_dns?\":\"boolean\"},\"body\":{\"id?\":\"string\",\"state?\":\"string\",\"plan?\":\"string\",\"name?\":\"string\",\"custom_domain?\":\"string\",\"domain_aliases?\":[\"string\"],\"branch_deploy_custom_domain?\":\"string\",\"deploy_preview_custom_domain?\":\"string\",\"password?\":\"string\",\"notification_email?\":\"string\",\"url?\":\"string\",\"ssl_url?\":\"string\",\"admin_url?\":\"string\",\"screenshot_url?\":\"string\",\"created_at?\":\"string\",\"updated_at?\":\"string\",\"user_id?\":\"string\",\"session_id?\":\"string\",\"ssl?\":\"boolean\",\"force_ssl?\":\"boolean\",\"managed_dns?\":\"boolean\",\"deploy_url?\":\"string\",\"published_deploy?\":{\"id?\":\"string\",\"site_id?\":\"string\",\"user_id?\":\"string\",\"build_id?\":\"string\",\"state?\":\"string\",\"name?\":\"string\",\"url?\":\"string\",\"ssl_url?\":\"string\",\"admin_url?\":\"string\",\"deploy_url?\":\"string\",\"deploy_ssl_url?\":\"string\",\"screenshot_url?\":\"string\",\"review_id?\":\"number\",\"draft?\":\"boolean\",\"required?\":[\"string\"],\"required_functions?\":[\"string\"],\"required_edge_functions?\":[\"string\"],\"required_server?\":[\"string\"],\"error_message?\":\"string\",\"branch?\":\"string\",\"commit_ref?\":\"string\",\"commit_url?\":\"string\",\"skipped?\":\"boolean\",\"created_at?\":\"string\",\"updated_at?\":\"string\",\"published_at?\":\"string\",\"title?\":\"string\",\"context?\":\"string\",\"locked?\":\"boolean\",\"review_url?\":\"string\",\"framework?\":\"string\",\"skew_protection_token?\":\"string\",\"function_schedules?\":[{\"name?\":\"string\",\"cron?\":\"string\"}],\"functions_region?\":\"string\",\"functions_region_overrides?\":[{\"name?\":\"string\",\"region?\":\"string\"}]},\"account_id?\":\"string\",\"account_name?\":\"string\",\"account_slug?\":\"string\",\"git_provider?\":\"string\",\"deploy_hook?\":\"string\",\"capabilities?\":{\"[key]\":{}},\"processing_settings?\":{\"html?\":{\"pretty_urls?\":\"boolean\"}},\"build_settings?\":{\"id?\":\"integer\",\"provider?\":\"string\",\"deploy_key_id?\":\"string\",\"repo_path?\":\"string\",\"repo_branch?\":\"string\",\"dir?\":\"string\",\"functions_dir?\":\"string\",\"cmd?\":\"string\",\"allowed_branches?\":[\"string\"],\"public_repo?\":\"boolean\",\"private_logs?\":\"boolean\",\"repo_url?\":\"string\",\"env?\":{\"[key]\":\"string\"},\"installation_id?\":\"integer\",\"stop_builds?\":\"boolean\"},\"id_domain?\":\"string\",\"default_hooks_data?\":{\"access_token?\":\"string\"},\"build_image?\":\"string\",\"prerender?\":\"string\",\"functions_region?\":\"string\",\"prevent_non_git_prod_deploys?\":\"boolean\",\"repo?\":{\"id?\":\"integer\",\"provider?\":\"string\",\"deploy_key_id?\":\"string\",\"repo_path?\":\"string\",\"repo_branch?\":\"string\",\"dir?\":\"string\",\"functions_dir?\":\"string\",\"cmd?\":\"string\",\"allowed_branches?\":[\"string\"],\"public_repo?\":\"boolean\",\"private_logs?\":\"boolean\",\"repo_url?\":\"string\",\"env?\":{\"[key]\":\"string\"},\"installation_id?\":\"integer\",\"stop_builds?\":\"boolean\"}}}}",
+   "hitl": true,
+   "label": "creates a site"
+  },
+  {
+   "key": "GET /sites/{site_id}",
+   "searchable": "GET /sites/{site_id} Get a site **Note:** Environment variable keys and values have moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [getEnvVars](#tag/environmentVariables/operation/getEnvVars) to retrieve site environment variables. site_id feature_flags",
+   "content": "{\"summary\":\"Get a site\",\"description\":\"**Note:** Environment variable keys and values have moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [getEnvVars](#tag/environmentVariables/operation/getEnvVars) to retrieve site environment variables.\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}\",\"path_params\":{\"site_id\":\"string\"},\"query\":{\"feature_flags?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a site"
+  },
+  {
+   "key": "DELETE /sites/{site_id}",
+   "searchable": "DELETE /sites/{site_id} Delete a site site_id",
+   "content": "{\"summary\":\"Delete a site\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/sites/{site_id}\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a site"
+  },
+  {
+   "key": "PATCH /sites/{site_id}",
+   "searchable": "PATCH /sites/{site_id} Update a site **Note:** Environment variable keys and values have moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [updateEnvVar](#tag/environmentVariables/operation/updateEnvVar) to update a site's environment variables. site_id id state plan name custom_domain domain_aliases branch_deploy_custom_domain deploy_preview_custom_domain password notification_email url ssl_url admin_url screenshot_url created_at updated_at user_id session_id ssl force_ssl managed_dns deploy_url published_deploy account_id account_name account_slug git_provider deploy_hook capabilities processing_settings build_settings id_domain default_hooks_data build_image prerender functions_region prevent_non_git_prod_deploys repo",
+   "content": "{\"summary\":\"Update a site\",\"description\":\"**Note:** Environment variable keys and values have moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [updateEnvVar](#tag/environmentVariables/operation/updateEnvVar) to update a site's environment variables.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/sites/{site_id}\",\"path_params\":{\"site_id\":\"string\"},\"body\":{\"id?\":\"string\",\"state?\":\"string\",\"plan?\":\"string\",\"name?\":\"string\",\"custom_domain?\":\"string\",\"domain_aliases?\":[\"string\"],\"branch_deploy_custom_domain?\":\"string\",\"deploy_preview_custom_domain?\":\"string\",\"password?\":\"string\",\"notification_email?\":\"string\",\"url?\":\"string\",\"ssl_url?\":\"string\",\"admin_url?\":\"string\",\"screenshot_url?\":\"string\",\"created_at?\":\"string\",\"updated_at?\":\"string\",\"user_id?\":\"string\",\"session_id?\":\"string\",\"ssl?\":\"boolean\",\"force_ssl?\":\"boolean\",\"managed_dns?\":\"boolean\",\"deploy_url?\":\"string\",\"published_deploy?\":{\"id?\":\"string\",\"site_id?\":\"string\",\"user_id?\":\"string\",\"build_id?\":\"string\",\"state?\":\"string\",\"name?\":\"string\",\"url?\":\"string\",\"ssl_url?\":\"string\",\"admin_url?\":\"string\",\"deploy_url?\":\"string\",\"deploy_ssl_url?\":\"string\",\"screenshot_url?\":\"string\",\"review_id?\":\"number\",\"draft?\":\"boolean\",\"required?\":[\"string\"],\"required_functions?\":[\"string\"],\"required_edge_functions?\":[\"string\"],\"required_server?\":[\"string\"],\"error_message?\":\"string\",\"branch?\":\"string\",\"commit_ref?\":\"string\",\"commit_url?\":\"string\",\"skipped?\":\"boolean\",\"created_at?\":\"string\",\"updated_at?\":\"string\",\"published_at?\":\"string\",\"title?\":\"string\",\"context?\":\"string\",\"locked?\":\"boolean\",\"review_url?\":\"string\",\"framework?\":\"string\",\"skew_protection_token?\":\"string\",\"function_schedules?\":[{\"name?\":\"string\",\"cron?\":\"string\"}],\"functions_region?\":\"string\",\"functions_region_overrides?\":[{\"name?\":\"string\",\"region?\":\"string\"}]},\"account_id?\":\"string\",\"account_name?\":\"string\",\"account_slug?\":\"string\",\"git_provider?\":\"string\",\"deploy_hook?\":\"string\",\"capabilities?\":{\"[key]\":{}},\"processing_settings?\":{\"html?\":{\"pretty_urls?\":\"boolean\"}},\"build_settings?\":{\"id?\":\"integer\",\"provider?\":\"string\",\"deploy_key_id?\":\"string\",\"repo_path?\":\"string\",\"repo_branch?\":\"string\",\"dir?\":\"string\",\"functions_dir?\":\"string\",\"cmd?\":\"string\",\"allowed_branches?\":[\"string\"],\"public_repo?\":\"boolean\",\"private_logs?\":\"boolean\",\"repo_url?\":\"string\",\"env?\":{\"[key]\":\"string\"},\"installation_id?\":\"integer\",\"stop_builds?\":\"boolean\"},\"id_domain?\":\"string\",\"default_hooks_data?\":{\"access_token?\":\"string\"},\"build_image?\":\"string\",\"prerender?\":\"string\",\"functions_region?\":\"string\",\"prevent_non_git_prod_deploys?\":\"boolean\",\"repo?\":{\"id?\":\"integer\",\"provider?\":\"string\",\"deploy_key_id?\":\"string\",\"repo_path?\":\"string\",\"repo_branch?\":\"string\",\"dir?\":\"string\",\"functions_dir?\":\"string\",\"cmd?\":\"string\",\"allowed_branches?\":[\"string\"],\"public_repo?\":\"boolean\",\"private_logs?\":\"boolean\",\"repo_url?\":\"string\",\"env?\":{\"[key]\":\"string\"},\"installation_id?\":\"integer\",\"stop_builds?\":\"boolean\"}}}}",
+   "hitl": true,
+   "label": "updates a site"
+  },
+  {
+   "key": "GET /sites/{site_id}/ssl",
+   "searchable": "GET /sites/{site_id}/ssl Get a site's TLS certificate site_id",
+   "content": "{\"summary\":\"Get a site's TLS certificate\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/ssl\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a site's TLS certificate"
+  },
+  {
+   "key": "POST /sites/{site_id}/ssl",
+   "searchable": "POST /sites/{site_id}/ssl Provision or update a site's TLS certificate Provisions or updates a TLS certificate for the site.\n\n**Creating a certificate (site has no certificate):**\n- Omit certificate params to initiate Let's Encrypt provisioning\n- Provide certificate, key, and ca_certificates to upload a custom certificate\n\n**Updating a certificate (site already has a certificate):**\n- REQUIRES certificate, key, and ca_certificates to replace with a new custom certificate\n- Use POST /api/v1/sites/{site_id}/ssl/renew to renew an existing Let's Encrypt certificate site_id certificate key ca_certificates",
+   "content": "{\"summary\":\"Provision or update a site's TLS certificate\",\"description\":\"Provisions or updates a TLS certificate for the site.\\n\\n**Creating a certificate (site has no certificate):**\\n- Omit certificate params to initiate Let's Encrypt provisioning\\n- Provide certificate, key, and ca_certificates to upload a custom certificate\\n\\n**Updating a certificate (site already has a certificate):**\\n- REQUIRES certificate, key, and ca_certificates to replace with a new custom certificate\\n- Use POST /api/v1/sites/{site_id}/ssl/renew to renew an existing Let's Encrypt certificate\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/ssl\",\"path_params\":{\"site_id\":\"string\"},\"query\":{\"certificate?\":\"string\",\"key?\":\"string\",\"ca_certificates?\":\"string\"}}}",
+   "hitl": true,
+   "label": "provisions or updates a site's TLS certificate"
+  },
+  {
+   "key": "GET /sites/{site_id}/ssl/certificates",
+   "searchable": "GET /sites/{site_id}/ssl/certificates List TLS certificates for a site's domain Returns details about the certificates associated with a domain. The site must be using the domain. site_id domain",
+   "content": "{\"summary\":\"List TLS certificates for a site's domain\",\"description\":\"Returns details about the certificates associated with a domain. The site must be using the domain.\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/ssl/certificates\",\"path_params\":{\"site_id\":\"string\"},\"query\":{\"domain\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists TLS certificates for a site's domain"
+  },
+  {
+   "key": "GET /accounts/{account_id}/env",
+   "searchable": "GET /accounts/{account_id}/env List environment variables for a team or site Returns all environment variables for an account or site. An account corresponds to a team in the Netlify UI. account_id context_name scope site_id",
+   "content": "{\"summary\":\"List environment variables for a team or site\",\"description\":\"Returns all environment variables for an account or site. An account corresponds to a team in the Netlify UI.\",\"api\":{\"method\":\"GET\",\"path\":\"/accounts/{account_id}/env\",\"path_params\":{\"account_id\":\"string\"},\"query\":{\"context_name?\":[\"all\",\"dev\",\"dev-server\",\"branch-deploy\",\"deploy-preview\",\"production\"],\"scope?\":[\"builds\",\"functions\",\"runtime\",\"post-processing\"],\"site_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists environment variables for a team or site"
+  },
+  {
+   "key": "POST /accounts/{account_id}/env",
+   "searchable": "POST /accounts/{account_id}/env Create environment variables Creates new environment variables. Granular scopes are available on Pro plans and above. account_id site_id",
+   "content": "{\"summary\":\"Create environment variables\",\"description\":\"Creates new environment variables. Granular scopes are available on Pro plans and above.\",\"api\":{\"method\":\"POST\",\"path\":\"/accounts/{account_id}/env\",\"path_params\":{\"account_id\":\"string\"},\"query\":{\"site_id?\":\"string\"},\"body\":[{\"key?\":\"string\",\"scopes?\":[[\"builds\",\"functions\",\"runtime\",\"post-processing\"]],\"values?\":[{\"id?\":\"string\",\"value?\":\"string\",\"context?\":[\"all\",\"dev\",\"dev-server\",\"branch-deploy\",\"deploy-preview\",\"production\",\"branch\"],\"context_parameter?\":\"string\"}],\"is_secret?\":\"boolean\"}]}}",
+   "hitl": true,
+   "label": "creates environment variables"
+  },
+  {
+   "key": "GET /api/v1/sites/{site_id}/env",
+   "searchable": "GET /api/v1/sites/{site_id}/env List environment variables for a site Returns all environment variables for a site. This convenience method behaves the same as `getEnvVars` but doesn't require an `account_id` as input. context_name scope site_id",
+   "content": "{\"summary\":\"List environment variables for a site\",\"description\":\"Returns all environment variables for a site. This convenience method behaves the same as `getEnvVars` but doesn't require an `account_id` as input.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v1/sites/{site_id}/env\",\"path_params\":{\"site_id\":\"string\"},\"query\":{\"context_name?\":[\"all\",\"dev\",\"dev-server\",\"branch-deploy\",\"deploy-preview\",\"production\"],\"scope?\":[\"builds\",\"functions\",\"runtime\",\"post_processing\"]}}}",
+   "hitl": false,
+   "label": "lists environment variables for a site"
+  },
+  {
+   "key": "GET /accounts/{account_id}/env/{key}",
+   "searchable": "GET /accounts/{account_id}/env/{key} Get an environment variable Returns an individual environment variable. account_id key site_id",
+   "content": "{\"summary\":\"Get an environment variable\",\"description\":\"Returns an individual environment variable.\",\"api\":{\"method\":\"GET\",\"path\":\"/accounts/{account_id}/env/{key}\",\"path_params\":{\"account_id\":\"string\",\"key\":\"string\"},\"query\":{\"site_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an environment variable"
+  },
+  {
+   "key": "PUT /accounts/{account_id}/env/{key}",
+   "searchable": "PUT /accounts/{account_id}/env/{key} Update an environment variable Updates an existing environment variable and all of its values. Existing values will be replaced by values provided. account_id key site_id key scopes values is_secret",
+   "content": "{\"summary\":\"Update an environment variable\",\"description\":\"Updates an existing environment variable and all of its values. Existing values will be replaced by values provided.\",\"api\":{\"method\":\"PUT\",\"path\":\"/accounts/{account_id}/env/{key}\",\"path_params\":{\"account_id\":\"string\",\"key\":\"string\"},\"query\":{\"site_id?\":\"string\"},\"body\":{\"key?\":\"string\",\"scopes?\":[[\"builds\",\"functions\",\"runtime\",\"post-processing\"]],\"values?\":[{\"id?\":\"string\",\"value?\":\"string\",\"context?\":[\"all\",\"dev\",\"dev-server\",\"branch-deploy\",\"deploy-preview\",\"production\",\"branch\"],\"context_parameter?\":\"string\"}],\"is_secret?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates an environment variable"
+  },
+  {
+   "key": "DELETE /accounts/{account_id}/env/{key}",
+   "searchable": "DELETE /accounts/{account_id}/env/{key} Delete an environment variable Deletes an environment variable account_id key site_id",
+   "content": "{\"summary\":\"Delete an environment variable\",\"description\":\"Deletes an environment variable\",\"api\":{\"method\":\"DELETE\",\"path\":\"/accounts/{account_id}/env/{key}\",\"path_params\":{\"account_id\":\"string\",\"key\":\"string\"},\"query\":{\"site_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes an environment variable"
+  },
+  {
+   "key": "PATCH /accounts/{account_id}/env/{key}",
+   "searchable": "PATCH /accounts/{account_id}/env/{key} Set a value on an environment variable Updates or creates a new value for an existing environment variable. account_id key site_id context context_parameter value",
+   "content": "{\"summary\":\"Set a value on an environment variable\",\"description\":\"Updates or creates a new value for an existing environment variable.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/accounts/{account_id}/env/{key}\",\"path_params\":{\"account_id\":\"string\",\"key\":\"string\"},\"query\":{\"site_id?\":\"string\"},\"body\":{\"context?\":[\"all\",\"dev\",\"dev-server\",\"branch-deploy\",\"deploy-preview\",\"production\",\"branch\"],\"context_parameter?\":\"string\",\"value?\":\"string\"}}}",
+   "hitl": true,
+   "label": "sets a value on an environment variable"
+  },
+  {
+   "key": "DELETE /accounts/{account_id}/env/{key}/value/{id}",
+   "searchable": "DELETE /accounts/{account_id}/env/{key}/value/{id} Delete an environment variable value Deletes a specific environment variable value. account_id id key site_id",
+   "content": "{\"summary\":\"Delete an environment variable value\",\"description\":\"Deletes a specific environment variable value.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/accounts/{account_id}/env/{key}/value/{id}\",\"path_params\":{\"account_id\":\"string\",\"key\":\"string\",\"id\":\"string\"},\"query\":{\"site_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes an environment variable value"
+  },
+  {
+   "key": "GET /sites/{site_id}/functions",
+   "searchable": "GET /sites/{site_id}/functions Search a site's functions site_id filter",
+   "content": "{\"summary\":\"Search a site's functions\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/functions\",\"path_params\":{\"site_id\":\"string\"},\"query\":{\"filter?\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches a site's functions"
+  },
+  {
+   "key": "GET /sites/{site_id}/forms",
+   "searchable": "GET /sites/{site_id}/forms List a site's forms site_id",
+   "content": "{\"summary\":\"List a site's forms\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/forms\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists a site's forms"
+  },
+  {
+   "key": "DELETE /sites/{site_id}/forms/{form_id}",
+   "searchable": "DELETE /sites/{site_id}/forms/{form_id} Delete a form Deletes a form and all of its submissions. site_id form_id",
+   "content": "{\"summary\":\"Delete a form\",\"description\":\"Deletes a form and all of its submissions.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/sites/{site_id}/forms/{form_id}\",\"path_params\":{\"site_id\":\"string\",\"form_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a form"
+  },
+  {
+   "key": "GET /sites/{site_id}/submissions",
+   "searchable": "GET /sites/{site_id}/submissions List a site's form submissions site_id page per_page",
+   "content": "{\"summary\":\"List a site's form submissions\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/submissions\",\"path_params\":{\"site_id\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists a site's form submissions"
+  },
+  {
+   "key": "GET /sites/{site_id}/files",
+   "searchable": "GET /sites/{site_id}/files List a site's files site_id",
+   "content": "{\"summary\":\"List a site's files\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/files\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists a site's files"
+  },
+  {
+   "key": "GET /sites/{site_id}/assets",
+   "searchable": "GET /sites/{site_id}/assets List a site's assets _This endpoint is only available to certain sites._ site_id",
+   "content": "{\"summary\":\"List a site's assets\",\"description\":\"_This endpoint is only available to certain sites._\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/assets\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists a site's assets"
+  },
+  {
+   "key": "POST /sites/{site_id}/assets",
+   "searchable": "POST /sites/{site_id}/assets Create a site asset _This endpoint is only available to certain sites._ site_id name size content_type visibility",
+   "content": "{\"summary\":\"Create a site asset\",\"description\":\"_This endpoint is only available to certain sites._\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/assets\",\"path_params\":{\"site_id\":\"string\"},\"query\":{\"name\":\"string\",\"size\":\"integer\",\"content_type\":\"string\",\"visibility?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a site asset"
+  },
+  {
+   "key": "GET /sites/{site_id}/assets/{asset_id}",
+   "searchable": "GET /sites/{site_id}/assets/{asset_id} Get a site asset _This endpoint is only available to certain sites._ site_id asset_id",
+   "content": "{\"summary\":\"Get a site asset\",\"description\":\"_This endpoint is only available to certain sites._\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/assets/{asset_id}\",\"path_params\":{\"site_id\":\"string\",\"asset_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a site asset"
+  },
+  {
+   "key": "PUT /sites/{site_id}/assets/{asset_id}",
+   "searchable": "PUT /sites/{site_id}/assets/{asset_id} Update a site asset's state _This endpoint is only available to certain sites._ site_id asset_id state",
+   "content": "{\"summary\":\"Update a site asset's state\",\"description\":\"_This endpoint is only available to certain sites._\",\"api\":{\"method\":\"PUT\",\"path\":\"/sites/{site_id}/assets/{asset_id}\",\"path_params\":{\"site_id\":\"string\",\"asset_id\":\"string\"},\"query\":{\"state\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a site asset's state"
+  },
+  {
+   "key": "DELETE /sites/{site_id}/assets/{asset_id}",
+   "searchable": "DELETE /sites/{site_id}/assets/{asset_id} Delete a site asset _This endpoint is only available to certain sites._ site_id asset_id",
+   "content": "{\"summary\":\"Delete a site asset\",\"description\":\"_This endpoint is only available to certain sites._\",\"api\":{\"method\":\"DELETE\",\"path\":\"/sites/{site_id}/assets/{asset_id}\",\"path_params\":{\"site_id\":\"string\",\"asset_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a site asset"
+  },
+  {
+   "key": "GET /sites/{site_id}/assets/{asset_id}/public_signature",
+   "searchable": "GET /sites/{site_id}/assets/{asset_id}/public_signature Get a site asset's URL Returns the URL of the asset. If the asset isn't publicly visible, returns a signed URL. _This endpoint is only available to certain sites._ site_id asset_id",
+   "content": "{\"summary\":\"Get a site asset's URL\",\"description\":\"Returns the URL of the asset. If the asset isn't publicly visible, returns a signed URL. _This endpoint is only available to certain sites._\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/assets/{asset_id}/public_signature\",\"path_params\":{\"site_id\":\"string\",\"asset_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a site asset's URL"
+  },
+  {
+   "key": "GET /sites/{site_id}/files/{file_path}",
+   "searchable": "GET /sites/{site_id}/files/{file_path} Get a site file by path site_id file_path",
+   "content": "{\"summary\":\"Get a site file by path\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/files/{file_path}\",\"path_params\":{\"site_id\":\"string\",\"file_path\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a site file by path"
+  },
+  {
+   "key": "POST /purge",
+   "searchable": "POST /purge Purge cached content Purges cached content from Netlify's CDN. Supports purging by Cache-Tag. site_id site_slug cache_tags",
+   "content": "{\"summary\":\"Purge cached content\",\"description\":\"Purges cached content from Netlify's CDN. Supports purging by Cache-Tag.\",\"api\":{\"method\":\"POST\",\"path\":\"/purge\",\"body\":{\"site_id?\":\"string\",\"site_slug?\":\"string\",\"cache_tags?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "purges cached content"
+  },
+  {
+   "key": "GET /sites/{site_id}/snippets",
+   "searchable": "GET /sites/{site_id}/snippets List a site's snippets site_id",
+   "content": "{\"summary\":\"List a site's snippets\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/snippets\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists a site's snippets"
+  },
+  {
+   "key": "POST /sites/{site_id}/snippets",
+   "searchable": "POST /sites/{site_id}/snippets Create a snippet site_id id site_id title general general_position goal goal_position",
+   "content": "{\"summary\":\"Create a snippet\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/snippets\",\"path_params\":{\"site_id\":\"string\"},\"body\":{\"id?\":\"integer\",\"site_id?\":\"string\",\"title?\":\"string\",\"general?\":\"string\",\"general_position?\":\"string\",\"goal?\":\"string\",\"goal_position?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a snippet"
+  },
+  {
+   "key": "GET /sites/{site_id}/snippets/{snippet_id}",
+   "searchable": "GET /sites/{site_id}/snippets/{snippet_id} Get a snippet site_id snippet_id",
+   "content": "{\"summary\":\"Get a snippet\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/snippets/{snippet_id}\",\"path_params\":{\"site_id\":\"string\",\"snippet_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a snippet"
+  },
+  {
+   "key": "PUT /sites/{site_id}/snippets/{snippet_id}",
+   "searchable": "PUT /sites/{site_id}/snippets/{snippet_id} Update a snippet site_id snippet_id id site_id title general general_position goal goal_position",
+   "content": "{\"summary\":\"Update a snippet\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/sites/{site_id}/snippets/{snippet_id}\",\"path_params\":{\"site_id\":\"string\",\"snippet_id\":\"string\"},\"body\":{\"id?\":\"integer\",\"site_id?\":\"string\",\"title?\":\"string\",\"general?\":\"string\",\"general_position?\":\"string\",\"goal?\":\"string\",\"goal_position?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a snippet"
+  },
+  {
+   "key": "DELETE /sites/{site_id}/snippets/{snippet_id}",
+   "searchable": "DELETE /sites/{site_id}/snippets/{snippet_id} Delete a snippet site_id snippet_id",
+   "content": "{\"summary\":\"Delete a snippet\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/sites/{site_id}/snippets/{snippet_id}\",\"path_params\":{\"site_id\":\"string\",\"snippet_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a snippet"
+  },
+  {
+   "key": "GET /sites/{site_id}/metadata",
+   "searchable": "GET /sites/{site_id}/metadata Get a site's metadata site_id",
+   "content": "{\"summary\":\"Get a site's metadata\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/metadata\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a site's metadata"
+  },
+  {
+   "key": "PUT /sites/{site_id}/metadata",
+   "searchable": "PUT /sites/{site_id}/metadata Update a site's metadata site_id",
+   "content": "{\"summary\":\"Update a site's metadata\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/sites/{site_id}/metadata\",\"path_params\":{\"site_id\":\"string\"},\"body\":{}}}",
+   "hitl": true,
+   "label": "updates a site's metadata"
+  },
+  {
+   "key": "GET /sites/{site_id}/build_hooks",
+   "searchable": "GET /sites/{site_id}/build_hooks List a site's build hooks site_id",
+   "content": "{\"summary\":\"List a site's build hooks\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/build_hooks\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists a site's build hooks"
+  },
+  {
+   "key": "POST /sites/{site_id}/build_hooks",
+   "searchable": "POST /sites/{site_id}/build_hooks Create a build hook site_id title branch",
+   "content": "{\"summary\":\"Create a build hook\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/build_hooks\",\"path_params\":{\"site_id\":\"string\"},\"body\":{\"title?\":\"string\",\"branch?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a build hook"
+  },
+  {
+   "key": "GET /sites/{site_id}/build_hooks/{id}",
+   "searchable": "GET /sites/{site_id}/build_hooks/{id} Get a build hook site_id id",
+   "content": "{\"summary\":\"Get a build hook\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/build_hooks/{id}\",\"path_params\":{\"site_id\":\"string\",\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a build hook"
+  },
+  {
+   "key": "PUT /sites/{site_id}/build_hooks/{id}",
+   "searchable": "PUT /sites/{site_id}/build_hooks/{id} Update a build hook site_id id title branch",
+   "content": "{\"summary\":\"Update a build hook\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/sites/{site_id}/build_hooks/{id}\",\"path_params\":{\"site_id\":\"string\",\"id\":\"string\"},\"body\":{\"title?\":\"string\",\"branch?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a build hook"
+  },
+  {
+   "key": "DELETE /sites/{site_id}/build_hooks/{id}",
+   "searchable": "DELETE /sites/{site_id}/build_hooks/{id} Delete a build hook site_id id",
+   "content": "{\"summary\":\"Delete a build hook\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/sites/{site_id}/build_hooks/{id}\",\"path_params\":{\"site_id\":\"string\",\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a build hook"
+  },
+  {
+   "key": "GET /sites/{site_id}/deploys",
+   "searchable": "GET /sites/{site_id}/deploys List a site's deploys site_id deploy-previews production state branch latest-published page per_page",
+   "content": "{\"summary\":\"List a site's deploys\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/deploys\",\"path_params\":{\"site_id\":\"string\"},\"query\":{\"deploy-previews?\":\"boolean\",\"production?\":\"boolean\",\"state?\":[\"new\",\"pending_review\",\"accepted\",\"rejected\",\"enqueued\",\"building\",\"uploading\",\"uploaded\",\"preparing\",\"prepared\",\"processing\",\"processed\",\"ready\",\"error\",\"retrying\"],\"branch?\":\"string\",\"latest-published?\":\"boolean\",\"page?\":\"integer\",\"per_page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists a site's deploys"
+  },
+  {
+   "key": "POST /sites/{site_id}/deploys",
+   "searchable": "POST /sites/{site_id}/deploys Create a deploy site_id deploy-previews production state branch latest-published title files zip draft async functions edge_functions server function_schedules functions_config branch framework framework_version environment",
+   "content": "{\"summary\":\"Create a deploy\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/deploys\",\"path_params\":{\"site_id\":\"string\"},\"query\":{\"deploy-previews?\":\"boolean\",\"production?\":\"boolean\",\"state?\":[\"new\",\"pending_review\",\"accepted\",\"rejected\",\"enqueued\",\"building\",\"uploading\",\"uploaded\",\"preparing\",\"prepared\",\"processing\",\"processed\",\"ready\",\"error\",\"retrying\"],\"branch?\":\"string\",\"latest-published?\":\"boolean\",\"title?\":\"string\"},\"body\":{\"files?\":{},\"zip?\":\"string\",\"draft?\":\"boolean\",\"async?\":\"boolean\",\"functions?\":{},\"edge_functions?\":{},\"server?\":{\"sha\":\"string\",\"region?\":\"string\",\"instance_size?\":[\"small\",\"medium\",\"large\"],\"routes?\":[{\"pattern?\":\"string\",\"literal?\":\"string\",\"expression?\":\"string\",\"methods?\":[[\"GET\",\"POST\",\"PUT\",\"PATCH\",\"DELETE\",\"OPTIONS\"]],\"prefer_static?\":\"boolean\"}],\"excluded_routes?\":[{\"pattern?\":\"string\",\"literal?\":\"string\",\"expression?\":\"string\"}],\"runtime_version?\":\"string\",\"scale?\":{\"min?\":\"integer\",\"max?\":\"integer\"},\"sticky_sessions?\":\"boolean\"},\"function_schedules?\":[{\"name?\":\"string\",\"cron?\":\"string\"}],\"functions_config?\":{\"[key]\":{\"display_name?\":\"string\",\"generator?\":\"string\",\"build_data?\":{},\"memory?\":\"integer\",\"routes?\":[{\"pattern?\":\"string\",\"literal?\":\"string\",\"expression?\":\"string\",\"methods?\":[[\"GET\",\"POST\",\"PUT\",\"PATCH\",\"DELETE\",\"OPTIONS\"]],\"prefer_static?\":\"boolean\"}],\"excluded_routes?\":[{\"pattern?\":\"string\",\"literal?\":\"string\",\"expression?\":\"string\"}],\"priority?\":\"integer\",\"region?\":\"string\",\"traffic_rules?\":{\"action?\":{\"type?\":\"string\",\"config?\":{\"to?\":\"string\",\"rate_limit_config?\":{\"algorithm?\":[\"sliding_window\"],\"window_size?\":\"integer\",\"window_limit?\":\"integer\"},\"aggregate?\":{\"keys?\":[{\"type?\":[\"ip\",\"domain\"]}]}}}},\"vcpu?\":\"number\",\"event_subscriptions?\":[\"string\"]}},\"branch?\":\"string\",\"framework?\":\"string\",\"framework_version?\":\"string\",\"environment?\":[{\"key\":\"string\",\"value\":\"string\",\"is_secret\":\"boolean\",\"scopes\":[[\"builds\",\"functions\",\"runtime\",\"post-processing\"]]}]}}}",
+   "hitl": true,
+   "label": "creates a deploy"
+  },
+  {
+   "key": "GET /sites/{site_id}/deploys/{deploy_id}",
+   "searchable": "GET /sites/{site_id}/deploys/{deploy_id} Get a site's deploy site_id deploy_id",
+   "content": "{\"summary\":\"Get a site's deploy\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/deploys/{deploy_id}\",\"path_params\":{\"site_id\":\"string\",\"deploy_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a site's deploy"
+  },
+  {
+   "key": "PUT /sites/{site_id}/deploys/{deploy_id}",
+   "searchable": "PUT /sites/{site_id}/deploys/{deploy_id} Update a deploy site_id deploy_id commit_ref files zip draft async functions edge_functions server function_schedules functions_config branch framework framework_version environment",
+   "content": "{\"summary\":\"Update a deploy\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/sites/{site_id}/deploys/{deploy_id}\",\"path_params\":{\"site_id\":\"string\",\"deploy_id\":\"string\"},\"query\":{\"commit_ref?\":\"string\"},\"body\":{\"files?\":{},\"zip?\":\"string\",\"draft?\":\"boolean\",\"async?\":\"boolean\",\"functions?\":{},\"edge_functions?\":{},\"server?\":{\"sha\":\"string\",\"region?\":\"string\",\"instance_size?\":[\"small\",\"medium\",\"large\"],\"routes?\":[{\"pattern?\":\"string\",\"literal?\":\"string\",\"expression?\":\"string\",\"methods?\":[[\"GET\",\"POST\",\"PUT\",\"PATCH\",\"DELETE\",\"OPTIONS\"]],\"prefer_static?\":\"boolean\"}],\"excluded_routes?\":[{\"pattern?\":\"string\",\"literal?\":\"string\",\"expression?\":\"string\"}],\"runtime_version?\":\"string\",\"scale?\":{\"min?\":\"integer\",\"max?\":\"integer\"},\"sticky_sessions?\":\"boolean\"},\"function_schedules?\":[{\"name?\":\"string\",\"cron?\":\"string\"}],\"functions_config?\":{\"[key]\":{\"display_name?\":\"string\",\"generator?\":\"string\",\"build_data?\":{},\"memory?\":\"integer\",\"routes?\":[{\"pattern?\":\"string\",\"literal?\":\"string\",\"expression?\":\"string\",\"methods?\":[[\"GET\",\"POST\",\"PUT\",\"PATCH\",\"DELETE\",\"OPTIONS\"]],\"prefer_static?\":\"boolean\"}],\"excluded_routes?\":[{\"pattern?\":\"string\",\"literal?\":\"string\",\"expression?\":\"string\"}],\"priority?\":\"integer\",\"region?\":\"string\",\"traffic_rules?\":{\"action?\":{\"type?\":\"string\",\"config?\":{\"to?\":\"string\",\"rate_limit_config?\":{\"algorithm?\":[\"sliding_window\"],\"window_size?\":\"integer\",\"window_limit?\":\"integer\"},\"aggregate?\":{\"keys?\":[{\"type?\":[\"ip\",\"domain\"]}]}}}},\"vcpu?\":\"number\",\"event_subscriptions?\":[\"string\"]}},\"branch?\":\"string\",\"framework?\":\"string\",\"framework_version?\":\"string\",\"environment?\":[{\"key\":\"string\",\"value\":\"string\",\"is_secret\":\"boolean\",\"scopes\":[[\"builds\",\"functions\",\"runtime\",\"post-processing\"]]}]}}}",
+   "hitl": true,
+   "label": "updates a deploy"
+  },
+  {
+   "key": "DELETE /sites/{site_id}/deploys/{deploy_id}",
+   "searchable": "DELETE /sites/{site_id}/deploys/{deploy_id} Delete a site's deploy Marks a deploy for deletion. deploy_id site_id",
+   "content": "{\"summary\":\"Delete a site's deploy\",\"description\":\"Marks a deploy for deletion.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/sites/{site_id}/deploys/{deploy_id}\",\"path_params\":{\"site_id\":\"string\",\"deploy_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a site's deploy"
+  },
+  {
+   "key": "POST /deploys/{deploy_id}/cancel",
+   "searchable": "POST /deploys/{deploy_id}/cancel Cancel a deploy deploy_id",
+   "content": "{\"summary\":\"Cancel a deploy\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/deploys/{deploy_id}/cancel\",\"path_params\":{\"deploy_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "cancels a deploy"
+  },
+  {
+   "key": "POST /sites/{site_id}/deploys/{deploy_id}/restore",
+   "searchable": "POST /sites/{site_id}/deploys/{deploy_id}/restore Restore a previous deploy Publishes a previous deploy of the site. site_id deploy_id",
+   "content": "{\"summary\":\"Restore a previous deploy\",\"description\":\"Publishes a previous deploy of the site.\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/deploys/{deploy_id}/restore\",\"path_params\":{\"site_id\":\"string\",\"deploy_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "restores a previous deploy"
+  },
+  {
+   "key": "GET /sites/{site_id}/builds",
+   "searchable": "GET /sites/{site_id}/builds List a site's builds site_id sha page per_page",
+   "content": "{\"summary\":\"List a site's builds\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/builds\",\"path_params\":{\"site_id\":\"string\"},\"query\":{\"sha?\":\"string\",\"page?\":\"integer\",\"per_page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists a site's builds"
+  },
+  {
+   "key": "POST /sites/{site_id}/builds",
+   "searchable": "POST /sites/{site_id}/builds Start a build Runs a build for a site. The build will be scheduled to run at the first opportunity, but it might not start immediately if insufficient account build capacity is available.\n\nFiles for build can be uploaded as a zipped site using one of these methods:\n1. Set Content-Type to 'application/zip' and send the zip file as the raw request body\n2. Set Content-Type to 'multipart/form-data' and include the zip file in the 'zip' field\n site_id branch clear_cache commit_sha draft image review_id template_id title zip",
+   "content": "{\"summary\":\"Start a build\",\"description\":\"Runs a build for a site. The build will be scheduled to run at the first opportunity, but it might not start immediately if insufficient account build capacity is available.\\n\\nFiles for build can be uploaded as a zipped site using one of these methods:\\n1. Set Content-Type to 'application/zip' and send the zip file as the raw request body\\n2. Set Content-Type to 'multipart/form-data' and include the zip file in the 'zip' field\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/builds\",\"path_params\":{\"site_id\":\"string\"},\"query\":{\"branch?\":\"string\",\"clear_cache?\":\"boolean\",\"commit_sha?\":\"string\",\"draft?\":\"boolean\",\"image?\":\"string\",\"review_id?\":\"integer\",\"template_id?\":\"string\",\"title?\":\"string\"},\"body\":{\"zip?\":\"any\"}}}",
+   "hitl": true,
+   "label": "starts a build"
+  },
+  {
+   "key": "GET /sites/{site_id}/deployed-branches",
+   "searchable": "GET /sites/{site_id}/deployed-branches List a site's deployed branches site_id",
+   "content": "{\"summary\":\"List a site's deployed branches\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/deployed-branches\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists a site's deployed branches"
+  },
+  {
+   "key": "PUT /sites/{site_id}/unlink_repo",
+   "searchable": "PUT /sites/{site_id}/unlink_repo Unlink a site's repository [Beta] Unlinks the repo from the site.\n\nThis action will also:\n- Delete associated deploy keys\n- Delete outgoing webhooks for the repo\n- Delete the site's build hooks site_id",
+   "content": "{\"summary\":\"Unlink a site's repository\",\"description\":\"[Beta] Unlinks the repo from the site.\\n\\nThis action will also:\\n- Delete associated deploy keys\\n- Delete outgoing webhooks for the repo\\n- Delete the site's build hooks\",\"api\":{\"method\":\"PUT\",\"path\":\"/sites/{site_id}/unlink_repo\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "unlinks a site's repository"
+  },
+  {
+   "key": "PUT /sites/{site_id}/enable",
+   "searchable": "PUT /sites/{site_id}/enable Enable a site Re-enables a site that was previously disabled by the user. Sites that were disabled for usage exceeded or marked as spam cannot be re-enabled via this endpoint. site_id",
+   "content": "{\"summary\":\"Enable a site\",\"description\":\"Re-enables a site that was previously disabled by the user. Sites that were disabled for usage exceeded or marked as spam cannot be re-enabled via this endpoint.\",\"api\":{\"method\":\"PUT\",\"path\":\"/sites/{site_id}/enable\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "enables a site"
+  },
+  {
+   "key": "PUT /sites/{site_id}/disable",
+   "searchable": "PUT /sites/{site_id}/disable Disable a site Disables a site, preventing it from serving content. The site can be re-enabled later using the enable endpoint. site_id reason",
+   "content": "{\"summary\":\"Disable a site\",\"description\":\"Disables a site, preventing it from serving content. The site can be re-enabled later using the enable endpoint.\",\"api\":{\"method\":\"PUT\",\"path\":\"/sites/{site_id}/disable\",\"path_params\":{\"site_id\":\"string\"},\"query\":{\"reason\":\"string\"}}}",
+   "hitl": true,
+   "label": "disables a site"
+  },
+  {
+   "key": "GET /builds/{build_id}",
+   "searchable": "GET /builds/{build_id} Get a build build_id",
+   "content": "{\"summary\":\"Get a build\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/builds/{build_id}\",\"path_params\":{\"build_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a build"
+  },
+  {
+   "key": "POST /builds/{build_id}/log",
+   "searchable": "POST /builds/{build_id}/log Add a message to a build log build_id message error section",
+   "content": "{\"summary\":\"Add a message to a build log\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/builds/{build_id}/log\",\"path_params\":{\"build_id\":\"string\"},\"body\":{\"message?\":\"string\",\"error?\":\"boolean\",\"section?\":[\"initializing\",\"building\",\"deploying\",\"cleanup\",\"postprocessing\"]}}}",
+   "hitl": true,
+   "label": "adds a message to a build log"
+  },
+  {
+   "key": "POST /builds/{build_id}/start",
+   "searchable": "POST /builds/{build_id}/start Mark a build as started build_id buildbot_version build_version task_id",
+   "content": "{\"summary\":\"Mark a build as started\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/builds/{build_id}/start\",\"path_params\":{\"build_id\":\"string\"},\"query\":{\"buildbot_version?\":\"string\",\"build_version?\":\"string\",\"task_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "marks a build as started"
+  },
+  {
+   "key": "GET /{account_id}/builds/status",
+   "searchable": "GET /{account_id}/builds/status Get a team's build status Returns the team's counts of active, concurrency-pending, and enqueued builds, and its build minutes usage. account_id",
+   "content": "{\"summary\":\"Get a team's build status\",\"description\":\"Returns the team's counts of active, concurrency-pending, and enqueued builds, and its build minutes usage.\",\"api\":{\"method\":\"GET\",\"path\":\"/{account_id}/builds/status\",\"path_params\":{\"account_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a team's build status"
+  },
+  {
+   "key": "GET /sites/{site_id}/dns",
+   "searchable": "GET /sites/{site_id}/dns Get a site's DNS configuration site_id",
+   "content": "{\"summary\":\"Get a site's DNS configuration\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/dns\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a site's DNS configuration"
+  },
+  {
+   "key": "PUT /sites/{site_id}/dns",
+   "searchable": "PUT /sites/{site_id}/dns Configure a site's DNS Creates any missing DNS zones and records for the site's custom domain and domain aliases. This usually runs automatically when the custom domain is set. site_id",
+   "content": "{\"summary\":\"Configure a site's DNS\",\"description\":\"Creates any missing DNS zones and records for the site's custom domain and domain aliases. This usually runs automatically when the custom domain is set.\",\"api\":{\"method\":\"PUT\",\"path\":\"/sites/{site_id}/dns\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "configures a site's DNS"
+  },
+  {
+   "key": "PUT /sites/{site_id}/rollback",
+   "searchable": "PUT /sites/{site_id}/rollback Roll back a site's production deploy Rolls back the production deploy to the deploy referenced by its `rollback_id`. Does nothing if the current production deploy has no `rollback_id`. site_id",
+   "content": "{\"summary\":\"Roll back a site's production deploy\",\"description\":\"Rolls back the production deploy to the deploy referenced by its `rollback_id`. Does nothing if the current production deploy has no `rollback_id`.\",\"api\":{\"method\":\"PUT\",\"path\":\"/sites/{site_id}/rollback\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "rolls back a site's production deploy"
+  },
+  {
+   "key": "GET /deploys/{deploy_id}",
+   "searchable": "GET /deploys/{deploy_id} Get a deploy deploy_id",
+   "content": "{\"summary\":\"Get a deploy\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/deploys/{deploy_id}\",\"path_params\":{\"deploy_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a deploy"
+  },
+  {
+   "key": "DELETE /deploys/{deploy_id}",
+   "searchable": "DELETE /deploys/{deploy_id} Delete a deploy Marks a deploy for deletion. deploy_id",
+   "content": "{\"summary\":\"Delete a deploy\",\"description\":\"Marks a deploy for deletion.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/deploys/{deploy_id}\",\"path_params\":{\"deploy_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a deploy"
+  },
+  {
+   "key": "PATCH /deploys/{deploy_id}/validations_report",
+   "searchable": "PATCH /deploys/{deploy_id}/validations_report Update a deploy's validations report Updates the deploy validations report for a deploy. deploy_id secrets_scan",
+   "content": "{\"summary\":\"Update a deploy's validations report\",\"description\":\"Updates the deploy validations report for a deploy.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/deploys/{deploy_id}/validations_report\",\"path_params\":{\"deploy_id\":\"string\"},\"body\":{\"secrets_scan?\":{}}}}",
+   "hitl": true,
+   "label": "updates a deploy's validations report"
+  },
+  {
+   "key": "POST /deploys/{deploy_id}/lock",
+   "searchable": "POST /deploys/{deploy_id}/lock Lock a deploy Locks a deploy so that subsequent deploys are built but not published. If the deploy is not the site's published deploy, locking publishes it first. When publishing is gated, the publish and lock are queued and the API responds with 202 Accepted and the deploy; poll `getDeploy` to follow it. deploy_id",
+   "content": "{\"summary\":\"Lock a deploy\",\"description\":\"Locks a deploy so that subsequent deploys are built but not published. If the deploy is not the site's published deploy, locking publishes it first. When publishing is gated, the publish and lock are queued and the API responds with 202 Accepted and the deploy; poll `getDeploy` to follow it.\",\"api\":{\"method\":\"POST\",\"path\":\"/deploys/{deploy_id}/lock\",\"path_params\":{\"deploy_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "locks a deploy"
+  },
+  {
+   "key": "POST /deploys/{deploy_id}/unlock",
+   "searchable": "POST /deploys/{deploy_id}/unlock Unlock a deploy deploy_id",
+   "content": "{\"summary\":\"Unlock a deploy\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/deploys/{deploy_id}/unlock\",\"path_params\":{\"deploy_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "unlocks a deploy"
+  },
+  {
+   "key": "PUT /deploys/{deploy_id}/files/{path}",
+   "searchable": "PUT /deploys/{deploy_id}/files/{path} Upload a deploy file deploy_id path size",
+   "content": "{\"summary\":\"Upload a deploy file\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/deploys/{deploy_id}/files/{path}\",\"path_params\":{\"deploy_id\":\"string\",\"path\":\"string\"},\"query\":{\"size?\":\"integer\"},\"body\":\"string\"}}",
+   "hitl": true,
+   "label": "uploads a deploy file"
+  },
+  {
+   "key": "PUT /deploys/{deploy_id}/functions/{name}",
+   "searchable": "PUT /deploys/{deploy_id}/functions/{name} Upload a deploy function deploy_id name runtime invocation_mode timeout size X-Nf-Retry-Count",
+   "content": "{\"summary\":\"Upload a deploy function\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/deploys/{deploy_id}/functions/{name}\",\"path_params\":{\"deploy_id\":\"string\",\"name\":\"string\"},\"query\":{\"runtime?\":\"string\",\"invocation_mode?\":\"string\",\"timeout?\":\"integer\",\"size?\":\"integer\"},\"body\":\"string\"}}",
+   "hitl": true,
+   "label": "uploads a deploy function"
+  },
+  {
+   "key": "PUT /deploys/{deploy_id}/server/{code_sha}",
+   "searchable": "PUT /deploys/{deploy_id}/server/{code_sha} Upload a deploy's Netlify Server bundle Uploads the deploy's Netlify Server bundle, addressed by the digest the deploy\ndeclared in its `server` property.\n deploy_id code_sha size X-Nf-Retry-Count",
+   "content": "{\"summary\":\"Upload a deploy's Netlify Server bundle\",\"description\":\"Uploads the deploy's Netlify Server bundle, addressed by the digest the deploy\\ndeclared in its `server` property.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/deploys/{deploy_id}/server/{code_sha}\",\"path_params\":{\"deploy_id\":\"string\",\"code_sha\":\"string\"},\"query\":{\"size?\":\"integer\"},\"body\":\"string\"}}",
+   "hitl": true,
+   "label": "uploads a deploy's Netlify Server bundle"
+  },
+  {
+   "key": "PUT /deploys/{deploy_id}/edge_functions/{code_sha}",
+   "searchable": "PUT /deploys/{deploy_id}/edge_functions/{code_sha} Upload a deploy's edge functions bundle deploy_id code_sha X-Nf-Retry-Count",
+   "content": "{\"summary\":\"Upload a deploy's edge functions bundle\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/deploys/{deploy_id}/edge_functions/{code_sha}\",\"path_params\":{\"deploy_id\":\"string\",\"code_sha\":\"string\"},\"body\":\"string\"}}",
+   "hitl": true,
+   "label": "uploads a deploy's edge functions bundle"
+  },
+  {
+   "key": "PUT /sites/{site_id}/plugins/{package}",
+   "searchable": "PUT /sites/{site_id}/plugins/{package} Update a site's build plugin This is an internal-only endpoint. site_id package pinned_version",
+   "content": "{\"summary\":\"Update a site's build plugin\",\"description\":\"This is an internal-only endpoint.\",\"api\":{\"method\":\"PUT\",\"path\":\"/sites/{site_id}/plugins/{package}\",\"path_params\":{\"site_id\":\"string\",\"package\":\"string\"},\"body\":{\"pinned_version?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a site's build plugin"
+  },
+  {
+   "key": "GET /sites/{site_id}/plugin_runs/latest",
+   "searchable": "GET /sites/{site_id}/plugin_runs/latest List a site's latest build plugin runs This is an internal-only endpoint. site_id packages state",
+   "content": "{\"summary\":\"List a site's latest build plugin runs\",\"description\":\"This is an internal-only endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/plugin_runs/latest\",\"path_params\":{\"site_id\":\"string\"},\"query\":{\"packages\":[\"string\"],\"state?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists a site's latest build plugin runs"
+  },
+  {
+   "key": "POST /deploys/{deploy_id}/plugin_runs",
+   "searchable": "POST /deploys/{deploy_id}/plugin_runs Create a build plugin run This is an internal-only endpoint. deploy_id package version state reporting_event title summary text",
+   "content": "{\"summary\":\"Create a build plugin run\",\"description\":\"This is an internal-only endpoint.\",\"api\":{\"method\":\"POST\",\"path\":\"/deploys/{deploy_id}/plugin_runs\",\"path_params\":{\"deploy_id\":\"string\"},\"body\":{\"package?\":\"string\",\"version?\":\"string\",\"state?\":\"string\",\"reporting_event?\":\"string\",\"title?\":\"string\",\"summary?\":\"string\",\"text?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a build plugin run"
+  },
+  {
+   "key": "GET /forms/{form_id}/submissions",
+   "searchable": "GET /forms/{form_id}/submissions List a form's submissions form_id page per_page",
+   "content": "{\"summary\":\"List a form's submissions\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/forms/{form_id}/submissions\",\"path_params\":{\"form_id\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists a form's submissions"
+  },
+  {
+   "key": "GET /hooks",
+   "searchable": "GET /hooks List a site's outgoing hooks Returns the outgoing hooks for a site. Pass `form_id` or `event` to filter the results. site_id form_id event",
+   "content": "{\"summary\":\"List a site's outgoing hooks\",\"description\":\"Returns the outgoing hooks for a site. Pass `form_id` or `event` to filter the results.\",\"api\":{\"method\":\"GET\",\"path\":\"/hooks\",\"query\":{\"site_id\":\"string\",\"form_id?\":\"string\",\"event?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists a site's outgoing hooks"
+  },
+  {
+   "key": "POST /hooks",
+   "searchable": "POST /hooks Create an outgoing hook site_id id site_id type event data created_at updated_at disabled",
+   "content": "{\"summary\":\"Create an outgoing hook\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/hooks\",\"query\":{\"site_id\":\"string\"},\"body\":{\"id?\":\"string\",\"site_id?\":\"string\",\"type?\":\"string\",\"event?\":\"string\",\"data?\":{},\"created_at?\":\"string\",\"updated_at?\":\"string\",\"disabled?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates an outgoing hook"
+  },
+  {
+   "key": "GET /hooks/{hook_id}",
+   "searchable": "GET /hooks/{hook_id} Get an outgoing hook hook_id",
+   "content": "{\"summary\":\"Get an outgoing hook\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/hooks/{hook_id}\",\"path_params\":{\"hook_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an outgoing hook"
+  },
+  {
+   "key": "PUT /hooks/{hook_id}",
+   "searchable": "PUT /hooks/{hook_id} Update an outgoing hook hook_id id site_id type event data created_at updated_at disabled",
+   "content": "{\"summary\":\"Update an outgoing hook\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/hooks/{hook_id}\",\"path_params\":{\"hook_id\":\"string\"},\"body\":{\"id?\":\"string\",\"site_id?\":\"string\",\"type?\":\"string\",\"event?\":\"string\",\"data?\":{},\"created_at?\":\"string\",\"updated_at?\":\"string\",\"disabled?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates an outgoing hook"
+  },
+  {
+   "key": "DELETE /hooks/{hook_id}",
+   "searchable": "DELETE /hooks/{hook_id} Delete an outgoing hook hook_id",
+   "content": "{\"summary\":\"Delete an outgoing hook\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/hooks/{hook_id}\",\"path_params\":{\"hook_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes an outgoing hook"
+  },
+  {
+   "key": "POST /hooks/{hook_id}/enable",
+   "searchable": "POST /hooks/{hook_id}/enable Re-enable an outgoing hook Re-enables an outgoing hook that was disabled after repeated delivery errors. hook_id",
+   "content": "{\"summary\":\"Re-enable an outgoing hook\",\"description\":\"Re-enables an outgoing hook that was disabled after repeated delivery errors.\",\"api\":{\"method\":\"POST\",\"path\":\"/hooks/{hook_id}/enable\",\"path_params\":{\"hook_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "re-enables an outgoing hook"
+  },
+  {
+   "key": "GET /hooks/types",
+   "searchable": "GET /hooks/types List outgoing hook types Returns the available outgoing hook types. When `site_id` is given, returns only the types available to that site. site_id",
+   "content": "{\"summary\":\"List outgoing hook types\",\"description\":\"Returns the available outgoing hook types. When `site_id` is given, returns only the types available to that site.\",\"api\":{\"method\":\"GET\",\"path\":\"/hooks/types\",\"query\":{\"site_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists outgoing hook types"
+  },
+  {
+   "key": "POST /oauth/tickets",
+   "searchable": "POST /oauth/tickets Create an OAuth ticket client_id message",
+   "content": "{\"summary\":\"Create an OAuth ticket\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/oauth/tickets\",\"query\":{\"client_id\":\"string\"},\"body\":{\"message?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates an OAuth ticket"
+  },
+  {
+   "key": "GET /oauth/tickets/{ticket_id}",
+   "searchable": "GET /oauth/tickets/{ticket_id} Get an OAuth ticket ticket_id",
+   "content": "{\"summary\":\"Get an OAuth ticket\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/oauth/tickets/{ticket_id}\",\"path_params\":{\"ticket_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an OAuth ticket"
+  },
+  {
+   "key": "POST /oauth/tickets/{ticket_id}/exchange",
+   "searchable": "POST /oauth/tickets/{ticket_id}/exchange Exchange an OAuth ticket for an access token ticket_id",
+   "content": "{\"summary\":\"Exchange an OAuth ticket for an access token\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/oauth/tickets/{ticket_id}/exchange\",\"path_params\":{\"ticket_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "exchanges an OAuth ticket for an access token"
+  },
+  {
+   "key": "GET /deploy_keys",
+   "searchable": "GET /deploy_keys List deploy keys",
+   "content": "{\"summary\":\"List deploy keys\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/deploy_keys\"}}",
+   "hitl": false,
+   "label": "lists deploy keys"
+  },
+  {
+   "key": "POST /deploy_keys",
+   "searchable": "POST /deploy_keys Create a deploy key",
+   "content": "{\"summary\":\"Create a deploy key\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/deploy_keys\"}}",
+   "hitl": true,
+   "label": "creates a deploy key"
+  },
+  {
+   "key": "GET /deploy_keys/{key_id}",
+   "searchable": "GET /deploy_keys/{key_id} Get a deploy key key_id",
+   "content": "{\"summary\":\"Get a deploy key\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/deploy_keys/{key_id}\",\"path_params\":{\"key_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a deploy key"
+  },
+  {
+   "key": "DELETE /deploy_keys/{key_id}",
+   "searchable": "DELETE /deploy_keys/{key_id} Delete a deploy key key_id",
+   "content": "{\"summary\":\"Delete a deploy key\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/deploy_keys/{key_id}\",\"path_params\":{\"key_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a deploy key"
+  },
+  {
+   "key": "GET /{account_slug}/sites",
+   "searchable": "GET /{account_slug}/sites List a team's sites **Note:** Environment variable keys and values have moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [getEnvVars](#tag/environmentVariables/operation/getEnvVars) to retrieve site environment variables. name account_slug page per_page",
+   "content": "{\"summary\":\"List a team's sites\",\"description\":\"**Note:** Environment variable keys and values have moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [getEnvVars](#tag/environmentVariables/operation/getEnvVars) to retrieve site environment variables.\",\"api\":{\"method\":\"GET\",\"path\":\"/{account_slug}/sites\",\"path_params\":{\"account_slug\":\"string\"},\"query\":{\"name?\":\"string\",\"page?\":\"integer\",\"per_page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists a team's sites"
+  },
+  {
+   "key": "POST /{account_slug}/sites",
+   "searchable": "POST /{account_slug}/sites Create a site in a team **Note:** Environment variable keys and values have moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [createEnvVars](#tag/environmentVariables/operation/createEnvVars) to create environment variables for a site. configure_dns account_slug id state plan name custom_domain domain_aliases branch_deploy_custom_domain deploy_preview_custom_domain password notification_email url ssl_url admin_url screenshot_url created_at updated_at user_id session_id ssl force_ssl managed_dns deploy_url published_deploy account_id account_name account_slug git_provider deploy_hook capabilities processing_settings build_settings id_domain default_hooks_data build_image prerender functions_region prevent_non_git_prod_deploys repo",
+   "content": "{\"summary\":\"Create a site in a team\",\"description\":\"**Note:** Environment variable keys and values have moved from `build_settings.env` and `repo.env` to a new endpoint. Please use [createEnvVars](#tag/environmentVariables/operation/createEnvVars) to create environment variables for a site.\",\"api\":{\"method\":\"POST\",\"path\":\"/{account_slug}/sites\",\"path_params\":{\"account_slug\":\"string\"},\"query\":{\"configure_dns?\":\"boolean\"},\"body\":{\"id?\":\"string\",\"state?\":\"string\",\"plan?\":\"string\",\"name?\":\"string\",\"custom_domain?\":\"string\",\"domain_aliases?\":[\"string\"],\"branch_deploy_custom_domain?\":\"string\",\"deploy_preview_custom_domain?\":\"string\",\"password?\":\"string\",\"notification_email?\":\"string\",\"url?\":\"string\",\"ssl_url?\":\"string\",\"admin_url?\":\"string\",\"screenshot_url?\":\"string\",\"created_at?\":\"string\",\"updated_at?\":\"string\",\"user_id?\":\"string\",\"session_id?\":\"string\",\"ssl?\":\"boolean\",\"force_ssl?\":\"boolean\",\"managed_dns?\":\"boolean\",\"deploy_url?\":\"string\",\"published_deploy?\":{\"id?\":\"string\",\"site_id?\":\"string\",\"user_id?\":\"string\",\"build_id?\":\"string\",\"state?\":\"string\",\"name?\":\"string\",\"url?\":\"string\",\"ssl_url?\":\"string\",\"admin_url?\":\"string\",\"deploy_url?\":\"string\",\"deploy_ssl_url?\":\"string\",\"screenshot_url?\":\"string\",\"review_id?\":\"number\",\"draft?\":\"boolean\",\"required?\":[\"string\"],\"required_functions?\":[\"string\"],\"required_edge_functions?\":[\"string\"],\"required_server?\":[\"string\"],\"error_message?\":\"string\",\"branch?\":\"string\",\"commit_ref?\":\"string\",\"commit_url?\":\"string\",\"skipped?\":\"boolean\",\"created_at?\":\"string\",\"updated_at?\":\"string\",\"published_at?\":\"string\",\"title?\":\"string\",\"context?\":\"string\",\"locked?\":\"boolean\",\"review_url?\":\"string\",\"framework?\":\"string\",\"skew_protection_token?\":\"string\",\"function_schedules?\":[{\"name?\":\"string\",\"cron?\":\"string\"}],\"functions_region?\":\"string\",\"functions_region_overrides?\":[{\"name?\":\"string\",\"region?\":\"string\"}]},\"account_id?\":\"string\",\"account_name?\":\"string\",\"account_slug?\":\"string\",\"git_provider?\":\"string\",\"deploy_hook?\":\"string\",\"capabilities?\":{\"[key]\":{}},\"processing_settings?\":{\"html?\":{\"pretty_urls?\":\"boolean\"}},\"build_settings?\":{\"id?\":\"integer\",\"provider?\":\"string\",\"deploy_key_id?\":\"string\",\"repo_path?\":\"string\",\"repo_branch?\":\"string\",\"dir?\":\"string\",\"functions_dir?\":\"string\",\"cmd?\":\"string\",\"allowed_branches?\":[\"string\"],\"public_repo?\":\"boolean\",\"private_logs?\":\"boolean\",\"repo_url?\":\"string\",\"env?\":{\"[key]\":\"string\"},\"installation_id?\":\"integer\",\"stop_builds?\":\"boolean\"},\"id_domain?\":\"string\",\"default_hooks_data?\":{\"access_token?\":\"string\"},\"build_image?\":\"string\",\"prerender?\":\"string\",\"functions_region?\":\"string\",\"prevent_non_git_prod_deploys?\":\"boolean\",\"repo?\":{\"id?\":\"integer\",\"provider?\":\"string\",\"deploy_key_id?\":\"string\",\"repo_path?\":\"string\",\"repo_branch?\":\"string\",\"dir?\":\"string\",\"functions_dir?\":\"string\",\"cmd?\":\"string\",\"allowed_branches?\":[\"string\"],\"public_repo?\":\"boolean\",\"private_logs?\":\"boolean\",\"repo_url?\":\"string\",\"env?\":{\"[key]\":\"string\"},\"installation_id?\":\"integer\",\"stop_builds?\":\"boolean\"}}}}",
+   "hitl": true,
+   "label": "creates a site in a team"
+  },
+  {
+   "key": "GET /{account_slug}/members",
+   "searchable": "GET /{account_slug}/members List a team's members account_slug",
+   "content": "{\"summary\":\"List a team's members\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/{account_slug}/members\",\"path_params\":{\"account_slug\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists a team's members"
+  },
+  {
+   "key": "POST /{account_slug}/members",
+   "searchable": "POST /{account_slug}/members Add a member to a team account_slug role email",
+   "content": "{\"summary\":\"Add a member to a team\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/{account_slug}/members\",\"path_params\":{\"account_slug\":\"string\"},\"body\":{\"role?\":[\"Owner\",\"Developer\",\"Billing Admin\",\"Reviewer\"],\"email?\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds a member to a team"
+  },
+  {
+   "key": "GET /{account_slug}/members/{member_id}",
+   "searchable": "GET /{account_slug}/members/{member_id} Get a team member account_slug member_id",
+   "content": "{\"summary\":\"Get a team member\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/{account_slug}/members/{member_id}\",\"path_params\":{\"account_slug\":\"string\",\"member_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a team member"
+  },
+  {
+   "key": "PUT /{account_slug}/members/{member_id}",
+   "searchable": "PUT /{account_slug}/members/{member_id} Update a team member account_slug member_id role site_access site_ids",
+   "content": "{\"summary\":\"Update a team member\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/{account_slug}/members/{member_id}\",\"path_params\":{\"account_slug\":\"string\",\"member_id\":\"string\"},\"body\":{\"role?\":[\"Owner\",\"Developer\",\"Billing Admin\",\"Reviewer\"],\"site_access?\":[\"all\",\"none\",\"selected\"],\"site_ids?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "updates a team member"
+  },
+  {
+   "key": "DELETE /{account_slug}/members/{member_id}",
+   "searchable": "DELETE /{account_slug}/members/{member_id} Remove a team member account_slug member_id",
+   "content": "{\"summary\":\"Remove a team member\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/{account_slug}/members/{member_id}\",\"path_params\":{\"account_slug\":\"string\",\"member_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes a team member"
+  },
+  {
+   "key": "GET /billing/payment_methods",
+   "searchable": "GET /billing/payment_methods List payment methods",
+   "content": "{\"summary\":\"List payment methods\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/billing/payment_methods\"}}",
+   "hitl": false,
+   "label": "lists payment methods"
+  },
+  {
+   "key": "GET /accounts/types",
+   "searchable": "GET /accounts/types List plans available for new teams",
+   "content": "{\"summary\":\"List plans available for new teams\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/accounts/types\"}}",
+   "hitl": false,
+   "label": "lists plans available for new teams"
+  },
+  {
+   "key": "GET /accounts",
+   "searchable": "GET /accounts List the current user's teams minimal",
+   "content": "{\"summary\":\"List the current user's teams\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/accounts\",\"query\":{\"minimal?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists the current user's teams"
+  },
+  {
+   "key": "POST /accounts",
+   "searchable": "POST /accounts Create a team name type_id payment_method_id period extra_seats_block",
+   "content": "{\"summary\":\"Create a team\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/accounts\",\"body\":{\"name\":\"string\",\"type_id\":\"string\",\"payment_method_id?\":\"string\",\"period?\":[\"monthly\",\"yearly\"],\"extra_seats_block?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "creates a team"
+  },
+  {
+   "key": "GET /accounts/{account_id}",
+   "searchable": "GET /accounts/{account_id} Get a team account_id",
+   "content": "{\"summary\":\"Get a team\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/accounts/{account_id}\",\"path_params\":{\"account_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a team"
+  },
+  {
+   "key": "PUT /accounts/{account_id}",
+   "searchable": "PUT /accounts/{account_id} Update a team account_id name slug type_id extra_seats_block billing_name billing_email billing_details",
+   "content": "{\"summary\":\"Update a team\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/accounts/{account_id}\",\"path_params\":{\"account_id\":\"string\"},\"body\":{\"name?\":\"string\",\"slug?\":\"string\",\"type_id?\":\"string\",\"extra_seats_block?\":\"integer\",\"billing_name?\":\"string\",\"billing_email?\":\"string\",\"billing_details?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a team"
+  },
+  {
+   "key": "DELETE /accounts/{account_id}",
+   "searchable": "DELETE /accounts/{account_id} Cancel a team account_id",
+   "content": "{\"summary\":\"Cancel a team\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/accounts/{account_id}\",\"path_params\":{\"account_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "cancels a team"
+  },
+  {
+   "key": "GET /accounts/{account_id}/audit",
+   "searchable": "GET /accounts/{account_id}/audit List a team's audit log events account_id query log_type page per_page",
+   "content": "{\"summary\":\"List a team's audit log events\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/accounts/{account_id}/audit\",\"path_params\":{\"account_id\":\"string\"},\"query\":{\"query?\":\"string\",\"log_type?\":\"string\",\"page?\":\"integer\",\"per_page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists a team's audit log events"
+  },
+  {
+   "key": "GET /agent_runners",
+   "searchable": "GET /agent_runners List a site's agent runs Lists a site's agent runs, most recently active first. Archived runs are left out unless `state` is `archived`. site_id account_id page per_page state title branch result_branch user_id from to",
+   "content": "{\"summary\":\"List a site's agent runs\",\"description\":\"Lists a site's agent runs, most recently active first. Archived runs are left out unless `state` is `archived`.\",\"api\":{\"method\":\"GET\",\"path\":\"/agent_runners\",\"query\":{\"site_id\":\"string\",\"account_id\":\"string\",\"page?\":\"integer\",\"per_page?\":\"integer\",\"state?\":\"string\",\"title?\":\"string\",\"branch?\":\"string\",\"result_branch?\":\"string\",\"user_id?\":\"string\",\"from?\":\"integer\",\"to?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists a site's agent runs"
+  },
+  {
+   "key": "POST /agent_runners",
+   "searchable": "POST /agent_runners Start an agent run site_id deploy_id branch prompt agent model parent_agent_runner_id dev_server_image file_keys",
+   "content": "{\"summary\":\"Start an agent run\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/agent_runners\",\"query\":{\"site_id\":\"string\",\"deploy_id?\":\"string\",\"branch?\":\"string\",\"prompt?\":\"string\",\"agent?\":\"string\",\"model?\":\"string\",\"parent_agent_runner_id?\":\"string\",\"dev_server_image?\":\"string\",\"file_keys?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "starts an agent run"
+  },
+  {
+   "key": "POST /sites/{site_id}/agent_runners",
+   "searchable": "POST /sites/{site_id}/agent_runners Start an agent run on a site Starts an agent run on the site. site_id prompt branch deploy_id agent model effort mode",
+   "content": "{\"summary\":\"Start an agent run on a site\",\"description\":\"Starts an agent run on the site.\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/agent_runners\",\"path_params\":{\"site_id\":\"string\"},\"body\":{\"prompt\":\"string\",\"branch?\":\"string\",\"deploy_id?\":\"string\",\"agent?\":\"string\",\"model?\":\"string\",\"effort?\":[\"low\",\"medium\",\"high\"],\"mode?\":[\"normal\",\"ask\"]}}}",
+   "hitl": true,
+   "label": "starts an agent run on a site"
+  },
+  {
+   "key": "POST /agent_runners/upload_url",
+   "searchable": "POST /agent_runners/upload_url Create an upload URL for agent run files Returns a presigned URL for uploading a file that agent run sessions can use, and the file's storage key. account_id filename content_type",
+   "content": "{\"summary\":\"Create an upload URL for agent run files\",\"description\":\"Returns a presigned URL for uploading a file that agent run sessions can use, and the file's storage key.\",\"api\":{\"method\":\"POST\",\"path\":\"/agent_runners/upload_url\",\"query\":{\"account_id\":\"string\",\"filename\":\"string\",\"content_type\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates an upload URL for agent run files"
+  },
+  {
+   "key": "GET /agent_runners/{agent_runner_id}",
+   "searchable": "GET /agent_runners/{agent_runner_id} Get an agent run agent_runner_id",
+   "content": "{\"summary\":\"Get an agent run\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/agent_runners/{agent_runner_id}\",\"path_params\":{\"agent_runner_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an agent run"
+  },
+  {
+   "key": "DELETE /agent_runners/{agent_runner_id}",
+   "searchable": "DELETE /agent_runners/{agent_runner_id} Stop an agent run (alias) Same as `POST /agent_runners/{agent_runner_id}/stop`. Doesn't delete the run. agent_runner_id",
+   "content": "{\"summary\":\"Stop an agent run (alias)\",\"description\":\"Same as `POST /agent_runners/{agent_runner_id}/stop`. Doesn't delete the run.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/agent_runners/{agent_runner_id}\",\"path_params\":{\"agent_runner_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "stops an agent run (alias)"
+  },
+  {
+   "key": "PATCH /agent_runners/{agent_runner_id}",
+   "searchable": "PATCH /agent_runners/{agent_runner_id} Update an agent run agent_runner_id",
+   "content": "{\"summary\":\"Update an agent run\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/agent_runners/{agent_runner_id}\",\"path_params\":{\"agent_runner_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates an agent run"
+  },
+  {
+   "key": "POST /agent_runners/{agent_runner_id}/stop",
+   "searchable": "POST /agent_runners/{agent_runner_id}/stop Stop an agent run Stops the run's active session. Stopping happens in the background. agent_runner_id",
+   "content": "{\"summary\":\"Stop an agent run\",\"description\":\"Stops the run's active session. Stopping happens in the background.\",\"api\":{\"method\":\"POST\",\"path\":\"/agent_runners/{agent_runner_id}/stop\",\"path_params\":{\"agent_runner_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "stops an agent run"
+  },
+  {
+   "key": "GET /agent_runners/{agent_runner_id}/diff",
+   "searchable": "GET /agent_runners/{agent_runner_id}/diff Get an agent run's diff Returns the run's changes as a unified diff. With `page`, returns that page of changed files and sets pagination headers. agent_runner_id page per_page strip_binary",
+   "content": "{\"summary\":\"Get an agent run's diff\",\"description\":\"Returns the run's changes as a unified diff. With `page`, returns that page of changed files and sets pagination headers.\",\"api\":{\"method\":\"GET\",\"path\":\"/agent_runners/{agent_runner_id}/diff\",\"path_params\":{\"agent_runner_id\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"strip_binary?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets an agent run's diff"
+  },
+  {
+   "key": "POST /agent_runners/{agent_runner_id}/archive",
+   "searchable": "POST /agent_runners/{agent_runner_id}/archive Archive an agent run agent_runner_id",
+   "content": "{\"summary\":\"Archive an agent run\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/agent_runners/{agent_runner_id}/archive\",\"path_params\":{\"agent_runner_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "archives an agent run"
+  },
+  {
+   "key": "POST /agent_runners/{agent_runner_id}/pull_request",
+   "searchable": "POST /agent_runners/{agent_runner_id}/pull_request Open a pull request from an agent run Queues a pull request for the run's diff (`result_diff`). The pull request is created in the background, so `pr_url` is usually not set yet in the response: `pr_is_being_created` is `true` until it finishes. Poll `getAgentRunner` until `pr_url` or `pr_error` is set. Returns 409 if a pull request already exists or is being created, and 422 if the run has no diff, no branch, no GitHub repository or installation, or needs a git sync. agent_runner_id",
+   "content": "{\"summary\":\"Open a pull request from an agent run\",\"description\":\"Queues a pull request for the run's diff (`result_diff`). The pull request is created in the background, so `pr_url` is usually not set yet in the response: `pr_is_being_created` is `true` until it finishes. Poll `getAgentRunner` until `pr_url` or `pr_error` is set. Returns 409 if a pull request already exists or is being created, and 422 if the run has no diff, no branch, no GitHub repository or installation, or needs a git sync.\",\"api\":{\"method\":\"POST\",\"path\":\"/agent_runners/{agent_runner_id}/pull_request\",\"path_params\":{\"agent_runner_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "opens a pull request from an agent run"
+  },
+  {
+   "key": "POST /agent_runners/{agent_runner_id}/commit",
+   "searchable": "POST /agent_runners/{agent_runner_id}/commit Commit an agent run's changes to a branch Queues a commit of the run's diff to `target_branch`. The commit is made in the background: `merge_commit_is_being_created` is `true` until it finishes. Poll `getAgentRunner` until `merge_commit_sha` or `merge_commit_error` is set. agent_runner_id target_branch",
+   "content": "{\"summary\":\"Commit an agent run's changes to a branch\",\"description\":\"Queues a commit of the run's diff to `target_branch`. The commit is made in the background: `merge_commit_is_being_created` is `true` until it finishes. Poll `getAgentRunner` until `merge_commit_sha` or `merge_commit_error` is set.\",\"api\":{\"method\":\"POST\",\"path\":\"/agent_runners/{agent_runner_id}/commit\",\"path_params\":{\"agent_runner_id\":\"string\"},\"query\":{\"target_branch\":\"string\"}}}",
+   "hitl": true,
+   "label": "commits an agent run's changes to a branch"
+  },
+  {
+   "key": "GET /agent_runners/{agent_runner_id}/sessions",
+   "searchable": "GET /agent_runners/{agent_runner_id}/sessions List an agent run's sessions agent_runner_id page per_page state from to order_by",
+   "content": "{\"summary\":\"List an agent run's sessions\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/agent_runners/{agent_runner_id}/sessions\",\"path_params\":{\"agent_runner_id\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"state?\":\"string\",\"from?\":\"integer\",\"to?\":\"integer\",\"order_by?\":[\"asc\",\"desc\"]}}}",
+   "hitl": false,
+   "label": "lists an agent run's sessions"
+  },
+  {
+   "key": "POST /agent_runners/{agent_runner_id}/sessions",
+   "searchable": "POST /agent_runners/{agent_runner_id}/sessions Start a follow-up agent run session Starts a follow-up session on the run. agent_runner_id prompt agent model file_keys prompt agent model mode",
+   "content": "{\"summary\":\"Start a follow-up agent run session\",\"description\":\"Starts a follow-up session on the run.\",\"api\":{\"method\":\"POST\",\"path\":\"/agent_runners/{agent_runner_id}/sessions\",\"path_params\":{\"agent_runner_id\":\"string\"},\"query\":{\"prompt?\":\"string\",\"agent?\":\"string\",\"model?\":\"string\",\"file_keys?\":[\"string\"]},\"body\":{\"prompt?\":\"string\",\"agent?\":\"string\",\"model?\":\"string\",\"mode?\":[\"normal\",\"ask\"]}}}",
+   "hitl": true,
+   "label": "starts a follow-up agent run session"
+  },
+  {
+   "key": "GET /agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}",
+   "searchable": "GET /agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id} Get an agent run session agent_runner_id agent_runner_session_id",
+   "content": "{\"summary\":\"Get an agent run session\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}\",\"path_params\":{\"agent_runner_id\":\"string\",\"agent_runner_session_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an agent run session"
+  },
+  {
+   "key": "DELETE /agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}",
+   "searchable": "DELETE /agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id} Stop an agent run session (alias) Same as `POST /agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}/stop`. Doesn't delete the session. agent_runner_id agent_runner_session_id",
+   "content": "{\"summary\":\"Stop an agent run session (alias)\",\"description\":\"Same as `POST /agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}/stop`. Doesn't delete the session.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}\",\"path_params\":{\"agent_runner_id\":\"string\",\"agent_runner_session_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "stops an agent run session (alias)"
+  },
+  {
+   "key": "PATCH /agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}",
+   "searchable": "PATCH /agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id} Update an agent run session agent_runner_id agent_runner_session_id is_published",
+   "content": "{\"summary\":\"Update an agent run session\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}\",\"path_params\":{\"agent_runner_id\":\"string\",\"agent_runner_session_id\":\"string\"},\"query\":{\"is_published?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates an agent run session"
+  },
+  {
+   "key": "POST /agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}/stop",
+   "searchable": "POST /agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}/stop Stop an agent run session Stops the session. Stopping happens in the background. agent_runner_id agent_runner_session_id",
+   "content": "{\"summary\":\"Stop an agent run session\",\"description\":\"Stops the session. Stopping happens in the background.\",\"api\":{\"method\":\"POST\",\"path\":\"/agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}/stop\",\"path_params\":{\"agent_runner_id\":\"string\",\"agent_runner_session_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "stops an agent run session"
+  },
+  {
+   "key": "POST /agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}/answers",
+   "searchable": "POST /agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}/answers Answer an agent run session's pending interaction Answers or skips a pending interaction and resumes the session. A session waiting on an interaction is in the `await_input` state. agent_runner_id agent_runner_session_id refId response skipped instruction",
+   "content": "{\"summary\":\"Answer an agent run session's pending interaction\",\"description\":\"Answers or skips a pending interaction and resumes the session. A session waiting on an interaction is in the `await_input` state.\",\"api\":{\"method\":\"POST\",\"path\":\"/agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}/answers\",\"path_params\":{\"agent_runner_id\":\"string\",\"agent_runner_session_id\":\"string\"},\"body\":{\"refId\":\"string\",\"response?\":[\"any\"],\"skipped?\":\"boolean\",\"instruction?\":\"string\"}}}",
+   "hitl": true,
+   "label": "answers an agent run session's pending interaction"
+  },
+  {
+   "key": "GET /submissions/{submission_id}",
+   "searchable": "GET /submissions/{submission_id} Get a form submission submission_id query page per_page",
+   "content": "{\"summary\":\"Get a form submission\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/submissions/{submission_id}\",\"path_params\":{\"submission_id\":\"string\"},\"query\":{\"query?\":\"string\",\"page?\":\"integer\",\"per_page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets a form submission"
+  },
+  {
+   "key": "DELETE /submissions/{submission_id}",
+   "searchable": "DELETE /submissions/{submission_id} Delete a form submission submission_id",
+   "content": "{\"summary\":\"Delete a form submission\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/submissions/{submission_id}\",\"path_params\":{\"submission_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a form submission"
+  },
+  {
+   "key": "GET /sites/{site_id}/service-instances",
+   "searchable": "GET /sites/{site_id}/service-instances List a site's add-on instances site_id",
+   "content": "{\"summary\":\"List a site's add-on instances\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/service-instances\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists a site's add-on instances"
+  },
+  {
+   "key": "POST /sites/{site_id}/services/{addon}/instances",
+   "searchable": "POST /sites/{site_id}/services/{addon}/instances Create an add-on instance site_id addon",
+   "content": "{\"summary\":\"Create an add-on instance\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/services/{addon}/instances\",\"path_params\":{\"site_id\":\"string\",\"addon\":\"string\"},\"body\":{}}}",
+   "hitl": true,
+   "label": "creates an add-on instance"
+  },
+  {
+   "key": "GET /sites/{site_id}/services/{addon}/instances/{instance_id}",
+   "searchable": "GET /sites/{site_id}/services/{addon}/instances/{instance_id} Get an add-on instance site_id addon instance_id",
+   "content": "{\"summary\":\"Get an add-on instance\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/services/{addon}/instances/{instance_id}\",\"path_params\":{\"site_id\":\"string\",\"addon\":\"string\",\"instance_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an add-on instance"
+  },
+  {
+   "key": "PUT /sites/{site_id}/services/{addon}/instances/{instance_id}",
+   "searchable": "PUT /sites/{site_id}/services/{addon}/instances/{instance_id} Update an add-on instance site_id addon instance_id",
+   "content": "{\"summary\":\"Update an add-on instance\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/sites/{site_id}/services/{addon}/instances/{instance_id}\",\"path_params\":{\"site_id\":\"string\",\"addon\":\"string\",\"instance_id\":\"string\"},\"body\":{}}}",
+   "hitl": true,
+   "label": "updates an add-on instance"
+  },
+  {
+   "key": "DELETE /sites/{site_id}/services/{addon}/instances/{instance_id}",
+   "searchable": "DELETE /sites/{site_id}/services/{addon}/instances/{instance_id} Delete an add-on instance site_id addon instance_id",
+   "content": "{\"summary\":\"Delete an add-on instance\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/sites/{site_id}/services/{addon}/instances/{instance_id}\",\"path_params\":{\"site_id\":\"string\",\"addon\":\"string\",\"instance_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes an add-on instance"
+  },
+  {
+   "key": "GET /sites/{site_id}/identity/{identity_id}/users/{user_id}",
+   "searchable": "GET /sites/{site_id}/identity/{identity_id}/users/{user_id} Get an Identity user Returns one Identity user by ID. Agent runner tokens receive only the user's ID, email, confirmation, invitation, sign-in, password-reset and email-change timestamps, and the `provider` and `roles` fields of `app_metadata`. site_id identity_id user_id",
+   "content": "{\"summary\":\"Get an Identity user\",\"description\":\"Returns one Identity user by ID. Agent runner tokens receive only the user's ID, email, confirmation, invitation, sign-in, password-reset and email-change timestamps, and the `provider` and `roles` fields of `app_metadata`.\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/identity/{identity_id}/users/{user_id}\",\"path_params\":{\"site_id\":\"string\",\"identity_id\":\"string\",\"user_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an Identity user"
+  },
+  {
+   "key": "POST /sites/{site_id}/identity/{identity_id}/users/lookup",
+   "searchable": "POST /sites/{site_id}/identity/{identity_id}/users/lookup Look up an Identity user by email Returns the one Identity user with this exact email. Matching ignores case and trailing spaces. Partial matches and pagination are not supported, and an unknown email returns 404. Agent runner tokens receive the same restricted fields as `getIdentityUser`. site_id identity_id email",
+   "content": "{\"summary\":\"Look up an Identity user by email\",\"description\":\"Returns the one Identity user with this exact email. Matching ignores case and trailing spaces. Partial matches and pagination are not supported, and an unknown email returns 404. Agent runner tokens receive the same restricted fields as `getIdentityUser`.\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/identity/{identity_id}/users/lookup\",\"path_params\":{\"site_id\":\"string\",\"identity_id\":\"string\"},\"body\":{\"email\":\"string\"}}}",
+   "hitl": false,
+   "label": "looks up an Identity user by email"
+  },
+  {
+   "key": "GET /services/",
+   "searchable": "GET /services/ List add-on services search",
+   "content": "{\"summary\":\"List add-on services\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/services/\",\"query\":{\"search?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists add-on services"
+  },
+  {
+   "key": "GET /services/{addonName}",
+   "searchable": "GET /services/{addonName} Get an add-on service addonName",
+   "content": "{\"summary\":\"Get an add-on service\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/services/{addonName}\",\"path_params\":{\"addonName\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an add-on service"
+  },
+  {
+   "key": "GET /services/{addonName}/manifest",
+   "searchable": "GET /services/{addonName}/manifest Get an add-on service's manifest addonName",
+   "content": "{\"summary\":\"Get an add-on service's manifest\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/services/{addonName}/manifest\",\"path_params\":{\"addonName\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an add-on service's manifest"
+  },
+  {
+   "key": "GET /user",
+   "searchable": "GET /user Get the current user",
+   "content": "{\"summary\":\"Get the current user\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/user\"}}",
+   "hitl": false,
+   "label": "gets the current user"
+  },
+  {
+   "key": "GET /sites/{site_id}/traffic_splits",
+   "searchable": "GET /sites/{site_id}/traffic_splits List a site's split tests site_id",
+   "content": "{\"summary\":\"List a site's split tests\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/traffic_splits\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists a site's split tests"
+  },
+  {
+   "key": "POST /sites/{site_id}/traffic_splits",
+   "searchable": "POST /sites/{site_id}/traffic_splits Create a split test site_id branch_tests",
+   "content": "{\"summary\":\"Create a split test\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/traffic_splits\",\"path_params\":{\"site_id\":\"string\"},\"body\":{\"branch_tests?\":{}}}}",
+   "hitl": true,
+   "label": "creates a split test"
+  },
+  {
+   "key": "GET /sites/{site_id}/traffic_splits/{split_test_id}",
+   "searchable": "GET /sites/{site_id}/traffic_splits/{split_test_id} Get a split test site_id split_test_id",
+   "content": "{\"summary\":\"Get a split test\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/traffic_splits/{split_test_id}\",\"path_params\":{\"site_id\":\"string\",\"split_test_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a split test"
+  },
+  {
+   "key": "PUT /sites/{site_id}/traffic_splits/{split_test_id}",
+   "searchable": "PUT /sites/{site_id}/traffic_splits/{split_test_id} Update a split test site_id split_test_id branch_tests",
+   "content": "{\"summary\":\"Update a split test\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/sites/{site_id}/traffic_splits/{split_test_id}\",\"path_params\":{\"site_id\":\"string\",\"split_test_id\":\"string\"},\"body\":{\"branch_tests?\":{}}}}",
+   "hitl": true,
+   "label": "updates a split test"
+  },
+  {
+   "key": "POST /sites/{site_id}/traffic_splits/{split_test_id}/publish",
+   "searchable": "POST /sites/{site_id}/traffic_splits/{split_test_id}/publish Publish a split test site_id split_test_id",
+   "content": "{\"summary\":\"Publish a split test\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/traffic_splits/{split_test_id}/publish\",\"path_params\":{\"site_id\":\"string\",\"split_test_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "publishes a split test"
+  },
+  {
+   "key": "POST /sites/{site_id}/traffic_splits/{split_test_id}/unpublish",
+   "searchable": "POST /sites/{site_id}/traffic_splits/{split_test_id}/unpublish Unpublish a split test site_id split_test_id",
+   "content": "{\"summary\":\"Unpublish a split test\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/traffic_splits/{split_test_id}/unpublish\",\"path_params\":{\"site_id\":\"string\",\"split_test_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "unpublishes a split test"
+  },
+  {
+   "key": "GET /dns_zones",
+   "searchable": "GET /dns_zones List DNS zones Returns the DNS zones for the team given by `account_slug`, or all DNS zones the current user can access. account_slug",
+   "content": "{\"summary\":\"List DNS zones\",\"description\":\"Returns the DNS zones for the team given by `account_slug`, or all DNS zones the current user can access.\",\"api\":{\"method\":\"GET\",\"path\":\"/dns_zones\",\"query\":{\"account_slug?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists DNS zones"
+  },
+  {
+   "key": "POST /dns_zones",
+   "searchable": "POST /dns_zones Create a DNS zone account_slug site_id name",
+   "content": "{\"summary\":\"Create a DNS zone\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/dns_zones\",\"body\":{\"account_slug?\":\"string\",\"site_id?\":\"string\",\"name?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a DNS zone"
+  },
+  {
+   "key": "GET /dns_zones/{zone_id}",
+   "searchable": "GET /dns_zones/{zone_id} Get a DNS zone zone_id",
+   "content": "{\"summary\":\"Get a DNS zone\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/dns_zones/{zone_id}\",\"path_params\":{\"zone_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a DNS zone"
+  },
+  {
+   "key": "DELETE /dns_zones/{zone_id}",
+   "searchable": "DELETE /dns_zones/{zone_id} Delete a DNS zone zone_id",
+   "content": "{\"summary\":\"Delete a DNS zone\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/dns_zones/{zone_id}\",\"path_params\":{\"zone_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a DNS zone"
+  },
+  {
+   "key": "PUT /dns_zones/{zone_id}/transfer",
+   "searchable": "PUT /dns_zones/{zone_id}/transfer Transfer a DNS zone to another team zone_id account_id transfer_account_id transfer_user_id",
+   "content": "{\"summary\":\"Transfer a DNS zone to another team\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/dns_zones/{zone_id}/transfer\",\"path_params\":{\"zone_id\":\"string\"},\"query\":{\"account_id\":\"string\",\"transfer_account_id\":\"string\",\"transfer_user_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "transfers a DNS zone to another team"
+  },
+  {
+   "key": "GET /dns_zones/{zone_id}/dns_records",
+   "searchable": "GET /dns_zones/{zone_id}/dns_records List a DNS zone's records zone_id",
+   "content": "{\"summary\":\"List a DNS zone's records\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/dns_zones/{zone_id}/dns_records\",\"path_params\":{\"zone_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists a DNS zone's records"
+  },
+  {
+   "key": "POST /dns_zones/{zone_id}/dns_records",
+   "searchable": "POST /dns_zones/{zone_id}/dns_records Create a DNS record zone_id type hostname value ttl priority weight port flag tag",
+   "content": "{\"summary\":\"Create a DNS record\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/dns_zones/{zone_id}/dns_records\",\"path_params\":{\"zone_id\":\"string\"},\"body\":{\"type?\":\"string\",\"hostname?\":\"string\",\"value?\":\"string\",\"ttl?\":\"integer\",\"priority?\":\"integer\",\"weight?\":\"integer\",\"port?\":\"integer\",\"flag?\":\"integer\",\"tag?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a DNS record"
+  },
+  {
+   "key": "GET /dns_zones/{zone_id}/dns_records/{dns_record_id}",
+   "searchable": "GET /dns_zones/{zone_id}/dns_records/{dns_record_id} Get a DNS record zone_id dns_record_id",
+   "content": "{\"summary\":\"Get a DNS record\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/dns_zones/{zone_id}/dns_records/{dns_record_id}\",\"path_params\":{\"zone_id\":\"string\",\"dns_record_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a DNS record"
+  },
+  {
+   "key": "DELETE /dns_zones/{zone_id}/dns_records/{dns_record_id}",
+   "searchable": "DELETE /dns_zones/{zone_id}/dns_records/{dns_record_id} Delete a DNS record zone_id dns_record_id",
+   "content": "{\"summary\":\"Delete a DNS record\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/dns_zones/{zone_id}/dns_records/{dns_record_id}\",\"path_params\":{\"zone_id\":\"string\",\"dns_record_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a DNS record"
+  },
+  {
+   "key": "GET /sites/{site_id}/dev_servers",
+   "searchable": "GET /sites/{site_id}/dev_servers List a site's dev servers site_id page per_page",
+   "content": "{\"summary\":\"List a site's dev servers\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/dev_servers\",\"path_params\":{\"site_id\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists a site's dev servers"
+  },
+  {
+   "key": "POST /sites/{site_id}/dev_servers",
+   "searchable": "POST /sites/{site_id}/dev_servers Start a dev server site_id branch",
+   "content": "{\"summary\":\"Start a dev server\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/dev_servers\",\"path_params\":{\"site_id\":\"string\"},\"query\":{\"branch?\":\"string\"}}}",
+   "hitl": true,
+   "label": "starts a dev server"
+  },
+  {
+   "key": "DELETE /sites/{site_id}/dev_servers",
+   "searchable": "DELETE /sites/{site_id}/dev_servers Stop a branch's dev servers Stops all dev servers for a branch. Stopping happens in the background. site_id branch",
+   "content": "{\"summary\":\"Stop a branch's dev servers\",\"description\":\"Stops all dev servers for a branch. Stopping happens in the background.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/sites/{site_id}/dev_servers\",\"path_params\":{\"site_id\":\"string\"},\"query\":{\"branch?\":\"string\"}}}",
+   "hitl": true,
+   "label": "stops a branch's dev servers"
+  },
+  {
+   "key": "GET /sites/{site_id}/dev_servers/{dev_server_id}",
+   "searchable": "GET /sites/{site_id}/dev_servers/{dev_server_id} Get a dev server site_id dev_server_id",
+   "content": "{\"summary\":\"Get a dev server\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/dev_servers/{dev_server_id}\",\"path_params\":{\"site_id\":\"string\",\"dev_server_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a dev server"
+  },
+  {
+   "key": "POST /sites/{site_id}/dev_servers/{dev_server_id}/activity",
+   "searchable": "POST /sites/{site_id}/dev_servers/{dev_server_id}/activity Record dev server activity site_id dev_server_id",
+   "content": "{\"summary\":\"Record dev server activity\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/dev_servers/{dev_server_id}/activity\",\"path_params\":{\"site_id\":\"string\",\"dev_server_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "records dev server activity"
+  },
+  {
+   "key": "POST /sites/{site_id}/dev_servers/{dev_server_id}/state",
+   "searchable": "POST /sites/{site_id}/dev_servers/{dev_server_id}/state Update a dev server's state site_id dev_server_id state task_id error",
+   "content": "{\"summary\":\"Update a dev server's state\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/dev_servers/{dev_server_id}/state\",\"path_params\":{\"site_id\":\"string\",\"dev_server_id\":\"string\"},\"body\":{\"state\":[\"starting\",\"live\",\"error\",\"done\"],\"task_id?\":\"string\",\"error?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a dev server's state"
+  },
+  {
+   "key": "GET /sites/{site_id}/dev_server_hooks",
+   "searchable": "GET /sites/{site_id}/dev_server_hooks List a site's dev server hooks site_id",
+   "content": "{\"summary\":\"List a site's dev server hooks\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/dev_server_hooks\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists a site's dev server hooks"
+  },
+  {
+   "key": "POST /sites/{site_id}/dev_server_hooks",
+   "searchable": "POST /sites/{site_id}/dev_server_hooks Create a dev server hook site_id title branch type",
+   "content": "{\"summary\":\"Create a dev server hook\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/dev_server_hooks\",\"path_params\":{\"site_id\":\"string\"},\"body\":{\"title?\":\"string\",\"branch?\":\"string\",\"type?\":[\"new_dev_server\",\"content_refresh\"]}}}",
+   "hitl": true,
+   "label": "creates a dev server hook"
+  },
+  {
+   "key": "GET /sites/{site_id}/dev_server_hooks/{id}",
+   "searchable": "GET /sites/{site_id}/dev_server_hooks/{id} Get a dev server hook site_id id",
+   "content": "{\"summary\":\"Get a dev server hook\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/dev_server_hooks/{id}\",\"path_params\":{\"site_id\":\"string\",\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a dev server hook"
+  },
+  {
+   "key": "PUT /sites/{site_id}/dev_server_hooks/{id}",
+   "searchable": "PUT /sites/{site_id}/dev_server_hooks/{id} Update a dev server hook site_id id title branch type",
+   "content": "{\"summary\":\"Update a dev server hook\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/sites/{site_id}/dev_server_hooks/{id}\",\"path_params\":{\"site_id\":\"string\",\"id\":\"string\"},\"body\":{\"title?\":\"string\",\"branch?\":\"string\",\"type?\":[\"new_dev_server\",\"content_refresh\"]}}}",
+   "hitl": true,
+   "label": "updates a dev server hook"
+  },
+  {
+   "key": "DELETE /sites/{site_id}/dev_server_hooks/{id}",
+   "searchable": "DELETE /sites/{site_id}/dev_server_hooks/{id} Delete a dev server hook site_id id",
+   "content": "{\"summary\":\"Delete a dev server hook\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/sites/{site_id}/dev_server_hooks/{id}\",\"path_params\":{\"site_id\":\"string\",\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a dev server hook"
+  },
+  {
+   "key": "GET /sites/{site_id}/agent_runner_hooks",
+   "searchable": "GET /sites/{site_id}/agent_runner_hooks List a site's agent runner hooks site_id",
+   "content": "{\"summary\":\"List a site's agent runner hooks\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/agent_runner_hooks\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists a site's agent runner hooks"
+  },
+  {
+   "key": "POST /sites/{site_id}/agent_runner_hooks",
+   "searchable": "POST /sites/{site_id}/agent_runner_hooks Create an agent runner hook site_id title branch prompt agent",
+   "content": "{\"summary\":\"Create an agent runner hook\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/agent_runner_hooks\",\"path_params\":{\"site_id\":\"string\"},\"body\":{\"title?\":\"string\",\"branch?\":\"string\",\"prompt?\":\"string\",\"agent?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates an agent runner hook"
+  },
+  {
+   "key": "GET /sites/{site_id}/agent_runner_hooks/{id}",
+   "searchable": "GET /sites/{site_id}/agent_runner_hooks/{id} Get an agent runner hook site_id id",
+   "content": "{\"summary\":\"Get an agent runner hook\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/agent_runner_hooks/{id}\",\"path_params\":{\"site_id\":\"string\",\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an agent runner hook"
+  },
+  {
+   "key": "PUT /sites/{site_id}/agent_runner_hooks/{id}",
+   "searchable": "PUT /sites/{site_id}/agent_runner_hooks/{id} Update an agent runner hook site_id id title branch prompt agent",
+   "content": "{\"summary\":\"Update an agent runner hook\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/sites/{site_id}/agent_runner_hooks/{id}\",\"path_params\":{\"site_id\":\"string\",\"id\":\"string\"},\"body\":{\"title?\":\"string\",\"branch?\":\"string\",\"prompt?\":\"string\",\"agent?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates an agent runner hook"
+  },
+  {
+   "key": "DELETE /sites/{site_id}/agent_runner_hooks/{id}",
+   "searchable": "DELETE /sites/{site_id}/agent_runner_hooks/{id} Delete an agent runner hook site_id id",
+   "content": "{\"summary\":\"Delete an agent runner hook\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/sites/{site_id}/agent_runner_hooks/{id}\",\"path_params\":{\"site_id\":\"string\",\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes an agent runner hook"
+  },
+  {
+   "key": "GET /ai-gateway/providers",
+   "searchable": "GET /ai-gateway/providers List AI Gateway providers and models",
+   "content": "{\"summary\":\"List AI Gateway providers and models\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/ai-gateway/providers\"}}",
+   "hitl": false,
+   "label": "lists AI Gateway providers and models"
+  },
+  {
+   "key": "GET /sites/{site_id}/ai-gateway/token",
+   "searchable": "GET /sites/{site_id}/ai-gateway/token Get a site's AI Gateway token Returns an AI Gateway token for a specific site site_id",
+   "content": "{\"summary\":\"Get a site's AI Gateway token\",\"description\":\"Returns an AI Gateway token for a specific site\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/ai-gateway/token\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a site's AI Gateway token"
+  },
+  {
+   "key": "GET /accounts/{account_id}/ai-gateway/token",
+   "searchable": "GET /accounts/{account_id}/ai-gateway/token Get a team's AI Gateway token Returns an AI Gateway token scoped to an account account_id",
+   "content": "{\"summary\":\"Get a team's AI Gateway token\",\"description\":\"Returns an AI Gateway token scoped to an account\",\"api\":{\"method\":\"GET\",\"path\":\"/accounts/{account_id}/ai-gateway/token\",\"path_params\":{\"account_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a team's AI Gateway token"
+  },
+  {
+   "key": "GET /sites/{site_id}/database",
+   "searchable": "GET /sites/{site_id}/database Get a site database Returns the database connection string for the specified site. site_id role",
+   "content": "{\"summary\":\"Get a site database\",\"description\":\"Returns the database connection string for the specified site.\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/database\",\"path_params\":{\"site_id\":\"string\"},\"query\":{\"role?\":[\"netlifydb_owner\",\"netlifydb_readonly\"]}}}",
+   "hitl": false,
+   "label": "gets a site database"
+  },
+  {
+   "key": "POST /sites/{site_id}/database",
+   "searchable": "POST /sites/{site_id}/database Create a site database Creates a new database for the specified site. If a database already exists, returns the existing connection string. The database region defaults to the site's functions region if not specified. site_id region",
+   "content": "{\"summary\":\"Create a site database\",\"description\":\"Creates a new database for the specified site. If a database already exists, returns the existing connection string. The database region defaults to the site's functions region if not specified.\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/database\",\"path_params\":{\"site_id\":\"string\"},\"body\":{\"region?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a site database"
+  },
+  {
+   "key": "DELETE /sites/{site_id}/database",
+   "searchable": "DELETE /sites/{site_id}/database Delete a site database Deletes the database and all associated branches and snapshots for the specified site. site_id",
+   "content": "{\"summary\":\"Delete a site database\",\"description\":\"Deletes the database and all associated branches and snapshots for the specified site.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/sites/{site_id}/database\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a site database"
+  },
+  {
+   "key": "POST /sites/{site_id}/database/branch",
+   "searchable": "POST /sites/{site_id}/database/branch Create a database branch Creates a new database branch. If a branch already exists for the specified branch ID, returns the existing connection string. site_id parent_branch_id branch_id metadata",
+   "content": "{\"summary\":\"Create a database branch\",\"description\":\"Creates a new database branch. If a branch already exists for the specified branch ID, returns the existing connection string.\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/database/branch\",\"path_params\":{\"site_id\":\"string\"},\"body\":{\"parent_branch_id?\":\"string\",\"branch_id\":\"string\",\"metadata?\":{}}}}",
+   "hitl": true,
+   "label": "creates a database branch"
+  },
+  {
+   "key": "GET /sites/{site_id}/database/branches",
+   "searchable": "GET /sites/{site_id}/database/branches List database branches Returns all branches for the site's database with compute status and metadata. site_id",
+   "content": "{\"summary\":\"List database branches\",\"description\":\"Returns all branches for the site's database with compute status and metadata.\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/database/branches\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists database branches"
+  },
+  {
+   "key": "GET /sites/{site_id}/database/branch/{branch_id}",
+   "searchable": "GET /sites/{site_id}/database/branch/{branch_id} Get a database branch Returns the database branch connection string for a specific branch. site_id branch_id role",
+   "content": "{\"summary\":\"Get a database branch\",\"description\":\"Returns the database branch connection string for a specific branch.\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/database/branch/{branch_id}\",\"path_params\":{\"site_id\":\"string\",\"branch_id\":\"string\"},\"query\":{\"role?\":[\"netlifydb_owner\",\"netlifydb_readonly\"]}}}",
+   "hitl": false,
+   "label": "gets a database branch"
+  },
+  {
+   "key": "DELETE /sites/{site_id}/database/branch/{branch_id}",
+   "searchable": "DELETE /sites/{site_id}/database/branch/{branch_id} Delete a database branch Deletes a database branch. site_id branch_id",
+   "content": "{\"summary\":\"Delete a database branch\",\"description\":\"Deletes a database branch.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/sites/{site_id}/database/branch/{branch_id}\",\"path_params\":{\"site_id\":\"string\",\"branch_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a database branch"
+  },
+  {
+   "key": "POST /sites/{site_id}/database/branch/{branch_id}/reset",
+   "searchable": "POST /sites/{site_id}/database/branch/{branch_id}/reset Reset a database branch Resets a non-production database branch by re-forking it from a source branch (defaults to the production branch). If the target branch is already in sync with the source, returns the existing connection string without performing a reset, unless `force=true` is passed. The production branch cannot be reset. site_id branch_id force role source_branch_id",
+   "content": "{\"summary\":\"Reset a database branch\",\"description\":\"Resets a non-production database branch by re-forking it from a source branch (defaults to the production branch). If the target branch is already in sync with the source, returns the existing connection string without performing a reset, unless `force=true` is passed. The production branch cannot be reset.\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/database/branch/{branch_id}/reset\",\"path_params\":{\"site_id\":\"string\",\"branch_id\":\"string\"},\"query\":{\"force?\":\"boolean\",\"role?\":[\"netlifydb_owner\",\"netlifydb_readonly\"]},\"body\":{\"source_branch_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "resets a database branch"
+  },
+  {
+   "key": "PUT /sites/{site_id}/database/branch/{branch_id}/compute/settings",
+   "searchable": "PUT /sites/{site_id}/database/branch/{branch_id}/compute/settings Set a database branch's compute settings Sets compute settings for a specific database branch, overriding project-level settings. Requires a Pro or higher plan. site_id branch_id min_cu max_cu sleep_timeout_seconds",
+   "content": "{\"summary\":\"Set a database branch's compute settings\",\"description\":\"Sets compute settings for a specific database branch, overriding project-level settings. Requires a Pro or higher plan.\",\"api\":{\"method\":\"PUT\",\"path\":\"/sites/{site_id}/database/branch/{branch_id}/compute/settings\",\"path_params\":{\"site_id\":\"string\",\"branch_id\":\"string\"},\"body\":{\"min_cu?\":\"number\",\"max_cu?\":\"number\",\"sleep_timeout_seconds?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "sets a database branch's compute settings"
+  },
+  {
+   "key": "GET /sites/{site_id}/database/compute/settings",
+   "searchable": "GET /sites/{site_id}/database/compute/settings Get database compute settings Returns the project-level compute settings for the database. Returns effective settings (custom or tier defaults). Requires a Pro or higher plan. site_id",
+   "content": "{\"summary\":\"Get database compute settings\",\"description\":\"Returns the project-level compute settings for the database. Returns effective settings (custom or tier defaults). Requires a Pro or higher plan.\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/database/compute/settings\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets database compute settings"
+  },
+  {
+   "key": "PUT /sites/{site_id}/database/compute/settings",
+   "searchable": "PUT /sites/{site_id}/database/compute/settings Set database compute settings Sets project-level compute settings for the database. Applied to new branches. Can be overridden per-branch. Requires a Pro or higher plan. site_id min_cu max_cu sleep_timeout_seconds",
+   "content": "{\"summary\":\"Set database compute settings\",\"description\":\"Sets project-level compute settings for the database. Applied to new branches. Can be overridden per-branch. Requires a Pro or higher plan.\",\"api\":{\"method\":\"PUT\",\"path\":\"/sites/{site_id}/database/compute/settings\",\"path_params\":{\"site_id\":\"string\"},\"body\":{\"min_cu?\":\"number\",\"max_cu?\":\"number\",\"sleep_timeout_seconds?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "sets database compute settings"
+  },
+  {
+   "key": "DELETE /sites/{site_id}/database/compute/settings",
+   "searchable": "DELETE /sites/{site_id}/database/compute/settings Reset database compute settings to defaults Resets project-level compute settings to tier defaults. Requires a Pro or higher plan. site_id",
+   "content": "{\"summary\":\"Reset database compute settings to defaults\",\"description\":\"Resets project-level compute settings to tier defaults. Requires a Pro or higher plan.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/sites/{site_id}/database/compute/settings\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "resets database compute settings to defaults"
+  },
+  {
+   "key": "GET /sites/{site_id}/database/migrations",
+   "searchable": "GET /sites/{site_id}/database/migrations List database migrations Returns the list of migrations available for the specified branch, indicating which ones have been applied to the database. site_id branch",
+   "content": "{\"summary\":\"List database migrations\",\"description\":\"Returns the list of migrations available for the specified branch, indicating which ones have been applied to the database.\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/database/migrations\",\"path_params\":{\"site_id\":\"string\"},\"query\":{\"branch?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists database migrations"
+  },
+  {
+   "key": "GET /sites/{site_id}/database/migrations/{name}",
+   "searchable": "GET /sites/{site_id}/database/migrations/{name} Get a database migration Returns the contents of a named migration for the specified branch. site_id name branch",
+   "content": "{\"summary\":\"Get a database migration\",\"description\":\"Returns the contents of a named migration for the specified branch.\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/database/migrations/{name}\",\"path_params\":{\"site_id\":\"string\",\"name\":\"string\"},\"query\":{\"branch?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a database migration"
+  },
+  {
+   "key": "POST /sites/{site_id}/database/migrations/{deploy_id}",
+   "searchable": "POST /sites/{site_id}/database/migrations/{deploy_id} Run database migrations for a deploy Runs database migrations for the specified deploy. Finds the deploy and determines the appropriate branch. site_id deploy_id dry_run",
+   "content": "{\"summary\":\"Run database migrations for a deploy\",\"description\":\"Runs database migrations for the specified deploy. Finds the deploy and determines the appropriate branch.\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/database/migrations/{deploy_id}\",\"path_params\":{\"site_id\":\"string\",\"deploy_id\":\"string\"},\"body\":{\"dry_run?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "runs database migrations for a deploy"
+  },
+  {
+   "key": "POST /sites/{site_id}/database/snapshot",
+   "searchable": "POST /sites/{site_id}/database/snapshot Create a database snapshot Creates a point-in-time snapshot of a database branch. Defaults to the production branch if no branch name is specified. site_id branch_id name metadata",
+   "content": "{\"summary\":\"Create a database snapshot\",\"description\":\"Creates a point-in-time snapshot of a database branch. Defaults to the production branch if no branch name is specified.\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/database/snapshot\",\"path_params\":{\"site_id\":\"string\"},\"body\":{\"branch_id?\":\"string\",\"name?\":\"string\",\"metadata?\":{\"deploy?\":{},\"source?\":\"string\"}}}}",
+   "hitl": true,
+   "label": "creates a database snapshot"
+  },
+  {
+   "key": "GET /sites/{site_id}/database/snapshots",
+   "searchable": "GET /sites/{site_id}/database/snapshots List database snapshots Returns all snapshots for the site's database. site_id",
+   "content": "{\"summary\":\"List database snapshots\",\"description\":\"Returns all snapshots for the site's database.\",\"api\":{\"method\":\"GET\",\"path\":\"/sites/{site_id}/database/snapshots\",\"path_params\":{\"site_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists database snapshots"
+  },
+  {
+   "key": "DELETE /sites/{site_id}/database/snapshot/{snapshot_id}",
+   "searchable": "DELETE /sites/{site_id}/database/snapshot/{snapshot_id} Delete a database snapshot Deletes a database snapshot. site_id snapshot_id",
+   "content": "{\"summary\":\"Delete a database snapshot\",\"description\":\"Deletes a database snapshot.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/sites/{site_id}/database/snapshot/{snapshot_id}\",\"path_params\":{\"site_id\":\"string\",\"snapshot_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a database snapshot"
+  },
+  {
+   "key": "POST /sites/{site_id}/database/snapshot/{snapshot_id}/restore",
+   "searchable": "POST /sites/{site_id}/database/snapshot/{snapshot_id}/restore Restore a database snapshot Restores a snapshot to a database branch. Defaults to the production branch if no branch_name is specified. site_id snapshot_id branch_id",
+   "content": "{\"summary\":\"Restore a database snapshot\",\"description\":\"Restores a snapshot to a database branch. Defaults to the production branch if no branch_name is specified.\",\"api\":{\"method\":\"POST\",\"path\":\"/sites/{site_id}/database/snapshot/{snapshot_id}/restore\",\"path_params\":{\"site_id\":\"string\",\"snapshot_id\":\"string\"},\"body\":{\"branch_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "restores a database snapshot"
+  }
+ ]
+}

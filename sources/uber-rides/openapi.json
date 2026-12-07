@@ -1,0 +1,503 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Uber Riders API",
+  "version": "v1.2",
+  "description": "Uber Riders API: products, price and time estimates, user profile, payment methods and ride requests. Sandbox host is https://sandbox-api.uber.com/v1.2. Access tokens last 30 days; a refresh token is issued only with the offline_access scope. Privileged scopes work only for the app's own developers until Uber grants Full Access."
+ },
+ "servers": [
+  {
+   "url": "https://api.uber.com/v1.2"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "oauth2": {
+    "type": "oauth2",
+    "description": "User access token sent as Authorization: Bearer <TOKEN>.",
+    "flows": {
+     "authorizationCode": {
+      "authorizationUrl": "https://auth.uber.com/oauth/v2/authorize",
+      "tokenUrl": "https://auth.uber.com/oauth/v2/token",
+      "refreshUrl": "https://auth.uber.com/oauth/v2/token",
+      "scopes": {
+       "profile": "Basic profile information, including first name, email address and profile picture",
+       "history": "Trip data for past pickups and drop-offs, including times, product type and city",
+       "history_lite": "Same as history, without city information",
+       "offline_access": "Ability to refresh tokens for offline use",
+       "places": "Get and update saved places, including home and work addresses",
+       "request": "Privileged: make ride requests for Uber products on behalf of users",
+       "request_receipt": "Privileged: receipt details for requests made by the application",
+       "all_trips": "Privileged: trip details for all future Uber trips, including pickup, destination and real-time location"
+      }
+     }
+    }
+   },
+   "serverToken": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "Authorization",
+    "description": "Server token sent as Authorization: Token <SERVER_TOKEN>, for endpoints without user context. Uber no longer issues new server tokens."
+   }
+  }
+ },
+ "security": [
+  {
+   "oauth2": []
+  }
+ ],
+ "paths": {
+  "/products": {
+   "get": {
+    "operationId": "list_products",
+    "summary": "List products available at a location",
+    "description": "Return the Uber products offered at a given location, in display order, with display name and other details. Some products (such as Uber Eats) are not returned. Does not reflect real-time availability; use GET /estimates/time for availability and ETAs. The list can vary by time of day in some markets. short_description is localized by the Accept-Language header. Authorization: server token or a user access token with any valid scope.",
+    "parameters": [
+     {
+      "name": "latitude",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Latitude component of location."
+     },
+     {
+      "name": "longitude",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Longitude component of location."
+     }
+    ],
+    "security": [
+     {
+      "oauth2": []
+     },
+     {
+      "serverToken": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/products/{product_id}": {
+   "get": {
+    "operationId": "get_product",
+    "summary": "Get product details",
+    "description": "Get details of one Uber product. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified.",
+    "parameters": [
+     {
+      "name": "product_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Unique identifier of the product."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/estimates/price": {
+   "get": {
+    "operationId": "get_price_estimates",
+    "summary": "Get price estimates between two locations",
+    "description": "Return an estimated price range for each product offered at a location, as formatted strings in local currency plus low and high estimates and an ISO 4217 currency code; surge pricing is included. Does not reflect real-time availability. Returns 422 validation_failed if a coordinate is missing and 422 distance_exceeded if start and end are more than 100 miles apart. Using this endpoint for price comparison with competing services violates the API Terms of Use. Authorization: server token (Authorization: Token <SERVER_TOKEN>) or a user access token with any valid scope. Privileged access: the docs say access to this endpoint requires approval from Uber (contact your Uber Business Development representative or point of contact).",
+    "parameters": [
+     {
+      "name": "start_latitude",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Latitude of the start location."
+     },
+     {
+      "name": "start_longitude",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Longitude of the start location."
+     },
+     {
+      "name": "end_latitude",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Latitude of the end location."
+     },
+     {
+      "name": "end_longitude",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Longitude of the end location."
+     },
+     {
+      "name": "seat_count",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 2,
+       "maximum": 2
+      },
+      "description": "Number of seats required for uberPOOL. Default and maximum is 2."
+     }
+    ],
+    "security": [
+     {
+      "oauth2": []
+     },
+     {
+      "serverToken": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/estimates/time": {
+   "get": {
+    "operationId": "get_time_estimates",
+    "summary": "Get pickup time estimates for a location",
+    "description": "Return ETAs, in seconds, for all products available at a location. A product from GET /products that is missing here is not currently available at that location. Uber recommends calling this every minute for current ETAs. Authorization: user access token with any valid scope. Privileged access: the docs say access to this endpoint requires approval from Uber (contact your Uber Business Development representative or point of contact).",
+    "parameters": [
+     {
+      "name": "start_latitude",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Latitude component of the location."
+     },
+     {
+      "name": "start_longitude",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Longitude component of the location."
+     },
+     {
+      "name": "product_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Unique identifier of a specific product at the given latitude and longitude."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/me": {
+   "get": {
+    "operationId": "get_user_profile",
+    "summary": "Get the authorized user profile",
+    "description": "Return information about the Uber user that has authorized with the application. Needs a user access token with at least the profile or eats.pos_provisioning scope; with only eats.pos_provisioning just the rider ID is returned. The mobile number is returned only with the profile.mobile_number scope or if the application is allowlisted for mobile. Privileged access: the docs say access to this endpoint requires approval from Uber (contact your Uber Business Development representative or point of contact).",
+    "parameters": [],
+    "security": [
+     {
+      "oauth2": [
+       "profile"
+      ]
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/payment-methods": {
+   "get": {
+    "operationId": "list_payment_methods",
+    "summary": "List the user payment methods",
+    "description": "Return the list of the user's available payment methods. A returned payment_method_id can be passed to POST /requests. Needs the privileged request scope: usable immediately for yourself and your 5 registered developers; FULL ACCESS must be requested for production use by all riders.",
+    "parameters": [],
+    "security": [
+     {
+      "oauth2": [
+       "request"
+      ]
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/history": {
+   "get": {
+    "operationId": "get_user_history",
+    "summary": "Get user ride history",
+    "description": "Get the ride history of the authorized user. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified. Query parameters for paging are not documented here.",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/places/{place_id}": {
+   "get": {
+    "operationId": "get_saved_place",
+    "summary": "Get a saved place",
+    "description": "Get a saved place of the authorized user. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified.",
+    "parameters": [
+     {
+      "name": "place_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Saved place identifier. The ride request reference names \"home\" and \"work\" as the saved place ids."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/requests": {
+   "post": {
+    "operationId": "create_ride_request",
+    "summary": "Create a ride request",
+    "description": "Request a ride on behalf of an Uber user. Side effect: outside the sandbox this creates a real ride request and charges the rider. Pickup and dropoff are given as latitude/longitude pairs or as a saved place id (\"home\" or \"work\"). If surge pricing applies a 409 is returned; retry with surge_confirmation_id once the user accepts. A fare can expire (fare_expired). Start and end cannot be more than 100 miles apart (422). Needs the privileged request scope: usable immediately for yourself and your 5 registered developers; FULL ACCESS is needed for production use by all riders.",
+    "parameters": [],
+    "security": [
+     {
+      "oauth2": [
+       "request"
+      ]
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "fare_id"
+        ],
+        "properties": {
+         "fare_id": {
+          "type": "string",
+          "description": "Key for the upfront fare of a ride."
+         },
+         "product_id": {
+          "type": "string",
+          "description": "Unique ID of the product being requested."
+         },
+         "start_latitude": {
+          "type": "number",
+          "description": "Pickup latitude. Required unless start_place_id is given."
+         },
+         "start_longitude": {
+          "type": "number",
+          "description": "Pickup longitude. Required unless start_place_id is given."
+         },
+         "start_place_id": {
+          "type": "string",
+          "enum": [
+           "home",
+           "work"
+          ],
+          "description": "Pickup saved place; alternative to latitude/longitude."
+         },
+         "start_nickname": {
+          "type": "string",
+          "description": "Pickup nickname label."
+         },
+         "start_address": {
+          "type": "string",
+          "description": "Pickup address."
+         },
+         "end_latitude": {
+          "type": "number",
+          "description": "Destination latitude; end_place_id is the alternative."
+         },
+         "end_longitude": {
+          "type": "number",
+          "description": "Destination longitude; end_place_id is the alternative."
+         },
+         "end_place_id": {
+          "type": "string",
+          "enum": [
+           "home",
+           "work"
+          ],
+          "description": "Destination saved place; alternative to latitude/longitude."
+         },
+         "end_nickname": {
+          "type": "string",
+          "description": "Destination nickname label."
+         },
+         "end_address": {
+          "type": "string",
+          "description": "Destination address."
+         },
+         "surge_confirmation_id": {
+          "type": "string",
+          "description": "Surge session ID. Required when retrying after a 409 Conflict."
+         },
+         "payment_method_id": {
+          "type": "string",
+          "description": "Payment method to use for the trip. If omitted, the rider's last used payment method is used."
+         },
+         "seat_count": {
+          "type": "integer",
+          "default": 2,
+          "maximum": 2,
+          "description": "Seats required for uberPOOL. Default 2, maximum 2."
+         },
+         "expense_code": {
+          "type": "string",
+          "description": "Alphanumeric expense-reporting identifier (Uber for Business)."
+         },
+         "expense_memo": {
+          "type": "string",
+          "description": "Free-text trip purpose for expense reporting."
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/requests/{request_id}": {
+   "get": {
+    "operationId": "get_ride_request",
+    "summary": "Get ride request details",
+    "description": "Get the details of a ride request. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified.",
+    "parameters": [
+     {
+      "name": "request_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Unique identifier of the ride request."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "cancel_ride_request",
+    "summary": "Cancel a ride request",
+    "description": "Cancel a ride request. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified.",
+    "parameters": [
+     {
+      "name": "request_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Unique identifier of the ride request."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/requests/{request_id}/map": {
+   "get": {
+    "operationId": "get_ride_request_map",
+    "summary": "Get the tracking map of a ride request",
+    "description": "Get the tracking map for a ride request. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified.",
+    "parameters": [
+     {
+      "name": "request_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Unique identifier of the ride request."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/requests/{request_id}/receipts": {
+   "get": {
+    "operationId": "get_ride_request_receipt",
+    "summary": "Get the receipt of a ride request",
+    "description": "Get the receipt of a completed ride request. The overview says the receipt endpoint requires privileged scopes for production use by all Uber riders. Listed with this method and path in the Riders API overview table; its own reference page was not available when this file was written, so only the path is documented here and any further parameters are unverified.",
+    "parameters": [
+     {
+      "name": "request_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Unique identifier of the ride request."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ }
+}

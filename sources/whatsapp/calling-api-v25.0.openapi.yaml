@@ -1,0 +1,910 @@
+---
+openapi: 3.1.0
+info:
+  title: 'WhatsApp Cloud API - Calling API'
+  version: v25.0
+  description: >
+    The WhatsApp Business Calling API
+    enables you to initiate and receive
+    calls with users on WhatsApp using
+    voice-over-internet protocol (VoIP).
+  contact: { }
+servers:
+  - 
+    url: https://graph.facebook.com
+tags:
+  - 
+    name: Call Permissions
+    description: |
+      Use the **`/{Phone-Number-ID}/call_permissions`** endpoint to check whether you have permission to call a specific WhatsApp user and understand what calling-related actions are available.
+      
+      ## Prerequisites
+      
+      *   [User Access Token](https://developers.facebook.com/docs/facebook-login/access-tokens#usertokens) with **`whatsapp_business_messaging`** permission
+      *   `phone-number-id` for your registered WhatsApp Business Account
+      *   WhatsApp Cloud API Calling must be enabled for your phone number
+      
+      ## Permission Status Types
+      
+      - **granted**: You have active permission to call this user
+      - **pending**: A permission request has been sent but not yet approved by the user
+      - **denied**: The user has denied call permissions for your business
+      - **expired**: Previous permission has expired and needs to be renewed
+      
+      ## Available Actions
+      
+      - **start_call**: Initiate a new call to this user (available when permission is granted)
+      - **send_call_permission_request**: Send a permission request to this user (available when permission is denied or expired)
+      
+      ## Rate Limiting
+      
+      This endpoint has specific rate limits to prevent abuse. Exceeding the rate limit will result in error code 4 with subcode 2390008.
+      
+      ## Error Handling
+      
+      - **403 Forbidden**: Calling is not enabled for your phone number - **400 Bad Request**: Missing or invalid `user_wa_id` parameter
+  - 
+    name: Calls
+    description: |
+      Use the **`/{Phone-Number-ID}/calls`** endpoint to initiate, manage, and terminate WhatsApp calls. This API allows businesses to handle voice calling functionality through the WhatsApp Business Platform.
+      
+      ## Prerequisites
+      
+      *   [User Access Token](https://developers.facebook.com/docs/facebook-login/access-tokens#usertokens) with **`whatsapp_business_messaging`** permission
+      *   `phone-number-id` for your registered WhatsApp account
+      *   Call request permission from the WhatsApp user
+      
+      ## Call Actions
+      
+      - **connect**: Initiate a new call
+      - **pre_accept**: Pre-accept a call (prepare for accepting)
+      - **accept**: Accept an incoming call
+      - **reject**: Reject an incoming call
+      - **terminate**: Terminate an active call
+      
+      ## Session Description Protocol (SDP)
+      
+      For actions that require audio/video negotiation (connect, accept), you must provide session information including:
+      - `sdp_type`: Must be "offer" for connect action, "answer" for accept action
+      - `sdp`: RFC 8866 compliant SDP information
+      
+      ## Error Handling
+      
+      Error code 138006 indicates lack of call request permission for the business number from the WhatsApp user.
+paths:
+  /{Version}/{Phone-Number-ID}/call_permissions:
+    get:
+      responses:
+        200:
+          description: Call Permissions Check Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CallPermissionCheckResponsePayload'
+              examples:
+                Granted Permission:
+                  value:
+                    messaging_product: whatsapp
+                    permission:
+                      status: granted
+                      expiration_time: 1735689600
+                    actions:
+                      - 
+                        action_name: start_call
+                        can_perform_action: true
+                        limits:
+                          - 
+                            time_period: 24h
+                            current_usage: 5
+                            max_allowed: 100
+                            limit_expiration_time: 1735689600
+                      - 
+                        action_name: send_call_permission_request
+                        can_perform_action: false
+                        limits: ''
+                Pending Permission:
+                  value:
+                    messaging_product: whatsapp
+                    permission:
+                      status: pending
+                    actions:
+                      - 
+                        action_name: start_call
+                        can_perform_action: false
+                      - 
+                        action_name: send_call_permission_request
+                        can_perform_action: false
+                Denied Permission:
+                  value:
+                    messaging_product: whatsapp
+                    permission:
+                      status: denied
+                    actions:
+                      - 
+                        action_name: start_call
+                        can_perform_action: false
+                      - 
+                        action_name: send_call_permission_request
+                        can_perform_action: true
+                        limits:
+                          - 
+                            time_period: 24h
+                            current_usage: 2
+                            max_allowed: 5
+                            limit_expiration_time: 1735689600
+          headers:
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+            Alt-Svc:
+              $ref: '#/components/headers/Alt-Svc'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            Connection:
+              $ref: '#/components/headers/Connection'
+            Content-Length:
+              $ref: '#/components/headers/Content-Length'
+            Date:
+              $ref: '#/components/headers/Date'
+            Expires:
+              $ref: '#/components/headers/Expires'
+            Pragma:
+              $ref: '#/components/headers/Pragma'
+            Strict-Transport-Security:
+              $ref: '#/components/headers/Strict-Transport-Security'
+            Vary:
+              $ref: '#/components/headers/Vary'
+            X-FB-Connection-Quality:
+              $ref: '#/components/headers/X-FB-Connection-Quality'
+            X-FB-Debug:
+              $ref: '#/components/headers/X-FB-Debug'
+            facebook-api-version:
+              $ref: '#/components/headers/facebook-api-version'
+            x-business-use-case-usage:
+              $ref: '#/components/headers/x-business-use-case-usage'
+            x-fb-request-id:
+              $ref: '#/components/headers/x-fb-request-id'
+            x-fb-rev:
+              $ref: '#/components/headers/x-fb-rev'
+            x-fb-trace-id:
+              $ref: '#/components/headers/x-fb-trace-id'
+        400:
+          description: 'Bad Request - Invalid request parameters'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                InvalidTemplateParameters:
+                  summary: Invalid template name or parameters
+                  value:
+                    error:
+                      message: Invalid template name or parameters
+                      type: OAuthException
+                      code: 100
+                MalformedRequest:
+                  summary: Malformed request body
+                  value:
+                    error:
+                      message: Invalid JSON in request body
+                      type: OAuthException
+                      code: 100
+                MissingFeatureSetting:
+                  summary: One feature setting must be specified
+                  value:
+                    error:
+                      message: One feature setting must be specified
+                      type: OAuthException
+                      code: 100
+        403:
+          description: 'Forbidden - Insufficient permissions'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                TemplateNotApproved:
+                  summary: Template not approved for marketing use
+                  value:
+                    error:
+                      message: Template not approved for marketing use
+                      type: OAuthException
+                      code: 200
+                InsufficientPermissions:
+                  summary: >
+                    Insufficient permissions for this
+                    operation
+                  value:
+                    error:
+                      message: >
+                        This operation requires additional
+                        permissions
+                      type: OAuthException
+                      code: 200
+                FeatureNotSupported:
+                  summary: Feature not supported
+                  value:
+                    error:
+                      message: Not supported
+                      type: OAuthException
+                      code: 10
+        500:
+          description: 'Internal Server Error - An unexpected error occurred'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                UnexpectedError:
+                  summary: Unexpected server error
+                  value:
+                    error:
+                      message: An unexpected error occurred
+                      type: OAuthException
+                      code: 1
+      summary: Check Call Permissions
+      description: |
+        Check whether you have permission to call a WhatsApp user and what actions are available. This endpoint returns the current permission status for calling a specific user, along with available actions and their limits.
+        
+        **Permission Status:**
+        - `granted`: You have active permission to call this user - `pending`: A permission request has been sent but not yet approved - `denied`: The user has denied call permissions - `expired`: Previous permission has expired
+        
+        **Available Actions:**
+        - `start_call`: Initiate a new call to this user - `send_call_permission_request`: Send a permission request to this user
+        
+        **Error Handling:**
+        This endpoint may return various error codes including rate limiting errors if too many permission checks are made within a short period.
+      operationId: checkCallPermissions
+      tags:
+        - Call Permissions
+      parameters:
+        - 
+          name: User-Agent
+          in: header
+          description: >
+            The user agent string identifying the
+            client software making the request.
+          required: false
+          schema:
+            type: string
+            default: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            example: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+        - 
+          name: Authorization
+          in: header
+          description: |
+            Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+          required: true
+          schema:
+            type: string
+            example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+            pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+        - 
+          name: Content-Type
+          in: header
+          description: Media type of the request body
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+            enum:
+              - application/json
+              - application/x-www-form-urlencoded
+              - multipart/form-data
+        - 
+          name: user_wa_id
+          in: query
+          description: >
+            The WhatsApp ID of the user you want to
+            check call permissions for
+          required: true
+          schema:
+            type: string
+            example: '14085551234'
+      security:
+        - 
+          bearerAuth: [ ]
+    parameters:
+      - 
+        name: Version
+        in: path
+        description: The API version to use
+        required: true
+        schema:
+          type: string
+          example: v21.0
+      - 
+        name: Phone-Number-ID
+        in: path
+        description: >
+          The ID of the phone number registered
+          with your WhatsApp Business Account
+        required: true
+        schema:
+          type: string
+          example: '102290129340398'
+  /{Version}/{Phone-Number-ID}/calls:
+    post:
+      responses:
+        200:
+          description: Call Management Success
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - 
+                    $ref: '#/components/schemas/CallResponsePayload'
+                  - 
+                    $ref: '#/components/schemas/CallTerminateResponsePayload'
+              examples:
+                Connect Call Response:
+                  value:
+                    messaging_product: whatsapp
+                    calls:
+                      - 
+                        id: wacid.ABGGFjFVU2AfAgo6V
+                Terminate Call Response:
+                  value:
+                    success: true
+          headers:
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+            Alt-Svc:
+              $ref: '#/components/headers/Alt-Svc'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            Connection:
+              $ref: '#/components/headers/Connection'
+            Content-Length:
+              $ref: '#/components/headers/Content-Length'
+            Date:
+              $ref: '#/components/headers/Date'
+            Expires:
+              $ref: '#/components/headers/Expires'
+            Pragma:
+              $ref: '#/components/headers/Pragma'
+            Strict-Transport-Security:
+              $ref: '#/components/headers/Strict-Transport-Security'
+            Vary:
+              $ref: '#/components/headers/Vary'
+            X-FB-Connection-Quality:
+              $ref: '#/components/headers/X-FB-Connection-Quality'
+            X-FB-Debug:
+              $ref: '#/components/headers/X-FB-Debug'
+            facebook-api-version:
+              $ref: '#/components/headers/facebook-api-version'
+            x-business-use-case-usage:
+              $ref: '#/components/headers/x-business-use-case-usage'
+            x-fb-request-id:
+              $ref: '#/components/headers/x-fb-request-id'
+            x-fb-rev:
+              $ref: '#/components/headers/x-fb-rev'
+            x-fb-trace-id:
+              $ref: '#/components/headers/x-fb-trace-id'
+      summary: Manage Calls
+      description: |
+        Use this endpoint to initiate, accept, reject, or terminate WhatsApp calls.
+        
+        **For initiating or managing a call:**
+        Send a POST request with the appropriate action (connect, pre_accept, accept, reject, terminate).
+        
+        **For terminating a call:**
+        Send a POST request with action "terminate" and the call_id.
+        
+        **Note:** Response with error code 138006 indicates a lack of a call request permission for this business number from the WhatsApp user.
+      operationId: manageCalls
+      tags:
+        - Calls
+      parameters:
+        - 
+          name: User-Agent
+          in: header
+          description: >
+            The user agent string identifying the
+            client software making the request.
+          required: false
+          schema:
+            type: string
+            default: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            example: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+        - 
+          name: Authorization
+          in: header
+          description: |
+            Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+          required: true
+          schema:
+            type: string
+            example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+            pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+        - 
+          name: Content-Type
+          in: header
+          description: Media type of the request body
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+            enum:
+              - application/json
+              - application/x-www-form-urlencoded
+              - multipart/form-data
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - 
+                  $ref: '#/components/schemas/CallRequestPayload'
+                - 
+                  $ref: '#/components/schemas/CallTerminateRequestPayload'
+            examples:
+              Connect Call:
+                value:
+                  messaging_product: whatsapp
+                  to: '14085551234'
+                  action: connect
+                  session:
+                    sdp_type: offer
+                    sdp: |
+                      v=0
+                      o=- 3626166318745852955 2 IN IP4 127.0.0.1
+                      s=-
+                      t=0 0
+                      a=group:BUNDLE 0
+                      a=extmap-allow-mixed
+                      a=msid-semantic: WMS d8b26053-4474-4eb7-b3c3-c93d6c8c9b2e
+                      m=audio 9 UDP/TLS/RTP/SAVPF 111 63 9 0 8 110 126
+                      c=IN IP4 0.0.0.0
+                      a=rtcp:9 IN IP4 0.0.0.0
+                      a=ice-ufrag:4g1c
+                      a=ice-pwd:qY/Bb+jQzg5ICn6X4fhJQetk
+                      a=ice-options:trickle
+                      a=fingerprint:sha-256 35:47:24:24:9F:93:C4:3E:DB:37:7F:BB:ED:F8:20:B5:AD:AC:DC:35:C2:7D:67:EE:6C:35:54:DF:A6:00:5C:4A
+                      a=setup:actpass
+                      a=mid:0
+                      a=extmap:1 urn:ietf:params:rtp-hdrext:ssrc-audio-level
+                      a=extmap:2 http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time
+                      a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+                      a=extmap:4 urn:ietf:params:rtp-hdrext:sdes:mid
+                      a=sendrecv
+                      a=msid:d8b26053-4474-4eb7-b3c3-c93d6c8c9b2e 5b4d3d96-ea9b-44a8-87e6-11a1ad21a3bc
+                      a=rtcp-mux
+                      a=rtpmap:111 opus/48000/2
+                      a=rtcp-fb:111 transport-cc
+                      a=fmtp:111 minptime=10;useinbandfec=1
+                      a=rtpmap:63 red/48000/2
+                      a=fmtp:63 111/111
+                      a=rtpmap:9 G722/8000
+                      a=rtpmap:0 PCMU/8000
+                      a=rtpmap:8 PCMA/8000
+                      a=rtpmap:110 telephone-event/48000
+                      a=rtpmap:126 telephone-event/8000
+                      a=ssrc:2220762577 cname:w/zwpg3jXNiTFTdZ
+                      a=ssrc:2220762577 msid:d8b26053-4474-4eb7-b3c3-c93d6c8c9b2e 5b4d3d96-ea9b-44a8-87e6-11a1ad21a3bc
+                  biz_opaque_callback_data: 0fS5cePMok
+              Terminate Call:
+                value:
+                  messaging_product: whatsapp
+                  call_id: >
+                    wacid.HBgLMTIxODU1NTI4MjgVAgARGCAyODRQIAFRoA
+                  action: terminate
+              Accept Call:
+                value:
+                  messaging_product: whatsapp
+                  to: '14085551234'
+                  action: accept
+                  session:
+                    sdp_type: answer
+                    sdp: |
+                      v=0
+                      o=- 3626166318745852955 2 IN IP4 127.0.0.1
+                      s=-
+                      t=0 0
+                      a=group:BUNDLE 0
+                      a=extmap-allow-mixed
+                      a=msid-semantic: WMS d8b26053-4474-4eb7-b3c3-c93d6c8c9b2e
+                      m=audio 9 UDP/TLS/RTP/SAVPF 111 63 9 0 8 110 126
+                      c=IN IP4 0.0.0.0
+                      a=rtcp:9 IN IP4 0.0.0.0
+                      a=ice-ufrag:4g1c
+                      a=ice-pwd:qY/Bb+jQzg5ICn6X4fhJQetk
+                      a=ice-options:trickle
+                      a=fingerprint:sha-256 35:47:24:24:9F:93:C4:3E:DB:37:7F:BB:ED:F8:20:B5:AD:AC:DC:35:C2:7D:67:EE:6C:35:54:DF:A6:00:5C:4A
+                      a=setup:actpass
+                      a=mid:0
+                      a=extmap:1 urn:ietf:params:rtp-hdrext:ssrc-audio-level
+                      a=extmap:2 http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time
+                      a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+                      a=extmap:4 urn:ietf:params:rtp-hdrext:sdes:mid
+                      a=sendrecv
+                      a=msid:d8b26053-4474-4eb7-b3c3-c93d6c8c9b2e 5b4d3d96-ea9b-44a8-87e6-11a1ad21a3bc
+                      a=rtcp-mux
+                      a=rtpmap:111 opus/48000/2
+                      a=rtcp-fb:111 transport-cc
+                      a=fmtp:111 minptime=10;useinbandfec=1
+                      a=rtpmap:63 red/48000/2
+                      a=fmtp:63 111/111
+                      a=rtpmap:9 G722/8000
+                      a=rtpmap:0 PCMU/8000
+                      a=rtpmap:8 PCMA/8000
+                      a=rtpmap:110 telephone-event/48000
+                      a=rtpmap:126 telephone-event/8000
+                      a=ssrc:2220762577 cname:w/zwpg3jXNiTFTdZ
+                      a=ssrc:2220762577 msid:d8b26053-4474-4eb7-b3c3-c93d6c8c9b2e 5b4d3d96-ea9b-44a8-87e6-11a1ad21a3bc
+              Reject Call:
+                value:
+                  messaging_product: whatsapp
+                  to: '14085551234'
+                  action: reject
+    parameters:
+      - 
+        name: Version
+        in: path
+        description: The API version to use
+        required: true
+        schema:
+          type: string
+          example: v21.0
+      - 
+        name: Phone-Number-ID
+        in: path
+        description: >
+          The ID of the phone number registered
+          with your WhatsApp Business Account
+        required: true
+        schema:
+          type: string
+          example: '102290129340398'
+components:
+  schemas:
+    CallPermissionCheckResponsePayload:
+      type: object
+      required:
+        - messaging_product
+        - permission
+      properties:
+        messaging_product:
+          type: string
+          description: Messaging product
+          example: whatsapp
+        permission:
+          type: object
+          description: Call permission details
+          required:
+            - status
+          properties:
+            status:
+              type: string
+              description: >
+                Current permission status for calling
+                this user
+              example: granted
+              enum:
+                - granted
+                - pending
+                - denied
+                - expired
+            expiration_time:
+              type: integer
+              format: int64
+              description: >
+                Unix timestamp when the permission
+                expires (if applicable)
+              example: 1735689600
+        actions:
+          type: array
+          description: Available actions and their restrictions
+          items:
+            type: object
+            required:
+              - action_name
+              - can_perform_action
+            properties:
+              action_name:
+                type: string
+                description: Name of the action
+                example: start_call
+                enum:
+                  - start_call
+                  - send_call_permission_request
+              can_perform_action:
+                type: boolean
+                description: >
+                  Whether the business can perform this
+                  action
+                example: true
+              limits:
+                type: array
+                description: Rate limits for this action
+                items:
+                  type: object
+                  required:
+                    - time_period
+                    - current_usage
+                    - max_allowed
+                  properties:
+                    time_period:
+                      type: string
+                      description: Time period for the limit
+                      example: 24h
+                    current_usage:
+                      type: integer
+                      description: Current usage count
+                      example: 5
+                    max_allowed:
+                      type: integer
+                      description: Maximum allowed usage
+                      example: 100
+                    limit_expiration_time:
+                      type: integer
+                      format: int64
+                      description: Unix timestamp when the limit resets
+                      example: 1735689600
+    CallRequestPayload:
+      type: object
+      required:
+        - messaging_product
+        - to
+        - action
+      properties:
+        messaging_product:
+          type: string
+          description: Messaging product
+          example: whatsapp
+        to:
+          type: string
+          description: The number being called (callee)
+          example: '14085551234'
+        action:
+          type: string
+          description: >
+            The action being taken on the given call
+            ID
+          example: connect
+          enum:
+            - accept
+            - connect
+            - media_update
+            - pre_accept
+            - reject
+            - terminate
+        session:
+          type: object
+          description: >
+            Contains the session description
+            protocol (SDP) type and description
+            language
+          required:
+            - sdp_type
+            - sdp
+          properties:
+            sdp_type:
+              type: string
+              description: 'SDP type - "offer" for connect action, "answer" for accept action'
+              example: offer
+              enum:
+                - offer
+                - answer
+            sdp:
+              type: string
+              description: >
+                The SDP info of the device on the other
+                end of the call. The SDP must be
+                compliant with RFC 8866
+              example: |
+                v=0
+                o=- 3626166318745852955 2 IN IP4 127.0.0.1
+                s=-
+                t=0 0
+                a=group:BUNDLE 0
+                a=extmap-allow-mixed
+                a=msid-semantic: WMS d8b26053-4474-4eb7-b3c3-c93d6c8c9b2e
+                m=audio 9 UDP/TLS/RTP/SAVPF 111 63 9 0 8 110 126
+                c=IN IP4 0.0.0.0
+                a=rtcp:9 IN IP4 0.0.0.0
+                a=ice-ufrag:4g1c
+                a=ice-pwd:qY/Bb+jQzg5ICn6X4fhJQetk
+                a=ice-options:trickle
+                a=fingerprint:sha-256 35:47:24:24:9F:93:C4:3E:DB:37:7F:BB:ED:F8:20:B5:AD:AC:DC:35:C2:7D:67:EE:6C:35:54:DF:A6:00:5C:4A
+                a=setup:actpass
+                a=mid:0
+                a=extmap:1 urn:ietf:params:rtp-hdrext:ssrc-audio-level
+                a=extmap:2 http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time
+                a=extmap:3 http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01
+                a=extmap:4 urn:ietf:params:rtp-hdrext:sdes:mid
+                a=sendrecv
+                a=msid:d8b26053-4474-4eb7-b3c3-c93d6c8c9b2e 5b4d3d96-ea9b-44a8-87e6-11a1ad21a3bc
+                a=rtcp-mux
+                a=rtpmap:111 opus/48000/2
+                a=rtcp-fb:111 transport-cc
+                a=fmtp:111 minptime=10;useinbandfec=1
+                a=rtpmap:63 red/48000/2
+                a=fmtp:63 111/111
+                a=rtpmap:9 G722/8000
+                a=rtpmap:0 PCMU/8000
+                a=rtpmap:8 PCMA/8000
+                a=rtpmap:110 telephone-event/48000
+                a=rtpmap:126 telephone-event/8000
+                a=ssrc:2220762577 cname:w/zwpg3jXNiTFTdZ
+                a=ssrc:2220762577 msid:d8b26053-4474-4eb7-b3c3-c93d6c8c9b2e 5b4d3d96-ea9b-44a8-87e6-11a1ad21a3bc
+        biz_opaque_callback_data:
+          type: string
+          description: |
+            An arbitrary string you can pass in that is useful for tracking and logging purposes. Any app subscribed to the "calls" webhook field on your WhatsApp Business Account can receive this string, as it is included in the calls object within the subsequent Call Terminate Webhook payload. Cloud API does not process this field. Maximum 512 characters
+          example: 0fS5cePMok
+          maxLength: 512
+    CallTerminateRequestPayload:
+      type: object
+      required:
+        - messaging_product
+        - call_id
+        - action
+      properties:
+        messaging_product:
+          type: string
+          description: Messaging product
+          example: whatsapp
+        call_id:
+          type: string
+          description: The WhatsApp call ID
+          example: >
+            wacid.HBgLMTIxODU1NTI4MjgVAgARGCAyODRQIAFRoA
+        action:
+          type: string
+          description: Action to terminate the call
+          example: terminate
+          enum:
+            - terminate
+    CallResponsePayload:
+      type: object
+      properties:
+        messaging_product:
+          type: string
+          example: whatsapp
+        calls:
+          type: array
+          example:
+            - 
+              id: wacid.ABGGFjFVU2AfAgo6V
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                example: wacid.ABGGFjFVU2AfAgo6V
+    CallTerminateResponsePayload:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+  headers:
+    Access-Control-Allow-Origin:
+      description: >
+        CORS policy allowing access from any
+        origin
+      schema:
+        type: string
+        example: '*'
+    Alt-Svc:
+      description: >
+        Alternative service advertisement for
+        HTTP/3
+      schema:
+        type: string
+        example: h3=":443"; ma=86400
+    Cache-Control:
+      description: >
+        Cache control directives for the
+        response
+      schema:
+        type: string
+        example: >
+          private, no-cache, no-store,
+          must-revalidate
+    Connection:
+      description: Connection management directive
+      schema:
+        type: string
+        example: keep-alive
+    Content-Length:
+      description: Size of the response body in bytes
+      schema:
+        type: string
+        example: '25'
+    Date:
+      description: >
+        Date and time when the response was
+        generated
+      schema:
+        type: string
+        example: Fri, 24 Jan 2025 00:48:41 GMT
+    Expires:
+      description: Expiration date for cached responses
+      schema:
+        type: string
+        example: Sat, 01 Jan 2000 00:00:00 GMT
+    Pragma:
+      description: Legacy cache control directive
+      schema:
+        type: string
+        example: no-cache
+    Strict-Transport-Security:
+      description: HSTS header enforcing HTTPS connections
+      schema:
+        type: string
+        example: max-age=15552000; preload
+    Vary:
+      description: >
+        Headers that affect caching and content
+        negotiation
+      schema:
+        type: string
+        example: Accept-Encoding
+    X-FB-Connection-Quality:
+      description: Facebook connection quality metrics
+      schema:
+        type: string
+        example: >
+          EXCELLENT; q=0.9, rtt=7, rtx=0, c=10,
+          mss=1380, tbw=372, tp=-1, tpl=-1,
+          uplat=527, ullat=0
+    X-FB-Debug:
+      description: >
+        Facebook debug information for
+        troubleshooting
+      schema:
+        type: string
+        example: >
+          52zkUgodnaVRhbBE+3RiGz6TnmjmDEGunwYd+vKSc4synE+Xii//dy6twB/7yKgOJiMUuV0OF248UAZ1qL3v0A==
+    facebook-api-version:
+      description: >
+        Facebook Graph API version used for the
+        request
+      schema:
+        type: string
+        example: v22.0
+    x-business-use-case-usage:
+      description: >
+        Business use case usage metrics and rate
+        limiting information
+      schema:
+        type: string
+        example: '{"102290129340398":[{"type":"whatsapp_business_management","call_count":1,"total_cputime":1,"total_time":1,"estimated_time_to_regain_access":0},{"type":"whatsapp","call_count":1,"total_cputime":1,"total_time":1,"estimated_time_to_regain_access":0}]}'
+    x-fb-request-id:
+      description: >
+        Unique identifier for the request for
+        debugging purposes
+      schema:
+        type: string
+        example: AGaOBl2yM-g8gdON-dhzl5y
+    x-fb-rev:
+      description: Facebook internal revision number
+      schema:
+        type: string
+        example: '1019544279'
+    x-fb-trace-id:
+      description: >
+        Facebook trace identifier for request
+        tracking
+      schema:
+        type: string
+        example: E7riEe9OW2e
+  securitySchemes:
+    bearerAuth:
+      type: http
+      description: |
+        System user access token with whatsapp_business_management permission. Format: Bearer YOUR_SYSTEM_USER_ACCESS_TOKEN
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - 
+    bearerAuth: [ ]

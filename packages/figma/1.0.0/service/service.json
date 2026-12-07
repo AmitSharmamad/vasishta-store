@@ -1,0 +1,431 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.figma.com",
+  "version": "0.47.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.figma.com"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "X-Figma-Token"
+ },
+ "documents": [
+  {
+   "key": "GET /v1/files/{file_key}",
+   "searchable": "GET /v1/files/{file_key} Get file JSON Returns the document identified by `file_key` as a JSON object. The file key can be parsed from any Figma file url: `https://www.figma.com/file/{file_key}/{title}`.\n\nThe `document` property contains a node of type `DOCUMENT`.\n\nThe `components` property contains a mapping from node IDs to component metadata. This is to help you determine which components each instance comes from. file_key version ids depth geometry plugin_data branch_data",
+   "content": "{\"summary\":\"Get file JSON\",\"description\":\"Returns the document identified by `file_key` as a JSON object. The file key can be parsed from any Figma file url: `https://www.figma.com/file/{file_key}/{title}`.\\n\\nThe `document` property contains a node of type `DOCUMENT`.\\n\\nThe `components` property contains a mapping from node IDs to component metadata. This is to help you determine which components each instance comes from.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/files/{file_key}\",\"path_params\":{\"file_key\":\"string\"},\"query\":{\"version?\":\"string\",\"ids?\":\"string\",\"depth?\":\"number\",\"geometry?\":\"string\",\"plugin_data?\":\"string\",\"branch_data?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets file JSON"
+  },
+  {
+   "key": "GET /v1/files/{file_key}/nodes",
+   "searchable": "GET /v1/files/{file_key}/nodes Get file JSON for specific nodes Returns the nodes referenced to by `ids` as a JSON object. The nodes are retrieved from the Figma file referenced to by `file_key`.\n\nThe node ID and file key can be parsed from any Figma node url: `https://www.figma.com/file/{file_key}/{title}?node-id={id}`\n\nThe `name`, `lastModified`, `thumbnailUrl`, `editorType`, and `version` attributes are all metadata of the specified file.\n\nThe `linkAccess` field describes the file link share permission level. There are 5 types of permissions a shared link can have: `\"inherit\"`, `\"view\"`, `\"edit\"`, `\"org_view\"`, and `\"org_edit\"`. `\"inherit\"` is the default permission applied to files created in a team project, and will inherit the project's permissions. `\"org_view\"` and `\"org_edit\"` restrict the link to org users.\n\nThe `document` attribute contains a Node of type `DOCUMENT`.\n\nThe `components` key contains a mapping from node IDs to component metadata. This is to help you determine which components each instance comes from.\n\nBy default, no vector data is returned. To return vector data, pass the geometry=paths parameter to the endpoint.\nEach node can also inherit properties from applicable styles. The styles key contains a mapping from style IDs to style metadata.\n\nImportant: the nodes map may contain values that are `null`. This may be due to the node id not existing within the specified file. file_key ids version depth geometry plugin_data",
+   "content": "{\"summary\":\"Get file JSON for specific nodes\",\"description\":\"Returns the nodes referenced to by `ids` as a JSON object. The nodes are retrieved from the Figma file referenced to by `file_key`.\\n\\nThe node ID and file key can be parsed from any Figma node url: `https://www.figma.com/file/{file_key}/{title}?node-id={id}`\\n\\nThe `name`, `lastModified`, `thumbnailUrl`, `editorType`, and `version` attributes are all metadata of the specified file.\\n\\nThe `linkAccess` field describes the file link share permission level. There are 5 types of permissions a shared link can have: `\\\"inherit\\\"`, `\\\"view\\\"`, `\\\"edit\\\"`, `\\\"org_view\\\"`, and `\\\"org_edit\\\"`. `\\\"inherit\\\"` is the default permission applied to files created in a team project, and will inherit the project's permissions. `\\\"org_view\\\"` and `\\\"org_edit\\\"` restrict the link to org users.\\n\\nThe `document` attribute contains a Node of type `DOCUMENT`.\\n\\nThe `components` key contains a mapping from node IDs to component metadata. This is to help you determine which components each instance comes from.\\n\\nBy default, no vector data is returned. To return vector data, pass the geometry=paths parameter to the endpoint.\\nEach node can also inherit properties from applicable styles. The styles key contains a mapping from style IDs to style metadata.\\n\\nImportant: the nodes map may contain values that are `null`. This may be due to the node id not existing within the specified file.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/files/{file_key}/nodes\",\"path_params\":{\"file_key\":\"string\"},\"query\":{\"ids\":\"string\",\"version?\":\"string\",\"depth?\":\"number\",\"geometry?\":\"string\",\"plugin_data?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets file JSON for specific nodes"
+  },
+  {
+   "key": "GET /v1/images/{file_key}",
+   "searchable": "GET /v1/images/{file_key} Render images of file nodes Renders images from a file.\n\nIf no error occurs, `\"images\"` will be populated with a map from node IDs to URLs of the rendered images, and `\"status\"` will be omitted. The image assets will expire after 30 days. Images up to 32 megapixels can be exported. Any images that are larger will be scaled down.\n\nImportant: the image map may contain values that are `null`. This indicates that rendering of that specific node has failed. This may be due to the node id not existing, or other reasons such has the node having no renderable components. It is guaranteed that any node that was requested for rendering will be represented in this map whether or not the render succeeded.\n\nTo render multiple images from the same file, use the `ids` query parameter to specify multiple node ids.\n\n```\nGET /v1/images/:key?ids=1:2,1:3,1:4\n```\n file_key ids version scale format svg_outline_text svg_include_id svg_include_node_id svg_simplify_stroke contents_only use_absolute_bounds",
+   "content": "{\"summary\":\"Render images of file nodes\",\"description\":\"Renders images from a file.\\n\\nIf no error occurs, `\\\"images\\\"` will be populated with a map from node IDs to URLs of the rendered images, and `\\\"status\\\"` will be omitted. The image assets will expire after 30 days. Images up to 32 megapixels can be exported. Any images that are larger will be scaled down.\\n\\nImportant: the image map may contain values that are `null`. This indicates that rendering of that specific node has failed. This may be due to the node id not existing, or other reasons such has the node having no renderable components. It is guaranteed that any node that was requested for rendering will be represented in this map whether or not the render succeeded.\\n\\nTo render multiple images from the same file, use the `ids` query parameter to specify multiple node ids.\\n\\n```\\nGET /v1/images/:key?ids=1:2,1:3,1:4\\n```\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/images/{file_key}\",\"path_params\":{\"file_key\":\"string\"},\"query\":{\"ids\":\"string\",\"version?\":\"string\",\"scale?\":\"number\",\"format?\":[\"jpg\",\"png\",\"svg\",\"pdf\"],\"svg_outline_text?\":\"boolean\",\"svg_include_id?\":\"boolean\",\"svg_include_node_id?\":\"boolean\",\"svg_simplify_stroke?\":\"boolean\",\"contents_only?\":\"boolean\",\"use_absolute_bounds?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "renders images of file nodes"
+  },
+  {
+   "key": "GET /v1/files/{file_key}/images",
+   "searchable": "GET /v1/files/{file_key}/images Get image fills Returns download links for all images present in image fills in a document. Image fills are how Figma represents any user supplied images. When you drag an image into Figma, we create a rectangle with a single fill that represents the image, and the user is able to transform the rectangle (and properties on the fill) as they wish.\n\nThis endpoint returns a mapping from image references to the URLs at which the images may be download. Image URLs will expire after no more than 14 days. Image references are located in the output of the GET files endpoint under the `imageRef` attribute in a `Paint`. file_key",
+   "content": "{\"summary\":\"Get image fills\",\"description\":\"Returns download links for all images present in image fills in a document. Image fills are how Figma represents any user supplied images. When you drag an image into Figma, we create a rectangle with a single fill that represents the image, and the user is able to transform the rectangle (and properties on the fill) as they wish.\\n\\nThis endpoint returns a mapping from image references to the URLs at which the images may be download. Image URLs will expire after no more than 14 days. Image references are located in the output of the GET files endpoint under the `imageRef` attribute in a `Paint`.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/files/{file_key}/images\",\"path_params\":{\"file_key\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets image fills"
+  },
+  {
+   "key": "GET /v1/files/{file_key}/meta",
+   "searchable": "GET /v1/files/{file_key}/meta Get file metadata Get file metadata file_key",
+   "content": "{\"summary\":\"Get file metadata\",\"description\":\"Get file metadata\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/files/{file_key}/meta\",\"path_params\":{\"file_key\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets file metadata"
+  },
+  {
+   "key": "POST /v1/files/{file_key}/duplicate",
+   "searchable": "POST /v1/files/{file_key}/duplicate Duplicate a file Duplicates a main file or branch into the specified folder as a new standalone file. The source file and destination folder must belong to the Enterprise plan associated with the private OAuth app. The authenticated user must be able to export the source file, edit the destination folder, and create files of the source editor type.\n\nThe copy uses the source's latest saved checkpoint and may not include recent unsaved changes. This endpoint is available only to Enterprise plans. file_key folder_id",
+   "content": "{\"summary\":\"Duplicate a file\",\"description\":\"Duplicates a main file or branch into the specified folder as a new standalone file. The source file and destination folder must belong to the Enterprise plan associated with the private OAuth app. The authenticated user must be able to export the source file, edit the destination folder, and create files of the source editor type.\\n\\nThe copy uses the source's latest saved checkpoint and may not include recent unsaved changes. This endpoint is available only to Enterprise plans.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/files/{file_key}/duplicate\",\"path_params\":{\"file_key\":\"string\"},\"body\":{\"folder_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "duplicates a file"
+  },
+  {
+   "key": "POST /v1/teams",
+   "searchable": "POST /v1/teams Create a team Creates a team in the Enterprise plan associated with a private OAuth app. The app uses the authenticated user's permissions, and that user becomes the team owner. The request is subject to the same team-creation controls and permissions as team creation in Figma. name description sharing_audience_control org_discoverability workspace_id",
+   "content": "{\"summary\":\"Create a team\",\"description\":\"Creates a team in the Enterprise plan associated with a private OAuth app. The app uses the authenticated user's permissions, and that user becomes the team owner. The request is subject to the same team-creation controls and permissions as team creation in Figma.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/teams\",\"body\":{\"name\":\"string\",\"description?\":\"any\",\"sharing_audience_control\":[\"org_view\",\"org_edit\",\"invite_only\",\"workspace_view\",\"workspace_edit\"],\"org_discoverability?\":[\"hidden\",\"discoverable\",null],\"workspace_id?\":\"any\"}}}",
+   "hitl": true,
+   "label": "creates a team"
+  },
+  {
+   "key": "GET /v1/teams/{team_id}",
+   "searchable": "GET /v1/teams/{team_id} Get a team Returns metadata for a team the caller can access. Private OAuth apps can use this endpoint for Professional, Organization, and Enterprise plans. Plan access tokens can use it for Organization and Enterprise plans. team_id",
+   "content": "{\"summary\":\"Get a team\",\"description\":\"Returns metadata for a team the caller can access. Private OAuth apps can use this endpoint for Professional, Organization, and Enterprise plans. Plan access tokens can use it for Organization and Enterprise plans.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/teams/{team_id}\",\"path_params\":{\"team_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a team"
+  },
+  {
+   "key": "POST /v1/teams/{team_id}/invites",
+   "searchable": "POST /v1/teams/{team_id}/invites Invite users to a team Invites users to a team with the requested role. This endpoint is available only to private OAuth apps associated with an Enterprise plan, and the team must belong to that plan. The authenticated user must be allowed to grant the requested role on the team.\n\nEach email address is processed independently. Per-address failures are returned in `errors` with HTTP 200, even if `invites` is empty. Always check `errors` to determine which addresses could not be invited.\n\nExisting team members keep their current role when it is higher than the requested role. team_id emails role",
+   "content": "{\"summary\":\"Invite users to a team\",\"description\":\"Invites users to a team with the requested role. This endpoint is available only to private OAuth apps associated with an Enterprise plan, and the team must belong to that plan. The authenticated user must be allowed to grant the requested role on the team.\\n\\nEach email address is processed independently. Per-address failures are returned in `errors` with HTTP 200, even if `invites` is empty. Always check `errors` to determine which addresses could not be invited.\\n\\nExisting team members keep their current role when it is higher than the requested role.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/teams/{team_id}/invites\",\"path_params\":{\"team_id\":\"string\"},\"body\":{\"emails\":[\"string\"],\"role\":[\"viewer\",\"editor\",\"admin\"]}}}",
+   "hitl": true,
+   "label": "invites users to a team"
+  },
+  {
+   "key": "GET /v1/teams/{team_id}/projects",
+   "searchable": "GET /v1/teams/{team_id}/projects [Deprecated] Get projects in a team Deprecated in favor of [Get top-level folders in a team](https://developers.figma.com/docs/rest-api/folders-endpoints/). You can use this endpoint to get a list of the top-level Projects (now called \"folders\") within the specified team. This will only return projects visible to the authenticated user or owner of the developer token. Note: it is not currently possible to programmatically obtain the team id of a user just from a token. To obtain a team id, navigate to a team page of a team you are a part of. The team id will be present in the URL after the word team and before your team name. team_id",
+   "content": "{\"summary\":\"[Deprecated] Get projects in a team\",\"description\":\"Deprecated in favor of [Get top-level folders in a team](https://developers.figma.com/docs/rest-api/folders-endpoints/). You can use this endpoint to get a list of the top-level Projects (now called \\\"folders\\\") within the specified team. This will only return projects visible to the authenticated user or owner of the developer token. Note: it is not currently possible to programmatically obtain the team id of a user just from a token. To obtain a team id, navigate to a team page of a team you are a part of. The team id will be present in the URL after the word team and before your team name.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/teams/{team_id}/projects\",\"path_params\":{\"team_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets projects in a team"
+  },
+  {
+   "key": "GET /v1/projects/{project_id}/meta",
+   "searchable": "GET /v1/projects/{project_id}/meta [Deprecated] Get project metadata Deprecated in favor of [Get folder metadata](https://developers.figma.com/docs/rest-api/folders-endpoints/). Get metadata for a project (now called a \"folder\"). project_id",
+   "content": "{\"summary\":\"[Deprecated] Get project metadata\",\"description\":\"Deprecated in favor of [Get folder metadata](https://developers.figma.com/docs/rest-api/folders-endpoints/). Get metadata for a project (now called a \\\"folder\\\").\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{project_id}/meta\",\"path_params\":{\"project_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project metadata"
+  },
+  {
+   "key": "GET /v1/projects/{project_id}/files",
+   "searchable": "GET /v1/projects/{project_id}/files [Deprecated] Get files in a project Deprecated in favor of [Get files in a folder](https://developers.figma.com/docs/rest-api/folders-endpoints/). Get a list of all the Files within the specified project (now called a \"folder\"). project_id branch_data",
+   "content": "{\"summary\":\"[Deprecated] Get files in a project\",\"description\":\"Deprecated in favor of [Get files in a folder](https://developers.figma.com/docs/rest-api/folders-endpoints/). Get a list of all the Files within the specified project (now called a \\\"folder\\\").\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{project_id}/files\",\"path_params\":{\"project_id\":\"string\"},\"query\":{\"branch_data?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets files in a project"
+  },
+  {
+   "key": "POST /v1/teams/{team_id}/folders",
+   "searchable": "POST /v1/teams/{team_id}/folders Create a folder Creates a top-level folder in a team. The team must belong to the Enterprise plan associated with the private OAuth app, and the authenticated user must be allowed to create a folder in the team. team_id name sharing_audience_control",
+   "content": "{\"summary\":\"Create a folder\",\"description\":\"Creates a top-level folder in a team. The team must belong to the Enterprise plan associated with the private OAuth app, and the authenticated user must be allowed to create a folder in the team.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/teams/{team_id}/folders\",\"path_params\":{\"team_id\":\"string\"},\"body\":{\"name\":\"string\",\"sharing_audience_control\":[\"plan_view\",\"plan_edit\",\"invite_only\",\"workspace_view\",\"workspace_edit\"]}}}",
+   "hitl": true,
+   "label": "creates a folder"
+  },
+  {
+   "key": "GET /v2/teams/{team_id}/folders",
+   "searchable": "GET /v2/teams/{team_id}/folders Get top-level folders in a team Get a list of the top-level folders (previously called \"projects\") within the specified team. Subfolders can be traversed with the GET /v2/folders/{folder_id}/folders endpoint. It is not possible to programmatically obtain team IDs. To obtain a team ID, navigate to the team page in the Figma file browser. The team ID is present in the URL after the word team. For example, in `https://www.figma.com/files/181033233908053158/team/1535685101263221741`, the team ID is `1535685101263221741`. team_id",
+   "content": "{\"summary\":\"Get top-level folders in a team\",\"description\":\"Get a list of the top-level folders (previously called \\\"projects\\\") within the specified team. Subfolders can be traversed with the GET /v2/folders/{folder_id}/folders endpoint. It is not possible to programmatically obtain team IDs. To obtain a team ID, navigate to the team page in the Figma file browser. The team ID is present in the URL after the word team. For example, in `https://www.figma.com/files/181033233908053158/team/1535685101263221741`, the team ID is `1535685101263221741`.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/teams/{team_id}/folders\",\"path_params\":{\"team_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets top-level folders in a team"
+  },
+  {
+   "key": "GET /v2/folders/{folder_id}/folders",
+   "searchable": "GET /v2/folders/{folder_id}/folders Get subfolders in a folder Get a list of the direct subfolders within the specified folder. folder_id",
+   "content": "{\"summary\":\"Get subfolders in a folder\",\"description\":\"Get a list of the direct subfolders within the specified folder.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/folders/{folder_id}/folders\",\"path_params\":{\"folder_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets subfolders in a folder"
+  },
+  {
+   "key": "GET /v2/folders/{folder_id}/files",
+   "searchable": "GET /v2/folders/{folder_id}/files Get files in a folder Get a list of the files directly within the specified folder. folder_id branch_data",
+   "content": "{\"summary\":\"Get files in a folder\",\"description\":\"Get a list of the files directly within the specified folder.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/folders/{folder_id}/files\",\"path_params\":{\"folder_id\":\"string\"},\"query\":{\"branch_data?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets files in a folder"
+  },
+  {
+   "key": "GET /v2/folders/{folder_id}/meta",
+   "searchable": "GET /v2/folders/{folder_id}/meta Get folder metadata Get metadata for a folder (name, thumbnail, file count, timestamps) without enumerating its files. folder_id",
+   "content": "{\"summary\":\"Get folder metadata\",\"description\":\"Get metadata for a folder (name, thumbnail, file count, timestamps) without enumerating its files.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/folders/{folder_id}/meta\",\"path_params\":{\"folder_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets folder metadata"
+  },
+  {
+   "key": "GET /v1/files/{file_key}/versions",
+   "searchable": "GET /v1/files/{file_key}/versions Get versions of a file This endpoint fetches the version history of a file, allowing you to see the progression of a file over time. You can then use this information to render a specific version of the file, via another endpoint. file_key page_size before after",
+   "content": "{\"summary\":\"Get versions of a file\",\"description\":\"This endpoint fetches the version history of a file, allowing you to see the progression of a file over time. You can then use this information to render a specific version of the file, via another endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/files/{file_key}/versions\",\"path_params\":{\"file_key\":\"string\"},\"query\":{\"page_size?\":\"number\",\"before?\":\"number\",\"after?\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets versions of a file"
+  },
+  {
+   "key": "GET /v1/files/{file_key}/comments",
+   "searchable": "GET /v1/files/{file_key}/comments Get comments in a file Gets a list of comments left on the file. file_key as_md",
+   "content": "{\"summary\":\"Get comments in a file\",\"description\":\"Gets a list of comments left on the file.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/files/{file_key}/comments\",\"path_params\":{\"file_key\":\"string\"},\"query\":{\"as_md?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets comments in a file"
+  },
+  {
+   "key": "POST /v1/files/{file_key}/comments",
+   "searchable": "POST /v1/files/{file_key}/comments Add a comment to a file Posts a new comment on the file. file_key message comment_id client_meta",
+   "content": "{\"summary\":\"Add a comment to a file\",\"description\":\"Posts a new comment on the file.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/files/{file_key}/comments\",\"path_params\":{\"file_key\":\"string\"},\"body\":{\"message\":\"string\",\"comment_id?\":\"string\",\"client_meta?\":[{\"x\":\"number\",\"y\":\"number\"},{\"node_id\":\"string\",\"node_offset\":{\"x\":\"number\",\"y\":\"number\"}},{\"x\":\"number\",\"y\":\"number\",\"region_height\":\"number\",\"region_width\":\"number\",\"comment_pin_corner?\":[\"top-left\",\"top-right\",\"bottom-left\",\"bottom-right\"]},{\"node_id\":\"string\",\"node_offset\":{\"x\":\"number\",\"y\":\"number\"},\"region_height\":\"number\",\"region_width\":\"number\",\"comment_pin_corner?\":[\"top-left\",\"top-right\",\"bottom-left\",\"bottom-right\"]}]}}}",
+   "hitl": true,
+   "label": "adds a comment to a file"
+  },
+  {
+   "key": "DELETE /v1/files/{file_key}/comments/{comment_id}",
+   "searchable": "DELETE /v1/files/{file_key}/comments/{comment_id} Delete a comment Deletes a specific comment. Only the person who made the comment is allowed to delete it. file_key comment_id",
+   "content": "{\"summary\":\"Delete a comment\",\"description\":\"Deletes a specific comment. Only the person who made the comment is allowed to delete it.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/files/{file_key}/comments/{comment_id}\",\"path_params\":{\"file_key\":\"string\",\"comment_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a comment"
+  },
+  {
+   "key": "GET /v1/files/{file_key}/comments/{comment_id}/reactions",
+   "searchable": "GET /v1/files/{file_key}/comments/{comment_id}/reactions Get reactions for a comment Gets a paginated list of reactions left on the comment. file_key comment_id cursor",
+   "content": "{\"summary\":\"Get reactions for a comment\",\"description\":\"Gets a paginated list of reactions left on the comment.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/files/{file_key}/comments/{comment_id}/reactions\",\"path_params\":{\"file_key\":\"string\",\"comment_id\":\"string\"},\"query\":{\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets reactions for a comment"
+  },
+  {
+   "key": "POST /v1/files/{file_key}/comments/{comment_id}/reactions",
+   "searchable": "POST /v1/files/{file_key}/comments/{comment_id}/reactions Add a reaction to a comment Posts a new comment reaction on a file comment. file_key comment_id emoji",
+   "content": "{\"summary\":\"Add a reaction to a comment\",\"description\":\"Posts a new comment reaction on a file comment.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/files/{file_key}/comments/{comment_id}/reactions\",\"path_params\":{\"file_key\":\"string\",\"comment_id\":\"string\"},\"body\":{\"emoji\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds a reaction to a comment"
+  },
+  {
+   "key": "DELETE /v1/files/{file_key}/comments/{comment_id}/reactions",
+   "searchable": "DELETE /v1/files/{file_key}/comments/{comment_id}/reactions Delete a reaction Deletes a specific comment reaction. Only the person who made the reaction is allowed to delete it. file_key comment_id emoji",
+   "content": "{\"summary\":\"Delete a reaction\",\"description\":\"Deletes a specific comment reaction. Only the person who made the reaction is allowed to delete it.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/files/{file_key}/comments/{comment_id}/reactions\",\"path_params\":{\"file_key\":\"string\",\"comment_id\":\"string\"},\"query\":{\"emoji\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a reaction"
+  },
+  {
+   "key": "GET /v1/me",
+   "searchable": "GET /v1/me Get current user Returns the user information for the currently authenticated user.",
+   "content": "{\"summary\":\"Get current user\",\"description\":\"Returns the user information for the currently authenticated user.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/me\"}}",
+   "hitl": false,
+   "label": "gets current user"
+  },
+  {
+   "key": "GET /v1/teams/{team_id}/components",
+   "searchable": "GET /v1/teams/{team_id}/components Get team components Get a paginated list of published components within a team library. team_id page_size after before",
+   "content": "{\"summary\":\"Get team components\",\"description\":\"Get a paginated list of published components within a team library.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/teams/{team_id}/components\",\"path_params\":{\"team_id\":\"string\"},\"query\":{\"page_size?\":\"number\",\"after?\":\"number\",\"before?\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets team components"
+  },
+  {
+   "key": "GET /v1/files/{file_key}/components",
+   "searchable": "GET /v1/files/{file_key}/components Get file components Get a list of published components within a file library. file_key",
+   "content": "{\"summary\":\"Get file components\",\"description\":\"Get a list of published components within a file library.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/files/{file_key}/components\",\"path_params\":{\"file_key\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets file components"
+  },
+  {
+   "key": "GET /v1/components/{key}",
+   "searchable": "GET /v1/components/{key} Get component Get metadata on a component by key. key",
+   "content": "{\"summary\":\"Get component\",\"description\":\"Get metadata on a component by key.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/components/{key}\",\"path_params\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets component"
+  },
+  {
+   "key": "GET /v1/teams/{team_id}/component_sets",
+   "searchable": "GET /v1/teams/{team_id}/component_sets Get team component sets Get a paginated list of published component sets within a team library. team_id page_size after before",
+   "content": "{\"summary\":\"Get team component sets\",\"description\":\"Get a paginated list of published component sets within a team library.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/teams/{team_id}/component_sets\",\"path_params\":{\"team_id\":\"string\"},\"query\":{\"page_size?\":\"number\",\"after?\":\"number\",\"before?\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets team component sets"
+  },
+  {
+   "key": "GET /v1/files/{file_key}/component_sets",
+   "searchable": "GET /v1/files/{file_key}/component_sets Get file component sets Get a list of published component sets within a file library. file_key",
+   "content": "{\"summary\":\"Get file component sets\",\"description\":\"Get a list of published component sets within a file library.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/files/{file_key}/component_sets\",\"path_params\":{\"file_key\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets file component sets"
+  },
+  {
+   "key": "GET /v1/component_sets/{key}",
+   "searchable": "GET /v1/component_sets/{key} Get component set Get metadata on a published component set by key. key",
+   "content": "{\"summary\":\"Get component set\",\"description\":\"Get metadata on a published component set by key.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/component_sets/{key}\",\"path_params\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets component set"
+  },
+  {
+   "key": "GET /v1/teams/{team_id}/styles",
+   "searchable": "GET /v1/teams/{team_id}/styles Get team styles Get a paginated list of published styles within a team library. team_id page_size after before",
+   "content": "{\"summary\":\"Get team styles\",\"description\":\"Get a paginated list of published styles within a team library.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/teams/{team_id}/styles\",\"path_params\":{\"team_id\":\"string\"},\"query\":{\"page_size?\":\"number\",\"after?\":\"number\",\"before?\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets team styles"
+  },
+  {
+   "key": "GET /v1/files/{file_key}/styles",
+   "searchable": "GET /v1/files/{file_key}/styles Get file styles Get a list of published styles within a file library. file_key",
+   "content": "{\"summary\":\"Get file styles\",\"description\":\"Get a list of published styles within a file library.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/files/{file_key}/styles\",\"path_params\":{\"file_key\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets file styles"
+  },
+  {
+   "key": "GET /v1/styles/{key}",
+   "searchable": "GET /v1/styles/{key} Get style Get metadata on a style by key. key",
+   "content": "{\"summary\":\"Get style\",\"description\":\"Get metadata on a style by key.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/styles/{key}\",\"path_params\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets style"
+  },
+  {
+   "key": "GET /v2/webhooks",
+   "searchable": "GET /v2/webhooks Get webhooks by context or plan Returns a list of webhooks corresponding to the context or plan provided, if they exist. For plan, the webhooks for all contexts that you have access to will be returned, and theresponse is paginated context context_id plan_api_id cursor",
+   "content": "{\"summary\":\"Get webhooks by context or plan\",\"description\":\"Returns a list of webhooks corresponding to the context or plan provided, if they exist. For plan, the webhooks for all contexts that you have access to will be returned, and theresponse is paginated\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/webhooks\",\"query\":{\"context?\":\"string\",\"context_id?\":\"string\",\"plan_api_id?\":\"string\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets webhooks by context or plan"
+  },
+  {
+   "key": "POST /v2/webhooks",
+   "searchable": "POST /v2/webhooks Create a webhook Create a new webhook which will call the specified endpoint when the event triggers. By default, this webhook will automatically send a PING event to the endpoint when it is created. If this behavior is not desired, you can create the webhook and set the status to PAUSED and reactivate it later. event_type team_id context context_id endpoint passcode status description",
+   "content": "{\"summary\":\"Create a webhook\",\"description\":\"Create a new webhook which will call the specified endpoint when the event triggers. By default, this webhook will automatically send a PING event to the endpoint when it is created. If this behavior is not desired, you can create the webhook and set the status to PAUSED and reactivate it later.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/webhooks\",\"body\":{\"event_type\":[\"PING\",\"FILE_UPDATE\",\"FILE_VERSION_UPDATE\",\"FILE_DELETE\",\"LIBRARY_PUBLISH\",\"FILE_COMMENT\",\"DEV_MODE_STATUS_UPDATE\"],\"team_id?\":\"string\",\"context\":\"string\",\"context_id\":\"string\",\"endpoint\":\"string\",\"passcode\":\"string\",\"status?\":[\"ACTIVE\",\"PAUSED\"],\"description?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a webhook"
+  },
+  {
+   "key": "GET /v2/webhooks/{webhook_id}",
+   "searchable": "GET /v2/webhooks/{webhook_id} Get a webhook Get a webhook by ID. webhook_id",
+   "content": "{\"summary\":\"Get a webhook\",\"description\":\"Get a webhook by ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/webhooks/{webhook_id}\",\"path_params\":{\"webhook_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a webhook"
+  },
+  {
+   "key": "PUT /v2/webhooks/{webhook_id}",
+   "searchable": "PUT /v2/webhooks/{webhook_id} Update a webhook Update a webhook by ID. webhook_id event_type endpoint passcode status description",
+   "content": "{\"summary\":\"Update a webhook\",\"description\":\"Update a webhook by ID.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/webhooks/{webhook_id}\",\"path_params\":{\"webhook_id\":\"string\"},\"body\":{\"event_type\":[\"PING\",\"FILE_UPDATE\",\"FILE_VERSION_UPDATE\",\"FILE_DELETE\",\"LIBRARY_PUBLISH\",\"FILE_COMMENT\",\"DEV_MODE_STATUS_UPDATE\"],\"endpoint\":\"string\",\"passcode\":\"string\",\"status?\":[\"ACTIVE\",\"PAUSED\"],\"description?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a webhook"
+  },
+  {
+   "key": "DELETE /v2/webhooks/{webhook_id}",
+   "searchable": "DELETE /v2/webhooks/{webhook_id} Delete a webhook Deletes the specified webhook. This operation cannot be reversed. webhook_id",
+   "content": "{\"summary\":\"Delete a webhook\",\"description\":\"Deletes the specified webhook. This operation cannot be reversed.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/webhooks/{webhook_id}\",\"path_params\":{\"webhook_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a webhook"
+  },
+  {
+   "key": "GET /v2/teams/{team_id}/webhooks",
+   "searchable": "GET /v2/teams/{team_id}/webhooks [Deprecated] Get team webhooks Returns all webhooks registered under the specified team. team_id",
+   "content": "{\"summary\":\"[Deprecated] Get team webhooks\",\"description\":\"Returns all webhooks registered under the specified team.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/teams/{team_id}/webhooks\",\"path_params\":{\"team_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets team webhooks"
+  },
+  {
+   "key": "GET /v2/webhooks/{webhook_id}/requests",
+   "searchable": "GET /v2/webhooks/{webhook_id}/requests Get webhook requests Returns all webhook requests sent within the last week. Useful for debugging. webhook_id",
+   "content": "{\"summary\":\"Get webhook requests\",\"description\":\"Returns all webhook requests sent within the last week. Useful for debugging.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/webhooks/{webhook_id}/requests\",\"path_params\":{\"webhook_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets webhook requests"
+  },
+  {
+   "key": "GET /v1/activity_logs",
+   "searchable": "GET /v1/activity_logs Get activity logs Returns a list of activity log events events start_time end_time limit order",
+   "content": "{\"summary\":\"Get activity logs\",\"description\":\"Returns a list of activity log events\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/activity_logs\",\"query\":{\"events?\":\"string\",\"start_time?\":\"number\",\"end_time?\":\"number\",\"limit?\":\"number\",\"order?\":[\"asc\",\"desc\"]}}}",
+   "hitl": false,
+   "label": "gets activity logs"
+  },
+  {
+   "key": "POST /v1/developer_logs",
+   "searchable": "POST /v1/developer_logs Get developer logs Returns a list of developer log entries for REST API and MCP server requests made within the organization. This endpoint requires a plan access token with the `org:developer_log_read` scope. token_type token token_name user_email ip_address event_source date_range limit cursor",
+   "content": "{\"summary\":\"Get developer logs\",\"description\":\"Returns a list of developer log entries for REST API and MCP server requests made within the organization. This endpoint requires a plan access token with the `org:developer_log_read` scope.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/developer_logs\",\"body\":{\"token_type?\":[\"plan_access_token\",\"developer_token\",\"oauth_token\"],\"token?\":\"string\",\"token_name?\":\"string\",\"user_email?\":\"string\",\"ip_address?\":\"string\",\"event_source?\":[\"rest_api\",\"mcp_server\"],\"date_range?\":[\"last_24h\",\"last_7d\",\"last_30d\"],\"limit?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets developer logs"
+  },
+  {
+   "key": "GET /v1/ai_usage/daily",
+   "searchable": "GET /v1/ai_usage/daily Get daily AI credit usage Returns per-user, per-day AI credit usage for the plan associated with the calling token. This endpoint requires a plan access token with the `org:ai_metering_usage_read` scope. start_date end_date user_email limit cursor",
+   "content": "{\"summary\":\"Get daily AI credit usage\",\"description\":\"Returns per-user, per-day AI credit usage for the plan associated with the calling token. This endpoint requires a plan access token with the `org:ai_metering_usage_read` scope.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/ai_usage/daily\",\"query\":{\"start_date\":\"string\",\"end_date\":\"string\",\"user_email?\":\"string\",\"limit?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets daily AI credit usage"
+  },
+  {
+   "key": "GET /v1/payments",
+   "searchable": "GET /v1/payments Get payments There are two methods to query for a user's payment information on a plugin, widget, or Community file. The first method, using plugin payment tokens, is typically used when making queries from a plugin's or widget's code. The second method, providing a user ID and resource ID, is typically used when making queries from anywhere else.\n\nNote that you can only query for resources that you own. In most cases, this means that you can only query resources that you originally created. plugin_payment_token user_id community_file_id plugin_id widget_id",
+   "content": "{\"summary\":\"Get payments\",\"description\":\"There are two methods to query for a user's payment information on a plugin, widget, or Community file. The first method, using plugin payment tokens, is typically used when making queries from a plugin's or widget's code. The second method, providing a user ID and resource ID, is typically used when making queries from anywhere else.\\n\\nNote that you can only query for resources that you own. In most cases, this means that you can only query resources that you originally created.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/payments\",\"query\":{\"plugin_payment_token?\":\"string\",\"user_id?\":\"string\",\"community_file_id?\":\"string\",\"plugin_id?\":\"string\",\"widget_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets payments"
+  },
+  {
+   "key": "GET /v1/files/{file_key}/variables/local",
+   "searchable": "GET /v1/files/{file_key}/variables/local Get local variables **This API is available to full members of Enterprise orgs.**\n\nThe `GET /v1/files/:file_key/variables/local` endpoint lets you enumerate local variables created in the file and remote variables used in the file. Remote variables are referenced by their `subscribed_id`.\n\nAs a part of the Variables related API additions, the `GET /v1/files/:file_key` endpoint now returns a `boundVariables` property, containing the `variableId` of the bound variable. The `GET /v1/files/:file_key/variables/local` endpoint can be used to get the full variable or variable collection object.\n\nNote that `GET /v1/files/:file_key/variables/published` does not return modes. Instead, you will need to use the `GET /v1/files/:file_key/variables/local` endpoint, in the same file, to examine the mode values.\n         file_key",
+   "content": "{\"summary\":\"Get local variables\",\"description\":\"**This API is available to full members of Enterprise orgs.**\\n\\nThe `GET /v1/files/:file_key/variables/local` endpoint lets you enumerate local variables created in the file and remote variables used in the file. Remote variables are referenced by their `subscribed_id`.\\n\\nAs a part of the Variables related API additions, the `GET /v1/files/:file_key` endpoint now returns a `boundVariables` property, containing the `variableId` of the bound variable. The `GET /v1/files/:file_key/variables/local` endpoint can be used to get the full variable or variable collection object.\\n\\nNote that `GET /v1/files/:file_key/variables/published` does not return modes. Instead, you will need to use the `GET /v1/files/:file_key/variables/local` endpoint, in the same file, to examine the mode values.\\n        \",\"api\":{\"method\":\"GET\",\"path\":\"/v1/files/{file_key}/variables/local\",\"path_params\":{\"file_key\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets local variables"
+  },
+  {
+   "key": "GET /v1/files/{file_key}/variables/published",
+   "searchable": "GET /v1/files/{file_key}/variables/published Get published variables **This API is available to full members of Enterprise orgs.**\n\nThe `GET /v1/files/:file_key/variables/published` endpoint returns the variables that are published from the given file.\n\nThe response for this endpoint contains some key differences compared to the `GET /v1/files/:file_key/variables/local` endpoint:\n\n- Each variable and variable collection contains a `subscribed_id`.\n- Modes are omitted for published variable collections\n\nPublished variables have two ids: an id that is assigned in the file where it is created (`id`), and an id that is used by subscribing files (`subscribed_id`). The `id` and `key` are stable over the lifetime of the variable. The `subscribed_id` changes every time the variable is modified and published. The same is true for variable collections.\n\nThe `updatedAt` fields are ISO 8601 timestamps that indicate the last time that a change to a variable was published. For variable collections, this timestamp will change any time a variable in the collection is changed. file_key",
+   "content": "{\"summary\":\"Get published variables\",\"description\":\"**This API is available to full members of Enterprise orgs.**\\n\\nThe `GET /v1/files/:file_key/variables/published` endpoint returns the variables that are published from the given file.\\n\\nThe response for this endpoint contains some key differences compared to the `GET /v1/files/:file_key/variables/local` endpoint:\\n\\n- Each variable and variable collection contains a `subscribed_id`.\\n- Modes are omitted for published variable collections\\n\\nPublished variables have two ids: an id that is assigned in the file where it is created (`id`), and an id that is used by subscribing files (`subscribed_id`). The `id` and `key` are stable over the lifetime of the variable. The `subscribed_id` changes every time the variable is modified and published. The same is true for variable collections.\\n\\nThe `updatedAt` fields are ISO 8601 timestamps that indicate the last time that a change to a variable was published. For variable collections, this timestamp will change any time a variable in the collection is changed.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/files/{file_key}/variables/published\",\"path_params\":{\"file_key\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets published variables"
+  },
+  {
+   "key": "POST /v1/files/{file_key}/variables",
+   "searchable": "POST /v1/files/{file_key}/variables Create/modify/delete variables **This API is available to full members of Enterprise orgs with Editor seats.**\n\nThe `POST /v1/files/:file_key/variables` endpoint lets you bulk create, update, and delete variables and variable collections.\n\nThe request body supports the following 4 top-level arrays. Changes from these arrays will be applied in the below order, and within each array, by array order.\n\n- **variableCollections**: For creating, updating, and deleting variable collections\n- **variableModes**: For creating, updating, and deleting modes within variable collections\n  - Each collection can have a maximum of 40 modes\n  - Mode names cannot be longer than 40 characters\n- **variables**: For creating, updating, and deleting variables\n  - Each collection can have a maximum of 5000 variables\n  - Variable names must be unique within a collection and cannot contain certain special characters such as `.{}`\n- **variableModeValues**: For setting a variable value under a specific mode.\n  - When setting aliases, a variable cannot be aliased to itself or form an alias cycle\n  - Color variables can use a composed color value with `color` and `opacity` fields. At least one field must be a variable alias.\n\nTemporary ids can be used to reference an object later in the same POST request body. They can be used at create time in the `id` property of variable collections, modes, variables, and in the `initialModeId` property of variable collections. They are scoped to a single request body, and must be unique within the body. The mapping of temporary ids to real ids is returned in the response.\n\nThis endpoint has the following key behaviors:\n\n- The request body must be 4MB or less.\n- Must include an `action` property for collections, modes, and variables to tell the API whether to create, update, or delete the object.\n- When creating a collection, mode, or variable, you can include a temporary `id` that can be referenced in dependent objects in the same request. For example, you can create a new collection with the id `\"my_new_collection\"`. You can then set `variableCollectionId` to `\"my_new_collection\"` in new modes or variables. Temporary ids must be unique in the request body.\n- New collections always come with one mode. You can reference this mode by setting `initialModeId` to a temporary id in the request body. This is useful if you want to set values for variables in the mode in the `variableModeValues` array.\n  - The `tempIdToRealId` array returns a mapping of the temporary ids in the request, to the real ids of the newly created objects.\n- When adding new modes or variables, default variable values will be applied, consistent with what happens in the UI.\n- Everything to be created, updated, and deleted in the request body is treated as one atomic operation. If there is any validation failure, you will get a 400 status code response, and no changes will be persisted.\n- You will not be able to update remote variables or variable collections. You can only update variables in the file where they were originally created. file_key variableCollections variableModes variables variableModeValues",
+   "content": "{\"summary\":\"Create/modify/delete variables\",\"description\":\"**This API is available to full members of Enterprise orgs with Editor seats.**\\n\\nThe `POST /v1/files/:file_key/variables` endpoint lets you bulk create, update, and delete variables and variable collections.\\n\\nThe request body supports the following 4 top-level arrays. Changes from these arrays will be applied in the below order, and within each array, by array order.\\n\\n- **variableCollections**: For creating, updating, and deleting variable collections\\n- **variableModes**: For creating, updating, and deleting modes within variable collections\\n  - Each collection can have a maximum of 40 modes\\n  - Mode names cannot be longer than 40 characters\\n- **variables**: For creating, updating, and deleting variables\\n  - Each collection can have a maximum of 5000 variables\\n  - Variable names must be unique within a collection and cannot contain certain special characters such as `.{}`\\n- **variableModeValues**: For setting a variable value under a specific mode.\\n  - When setting aliases, a variable cannot be aliased to itself or form an alias cycle\\n  - Color variables can use a composed color value with `color` and `opacity` fields. At least one field must be a variable alias.\\n\\nTemporary ids can be used to reference an object later in the same POST request body. They can be used at create time in the `id` property of variable collections, modes, variables, and in the `initialModeId` property of variable collections. They are scoped to a single request body, and must be unique within the body. The mapping of temporary ids to real ids is returned in the response.\\n\\nThis endpoint has the following key behaviors:\\n\\n- The request body must be 4MB or less.\\n- Must include an `action` property for collections, modes, and variables to tell the API whether to create, update, or delete the object.\\n- When creating a collection, mode, or variable, you can include a temporary `id` that can be referenced in dependent objects in the same request. For example, you can create a new collection with the id `\\\"my_new_collection\\\"`. You can then set `variableCollectionId` to `\\\"my_new_collection\\\"` in new modes or variables. Temporary ids must be unique in the request body.\\n- New collections always come with one mode. You can reference this mode by setting `initialModeId` to a temporary id in the request body. This is useful if you want to set values for variables in the mode in the `variableModeValues` array.\\n  - The `tempIdToRealId` array returns a mapping of the temporary ids in the request, to the real ids of the newly created objects.\\n- When adding new modes or variables, default variable values will be applied, consistent with what happens in the UI.\\n- Everything to be created, updated, and deleted in the request body is treated as one atomic operation. If there is any validation failure, you will get a 400 status code response, and no changes will be persisted.\\n- You will not be able to update remote variables or variable collections. You can only update variables in the file where they were originally created.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/files/{file_key}/variables\",\"path_params\":{\"file_key\":\"string\"},\"body\":{\"variableCollections?\":[[{\"action\":[\"CREATE\"],\"id?\":\"string\",\"name\":\"string\",\"initialModeId?\":\"string\",\"hiddenFromPublishing?\":\"boolean\",\"parentVariableCollectionId?\":\"string\",\"initialModeIdToParentModeIdMapping?\":{\"[key]\":\"string\"}},{\"action\":[\"UPDATE\"],\"id\":\"string\",\"name?\":\"string\",\"hiddenFromPublishing?\":\"boolean\"},{\"action\":[\"DELETE\"],\"id\":\"string\"}]],\"variableModes?\":[[{\"action\":[\"CREATE\"],\"id?\":\"string\",\"name\":\"string\",\"variableCollectionId\":\"string\"},{\"action\":[\"UPDATE\"],\"id\":\"string\",\"name?\":\"string\",\"variableCollectionId\":\"string\"},{\"action\":[\"DELETE\"],\"id\":\"string\"}]],\"variables?\":[[{\"action\":[\"CREATE\"],\"id?\":\"string\",\"name\":\"string\",\"variableCollectionId\":\"string\",\"resolvedType\":[\"BOOLEAN\",\"FLOAT\",\"STRING\",\"COLOR\"],\"description?\":\"string\",\"hiddenFromPublishing?\":\"boolean\",\"scopes?\":[[\"ALL_SCOPES\",\"TEXT_CONTENT\",\"CORNER_RADIUS\",\"WIDTH_HEIGHT\",\"GAP\",\"ALL_FILLS\",\"FRAME_FILL\",\"SHAPE_FILL\",\"TEXT_FILL\",\"STROKE_COLOR\",\"STROKE_FLOAT\",\"EFFECT_FLOAT\",\"EFFECT_COLOR\",\"OPACITY\",\"COLOR_OPACITY\",\"FONT_FAMILY\",\"FONT_STYLE\",\"FONT_WEIGHT\",\"FONT_SIZE\",\"LINE_HEIGHT\",\"LETTER_SPACING\",\"PARAGRAPH_SPACING\",\"PARAGRAPH_INDENT\",\"FONT_VARIATIONS\"]],\"codeSyntax?\":{\"WEB?\":\"string\",\"ANDROID?\":\"string\",\"iOS?\":\"string\"}},{\"action\":[\"UPDATE\"],\"id\":\"string\",\"name?\":\"string\",\"description?\":\"string\",\"hiddenFromPublishing?\":\"boolean\",\"scopes?\":[[\"ALL_SCOPES\",\"TEXT_CONTENT\",\"CORNER_RADIUS\",\"WIDTH_HEIGHT\",\"GAP\",\"ALL_FILLS\",\"FRAME_FILL\",\"SHAPE_FILL\",\"TEXT_FILL\",\"STROKE_COLOR\",\"STROKE_FLOAT\",\"EFFECT_FLOAT\",\"EFFECT_COLOR\",\"OPACITY\",\"COLOR_OPACITY\",\"FONT_FAMILY\",\"FONT_STYLE\",\"FONT_WEIGHT\",\"FONT_SIZE\",\"LINE_HEIGHT\",\"LETTER_SPACING\",\"PARAGRAPH_SPACING\",\"PARAGRAPH_INDENT\",\"FONT_VARIATIONS\"]],\"codeSyntax?\":{\"WEB?\":\"string\",\"ANDROID?\":\"string\",\"iOS?\":\"string\"}},{\"action\":[\"DELETE\"],\"id\":\"string\"}]],\"variableModeValues?\":[{\"variableId\":\"string\",\"modeId\":\"string\",\"value\":[\"boolean\",\"number\",\"string\",{\"r\":\"number\",\"g\":\"number\",\"b\":\"number\"},{\"r\":\"number\",\"g\":\"number\",\"b\":\"number\",\"a\":\"number\"},{\"type\":[\"VARIABLE_ALIAS\"],\"id\":\"string\"},[{\"color\":[{\"r\":\"number\",\"g\":\"number\",\"b\":\"number\"},{\"r\":\"number\",\"g\":\"number\",\"b\":\"number\",\"a\":\"number\"}],\"opacity\":{\"type\":[\"VARIABLE_ALIAS\"],\"id\":\"string\"}},{\"color\":{\"type\":[\"VARIABLE_ALIAS\"],\"id\":\"string\"},\"opacity\":[\"number\",{\"type\":[\"VARIABLE_ALIAS\"],\"id\":\"string\"}]}],\"null\"]}]}}}",
+   "hitl": true,
+   "label": "creates create/modify/delete variables"
+  },
+  {
+   "key": "GET /v1/files/{file_key}/dev_resources",
+   "searchable": "GET /v1/files/{file_key}/dev_resources Get dev resources Get dev resources in a file file_key node_ids",
+   "content": "{\"summary\":\"Get dev resources\",\"description\":\"Get dev resources in a file\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/files/{file_key}/dev_resources\",\"path_params\":{\"file_key\":\"string\"},\"query\":{\"node_ids?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets dev resources"
+  },
+  {
+   "key": "PUT /v1/dev_resources",
+   "searchable": "PUT /v1/dev_resources Update dev resources Bulk update dev resources across multiple files.\n\nIds for dev resources that are successfully updated will show up in the `links_updated` array in the response.\n\nIf there are any dev resources that cannot be updated, you may still get a 200 response. These resources will show up in the `errors` array. dev_resources",
+   "content": "{\"summary\":\"Update dev resources\",\"description\":\"Bulk update dev resources across multiple files.\\n\\nIds for dev resources that are successfully updated will show up in the `links_updated` array in the response.\\n\\nIf there are any dev resources that cannot be updated, you may still get a 200 response. These resources will show up in the `errors` array.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/dev_resources\",\"body\":{\"dev_resources\":[{\"id\":\"string\",\"name?\":\"string\",\"url?\":\"string\"}]}}}",
+   "hitl": true,
+   "label": "updates dev resources"
+  },
+  {
+   "key": "POST /v1/dev_resources",
+   "searchable": "POST /v1/dev_resources Create dev resources Bulk create dev resources across multiple files.\nDev resources that are successfully created will show up in the links_created array in the response.\n\nIf there are any dev resources that cannot be created, you may still get a 200 response. These resources will show up in the errors array. Some reasons a dev resource cannot be created include:\n\n- Resource points to a `file_key` that cannot be found.\n- The node already has the maximum of 10 dev resources.\n- Another dev resource for the node has the same url. dev_resources",
+   "content": "{\"summary\":\"Create dev resources\",\"description\":\"Bulk create dev resources across multiple files.\\nDev resources that are successfully created will show up in the links_created array in the response.\\n\\nIf there are any dev resources that cannot be created, you may still get a 200 response. These resources will show up in the errors array. Some reasons a dev resource cannot be created include:\\n\\n- Resource points to a `file_key` that cannot be found.\\n- The node already has the maximum of 10 dev resources.\\n- Another dev resource for the node has the same url.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/dev_resources\",\"body\":{\"dev_resources\":[{\"name\":\"string\",\"url\":\"string\",\"file_key\":\"string\",\"node_id\":\"string\"}]}}}",
+   "hitl": true,
+   "label": "creates dev resources"
+  },
+  {
+   "key": "DELETE /v1/files/{file_key}/dev_resources/{dev_resource_id}",
+   "searchable": "DELETE /v1/files/{file_key}/dev_resources/{dev_resource_id} Delete dev resource Delete a dev resource from a file file_key dev_resource_id",
+   "content": "{\"summary\":\"Delete dev resource\",\"description\":\"Delete a dev resource from a file\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/files/{file_key}/dev_resources/{dev_resource_id}\",\"path_params\":{\"file_key\":\"string\",\"dev_resource_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes dev resource"
+  },
+  {
+   "key": "GET /v1/analytics/libraries/{file_key}/component/actions",
+   "searchable": "GET /v1/analytics/libraries/{file_key}/component/actions Get library analytics component action data. Returns a list of library analytics component actions data broken down by the requested dimension. file_key cursor group_by start_date end_date",
+   "content": "{\"summary\":\"Get library analytics component action data.\",\"description\":\"Returns a list of library analytics component actions data broken down by the requested dimension.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/analytics/libraries/{file_key}/component/actions\",\"path_params\":{\"file_key\":\"string\"},\"query\":{\"cursor?\":\"string\",\"group_by\":[\"component\",\"team\"],\"start_date?\":\"string\",\"end_date?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets library analytics component action data"
+  },
+  {
+   "key": "GET /v1/analytics/libraries/{file_key}/component/usages",
+   "searchable": "GET /v1/analytics/libraries/{file_key}/component/usages Get library analytics component usage data. Returns a list of library analytics component usage data broken down by the requested dimension. file_key cursor group_by",
+   "content": "{\"summary\":\"Get library analytics component usage data.\",\"description\":\"Returns a list of library analytics component usage data broken down by the requested dimension.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/analytics/libraries/{file_key}/component/usages\",\"path_params\":{\"file_key\":\"string\"},\"query\":{\"cursor?\":\"string\",\"group_by\":[\"component\",\"file\"]}}}",
+   "hitl": false,
+   "label": "gets library analytics component usage data"
+  },
+  {
+   "key": "GET /v1/analytics/libraries/{file_key}/style/actions",
+   "searchable": "GET /v1/analytics/libraries/{file_key}/style/actions Get library analytics style action data. Returns a list of library analytics style actions data broken down by the requested dimension. file_key cursor group_by start_date end_date",
+   "content": "{\"summary\":\"Get library analytics style action data.\",\"description\":\"Returns a list of library analytics style actions data broken down by the requested dimension.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/analytics/libraries/{file_key}/style/actions\",\"path_params\":{\"file_key\":\"string\"},\"query\":{\"cursor?\":\"string\",\"group_by\":[\"style\",\"team\"],\"start_date?\":\"string\",\"end_date?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets library analytics style action data"
+  },
+  {
+   "key": "GET /v1/analytics/libraries/{file_key}/style/usages",
+   "searchable": "GET /v1/analytics/libraries/{file_key}/style/usages Get library analytics style usage data. Returns a list of library analytics style usage data broken down by the requested dimension. file_key cursor group_by",
+   "content": "{\"summary\":\"Get library analytics style usage data.\",\"description\":\"Returns a list of library analytics style usage data broken down by the requested dimension.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/analytics/libraries/{file_key}/style/usages\",\"path_params\":{\"file_key\":\"string\"},\"query\":{\"cursor?\":\"string\",\"group_by\":[\"style\",\"file\"]}}}",
+   "hitl": false,
+   "label": "gets library analytics style usage data"
+  },
+  {
+   "key": "GET /v1/analytics/libraries/{file_key}/variable/actions",
+   "searchable": "GET /v1/analytics/libraries/{file_key}/variable/actions Get library analytics variable action data. Returns a list of library analytics variable actions data broken down by the requested dimension. file_key cursor group_by start_date end_date",
+   "content": "{\"summary\":\"Get library analytics variable action data.\",\"description\":\"Returns a list of library analytics variable actions data broken down by the requested dimension.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/analytics/libraries/{file_key}/variable/actions\",\"path_params\":{\"file_key\":\"string\"},\"query\":{\"cursor?\":\"string\",\"group_by\":[\"variable\",\"team\"],\"start_date?\":\"string\",\"end_date?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets library analytics variable action data"
+  },
+  {
+   "key": "GET /v1/analytics/libraries/{file_key}/variable/usages",
+   "searchable": "GET /v1/analytics/libraries/{file_key}/variable/usages Get library analytics variable usage data. Returns a list of library analytics variable usage data broken down by the requested dimension. file_key cursor group_by",
+   "content": "{\"summary\":\"Get library analytics variable usage data.\",\"description\":\"Returns a list of library analytics variable usage data broken down by the requested dimension.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/analytics/libraries/{file_key}/variable/usages\",\"path_params\":{\"file_key\":\"string\"},\"query\":{\"cursor?\":\"string\",\"group_by\":[\"variable\",\"file\"]}}}",
+   "hitl": false,
+   "label": "gets library analytics variable usage data"
+  },
+  {
+   "key": "GET /v1/oembed",
+   "searchable": "GET /v1/oembed Get oEmbed data Returns oEmbed data for a Figma file or published Make site URL, following the [oEmbed specification](https://oembed.com/). url maxwidth maxheight",
+   "content": "{\"summary\":\"Get oEmbed data\",\"description\":\"Returns oEmbed data for a Figma file or published Make site URL, following the [oEmbed specification](https://oembed.com/).\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/oembed\",\"query\":{\"url\":\"string\",\"maxwidth?\":\"integer\",\"maxheight?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets oEmbed data"
+  }
+ ]
+}

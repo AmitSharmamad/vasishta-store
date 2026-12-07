@@ -1,0 +1,1351 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Adzuna API",
+  "version": "1",
+  "description": "Converted mechanically from the Swagger 1.2 declaration Adzuna serves at https://api.adzuna.com/v1/api-docs/adzuna (kept beside this file)."
+ },
+ "servers": [
+  {
+   "url": "https://api.adzuna.com/v1/api"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "app_key": {
+    "type": "apiKey",
+    "in": "query",
+    "name": "app_key",
+    "description": "Application key, supplied by Adzuna. The application ID goes in the app_id query parameter on every call as well."
+   }
+  }
+ },
+ "security": [
+  {
+   "app_key": []
+  }
+ ],
+ "paths": {
+  "/jobs/{country}/search/{page}": {
+   "get": {
+    "operationId": "searchJobs",
+    "summary": "Search job adverts",
+    "description": "Search the Adzuna jobs. Answers with Adzuna::API::Response::JobSearchResults as JSON. Vendor Swagger 1.2 nickname: search. Every call also needs app_id and app_key as query parameters.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "country",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "nl",
+        "it",
+        "nz",
+        "za",
+        "at",
+        "pl",
+        "ch",
+        "sg",
+        "in",
+        "be",
+        "es",
+        "ca",
+        "mx",
+        "gb",
+        "fr",
+        "au",
+        "br",
+        "de",
+        "us"
+       ]
+      },
+      "description": "ISO 8601 country code of the relevant country."
+     },
+     {
+      "in": "query",
+      "name": "app_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Application ID, supplied by Adzuna"
+     },
+     {
+      "in": "path",
+      "name": "page",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Page number"
+     },
+     {
+      "in": "query",
+      "name": "results_per_page",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "The number of results to include on each page of search results."
+     },
+     {
+      "in": "query",
+      "name": "what",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The keywords to search for.  Use space or comma characters to separate multiple keywords."
+     },
+     {
+      "in": "query",
+      "name": "what_and",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The keywords to search for, all keywords must be found."
+     },
+     {
+      "in": "query",
+      "name": "what_phrase",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "An entire phrase which must be found in the description or title."
+     },
+     {
+      "in": "query",
+      "name": "what_or",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Keywords to search for. Use space or comma characters to separate multiple keywords."
+     },
+     {
+      "in": "query",
+      "name": "what_exclude",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Keywords to exclude from the search.  Use space or comma characters to separate multiple keywords."
+     },
+     {
+      "in": "query",
+      "name": "title_only",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Keywords to find, but only in the title.  Use space or comma characters to separate multiple keywords."
+     },
+     {
+      "in": "query",
+      "name": "location0",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The locationN fields may be used to describe a location, in a similar form to that returned in a Adzuna::API::Response::Location object.  For example, \"location0=UK&location1=South East England&location2=Surrey\" will perform a search over the county of Surrey."
+     },
+     {
+      "in": "query",
+      "name": "location1",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location2",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location3",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location4",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location5",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location6",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location7",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "where",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The geographic centre of the search. Place names or postal codes may be used."
+     },
+     {
+      "in": "query",
+      "name": "distance",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "The distance in kilometres from the centre of the place described by the 'where' parameter. Defaults to 10km."
+     },
+     {
+      "in": "query",
+      "name": "max_days_old",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "The age of the oldest advertisment in days that will be returned."
+     },
+     {
+      "in": "query",
+      "name": "category",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The category tag, as returned by the \"category\" endpoint."
+     },
+     {
+      "in": "query",
+      "name": "sort_direction",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "up",
+        "down"
+       ]
+      },
+      "description": "The order of search results (ascending or descending)."
+     },
+     {
+      "in": "query",
+      "name": "sort_by",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "date",
+        "salary",
+        "relevance"
+       ]
+      },
+      "description": "The ordering of the search results."
+     },
+     {
+      "in": "query",
+      "name": "salary_min",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "The minimum salary we wish to get results for."
+     },
+     {
+      "in": "query",
+      "name": "salary_max",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "The maximum salary we wish to get results for."
+     },
+     {
+      "in": "query",
+      "name": "salary_include_unknown",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "1"
+       ]
+      },
+      "description": "When using salary_min and/or salary_max set this to \"1\", to include jobs with unknown salaries in results."
+     },
+     {
+      "in": "query",
+      "name": "full_time",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "1"
+       ]
+      },
+      "description": "If set to \"1\", only full time jobs will be returned."
+     },
+     {
+      "in": "query",
+      "name": "part_time",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "1"
+       ]
+      },
+      "description": "If set to \"1\", only part time jobs will be returned."
+     },
+     {
+      "in": "query",
+      "name": "contract",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "1"
+       ]
+      },
+      "description": "If set to \"1\", only contract jobs will be returned."
+     },
+     {
+      "in": "query",
+      "name": "permanent",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "1"
+       ]
+      },
+      "description": "If set to \"1\", only permanent jobs will be returned."
+     },
+     {
+      "in": "query",
+      "name": "company",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The canonical company name. This may be returned in a Adzuna::API::Response::Company object when a job is returned. A full list of allowed terms in not available through the\nAPI."
+     },
+     {
+      "in": "query",
+      "name": "content-type",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "application/json"
+       ]
+      },
+      "description": "Set to application/json to get a JSON answer, as the vendor's examples at developer.adzuna.com/docs/search do; the service can also answer HTML."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/{vertical}/{country}/categories": {
+   "get": {
+    "operationId": "listCategories",
+    "summary": "List available categories",
+    "description": "List available categories. Answers with Adzuna::API::Response::Categories as JSON. Vendor Swagger 1.2 nickname: categories. Every call also needs app_id and app_key as query parameters.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "country",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "nl",
+        "it",
+        "nz",
+        "za",
+        "at",
+        "pl",
+        "ch",
+        "sg",
+        "in",
+        "be",
+        "es",
+        "ca",
+        "mx",
+        "gb",
+        "fr",
+        "au",
+        "br",
+        "de",
+        "us"
+       ]
+      },
+      "description": "ISO 8601 country code of the relevant country."
+     },
+     {
+      "in": "query",
+      "name": "app_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Application ID, supplied by Adzuna"
+     },
+     {
+      "in": "path",
+      "name": "vertical",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "jobs"
+       ]
+      },
+      "description": "Vertical of interest. Job categories are sectors such as IT-Jobs."
+     },
+     {
+      "in": "query",
+      "name": "content-type",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "application/json"
+       ]
+      },
+      "description": "Set to application/json to get a JSON answer, as the vendor's examples at developer.adzuna.com/docs/search do; the service can also answer HTML."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/{vertical}/{country}/ad/{adref}": {
+   "get": {
+    "operationId": "getAd",
+    "summary": "Look up a particular advertisement",
+    "description": "Look up a particular advertisement. Answers with Adzuna::API::Response::Ad as JSON. Vendor Swagger 1.2 nickname: ad. Every call also needs app_id and app_key as query parameters.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "country",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "nl",
+        "it",
+        "nz",
+        "za",
+        "at",
+        "pl",
+        "ch",
+        "sg",
+        "in",
+        "be",
+        "es",
+        "ca",
+        "mx",
+        "gb",
+        "fr",
+        "au",
+        "br",
+        "de",
+        "us"
+       ]
+      },
+      "description": "ISO 8601 country code of the relevant country."
+     },
+     {
+      "in": "query",
+      "name": "app_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Application ID, supplied by Adzuna"
+     },
+     {
+      "in": "path",
+      "name": "vertical",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "jobs"
+       ]
+      },
+      "description": "Vertical of interest."
+     },
+     {
+      "in": "path",
+      "name": "adref",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The 'adref' field returned from a search."
+     },
+     {
+      "in": "query",
+      "name": "content-type",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "application/json"
+       ]
+      },
+      "description": "Set to application/json to get a JSON answer, as the vendor's examples at developer.adzuna.com/docs/search do; the service can also answer HTML."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/jobs/{country}/histogram": {
+   "get": {
+    "operationId": "getSalaryHistogram",
+    "summary": "Get a histogram of salary data",
+    "description": "Provide histogram data of salary data. Answers with Adzuna::API::Response::SalaryHistogram as JSON. Vendor Swagger 1.2 nickname: histogram. Every call also needs app_id and app_key as query parameters.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "country",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "nl",
+        "it",
+        "nz",
+        "za",
+        "at",
+        "pl",
+        "ch",
+        "sg",
+        "in",
+        "be",
+        "es",
+        "ca",
+        "mx",
+        "gb",
+        "fr",
+        "au",
+        "br",
+        "de",
+        "us"
+       ]
+      },
+      "description": "ISO 8601 country code of the relevant country."
+     },
+     {
+      "in": "query",
+      "name": "app_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Application ID, supplied by Adzuna"
+     },
+     {
+      "in": "query",
+      "name": "what",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The keywords to search for.  Use space or comma characters to separate multiple keywords."
+     },
+     {
+      "in": "query",
+      "name": "location0",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The locationN fields may be used to describe a location, in a similar form to that returned in a Adzuna::API::Response::Location object.  For example, \"location0=UK&location1=South East England&location2=Surrey\" will perform a search over the county of Surrey."
+     },
+     {
+      "in": "query",
+      "name": "location1",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location2",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location3",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location4",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location5",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location6",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location7",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "where",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The geographic centre of the search. Place names or postal codes may be used."
+     },
+     {
+      "in": "query",
+      "name": "category",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The category tag, as returned by the \"category\" endpoint."
+     },
+     {
+      "in": "query",
+      "name": "content-type",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "application/json"
+       ]
+      },
+      "description": "Set to application/json to get a JSON answer, as the vendor's examples at developer.adzuna.com/docs/search do; the service can also answer HTML."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/jobs/{country}/top_companies": {
+   "get": {
+    "operationId": "listTopCompanies",
+    "summary": "List the employers with most jobs advertised",
+    "description": "List the employers with most jobs advertised.. Answers with Adzuna::API::Response::TopCompanies as JSON. Vendor Swagger 1.2 nickname: histogram. Every call also needs app_id and app_key as query parameters.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "country",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "nl",
+        "it",
+        "nz",
+        "za",
+        "at",
+        "pl",
+        "ch",
+        "sg",
+        "in",
+        "be",
+        "es",
+        "ca",
+        "mx",
+        "gb",
+        "fr",
+        "au",
+        "br",
+        "de",
+        "us"
+       ]
+      },
+      "description": "ISO 8601 country code of the relevant country."
+     },
+     {
+      "in": "query",
+      "name": "app_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Application ID, supplied by Adzuna"
+     },
+     {
+      "in": "query",
+      "name": "what",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The keywords to search for.  Use space or comma characters to separate multiple keywords."
+     },
+     {
+      "in": "query",
+      "name": "location0",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The locationN fields may be used to describe a location, in a similar form to that returned in a Adzuna::API::Response::Location object.  For example, \"location0=UK&location1=South East England&location2=Surrey\" will perform a search over the county of Surrey."
+     },
+     {
+      "in": "query",
+      "name": "location1",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location2",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location3",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location4",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location5",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location6",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location7",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "where",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The geographic centre of the search. Place names or postal codes may be used."
+     },
+     {
+      "in": "query",
+      "name": "category",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The category tag, as returned by the \"category\" endpoint."
+     },
+     {
+      "in": "query",
+      "name": "content-type",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "application/json"
+       ]
+      },
+      "description": "Set to application/json to get a JSON answer, as the vendor's examples at developer.adzuna.com/docs/search do; the service can also answer HTML."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/jobs/{country}/geodata": {
+   "get": {
+    "operationId": "getGeodata",
+    "summary": "Get salary data for locations",
+    "description": "Provides salary data for locations. Answers with Adzuna::API::Response::JobGeoData as JSON. Vendor Swagger 1.2 nickname: geodata. Every call also needs app_id and app_key as query parameters.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "country",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "nl",
+        "it",
+        "nz",
+        "za",
+        "at",
+        "pl",
+        "ch",
+        "sg",
+        "in",
+        "be",
+        "es",
+        "ca",
+        "mx",
+        "gb",
+        "fr",
+        "au",
+        "br",
+        "de",
+        "us"
+       ]
+      },
+      "description": "ISO 8601 country code of the relevant country."
+     },
+     {
+      "in": "query",
+      "name": "app_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Application ID, supplied by Adzuna"
+     },
+     {
+      "in": "query",
+      "name": "what",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The keywords to search for.  Use space or comma characters to separate multiple keywords."
+     },
+     {
+      "in": "query",
+      "name": "location0",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The locationN fields may be used to describe a location, in a similar form to that returned in a Adzuna::API::Response::Location object.  For example, \"location0=UK&location1=South East England&location2=Surrey\" will perform a search over the county of Surrey."
+     },
+     {
+      "in": "query",
+      "name": "location1",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location2",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location3",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location4",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location5",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location6",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location7",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "where",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The geographic centre of the search. Place names or postal codes may be used."
+     },
+     {
+      "in": "query",
+      "name": "category",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The category tag, as returned by the \"category\" endpoint."
+     },
+     {
+      "in": "query",
+      "name": "content-type",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "application/json"
+       ]
+      },
+      "description": "Set to application/json to get a JSON answer, as the vendor's examples at developer.adzuna.com/docs/search do; the service can also answer HTML."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/jobs/{country}/history": {
+   "get": {
+    "operationId": "getSalaryHistory",
+    "summary": "Get historical average salaries",
+    "description": "Provides historical average salaries. Answers with Adzuna::API::Response::HistoricalSalary as JSON. Vendor Swagger 1.2 nickname: history. Every call also needs app_id and app_key as query parameters.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "country",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "nl",
+        "it",
+        "nz",
+        "za",
+        "at",
+        "pl",
+        "ch",
+        "sg",
+        "in",
+        "be",
+        "es",
+        "ca",
+        "mx",
+        "gb",
+        "fr",
+        "au",
+        "br",
+        "de",
+        "us"
+       ]
+      },
+      "description": "ISO 8601 country code of the relevant country."
+     },
+     {
+      "in": "query",
+      "name": "app_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Application ID, supplied by Adzuna"
+     },
+     {
+      "in": "query",
+      "name": "what",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The keywords to search for.  Use space or comma characters to separate multiple keywords."
+     },
+     {
+      "in": "query",
+      "name": "location0",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The locationN fields may be used to describe a location, in a similar form to that returned in a Adzuna::API::Response::Location object.  For example, \"location0=UK&location1=South East England&location2=Surrey\" will perform a search over the county of Surrey."
+     },
+     {
+      "in": "query",
+      "name": "location1",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location2",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location3",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location4",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location5",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location6",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "location7",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "See location0"
+     },
+     {
+      "in": "query",
+      "name": "where",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The geographic centre of the search. Place names or postal codes may be used."
+     },
+     {
+      "in": "query",
+      "name": "category",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The category tag, as returned by the \"category\" endpoint."
+     },
+     {
+      "in": "query",
+      "name": "months",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int64"
+      },
+      "description": "The number of months back for which to retrieve data."
+     },
+     {
+      "in": "query",
+      "name": "content-type",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "application/json"
+       ]
+      },
+      "description": "Set to application/json to get a JSON answer, as the vendor's examples at developer.adzuna.com/docs/search do; the service can also answer HTML."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/jobs/gb/jobsworth": {
+   "get": {
+    "operationId": "estimateSalary",
+    "summary": "Estimate the salary of a job",
+    "description": "Returns an estimate of the salary of a job.. Answers with Adzuna::API::Response::Jobsworth as JSON. Vendor Swagger 1.2 nickname: jobsworth. Every call also needs app_id and app_key as query parameters.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "app_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Application ID, supplied by Adzuna"
+     },
+     {
+      "in": "query",
+      "name": "title",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The title of the job advertisement."
+     },
+     {
+      "in": "query",
+      "name": "description",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The job description."
+     },
+     {
+      "in": "query",
+      "name": "context",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The context of the request."
+     },
+     {
+      "in": "query",
+      "name": "category_id",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "The job category_id"
+     },
+     {
+      "in": "query",
+      "name": "location_raw",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The job raw location"
+     },
+     {
+      "in": "query",
+      "name": "company_raw",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The job company"
+     },
+     {
+      "in": "query",
+      "name": "contract_type",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The job contract type"
+     },
+     {
+      "in": "query",
+      "name": "content-type",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "application/json"
+       ]
+      },
+      "description": "Set to application/json to get a JSON answer, as the vendor's examples at developer.adzuna.com/docs/search do; the service can also answer HTML."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/version": {
+   "get": {
+    "operationId": "getVersion",
+    "summary": "Get the current version of this API",
+    "description": "Returns the current version of this API. Answers with Adzuna::API::Response::Version as JSON. Vendor Swagger 1.2 nickname: version. Every call also needs app_id and app_key as query parameters.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "app_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Application ID, supplied by Adzuna"
+     },
+     {
+      "in": "query",
+      "name": "content-type",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "application/json"
+       ]
+      },
+      "description": "Set to application/json to get a JSON answer, as the vendor's examples at developer.adzuna.com/docs/search do; the service can also answer HTML."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,561 @@
+---
+openapi: 3.1.0
+info:
+  title: 'WhatsApp Cloud API - Marketing Messages API for WhatsApp'
+  version: v25.0
+  description: |
+    Send marketing template messages with automatic delivery optimization.
+    Delivers relevant, timely messages to customers most likely to engage,
+    with enhanced deliverability and down-funnel conversion insights.
+  contact: { }
+servers:
+  - 
+    url: https://graph.facebook.com
+tags:
+  - 
+    name: Marketing Messages
+    description: >
+      Send marketing template messages to
+      WhatsApp users using pre-approved
+      templates.
+paths:
+  /{Version}/{Phone-Number-ID}/marketing_messages:
+    post:
+      responses:
+        200:
+          description: Marketing message sent successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarketingMessageResponsePayload'
+              examples:
+                Successful Response:
+                  summary: Successful marketing message response
+                  value:
+                    contacts:
+                      - 
+                        input: '16315552222'
+                        wa_id: '16315552222'
+                    messages:
+                      - 
+                        id: wamid.gBGGSFcCNEOPAgkO_KJ55r4w_ww
+                    messaging_product: whatsapp
+                    success: true
+          headers:
+            Access-Control-Allow-Origin:
+              $ref: '#/components/headers/Access-Control-Allow-Origin'
+            Alt-Svc:
+              $ref: '#/components/headers/Alt-Svc'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            Connection:
+              $ref: '#/components/headers/Connection'
+            Content-Length:
+              $ref: '#/components/headers/Content-Length'
+            Date:
+              $ref: '#/components/headers/Date'
+            Expires:
+              $ref: '#/components/headers/Expires'
+            Pragma:
+              $ref: '#/components/headers/Pragma'
+            Strict-Transport-Security:
+              $ref: '#/components/headers/Strict-Transport-Security'
+            Vary:
+              $ref: '#/components/headers/Vary'
+            X-FB-Connection-Quality:
+              $ref: '#/components/headers/X-FB-Connection-Quality'
+            X-FB-Debug:
+              $ref: '#/components/headers/X-FB-Debug'
+            facebook-api-version:
+              $ref: '#/components/headers/facebook-api-version'
+            x-business-use-case-usage:
+              $ref: '#/components/headers/x-business-use-case-usage'
+            x-fb-request-id:
+              $ref: '#/components/headers/x-fb-request-id'
+            x-fb-rev:
+              $ref: '#/components/headers/x-fb-rev'
+            x-fb-trace-id:
+              $ref: '#/components/headers/x-fb-trace-id'
+        400:
+          description: 'Bad Request - Invalid request parameters'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                InvalidTemplateParameters:
+                  summary: Invalid template name or parameters
+                  value:
+                    error:
+                      message: Invalid template name or parameters
+                      type: OAuthException
+                      code: 100
+                MalformedRequest:
+                  summary: Malformed request body
+                  value:
+                    error:
+                      message: Invalid JSON in request body
+                      type: OAuthException
+                      code: 100
+                MissingFeatureSetting:
+                  summary: One feature setting must be specified
+                  value:
+                    error:
+                      message: One feature setting must be specified
+                      type: OAuthException
+                      code: 100
+        401:
+          description: 'Unauthorized - Invalid or missing access token'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                InvalidAccessToken:
+                  summary: Invalid OAuth access token
+                  value:
+                    error:
+                      message: Invalid OAuth access token
+                      type: OAuthException
+                      code: 190
+                MissingAccessToken:
+                  summary: Missing access token
+                  value:
+                    error:
+                      message: >
+                        An access token is required to request
+                        this resource
+                      type: OAuthException
+                      code: 104
+        403:
+          description: 'Forbidden - Insufficient permissions'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                TemplateNotApproved:
+                  summary: Template not approved for marketing use
+                  value:
+                    error:
+                      message: Template not approved for marketing use
+                      type: OAuthException
+                      code: 200
+                InsufficientPermissions:
+                  summary: >
+                    Insufficient permissions for this
+                    operation
+                  value:
+                    error:
+                      message: >
+                        This operation requires additional
+                        permissions
+                      type: OAuthException
+                      code: 200
+                FeatureNotSupported:
+                  summary: Feature not supported
+                  value:
+                    error:
+                      message: Not supported
+                      type: OAuthException
+                      code: 10
+      summary: Send Marketing Template Message
+      description: >
+        Send marketing template messages using
+        pre-approved templates. Supports
+        optional product policy controls and
+        message activity sharing settings.
+      operationId: sendMarketingMessage
+      tags:
+        - Marketing Messages
+      parameters:
+        - 
+          name: User-Agent
+          in: header
+          description: >
+            The user agent string identifying the
+            client software making the request.
+          required: false
+          schema:
+            type: string
+            default: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            example: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+        - 
+          name: Authorization
+          in: header
+          description: |
+            Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+          required: true
+          schema:
+            type: string
+            example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+            pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+        - 
+          name: Content-Type
+          in: header
+          description: Media type of the request body
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+            enum:
+              - application/json
+              - application/x-www-form-urlencoded
+              - multipart/form-data
+        - 
+          name: Version
+          in: path
+          description: WhatsApp API version (e.g., v20.0)
+          required: true
+          schema:
+            type: string
+            example: v20.0
+        - 
+          name: Phone-Number-ID
+          in: path
+          description: WhatsApp Business Phone Number ID
+          required: true
+          schema:
+            type: string
+            example: '102290129340398'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MarketingMessageRequestPayload'
+            examples:
+              Simple Template Message:
+                summary: Basic marketing template message
+                value:
+                  messaging_product: whatsapp
+                  recipient_type: individual
+                  to: '16315552222'
+                  type: template
+                  template:
+                    name: hello_world
+                    language:
+                      code: en
+              Template with Product Policy:
+                summary: >
+                  Template message with optional product
+                  policy
+                value:
+                  messaging_product: whatsapp
+                  recipient_type: individual
+                  to: '16315552222'
+                  type: template
+                  template:
+                    name: welcome_offer
+                    language:
+                      code: en_US
+                  product_policy: CLOUD_API_FALLBACK
+                  message_activity_sharing: true
+              Parameterized Template:
+                summary: Template message with parameters
+                value:
+                  messaging_product: whatsapp
+                  recipient_type: individual
+                  to: '16315552222'
+                  type: template
+                  template:
+                    name: promotional_offer
+                    language:
+                      code: en
+                    components:
+                      - 
+                        type: body
+                        parameters:
+                          - 
+                            type: text
+                            text: John Doe
+                          - 
+                            type: currency
+                            currency:
+                              fallback_value: $25.00
+                              code: USD
+                              amount_1000: 25000
+                  product_policy: STRICT
+                  message_activity_sharing: false
+        required: true
+components:
+  schemas:
+    MarketingMessageRequestPayload:
+      type: object
+      required:
+        - messaging_product
+        - recipient_type
+        - to
+        - type
+        - template
+      properties:
+        messaging_product:
+          type: string
+          description: 'Messaging service used. Must be "whatsapp"'
+          example: whatsapp
+          enum:
+            - whatsapp
+        recipient_type:
+          type: string
+          description: 'Type of recipient. Must be "individual"'
+          example: individual
+          enum:
+            - individual
+        to:
+          type: string
+          description: >
+            WhatsApp ID or phone number of the
+            message recipient
+          example: '16315552222'
+        type:
+          type: string
+          description: >
+            Type of message. Must be "template" for
+            marketing messages
+          const: template
+          enum:
+            - template
+        template:
+          type: object
+          description: >
+            Identifies the approved message template
+            to send and supplies values for any
+            variable parts of that template. Use
+            `name` to select the template,
+            `language` to choose the render locale,
+            and `components` to provide header,
+            body, or button parameters when the
+            template defines them.
+          required:
+            - name
+            - language
+          properties:
+            name:
+              type: string
+              description: >
+                Name of the approved message template to
+                send.
+              example: TEMPLATE_NAME
+            language:
+              $ref: '#/components/schemas/LanguageObject'
+              description: >
+                Language in which the template should be
+                rendered.
+            components:
+              type: array
+              description: >
+                Optional list of template components
+                that supply parameter values for
+                variable parts of the template. Add a
+                `header` component for header
+                parameters, a `body` component for body
+                placeholders, and a `button` component
+                for button parameters when the template
+                defines them.
+              example:
+                - 
+                  type: header
+                  parameters:
+                    - 
+                      type: image
+                      image:
+                        link: http(s)://example.com/image.jpg
+                - 
+                  type: body
+                  parameters:
+                    - 
+                      type: text
+                      text: 'Hello {{1}}! Your order of {{2}} is confirmed for {{3}}.'
+                - 
+                  type: button
+                  sub_type: quick_reply
+                  index: '0'
+                  parameters:
+                    - 
+                      type: payload
+                      payload: ORDER_DETAILS_CLICKED
+              items:
+                $ref: '#/components/schemas/TemplateComponent'
+        product_policy:
+          type: string
+          description: Optional product policy setting
+          example: CLOUD_API_FALLBACK
+          enum:
+            - CLOUD_API_FALLBACK
+            - STRICT
+        message_activity_sharing:
+          type: boolean
+          description: >
+            Optional flag to control message
+            activity sharing
+          example: true
+      additionalProperties: false
+    MarketingMessageResponsePayload:
+      type: object
+      properties:
+        contacts:
+          type: array
+          example:
+            - 
+              input: '16315552222'
+              wa_id: '16315552222'
+          items:
+            type: object
+            properties:
+              input:
+                type: string
+                example: '16315552222'
+              wa_id:
+                type: string
+                example: '16315552222'
+        messages:
+          type: array
+          example:
+            - 
+              id: wamid.gBGGSFcCNEOPAgkO_KJ55r4w_ww
+              message_status: accepted
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                example: wamid.gBGGSFcCNEOPAgkO_KJ55r4w_ww
+              message_status:
+                type: string
+                description: |
+                  The status of a WhatsApp message:
+                  - `accepted`: The message has been accepted by WhatsApp and is being processed
+                  - `held_for_quality_assessment`: The message is being held for quality assessment before delivery
+                  - `paused`: The message delivery has been paused
+                enum:
+                  - accepted
+                  - held_for_quality_assessment
+                  - paused
+        messaging_product:
+          type: string
+          example: whatsapp
+  headers:
+    Access-Control-Allow-Origin:
+      description: >
+        CORS policy allowing access from any
+        origin
+      schema:
+        type: string
+        example: '*'
+    Alt-Svc:
+      description: >
+        Alternative service advertisement for
+        HTTP/3
+      schema:
+        type: string
+        example: h3=":443"; ma=86400
+    Cache-Control:
+      description: >
+        Cache control directives for the
+        response
+      schema:
+        type: string
+        example: >
+          private, no-cache, no-store,
+          must-revalidate
+    Connection:
+      description: Connection management directive
+      schema:
+        type: string
+        example: keep-alive
+    Content-Length:
+      description: Size of the response body in bytes
+      schema:
+        type: string
+        example: '25'
+    Date:
+      description: >
+        Date and time when the response was
+        generated
+      schema:
+        type: string
+        example: Fri, 24 Jan 2025 00:48:41 GMT
+    Expires:
+      description: Expiration date for cached responses
+      schema:
+        type: string
+        example: Sat, 01 Jan 2000 00:00:00 GMT
+    Pragma:
+      description: Legacy cache control directive
+      schema:
+        type: string
+        example: no-cache
+    Strict-Transport-Security:
+      description: HSTS header enforcing HTTPS connections
+      schema:
+        type: string
+        example: max-age=15552000; preload
+    Vary:
+      description: >
+        Headers that affect caching and content
+        negotiation
+      schema:
+        type: string
+        example: Accept-Encoding
+    X-FB-Connection-Quality:
+      description: Facebook connection quality metrics
+      schema:
+        type: string
+        example: >
+          EXCELLENT; q=0.9, rtt=7, rtx=0, c=10,
+          mss=1380, tbw=372, tp=-1, tpl=-1,
+          uplat=527, ullat=0
+    X-FB-Debug:
+      description: >
+        Facebook debug information for
+        troubleshooting
+      schema:
+        type: string
+        example: >
+          52zkUgodnaVRhbBE+3RiGz6TnmjmDEGunwYd+vKSc4synE+Xii//dy6twB/7yKgOJiMUuV0OF248UAZ1qL3v0A==
+    facebook-api-version:
+      description: >
+        Facebook Graph API version used for the
+        request
+      schema:
+        type: string
+        example: v22.0
+    x-business-use-case-usage:
+      description: >
+        Business use case usage metrics and rate
+        limiting information
+      schema:
+        type: string
+        example: '{"102290129340398":[{"type":"whatsapp_business_management","call_count":1,"total_cputime":1,"total_time":1,"estimated_time_to_regain_access":0},{"type":"whatsapp","call_count":1,"total_cputime":1,"total_time":1,"estimated_time_to_regain_access":0}]}'
+    x-fb-request-id:
+      description: >
+        Unique identifier for the request for
+        debugging purposes
+      schema:
+        type: string
+        example: AGaOBl2yM-g8gdON-dhzl5y
+    x-fb-rev:
+      description: Facebook internal revision number
+      schema:
+        type: string
+        example: '1019544279'
+    x-fb-trace-id:
+      description: >
+        Facebook trace identifier for request
+        tracking
+      schema:
+        type: string
+        example: E7riEe9OW2e
+  securitySchemes:
+    bearerAuth:
+      type: http
+      description: |
+        System user access token with whatsapp_business_management permission. Format: Bearer YOUR_SYSTEM_USER_ACCESS_TOKEN
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - 
+    bearerAuth: [ ]

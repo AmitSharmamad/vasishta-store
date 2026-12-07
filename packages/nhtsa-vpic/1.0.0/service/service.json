@@ -1,0 +1,212 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://vpic.nhtsa.dot.gov/api",
+  "version": "4.10"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "vpic.nhtsa.dot.gov"
+  ],
+  "allowed_headers": [],
+  "type": "public"
+ },
+ "documents": [
+  {
+   "key": "GET /vehicles/DecodeVin/{vin}",
+   "searchable": "GET /vehicles/DecodeVin/{vin} Decode a VIN Decodes the VIN; the output is a list of key-value pairs (Variable, Value, with VariableId and ValueId; ValueId does not apply to text variables). Supports partial VINs; the 9th digit is not necessary. vin modelyear format",
+   "content": "{\"summary\":\"Decode a VIN\",\"description\":\"Decodes the VIN; the output is a list of key-value pairs (Variable, Value, with VariableId and ValueId; ValueId does not apply to text variables). Supports partial VINs; the 9th digit is not necessary.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/DecodeVin/{vin}\",\"path_params\":{\"vin\":\"string\"},\"query\":{\"modelyear?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "decodes a VIN"
+  },
+  {
+   "key": "GET /vehicles/DecodeVinValues/{vin}",
+   "searchable": "GET /vehicles/DecodeVinValues/{vin} Decode a VIN in flat format Decodes the VIN; the output is one flat record with a field per variable. Supports partial VINs. vin modelyear format",
+   "content": "{\"summary\":\"Decode a VIN in flat format\",\"description\":\"Decodes the VIN; the output is one flat record with a field per variable. Supports partial VINs.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/DecodeVinValues/{vin}\",\"path_params\":{\"vin\":\"string\"},\"query\":{\"modelyear?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "decodes a VIN in flat format"
+  },
+  {
+   "key": "GET /vehicles/DecodeVinExtended/{vin}",
+   "searchable": "GET /vehicles/DecodeVinExtended/{vin} Decode a VIN with extended information Exactly like Decode VIN but provides additional information on variables related to other NHTSA programs like NCSA. vin modelyear format",
+   "content": "{\"summary\":\"Decode a VIN with extended information\",\"description\":\"Exactly like Decode VIN but provides additional information on variables related to other NHTSA programs like NCSA.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/DecodeVinExtended/{vin}\",\"path_params\":{\"vin\":\"string\"},\"query\":{\"modelyear?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "decodes a VIN with extended information"
+  },
+  {
+   "key": "GET /vehicles/DecodeVinValuesExtended/{vin}",
+   "searchable": "GET /vehicles/DecodeVinValuesExtended/{vin} Decode a VIN in flat format with extended information Exactly like Decode VIN (flat format) but provides additional information on variables related to other NHTSA programs like NCSA. vin modelyear format",
+   "content": "{\"summary\":\"Decode a VIN in flat format with extended information\",\"description\":\"Exactly like Decode VIN (flat format) but provides additional information on variables related to other NHTSA programs like NCSA.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/DecodeVinValuesExtended/{vin}\",\"path_params\":{\"vin\":\"string\"},\"query\":{\"modelyear?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "decodes a VIN in flat format with extended information"
+  },
+  {
+   "key": "GET /vehicles/DecodeWMI/{wmi}",
+   "searchable": "GET /vehicles/DecodeWMI/{wmi} Decode a WMI Provides information on the World Manufacturer Identifier for a specific WMI code. wmi format",
+   "content": "{\"summary\":\"Decode a WMI\",\"description\":\"Provides information on the World Manufacturer Identifier for a specific WMI code.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/DecodeWMI/{wmi}\",\"path_params\":{\"wmi\":\"string\"},\"query\":{\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "decodes a WMI"
+  },
+  {
+   "key": "GET /vehicles/GetWMIsForManufacturer/{manufacturer}",
+   "searchable": "GET /vehicles/GetWMIsForManufacturer/{manufacturer} List WMIs for a manufacturer Provides information on all World Manufacturer Identifiers (WMI) for a specified Manufacturer. Only WMIs registered in vPICList are displayed. The docs say both the manufacturer and vehicleType are optional but at least one must be provided; this path form always sends the manufacturer. manufacturer vehicleType format",
+   "content": "{\"summary\":\"List WMIs for a manufacturer\",\"description\":\"Provides information on all World Manufacturer Identifiers (WMI) for a specified Manufacturer. Only WMIs registered in vPICList are displayed. The docs say both the manufacturer and vehicleType are optional but at least one must be provided; this path form always sends the manufacturer.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetWMIsForManufacturer/{manufacturer}\",\"path_params\":{\"manufacturer\":\"string\"},\"query\":{\"vehicleType?\":\"string\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists WMIs for a manufacturer"
+  },
+  {
+   "key": "GET /vehicles/GetAllMakes",
+   "searchable": "GET /vehicles/GetAllMakes List all makes Provides a list of all the Makes available in vPIC Dataset. format",
+   "content": "{\"summary\":\"List all makes\",\"description\":\"Provides a list of all the Makes available in vPIC Dataset.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetAllMakes\",\"query\":{\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists all makes"
+  },
+  {
+   "key": "GET /vehicles/GetParts",
+   "searchable": "GET /vehicles/GetParts List manufacturer submittals (parts 565 and 566) Provides a list of ORGs with letter date in the given range of dates and with the specified Type of ORG. Up to 1000 results are returned at a time; use `page` for more. type fromDate toDate manufacturer page format",
+   "content": "{\"summary\":\"List manufacturer submittals (parts 565 and 566)\",\"description\":\"Provides a list of ORGs with letter date in the given range of dates and with the specified Type of ORG. Up to 1000 results are returned at a time; use `page` for more.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetParts\",\"query\":{\"type\":[565,566],\"fromDate?\":\"string\",\"toDate?\":\"string\",\"manufacturer?\":\"string\",\"page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists manufacturer submittals (parts 565 and 566)"
+  },
+  {
+   "key": "GET /vehicles/GetAllManufacturers",
+   "searchable": "GET /vehicles/GetAllManufacturers List all manufacturers Returns a list of all the Manufacturers available in vPIC Dataset. Results are provided in pages of 100 items; use `page` for the 1st (default), 2nd, 3rd page. ManufacturerType page format",
+   "content": "{\"summary\":\"List all manufacturers\",\"description\":\"Returns a list of all the Manufacturers available in vPIC Dataset. Results are provided in pages of 100 items; use `page` for the 1st (default), 2nd, 3rd page.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetAllManufacturers\",\"query\":{\"ManufacturerType?\":\"string\",\"page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists all manufacturers"
+  },
+  {
+   "key": "GET /vehicles/GetManufacturerDetails/{manufacturer}",
+   "searchable": "GET /vehicles/GetManufacturerDetails/{manufacturer} Get manufacturer details Provides the details for a specific manufacturer or manufacturers. A number matches the Manufacturer's Id exactly and returns one record; a string returns every manufacturer whose name is LIKE it, in pages of 100 items. manufacturer page format",
+   "content": "{\"summary\":\"Get manufacturer details\",\"description\":\"Provides the details for a specific manufacturer or manufacturers. A number matches the Manufacturer's Id exactly and returns one record; a string returns every manufacturer whose name is LIKE it, in pages of 100 items.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetManufacturerDetails/{manufacturer}\",\"path_params\":{\"manufacturer\":\"string\"},\"query\":{\"page?\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "gets manufacturer details"
+  },
+  {
+   "key": "GET /vehicles/GetMakeForManufacturer/{manufacturer}",
+   "searchable": "GET /vehicles/GetMakeForManufacturer/{manufacturer} List makes for a manufacturer Returns all the Makes in the vPIC dataset for the specified manufacturer. manufacturer format",
+   "content": "{\"summary\":\"List makes for a manufacturer\",\"description\":\"Returns all the Makes in the vPIC dataset for the specified manufacturer.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetMakeForManufacturer/{manufacturer}\",\"path_params\":{\"manufacturer\":\"string\"},\"query\":{\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists makes for a manufacturer"
+  },
+  {
+   "key": "GET /vehicles/GetMakesForManufacturerAndYear/{manufacturer}",
+   "searchable": "GET /vehicles/GetMakesForManufacturerAndYear/{manufacturer} List makes for a manufacturer and year Returns all the Makes in the vPIC dataset for a specified manufacturer whose Year From and Year To range cover the specified year. manufacturer year format",
+   "content": "{\"summary\":\"List makes for a manufacturer and year\",\"description\":\"Returns all the Makes in the vPIC dataset for a specified manufacturer whose Year From and Year To range cover the specified year.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetMakesForManufacturerAndYear/{manufacturer}\",\"path_params\":{\"manufacturer\":\"string\"},\"query\":{\"year\":\"integer\",\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists makes for a manufacturer and year"
+  },
+  {
+   "key": "GET /vehicles/GetMakesForVehicleType/{vehicleType}",
+   "searchable": "GET /vehicles/GetMakesForVehicleType/{vehicleType} List makes for a vehicle type Returns all the Makes in the vPIC dataset for a specified vehicle type whose name is LIKE the vehicle type name in vPIC Dataset. vehicleType format",
+   "content": "{\"summary\":\"List makes for a vehicle type\",\"description\":\"Returns all the Makes in the vPIC dataset for a specified vehicle type whose name is LIKE the vehicle type name in vPIC Dataset.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetMakesForVehicleType/{vehicleType}\",\"path_params\":{\"vehicleType\":\"string\"},\"query\":{\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists makes for a vehicle type"
+  },
+  {
+   "key": "GET /vehicles/GetVehicleTypesForMake/{make}",
+   "searchable": "GET /vehicles/GetVehicleTypesForMake/{make} List vehicle types for a make Returns all the Vehicle Types in the vPIC dataset for a specified Make whose name is LIKE the make name in vPIC Dataset. make format",
+   "content": "{\"summary\":\"List vehicle types for a make\",\"description\":\"Returns all the Vehicle Types in the vPIC dataset for a specified Make whose name is LIKE the make name in vPIC Dataset.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetVehicleTypesForMake/{make}\",\"path_params\":{\"make\":\"string\"},\"query\":{\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists vehicle types for a make"
+  },
+  {
+   "key": "GET /vehicles/GetVehicleTypesForMakeId/{makeId}",
+   "searchable": "GET /vehicles/GetVehicleTypesForMakeId/{makeId} List vehicle types for a make id Returns all the Vehicle Types in the vPIC dataset for a specified Make whose ID equals the make ID in vPIC Dataset. makeId format",
+   "content": "{\"summary\":\"List vehicle types for a make id\",\"description\":\"Returns all the Vehicle Types in the vPIC dataset for a specified Make whose ID equals the make ID in vPIC Dataset.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetVehicleTypesForMakeId/{makeId}\",\"path_params\":{\"makeId\":\"integer\"},\"query\":{\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists vehicle types for a make id"
+  },
+  {
+   "key": "GET /vehicles/GetEquipmentPlantCodes",
+   "searchable": "GET /vehicles/GetEquipmentPlantCodes List equipment plant codes Returns assigned Equipment Plant Codes, filtered by Year, Equipment Type and Report Type. year equipmentType reportType format",
+   "content": "{\"summary\":\"List equipment plant codes\",\"description\":\"Returns assigned Equipment Plant Codes, filtered by Year, Equipment Type and Report Type.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetEquipmentPlantCodes\",\"query\":{\"year\":\"integer\",\"equipmentType\":[1,3,13,16],\"reportType\":[\"New\",\"Updated\",\"Closed\",\"All\"],\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists equipment plant codes"
+  },
+  {
+   "key": "GET /vehicles/GetModelsForMake/{make}",
+   "searchable": "GET /vehicles/GetModelsForMake/{make} List models for a make Returns the Models in the vPIC dataset for a specified Make whose name is LIKE the Make in vPIC Dataset. make format",
+   "content": "{\"summary\":\"List models for a make\",\"description\":\"Returns the Models in the vPIC dataset for a specified Make whose name is LIKE the Make in vPIC Dataset.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetModelsForMake/{make}\",\"path_params\":{\"make\":\"string\"},\"query\":{\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists models for a make"
+  },
+  {
+   "key": "GET /vehicles/GetModelsForMakeId/{makeId}",
+   "searchable": "GET /vehicles/GetModelsForMakeId/{makeId} List models for a make id Returns the Models in the vPIC dataset for a specified Make whose Id is EQUAL the MakeId in vPIC Dataset. makeId format",
+   "content": "{\"summary\":\"List models for a make id\",\"description\":\"Returns the Models in the vPIC dataset for a specified Make whose Id is EQUAL the MakeId in vPIC Dataset.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetModelsForMakeId/{makeId}\",\"path_params\":{\"makeId\":\"integer\"},\"query\":{\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists models for a make id"
+  },
+  {
+   "key": "GET /vehicles/GetModelsForMakeYear/make/{make}/modelyear/{modelyear}",
+   "searchable": "GET /vehicles/GetModelsForMakeYear/make/{make}/modelyear/{modelyear} List models for a make and model year Returns the Models in the vPIC dataset for a specified year and Make whose name is LIKE the Make in vPIC Dataset. make modelyear format",
+   "content": "{\"summary\":\"List models for a make and model year\",\"description\":\"Returns the Models in the vPIC dataset for a specified year and Make whose name is LIKE the Make in vPIC Dataset.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetModelsForMakeYear/make/{make}/modelyear/{modelyear}\",\"path_params\":{\"make\":\"string\",\"modelyear\":\"integer\"},\"query\":{\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists models for a make and model year"
+  },
+  {
+   "key": "GET /vehicles/GetModelsForMakeYear/make/{make}/vehicletype/{vehicletype}",
+   "searchable": "GET /vehicles/GetModelsForMakeYear/make/{make}/vehicletype/{vehicletype} List models for a make and vehicle type Returns the Models in the vPIC dataset for a specified vehicle type and Make whose name is LIKE the Make in vPIC Dataset. make vehicletype format",
+   "content": "{\"summary\":\"List models for a make and vehicle type\",\"description\":\"Returns the Models in the vPIC dataset for a specified vehicle type and Make whose name is LIKE the Make in vPIC Dataset.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetModelsForMakeYear/make/{make}/vehicletype/{vehicletype}\",\"path_params\":{\"make\":\"string\",\"vehicletype\":\"string\"},\"query\":{\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists models for a make and vehicle type"
+  },
+  {
+   "key": "GET /vehicles/GetModelsForMakeYear/make/{make}/modelyear/{modelyear}/vehicletype/{vehicletype}",
+   "searchable": "GET /vehicles/GetModelsForMakeYear/make/{make}/modelyear/{modelyear}/vehicletype/{vehicletype} List models for a make, model year and vehicle type Returns the Models in the vPIC dataset for a specified year, vehicle type and Make whose name is LIKE the Make in vPIC Dataset. make modelyear vehicletype format",
+   "content": "{\"summary\":\"List models for a make, model year and vehicle type\",\"description\":\"Returns the Models in the vPIC dataset for a specified year, vehicle type and Make whose name is LIKE the Make in vPIC Dataset.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetModelsForMakeYear/make/{make}/modelyear/{modelyear}/vehicletype/{vehicletype}\",\"path_params\":{\"make\":\"string\",\"modelyear\":\"integer\",\"vehicletype\":\"string\"},\"query\":{\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists models for a make, model year and vehicle type"
+  },
+  {
+   "key": "GET /vehicles/GetModelsForMakeIdYear/makeId/{makeId}/modelyear/{modelyear}",
+   "searchable": "GET /vehicles/GetModelsForMakeIdYear/makeId/{makeId}/modelyear/{modelyear} List models for a make id and model year Returns the Models in the vPIC dataset for a specified year and Make whose Id is EQUAL the MakeId in vPIC Dataset. makeId modelyear format",
+   "content": "{\"summary\":\"List models for a make id and model year\",\"description\":\"Returns the Models in the vPIC dataset for a specified year and Make whose Id is EQUAL the MakeId in vPIC Dataset.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetModelsForMakeIdYear/makeId/{makeId}/modelyear/{modelyear}\",\"path_params\":{\"makeId\":\"integer\",\"modelyear\":\"integer\"},\"query\":{\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists models for a make id and model year"
+  },
+  {
+   "key": "GET /vehicles/GetModelsForMakeIdYear/makeId/{makeId}/vehicletype/{vehicletype}",
+   "searchable": "GET /vehicles/GetModelsForMakeIdYear/makeId/{makeId}/vehicletype/{vehicletype} List models for a make id and vehicle type Returns the Models in the vPIC dataset for a specified vehicle type and Make whose Id is EQUAL the MakeId in vPIC Dataset. makeId vehicletype format",
+   "content": "{\"summary\":\"List models for a make id and vehicle type\",\"description\":\"Returns the Models in the vPIC dataset for a specified vehicle type and Make whose Id is EQUAL the MakeId in vPIC Dataset.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetModelsForMakeIdYear/makeId/{makeId}/vehicletype/{vehicletype}\",\"path_params\":{\"makeId\":\"integer\",\"vehicletype\":\"string\"},\"query\":{\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists models for a make id and vehicle type"
+  },
+  {
+   "key": "GET /vehicles/GetModelsForMakeIdYear/makeId/{makeId}/modelyear/{modelyear}/vehicletype/{vehicletype}",
+   "searchable": "GET /vehicles/GetModelsForMakeIdYear/makeId/{makeId}/modelyear/{modelyear}/vehicletype/{vehicletype} List models for a make id, model year and vehicle type Returns the Models in the vPIC dataset for a specified year, vehicle type and Make whose Id is EQUAL the MakeId in vPIC Dataset. makeId modelyear vehicletype format",
+   "content": "{\"summary\":\"List models for a make id, model year and vehicle type\",\"description\":\"Returns the Models in the vPIC dataset for a specified year, vehicle type and Make whose Id is EQUAL the MakeId in vPIC Dataset.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetModelsForMakeIdYear/makeId/{makeId}/modelyear/{modelyear}/vehicletype/{vehicletype}\",\"path_params\":{\"makeId\":\"integer\",\"modelyear\":\"integer\",\"vehicletype\":\"string\"},\"query\":{\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists models for a make id, model year and vehicle type"
+  },
+  {
+   "key": "GET /vehicles/GetVehicleVariableList",
+   "searchable": "GET /vehicles/GetVehicleVariableList List vehicle variables Provides a list of all the Vehicle related variables that are in vPIC dataset, with the name, description and type of each variable. format",
+   "content": "{\"summary\":\"List vehicle variables\",\"description\":\"Provides a list of all the Vehicle related variables that are in vPIC dataset, with the name, description and type of each variable.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetVehicleVariableList\",\"query\":{\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists vehicle variables"
+  },
+  {
+   "key": "GET /vehicles/GetVehicleVariableValuesList/{variable}",
+   "searchable": "GET /vehicles/GetVehicleVariableValuesList/{variable} List the accepted values of a vehicle variable Provides a list of all the accepted values for a given variable stored in vPIC dataset. Applies only to \"Look up\" type variables. variable format",
+   "content": "{\"summary\":\"List the accepted values of a vehicle variable\",\"description\":\"Provides a list of all the accepted values for a given variable stored in vPIC dataset. Applies only to \\\"Look up\\\" type variables.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetVehicleVariableValuesList/{variable}\",\"path_params\":{\"variable\":\"string\"},\"query\":{\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "lists the accepted values of a vehicle variable"
+  },
+  {
+   "key": "POST /vehicles/DecodeVINValuesBatch/",
+   "searchable": "POST /vehicles/DecodeVINValuesBatch/ Decode a batch of VINs in flat format Decodes a batch of VINs (max 50 VINs per batch) submitted as one string and returns each decode in the same flat format as Decode VIN (flat format). Nothing is stored; it is a read. The body is a posted form. DATA format",
+   "content": "{\"summary\":\"Decode a batch of VINs in flat format\",\"description\":\"Decodes a batch of VINs (max 50 VINs per batch) submitted as one string and returns each decode in the same flat format as Decode VIN (flat format). Nothing is stored; it is a read. The body is a posted form.\",\"api\":{\"method\":\"POST\",\"path\":\"/vehicles/DecodeVINValuesBatch/\",\"body\":{\"DATA\":\"string\",\"format\":[\"JSON\"]}}}",
+   "hitl": true,
+   "label": "decodes a batch of VINs in flat format"
+  },
+  {
+   "key": "GET /vehicles/GetCanadianVehicleSpecifications/",
+   "searchable": "GET /vehicles/GetCanadianVehicleSpecifications/ Get Canadian vehicle specifications The Canadian Vehicle Specifications (CVS): original vehicle dimensions used primarily in collision investigation and reconstruction, compiled annually by Transport Canada. Output fields: MAKE, MODEL, MYR (last two digits of the year the data was compiled), A-G body dimensions, OL overall length, OW overall width, OH overall height, WB wheelbase, TWF/TWR front/rear track width (cm or inch), CW curb weight (kg or lb), WD weight distribution front/rear (%). year make model units format",
+   "content": "{\"summary\":\"Get Canadian vehicle specifications\",\"description\":\"The Canadian Vehicle Specifications (CVS): original vehicle dimensions used primarily in collision investigation and reconstruction, compiled annually by Transport Canada. Output fields: MAKE, MODEL, MYR (last two digits of the year the data was compiled), A-G body dimensions, OL overall length, OW overall width, OH overall height, WB wheelbase, TWF/TWR front/rear track width (cm or inch), CW curb weight (kg or lb), WD weight distribution front/rear (%).\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/GetCanadianVehicleSpecifications/\",\"query\":{\"year\":\"integer\",\"make\":\"string\",\"model?\":\"string\",\"units?\":[\"Metric\",\"US\"],\"format\":[\"json\"]}}}",
+   "hitl": false,
+   "label": "gets canadian vehicle specifications"
+  }
+ ]
+}

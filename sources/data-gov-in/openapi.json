@@ -1,0 +1,102 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Open Government Data Platform India API (api.data.gov.in)",
+  "version": "1.0",
+  "description": "Resource API of the Open Government Data (OGD) Platform India. Every dataset resource that has an API is served at /resource/{resource_id} with the same parameters. The portal publishes one Swagger 2.0 file per resource (https://www.data.gov.in/backend/dataapi/v1/swagger/{resource_id}); this document is the generic form of those files. Data is under the Government Open Data License - India. info.version is nominal: the per-resource files carry no version."
+ },
+ "servers": [
+  {
+   "url": "https://api.data.gov.in"
+  }
+ ],
+ "security": [
+  {
+   "ApiKeyQuery": []
+  }
+ ],
+ "paths": {
+  "/resource/{resource_id}": {
+   "get": {
+    "operationId": "getResourceData",
+    "summary": "Get the records of a dataset resource",
+    "description": "Returns the records of one data.gov.in resource (resource-level data). Page with offset and limit (at most 1000 records per call). Responds 400 for bad input parameters and 403 when forbidden. Find resource IDs in the dataset catalogue on data.gov.in (the API tab of a resource).",
+    "parameters": [
+     {
+      "name": "resource_id",
+      "in": "path",
+      "required": true,
+      "description": "ID of the resource, as shown on its data.gov.in page (a UUID such as 4dbe5667-7b6b-41d7-82af-211562424d9a; some resources use a 32-character hex ID).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": true,
+      "description": "Output format. Use json (xml and csv are also offered).",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json",
+        "xml",
+        "csv"
+       ]
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "description": "Number of records to skip, for pagination.",
+      "schema": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "description": "Maximum number of records to return (0-1000).",
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 1000
+      }
+     },
+     {
+      "name": "filters",
+      "in": "query",
+      "required": false,
+      "description": "Filter the result by field value. Sent as filters[FieldName]=value, one per field, e.g. filters[CompanyStateCode]=.... The filterable fields differ per resource and are listed in that resource's Swagger file on data.gov.in.",
+      "schema": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "string"
+       }
+      },
+      "style": "deepObject",
+      "explode": true
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "ApiKeyQuery": {
+    "type": "apiKey",
+    "in": "query",
+    "name": "api-key",
+    "description": "User API key from the \"My Account\" section of data.gov.in after logging in. (The portal also publishes a sample key that returns at most 10 records at a time.)"
+   }
+  }
+ }
+}

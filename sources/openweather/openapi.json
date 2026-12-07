@@ -1,0 +1,1051 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "OpenWeather API",
+  "version": "2.5 / 3.0 / 4.0",
+  "description": "OpenWeather's weather calls on api.openweathermap.org: current weather and 5 day / 3 hour forecast (data/2.5), One Call 3.0 (deprecated by the vendor in favour of One Call 4.0, still served), One Call 4.0, Geocoding (geo/1.0) and Air Pollution (data/2.5). The API key goes in the appid query parameter on every call. One Call 3.0 and 4.0 need the separate 'One Call API' subscription (1,000 calls a day free, then billed per call)."
+ },
+ "servers": [
+  {
+   "url": "https://api.openweathermap.org"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "appid": {
+    "type": "apiKey",
+    "in": "query",
+    "name": "appid",
+    "description": "Your OpenWeather API key, from the API keys tab of your account page."
+   }
+  }
+ },
+ "security": [
+  {
+   "appid": []
+  }
+ ],
+ "paths": {
+  "/data/2.5/weather": {
+   "get": {
+    "operationId": "getCurrentWeather",
+    "summary": "Get current weather for a location",
+    "description": "Current weather data for one place. Give the place as lat and lon (recommended), or with one of the deprecated built-in geocoder parameters q, id or zip, which still work but get no fixes. The answer is JSON by default; the mode parameter (xml, html) is left out here.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lat",
+      "required": false,
+      "schema": {
+       "type": "number",
+       "minimum": -90,
+       "maximum": 90
+      },
+      "description": "Latitude in decimal degrees, -90 to 90. Use the Geocoding calls to turn a place name or zip code into coordinates."
+     },
+     {
+      "in": "query",
+      "name": "lon",
+      "required": false,
+      "schema": {
+       "type": "number",
+       "minimum": -180,
+       "maximum": 180
+      },
+      "description": "Longitude in decimal degrees, -180 to 180."
+     },
+     {
+      "in": "query",
+      "name": "q",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Deprecated built-in geocoder: city name, optionally followed by state code (US only) and ISO 3166 country code, comma-separated, e.g. London,GB. Prefer lat and lon."
+     },
+     {
+      "in": "query",
+      "name": "id",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Deprecated built-in geocoder: city ID from OpenWeather's city.list.json.gz. Prefer lat and lon."
+     },
+     {
+      "in": "query",
+      "name": "zip",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Deprecated built-in geocoder: zip code and ISO 3166 country code, comma-separated, e.g. 94040,US. Without a country, USA is assumed. Prefer lat and lon."
+     },
+     {
+      "in": "query",
+      "name": "units",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "standard",
+        "metric",
+        "imperial"
+       ]
+      },
+      "description": "Units of measurement. standard (default): Kelvin, m/s. metric: Celsius, m/s. imperial: Fahrenheit, miles/hour."
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Language of the description text (and city name where given). Codes: sq, af, ar, az, eu, be, bg, ca, zh_cn, zh_tw, hr, cz, da, nl, en, fi, fr, gl, de, el, he, hi, hu, is, id, it, ja, kr, ku, la, lt, mk, no, fa, pl, pt, pt_br, ro, ru, sr, sk, sl, sp (or es), sv (or se), th, tr, ua (or uk), vi, zu."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/2.5/forecast": {
+   "get": {
+    "operationId": "getForecast5Day",
+    "summary": "Get the 5 day / 3 hour forecast for a location",
+    "description": "Forecast for 5 days with data every 3 hours. Give the place as lat and lon (recommended), or with one of the deprecated built-in geocoder parameters q, id or zip, which still work but get no fixes. The answer is JSON by default; the mode parameter (xml, html) is left out here.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lat",
+      "required": false,
+      "schema": {
+       "type": "number",
+       "minimum": -90,
+       "maximum": 90
+      },
+      "description": "Latitude in decimal degrees, -90 to 90. Use the Geocoding calls to turn a place name or zip code into coordinates."
+     },
+     {
+      "in": "query",
+      "name": "lon",
+      "required": false,
+      "schema": {
+       "type": "number",
+       "minimum": -180,
+       "maximum": 180
+      },
+      "description": "Longitude in decimal degrees, -180 to 180."
+     },
+     {
+      "in": "query",
+      "name": "q",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Deprecated built-in geocoder: city name, optionally followed by state code (US only) and ISO 3166 country code, comma-separated, e.g. London,GB. Prefer lat and lon."
+     },
+     {
+      "in": "query",
+      "name": "id",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Deprecated built-in geocoder: city ID from OpenWeather's city.list.json.gz. Prefer lat and lon."
+     },
+     {
+      "in": "query",
+      "name": "zip",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Deprecated built-in geocoder: zip code and ISO 3166 country code, comma-separated, e.g. 94040,US. Without a country, USA is assumed. Prefer lat and lon."
+     },
+     {
+      "in": "query",
+      "name": "cnt",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Number of timestamps to return."
+     },
+     {
+      "in": "query",
+      "name": "units",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "standard",
+        "metric",
+        "imperial"
+       ]
+      },
+      "description": "Units of measurement. standard (default): Kelvin, m/s. metric: Celsius, m/s. imperial: Fahrenheit, miles/hour."
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Language of the description text (and city name where given). Codes: sq, af, ar, az, eu, be, bg, ca, zh_cn, zh_tw, hr, cz, da, nl, en, fi, fr, gl, de, el, he, hi, hu, is, id, it, ja, kr, ku, la, lt, mk, no, fa, pl, pt, pt_br, ro, ru, sr, sk, sl, sp (or es), sv (or se), th, tr, ua (or uk), vi, zu."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/3.0/onecall": {
+   "get": {
+    "operationId": "getOneCall3",
+    "summary": "Get current weather, forecasts and alerts (One Call 3.0)",
+    "description": "One Call 3.0 (deprecated by OpenWeather; One Call 4.0 is recommended for new work). Returns in one answer: current weather, minute forecast for 1 hour, hourly forecast for 48 hours, daily forecast for 8 days and government weather alerts. Use exclude to drop parts; exclude=current,minutely,hourly,daily returns alerts only. Needs the One Call API subscription.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lat",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -90,
+       "maximum": 90
+      },
+      "description": "Latitude in decimal degrees, -90 to 90. Use the Geocoding calls to turn a place name or zip code into coordinates."
+     },
+     {
+      "in": "query",
+      "name": "lon",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -180,
+       "maximum": 180
+      },
+      "description": "Longitude in decimal degrees, -180 to 180."
+     },
+     {
+      "in": "query",
+      "name": "exclude",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Parts to leave out, comma-separated without spaces. Values: current, minutely, hourly, daily, alerts."
+     },
+     {
+      "in": "query",
+      "name": "units",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "standard",
+        "metric",
+        "imperial"
+       ]
+      },
+      "description": "Units of measurement. standard (default): Kelvin, m/s. metric: Celsius, m/s. imperial: Fahrenheit, miles/hour."
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Language of the description text (and city name where given). Codes: sq, af, ar, az, eu, be, bg, ca, zh_cn, zh_tw, hr, cz, da, nl, en, fi, fr, gl, de, el, he, hi, hu, is, id, it, ja, kr, ku, la, lt, mk, no, fa, pl, pt, pt_br, ro, ru, sr, sk, sl, sp (or es), sv (or se), th, tr, ua (or uk), vi, zu."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/3.0/onecall/timemachine": {
+   "get": {
+    "operationId": "getOneCall3Timemachine",
+    "summary": "Get weather for one past or near-future timestamp (One Call 3.0)",
+    "description": "One Call 3.0 (deprecated). Weather for a single timestamp, available from 1 January 1979 up to 4 days ahead. Each answer holds data for one timestamp only. Needs the One Call API subscription.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lat",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -90,
+       "maximum": 90
+      },
+      "description": "Latitude in decimal degrees, -90 to 90. Use the Geocoding calls to turn a place name or zip code into coordinates."
+     },
+     {
+      "in": "query",
+      "name": "lon",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -180,
+       "maximum": 180
+      },
+      "description": "Longitude in decimal degrees, -180 to 180."
+     },
+     {
+      "in": "query",
+      "name": "dt",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Timestamp as Unix time, UTC. From 1 January 1979 up to 4 days ahead."
+     },
+     {
+      "in": "query",
+      "name": "units",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "standard",
+        "metric",
+        "imperial"
+       ]
+      },
+      "description": "Units of measurement. standard (default): Kelvin, m/s. metric: Celsius, m/s. imperial: Fahrenheit, miles/hour."
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Language of the description text (and city name where given). Codes: sq, af, ar, az, eu, be, bg, ca, zh_cn, zh_tw, hr, cz, da, nl, en, fi, fr, gl, de, el, he, hi, hu, is, id, it, ja, kr, ku, la, lt, mk, no, fa, pl, pt, pt_br, ro, ru, sr, sk, sl, sp (or es), sv (or se), th, tr, ua (or uk), vi, zu."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/3.0/onecall/day_summary": {
+   "get": {
+    "operationId": "getOneCall3DaySummary",
+    "summary": "Get aggregated weather for one day (One Call 3.0)",
+    "description": "One Call 3.0 (deprecated). Aggregated weather data for one date, available from 2 January 1979 up to 1.5 years ahead. Needs the One Call API subscription.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lat",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -90,
+       "maximum": 90
+      },
+      "description": "Latitude in decimal degrees, -90 to 90. Use the Geocoding calls to turn a place name or zip code into coordinates."
+     },
+     {
+      "in": "query",
+      "name": "lon",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -180,
+       "maximum": 180
+      },
+      "description": "Longitude in decimal degrees, -180 to 180."
+     },
+     {
+      "in": "query",
+      "name": "date",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Date as YYYY-MM-DD. From 1979-01-02 up to 1.5 years ahead."
+     },
+     {
+      "in": "query",
+      "name": "tz",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Timezone as +XX:XX or -XX:XX, to override the one detected from the coordinates; it shifts the morning, afternoon, evening and night values."
+     },
+     {
+      "in": "query",
+      "name": "units",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "standard",
+        "metric",
+        "imperial"
+       ]
+      },
+      "description": "Units of measurement. standard (default): Kelvin, m/s. metric: Celsius, m/s. imperial: Fahrenheit, miles/hour."
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Language of the description text (and city name where given). Codes: sq, af, ar, az, eu, be, bg, ca, zh_cn, zh_tw, hr, cz, da, nl, en, fi, fr, gl, de, el, he, hi, hu, is, id, it, ja, kr, ku, la, lt, mk, no, fa, pl, pt, pt_br, ro, ru, sr, sk, sl, sp (or es), sv (or se), th, tr, ua (or uk), vi, zu."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/3.0/onecall/overview": {
+   "get": {
+    "operationId": "getOneCall3Overview",
+    "summary": "Get a written weather overview for today or tomorrow (One Call 3.0)",
+    "description": "One Call 3.0 (deprecated). A human-readable AI weather summary for today or tomorrow. Needs the One Call API subscription.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lat",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -90,
+       "maximum": 90
+      },
+      "description": "Latitude in decimal degrees, -90 to 90. Use the Geocoding calls to turn a place name or zip code into coordinates."
+     },
+     {
+      "in": "query",
+      "name": "lon",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -180,
+       "maximum": 180
+      },
+      "description": "Longitude in decimal degrees, -180 to 180."
+     },
+     {
+      "in": "query",
+      "name": "date",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Date as YYYY-MM-DD; only today or tomorrow. Defaults to the current date in the location's timezone."
+     },
+     {
+      "in": "query",
+      "name": "units",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "standard",
+        "metric",
+        "imperial"
+       ]
+      },
+      "description": "Units of measurement. standard (default): Kelvin, m/s. metric: Celsius, m/s. imperial: Fahrenheit, miles/hour."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/4.0/onecall/current": {
+   "get": {
+    "operationId": "getOneCall4Current",
+    "summary": "Get current weather (One Call 4.0)",
+    "description": "One Call 4.0. Current conditions for a location, one record. Needs the One Call API subscription. Errors: 400 invalid parameters, 401 bad key, 404 no data, 429 quota exceeded.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lat",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -90,
+       "maximum": 90
+      },
+      "description": "Latitude in decimal degrees, -90 to 90. Use the Geocoding calls to turn a place name or zip code into coordinates."
+     },
+     {
+      "in": "query",
+      "name": "lon",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -180,
+       "maximum": 180
+      },
+      "description": "Longitude in decimal degrees, -180 to 180."
+     },
+     {
+      "in": "query",
+      "name": "units",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "standard",
+        "metric",
+        "imperial"
+       ]
+      },
+      "description": "Units of measurement. standard (default): Kelvin, m/s. metric: Celsius, m/s. imperial: Fahrenheit, miles/hour."
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Language of the description text (and city name where given). Codes: sq, af, ar, az, eu, be, bg, ca, zh_cn, zh_tw, hr, cz, da, nl, en, fi, fr, gl, de, el, he, hi, hu, is, id, it, ja, kr, ku, la, lt, mk, no, fa, pl, pt, pt_br, ro, ru, sr, sk, sl, sp (or es), sv (or se), th, tr, ua (or uk), vi, zu."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/4.0/onecall/timeline/1min": {
+   "get": {
+    "operationId": "getOneCall4Timeline1min",
+    "summary": "Get the minute-by-minute forecast for the next hour (One Call 4.0)",
+    "description": "One Call 4.0. Minute forecast for the next 60 minutes, up to 60 records. Needs the One Call API subscription.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lat",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -90,
+       "maximum": 90
+      },
+      "description": "Latitude in decimal degrees, -90 to 90. Use the Geocoding calls to turn a place name or zip code into coordinates."
+     },
+     {
+      "in": "query",
+      "name": "lon",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -180,
+       "maximum": 180
+      },
+      "description": "Longitude in decimal degrees, -180 to 180."
+     },
+     {
+      "in": "query",
+      "name": "units",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "standard",
+        "metric",
+        "imperial"
+       ]
+      },
+      "description": "Units of measurement. standard (default): Kelvin, m/s. metric: Celsius, m/s. imperial: Fahrenheit, miles/hour."
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Language of the description text (and city name where given). Codes: sq, af, ar, az, eu, be, bg, ca, zh_cn, zh_tw, hr, cz, da, nl, en, fi, fr, gl, de, el, he, hi, hu, is, id, it, ja, kr, ku, la, lt, mk, no, fa, pl, pt, pt_br, ro, ru, sr, sk, sl, sp (or es), sv (or se), th, tr, ua (or uk), vi, zu."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/4.0/onecall/timeline/15min": {
+   "get": {
+    "operationId": "getOneCall4Timeline15min",
+    "summary": "Get the 15-minute forecast for the next 48 hours (One Call 4.0)",
+    "description": "One Call 4.0. 15-minute steps for the next 48 hours, up to 50 records per answer. When more records exist the answer carries a ready-made next (and prev) URL; each such request counts as a separate call. Needs the One Call API subscription.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lat",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -90,
+       "maximum": 90
+      },
+      "description": "Latitude in decimal degrees, -90 to 90. Use the Geocoding calls to turn a place name or zip code into coordinates."
+     },
+     {
+      "in": "query",
+      "name": "lon",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -180,
+       "maximum": 180
+      },
+      "description": "Longitude in decimal degrees, -180 to 180."
+     },
+     {
+      "in": "query",
+      "name": "start",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Starting point in UTC; current time if omitted. The generated next/prev URLs carry it as Unix time; the docs do not state the accepted formats."
+     },
+     {
+      "in": "query",
+      "name": "units",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "standard",
+        "metric",
+        "imperial"
+       ]
+      },
+      "description": "Units of measurement. standard (default): Kelvin, m/s. metric: Celsius, m/s. imperial: Fahrenheit, miles/hour."
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Language of the description text (and city name where given). Codes: sq, af, ar, az, eu, be, bg, ca, zh_cn, zh_tw, hr, cz, da, nl, en, fi, fr, gl, de, el, he, hi, hu, is, id, it, ja, kr, ku, la, lt, mk, no, fa, pl, pt, pt_br, ro, ru, sr, sk, sl, sp (or es), sv (or se), th, tr, ua (or uk), vi, zu."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/4.0/onecall/timeline/1h": {
+   "get": {
+    "operationId": "getOneCall4Timeline1h",
+    "summary": "Get the hourly weather timeline, past and forecast (One Call 4.0)",
+    "description": "One Call 4.0. Hourly records, up to 20 per answer, covering 47+ years of history and 48 hours of forecast. The answer carries next and prev URLs when more records exist in that direction; each such request counts as a separate call. Needs the One Call API subscription.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lat",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -90,
+       "maximum": 90
+      },
+      "description": "Latitude in decimal degrees, -90 to 90. Use the Geocoding calls to turn a place name or zip code into coordinates."
+     },
+     {
+      "in": "query",
+      "name": "lon",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -180,
+       "maximum": 180
+      },
+      "description": "Longitude in decimal degrees, -180 to 180."
+     },
+     {
+      "in": "query",
+      "name": "start",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Starting point in UTC; current time if omitted. The generated next/prev URLs carry it as Unix time; the docs do not state the accepted formats."
+     },
+     {
+      "in": "query",
+      "name": "units",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "standard",
+        "metric",
+        "imperial"
+       ]
+      },
+      "description": "Units of measurement. standard (default): Kelvin, m/s. metric: Celsius, m/s. imperial: Fahrenheit, miles/hour."
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Language of the description text (and city name where given). Codes: sq, af, ar, az, eu, be, bg, ca, zh_cn, zh_tw, hr, cz, da, nl, en, fi, fr, gl, de, el, he, hi, hu, is, id, it, ja, kr, ku, la, lt, mk, no, fa, pl, pt, pt_br, ro, ru, sr, sk, sl, sp (or es), sv (or se), th, tr, ua (or uk), vi, zu."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/4.0/onecall/timeline/1day": {
+   "get": {
+    "operationId": "getOneCall4Timeline1day",
+    "summary": "Get the daily weather timeline, past and forecast (One Call 4.0)",
+    "description": "One Call 4.0. Daily records, up to 10 per answer, covering 47+ years of history and up to 1.5 years ahead. The answer carries next and prev URLs when more records exist in that direction; each such request counts as a separate call. Needs the One Call API subscription.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lat",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -90,
+       "maximum": 90
+      },
+      "description": "Latitude in decimal degrees, -90 to 90. Use the Geocoding calls to turn a place name or zip code into coordinates."
+     },
+     {
+      "in": "query",
+      "name": "lon",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -180,
+       "maximum": 180
+      },
+      "description": "Longitude in decimal degrees, -180 to 180."
+     },
+     {
+      "in": "query",
+      "name": "start",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Starting point in UTC; current time if omitted. The generated next/prev URLs carry it as Unix time; the docs do not state the accepted formats."
+     },
+     {
+      "in": "query",
+      "name": "units",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "standard",
+        "metric",
+        "imperial"
+       ]
+      },
+      "description": "Units of measurement. standard (default): Kelvin, m/s. metric: Celsius, m/s. imperial: Fahrenheit, miles/hour."
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Language of the description text (and city name where given). Codes: sq, af, ar, az, eu, be, bg, ca, zh_cn, zh_tw, hr, cz, da, nl, en, fi, fr, gl, de, el, he, hi, hu, is, id, it, ja, kr, ku, la, lt, mk, no, fa, pl, pt, pt_br, ro, ru, sr, sk, sl, sp (or es), sv (or se), th, tr, ua (or uk), vi, zu."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/4.0/onecall/alert/{alert_id}": {
+   "get": {
+    "operationId": "getOneCall4Alert",
+    "summary": "Get the details of a weather alert (One Call 4.0)",
+    "description": "One Call 4.0. Full information for one government weather alert. Alert IDs come from the alerts arrays of the other One Call 4.0 answers. Alerts are in English by default; some agencies publish only in a local language. Needs the One Call API subscription.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "alert_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Alert ID taken from an alerts array in another One Call 4.0 answer."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/geo/1.0/direct": {
+   "get": {
+    "operationId": "geocodeDirect",
+    "summary": "Find coordinates for a place name",
+    "description": "Direct geocoding: turns a city name (optionally with state and country) into coordinates; up to 5 matching locations are returned.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "q",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "City name, state code (US only) and ISO 3166 country code, comma-separated, e.g. London,GB."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 5
+      },
+      "description": "Number of locations to return, up to 5."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/geo/1.0/zip": {
+   "get": {
+    "operationId": "geocodeZip",
+    "summary": "Find coordinates for a zip or post code",
+    "description": "Geocoding by zip/post code: returns the coordinates of the area.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "zip",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Zip/post code and ISO 3166 country code, comma-separated, e.g. E14,GB."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/geo/1.0/reverse": {
+   "get": {
+    "operationId": "geocodeReverse",
+    "summary": "Find place names for coordinates",
+    "description": "Reverse geocoding: returns the names of the locations at or near the given coordinates.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lat",
+      "required": true,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Latitude in decimal degrees."
+     },
+     {
+      "in": "query",
+      "name": "lon",
+      "required": true,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Longitude in decimal degrees."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Number of location names to return."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/2.5/air_pollution": {
+   "get": {
+    "operationId": "getAirPollution",
+    "summary": "Get current air pollution for a location",
+    "description": "Current air pollution data for the given coordinates.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lat",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -90,
+       "maximum": 90
+      },
+      "description": "Latitude in decimal degrees, -90 to 90. Use the Geocoding calls to turn a place name or zip code into coordinates."
+     },
+     {
+      "in": "query",
+      "name": "lon",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -180,
+       "maximum": 180
+      },
+      "description": "Longitude in decimal degrees, -180 to 180."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/2.5/air_pollution/forecast": {
+   "get": {
+    "operationId": "getAirPollutionForecast",
+    "summary": "Get the air pollution forecast for a location",
+    "description": "Hourly air pollution forecast for the next 4 days.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lat",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -90,
+       "maximum": 90
+      },
+      "description": "Latitude in decimal degrees, -90 to 90. Use the Geocoding calls to turn a place name or zip code into coordinates."
+     },
+     {
+      "in": "query",
+      "name": "lon",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -180,
+       "maximum": 180
+      },
+      "description": "Longitude in decimal degrees, -180 to 180."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/2.5/air_pollution/history": {
+   "get": {
+    "operationId": "getAirPollutionHistory",
+    "summary": "Get past air pollution for a location",
+    "description": "Hourly air pollution data between two timestamps. History is available from 27 November 2020.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lat",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -90,
+       "maximum": 90
+      },
+      "description": "Latitude in decimal degrees, -90 to 90. Use the Geocoding calls to turn a place name or zip code into coordinates."
+     },
+     {
+      "in": "query",
+      "name": "lon",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "minimum": -180,
+       "maximum": 180
+      },
+      "description": "Longitude in decimal degrees, -180 to 180."
+     },
+     {
+      "in": "query",
+      "name": "start",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Start of the period as Unix time, UTC, e.g. 1606488670."
+     },
+     {
+      "in": "query",
+      "name": "end",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "End of the period as Unix time, UTC, e.g. 1606747870."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ }
+}

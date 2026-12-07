@@ -1,0 +1,887 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://docs.superhuman.com/apis/v1",
+  "version": "1.7.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "docs.superhuman.com"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "GET /categories",
+   "searchable": "GET /categories Get doc categories Gets all available doc categories.",
+   "content": "{\"summary\":\"Get doc categories\",\"description\":\"Gets all available doc categories.\",\"api\":{\"method\":\"GET\",\"path\":\"/categories\"}}",
+   "hitl": false,
+   "label": "gets doc categories"
+  },
+  {
+   "key": "GET /docs",
+   "searchable": "GET /docs List available docs Returns a list of documents accessible by the user, and which they have opened at least once. These are returned in the same order as on the docs page: reverse chronological by the latest event relevant to the user (last viewed, edited, or shared).\n isOwner isPublished query sourceDoc isStarred inGallery workspaceId folderId minimumAccess limit pageToken",
+   "content": "{\"summary\":\"List available docs\",\"description\":\"Returns a list of documents accessible by the user, and which they have opened at least once. These are returned in the same order as on the docs page: reverse chronological by the latest event relevant to the user (last viewed, edited, or shared).\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/docs\",\"query\":{\"isOwner?\":\"boolean\",\"isPublished?\":\"boolean\",\"query?\":\"string\",\"sourceDoc?\":\"string\",\"isStarred?\":\"boolean\",\"inGallery?\":\"boolean\",\"workspaceId?\":\"string\",\"folderId?\":\"string\",\"minimumAccess?\":[\"readonly\",\"write\",\"comment\"],\"limit?\":\"integer\",\"pageToken?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists available docs"
+  },
+  {
+   "key": "POST /docs",
+   "searchable": "POST /docs Create doc Creates a new document, optionally copying an existing document. Note that creating a document requires you to be a Doc Maker in the applicable workspace (or be auto-promoted to one).\n title sourceDoc timezone folderId initialPage",
+   "content": "{\"summary\":\"Create doc\",\"description\":\"Creates a new document, optionally copying an existing document. Note that creating a document requires you to be a Doc Maker in the applicable workspace (or be auto-promoted to one).\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/docs\",\"body\":{\"title?\":\"string\",\"sourceDoc?\":\"string\",\"timezone?\":\"string\",\"folderId?\":\"string\",\"initialPage?\":{\"name?\":\"string\",\"subtitle?\":\"string\",\"iconName?\":\"string\",\"imageUrl?\":\"string\",\"parentPageId?\":\"string\",\"pageContent?\":[{\"type\":[\"canvas\"],\"canvasContent\":{\"format\":[\"html\",\"markdown\"],\"content\":\"string\"}},{\"type\":[\"embed\"],\"url\":\"string\",\"renderMethod?\":[\"compatibility\",\"standard\"]},[{\"type\":[\"syncPage\"],\"mode\":[\"page\"],\"includeSubpages\":\"boolean\",\"sourcePageId\":\"string\",\"sourceDocId\":\"string\"},{\"type\":[\"syncPage\"],\"mode\":[\"document\"],\"sourceDocId\":\"string\"}]]}}}}",
+   "hitl": true,
+   "label": "creates doc"
+  },
+  {
+   "key": "GET /docs/{docId}",
+   "searchable": "GET /docs/{docId} Get info about a doc Returns metadata for the specified doc. docId",
+   "content": "{\"summary\":\"Get info about a doc\",\"description\":\"Returns metadata for the specified doc.\",\"api\":{\"method\":\"GET\",\"path\":\"/docs/{docId}\",\"path_params\":{\"docId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets info about a doc"
+  },
+  {
+   "key": "DELETE /docs/{docId}",
+   "searchable": "DELETE /docs/{docId} Delete doc Deletes a doc. docId",
+   "content": "{\"summary\":\"Delete doc\",\"description\":\"Deletes a doc.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/docs/{docId}\",\"path_params\":{\"docId\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes doc"
+  },
+  {
+   "key": "PATCH /docs/{docId}",
+   "searchable": "PATCH /docs/{docId} Update doc Updates metadata for a doc. Note that updating a doc title requires you to be a Doc Maker in the applicable workspace. docId title iconName",
+   "content": "{\"summary\":\"Update doc\",\"description\":\"Updates metadata for a doc. Note that updating a doc title requires you to be a Doc Maker in the applicable workspace.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/docs/{docId}\",\"path_params\":{\"docId\":\"string\"},\"body\":{\"title?\":\"string\",\"iconName?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates doc"
+  },
+  {
+   "key": "GET /docs/{docId}/acl/metadata",
+   "searchable": "GET /docs/{docId}/acl/metadata Get sharing metadata Returns metadata associated with sharing for this document. docId",
+   "content": "{\"summary\":\"Get sharing metadata\",\"description\":\"Returns metadata associated with sharing for this document.\",\"api\":{\"method\":\"GET\",\"path\":\"/docs/{docId}/acl/metadata\",\"path_params\":{\"docId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets sharing metadata"
+  },
+  {
+   "key": "GET /docs/{docId}/acl/permissions",
+   "searchable": "GET /docs/{docId}/acl/permissions List permissions Returns a list of permissions for this document. docId limit pageToken",
+   "content": "{\"summary\":\"List permissions\",\"description\":\"Returns a list of permissions for this document.\",\"api\":{\"method\":\"GET\",\"path\":\"/docs/{docId}/acl/permissions\",\"path_params\":{\"docId\":\"string\"},\"query\":{\"limit?\":\"integer\",\"pageToken?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists permissions"
+  },
+  {
+   "key": "POST /docs/{docId}/acl/permissions",
+   "searchable": "POST /docs/{docId}/acl/permissions Add permission Adds a new permission to the doc.\n docId access principal suppressEmail",
+   "content": "{\"summary\":\"Add permission\",\"description\":\"Adds a new permission to the doc.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/docs/{docId}/acl/permissions\",\"path_params\":{\"docId\":\"string\"},\"body\":{\"access\":[\"readonly\",\"write\",\"comment\"],\"principal\":[{\"type\":[\"email\"],\"email\":\"string\"},{\"type\":[\"group\"],\"groupId\":\"string\"},{\"type\":[\"domain\"],\"domain\":\"string\"},{\"type\":[\"workspace\"],\"workspaceId\":\"string\"},{\"type\":[\"anyone\"]}],\"suppressEmail?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "adds permission"
+  },
+  {
+   "key": "DELETE /docs/{docId}/acl/permissions/{permissionId}",
+   "searchable": "DELETE /docs/{docId}/acl/permissions/{permissionId} Delete permission Deletes an existing permission.\n docId permissionId",
+   "content": "{\"summary\":\"Delete permission\",\"description\":\"Deletes an existing permission.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/docs/{docId}/acl/permissions/{permissionId}\",\"path_params\":{\"docId\":\"string\",\"permissionId\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes permission"
+  },
+  {
+   "key": "GET /docs/{docId}/acl/principals/search",
+   "searchable": "GET /docs/{docId}/acl/principals/search Search principals Searches for user and group principals matching the query that this doc can be shared with.\nAt most 20 results will be returned for both users and groups. If no query is given then no results are returned.\n docId query",
+   "content": "{\"summary\":\"Search principals\",\"description\":\"Searches for user and group principals matching the query that this doc can be shared with.\\nAt most 20 results will be returned for both users and groups. If no query is given then no results are returned.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/docs/{docId}/acl/principals/search\",\"path_params\":{\"docId\":\"string\"},\"query\":{\"query?\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches principals"
+  },
+  {
+   "key": "GET /docs/{docId}/acl/settings",
+   "searchable": "GET /docs/{docId}/acl/settings Get ACL settings Returns settings associated with ACLs for this document. docId",
+   "content": "{\"summary\":\"Get ACL settings\",\"description\":\"Returns settings associated with ACLs for this document.\",\"api\":{\"method\":\"GET\",\"path\":\"/docs/{docId}/acl/settings\",\"path_params\":{\"docId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets ACL settings"
+  },
+  {
+   "key": "PATCH /docs/{docId}/acl/settings",
+   "searchable": "PATCH /docs/{docId}/acl/settings Update ACL settings Update settings associated with ACLs for this document. docId allowEditorsToChangePermissions allowCopying allowViewersToRequestEditing",
+   "content": "{\"summary\":\"Update ACL settings\",\"description\":\"Update settings associated with ACLs for this document.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/docs/{docId}/acl/settings\",\"path_params\":{\"docId\":\"string\"},\"body\":{\"allowEditorsToChangePermissions?\":\"boolean\",\"allowCopying?\":\"boolean\",\"allowViewersToRequestEditing?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates ACL settings"
+  },
+  {
+   "key": "PUT /docs/{docId}/publish",
+   "searchable": "PUT /docs/{docId}/publish Publish doc Update publish settings for a doc. docId slug discoverable categoryNames mode",
+   "content": "{\"summary\":\"Publish doc\",\"description\":\"Update publish settings for a doc.\",\"api\":{\"method\":\"PUT\",\"path\":\"/docs/{docId}/publish\",\"path_params\":{\"docId\":\"string\"},\"body\":{\"slug?\":\"string\",\"discoverable?\":\"boolean\",\"categoryNames?\":[\"string\"],\"mode?\":[\"view\",\"play\",\"edit\"]}}}",
+   "hitl": true,
+   "label": "publishes doc"
+  },
+  {
+   "key": "DELETE /docs/{docId}/publish",
+   "searchable": "DELETE /docs/{docId}/publish Unpublish doc Unpublishes a doc. docId",
+   "content": "{\"summary\":\"Unpublish doc\",\"description\":\"Unpublishes a doc.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/docs/{docId}/publish\",\"path_params\":{\"docId\":\"string\"}}}",
+   "hitl": true,
+   "label": "unpublishes doc"
+  },
+  {
+   "key": "GET /docs/{docId}/pages",
+   "searchable": "GET /docs/{docId}/pages List pages Returns a list of pages in a document. docId limit pageToken includeSectionIds",
+   "content": "{\"summary\":\"List pages\",\"description\":\"Returns a list of pages in a document.\",\"api\":{\"method\":\"GET\",\"path\":\"/docs/{docId}/pages\",\"path_params\":{\"docId\":\"string\"},\"query\":{\"limit?\":\"integer\",\"pageToken?\":\"string\",\"includeSectionIds?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists pages"
+  },
+  {
+   "key": "POST /docs/{docId}/pages",
+   "searchable": "POST /docs/{docId}/pages Create a page Create a new page in a doc. Note that creating a page requires you to be a Doc Maker in the applicable workspace.\n docId name subtitle iconName imageUrl parentPageId pageContent",
+   "content": "{\"summary\":\"Create a page\",\"description\":\"Create a new page in a doc. Note that creating a page requires you to be a Doc Maker in the applicable workspace.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/docs/{docId}/pages\",\"path_params\":{\"docId\":\"string\"},\"body\":{\"name?\":\"string\",\"subtitle?\":\"string\",\"iconName?\":\"string\",\"imageUrl?\":\"string\",\"parentPageId?\":\"string\",\"pageContent?\":[{\"type\":[\"canvas\"],\"canvasContent\":{\"format\":[\"html\",\"markdown\"],\"content\":\"string\"}},{\"type\":[\"embed\"],\"url\":\"string\",\"renderMethod?\":[\"compatibility\",\"standard\"]},[{\"type\":[\"syncPage\"],\"mode\":[\"page\"],\"includeSubpages\":\"boolean\",\"sourcePageId\":\"string\",\"sourceDocId\":\"string\"},{\"type\":[\"syncPage\"],\"mode\":[\"document\"],\"sourceDocId\":\"string\"}]]}}}",
+   "hitl": true,
+   "label": "creates a page"
+  },
+  {
+   "key": "GET /docs/{docId}/pages/{pageIdOrName}",
+   "searchable": "GET /docs/{docId}/pages/{pageIdOrName} Get a page Returns details about a page. docId pageIdOrName",
+   "content": "{\"summary\":\"Get a page\",\"description\":\"Returns details about a page.\",\"api\":{\"method\":\"GET\",\"path\":\"/docs/{docId}/pages/{pageIdOrName}\",\"path_params\":{\"docId\":\"string\",\"pageIdOrName\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a page"
+  },
+  {
+   "key": "PUT /docs/{docId}/pages/{pageIdOrName}",
+   "searchable": "PUT /docs/{docId}/pages/{pageIdOrName} Update a page Update properties for a page. Note that updating a page title or icon requires you to be a Doc Maker in the applicable workspace.\n docId pageIdOrName name subtitle iconName imageUrl isHidden contentUpdate",
+   "content": "{\"summary\":\"Update a page\",\"description\":\"Update properties for a page. Note that updating a page title or icon requires you to be a Doc Maker in the applicable workspace.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/docs/{docId}/pages/{pageIdOrName}\",\"path_params\":{\"docId\":\"string\",\"pageIdOrName\":\"string\"},\"body\":{\"name?\":\"string\",\"subtitle?\":\"string\",\"iconName?\":\"string\",\"imageUrl?\":\"string\",\"isHidden?\":\"boolean\",\"contentUpdate?\":{\"insertionMode\":[\"append\",\"prepend\",\"replace\"],\"elementId?\":\"string\",\"canvasContent\":{\"format\":[\"html\",\"markdown\"],\"content\":\"string\"}}}}}",
+   "hitl": true,
+   "label": "updates a page"
+  },
+  {
+   "key": "DELETE /docs/{docId}/pages/{pageIdOrName}",
+   "searchable": "DELETE /docs/{docId}/pages/{pageIdOrName} Delete a page Deletes the specified page. docId pageIdOrName",
+   "content": "{\"summary\":\"Delete a page\",\"description\":\"Deletes the specified page.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/docs/{docId}/pages/{pageIdOrName}\",\"path_params\":{\"docId\":\"string\",\"pageIdOrName\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a page"
+  },
+  {
+   "key": "GET /docs/{docId}/pages/{pageIdOrName}/content",
+   "searchable": "GET /docs/{docId}/pages/{pageIdOrName}/content List page content Returns a list of content elements in a page. docId pageIdOrName limit pageToken contentFormat",
+   "content": "{\"summary\":\"List page content\",\"description\":\"Returns a list of content elements in a page.\",\"api\":{\"method\":\"GET\",\"path\":\"/docs/{docId}/pages/{pageIdOrName}/content\",\"path_params\":{\"docId\":\"string\",\"pageIdOrName\":\"string\"},\"query\":{\"limit?\":\"integer\",\"pageToken?\":\"string\",\"contentFormat?\":[\"plainText\"]}}}",
+   "hitl": false,
+   "label": "lists page content"
+  },
+  {
+   "key": "DELETE /docs/{docId}/pages/{pageIdOrName}/content",
+   "searchable": "DELETE /docs/{docId}/pages/{pageIdOrName}/content Delete page content Delete content from a page. You can delete specific elements by providing their IDs, or delete all content from the page.\n docId pageIdOrName elementIds",
+   "content": "{\"summary\":\"Delete page content\",\"description\":\"Delete content from a page. You can delete specific elements by providing their IDs, or delete all content from the page.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/docs/{docId}/pages/{pageIdOrName}/content\",\"path_params\":{\"docId\":\"string\",\"pageIdOrName\":\"string\"},\"body\":{\"elementIds?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "deletes page content"
+  },
+  {
+   "key": "POST /docs/{docId}/pages/{pageIdOrName}/export",
+   "searchable": "POST /docs/{docId}/pages/{pageIdOrName}/export Begin content export Initiate an export of content for the given page. docId pageIdOrName outputFormat",
+   "content": "{\"summary\":\"Begin content export\",\"description\":\"Initiate an export of content for the given page.\",\"api\":{\"method\":\"POST\",\"path\":\"/docs/{docId}/pages/{pageIdOrName}/export\",\"path_params\":{\"docId\":\"string\",\"pageIdOrName\":\"string\"},\"body\":{\"outputFormat\":[\"html\",\"markdown\"]}}}",
+   "hitl": true,
+   "label": "begins content export"
+  },
+  {
+   "key": "GET /docs/{docId}/pages/{pageIdOrName}/export/{requestId}",
+   "searchable": "GET /docs/{docId}/pages/{pageIdOrName}/export/{requestId} Content export status Check the status of a page content export docId pageIdOrName requestId",
+   "content": "{\"summary\":\"Content export status\",\"description\":\"Check the status of a page content export\",\"api\":{\"method\":\"GET\",\"path\":\"/docs/{docId}/pages/{pageIdOrName}/export/{requestId}\",\"path_params\":{\"docId\":\"string\",\"pageIdOrName\":\"string\",\"requestId\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads content export status"
+  },
+  {
+   "key": "GET /docs/{docId}/tables",
+   "searchable": "GET /docs/{docId}/tables List tables Returns a list of tables in a document. docId limit pageToken sortBy tableTypes",
+   "content": "{\"summary\":\"List tables\",\"description\":\"Returns a list of tables in a document.\",\"api\":{\"method\":\"GET\",\"path\":\"/docs/{docId}/tables\",\"path_params\":{\"docId\":\"string\"},\"query\":{\"limit?\":\"integer\",\"pageToken?\":\"string\",\"sortBy?\":[\"name\"],\"tableTypes?\":[[\"table\",\"view\",\"database\"]]}}}",
+   "hitl": false,
+   "label": "lists tables"
+  },
+  {
+   "key": "GET /docs/{docId}/tables/{tableIdOrName}",
+   "searchable": "GET /docs/{docId}/tables/{tableIdOrName} Get a table Returns details about a specific table or view. docId tableIdOrName useUpdatedTableLayouts",
+   "content": "{\"summary\":\"Get a table\",\"description\":\"Returns details about a specific table or view.\",\"api\":{\"method\":\"GET\",\"path\":\"/docs/{docId}/tables/{tableIdOrName}\",\"path_params\":{\"docId\":\"string\",\"tableIdOrName\":\"string\"},\"query\":{\"useUpdatedTableLayouts?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets a table"
+  },
+  {
+   "key": "GET /docs/{docId}/tables/{tableIdOrName}/columns",
+   "searchable": "GET /docs/{docId}/tables/{tableIdOrName}/columns List columns Returns a list of columns in a table. docId tableIdOrName limit pageToken visibleOnly",
+   "content": "{\"summary\":\"List columns\",\"description\":\"Returns a list of columns in a table.\",\"api\":{\"method\":\"GET\",\"path\":\"/docs/{docId}/tables/{tableIdOrName}/columns\",\"path_params\":{\"docId\":\"string\",\"tableIdOrName\":\"string\"},\"query\":{\"limit?\":\"integer\",\"pageToken?\":\"string\",\"visibleOnly?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists columns"
+  },
+  {
+   "key": "GET /docs/{docId}/tables/{tableIdOrName}/rows",
+   "searchable": "GET /docs/{docId}/tables/{tableIdOrName}/rows List table rows Returns a list of rows in a table.\n### Value results\nThe `valueFormat` parameter dictates in what format the API should return values for individual cells.\n* `simple` (default): Returns cell values as the following JSON values: `string`, `number`, or `boolean`. Array values (like multiselects) are returned as comma-delimited strings.\n* `simpleWithArrays`: Singleton values are returned as `simple`. Array values are returned as JSON arrays and the values within are `simple` values (including nested arrays).\n* `rich`: If applicable, returns many values with further encoding, allowing API users to have lossless access to data in Superhuman Docs.\n  * For `text` values, returns data in Markdown syntax. If the text field is simple text (e.g. has no formatting),\n  the field will be fully escaped with triple-ticks. E.g\n  `\n  ```This is plain text```\n  `\n  * For `currency`, `lookup`, `image`, `person` and `hyperlink` values, the value will be encoded in [JSON-LD](https://json-ld.org/) format.\n\n```\n  // Currency\n  {\n    \"@context\": \"http://schema.org\",\n    \"@type\": \"MonetaryAmount\",\n    \"currency\": \"USD\",\n    \"amount\": 42.42\n  }\n\n  // Lookup\n  {\n    \"@context\": \"http://schema.org\",\n    \"@type\": \"StructuredValue\",\n    \"additionalType\": \"row\",\n    \"name\": \"Row Name\",\n    \"rowId\": \"i-123456789\",\n    \"tableId\": \"grid-123456789\",\n    \"tableUrl\": \"https://docs.superhuman.com/d/_d123456789/grid-123456789\",\n    \"url\": \"https://docs.superhuman.com/d/_d123456789/grid-123456789#_r42\",\n  }\n\n  // Hyperlink\n  {\n    \"@context\": \"http://schema.org\",\n    \"@type\": \"WebPage\",\n    \"name\": \"Vandalay Industries\",\n    \"url\": \"https://vandalay.example.com\"\n  }\n\n  // Image\n  {\n    \"@context\": \"http://schema.org\",\n    \"@type\": \"ImageObject\",\n    \"name\": \"Vandalay Industries logo\",\n    \"url\": \"https://vandalay.example.com/logo.jpg\"\n  }\n\n  // People\n  {\n    \"@context\": \"http://schema.org\",\n    \"@type\": \"Person\",\n    \"name\": \"Art Vandalay\",\n    \"email\": \"art@vandalay.example.com\"\n  }\n```\n docId tableIdOrName query sortBy useColumnNames valueFormat visibleOnly limit pageToken syncToken",
+   "content": "{\"summary\":\"List table rows\",\"description\":\"Returns a list of rows in a table.\\n### Value results\\nThe `valueFormat` parameter dictates in what format the API should return values for individual cells.\\n* `simple` (default): Returns cell values as the following JSON values: `string`, `number`, or `boolean`. Array values (like multiselects) are returned as comma-delimited strings.\\n* `simpleWithArrays`: Singleton values are returned as `simple`. Array values are returned as JSON arrays and the values within are `simple` values (including nested arrays).\\n* `rich`: If applicable, returns many values with further encoding, allowing API users to have lossless access to data in Superhuman Docs.\\n  * For `text` values, returns data in Markdown syntax. If the text field is simple text (e.g. has no formatting),\\n  the field will be fully escaped with triple-ticks. E.g\\n  `\\n  ```This is plain text```\\n  `\\n  * For `currency`, `lookup`, `image`, `person` and `hyperlink` values, the value will be encoded in [JSON-LD](https://json-ld.org/) format.\\n\\n```\\n  // Currency\\n  {\\n    \\\"@context\\\": \\\"http://schema.org\\\",\\n    \\\"@type\\\": \\\"MonetaryAmount\\\",\\n    \\\"currency\\\": \\\"USD\\\",\\n    \\\"amount\\\": 42.42\\n  }\\n\\n  // Lookup\\n  {\\n    \\\"@context\\\": \\\"http://schema.org\\\",\\n    \\\"@type\\\": \\\"StructuredValue\\\",\\n    \\\"additionalType\\\": \\\"row\\\",\\n    \\\"name\\\": \\\"Row Name\\\",\\n    \\\"rowId\\\": \\\"i-123456789\\\",\\n    \\\"tableId\\\": \\\"grid-123456789\\\",\\n    \\\"tableUrl\\\": \\\"https://docs.superhuman.com/d/_d123456789/grid-123456789\\\",\\n    \\\"url\\\": \\\"https://docs.superhuman.com/d/_d123456789/grid-123456789#_r42\\\",\\n  }\\n\\n  // Hyperlink\\n  {\\n    \\\"@context\\\": \\\"http://schema.org\\\",\\n    \\\"@type\\\": \\\"WebPage\\\",\\n    \\\"name\\\": \\\"Vandalay Industries\\\",\\n    \\\"url\\\": \\\"https://vandalay.example.com\\\"\\n  }\\n\\n  // Image\\n  {\\n    \\\"@context\\\": \\\"http://schema.org\\\",\\n    \\\"@type\\\": \\\"ImageObject\\\",\\n    \\\"name\\\": \\\"Vandalay Industries logo\\\",\\n    \\\"url\\\": \\\"https://vandalay.example.com/logo.jpg\\\"\\n  }\\n\\n  // People\\n  {\\n    \\\"@context\\\": \\\"http://schema.org\\\",\\n    \\\"@type\\\": \\\"Person\\\",\\n    \\\"name\\\": \\\"Art Vandalay\\\",\\n    \\\"email\\\": \\\"art@vandalay.example.com\\\"\\n  }\\n```\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/docs/{docId}/tables/{tableIdOrName}/rows\",\"path_params\":{\"docId\":\"string\",\"tableIdOrName\":\"string\"},\"query\":{\"query?\":\"string\",\"sortBy?\":[\"createdAt\",\"natural\",\"updatedAt\"],\"useColumnNames?\":\"boolean\",\"valueFormat?\":[\"simple\",\"simpleWithArrays\",\"rich\"],\"visibleOnly?\":\"boolean\",\"limit?\":\"integer\",\"pageToken?\":\"string\",\"syncToken?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists table rows"
+  },
+  {
+   "key": "POST /docs/{docId}/tables/{tableIdOrName}/rows",
+   "searchable": "POST /docs/{docId}/tables/{tableIdOrName}/rows Insert/upsert rows Inserts rows into a table, optionally updating existing rows if any upsert key columns are provided. This endpoint will always return a 202, so long as the doc and table exist and are accessible (and the update is structurally valid). Row inserts/upserts are generally processed within several seconds. Note: this endpoint only works for base tables, not views.\nWhen upserting, if multiple rows match the specified key column(s), they will all be updated with the specified value.\n docId tableIdOrName disableParsing rows keyColumns",
+   "content": "{\"summary\":\"Insert/upsert rows\",\"description\":\"Inserts rows into a table, optionally updating existing rows if any upsert key columns are provided. This endpoint will always return a 202, so long as the doc and table exist and are accessible (and the update is structurally valid). Row inserts/upserts are generally processed within several seconds. Note: this endpoint only works for base tables, not views.\\nWhen upserting, if multiple rows match the specified key column(s), they will all be updated with the specified value.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/docs/{docId}/tables/{tableIdOrName}/rows\",\"path_params\":{\"docId\":\"string\",\"tableIdOrName\":\"string\"},\"query\":{\"disableParsing?\":\"boolean\"},\"body\":{\"rows\":[{\"cells\":[{\"column\":\"string\",\"value\":[[\"string\",\"number\",\"boolean\"],[[[\"string\",\"number\",\"boolean\"],[[\"string\",\"number\",\"boolean\"]]]]]}]}],\"keyColumns?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "inserts or upserts rows"
+  },
+  {
+   "key": "DELETE /docs/{docId}/tables/{tableIdOrName}/rows",
+   "searchable": "DELETE /docs/{docId}/tables/{tableIdOrName}/rows Delete multiple rows Deletes the specified rows from the table or view. This endpoint will always return a 202. Row deletions are generally processed within several seconds.\n docId tableIdOrName rowIds",
+   "content": "{\"summary\":\"Delete multiple rows\",\"description\":\"Deletes the specified rows from the table or view. This endpoint will always return a 202. Row deletions are generally processed within several seconds.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/docs/{docId}/tables/{tableIdOrName}/rows\",\"path_params\":{\"docId\":\"string\",\"tableIdOrName\":\"string\"},\"body\":{\"rowIds\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "deletes multiple rows"
+  },
+  {
+   "key": "GET /docs/{docId}/tables/{tableIdOrName}/rows/{rowIdOrName}",
+   "searchable": "GET /docs/{docId}/tables/{tableIdOrName}/rows/{rowIdOrName} Get a row Returns details about a row in a table. docId tableIdOrName rowIdOrName useColumnNames valueFormat",
+   "content": "{\"summary\":\"Get a row\",\"description\":\"Returns details about a row in a table.\",\"api\":{\"method\":\"GET\",\"path\":\"/docs/{docId}/tables/{tableIdOrName}/rows/{rowIdOrName}\",\"path_params\":{\"docId\":\"string\",\"tableIdOrName\":\"string\",\"rowIdOrName\":\"string\"},\"query\":{\"useColumnNames?\":\"boolean\",\"valueFormat?\":[\"simple\",\"simpleWithArrays\",\"rich\"]}}}",
+   "hitl": false,
+   "label": "gets a row"
+  },
+  {
+   "key": "PUT /docs/{docId}/tables/{tableIdOrName}/rows/{rowIdOrName}",
+   "searchable": "PUT /docs/{docId}/tables/{tableIdOrName}/rows/{rowIdOrName} Update row Updates the specified row in the table. This endpoint will always return a 202, so long as the row exists and is accessible (and the update is structurally valid). Row updates are generally processed within several seconds. When updating using a name as opposed to an ID, an arbitrary row will be affected.\n docId tableIdOrName rowIdOrName disableParsing row",
+   "content": "{\"summary\":\"Update row\",\"description\":\"Updates the specified row in the table. This endpoint will always return a 202, so long as the row exists and is accessible (and the update is structurally valid). Row updates are generally processed within several seconds. When updating using a name as opposed to an ID, an arbitrary row will be affected.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/docs/{docId}/tables/{tableIdOrName}/rows/{rowIdOrName}\",\"path_params\":{\"docId\":\"string\",\"tableIdOrName\":\"string\",\"rowIdOrName\":\"string\"},\"query\":{\"disableParsing?\":\"boolean\"},\"body\":{\"row\":{\"cells\":[{\"column\":\"string\",\"value\":[[\"string\",\"number\",\"boolean\"],[[[\"string\",\"number\",\"boolean\"],[[\"string\",\"number\",\"boolean\"]]]]]}]}}}}",
+   "hitl": true,
+   "label": "updates row"
+  },
+  {
+   "key": "DELETE /docs/{docId}/tables/{tableIdOrName}/rows/{rowIdOrName}",
+   "searchable": "DELETE /docs/{docId}/tables/{tableIdOrName}/rows/{rowIdOrName} Delete row Deletes the specified row from the table or view. This endpoint will always return a 202, so long as the row exists and is accessible (and the update is structurally valid). Row deletions are generally processed within several seconds. When deleting using a name as opposed to an ID, an arbitrary row will be removed.\n docId tableIdOrName rowIdOrName",
+   "content": "{\"summary\":\"Delete row\",\"description\":\"Deletes the specified row from the table or view. This endpoint will always return a 202, so long as the row exists and is accessible (and the update is structurally valid). Row deletions are generally processed within several seconds. When deleting using a name as opposed to an ID, an arbitrary row will be removed.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/docs/{docId}/tables/{tableIdOrName}/rows/{rowIdOrName}\",\"path_params\":{\"docId\":\"string\",\"tableIdOrName\":\"string\",\"rowIdOrName\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes row"
+  },
+  {
+   "key": "POST /docs/{docId}/tables/{tableIdOrName}/rows/{rowIdOrName}/buttons/{columnIdOrName}",
+   "searchable": "POST /docs/{docId}/tables/{tableIdOrName}/rows/{rowIdOrName}/buttons/{columnIdOrName} Push a button Pushes a button on a row in a table.\nAuthorization note: This action is available to API tokens that are authorized to write to the table. However, the underlying button can perform any action on the document, including writing to other tables and performing Pack actions.\n docId tableIdOrName rowIdOrName columnIdOrName",
+   "content": "{\"summary\":\"Push a button\",\"description\":\"Pushes a button on a row in a table.\\nAuthorization note: This action is available to API tokens that are authorized to write to the table. However, the underlying button can perform any action on the document, including writing to other tables and performing Pack actions.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/docs/{docId}/tables/{tableIdOrName}/rows/{rowIdOrName}/buttons/{columnIdOrName}\",\"path_params\":{\"docId\":\"string\",\"tableIdOrName\":\"string\",\"rowIdOrName\":\"string\",\"columnIdOrName\":\"string\"}}}",
+   "hitl": true,
+   "label": "pushes a button"
+  },
+  {
+   "key": "GET /docs/{docId}/tables/{tableIdOrName}/columns/{columnIdOrName}",
+   "searchable": "GET /docs/{docId}/tables/{tableIdOrName}/columns/{columnIdOrName} Get a column Returns details about a column in a table. docId tableIdOrName columnIdOrName",
+   "content": "{\"summary\":\"Get a column\",\"description\":\"Returns details about a column in a table.\",\"api\":{\"method\":\"GET\",\"path\":\"/docs/{docId}/tables/{tableIdOrName}/columns/{columnIdOrName}\",\"path_params\":{\"docId\":\"string\",\"tableIdOrName\":\"string\",\"columnIdOrName\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a column"
+  },
+  {
+   "key": "GET /docs/{docId}/formulas",
+   "searchable": "GET /docs/{docId}/formulas List formulas Returns a list of named formulas in a document. docId limit pageToken sortBy",
+   "content": "{\"summary\":\"List formulas\",\"description\":\"Returns a list of named formulas in a document.\",\"api\":{\"method\":\"GET\",\"path\":\"/docs/{docId}/formulas\",\"path_params\":{\"docId\":\"string\"},\"query\":{\"limit?\":\"integer\",\"pageToken?\":\"string\",\"sortBy?\":[\"name\"]}}}",
+   "hitl": false,
+   "label": "lists formulas"
+  },
+  {
+   "key": "GET /docs/{docId}/formulas/{formulaIdOrName}",
+   "searchable": "GET /docs/{docId}/formulas/{formulaIdOrName} Get a formula Returns info on a formula. docId formulaIdOrName",
+   "content": "{\"summary\":\"Get a formula\",\"description\":\"Returns info on a formula.\",\"api\":{\"method\":\"GET\",\"path\":\"/docs/{docId}/formulas/{formulaIdOrName}\",\"path_params\":{\"docId\":\"string\",\"formulaIdOrName\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a formula"
+  },
+  {
+   "key": "GET /docs/{docId}/controls",
+   "searchable": "GET /docs/{docId}/controls List controls Returns a list of controls in a document. docId limit pageToken sortBy",
+   "content": "{\"summary\":\"List controls\",\"description\":\"Returns a list of controls in a document.\",\"api\":{\"method\":\"GET\",\"path\":\"/docs/{docId}/controls\",\"path_params\":{\"docId\":\"string\"},\"query\":{\"limit?\":\"integer\",\"pageToken?\":\"string\",\"sortBy?\":[\"name\"]}}}",
+   "hitl": false,
+   "label": "lists controls"
+  },
+  {
+   "key": "GET /docs/{docId}/controls/{controlIdOrName}",
+   "searchable": "GET /docs/{docId}/controls/{controlIdOrName} Get a control Returns info on a control. docId controlIdOrName",
+   "content": "{\"summary\":\"Get a control\",\"description\":\"Returns info on a control.\",\"api\":{\"method\":\"GET\",\"path\":\"/docs/{docId}/controls/{controlIdOrName}\",\"path_params\":{\"docId\":\"string\",\"controlIdOrName\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a control"
+  },
+  {
+   "key": "GET /docs/${docId}/domains",
+   "searchable": "GET /docs/${docId}/domains List custom doc domains List all custom domains for a published doc. docId",
+   "content": "{\"summary\":\"List custom doc domains\",\"description\":\"List all custom domains for a published doc.\",\"api\":{\"method\":\"GET\",\"path\":\"/docs/${docId}/domains\",\"path_params\":{\"docId\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists custom doc domains"
+  },
+  {
+   "key": "POST /docs/${docId}/domains",
+   "searchable": "POST /docs/${docId}/domains Add custom domain Add a custom domain to a published doc. docId customDocDomain",
+   "content": "{\"summary\":\"Add custom domain\",\"description\":\"Add a custom domain to a published doc.\",\"api\":{\"method\":\"POST\",\"path\":\"/docs/${docId}/domains\",\"path_params\":{\"docId\":\"string\"},\"body\":{\"customDocDomain\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds custom domain"
+  },
+  {
+   "key": "DELETE /docs/{docId}/domains/{customDocDomain}",
+   "searchable": "DELETE /docs/{docId}/domains/{customDocDomain} Deletes a custom domain Deletes a custom domain from a published doc. docId customDocDomain",
+   "content": "{\"summary\":\"Deletes a custom domain\",\"description\":\"Deletes a custom domain from a published doc.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/docs/{docId}/domains/{customDocDomain}\",\"path_params\":{\"docId\":\"string\",\"customDocDomain\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a custom domain"
+  },
+  {
+   "key": "PATCH /docs/{docId}/domains/{customDocDomain}",
+   "searchable": "PATCH /docs/{docId}/domains/{customDocDomain} Updates a custom domain Updates properties of a document's custom domain. docId customDocDomain",
+   "content": "{\"summary\":\"Updates a custom domain\",\"description\":\"Updates properties of a document's custom domain.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/docs/{docId}/domains/{customDocDomain}\",\"path_params\":{\"docId\":\"string\",\"customDocDomain\":\"string\"},\"body\":{}}}",
+   "hitl": true,
+   "label": "updates a custom domain"
+  },
+  {
+   "key": "GET /domains/provider/{customDocDomain}",
+   "searchable": "GET /domains/provider/{customDocDomain} Gets custom doc domains providers Gets the provider (ie. GoDaddy) of a custom domain. customDocDomain",
+   "content": "{\"summary\":\"Gets custom doc domains providers\",\"description\":\"Gets the provider (ie. GoDaddy) of a custom domain.\",\"api\":{\"method\":\"GET\",\"path\":\"/domains/provider/{customDocDomain}\",\"path_params\":{\"customDocDomain\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets custom doc domains providers"
+  },
+  {
+   "key": "GET /folders",
+   "searchable": "GET /folders List folders Returns a list of folders the user has access to.\n workspaceId isStarred limit pageToken",
+   "content": "{\"summary\":\"List folders\",\"description\":\"Returns a list of folders the user has access to.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/folders\",\"query\":{\"workspaceId?\":\"string\",\"isStarred?\":\"boolean\",\"limit?\":\"integer\",\"pageToken?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists folders"
+  },
+  {
+   "key": "POST /folders",
+   "searchable": "POST /folders Create folder Creates a new folder.\n name workspaceId description",
+   "content": "{\"summary\":\"Create folder\",\"description\":\"Creates a new folder.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/folders\",\"body\":{\"name\":\"string\",\"workspaceId\":\"string\",\"description?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates folder"
+  },
+  {
+   "key": "GET /folders/{folderId}/children",
+   "searchable": "GET /folders/{folderId}/children List folder children Returns the direct child folders of a folder. Subfolders the caller cannot access — but manages the parent of — are returned as opaque ids in `restrictedFolderIds`.\n folderId limit pageToken",
+   "content": "{\"summary\":\"List folder children\",\"description\":\"Returns the direct child folders of a folder. Subfolders the caller cannot access — but manages the parent of — are returned as opaque ids in `restrictedFolderIds`.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/folders/{folderId}/children\",\"path_params\":{\"folderId\":\"string\"},\"query\":{\"limit?\":\"integer\",\"pageToken?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists folder children"
+  },
+  {
+   "key": "GET /folders/{folderId}",
+   "searchable": "GET /folders/{folderId} Get folder Returns the requested folder.\n folderId",
+   "content": "{\"summary\":\"Get folder\",\"description\":\"Returns the requested folder.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/folders/{folderId}\",\"path_params\":{\"folderId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets folder"
+  },
+  {
+   "key": "DELETE /folders/{folderId}",
+   "searchable": "DELETE /folders/{folderId} Delete folder Deletes a folder. The folder must be empty (contain no docs).\n folderId",
+   "content": "{\"summary\":\"Delete folder\",\"description\":\"Deletes a folder. The folder must be empty (contain no docs).\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/folders/{folderId}\",\"path_params\":{\"folderId\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes folder"
+  },
+  {
+   "key": "PATCH /folders/{folderId}",
+   "searchable": "PATCH /folders/{folderId} Update folder Updates metadata for a folder.\n folderId name description",
+   "content": "{\"summary\":\"Update folder\",\"description\":\"Updates metadata for a folder.\\n\",\"api\":{\"method\":\"PATCH\",\"path\":\"/folders/{folderId}\",\"path_params\":{\"folderId\":\"string\"},\"body\":{\"name?\":\"string\",\"description?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates folder"
+  },
+  {
+   "key": "GET /whoami",
+   "searchable": "GET /whoami Get user info Returns basic info about the current user.",
+   "content": "{\"summary\":\"Get user info\",\"description\":\"Returns basic info about the current user.\",\"api\":{\"method\":\"GET\",\"path\":\"/whoami\"}}",
+   "hitl": false,
+   "label": "gets user info"
+  },
+  {
+   "key": "GET /resolveBrowserLink",
+   "searchable": "GET /resolveBrowserLink Resolve browser link Given a browser link to a Superhuman Docs object, attempts to find it and return metadata that can be used to get more info on it. Returns a 400 if the URL does not appear to be a Superhuman Docs URL or a 404 if the resource cannot be located with the current credentials.\n url degradeGracefully",
+   "content": "{\"summary\":\"Resolve browser link\",\"description\":\"Given a browser link to a Superhuman Docs object, attempts to find it and return metadata that can be used to get more info on it. Returns a 400 if the URL does not appear to be a Superhuman Docs URL or a 404 if the resource cannot be located with the current credentials.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/resolveBrowserLink\",\"query\":{\"url\":\"string\",\"degradeGracefully?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "resolves browser link"
+  },
+  {
+   "key": "GET /mutationStatus/{requestId}",
+   "searchable": "GET /mutationStatus/{requestId} Get mutation status Get the status for an asynchronous mutation to know whether or not it has been completed. Each API endpoint that mutates a document will return a request id that you can pass to this endpoint to check the completion status. Status information is not guaranteed to be available for more than one day after the mutation was completed. It is intended to be used shortly after the request was made.\n requestId",
+   "content": "{\"summary\":\"Get mutation status\",\"description\":\"Get the status for an asynchronous mutation to know whether or not it has been completed. Each API endpoint that mutates a document will return a request id that you can pass to this endpoint to check the completion status. Status information is not guaranteed to be available for more than one day after the mutation was completed. It is intended to be used shortly after the request was made.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/mutationStatus/{requestId}\",\"path_params\":{\"requestId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets mutation status"
+  },
+  {
+   "key": "POST /docs/{docId}/hooks/automation/{ruleId}",
+   "searchable": "POST /docs/{docId}/hooks/automation/{ruleId} Trigger automation Triggers webhook-invoked automation docId ruleId",
+   "content": "{\"summary\":\"Trigger automation\",\"description\":\"Triggers webhook-invoked automation\",\"api\":{\"method\":\"POST\",\"path\":\"/docs/{docId}/hooks/automation/{ruleId}\",\"path_params\":{\"docId\":\"string\",\"ruleId\":\"string\"},\"body\":{}}}",
+   "hitl": true,
+   "label": "triggers automation"
+  },
+  {
+   "key": "GET /analytics/docs",
+   "searchable": "GET /analytics/docs List doc analytics Returns analytics data for available docs per day.\n docIds workspaceId query isPublished sinceDate untilDate scale pageToken orderBy direction limit",
+   "content": "{\"summary\":\"List doc analytics\",\"description\":\"Returns analytics data for available docs per day.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/analytics/docs\",\"query\":{\"docIds?\":[\"string\"],\"workspaceId?\":\"string\",\"query?\":\"string\",\"isPublished?\":\"boolean\",\"sinceDate?\":\"string\",\"untilDate?\":\"string\",\"scale?\":[\"daily\",\"cumulative\"],\"pageToken?\":\"string\",\"orderBy?\":[\"date\",\"docId\",\"title\",\"createdAt\",\"publishedAt\",\"likes\",\"copies\",\"views\",\"sessionsDesktop\",\"sessionsMobile\",\"sessionsOther\",\"totalSessions\",\"aiCreditsChat\",\"aiCreditsBlock\",\"aiCreditsColumn\",\"aiCreditsAssistant\",\"aiCreditsReviewer\",\"aiCredits\"],\"direction?\":[\"ascending\",\"descending\"],\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists doc analytics"
+  },
+  {
+   "key": "GET /analytics/docs/{docId}/pages",
+   "searchable": "GET /analytics/docs/{docId}/pages List page analytics Returns analytics data for a given doc within the day.\nThis method will return a 401 if the given doc is not in an Enterprise workspace.\n docId sinceDate untilDate pageToken limit",
+   "content": "{\"summary\":\"List page analytics\",\"description\":\"Returns analytics data for a given doc within the day.\\nThis method will return a 401 if the given doc is not in an Enterprise workspace.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/analytics/docs/{docId}/pages\",\"path_params\":{\"docId\":\"string\"},\"query\":{\"sinceDate?\":\"string\",\"untilDate?\":\"string\",\"pageToken?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists page analytics"
+  },
+  {
+   "key": "GET /analytics/docs/summary",
+   "searchable": "GET /analytics/docs/summary Get doc analytics summary Returns summarized analytics data for available docs.\n isPublished sinceDate untilDate workspaceId",
+   "content": "{\"summary\":\"Get doc analytics summary\",\"description\":\"Returns summarized analytics data for available docs.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/analytics/docs/summary\",\"query\":{\"isPublished?\":\"boolean\",\"sinceDate?\":\"string\",\"untilDate?\":\"string\",\"workspaceId?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets doc analytics summary"
+  },
+  {
+   "key": "GET /analytics/packs",
+   "searchable": "GET /analytics/packs List Pack analytics Returns analytics data for Packs the user can edit.\n packIds workspaceId query sinceDate untilDate scale pageToken orderBy direction isPublished limit",
+   "content": "{\"summary\":\"List Pack analytics\",\"description\":\"Returns analytics data for Packs the user can edit.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/analytics/packs\",\"query\":{\"packIds?\":[\"integer\"],\"workspaceId?\":\"string\",\"query?\":\"string\",\"sinceDate?\":\"string\",\"untilDate?\":\"string\",\"scale?\":[\"daily\",\"cumulative\"],\"pageToken?\":\"string\",\"orderBy?\":[\"date\",\"packId\",\"name\",\"createdAt\",\"docInstalls\",\"workspaceInstalls\",\"numFormulaInvocations\",\"numActionInvocations\",\"numSyncInvocations\",\"numMetadataInvocations\",\"docsActivelyUsing\",\"docsActivelyUsing7Day\",\"docsActivelyUsing30Day\",\"docsActivelyUsing90Day\",\"docsActivelyUsingAllTime\",\"workspacesActivelyUsing\",\"workspacesActivelyUsing7Day\",\"workspacesActivelyUsing30Day\",\"workspacesActivelyUsing90Day\",\"workspacesActivelyUsingAllTime\",\"workspacesWithActiveSubscriptions\",\"workspacesWithSuccessfulTrials\",\"revenueUsd\"],\"direction?\":[\"ascending\",\"descending\"],\"isPublished?\":\"boolean\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists pack analytics"
+  },
+  {
+   "key": "GET /analytics/packs/summary",
+   "searchable": "GET /analytics/packs/summary Get Pack analytics summary Returns summarized analytics data for Packs the user can edit.\n packIds workspaceId isPublished sinceDate untilDate",
+   "content": "{\"summary\":\"Get Pack analytics summary\",\"description\":\"Returns summarized analytics data for Packs the user can edit.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/analytics/packs/summary\",\"query\":{\"packIds?\":[\"integer\"],\"workspaceId?\":\"string\",\"isPublished?\":\"boolean\",\"sinceDate?\":\"string\",\"untilDate?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets pack analytics summary"
+  },
+  {
+   "key": "GET /analytics/packs/{packId}/formulas",
+   "searchable": "GET /analytics/packs/{packId}/formulas List Pack formula analytics Returns analytics data for Pack formulas.\n packFormulaNames packFormulaTypes packId sinceDate untilDate scale pageToken orderBy direction limit",
+   "content": "{\"summary\":\"List Pack formula analytics\",\"description\":\"Returns analytics data for Pack formulas.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/analytics/packs/{packId}/formulas\",\"path_params\":{\"packId\":\"integer\"},\"query\":{\"packFormulaNames?\":[\"string\"],\"packFormulaTypes?\":[[\"action\",\"formula\",\"sync\",\"metadata\"]],\"sinceDate?\":\"string\",\"untilDate?\":\"string\",\"scale?\":[\"daily\",\"cumulative\"],\"pageToken?\":\"string\",\"orderBy?\":[\"date\",\"formulaName\",\"formulaType\",\"formulaInvocations\",\"medianLatencyMs\",\"medianResponseSizeBytes\",\"errors\",\"docsActivelyUsing\",\"docsActivelyUsing7Day\",\"docsActivelyUsing30Day\",\"docsActivelyUsing90Day\",\"docsActivelyUsingAllTime\",\"workspacesActivelyUsing\",\"workspacesActivelyUsing7Day\",\"workspacesActivelyUsing30Day\",\"workspacesActivelyUsing90Day\",\"workspacesActivelyUsingAllTime\"],\"direction?\":[\"ascending\",\"descending\"],\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists pack formula analytics"
+  },
+  {
+   "key": "GET /analytics/updated",
+   "searchable": "GET /analytics/updated Get analytics last updated day Returns days based on Pacific Standard Time when analytics were last updated.",
+   "content": "{\"summary\":\"Get analytics last updated day\",\"description\":\"Returns days based on Pacific Standard Time when analytics were last updated.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/analytics/updated\"}}",
+   "hitl": false,
+   "label": "gets analytics last updated day"
+  },
+  {
+   "key": "GET /workspaces/{workspaceId}/users",
+   "searchable": "GET /workspaces/{workspaceId}/users List workspace users Returns a list of members in the given workspace. This list will be ordered with the requesting user first and then ordered by role.\n workspaceId includedRoles pageToken",
+   "content": "{\"summary\":\"List workspace users\",\"description\":\"Returns a list of members in the given workspace. This list will be ordered with the requesting user first and then ordered by role.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/workspaces/{workspaceId}/users\",\"path_params\":{\"workspaceId\":\"string\"},\"query\":{\"includedRoles?\":[[\"Admin\",\"DocMaker\",\"Editor\"]],\"pageToken?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists workspace users"
+  },
+  {
+   "key": "POST /workspaces/{workspaceId}/users/role",
+   "searchable": "POST /workspaces/{workspaceId}/users/role Updates user role Updates the workspace user role of a user that matches the parameters. Only succeeds if the requesting user has admin permissions in the workspace.\n workspaceId email newRole",
+   "content": "{\"summary\":\"Updates user role\",\"description\":\"Updates the workspace user role of a user that matches the parameters. Only succeeds if the requesting user has admin permissions in the workspace.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/workspaces/{workspaceId}/users/role\",\"path_params\":{\"workspaceId\":\"string\"},\"body\":{\"email\":\"string\",\"newRole\":[\"Admin\",\"DocMaker\",\"Editor\"]}}}",
+   "hitl": true,
+   "label": "updates user role"
+  },
+  {
+   "key": "GET /workspaces/{workspaceId}/roles",
+   "searchable": "GET /workspaces/{workspaceId}/roles List workspace roles Returns a list of the counts of users over time by role for the workspace.\n workspaceId",
+   "content": "{\"summary\":\"List workspace roles\",\"description\":\"Returns a list of the counts of users over time by role for the workspace.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/workspaces/{workspaceId}/roles\",\"path_params\":{\"workspaceId\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists workspace roles"
+  },
+  {
+   "key": "GET /packs",
+   "searchable": "GET /packs List Packs Get the list of accessible Packs.\n accessType accessTypes sortBy limit direction pageToken onlyWorkspaceId parentWorkspaceIds excludePublicPacks packEntrypoint excludePackCategories",
+   "content": "{\"summary\":\"List Packs\",\"description\":\"Get the list of accessible Packs.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs\",\"query\":{\"accessType?\":[\"none\",\"view\",\"test\",\"edit\",\"admin\"],\"accessTypes?\":[[\"none\",\"view\",\"test\",\"edit\",\"admin\"]],\"sortBy?\":[\"title\",\"createdAt\",\"updatedAt\"],\"limit?\":\"integer\",\"direction?\":[\"ascending\",\"descending\"],\"pageToken?\":\"string\",\"onlyWorkspaceId?\":\"string\",\"parentWorkspaceIds?\":[\"string\"],\"excludePublicPacks?\":\"boolean\",\"packEntrypoint?\":[\"go\",\"docs\"],\"excludePackCategories?\":[[\"connector\",\"agent\",\"customAgent\"]]}}}",
+   "hitl": false,
+   "label": "lists packs"
+  },
+  {
+   "key": "POST /packs",
+   "searchable": "POST /packs Create Pack Creates a new Pack, essentially registering a new Pack ID. The contents of the Pack will be uploaded separately.\n allowedAgentIds workspaceId name description sourcePackId",
+   "content": "{\"summary\":\"Create Pack\",\"description\":\"Creates a new Pack, essentially registering a new Pack ID. The contents of the Pack will be uploaded separately.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/packs\",\"body\":{\"allowedAgentIds?\":[\"integer\"],\"workspaceId?\":\"string\",\"name?\":\"string\",\"description?\":\"string\",\"sourcePackId?\":\"number\"}}}",
+   "hitl": true,
+   "label": "creates pack"
+  },
+  {
+   "key": "GET /packs/{packId}",
+   "searchable": "GET /packs/{packId} Get a single Pack Returns a single Pack.\n packId",
+   "content": "{\"summary\":\"Get a single Pack\",\"description\":\"Returns a single Pack.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}\",\"path_params\":{\"packId\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets a single Pack"
+  },
+  {
+   "key": "DELETE /packs/{packId}",
+   "searchable": "DELETE /packs/{packId} Delete Pack Delete a given Pack.\n packId",
+   "content": "{\"summary\":\"Delete Pack\",\"description\":\"Delete a given Pack.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/packs/{packId}\",\"path_params\":{\"packId\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes pack"
+  },
+  {
+   "key": "PATCH /packs/{packId}",
+   "searchable": "PATCH /packs/{packId} Update Pack Update an existing Pack for non-versioned fields.\n packId allowedAgentIds overallRateLimit perConnectionRateLimit logo cover exampleImages agentImages sourceCodeVisibility packEntrypoints name description shortDescription agentShortDescription agentDescription supportEmail termsOfServiceUrl privacyPolicyUrl",
+   "content": "{\"summary\":\"Update Pack\",\"description\":\"Update an existing Pack for non-versioned fields.\\n\",\"api\":{\"method\":\"PATCH\",\"path\":\"/packs/{packId}\",\"path_params\":{\"packId\":\"integer\"},\"body\":{\"allowedAgentIds?\":[\"integer\"],\"overallRateLimit?\":{\"intervalSeconds\":\"integer\",\"operationsPerInterval\":\"integer\"},\"perConnectionRateLimit?\":{\"intervalSeconds\":\"integer\",\"operationsPerInterval\":\"integer\"},\"logo?\":{\"assetId\":\"string\",\"filename\":\"string\",\"mimeType?\":\"string\"},\"cover?\":{\"assetId\":\"string\",\"filename\":\"string\",\"mimeType?\":\"string\"},\"exampleImages?\":[{\"assetId\":\"string\",\"filename\":\"string\",\"mimeType?\":\"string\"}],\"agentImages?\":[{\"assetId\":\"string\",\"filename\":\"string\",\"mimeType?\":\"string\"}],\"sourceCodeVisibility?\":[\"private\",\"shared\"],\"packEntrypoints?\":[[\"go\",\"docs\"]],\"name?\":\"string\",\"description?\":\"string\",\"shortDescription?\":\"string\",\"agentShortDescription?\":\"string\",\"agentDescription?\":\"string\",\"supportEmail?\":\"string\",\"termsOfServiceUrl?\":\"string\",\"privacyPolicyUrl?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates pack"
+  },
+  {
+   "key": "GET /packs/{packId}/configurations/schema",
+   "searchable": "GET /packs/{packId}/configurations/schema Gets the JSON Schema for Pack configuration. Returns a JSON Schema applicable for customizing the Pack using Pack configurations.\n packId",
+   "content": "{\"summary\":\"Gets the JSON Schema for Pack configuration.\",\"description\":\"Returns a JSON Schema applicable for customizing the Pack using Pack configurations.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}/configurations/schema\",\"path_params\":{\"packId\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets the JSON Schema for Pack configuration"
+  },
+  {
+   "key": "GET /packs/{packId}/versions",
+   "searchable": "GET /packs/{packId}/versions List the versions for a Pack. Get the list of versions of a Pack.\n packId limit pageToken",
+   "content": "{\"summary\":\"List the versions for a Pack.\",\"description\":\"Get the list of versions of a Pack.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}/versions\",\"path_params\":{\"packId\":\"integer\"},\"query\":{\"limit?\":\"integer\",\"pageToken?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the versions for a Pack"
+  },
+  {
+   "key": "POST /packs/{packId}/nextVersion",
+   "searchable": "POST /packs/{packId}/nextVersion Get the next valid version for a Pack. Get the next valid version based on the proposed metadata.\n packId proposedMetadata sdkVersion",
+   "content": "{\"summary\":\"Get the next valid version for a Pack.\",\"description\":\"Get the next valid version based on the proposed metadata.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/packs/{packId}/nextVersion\",\"path_params\":{\"packId\":\"integer\"},\"body\":{\"proposedMetadata\":\"string\",\"sdkVersion?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the next valid version for a Pack"
+  },
+  {
+   "key": "GET /packs/{packId}/versions/{basePackVersion}/diff/{targetPackVersion}",
+   "searchable": "GET /packs/{packId}/versions/{basePackVersion}/diff/{targetPackVersion} Get the difference between two Pack versions. Gets information about the difference between the specified previous version and next version of a Pack.\n packId basePackVersion targetPackVersion",
+   "content": "{\"summary\":\"Get the difference between two Pack versions.\",\"description\":\"Gets information about the difference between the specified previous version and next version of a Pack.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}/versions/{basePackVersion}/diff/{targetPackVersion}\",\"path_params\":{\"packId\":\"integer\",\"basePackVersion\":\"string\",\"targetPackVersion\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the difference between two Pack versions"
+  },
+  {
+   "key": "POST /packs/{packId}/versions/{packVersion}/register",
+   "searchable": "POST /packs/{packId}/versions/{packVersion}/register Register Pack version Registers a new Pack version. This simply returns a signed URL to use for uploading the Pack version definition. Following the completion of the upload, POST to /apis/v1/packs/{packId}/versions/{packVersion} trigger the rest of the creation process.\n packId packVersion bundleHash",
+   "content": "{\"summary\":\"Register Pack version\",\"description\":\"Registers a new Pack version. This simply returns a signed URL to use for uploading the Pack version definition. Following the completion of the upload, POST to /apis/v1/packs/{packId}/versions/{packVersion} trigger the rest of the creation process.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/packs/{packId}/versions/{packVersion}/register\",\"path_params\":{\"packId\":\"integer\",\"packVersion\":\"string\"},\"body\":{\"bundleHash\":\"string\"}}}",
+   "hitl": true,
+   "label": "registers pack version"
+  },
+  {
+   "key": "POST /packs/{packId}/versions/{packVersion}/uploadComplete",
+   "searchable": "POST /packs/{packId}/versions/{packVersion}/uploadComplete Pack version upload complete Note the completion of the upload of a Pack version bundle in order to create that Pack version.\n packId packVersion notes source allowOlderSdkVersion",
+   "content": "{\"summary\":\"Pack version upload complete\",\"description\":\"Note the completion of the upload of a Pack version bundle in order to create that Pack version.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/packs/{packId}/versions/{packVersion}/uploadComplete\",\"path_params\":{\"packId\":\"integer\",\"packVersion\":\"string\"},\"body\":{\"notes?\":\"string\",\"source?\":[\"web\",\"cli\"],\"allowOlderSdkVersion?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates pack version upload complete"
+  },
+  {
+   "key": "GET /packs/{packId}/releases",
+   "searchable": "GET /packs/{packId}/releases List the releases for a Pack. Get the list of releases of a Pack.\n packId limit pageToken",
+   "content": "{\"summary\":\"List the releases for a Pack.\",\"description\":\"Get the list of releases of a Pack.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}/releases\",\"path_params\":{\"packId\":\"integer\"},\"query\":{\"limit?\":\"integer\",\"pageToken?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the releases for a Pack"
+  },
+  {
+   "key": "POST /packs/{packId}/releases",
+   "searchable": "POST /packs/{packId}/releases Create a new Pack release. Creates a new Pack release based on an existing Pack version.\n packId packVersion releaseNotes",
+   "content": "{\"summary\":\"Create a new Pack release.\",\"description\":\"Creates a new Pack release based on an existing Pack version.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/packs/{packId}/releases\",\"path_params\":{\"packId\":\"integer\"},\"body\":{\"packVersion\":\"string\",\"releaseNotes?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a new Pack release"
+  },
+  {
+   "key": "PUT /packs/{packId}/releases/{packReleaseId}",
+   "searchable": "PUT /packs/{packId}/releases/{packReleaseId} Update an existing Pack release. Update details of a Pack release.\n packId packReleaseId releaseNotes",
+   "content": "{\"summary\":\"Update an existing Pack release.\",\"description\":\"Update details of a Pack release.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/packs/{packId}/releases/{packReleaseId}\",\"path_params\":{\"packId\":\"integer\",\"packReleaseId\":\"integer\"},\"body\":{\"releaseNotes?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates an existing Pack release"
+  },
+  {
+   "key": "GET /packs/{packId}/reviews",
+   "searchable": "GET /packs/{packId}/reviews List Pack reviews List reviews for a specific Pack. packId limit pageToken status",
+   "content": "{\"summary\":\"List Pack reviews\",\"description\":\"List reviews for a specific Pack.\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}/reviews\",\"path_params\":{\"packId\":\"integer\"},\"query\":{\"limit?\":\"integer\",\"pageToken?\":\"string\",\"status?\":[\"pending\",\"approved\",\"denied\",\"canceled\",\"superseded\"]}}}",
+   "hitl": false,
+   "label": "lists pack reviews"
+  },
+  {
+   "key": "POST /packs/{packId}/reviews",
+   "searchable": "POST /packs/{packId}/reviews Create Pack review Submit a Pack for review in Superhuman GO. packId packVersion releaseNotes",
+   "content": "{\"summary\":\"Create Pack review\",\"description\":\"Submit a Pack for review in Superhuman GO.\",\"api\":{\"method\":\"POST\",\"path\":\"/packs/{packId}/reviews\",\"path_params\":{\"packId\":\"integer\"},\"body\":{\"packVersion?\":\"string\",\"releaseNotes?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates pack review"
+  },
+  {
+   "key": "POST /packs/{packId}/reviews/pending/cancel",
+   "searchable": "POST /packs/{packId}/reviews/pending/cancel Cancel pending Pack review Cancel the pending Pack review for this Pack. Any user with edit permission on the Pack can cancel the review. packId",
+   "content": "{\"summary\":\"Cancel pending Pack review\",\"description\":\"Cancel the pending Pack review for this Pack. Any user with edit permission on the Pack can cancel the review.\",\"api\":{\"method\":\"POST\",\"path\":\"/packs/{packId}/reviews/pending/cancel\",\"path_params\":{\"packId\":\"integer\"}}}",
+   "hitl": true,
+   "label": "cancels pending Pack review"
+  },
+  {
+   "key": "GET /packs/{packId}/listingDraft",
+   "searchable": "GET /packs/{packId}/listingDraft Get Pack listing draft Get the current listing draft for a Pack. packId",
+   "content": "{\"summary\":\"Get Pack listing draft\",\"description\":\"Get the current listing draft for a Pack.\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}/listingDraft\",\"path_params\":{\"packId\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets pack listing draft"
+  },
+  {
+   "key": "PUT /packs/{packId}/listingDraft",
+   "searchable": "PUT /packs/{packId}/listingDraft Upsert Pack listing draft Create or update the listing draft for a Pack. packId listingData",
+   "content": "{\"summary\":\"Upsert Pack listing draft\",\"description\":\"Create or update the listing draft for a Pack.\",\"api\":{\"method\":\"PUT\",\"path\":\"/packs/{packId}/listingDraft\",\"path_params\":{\"packId\":\"integer\"},\"body\":{\"listingData\":{\"name?\":\"string\",\"description?\":\"string\",\"shortDescription?\":\"string\",\"logo?\":{\"assetId\":\"string\",\"filename\":\"string\",\"mimeType?\":\"string\"},\"cover?\":{\"assetId\":\"string\",\"filename\":\"string\",\"mimeType?\":\"string\"},\"exampleImages?\":[{\"assetId\":\"string\",\"filename\":\"string\",\"mimeType?\":\"string\"}],\"agentImages?\":[{\"assetId\":\"string\",\"filename\":\"string\",\"mimeType?\":\"string\"}],\"categoryIds?\":[\"string\"],\"supportEmail?\":\"string\",\"termsOfServiceUrl?\":\"string\",\"privacyPolicyUrl?\":\"string\",\"sourceCodeVisibility?\":[\"private\",\"shared\"],\"agentShortDescription?\":\"string\",\"agentDescription?\":\"string\",\"additionalInformation?\":{\"privacyCollectsPersonalInfo?\":\"boolean\",\"privacyPersonalInfoCategories?\":[\"string\"],\"privacyDataUsagePurposes?\":[\"string\"],\"privacyDataCollectedBy?\":[\"string\"]}}}}}",
+   "hitl": true,
+   "label": "upserts pack listing draft"
+  },
+  {
+   "key": "DELETE /packs/{packId}/listingDraft",
+   "searchable": "DELETE /packs/{packId}/listingDraft Delete Pack listing draft Delete the listing draft for a Pack, discarding any unsaved changes. packId",
+   "content": "{\"summary\":\"Delete Pack listing draft\",\"description\":\"Delete the listing draft for a Pack, discarding any unsaved changes.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/packs/{packId}/listingDraft\",\"path_params\":{\"packId\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes pack listing draft"
+  },
+  {
+   "key": "GET /packs/{packId}/oauthConfig",
+   "searchable": "GET /packs/{packId}/oauthConfig Retrieve the OAuth configuration of the Pack. Retrieve the OAuth configuration of the Pack for display purpose. Secrets will be returned with masks.\n packId",
+   "content": "{\"summary\":\"Retrieve the OAuth configuration of the Pack.\",\"description\":\"Retrieve the OAuth configuration of the Pack for display purpose. Secrets will be returned with masks.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}/oauthConfig\",\"path_params\":{\"packId\":\"integer\"}}}",
+   "hitl": false,
+   "label": "retrieves the OAuth configuration of the Pack"
+  },
+  {
+   "key": "PUT /packs/{packId}/oauthConfig",
+   "searchable": "PUT /packs/{packId}/oauthConfig Set the OAuth configurations of the Pack. Set the OAuth configurations of the Pack, including client id and secret.\n packId clientId clientSecret redirectUri",
+   "content": "{\"summary\":\"Set the OAuth configurations of the Pack.\",\"description\":\"Set the OAuth configurations of the Pack, including client id and secret.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/packs/{packId}/oauthConfig\",\"path_params\":{\"packId\":\"integer\"},\"body\":{\"clientId?\":\"string\",\"clientSecret?\":\"string\",\"redirectUri?\":\"string\"}}}",
+   "hitl": true,
+   "label": "sets the OAuth configurations of the Pack"
+  },
+  {
+   "key": "GET /packs/{packId}/systemConnection",
+   "searchable": "GET /packs/{packId}/systemConnection Retrieve the system connection metadata of the Pack. Retrieve the system connection metadata of the Pack.\n packId",
+   "content": "{\"summary\":\"Retrieve the system connection metadata of the Pack.\",\"description\":\"Retrieve the system connection metadata of the Pack.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}/systemConnection\",\"path_params\":{\"packId\":\"integer\"}}}",
+   "hitl": false,
+   "label": "retrieves the system connection metadata of the Pack"
+  },
+  {
+   "key": "PUT /packs/{packId}/systemConnection",
+   "searchable": "PUT /packs/{packId}/systemConnection Set the system connection credentials of the Pack. Set the system connection credentials of the Pack.\n packId credentials",
+   "content": "{\"summary\":\"Set the system connection credentials of the Pack.\",\"description\":\"Set the system connection credentials of the Pack.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/packs/{packId}/systemConnection\",\"path_params\":{\"packId\":\"integer\"},\"body\":{\"credentials\":[{\"type\":[\"header\"],\"token\":\"string\"},{\"type\":[\"multiHeader\"],\"tokens\":[{\"key\":\"string\",\"value\":\"string\"}]},{\"type\":[\"urlParam\"],\"params\":[{\"key\":\"string\",\"value\":\"string\"}]},{\"type\":[\"httpBasic\"],\"username\":\"string\",\"password?\":\"string\"},{\"type\":[\"custom\"],\"params\":[{\"key\":\"string\",\"value\":\"string\"}]},{\"type\":[\"oauth2ClientCredentials\"],\"clientId\":\"string\",\"clientSecret\":\"string\"},{\"type\":[\"googleServiceAccount\"],\"serviceAccountKey\":\"string\"},{\"type\":[\"awsAssumeRole\"],\"roleArn\":\"string\",\"externalId\":\"string\"},{\"type\":[\"awsAccessKey\"],\"accessKeyId\":\"string\",\"secretAccessKey\":\"string\"}]}}}",
+   "hitl": true,
+   "label": "sets the system connection credentials of the Pack"
+  },
+  {
+   "key": "PATCH /packs/{packId}/systemConnection",
+   "searchable": "PATCH /packs/{packId}/systemConnection Patch the system connection credentials of the Pack. Patch the system connection credentials of the Pack.\n packId",
+   "content": "{\"summary\":\"Patch the system connection credentials of the Pack.\",\"description\":\"Patch the system connection credentials of the Pack.\\n\",\"api\":{\"method\":\"PATCH\",\"path\":\"/packs/{packId}/systemConnection\",\"path_params\":{\"packId\":\"integer\"},\"body\":[{\"type\":[\"header\"],\"token?\":\"string\"},{\"type\":[\"multiHeader\"],\"tokensToPatch?\":[{\"key\":\"string\",\"value\":\"string\"}]},{\"type\":[\"urlParam\"],\"paramsToPatch?\":[{\"key\":\"string\",\"value\":\"string\"}]},{\"type\":[\"httpBasic\"],\"username?\":\"string\",\"password?\":\"string\"},{\"type\":[\"custom\"],\"paramsToPatch?\":[{\"key\":\"string\",\"value\":\"string\"}]},{\"type\":[\"oauth2ClientCredentials\"],\"clientId?\":\"string\",\"clientSecret?\":\"string\"},{\"type\":[\"googleServiceAccount\"],\"serviceAccountKey?\":\"string\"},{\"type\":[\"awsAssumeRole\"],\"roleArn?\":\"string\",\"externalId?\":\"string\"},{\"type\":[\"awsAccessKey\"],\"accessKeyId?\":\"string\",\"secretAccessKey?\":\"string\"}]}}",
+   "hitl": true,
+   "label": "patches the system connection credentials of the Pack"
+  },
+  {
+   "key": "GET /packs/{packId}/permissions",
+   "searchable": "GET /packs/{packId}/permissions List permissions for a Pack Get user, workspace, and/or global permissions for a given Pack.\n packId",
+   "content": "{\"summary\":\"List permissions for a Pack\",\"description\":\"Get user, workspace, and/or global permissions for a given Pack.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}/permissions\",\"path_params\":{\"packId\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists permissions for a Pack"
+  },
+  {
+   "key": "POST /packs/{packId}/permissions",
+   "searchable": "POST /packs/{packId}/permissions Add a permission for Pack Create or modify user, workspace, organization, group, or global permissions for a given Pack.\n packId principal access",
+   "content": "{\"summary\":\"Add a permission for Pack\",\"description\":\"Create or modify user, workspace, organization, group, or global permissions for a given Pack.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/packs/{packId}/permissions\",\"path_params\":{\"packId\":\"integer\"},\"body\":{\"principal\":[{\"type\":[\"user\"],\"email\":\"string\"},{\"type\":[\"workspace\"],\"workspaceId\":\"string\"},{\"type\":[\"worldwide\"]},{\"type\":[\"nomosOrganization\"],\"nomosOrganizationId\":\"string\"},{\"type\":[\"group\"],\"groupId\":\"string\",\"groupName?\":\"string\"},{\"type\":[\"grammarlyInstitution\"],\"grammarlyInstitutionId\":\"integer\"}],\"access\":[\"none\",\"view\",\"test\",\"edit\",\"admin\"]}}}",
+   "hitl": true,
+   "label": "adds a permission for Pack"
+  },
+  {
+   "key": "DELETE /packs/{packId}/permissions",
+   "searchable": "DELETE /packs/{packId}/permissions Delete a user's own permissions for Pack Delete a user's own permissions for a given Pack.\n packId",
+   "content": "{\"summary\":\"Delete a user's own permissions for Pack\",\"description\":\"Delete a user's own permissions for a given Pack.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/packs/{packId}/permissions\",\"path_params\":{\"packId\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes a user's own permissions for Pack"
+  },
+  {
+   "key": "DELETE /packs/{packId}/permissions/{permissionId}",
+   "searchable": "DELETE /packs/{packId}/permissions/{permissionId} Delete a permission for Pack Delete user, workspace, or global permissions for a given Pack.\n packId permissionId",
+   "content": "{\"summary\":\"Delete a permission for Pack\",\"description\":\"Delete user, workspace, or global permissions for a given Pack.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/packs/{packId}/permissions/{permissionId}\",\"path_params\":{\"packId\":\"integer\",\"permissionId\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a permission for Pack"
+  },
+  {
+   "key": "GET /packs/invitations",
+   "searchable": "GET /packs/invitations List pending Pack invitations for the current user Get pending Pack invitations for the authenticated user.\n limit pageToken",
+   "content": "{\"summary\":\"List pending Pack invitations for the current user\",\"description\":\"Get pending Pack invitations for the authenticated user.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/invitations\",\"query\":{\"limit?\":\"integer\",\"pageToken?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists pending Pack invitations for the current user"
+  },
+  {
+   "key": "GET /packs/{packId}/invitations",
+   "searchable": "GET /packs/{packId}/invitations List invitations for a Pack Get pending invitations for a given Pack.\n packId limit pageToken",
+   "content": "{\"summary\":\"List invitations for a Pack\",\"description\":\"Get pending invitations for a given Pack.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}/invitations\",\"path_params\":{\"packId\":\"integer\"},\"query\":{\"limit?\":\"integer\",\"pageToken?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists invitations for a Pack"
+  },
+  {
+   "key": "POST /packs/{packId}/invitations",
+   "searchable": "POST /packs/{packId}/invitations Create an invitation for Pack Create an invitation for a user to access a Pack.\n packId email access",
+   "content": "{\"summary\":\"Create an invitation for Pack\",\"description\":\"Create an invitation for a user to access a Pack.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/packs/{packId}/invitations\",\"path_params\":{\"packId\":\"integer\"},\"body\":{\"email\":\"string\",\"access\":[\"none\",\"view\",\"test\",\"edit\",\"admin\"]}}}",
+   "hitl": true,
+   "label": "creates an invitation for Pack"
+  },
+  {
+   "key": "PUT /packs/{packId}/invitations/{invitationId}",
+   "searchable": "PUT /packs/{packId}/invitations/{invitationId} Update an invitation for Pack Update the access level of an existing Pack invitation.\n packId invitationId access",
+   "content": "{\"summary\":\"Update an invitation for Pack\",\"description\":\"Update the access level of an existing Pack invitation.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/packs/{packId}/invitations/{invitationId}\",\"path_params\":{\"packId\":\"integer\",\"invitationId\":\"string\"},\"body\":{\"access\":[\"none\",\"view\",\"test\",\"edit\",\"admin\"]}}}",
+   "hitl": true,
+   "label": "updates an invitation for Pack"
+  },
+  {
+   "key": "DELETE /packs/{packId}/invitations/{invitationId}",
+   "searchable": "DELETE /packs/{packId}/invitations/{invitationId} Revoke an invitation for Pack Revoke a pending Pack invitation.\n packId invitationId",
+   "content": "{\"summary\":\"Revoke an invitation for Pack\",\"description\":\"Revoke a pending Pack invitation.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/packs/{packId}/invitations/{invitationId}\",\"path_params\":{\"packId\":\"integer\",\"invitationId\":\"string\"}}}",
+   "hitl": true,
+   "label": "revokes an invitation for Pack"
+  },
+  {
+   "key": "POST /packs/invitations/{invitationId}/reply",
+   "searchable": "POST /packs/invitations/{invitationId}/reply Reply to a Pack invitation Reply to a Pack invitation (accept or reject). Requires authentication as the invited user.\n invitationId accept",
+   "content": "{\"summary\":\"Reply to a Pack invitation\",\"description\":\"Reply to a Pack invitation (accept or reject). Requires authentication as the invited user.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/packs/invitations/{invitationId}/reply\",\"path_params\":{\"invitationId\":\"string\"},\"body\":{\"accept\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates reply to a Pack invitation"
+  },
+  {
+   "key": "GET /packs/{packId}/makers",
+   "searchable": "GET /packs/{packId}/makers List makers for Pack List makers for a given Pack.\n packId",
+   "content": "{\"summary\":\"List makers for Pack\",\"description\":\"List makers for a given Pack.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}/makers\",\"path_params\":{\"packId\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists makers for Pack"
+  },
+  {
+   "key": "POST /packs/{packId}/maker",
+   "searchable": "POST /packs/{packId}/maker Add a maker for Pack Set a maker for a given Pack. Used to display makers for a Pack in the corresponding Packs page.\n packId loginId",
+   "content": "{\"summary\":\"Add a maker for Pack\",\"description\":\"Set a maker for a given Pack. Used to display makers for a Pack in the corresponding Packs page.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/packs/{packId}/maker\",\"path_params\":{\"packId\":\"integer\"},\"body\":{\"loginId\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds a maker for Pack"
+  },
+  {
+   "key": "DELETE /packs/{packId}/maker/{loginId}",
+   "searchable": "DELETE /packs/{packId}/maker/{loginId} Delete a maker for Pack Delete a maker for a given Pack, who will not be displayed in the corresponding Packs page.\n packId loginId",
+   "content": "{\"summary\":\"Delete a maker for Pack\",\"description\":\"Delete a maker for a given Pack, who will not be displayed in the corresponding Packs page.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/packs/{packId}/maker/{loginId}\",\"path_params\":{\"packId\":\"integer\",\"loginId\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a maker for Pack"
+  },
+  {
+   "key": "GET /packs/{packId}/categories",
+   "searchable": "GET /packs/{packId}/categories List categories for Pack List publishing categories for a given Pack.\n packId",
+   "content": "{\"summary\":\"List categories for Pack\",\"description\":\"List publishing categories for a given Pack.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}/categories\",\"path_params\":{\"packId\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists categories for Pack"
+  },
+  {
+   "key": "POST /packs/{packId}/category",
+   "searchable": "POST /packs/{packId}/category Add a category for Pack Add a publishing category for a given Pack.\n packId categoryName",
+   "content": "{\"summary\":\"Add a category for Pack\",\"description\":\"Add a publishing category for a given Pack.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/packs/{packId}/category\",\"path_params\":{\"packId\":\"integer\"},\"body\":{\"categoryName\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds a category for Pack"
+  },
+  {
+   "key": "DELETE /packs/{packId}/category/{categoryName}",
+   "searchable": "DELETE /packs/{packId}/category/{categoryName} Delete a category for Pack Delete a publishing category for a given Pack.\n packId categoryName",
+   "content": "{\"summary\":\"Delete a category for Pack\",\"description\":\"Delete a publishing category for a given Pack.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/packs/{packId}/category/{categoryName}\",\"path_params\":{\"packId\":\"integer\",\"categoryName\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a category for Pack"
+  },
+  {
+   "key": "POST /packs/{packId}/uploadAsset",
+   "searchable": "POST /packs/{packId}/uploadAsset Upload a Pack asset. Request a signed s3 URL to upload your Pack asset.\n packId packAssetType imageHash mimeType filename",
+   "content": "{\"summary\":\"Upload a Pack asset.\",\"description\":\"Request a signed s3 URL to upload your Pack asset.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/packs/{packId}/uploadAsset\",\"path_params\":{\"packId\":\"integer\"},\"body\":{\"packAssetType\":[\"logo\",\"cover\",\"exampleImage\",\"agentImage\"],\"imageHash\":\"string\",\"mimeType\":\"string\",\"filename\":\"string\"}}}",
+   "hitl": true,
+   "label": "uploads a Pack asset"
+  },
+  {
+   "key": "POST /packs/{packId}/uploadSourceCode",
+   "searchable": "POST /packs/{packId}/uploadSourceCode Upload Pack source code. Request a signed s3 URL to upload your Pack source code.\n packId payloadHash filename packVersion",
+   "content": "{\"summary\":\"Upload Pack source code.\",\"description\":\"Request a signed s3 URL to upload your Pack source code.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/packs/{packId}/uploadSourceCode\",\"path_params\":{\"packId\":\"integer\"},\"body\":{\"payloadHash\":\"string\",\"filename\":\"string\",\"packVersion?\":\"string\"}}}",
+   "hitl": true,
+   "label": "uploads pack source code"
+  },
+  {
+   "key": "POST /packs/{packId}/assets/{packAssetId}/assetType/{packAssetType}/uploadComplete",
+   "searchable": "POST /packs/{packId}/assets/{packAssetId}/assetType/{packAssetType}/uploadComplete Pack asset upload complete Note the completion of the upload of a Pack asset.\n packId packAssetId packAssetType",
+   "content": "{\"summary\":\"Pack asset upload complete\",\"description\":\"Note the completion of the upload of a Pack asset.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/packs/{packId}/assets/{packAssetId}/assetType/{packAssetType}/uploadComplete\",\"path_params\":{\"packId\":\"integer\",\"packAssetId\":\"string\",\"packAssetType\":[\"logo\",\"cover\",\"exampleImage\",\"agentImage\"]}}}",
+   "hitl": true,
+   "label": "creates pack asset upload complete"
+  },
+  {
+   "key": "POST /packs/{packId}/versions/{packVersion}/sourceCode/uploadComplete",
+   "searchable": "POST /packs/{packId}/versions/{packVersion}/sourceCode/uploadComplete Pack source code upload complete Note the completion of the upload of a Pack source code.\n packId packVersion filename codeHash",
+   "content": "{\"summary\":\"Pack source code upload complete\",\"description\":\"Note the completion of the upload of a Pack source code.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/packs/{packId}/versions/{packVersion}/sourceCode/uploadComplete\",\"path_params\":{\"packId\":\"integer\",\"packVersion\":\"string\"},\"body\":{\"filename\":\"string\",\"codeHash\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates pack source code upload complete"
+  },
+  {
+   "key": "GET /packs/{packId}/versions/{packVersion}/sourceCode",
+   "searchable": "GET /packs/{packId}/versions/{packVersion}/sourceCode get the source code for a Pack version. Get temporary links used to download the source code for the given packId and version\n packId packVersion",
+   "content": "{\"summary\":\"get the source code for a Pack version.\",\"description\":\"Get temporary links used to download the source code for the given packId and version\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}/versions/{packVersion}/sourceCode\",\"path_params\":{\"packId\":\"integer\",\"packVersion\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the source code for a Pack version"
+  },
+  {
+   "key": "GET /packs/listings",
+   "searchable": "GET /packs/listings List the Pack listings accessible to a user. Get listings of public Packs and Packs created by you.\n packAccessTypes packIds onlyWorkspaceId parentWorkspaceIds excludePublicPacks packEntrypoint certifiedAgentsOnly packCategories sortBy orderBy direction limit pageToken installContext",
+   "content": "{\"summary\":\"List the Pack listings accessible to a user.\",\"description\":\"Get listings of public Packs and Packs created by you.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/listings\",\"query\":{\"packAccessTypes?\":[[\"none\",\"view\",\"test\",\"edit\",\"admin\"]],\"packIds?\":[\"integer\"],\"onlyWorkspaceId?\":\"string\",\"parentWorkspaceIds?\":[\"string\"],\"excludePublicPacks?\":\"boolean\",\"packEntrypoint?\":[\"go\",\"docs\"],\"certifiedAgentsOnly?\":\"boolean\",\"packCategories?\":[[\"connector\",\"agent\",\"customAgent\"]],\"sortBy?\":[\"packId\",\"name\",\"packVersion\",\"packVersionModifiedAt\",\"agentDirectorySort\"],\"orderBy?\":[\"packId\",\"name\",\"packVersion\",\"packVersionModifiedAt\",\"agentDirectorySort\"],\"direction?\":[\"ascending\",\"descending\"],\"limit?\":\"integer\",\"pageToken?\":\"string\",\"installContext?\":[\"workspace\",\"doc\"]}}}",
+   "hitl": false,
+   "label": "lists the Pack listings accessible to a user"
+  },
+  {
+   "key": "GET /packs/{packId}/listing",
+   "searchable": "GET /packs/{packId}/listing Get detailed listing information for a Pack. Get detailed listing information for a Pack.\n packId workspaceId docId ingestionId installContext releaseChannel includeViewerPackRelationship",
+   "content": "{\"summary\":\"Get detailed listing information for a Pack.\",\"description\":\"Get detailed listing information for a Pack.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}/listing\",\"path_params\":{\"packId\":\"integer\"},\"query\":{\"workspaceId?\":\"string\",\"docId?\":\"string\",\"ingestionId?\":\"string\",\"installContext?\":[\"workspace\",\"doc\"],\"releaseChannel?\":[\"LIVE\",\"LATEST\"],\"includeViewerPackRelationship?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets detailed listing information for a Pack"
+  },
+  {
+   "key": "GET /packs/{packId}/docs/{docId}/logs",
+   "searchable": "GET /packs/{packId}/docs/{docId}/logs Retrieve the logs of a Pack. Retrieve the logs of a Pack for debugging purpose.\n packId limit pageToken docId logTypes beforeTimestamp afterTimestamp order q requestIds",
+   "content": "{\"summary\":\"Retrieve the logs of a Pack.\",\"description\":\"Retrieve the logs of a Pack for debugging purpose.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}/docs/{docId}/logs\",\"path_params\":{\"packId\":\"integer\",\"docId\":\"string\"},\"query\":{\"limit?\":\"integer\",\"pageToken?\":\"string\",\"logTypes?\":[[\"custom\",\"fetcher\",\"invocation\",\"internal\",\"auth\",\"ingestionLifecycle\",\"ingestionDebug\",\"agentRuntime\",\"mcp\",\"assistTriggerEval\"]],\"beforeTimestamp?\":\"string\",\"afterTimestamp?\":\"string\",\"order?\":[\"asc\",\"desc\"],\"q?\":\"string\",\"requestIds?\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "retrieves the logs of a Pack"
+  },
+  {
+   "key": "GET /packs/{packId}/docs/{docId}/groupedLogs",
+   "searchable": "GET /packs/{packId}/docs/{docId}/groupedLogs Retrieve the grouped logs of a Pack. Retrieve the grouped logs of a Pack for debugging purpose.\n packId limit pageToken docId beforeTimestamp afterTimestamp order q",
+   "content": "{\"summary\":\"Retrieve the grouped logs of a Pack.\",\"description\":\"Retrieve the grouped logs of a Pack for debugging purpose.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}/docs/{docId}/groupedLogs\",\"path_params\":{\"packId\":\"integer\",\"docId\":\"string\"},\"query\":{\"limit?\":\"integer\",\"pageToken?\":\"string\",\"beforeTimestamp?\":\"string\",\"afterTimestamp?\":\"string\",\"order?\":[\"asc\",\"desc\"],\"q?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves the grouped logs of a Pack"
+  },
+  {
+   "key": "GET /packs/{packId}/tenantId/{tenantId}/rootIngestionId/{rootIngestionId}/ingestionBatchExecutions",
+   "searchable": "GET /packs/{packId}/tenantId/{tenantId}/rootIngestionId/{rootIngestionId}/ingestionBatchExecutions Retrieve a list of ingestion batch executions for the given root ingestion id. Retrieve the ingestion batch executions of a root ingestion for debugging purpose.\n packId tenantId rootIngestionId pageToken limit datasource executionType includeDeletedIngestions ingestionExecutionId ingestionId ingestionStatus",
+   "content": "{\"summary\":\"Retrieve a list of ingestion batch executions for the given root ingestion id.\",\"description\":\"Retrieve the ingestion batch executions of a root ingestion for debugging purpose.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}/tenantId/{tenantId}/rootIngestionId/{rootIngestionId}/ingestionBatchExecutions\",\"path_params\":{\"packId\":\"integer\",\"tenantId\":\"string\",\"rootIngestionId\":\"string\"},\"query\":{\"pageToken?\":\"string\",\"limit?\":\"integer\",\"datasource?\":\"string\",\"executionType?\":[\"FULL\",\"INCREMENTAL\"],\"includeDeletedIngestions?\":\"boolean\",\"ingestionExecutionId?\":\"string\",\"ingestionId?\":\"string\",\"ingestionStatus?\":[\"QUEUED\",\"STARTED\",\"CANCELLED\",\"UP_FOR_RETRY\",\"COMPLETED\",\"FAILED\"]}}}",
+   "hitl": false,
+   "label": "retrieves a list of ingestion batch executions for the given root ingestion id"
+  },
+  {
+   "key": "GET /packs/{packId}/tenantId/{tenantId}/rootIngestionId/{rootIngestionId}/ingestionBatchExecutions/{ingestionExecutionId}/parentItems",
+   "searchable": "GET /packs/{packId}/tenantId/{tenantId}/rootIngestionId/{rootIngestionId}/ingestionBatchExecutions/{ingestionExecutionId}/parentItems Retrieve a list of parent items for the given ingestion batch execution id. Retrieve the parent items of a ingestion batch execution for debugging purpose.\n packId tenantId rootIngestionId pageToken limit ingestionExecutionId ingestionId ingestionStatus",
+   "content": "{\"summary\":\"Retrieve a list of parent items for the given ingestion batch execution id.\",\"description\":\"Retrieve the parent items of a ingestion batch execution for debugging purpose.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}/tenantId/{tenantId}/rootIngestionId/{rootIngestionId}/ingestionBatchExecutions/{ingestionExecutionId}/parentItems\",\"path_params\":{\"packId\":\"integer\",\"tenantId\":\"string\",\"rootIngestionId\":\"string\",\"ingestionExecutionId\":\"string\"},\"query\":{\"pageToken?\":\"string\",\"limit?\":\"integer\",\"ingestionId\":\"string\",\"ingestionStatus?\":[\"QUEUED\",\"STARTED\",\"CANCELLED\",\"UP_FOR_RETRY\",\"COMPLETED\",\"FAILED\"]}}}",
+   "hitl": false,
+   "label": "retrieves a list of parent items for the given ingestion batch execution id"
+  },
+  {
+   "key": "GET /packs/{packId}/tenantId/{tenantId}/rootIngestionId/{rootIngestionId}/logs/{logId}",
+   "searchable": "GET /packs/{packId}/tenantId/{tenantId}/rootIngestionId/{rootIngestionId}/logs/{logId} Retrieve the information for a specific log. Retrieve the ingestion execution ids of a root ingestion for debugging purpose.\n packId tenantId rootIngestionId logId detailsKey",
+   "content": "{\"summary\":\"Retrieve the information for a specific log.\",\"description\":\"Retrieve the ingestion execution ids of a root ingestion for debugging purpose.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}/tenantId/{tenantId}/rootIngestionId/{rootIngestionId}/logs/{logId}\",\"path_params\":{\"packId\":\"integer\",\"tenantId\":\"string\",\"rootIngestionId\":\"string\",\"logId\":\"string\"},\"query\":{\"detailsKey\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves the information for a specific log"
+  },
+  {
+   "key": "GET /packs/{packId}/featuredDocs",
+   "searchable": "GET /packs/{packId}/featuredDocs List featured docs for a Pack Returns a list of featured doc ids for a Pack.\n packId",
+   "content": "{\"summary\":\"List featured docs for a Pack\",\"description\":\"Returns a list of featured doc ids for a Pack.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/packs/{packId}/featuredDocs\",\"path_params\":{\"packId\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists featured docs for a Pack"
+  },
+  {
+   "key": "PUT /packs/{packId}/featuredDocs",
+   "searchable": "PUT /packs/{packId}/featuredDocs Update featured docs for a Pack Create or replace the featured docs for a Pack.\n packId items",
+   "content": "{\"summary\":\"Update featured docs for a Pack\",\"description\":\"Create or replace the featured docs for a Pack.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/packs/{packId}/featuredDocs\",\"path_params\":{\"packId\":\"integer\"},\"body\":{\"items\":[{\"url\":\"string\",\"isPinned?\":\"boolean\"}]}}}",
+   "hitl": true,
+   "label": "updates featured docs for a Pack"
+  },
+  {
+   "key": "POST /organizations/{organizationId}/goLinks",
+   "searchable": "POST /organizations/{organizationId}/goLinks Add a go link Adds a new go link for the organization. organizationId name destinationUrl description urlPattern creatorEmail",
+   "content": "{\"summary\":\"Add a go link\",\"description\":\"Adds a new go link for the organization.\",\"api\":{\"method\":\"POST\",\"path\":\"/organizations/{organizationId}/goLinks\",\"path_params\":{\"organizationId\":\"string\"},\"body\":{\"name\":\"string\",\"destinationUrl\":\"string\",\"description?\":\"string\",\"urlPattern?\":\"string\",\"creatorEmail?\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds a go link"
+  },
+  {
+   "key": "GET /go/tenants/{tenantId}/agentInstances/{agentInstanceId}/agentSessionIds",
+   "searchable": "GET /go/tenants/{tenantId}/agentInstances/{agentInstanceId}/agentSessionIds Retrieve the chat sessions of an agent instance. Retrieve the chat sessions of an agent instance for debugging purpose. limit pageToken tenantId agentInstanceId agentSessionId logTypes beforeTimestamp afterTimestamp order q requestIds",
+   "content": "{\"summary\":\"Retrieve the chat sessions of an agent instance.\",\"description\":\"Retrieve the chat sessions of an agent instance for debugging purpose.\",\"api\":{\"method\":\"GET\",\"path\":\"/go/tenants/{tenantId}/agentInstances/{agentInstanceId}/agentSessionIds\",\"path_params\":{\"tenantId\":\"string\",\"agentInstanceId\":\"string\"},\"query\":{\"limit?\":\"integer\",\"pageToken?\":\"string\",\"agentSessionId?\":\"string\",\"logTypes?\":[[\"custom\",\"fetcher\",\"invocation\",\"internal\",\"auth\",\"ingestionLifecycle\",\"ingestionDebug\",\"agentRuntime\",\"mcp\",\"assistTriggerEval\"]],\"beforeTimestamp?\":\"string\",\"afterTimestamp?\":\"string\",\"order?\":[\"asc\",\"desc\"],\"q?\":\"string\",\"requestIds?\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "retrieves the chat sessions of an agent instance"
+  },
+  {
+   "key": "GET /go/tenants/{tenantId}/agentInstances/{agentInstanceId}/logs",
+   "searchable": "GET /go/tenants/{tenantId}/agentInstances/{agentInstanceId}/logs Retrieve the logs of an agent instance. Retrieve the logs of an agent instance for debugging purpose. limit pageToken tenantId agentInstanceId logTypes agentSessionId beforeTimestamp afterTimestamp order q requestIds",
+   "content": "{\"summary\":\"Retrieve the logs of an agent instance.\",\"description\":\"Retrieve the logs of an agent instance for debugging purpose.\",\"api\":{\"method\":\"GET\",\"path\":\"/go/tenants/{tenantId}/agentInstances/{agentInstanceId}/logs\",\"path_params\":{\"tenantId\":\"string\",\"agentInstanceId\":\"string\"},\"query\":{\"limit?\":\"integer\",\"pageToken?\":\"string\",\"logTypes?\":[[\"custom\",\"fetcher\",\"invocation\",\"internal\",\"auth\",\"ingestionLifecycle\",\"ingestionDebug\",\"agentRuntime\",\"mcp\",\"assistTriggerEval\"]],\"agentSessionId?\":\"string\",\"beforeTimestamp?\":\"string\",\"afterTimestamp?\":\"string\",\"order?\":[\"asc\",\"desc\"],\"q?\":\"string\",\"requestIds?\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "retrieves the logs of an agent instance"
+  },
+  {
+   "key": "GET /go/tenants/{tenantId}/agentInstances/{agentInstanceId}/assistEvaluationLogs",
+   "searchable": "GET /go/tenants/{tenantId}/agentInstances/{agentInstanceId}/assistEvaluationLogs List Assist trigger evaluations for an agent instance. Lists every Assist trigger evaluation published for one agent instance, newest first. Each evaluation is included, including one that never started a session.\n limit pageToken tenantId agentInstanceId beforeTimestamp afterTimestamp order q",
+   "content": "{\"summary\":\"List Assist trigger evaluations for an agent instance.\",\"description\":\"Lists every Assist trigger evaluation published for one agent instance, newest first. Each evaluation is included, including one that never started a session.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/go/tenants/{tenantId}/agentInstances/{agentInstanceId}/assistEvaluationLogs\",\"path_params\":{\"tenantId\":\"string\",\"agentInstanceId\":\"string\"},\"query\":{\"limit?\":\"integer\",\"pageToken?\":\"string\",\"beforeTimestamp?\":\"string\",\"afterTimestamp?\":\"string\",\"order?\":[\"asc\",\"desc\"],\"q?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists assist trigger evaluations for an agent instance"
+  },
+  {
+   "key": "GET /go/tenants/{tenantId}/agentInstances/{agentInstanceId}/logs/{logId}",
+   "searchable": "GET /go/tenants/{tenantId}/agentInstances/{agentInstanceId}/logs/{logId} Retrieve the information for a specific log. Retrieve the log details of given logId.\n tenantId agentInstanceId logId detailsKey",
+   "content": "{\"summary\":\"Retrieve the information for a specific log.\",\"description\":\"Retrieve the log details of given logId.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/go/tenants/{tenantId}/agentInstances/{agentInstanceId}/logs/{logId}\",\"path_params\":{\"tenantId\":\"string\",\"agentInstanceId\":\"string\",\"logId\":\"string\"},\"query\":{\"detailsKey\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves the information for a specific log"
+  }
+ ]
+}

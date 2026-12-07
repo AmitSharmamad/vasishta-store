@@ -1,0 +1,5561 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "U.S. Census Bureau Data API",
+  "version": "1.0",
+  "description": "Census Data API: aggregate statistics from the American Community Survey, Decennial Census, Population Estimates, economic programs and time series datasets. Every dataset has its own base URL: /data/{year}/{dataset} for vintage datasets and /data/timeseries/{dataset} for time series. This document covers the main datasets; all 1,800+ dataset/vintage combinations are listed by the discovery endpoints (/data.json). Data responses are a two-dimensional JSON array: the first row holds column names, the following rows hold values as strings (null when no data). Queries are case sensitive. Up to 50 variables per query. info.version is nominal: the API is unversioned."
+ },
+ "servers": [
+  {
+   "url": "https://api.census.gov"
+  }
+ ],
+ "security": [
+  {
+   "ApiKeyQuery": []
+  }
+ ],
+ "paths": {
+  "/data.json": {
+   "get": {
+    "operationId": "listDatasets",
+    "summary": "List all datasets",
+    "description": "Discovery file (DCAT catalogue, about 5 MB) of every dataset and vintage in the Census Data API, with title, description, c_vintage, c_dataset path segments, and links to its variables, geography, groups and examples documents.",
+    "tags": [
+     "Discovery"
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}.json": {
+   "get": {
+    "operationId": "listDatasetsByYear",
+    "summary": "List the datasets of a vintage",
+    "description": "Discovery catalogue limited to one vintage year, e.g. /data/2019.json. Same structure as /data.json. Not described in the user guide; checked live.",
+    "tags": [
+     "Discovery"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage year, e.g. 2019.",
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries.json": {
+   "get": {
+    "operationId": "listTimeseriesDatasets",
+    "summary": "List the time series datasets",
+    "description": "Discovery catalogue of the time series datasets (data for many points in time in one dataset), served under /data/timeseries/.",
+    "tags": [
+     "Discovery"
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs1": {
+   "get": {
+    "operationId": "queryAcsAcs1",
+    "summary": "Query ACS 1-Year Detailed Tables",
+    "description": "ACS 1-year estimates, detailed tables. American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "ACS 1-Year Detailed Tables"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs1/variables.json": {
+   "get": {
+    "operationId": "listAcsAcs1Variables",
+    "summary": "List the variables of ACS 1-Year Detailed Tables",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "ACS 1-Year Detailed Tables"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs1/geography.json": {
+   "get": {
+    "operationId": "listAcsAcs1Geographies",
+    "summary": "List the geography levels of ACS 1-Year Detailed Tables",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "ACS 1-Year Detailed Tables"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs1/groups.json": {
+   "get": {
+    "operationId": "listAcsAcs1Groups",
+    "summary": "List the tables (groups) of ACS 1-Year Detailed Tables",
+    "description": "Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.",
+    "tags": [
+     "ACS 1-Year Detailed Tables"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs1/groups/{group}.json": {
+   "get": {
+    "operationId": "getAcsAcs1Group",
+    "summary": "List the variables of one table of ACS 1-Year Detailed Tables",
+    "description": "Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.",
+    "tags": [
+     "ACS 1-Year Detailed Tables"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     },
+     {
+      "name": "group",
+      "in": "path",
+      "required": true,
+      "description": "Table / group ID, e.g. B02015 or S0101.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs5": {
+   "get": {
+    "operationId": "queryAcsAcs5",
+    "summary": "Query ACS 5-Year Detailed Tables",
+    "description": "ACS 5-year estimates, detailed tables. American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "ACS 5-Year Detailed Tables"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs5/variables.json": {
+   "get": {
+    "operationId": "listAcsAcs5Variables",
+    "summary": "List the variables of ACS 5-Year Detailed Tables",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "ACS 5-Year Detailed Tables"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs5/geography.json": {
+   "get": {
+    "operationId": "listAcsAcs5Geographies",
+    "summary": "List the geography levels of ACS 5-Year Detailed Tables",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "ACS 5-Year Detailed Tables"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs5/groups.json": {
+   "get": {
+    "operationId": "listAcsAcs5Groups",
+    "summary": "List the tables (groups) of ACS 5-Year Detailed Tables",
+    "description": "Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.",
+    "tags": [
+     "ACS 5-Year Detailed Tables"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs5/groups/{group}.json": {
+   "get": {
+    "operationId": "getAcsAcs5Group",
+    "summary": "List the variables of one table of ACS 5-Year Detailed Tables",
+    "description": "Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.",
+    "tags": [
+     "ACS 5-Year Detailed Tables"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     },
+     {
+      "name": "group",
+      "in": "path",
+      "required": true,
+      "description": "Table / group ID, e.g. B02015 or S0101.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs1/profile": {
+   "get": {
+    "operationId": "queryAcsAcs1Profile",
+    "summary": "Query ACS 1-Year Data Profiles",
+    "description": "ACS 1-year data profiles (variables such as DP05_0001E). American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "ACS 1-Year Data Profiles"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs1/profile/variables.json": {
+   "get": {
+    "operationId": "listAcsAcs1ProfileVariables",
+    "summary": "List the variables of ACS 1-Year Data Profiles",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "ACS 1-Year Data Profiles"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs1/profile/geography.json": {
+   "get": {
+    "operationId": "listAcsAcs1ProfileGeographies",
+    "summary": "List the geography levels of ACS 1-Year Data Profiles",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "ACS 1-Year Data Profiles"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs1/profile/groups.json": {
+   "get": {
+    "operationId": "listAcsAcs1ProfileGroups",
+    "summary": "List the tables (groups) of ACS 1-Year Data Profiles",
+    "description": "Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.",
+    "tags": [
+     "ACS 1-Year Data Profiles"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs1/profile/groups/{group}.json": {
+   "get": {
+    "operationId": "getAcsAcs1ProfileGroup",
+    "summary": "List the variables of one table of ACS 1-Year Data Profiles",
+    "description": "Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.",
+    "tags": [
+     "ACS 1-Year Data Profiles"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     },
+     {
+      "name": "group",
+      "in": "path",
+      "required": true,
+      "description": "Table / group ID, e.g. B02015 or S0101.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs5/profile": {
+   "get": {
+    "operationId": "queryAcsAcs5Profile",
+    "summary": "Query ACS 5-Year Data Profiles",
+    "description": "ACS 5-year data profiles (variables such as DP05_0001E). American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "ACS 5-Year Data Profiles"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs5/profile/variables.json": {
+   "get": {
+    "operationId": "listAcsAcs5ProfileVariables",
+    "summary": "List the variables of ACS 5-Year Data Profiles",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "ACS 5-Year Data Profiles"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs5/profile/geography.json": {
+   "get": {
+    "operationId": "listAcsAcs5ProfileGeographies",
+    "summary": "List the geography levels of ACS 5-Year Data Profiles",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "ACS 5-Year Data Profiles"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs5/profile/groups.json": {
+   "get": {
+    "operationId": "listAcsAcs5ProfileGroups",
+    "summary": "List the tables (groups) of ACS 5-Year Data Profiles",
+    "description": "Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.",
+    "tags": [
+     "ACS 5-Year Data Profiles"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs5/profile/groups/{group}.json": {
+   "get": {
+    "operationId": "getAcsAcs5ProfileGroup",
+    "summary": "List the variables of one table of ACS 5-Year Data Profiles",
+    "description": "Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.",
+    "tags": [
+     "ACS 5-Year Data Profiles"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     },
+     {
+      "name": "group",
+      "in": "path",
+      "required": true,
+      "description": "Table / group ID, e.g. B02015 or S0101.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs1/subject": {
+   "get": {
+    "operationId": "queryAcsAcs1Subject",
+    "summary": "Query ACS 1-Year Subject Tables",
+    "description": "ACS 1-year subject tables (e.g. group S0101). American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "ACS 1-Year Subject Tables"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs1/subject/variables.json": {
+   "get": {
+    "operationId": "listAcsAcs1SubjectVariables",
+    "summary": "List the variables of ACS 1-Year Subject Tables",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "ACS 1-Year Subject Tables"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs1/subject/geography.json": {
+   "get": {
+    "operationId": "listAcsAcs1SubjectGeographies",
+    "summary": "List the geography levels of ACS 1-Year Subject Tables",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "ACS 1-Year Subject Tables"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs1/subject/groups.json": {
+   "get": {
+    "operationId": "listAcsAcs1SubjectGroups",
+    "summary": "List the tables (groups) of ACS 1-Year Subject Tables",
+    "description": "Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.",
+    "tags": [
+     "ACS 1-Year Subject Tables"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs1/subject/groups/{group}.json": {
+   "get": {
+    "operationId": "getAcsAcs1SubjectGroup",
+    "summary": "List the variables of one table of ACS 1-Year Subject Tables",
+    "description": "Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.",
+    "tags": [
+     "ACS 1-Year Subject Tables"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     },
+     {
+      "name": "group",
+      "in": "path",
+      "required": true,
+      "description": "Table / group ID, e.g. B02015 or S0101.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs5/subject": {
+   "get": {
+    "operationId": "queryAcsAcs5Subject",
+    "summary": "Query ACS 5-Year Subject Tables",
+    "description": "ACS 5-year subject tables (e.g. group S0101). American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "ACS 5-Year Subject Tables"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs5/subject/variables.json": {
+   "get": {
+    "operationId": "listAcsAcs5SubjectVariables",
+    "summary": "List the variables of ACS 5-Year Subject Tables",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "ACS 5-Year Subject Tables"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs5/subject/geography.json": {
+   "get": {
+    "operationId": "listAcsAcs5SubjectGeographies",
+    "summary": "List the geography levels of ACS 5-Year Subject Tables",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "ACS 5-Year Subject Tables"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs5/subject/groups.json": {
+   "get": {
+    "operationId": "listAcsAcs5SubjectGroups",
+    "summary": "List the tables (groups) of ACS 5-Year Subject Tables",
+    "description": "Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.",
+    "tags": [
+     "ACS 5-Year Subject Tables"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acs5/subject/groups/{group}.json": {
+   "get": {
+    "operationId": "getAcsAcs5SubjectGroup",
+    "summary": "List the variables of one table of ACS 5-Year Subject Tables",
+    "description": "Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.",
+    "tags": [
+     "ACS 5-Year Subject Tables"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     },
+     {
+      "name": "group",
+      "in": "path",
+      "required": true,
+      "description": "Table / group ID, e.g. B02015 or S0101.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acsse": {
+   "get": {
+    "operationId": "queryAcsAcsse",
+    "summary": "Query ACS 1-Year Supplemental Estimates",
+    "description": "ACS 1-year supplemental estimates. American Community Survey (ACS). Variable names end in E (estimate) and M (margin of error); PE / PM are percentage estimate and margin of error. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "ACS 1-Year Supplemental Estimates"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acsse/variables.json": {
+   "get": {
+    "operationId": "listAcsAcsseVariables",
+    "summary": "List the variables of ACS 1-Year Supplemental Estimates",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "ACS 1-Year Supplemental Estimates"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acsse/geography.json": {
+   "get": {
+    "operationId": "listAcsAcsseGeographies",
+    "summary": "List the geography levels of ACS 1-Year Supplemental Estimates",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "ACS 1-Year Supplemental Estimates"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acsse/groups.json": {
+   "get": {
+    "operationId": "listAcsAcsseGroups",
+    "summary": "List the tables (groups) of ACS 1-Year Supplemental Estimates",
+    "description": "Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.",
+    "tags": [
+     "ACS 1-Year Supplemental Estimates"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/acsse/groups/{group}.json": {
+   "get": {
+    "operationId": "getAcsAcsseGroup",
+    "summary": "List the variables of one table of ACS 1-Year Supplemental Estimates",
+    "description": "Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.",
+    "tags": [
+     "ACS 1-Year Supplemental Estimates"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     },
+     {
+      "name": "group",
+      "in": "path",
+      "required": true,
+      "description": "Table / group ID, e.g. B02015 or S0101.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/flows": {
+   "get": {
+    "operationId": "queryAcsFlows",
+    "summary": "Query ACS Migration Flows",
+    "description": "ACS 5-year migration flows between geographies. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "ACS Migration Flows"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/flows/variables.json": {
+   "get": {
+    "operationId": "listAcsFlowsVariables",
+    "summary": "List the variables of ACS Migration Flows",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "ACS Migration Flows"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/acs/flows/geography.json": {
+   "get": {
+    "operationId": "listAcsFlowsGeographies",
+    "summary": "List the geography levels of ACS Migration Flows",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "ACS Migration Flows"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/dec/pl": {
+   "get": {
+    "operationId": "queryDecPl",
+    "summary": "Query Decennial Census Redistricting Data (PL 94-171)",
+    "description": "Decennial Census redistricting data. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "Decennial Census Redistricting Data (PL 94-171)"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2000, 2010, 2020.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2000,
+        2010,
+        2020
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/dec/pl/variables.json": {
+   "get": {
+    "operationId": "listDecPlVariables",
+    "summary": "List the variables of Decennial Census Redistricting Data (PL 94-171)",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "Decennial Census Redistricting Data (PL 94-171)"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2000, 2010, 2020.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2000,
+        2010,
+        2020
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/dec/pl/geography.json": {
+   "get": {
+    "operationId": "listDecPlGeographies",
+    "summary": "List the geography levels of Decennial Census Redistricting Data (PL 94-171)",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "Decennial Census Redistricting Data (PL 94-171)"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2000, 2010, 2020.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2000,
+        2010,
+        2020
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/dec/pl/groups.json": {
+   "get": {
+    "operationId": "listDecPlGroups",
+    "summary": "List the tables (groups) of Decennial Census Redistricting Data (PL 94-171)",
+    "description": "Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.",
+    "tags": [
+     "Decennial Census Redistricting Data (PL 94-171)"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2000, 2010, 2020.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2000,
+        2010,
+        2020
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/dec/pl/groups/{group}.json": {
+   "get": {
+    "operationId": "getDecPlGroup",
+    "summary": "List the variables of one table of Decennial Census Redistricting Data (PL 94-171)",
+    "description": "Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.",
+    "tags": [
+     "Decennial Census Redistricting Data (PL 94-171)"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2000, 2010, 2020.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2000,
+        2010,
+        2020
+       ]
+      }
+     },
+     {
+      "name": "group",
+      "in": "path",
+      "required": true,
+      "description": "Table / group ID, e.g. B02015 or S0101.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/dec/dhc": {
+   "get": {
+    "operationId": "queryDecDhc",
+    "summary": "Query Decennial Census Demographic and Housing Characteristics",
+    "description": "2020 Decennial Census Demographic and Housing Characteristics file. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "Decennial Census Demographic and Housing Characteristics"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2020.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2020
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/dec/dhc/variables.json": {
+   "get": {
+    "operationId": "listDecDhcVariables",
+    "summary": "List the variables of Decennial Census Demographic and Housing Characteristics",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "Decennial Census Demographic and Housing Characteristics"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2020.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2020
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/dec/dhc/geography.json": {
+   "get": {
+    "operationId": "listDecDhcGeographies",
+    "summary": "List the geography levels of Decennial Census Demographic and Housing Characteristics",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "Decennial Census Demographic and Housing Characteristics"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2020.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2020
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/dec/dhc/groups.json": {
+   "get": {
+    "operationId": "listDecDhcGroups",
+    "summary": "List the tables (groups) of Decennial Census Demographic and Housing Characteristics",
+    "description": "Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.",
+    "tags": [
+     "Decennial Census Demographic and Housing Characteristics"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2020.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2020
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/dec/dhc/groups/{group}.json": {
+   "get": {
+    "operationId": "getDecDhcGroup",
+    "summary": "List the variables of one table of Decennial Census Demographic and Housing Characteristics",
+    "description": "Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.",
+    "tags": [
+     "Decennial Census Demographic and Housing Characteristics"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2020.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2020
+       ]
+      }
+     },
+     {
+      "name": "group",
+      "in": "path",
+      "required": true,
+      "description": "Table / group ID, e.g. B02015 or S0101.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/dec/dp": {
+   "get": {
+    "operationId": "queryDecDp",
+    "summary": "Query Decennial Census Demographic Profile",
+    "description": "2020 Decennial Census Demographic Profile. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "Decennial Census Demographic Profile"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2020.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2020
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/dec/dp/variables.json": {
+   "get": {
+    "operationId": "listDecDpVariables",
+    "summary": "List the variables of Decennial Census Demographic Profile",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "Decennial Census Demographic Profile"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2020.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2020
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/dec/dp/geography.json": {
+   "get": {
+    "operationId": "listDecDpGeographies",
+    "summary": "List the geography levels of Decennial Census Demographic Profile",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "Decennial Census Demographic Profile"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2020.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2020
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/dec/dp/groups.json": {
+   "get": {
+    "operationId": "listDecDpGroups",
+    "summary": "List the tables (groups) of Decennial Census Demographic Profile",
+    "description": "Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.",
+    "tags": [
+     "Decennial Census Demographic Profile"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2020.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2020
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/dec/dp/groups/{group}.json": {
+   "get": {
+    "operationId": "getDecDpGroup",
+    "summary": "List the variables of one table of Decennial Census Demographic Profile",
+    "description": "Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.",
+    "tags": [
+     "Decennial Census Demographic Profile"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2020.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2020
+       ]
+      }
+     },
+     {
+      "name": "group",
+      "in": "path",
+      "required": true,
+      "description": "Table / group ID, e.g. B02015 or S0101.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/dec/sf1": {
+   "get": {
+    "operationId": "queryDecSf1",
+    "summary": "Query Decennial Census Summary File 1",
+    "description": "Decennial Census Summary File 1 (2000 and 2010). Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "Decennial Census Summary File 1"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2000, 2010.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2000,
+        2010
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/dec/sf1/variables.json": {
+   "get": {
+    "operationId": "listDecSf1Variables",
+    "summary": "List the variables of Decennial Census Summary File 1",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "Decennial Census Summary File 1"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2000, 2010.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2000,
+        2010
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/dec/sf1/geography.json": {
+   "get": {
+    "operationId": "listDecSf1Geographies",
+    "summary": "List the geography levels of Decennial Census Summary File 1",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "Decennial Census Summary File 1"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2000, 2010.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2000,
+        2010
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/dec/sf1/groups.json": {
+   "get": {
+    "operationId": "listDecSf1Groups",
+    "summary": "List the tables (groups) of Decennial Census Summary File 1",
+    "description": "Returns the groups (tables) of the dataset with name, description and a link to the variables of each. No key was needed when checked.",
+    "tags": [
+     "Decennial Census Summary File 1"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2000, 2010.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2000,
+        2010
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/dec/sf1/groups/{group}.json": {
+   "get": {
+    "operationId": "getDecSf1Group",
+    "summary": "List the variables of one table of Decennial Census Summary File 1",
+    "description": "Returns the variables of one group (table), e.g. B02015, with labels, concept and predicate types. Not described in the user guide; linked from groups.json and checked live.",
+    "tags": [
+     "Decennial Census Summary File 1"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2000, 2010.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2000,
+        2010
+       ]
+      }
+     },
+     {
+      "name": "group",
+      "in": "path",
+      "required": true,
+      "description": "Table / group ID, e.g. B02015 or S0101.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/pep/population": {
+   "get": {
+    "operationId": "queryPepPopulation",
+    "summary": "Query Population Estimates: Population",
+    "description": "Population Estimates Program: population totals. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "Population Estimates: Population"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2015, 2016, 2017, 2018, 2019, 2021.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/pep/population/variables.json": {
+   "get": {
+    "operationId": "listPepPopulationVariables",
+    "summary": "List the variables of Population Estimates: Population",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "Population Estimates: Population"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2015, 2016, 2017, 2018, 2019, 2021.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/pep/population/geography.json": {
+   "get": {
+    "operationId": "listPepPopulationGeographies",
+    "summary": "List the geography levels of Population Estimates: Population",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "Population Estimates: Population"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2015, 2016, 2017, 2018, 2019, 2021.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/pep/charagegroups": {
+   "get": {
+    "operationId": "queryPepCharagegroups",
+    "summary": "Query Population Estimates by Age Group, Sex, Race and Hispanic Origin",
+    "description": "Population Estimates Program: estimates by age group, sex, race and Hispanic origin. Example: get=NAME,POP&HISP=2&for=state:*. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "Population Estimates by Age Group, Sex, Race and Hispanic Origin"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2015, 2016, 2017, 2018, 2019.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/pep/charagegroups/variables.json": {
+   "get": {
+    "operationId": "listPepCharagegroupsVariables",
+    "summary": "List the variables of Population Estimates by Age Group, Sex, Race and Hispanic Origin",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "Population Estimates by Age Group, Sex, Race and Hispanic Origin"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2015, 2016, 2017, 2018, 2019.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/pep/charagegroups/geography.json": {
+   "get": {
+    "operationId": "listPepCharagegroupsGeographies",
+    "summary": "List the geography levels of Population Estimates by Age Group, Sex, Race and Hispanic Origin",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "Population Estimates by Age Group, Sex, Race and Hispanic Origin"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2015, 2016, 2017, 2018, 2019.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/pep/charv": {
+   "get": {
+    "operationId": "queryPepCharv",
+    "summary": "Query Population Estimates by Age, Sex, Race and Hispanic Origin (Vintage 2023)",
+    "description": "Population Estimates Program characteristics, vintage 2023. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "Population Estimates by Age, Sex, Race and Hispanic Origin (Vintage 2023)"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2023.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2023
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/pep/charv/variables.json": {
+   "get": {
+    "operationId": "listPepCharvVariables",
+    "summary": "List the variables of Population Estimates by Age, Sex, Race and Hispanic Origin (Vintage 2023)",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "Population Estimates by Age, Sex, Race and Hispanic Origin (Vintage 2023)"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2023.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2023
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/pep/charv/geography.json": {
+   "get": {
+    "operationId": "listPepCharvGeographies",
+    "summary": "List the geography levels of Population Estimates by Age, Sex, Race and Hispanic Origin (Vintage 2023)",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "Population Estimates by Age, Sex, Race and Hispanic Origin (Vintage 2023)"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2023.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2023
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/cbp": {
+   "get": {
+    "operationId": "queryCbp",
+    "summary": "Query County Business Patterns",
+    "description": "County Business Patterns (predicate examples from the user guide: NAICS2017=23*, PAYANN=400000:500000). Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "County Business Patterns"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        1986,
+        1987,
+        1988,
+        1989,
+        1990,
+        1991,
+        1992,
+        1993,
+        1994,
+        1995,
+        1996,
+        1997,
+        1998,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/cbp/variables.json": {
+   "get": {
+    "operationId": "listCbpVariables",
+    "summary": "List the variables of County Business Patterns",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "County Business Patterns"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        1986,
+        1987,
+        1988,
+        1989,
+        1990,
+        1991,
+        1992,
+        1993,
+        1994,
+        1995,
+        1996,
+        1997,
+        1998,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/cbp/geography.json": {
+   "get": {
+    "operationId": "listCbpGeographies",
+    "summary": "List the geography levels of County Business Patterns",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "County Business Patterns"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        1986,
+        1987,
+        1988,
+        1989,
+        1990,
+        1991,
+        1992,
+        1993,
+        1994,
+        1995,
+        1996,
+        1997,
+        1998,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/nonemp": {
+   "get": {
+    "operationId": "queryNonemp",
+    "summary": "Query Nonemployer Statistics",
+    "description": "Nonemployer Statistics. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "Nonemployer Statistics"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        1997,
+        1998,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/nonemp/variables.json": {
+   "get": {
+    "operationId": "listNonempVariables",
+    "summary": "List the variables of Nonemployer Statistics",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "Nonemployer Statistics"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        1997,
+        1998,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/nonemp/geography.json": {
+   "get": {
+    "operationId": "listNonempGeographies",
+    "summary": "List the geography levels of Nonemployer Statistics",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "Nonemployer Statistics"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        1997,
+        1998,
+        1999,
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/ecnbasic": {
+   "get": {
+    "operationId": "queryEcnbasic",
+    "summary": "Query Economic Census Summary Statistics",
+    "description": "Economic Census: summary statistics for the U.S., states and selected geographies. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "Economic Census Summary Statistics"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2012, 2017, 2022.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2012,
+        2017,
+        2022
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/ecnbasic/variables.json": {
+   "get": {
+    "operationId": "listEcnbasicVariables",
+    "summary": "List the variables of Economic Census Summary Statistics",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "Economic Census Summary Statistics"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2012, 2017, 2022.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2012,
+        2017,
+        2022
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/ecnbasic/geography.json": {
+   "get": {
+    "operationId": "listEcnbasicGeographies",
+    "summary": "List the geography levels of Economic Census Summary Statistics",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "Economic Census Summary Statistics"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2012, 2017, 2022.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2012,
+        2017,
+        2022
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/abscs": {
+   "get": {
+    "operationId": "queryAbscs",
+    "summary": "Query Annual Business Survey Company Summary",
+    "description": "Annual Business Survey: company summary. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "Annual Business Survey Company Summary"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/abscs/variables.json": {
+   "get": {
+    "operationId": "listAbscsVariables",
+    "summary": "List the variables of Annual Business Survey Company Summary",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "Annual Business Survey Company Summary"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/abscs/geography.json": {
+   "get": {
+    "operationId": "listAbscsGeographies",
+    "summary": "List the geography levels of Annual Business Survey Company Summary",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "Annual Business Survey Company Summary"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/pdb/tract": {
+   "get": {
+    "operationId": "queryPdbTract",
+    "summary": "Query Planning Database (Tract Level)",
+    "description": "Planning Database at census tract level. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "Planning Database (Tract Level)"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2015, 2016, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2015,
+        2016,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/pdb/tract/variables.json": {
+   "get": {
+    "operationId": "listPdbTractVariables",
+    "summary": "List the variables of Planning Database (Tract Level)",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "Planning Database (Tract Level)"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2015, 2016, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2015,
+        2016,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/pdb/tract/geography.json": {
+   "get": {
+    "operationId": "listPdbTractGeographies",
+    "summary": "List the geography levels of Planning Database (Tract Level)",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "Planning Database (Tract Level)"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2015, 2016, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2015,
+        2016,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/geoinfo": {
+   "get": {
+    "operationId": "queryGeoinfo",
+    "summary": "Query Geography Information",
+    "description": "Geography Information dataset. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "Geography Information"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2020, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/geoinfo/variables.json": {
+   "get": {
+    "operationId": "listGeoinfoVariables",
+    "summary": "List the variables of Geography Information",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "Geography Information"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2020, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/{year}/geoinfo/geography.json": {
+   "get": {
+    "operationId": "listGeoinfoGeographies",
+    "summary": "List the geography levels of Geography Information",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "Geography Information"
+    ],
+    "parameters": [
+     {
+      "name": "year",
+      "in": "path",
+      "required": true,
+      "description": "Vintage (data year) of the dataset. Available: 2020, 2021, 2022, 2023, 2024, 2025.",
+      "schema": {
+       "type": "integer",
+       "enum": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/poverty/saipe": {
+   "get": {
+    "operationId": "queryTsPovertySaipe",
+    "summary": "Query Small Area Income and Poverty Estimates (SAIPE)",
+    "description": "Time series of Small Area Income and Poverty Estimates for states and counties. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "Small Area Income and Poverty Estimates (SAIPE)"
+    ],
+    "parameters": [
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "time",
+      "in": "query",
+      "required": false,
+      "description": "Time filter for time series datasets. Examples: 2015; from 1997 to 2012 (sent as from+1997+to+2012); 2015-01 (month); 2015-Q1 (quarter); from 2015-01; to 2015-01; from 2015-01 to 2015-06. No wildcards. Some time series use another variable such as YEAR instead of time (see variables.json).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/poverty/saipe/variables.json": {
+   "get": {
+    "operationId": "listTsPovertySaipeVariables",
+    "summary": "List the variables of Small Area Income and Poverty Estimates (SAIPE)",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "Small Area Income and Poverty Estimates (SAIPE)"
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/poverty/saipe/geography.json": {
+   "get": {
+    "operationId": "listTsPovertySaipeGeographies",
+    "summary": "List the geography levels of Small Area Income and Poverty Estimates (SAIPE)",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "Small Area Income and Poverty Estimates (SAIPE)"
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/healthins/sahie": {
+   "get": {
+    "operationId": "queryTsHealthinsSahie",
+    "summary": "Query Small Area Health Insurance Estimates (SAHIE)",
+    "description": "Time series of Small Area Health Insurance Estimates. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "Small Area Health Insurance Estimates (SAHIE)"
+    ],
+    "parameters": [
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "time",
+      "in": "query",
+      "required": false,
+      "description": "Time filter for time series datasets. Examples: 2015; from 1997 to 2012 (sent as from+1997+to+2012); 2015-01 (month); 2015-Q1 (quarter); from 2015-01; to 2015-01; from 2015-01 to 2015-06. No wildcards. Some time series use another variable such as YEAR instead of time (see variables.json).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/healthins/sahie/variables.json": {
+   "get": {
+    "operationId": "listTsHealthinsSahieVariables",
+    "summary": "List the variables of Small Area Health Insurance Estimates (SAHIE)",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "Small Area Health Insurance Estimates (SAHIE)"
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/healthins/sahie/geography.json": {
+   "get": {
+    "operationId": "listTsHealthinsSahieGeographies",
+    "summary": "List the geography levels of Small Area Health Insurance Estimates (SAHIE)",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "Small Area Health Insurance Estimates (SAHIE)"
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/intltrade/exports/hs": {
+   "get": {
+    "operationId": "queryTsIntltradeExportsHs",
+    "summary": "Query International Trade: Monthly Exports by HS Code",
+    "description": "Time series of monthly U.S. exports by Harmonized System (HS) code. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "International Trade: Monthly Exports by HS Code"
+    ],
+    "parameters": [
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "time",
+      "in": "query",
+      "required": false,
+      "description": "Time filter for time series datasets. Examples: 2015; from 1997 to 2012 (sent as from+1997+to+2012); 2015-01 (month); 2015-Q1 (quarter); from 2015-01; to 2015-01; from 2015-01 to 2015-06. No wildcards. Some time series use another variable such as YEAR instead of time (see variables.json).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/intltrade/exports/hs/variables.json": {
+   "get": {
+    "operationId": "listTsIntltradeExportsHsVariables",
+    "summary": "List the variables of International Trade: Monthly Exports by HS Code",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "International Trade: Monthly Exports by HS Code"
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/intltrade/exports/hs/geography.json": {
+   "get": {
+    "operationId": "listTsIntltradeExportsHsGeographies",
+    "summary": "List the geography levels of International Trade: Monthly Exports by HS Code",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "International Trade: Monthly Exports by HS Code"
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/intltrade/imports/hs": {
+   "get": {
+    "operationId": "queryTsIntltradeImportsHs",
+    "summary": "Query International Trade: Monthly Imports by HS Code",
+    "description": "Time series of monthly U.S. imports by Harmonized System (HS) code. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "International Trade: Monthly Imports by HS Code"
+    ],
+    "parameters": [
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "time",
+      "in": "query",
+      "required": false,
+      "description": "Time filter for time series datasets. Examples: 2015; from 1997 to 2012 (sent as from+1997+to+2012); 2015-01 (month); 2015-Q1 (quarter); from 2015-01; to 2015-01; from 2015-01 to 2015-06. No wildcards. Some time series use another variable such as YEAR instead of time (see variables.json).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/intltrade/imports/hs/variables.json": {
+   "get": {
+    "operationId": "listTsIntltradeImportsHsVariables",
+    "summary": "List the variables of International Trade: Monthly Imports by HS Code",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "International Trade: Monthly Imports by HS Code"
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/intltrade/imports/hs/geography.json": {
+   "get": {
+    "operationId": "listTsIntltradeImportsHsGeographies",
+    "summary": "List the geography levels of International Trade: Monthly Imports by HS Code",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "International Trade: Monthly Imports by HS Code"
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/bds": {
+   "get": {
+    "operationId": "queryTsBds",
+    "summary": "Query Business Dynamics Statistics",
+    "description": "Time series of Business Dynamics Statistics. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "Business Dynamics Statistics"
+    ],
+    "parameters": [
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "time",
+      "in": "query",
+      "required": false,
+      "description": "Time filter for time series datasets. Examples: 2015; from 1997 to 2012 (sent as from+1997+to+2012); 2015-01 (month); 2015-Q1 (quarter); from 2015-01; to 2015-01; from 2015-01 to 2015-06. No wildcards. Some time series use another variable such as YEAR instead of time (see variables.json).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/bds/variables.json": {
+   "get": {
+    "operationId": "listTsBdsVariables",
+    "summary": "List the variables of Business Dynamics Statistics",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "Business Dynamics Statistics"
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/bds/geography.json": {
+   "get": {
+    "operationId": "listTsBdsGeographies",
+    "summary": "List the geography levels of Business Dynamics Statistics",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "Business Dynamics Statistics"
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/qwi/sa": {
+   "get": {
+    "operationId": "queryTsQwiSa",
+    "summary": "Query Quarterly Workforce Indicators (Sex by Age)",
+    "description": "Time series of LEHD Quarterly Workforce Indicators by sex and age. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "Quarterly Workforce Indicators (Sex by Age)"
+    ],
+    "parameters": [
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "time",
+      "in": "query",
+      "required": false,
+      "description": "Time filter for time series datasets. Examples: 2015; from 1997 to 2012 (sent as from+1997+to+2012); 2015-01 (month); 2015-Q1 (quarter); from 2015-01; to 2015-01; from 2015-01 to 2015-06. No wildcards. Some time series use another variable such as YEAR instead of time (see variables.json).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/qwi/sa/variables.json": {
+   "get": {
+    "operationId": "listTsQwiSaVariables",
+    "summary": "List the variables of Quarterly Workforce Indicators (Sex by Age)",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "Quarterly Workforce Indicators (Sex by Age)"
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/qwi/sa/geography.json": {
+   "get": {
+    "operationId": "listTsQwiSaGeographies",
+    "summary": "List the geography levels of Quarterly Workforce Indicators (Sex by Age)",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "Quarterly Workforce Indicators (Sex by Age)"
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/idb/5year": {
+   "get": {
+    "operationId": "queryTsIdb5year",
+    "summary": "Query International Database (5-Year Age Groups)",
+    "description": "Time series International Database: population by 5-year age groups and sex and other demographic variables for countries. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "International Database (5-Year Age Groups)"
+    ],
+    "parameters": [
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "time",
+      "in": "query",
+      "required": false,
+      "description": "Time filter for time series datasets. Examples: 2015; from 1997 to 2012 (sent as from+1997+to+2012); 2015-01 (month); 2015-Q1 (quarter); from 2015-01; to 2015-01; from 2015-01 to 2015-06. No wildcards. Some time series use another variable such as YEAR instead of time (see variables.json).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/idb/5year/variables.json": {
+   "get": {
+    "operationId": "listTsIdb5yearVariables",
+    "summary": "List the variables of International Database (5-Year Age Groups)",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "International Database (5-Year Age Groups)"
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/idb/5year/geography.json": {
+   "get": {
+    "operationId": "listTsIdb5yearGeographies",
+    "summary": "List the geography levels of International Database (5-Year Age Groups)",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "International Database (5-Year Age Groups)"
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/pseo/earnings": {
+   "get": {
+    "operationId": "queryTsPseoEarnings",
+    "summary": "Query Post-Secondary Employment Outcomes: Earnings",
+    "description": "Time series of Post-Secondary Employment Outcomes (PSEO) earnings. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "Post-Secondary Employment Outcomes: Earnings"
+    ],
+    "parameters": [
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "time",
+      "in": "query",
+      "required": false,
+      "description": "Time filter for time series datasets. Examples: 2015; from 1997 to 2012 (sent as from+1997+to+2012); 2015-01 (month); 2015-Q1 (quarter); from 2015-01; to 2015-01; from 2015-01 to 2015-06. No wildcards. Some time series use another variable such as YEAR instead of time (see variables.json).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/pseo/earnings/variables.json": {
+   "get": {
+    "operationId": "listTsPseoEarningsVariables",
+    "summary": "List the variables of Post-Secondary Employment Outcomes: Earnings",
+    "description": "Returns every variable of the dataset with name, label, concept, predicateType, group, limit and whether it is required. Can be several megabytes for ACS detailed tables; prefer groups.json plus a single group where available. No key was needed when checked.",
+    "tags": [
+     "Post-Secondary Employment Outcomes: Earnings"
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/pseo/earnings/geography.json": {
+   "get": {
+    "operationId": "listTsPseoEarningsGeographies",
+    "summary": "List the geography levels of Post-Secondary Employment Outcomes: Earnings",
+    "description": "Returns the geographic levels (summary levels) the dataset supports, with the parent levels each requires (`requires`) and which may be wildcarded; use it to build `for` and `in`. No key was needed when checked.",
+    "tags": [
+     "Post-Secondary Employment Outcomes: Earnings"
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/eits/{program}": {
+   "get": {
+    "operationId": "queryTsEits",
+    "summary": "Query an Economic Indicators time series",
+    "description": "Economic Indicators Time Series (EITS); pick the program with the path parameter. Build the query from `get` (variables) plus predicates. Geography predicates: `for` (and `in` for parents), or `ucgid` where the dataset supports it. Any other variable of the dataset can be added as an extra query parameter to filter on it: string variables take a value, repeated values or a trailing wildcard (NAICS2017=23*); numeric variables take a value or a min:max range (PAYANN=400000:500000). Required variables of a dataset (see its variables.json) must be present in `get` or as a predicate, otherwise an error is returned. Up to 50 variables per call; `get=group(TABLE)` returns every variable of a table even beyond 50. The response is a JSON array of rows, first row = column names; add `descriptive=true` to get variable labels in a second row. If a query returns an error with no data, check spelling, capitalization and spacing.",
+    "tags": [
+     "Economic Indicators Time Series"
+    ],
+    "parameters": [
+     {
+      "name": "program",
+      "in": "path",
+      "required": true,
+      "description": "Economic indicator program code. advm3 = Advance Report on Durable Goods Manufacturers' Shipments, Inventories, and Orders; bfs = Business Formation Statistics; ftd = U.S. International Trade in Goods and Services; ftdadv = Advance U.S. International Trade in Goods; hv = Housing Vacancies and Homeownership; m3 = Manufacturers Shipments, Inventories, and Orders; marts = Advance Monthly Sales for Retail and Food Services; mhs = Manufactured Homes Survey; mhs2 = Manufactured Housing Survey (2014-Present); mrts = Monthly Retail Trade and Food Services; mrtsadv = Advance Retail Inventories; mtis = Manufacturing and Trade Inventories and Sales; mwts = Monthly Wholesale Trade: Sales and Inventories; mwtsadv = Advance Wholesale Inventories; qfr = Quarterly Financial Report; qpr = Quarterly Survey of Public Pensions; qss = Quarterly Services Survey; qtax = Time Series Economic Indicators Time Series: Quarterly Summary of State and Local Taxes; resconst = New Residential Construction; ressales = New Home Sales; vip = Construction Spending.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "advm3",
+        "bfs",
+        "ftd",
+        "ftdadv",
+        "hv",
+        "m3",
+        "marts",
+        "mhs",
+        "mhs2",
+        "mrts",
+        "mrtsadv",
+        "mtis",
+        "mwts",
+        "mwtsadv",
+        "qfr",
+        "qpr",
+        "qss",
+        "qtax",
+        "resconst",
+        "ressales",
+        "vip"
+       ]
+      }
+     },
+     {
+      "name": "get",
+      "in": "query",
+      "required": true,
+      "description": "Comma-separated list of variables to return (up to 50), e.g. NAME,B01003_001E. Use group(TABLE_ID), e.g. group(B02015), to get every variable of a table.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "for",
+      "in": "query",
+      "required": false,
+      "description": "Geography to return, as level:code(s). Examples: state:01, state:01,13, state:*, county:*, us:1. Wildcard * returns all areas of the level. The levels each dataset supports are in its geography.json.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "in",
+      "in": "query",
+      "required": false,
+      "description": "Parent geography restricting `for`, space-separated for several levels. Examples: state:01, or state:01 place:07000 (with for=county (or part):073).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ucgid",
+      "in": "query",
+      "required": false,
+      "description": "Alternative to for/in where the dataset supports it (ucgid appears in its variables): one or more fully qualified GEO IDs separated by commas, e.g. 1600000US3651000 (New York city) or 0500000US04015; or a collection with pseudo(), e.g. pseudo(0400000US24$8600000) = all ZIP Code Tabulation Areas in Maryland.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "time",
+      "in": "query",
+      "required": false,
+      "description": "Time filter for time series datasets. Examples: 2015; from 1997 to 2012 (sent as from+1997+to+2012); 2015-01 (month); 2015-Q1 (quarter); from 2015-01; to 2015-01; from 2015-01 to 2015-06. No wildcards. Some time series use another variable such as YEAR instead of time (see variables.json).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "descriptive",
+      "in": "query",
+      "required": false,
+      "description": "true adds a second row with variable labels; false (default) leaves them out.",
+      "schema": {
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/eits/{program}/variables.json": {
+   "get": {
+    "operationId": "listTsEitsVariables",
+    "summary": "List the variables of an Economic Indicators time series",
+    "description": "Returns every variable of the chosen EITS dataset with label, predicate type and whether it is required. No key was needed when checked.",
+    "tags": [
+     "Economic Indicators Time Series"
+    ],
+    "parameters": [
+     {
+      "name": "program",
+      "in": "path",
+      "required": true,
+      "description": "Economic indicator program code. advm3 = Advance Report on Durable Goods Manufacturers' Shipments, Inventories, and Orders; bfs = Business Formation Statistics; ftd = U.S. International Trade in Goods and Services; ftdadv = Advance U.S. International Trade in Goods; hv = Housing Vacancies and Homeownership; m3 = Manufacturers Shipments, Inventories, and Orders; marts = Advance Monthly Sales for Retail and Food Services; mhs = Manufactured Homes Survey; mhs2 = Manufactured Housing Survey (2014-Present); mrts = Monthly Retail Trade and Food Services; mrtsadv = Advance Retail Inventories; mtis = Manufacturing and Trade Inventories and Sales; mwts = Monthly Wholesale Trade: Sales and Inventories; mwtsadv = Advance Wholesale Inventories; qfr = Quarterly Financial Report; qpr = Quarterly Survey of Public Pensions; qss = Quarterly Services Survey; qtax = Time Series Economic Indicators Time Series: Quarterly Summary of State and Local Taxes; resconst = New Residential Construction; ressales = New Home Sales; vip = Construction Spending.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "advm3",
+        "bfs",
+        "ftd",
+        "ftdadv",
+        "hv",
+        "m3",
+        "marts",
+        "mhs",
+        "mhs2",
+        "mrts",
+        "mrtsadv",
+        "mtis",
+        "mwts",
+        "mwtsadv",
+        "qfr",
+        "qpr",
+        "qss",
+        "qtax",
+        "resconst",
+        "ressales",
+        "vip"
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/data/timeseries/eits/{program}/geography.json": {
+   "get": {
+    "operationId": "listTsEitsGeographies",
+    "summary": "List the geography levels of an Economic Indicators time series",
+    "description": "Returns the geographic levels the chosen EITS dataset supports.",
+    "tags": [
+     "Economic Indicators Time Series"
+    ],
+    "parameters": [
+     {
+      "name": "program",
+      "in": "path",
+      "required": true,
+      "description": "Economic indicator program code. advm3 = Advance Report on Durable Goods Manufacturers' Shipments, Inventories, and Orders; bfs = Business Formation Statistics; ftd = U.S. International Trade in Goods and Services; ftdadv = Advance U.S. International Trade in Goods; hv = Housing Vacancies and Homeownership; m3 = Manufacturers Shipments, Inventories, and Orders; marts = Advance Monthly Sales for Retail and Food Services; mhs = Manufactured Homes Survey; mhs2 = Manufactured Housing Survey (2014-Present); mrts = Monthly Retail Trade and Food Services; mrtsadv = Advance Retail Inventories; mtis = Manufacturing and Trade Inventories and Sales; mwts = Monthly Wholesale Trade: Sales and Inventories; mwtsadv = Advance Wholesale Inventories; qfr = Quarterly Financial Report; qpr = Quarterly Survey of Public Pensions; qss = Quarterly Services Survey; qtax = Time Series Economic Indicators Time Series: Quarterly Summary of State and Local Taxes; resconst = New Residential Construction; ressales = New Home Sales; vip = Construction Spending.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "advm3",
+        "bfs",
+        "ftd",
+        "ftdadv",
+        "hv",
+        "m3",
+        "marts",
+        "mhs",
+        "mhs2",
+        "mrts",
+        "mrtsadv",
+        "mtis",
+        "mwts",
+        "mwtsadv",
+        "qfr",
+        "qpr",
+        "qss",
+        "qtax",
+        "resconst",
+        "ressales",
+        "vip"
+       ]
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "ApiKeyQuery": {
+    "type": "apiKey",
+    "in": "query",
+    "name": "key",
+    "description": "Census API key, requested at https://api.census.gov/data/key_signup.html and appended to data queries as &key=. The user guide says a key must be used with all data queries; metadata documents (variables.json, groups.json, geography.json, data.json) answered without one when checked."
+   }
+  }
+ }
+}

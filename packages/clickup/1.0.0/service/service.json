@@ -1,0 +1,984 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.clickup.com/api",
+  "version": "2.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.clickup.com"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization"
+ },
+ "documents": [
+  {
+   "key": "POST /v2/task/{task_id}/attachment",
+   "searchable": "POST /v2/task/{task_id}/attachment Create Task Attachment Upload a file to a task as an attachment. Files stored in the cloud cannot be used in this API request.\\\n \\\n***Note:** This request uses multipart/form-data as the content type.*\n \\\n ***Tip:** Try our new [V3 Attachments API](ref:postentityattachment), which supports both tasks and File type Custom Fields!* task_id custom_task_ids team_id attachment",
+   "content": "{\"summary\":\"Create Task Attachment\",\"description\":\"Upload a file to a task as an attachment. Files stored in the cloud cannot be used in this API request.\\\\\\n \\\\\\n***Note:** This request uses multipart/form-data as the content type.*\\n \\\\\\n ***Tip:** Try our new [V3 Attachments API](ref:postentityattachment), which supports both tasks and File type Custom Fields!*\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/task/{task_id}/attachment\",\"path_params\":{\"task_id\":\"string\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"},\"body\":{\"attachment?\":[\"any\"]}}}",
+   "hitl": true,
+   "label": "creates task attachment"
+  },
+  {
+   "key": "POST /v2/oauth/token",
+   "searchable": "POST /v2/oauth/token Get Access Token These are the routes for authing the API and going through the [OAuth flow](doc:authentication).\\\n \\\nApplications utilizing a personal API token don't use this endpoint.\\\n \\\n***Note:** OAuth tokens are not supported when using the [**Try It** feature](doc:trytheapi) of our Reference docs. You can't try this endpoint from your web browser.*\n client_id client_secret code",
+   "content": "{\"summary\":\"Get Access Token\",\"description\":\"These are the routes for authing the API and going through the [OAuth flow](doc:authentication).\\\\\\n \\\\\\nApplications utilizing a personal API token don't use this endpoint.\\\\\\n \\\\\\n***Note:** OAuth tokens are not supported when using the [**Try It** feature](doc:trytheapi) of our Reference docs. You can't try this endpoint from your web browser.*\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/oauth/token\",\"body\":{\"client_id\":\"string\",\"client_secret\":\"string\",\"code\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets access token"
+  },
+  {
+   "key": "GET /v2/user",
+   "searchable": "GET /v2/user Get Authorized User View the details of the authenticated user's ClickUp account.",
+   "content": "{\"summary\":\"Get Authorized User\",\"description\":\"View the details of the authenticated user's ClickUp account.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/user\"}}",
+   "hitl": false,
+   "label": "gets authorized user"
+  },
+  {
+   "key": "GET /v2/team",
+   "searchable": "GET /v2/team Get Authorized Workspaces View the Workspaces available to the authenticated user.",
+   "content": "{\"summary\":\"Get Authorized Workspaces\",\"description\":\"View the Workspaces available to the authenticated user.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team\"}}",
+   "hitl": false,
+   "label": "gets authorized workspaces"
+  },
+  {
+   "key": "POST /v2/task/{task_id}/checklist",
+   "searchable": "POST /v2/task/{task_id}/checklist Create Checklist Add a new checklist to a task. task_id custom_task_ids team_id name",
+   "content": "{\"summary\":\"Create Checklist\",\"description\":\"Add a new checklist to a task.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/task/{task_id}/checklist\",\"path_params\":{\"task_id\":\"string\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"},\"body\":{\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates checklist"
+  },
+  {
+   "key": "PUT /v2/checklist/{checklist_id}",
+   "searchable": "PUT /v2/checklist/{checklist_id} Edit Checklist Rename a task checklist, or reorder a checklist so it appears above or below other checklists on a task.  checklist_id name position",
+   "content": "{\"summary\":\"Edit Checklist\",\"description\":\"Rename a task checklist, or reorder a checklist so it appears above or below other checklists on a task. \",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/checklist/{checklist_id}\",\"path_params\":{\"checklist_id\":\"string\"},\"body\":{\"name?\":\"string\",\"position?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "edits checklist"
+  },
+  {
+   "key": "DELETE /v2/checklist/{checklist_id}",
+   "searchable": "DELETE /v2/checklist/{checklist_id} Delete Checklist Delete a checklist from a task. checklist_id",
+   "content": "{\"summary\":\"Delete Checklist\",\"description\":\"Delete a checklist from a task.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/checklist/{checklist_id}\",\"path_params\":{\"checklist_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes checklist"
+  },
+  {
+   "key": "POST /v2/checklist/{checklist_id}/checklist_item",
+   "searchable": "POST /v2/checklist/{checklist_id}/checklist_item Create Checklist Item Add a line item to a task checklist. checklist_id name assignee",
+   "content": "{\"summary\":\"Create Checklist Item\",\"description\":\"Add a line item to a task checklist.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/checklist/{checklist_id}/checklist_item\",\"path_params\":{\"checklist_id\":\"string\"},\"body\":{\"name?\":\"string\",\"assignee?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "creates checklist item"
+  },
+  {
+   "key": "PUT /v2/checklist/{checklist_id}/checklist_item/{checklist_item_id}",
+   "searchable": "PUT /v2/checklist/{checklist_id}/checklist_item/{checklist_item_id} Edit Checklist Item Update an individual line item in a task checklist. \\\n \\\nYou can rename it, set the assignee, mark it as resolved, or nest it under another checklist item. checklist_id checklist_item_id name assignee resolved parent",
+   "content": "{\"summary\":\"Edit Checklist Item\",\"description\":\"Update an individual line item in a task checklist. \\\\\\n \\\\\\nYou can rename it, set the assignee, mark it as resolved, or nest it under another checklist item.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/checklist/{checklist_id}/checklist_item/{checklist_item_id}\",\"path_params\":{\"checklist_id\":\"string\",\"checklist_item_id\":\"string\"},\"body\":{\"name?\":\"string\",\"assignee?\":\"any\",\"resolved?\":\"boolean\",\"parent?\":\"any\"}}}",
+   "hitl": true,
+   "label": "edits checklist item"
+  },
+  {
+   "key": "DELETE /v2/checklist/{checklist_id}/checklist_item/{checklist_item_id}",
+   "searchable": "DELETE /v2/checklist/{checklist_id}/checklist_item/{checklist_item_id} Delete Checklist Item Delete a line item from a task checklist. checklist_id checklist_item_id",
+   "content": "{\"summary\":\"Delete Checklist Item\",\"description\":\"Delete a line item from a task checklist.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/checklist/{checklist_id}/checklist_item/{checklist_item_id}\",\"path_params\":{\"checklist_id\":\"string\",\"checklist_item_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes checklist item"
+  },
+  {
+   "key": "GET /v2/task/{task_id}/comment",
+   "searchable": "GET /v2/task/{task_id}/comment Get Task Comments View task comments. \\\n \\\nRetrieve comments from a task. Results are returned in reverse chronological order (newest to oldest). By default, the request returns the 25 most recent comments.\\\n \\\n[Pagination](https://developer.clickup.com/docs/task-comments-pagination): To fetch the next page of history (older comments), you must use the `start` and `start_id` parameters together, using the data from the last comment of the current response. task_id custom_task_ids team_id start start_id",
+   "content": "{\"summary\":\"Get Task Comments\",\"description\":\"View task comments. \\\\\\n \\\\\\nRetrieve comments from a task. Results are returned in reverse chronological order (newest to oldest). By default, the request returns the 25 most recent comments.\\\\\\n \\\\\\n[Pagination](https://developer.clickup.com/docs/task-comments-pagination): To fetch the next page of history (older comments), you must use the `start` and `start_id` parameters together, using the data from the last comment of the current response.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/task/{task_id}/comment\",\"path_params\":{\"task_id\":\"string\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\",\"start?\":\"integer\",\"start_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets task comments"
+  },
+  {
+   "key": "POST /v2/task/{task_id}/comment",
+   "searchable": "POST /v2/task/{task_id}/comment Create Task Comment Add a new comment to a task. task_id custom_task_ids team_id comment_text assignee group_assignee notify_all",
+   "content": "{\"summary\":\"Create Task Comment\",\"description\":\"Add a new comment to a task.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/task/{task_id}/comment\",\"path_params\":{\"task_id\":\"string\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"},\"body\":{\"comment_text\":\"string\",\"assignee?\":\"integer\",\"group_assignee?\":\"string\",\"notify_all\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates task comment"
+  },
+  {
+   "key": "GET /v2/view/{view_id}/comment",
+   "searchable": "GET /v2/view/{view_id}/comment Get Chat View Comments View comments from a Chat view. \\\n \\\nIf you do not include the `start` and `start_id` parameters, this endpoint will return the most recent 25 comments.\\\n \\\nUse the `start` and `start id` parameters of the oldest comment to retrieve the next 25 comments. view_id start start_id",
+   "content": "{\"summary\":\"Get Chat View Comments\",\"description\":\"View comments from a Chat view. \\\\\\n \\\\\\nIf you do not include the `start` and `start_id` parameters, this endpoint will return the most recent 25 comments.\\\\\\n \\\\\\nUse the `start` and `start id` parameters of the oldest comment to retrieve the next 25 comments.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/view/{view_id}/comment\",\"path_params\":{\"view_id\":\"string\"},\"query\":{\"start?\":\"integer\",\"start_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets chat view comments"
+  },
+  {
+   "key": "POST /v2/view/{view_id}/comment",
+   "searchable": "POST /v2/view/{view_id}/comment Create Chat View Comment Add a new comment to a Chat view. view_id comment_text notify_all",
+   "content": "{\"summary\":\"Create Chat View Comment\",\"description\":\"Add a new comment to a Chat view.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/view/{view_id}/comment\",\"path_params\":{\"view_id\":\"string\"},\"body\":{\"comment_text\":\"string\",\"notify_all\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates chat view comment"
+  },
+  {
+   "key": "GET /v2/list/{list_id}/comment",
+   "searchable": "GET /v2/list/{list_id}/comment Get List Comments View the comments added to a List. \\\n \\\nIf you do not include the `start` and `start_id` parameters, this endpoint will return the most recent 25 comments.\\\n \\\nUse the `start` and `start id` parameters of the oldest comment to retrieve the next 25 comments. list_id start start_id",
+   "content": "{\"summary\":\"Get List Comments\",\"description\":\"View the comments added to a List. \\\\\\n \\\\\\nIf you do not include the `start` and `start_id` parameters, this endpoint will return the most recent 25 comments.\\\\\\n \\\\\\nUse the `start` and `start id` parameters of the oldest comment to retrieve the next 25 comments.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/list/{list_id}/comment\",\"path_params\":{\"list_id\":\"number\"},\"query\":{\"start?\":\"integer\",\"start_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets list comments"
+  },
+  {
+   "key": "POST /v2/list/{list_id}/comment",
+   "searchable": "POST /v2/list/{list_id}/comment Create List Comment Add a comment to a List. list_id comment_text assignee notify_all",
+   "content": "{\"summary\":\"Create List Comment\",\"description\":\"Add a comment to a List.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/list/{list_id}/comment\",\"path_params\":{\"list_id\":\"number\"},\"body\":{\"comment_text\":\"string\",\"assignee\":\"integer\",\"notify_all\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates list comment"
+  },
+  {
+   "key": "PUT /v2/comment/{comment_id}",
+   "searchable": "PUT /v2/comment/{comment_id} Update Comment Replace the content of a task commment, assign a comment, and mark a comment as resolved. comment_id comment_text assignee group_assignee resolved",
+   "content": "{\"summary\":\"Update Comment\",\"description\":\"Replace the content of a task commment, assign a comment, and mark a comment as resolved.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/comment/{comment_id}\",\"path_params\":{\"comment_id\":\"number\"},\"body\":{\"comment_text\":\"string\",\"assignee\":\"integer\",\"group_assignee?\":\"integer\",\"resolved\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates comment"
+  },
+  {
+   "key": "DELETE /v2/comment/{comment_id}",
+   "searchable": "DELETE /v2/comment/{comment_id} Delete Comment Delete a task comment. comment_id",
+   "content": "{\"summary\":\"Delete Comment\",\"description\":\"Delete a task comment.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/comment/{comment_id}\",\"path_params\":{\"comment_id\":\"number\"}}}",
+   "hitl": true,
+   "label": "deletes comment"
+  },
+  {
+   "key": "GET /v2/comment/{comment_id}/reply",
+   "searchable": "GET /v2/comment/{comment_id}/reply Get Threaded Comments View threaded comments. The parent comment is not included in the response. comment_id",
+   "content": "{\"summary\":\"Get Threaded Comments\",\"description\":\"View threaded comments. The parent comment is not included in the response.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/comment/{comment_id}/reply\",\"path_params\":{\"comment_id\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets threaded comments"
+  },
+  {
+   "key": "POST /v2/comment/{comment_id}/reply",
+   "searchable": "POST /v2/comment/{comment_id}/reply Create Threaded Comment Create a threaded comment. comment_id comment_text assignee group_assignee notify_all",
+   "content": "{\"summary\":\"Create Threaded Comment\",\"description\":\"Create a threaded comment.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/comment/{comment_id}/reply\",\"path_params\":{\"comment_id\":\"number\"},\"body\":{\"comment_text\":\"string\",\"assignee?\":\"integer\",\"group_assignee?\":\"string\",\"notify_all\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates threaded comment"
+  },
+  {
+   "key": "GET /v2/list/{list_id}/field",
+   "searchable": "GET /v2/list/{list_id}/field Get List Custom Fields View the Custom Fields you have access to in a specific List.\\\n \\\nCustom Fields scoped to specific custom task types include an `applied_objects` array on each field object. Each entry has `object_type` (`19` for custom task type) and `object_id` (the custom task type ID, matching `custom_item_id` on tasks). Use [Get Custom Task Types](ref:getcustomitems) to resolve IDs to names. Fields without task-type scoping omit `applied_objects`. Workspace-scoped Custom Fields are included when querying a List. list_id include_applied_objects Content-Type",
+   "content": "{\"summary\":\"Get List Custom Fields\",\"description\":\"View the Custom Fields you have access to in a specific List.\\\\\\n \\\\\\nCustom Fields scoped to specific custom task types include an `applied_objects` array on each field object. Each entry has `object_type` (`19` for custom task type) and `object_id` (the custom task type ID, matching `custom_item_id` on tasks). Use [Get Custom Task Types](ref:getcustomitems) to resolve IDs to names. Fields without task-type scoping omit `applied_objects`. Workspace-scoped Custom Fields are included when querying a List.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/list/{list_id}/field\",\"path_params\":{\"list_id\":\"number\"},\"query\":{\"include_applied_objects?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets list custom fields"
+  },
+  {
+   "key": "GET /v2/folder/{folder_id}/field",
+   "searchable": "GET /v2/folder/{folder_id}/field Get Folder Custom Fields View the Custom Fields you have access to in a Folder. Get Folder Custom Fields only returns Custom Fields created at the Folder level. Custom Fields created at the List level are not included.\\\n \\\nCustom Fields scoped to specific custom task types include an `applied_objects` array on each field object. Each entry has `object_type` (`19` for custom task type) and `object_id` (the custom task type ID, matching `custom_item_id` on tasks). Use [Get Custom Task Types](ref:getcustomitems) to resolve IDs to names. Fields without task-type scoping omit `applied_objects`. Workspace-scoped Custom Fields are included when querying a Folder. folder_id include_applied_objects Content-Type",
+   "content": "{\"summary\":\"Get Folder Custom Fields\",\"description\":\"View the Custom Fields you have access to in a Folder. Get Folder Custom Fields only returns Custom Fields created at the Folder level. Custom Fields created at the List level are not included.\\\\\\n \\\\\\nCustom Fields scoped to specific custom task types include an `applied_objects` array on each field object. Each entry has `object_type` (`19` for custom task type) and `object_id` (the custom task type ID, matching `custom_item_id` on tasks). Use [Get Custom Task Types](ref:getcustomitems) to resolve IDs to names. Fields without task-type scoping omit `applied_objects`. Workspace-scoped Custom Fields are included when querying a Folder.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/folder/{folder_id}/field\",\"path_params\":{\"folder_id\":\"number\"},\"query\":{\"include_applied_objects?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets folder custom fields"
+  },
+  {
+   "key": "GET /v2/space/{space_id}/field",
+   "searchable": "GET /v2/space/{space_id}/field Get Space Custom Fields View the Custom Fields you have access to in a specific Space. Get Space Custom Fields only returns Custom Fields created at the Space level. Custom Fields created at the Folder and List level are not included.\\\n \\\nCustom Fields scoped to specific custom task types include an `applied_objects` array on each field object. Each entry has `object_type` (`19` for custom task type) and `object_id` (the custom task type ID, matching `custom_item_id` on tasks). Use [Get Custom Task Types](ref:getcustomitems) to resolve IDs to names. Fields without task-type scoping omit `applied_objects`. Workspace-scoped Custom Fields are included when querying a Space. space_id include_applied_objects Content-Type",
+   "content": "{\"summary\":\"Get Space Custom Fields\",\"description\":\"View the Custom Fields you have access to in a specific Space. Get Space Custom Fields only returns Custom Fields created at the Space level. Custom Fields created at the Folder and List level are not included.\\\\\\n \\\\\\nCustom Fields scoped to specific custom task types include an `applied_objects` array on each field object. Each entry has `object_type` (`19` for custom task type) and `object_id` (the custom task type ID, matching `custom_item_id` on tasks). Use [Get Custom Task Types](ref:getcustomitems) to resolve IDs to names. Fields without task-type scoping omit `applied_objects`. Workspace-scoped Custom Fields are included when querying a Space.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/space/{space_id}/field\",\"path_params\":{\"space_id\":\"number\"},\"query\":{\"include_applied_objects?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets space custom fields"
+  },
+  {
+   "key": "GET /v2/team/{team_id}/field",
+   "searchable": "GET /v2/team/{team_id}/field Get Workspace Custom Fields View the Custom Fields you have access to in a specific Workspace. Get Workspace Custom Fields only returns Custom Fields created at the Workspace level. Custom Fields created at the Space, Folder, and List level are not included.\\\n \\\nCustom Fields scoped to specific custom task types include an `applied_objects` array on each field object. Each entry has `object_type` (`19` for custom task type) and `object_id` (the custom task type ID, matching `custom_item_id` on tasks). Use [Get Custom Task Types](ref:getcustomitems) to resolve IDs to names. Fields without task-type scoping omit `applied_objects`. team_id include_applied_objects Content-Type",
+   "content": "{\"summary\":\"Get Workspace Custom Fields\",\"description\":\"View the Custom Fields you have access to in a specific Workspace. Get Workspace Custom Fields only returns Custom Fields created at the Workspace level. Custom Fields created at the Space, Folder, and List level are not included.\\\\\\n \\\\\\nCustom Fields scoped to specific custom task types include an `applied_objects` array on each field object. Each entry has `object_type` (`19` for custom task type) and `object_id` (the custom task type ID, matching `custom_item_id` on tasks). Use [Get Custom Task Types](ref:getcustomitems) to resolve IDs to names. Fields without task-type scoping omit `applied_objects`.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_id}/field\",\"path_params\":{\"team_id\":\"number\"},\"query\":{\"include_applied_objects?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets workspace custom fields"
+  },
+  {
+   "key": "POST /v2/task/{task_id}/field/{field_id}",
+   "searchable": "POST /v2/task/{task_id}/field/{field_id} Set Custom Field Value Add data to a Custom field on a task. \\\n \\\nYou'll need to know the `task_id` of the task you want to update, and the universal unique identifier (UUID) `field_id` of the Custom Field you want to set. \\\n \\\nThe Custom Field must be applicable to the task's current `custom_item_id`. Use [Get Custom Fields](ref:getaccessiblecustomfields) (check each field's `applied_objects`) or [Get Task](ref:gettask) to find applicable `field_id` values.\\\n \\\nReturns `400` if the field is not enabled for the task's custom task type. task_id field_id custom_task_ids team_id",
+   "content": "{\"summary\":\"Set Custom Field Value\",\"description\":\"Add data to a Custom field on a task. \\\\\\n \\\\\\nYou'll need to know the `task_id` of the task you want to update, and the universal unique identifier (UUID) `field_id` of the Custom Field you want to set. \\\\\\n \\\\\\nThe Custom Field must be applicable to the task's current `custom_item_id`. Use [Get Custom Fields](ref:getaccessiblecustomfields) (check each field's `applied_objects`) or [Get Task](ref:gettask) to find applicable `field_id` values.\\\\\\n \\\\\\nReturns `400` if the field is not enabled for the task's custom task type.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/task/{task_id}/field/{field_id}\",\"path_params\":{\"task_id\":\"string\",\"field_id\":\"string\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"},\"body\":[{\"value\":\"string\"},{\"value\":\"string\"},{\"value\":\"string\"},{\"value\":\"string\"},{\"value?\":\"integer\",\"value_options?\":{\"time\":\"boolean\"}},{\"value\":\"string\"},{\"value\":\"number\"},{\"value\":\"number\"},{\"value\":{\"add?\":[\"string\"],\"rem?\":[\"string\"]}},{\"value\":{\"add?\":[\"number\"],\"rem?\":[\"number\"]}},{\"value\":{\"add?\":[\"string\"],\"rem?\":[\"string\"]}},{\"value\":\"integer\"},{\"value\":{\"current\":\"number\"}},{\"value\":[\"string\"]},{\"value\":{\"location?\":{\"lat?\":\"number\",\"lng?\":\"number\"},\"formatted_address?\":\"string\"}},{\"value\":\"boolean\"}]}}",
+   "hitl": true,
+   "label": "sets custom field value"
+  },
+  {
+   "key": "DELETE /v2/task/{task_id}/field/{field_id}",
+   "searchable": "DELETE /v2/task/{task_id}/field/{field_id} Remove Custom Field Value Remove the data from a Custom Field on a task. This does not delete the option from the Custom Field. task_id field_id custom_task_ids team_id",
+   "content": "{\"summary\":\"Remove Custom Field Value\",\"description\":\"Remove the data from a Custom Field on a task. This does not delete the option from the Custom Field.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/task/{task_id}/field/{field_id}\",\"path_params\":{\"task_id\":\"string\",\"field_id\":\"string\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"}}}",
+   "hitl": true,
+   "label": "removes custom field value"
+  },
+  {
+   "key": "POST /v2/task/{task_id}/dependency",
+   "searchable": "POST /v2/task/{task_id}/dependency Add Dependency Set a task as waiting on or blocking another task. task_id custom_task_ids team_id depends_on dependency_of",
+   "content": "{\"summary\":\"Add Dependency\",\"description\":\"Set a task as waiting on or blocking another task.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/task/{task_id}/dependency\",\"path_params\":{\"task_id\":\"string\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"},\"body\":{\"depends_on?\":\"string\",\"dependency_of?\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds dependency"
+  },
+  {
+   "key": "DELETE /v2/task/{task_id}/dependency",
+   "searchable": "DELETE /v2/task/{task_id}/dependency Delete Dependency Remove the dependency relationship between two or more tasks. task_id depends_on dependency_of custom_task_ids team_id",
+   "content": "{\"summary\":\"Delete Dependency\",\"description\":\"Remove the dependency relationship between two or more tasks.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/task/{task_id}/dependency\",\"path_params\":{\"task_id\":\"string\"},\"query\":{\"depends_on\":\"string\",\"dependency_of\":\"string\",\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"}}}",
+   "hitl": true,
+   "label": "deletes dependency"
+  },
+  {
+   "key": "POST /v2/task/{task_id}/link/{links_to}",
+   "searchable": "POST /v2/task/{task_id}/link/{links_to} Add Task Link This is the equivalent of the feature _Task Links_ in the right-hand sidebar of a Task.  It allows you to link two tasks together. General links or links to other objects than tasks are not supported. task_id links_to custom_task_ids team_id",
+   "content": "{\"summary\":\"Add Task Link\",\"description\":\"This is the equivalent of the feature _Task Links_ in the right-hand sidebar of a Task.  It allows you to link two tasks together. General links or links to other objects than tasks are not supported.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/task/{task_id}/link/{links_to}\",\"path_params\":{\"task_id\":\"string\",\"links_to\":\"string\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"}}}",
+   "hitl": true,
+   "label": "adds task link"
+  },
+  {
+   "key": "DELETE /v2/task/{task_id}/link/{links_to}",
+   "searchable": "DELETE /v2/task/{task_id}/link/{links_to} Delete Task Link Remove the link between two tasks. task_id links_to custom_task_ids team_id",
+   "content": "{\"summary\":\"Delete Task Link\",\"description\":\"Remove the link between two tasks.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/task/{task_id}/link/{links_to}\",\"path_params\":{\"task_id\":\"string\",\"links_to\":\"string\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"}}}",
+   "hitl": true,
+   "label": "deletes task link"
+  },
+  {
+   "key": "GET /v2/space/{space_id}/folder",
+   "searchable": "GET /v2/space/{space_id}/folder Get Folders View the Folders in a Space. Subfolders are returned in the same flat list as top-level Folders, each with a `parent_folder` field holding the ID of the Folder it is nested inside of. This endpoint does not nest them; to get a Folder's subfolder tree, use [Get Folder](#tag/Folders/operation/GetFolder) with `include_subfolders=true`.\n space_id archived",
+   "content": "{\"summary\":\"Get Folders\",\"description\":\"View the Folders in a Space. Subfolders are returned in the same flat list as top-level Folders, each with a `parent_folder` field holding the ID of the Folder it is nested inside of. This endpoint does not nest them; to get a Folder's subfolder tree, use [Get Folder](#tag/Folders/operation/GetFolder) with `include_subfolders=true`.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/space/{space_id}/folder\",\"path_params\":{\"space_id\":\"number\"},\"query\":{\"archived?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets folders"
+  },
+  {
+   "key": "POST /v2/space/{space_id}/folder",
+   "searchable": "POST /v2/space/{space_id}/folder Create Folder Add a new Folder to a Space. You can optionally create the Folder as a subfolder within an existing Folder by providing `parent_folder_id` in the request body. Subfolder support must be enabled for the Workspace.\n space_id name parent_folder_id",
+   "content": "{\"summary\":\"Create Folder\",\"description\":\"Add a new Folder to a Space. You can optionally create the Folder as a subfolder within an existing Folder by providing `parent_folder_id` in the request body. Subfolder support must be enabled for the Workspace.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/space/{space_id}/folder\",\"path_params\":{\"space_id\":\"number\"},\"body\":{\"name\":\"string\",\"parent_folder_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates folder"
+  },
+  {
+   "key": "GET /v2/folder/{folder_id}",
+   "searchable": "GET /v2/folder/{folder_id} Get Folder View the Lists within a Folder. If the Folder is a subfolder, the response includes a `parent_folder` field with the parent Folder ID.\n\nUse the `include_subfolders` query parameter to include a `folders` array in the response. Each entry is a complete Folder object with the same fields as the Folder you requested, including its own `folders` array, so the response contains the whole subfolder tree down to the Workspace's subfolder nesting limit. Subfolders the requesting user cannot access are excluded.\n folder_id include_subfolders",
+   "content": "{\"summary\":\"Get Folder\",\"description\":\"View the Lists within a Folder. If the Folder is a subfolder, the response includes a `parent_folder` field with the parent Folder ID.\\n\\nUse the `include_subfolders` query parameter to include a `folders` array in the response. Each entry is a complete Folder object with the same fields as the Folder you requested, including its own `folders` array, so the response contains the whole subfolder tree down to the Workspace's subfolder nesting limit. Subfolders the requesting user cannot access are excluded.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/folder/{folder_id}\",\"path_params\":{\"folder_id\":\"number\"},\"query\":{\"include_subfolders?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets folder"
+  },
+  {
+   "key": "PUT /v2/folder/{folder_id}",
+   "searchable": "PUT /v2/folder/{folder_id} Update Folder Rename a Folder. Renaming a subfolder leaves it nested inside its parent Folder, and the response includes the `parent_folder` field.\n\nThis endpoint only renames a Folder. To nest a Folder inside another Folder or move it to another Space, use the [Move Folder](#tag/Folders/operation/MoveFolder) endpoint; a `parent_folder_id` sent to this endpoint is ignored.\n folder_id name",
+   "content": "{\"summary\":\"Update Folder\",\"description\":\"Rename a Folder. Renaming a subfolder leaves it nested inside its parent Folder, and the response includes the `parent_folder` field.\\n\\nThis endpoint only renames a Folder. To nest a Folder inside another Folder or move it to another Space, use the [Move Folder](#tag/Folders/operation/MoveFolder) endpoint; a `parent_folder_id` sent to this endpoint is ignored.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/folder/{folder_id}\",\"path_params\":{\"folder_id\":\"number\"},\"body\":{\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates folder"
+  },
+  {
+   "key": "DELETE /v2/folder/{folder_id}",
+   "searchable": "DELETE /v2/folder/{folder_id} Delete Folder Delete a Folder from your Workspace. folder_id",
+   "content": "{\"summary\":\"Delete Folder\",\"description\":\"Delete a Folder from your Workspace.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/folder/{folder_id}\",\"path_params\":{\"folder_id\":\"number\"}}}",
+   "hitl": true,
+   "label": "deletes folder"
+  },
+  {
+   "key": "PUT /v2/folder/{folder_id}/position",
+   "searchable": "PUT /v2/folder/{folder_id}/position Move Folder Move a Folder, either by nesting it inside another Folder as a subfolder or by moving it to another Space as a top-level Folder.\n\nProvide `parent_folder_id` to nest the Folder inside another Folder, or `space_id` to move it to another Space as a top-level Folder. If both are provided, `parent_folder_id` takes precedence and `space_id` is ignored, so the Folder inherits the Space of its new parent Folder. Use `position` to control placement among siblings in the destination; the Folder is placed at the top when `position` is omitted.\n\nNesting a Folder requires subfolder support to be enabled for the Workspace. Lists and tasks in the Folder move with it. To rename a Folder instead, use the [Update Folder](#tag/Folders/operation/UpdateFolder) endpoint.\n folder_id parent_folder_id space_id position custom_type_map",
+   "content": "{\"summary\":\"Move Folder\",\"description\":\"Move a Folder, either by nesting it inside another Folder as a subfolder or by moving it to another Space as a top-level Folder.\\n\\nProvide `parent_folder_id` to nest the Folder inside another Folder, or `space_id` to move it to another Space as a top-level Folder. If both are provided, `parent_folder_id` takes precedence and `space_id` is ignored, so the Folder inherits the Space of its new parent Folder. Use `position` to control placement among siblings in the destination; the Folder is placed at the top when `position` is omitted.\\n\\nNesting a Folder requires subfolder support to be enabled for the Workspace. Lists and tasks in the Folder move with it. To rename a Folder instead, use the [Update Folder](#tag/Folders/operation/UpdateFolder) endpoint.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/folder/{folder_id}/position\",\"path_params\":{\"folder_id\":\"number\"},\"body\":{\"parent_folder_id?\":\"string\",\"space_id?\":\"string\",\"position?\":\"integer\",\"custom_type_map?\":{\"[key]\":\"integer\"}}}}",
+   "hitl": true,
+   "label": "moves folder"
+  },
+  {
+   "key": "GET /v2/team/{team_id}/goal",
+   "searchable": "GET /v2/team/{team_id}/goal Get Goals View the Goals available in a Workspace. team_id include_completed",
+   "content": "{\"summary\":\"Get Goals\",\"description\":\"View the Goals available in a Workspace.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_id}/goal\",\"path_params\":{\"team_id\":\"number\"},\"query\":{\"include_completed?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets goals"
+  },
+  {
+   "key": "POST /v2/team/{team_id}/goal",
+   "searchable": "POST /v2/team/{team_id}/goal Create Goal Add a new Goal to a Workspace. team_id name due_date description multiple_owners owners color",
+   "content": "{\"summary\":\"Create Goal\",\"description\":\"Add a new Goal to a Workspace.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/team/{team_id}/goal\",\"path_params\":{\"team_id\":\"number\"},\"body\":{\"name\":\"string\",\"due_date\":\"integer\",\"description\":\"string\",\"multiple_owners\":\"boolean\",\"owners\":[\"integer\"],\"color\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates goal"
+  },
+  {
+   "key": "GET /v2/goal/{goal_id}",
+   "searchable": "GET /v2/goal/{goal_id} Get Goal View the details of a Goal including its Targets. goal_id",
+   "content": "{\"summary\":\"Get Goal\",\"description\":\"View the details of a Goal including its Targets.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/goal/{goal_id}\",\"path_params\":{\"goal_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets goal"
+  },
+  {
+   "key": "PUT /v2/goal/{goal_id}",
+   "searchable": "PUT /v2/goal/{goal_id} Update Goal Rename a Goal, set the due date, replace the description, add or remove owners, and set the Goal color. goal_id name due_date description rem_owners add_owners color",
+   "content": "{\"summary\":\"Update Goal\",\"description\":\"Rename a Goal, set the due date, replace the description, add or remove owners, and set the Goal color.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/goal/{goal_id}\",\"path_params\":{\"goal_id\":\"string\"},\"body\":{\"name\":\"string\",\"due_date\":\"integer\",\"description\":\"string\",\"rem_owners\":[\"integer\"],\"add_owners\":[\"integer\"],\"color\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates goal"
+  },
+  {
+   "key": "DELETE /v2/goal/{goal_id}",
+   "searchable": "DELETE /v2/goal/{goal_id} Delete Goal Remove a Goal from your Workspace. goal_id Content-Type",
+   "content": "{\"summary\":\"Delete Goal\",\"description\":\"Remove a Goal from your Workspace.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/goal/{goal_id}\",\"path_params\":{\"goal_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes goal"
+  },
+  {
+   "key": "POST /v2/goal/{goal_id}/key_result",
+   "searchable": "POST /v2/goal/{goal_id}/key_result Create Key Result Add a Target to a Goal. goal_id name owners type steps_start steps_end unit task_ids list_ids",
+   "content": "{\"summary\":\"Create Key Result\",\"description\":\"Add a Target to a Goal.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/goal/{goal_id}/key_result\",\"path_params\":{\"goal_id\":\"string\"},\"body\":{\"name\":\"string\",\"owners\":[\"integer\"],\"type\":\"string\",\"steps_start\":\"integer\",\"steps_end\":\"integer\",\"unit\":\"string\",\"task_ids\":[\"string\"],\"list_ids\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "creates key Result"
+  },
+  {
+   "key": "PUT /v2/key_result/{key_result_id}",
+   "searchable": "PUT /v2/key_result/{key_result_id} Edit Key Result Update a Target. key_result_id steps_current note",
+   "content": "{\"summary\":\"Edit Key Result\",\"description\":\"Update a Target.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/key_result/{key_result_id}\",\"path_params\":{\"key_result_id\":\"string\"},\"body\":{\"steps_current\":\"integer\",\"note\":\"string\"}}}",
+   "hitl": true,
+   "label": "edits key Result"
+  },
+  {
+   "key": "DELETE /v2/key_result/{key_result_id}",
+   "searchable": "DELETE /v2/key_result/{key_result_id} Delete Key Result Delete a target from a Goal. key_result_id",
+   "content": "{\"summary\":\"Delete Key Result\",\"description\":\"Delete a target from a Goal.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/key_result/{key_result_id}\",\"path_params\":{\"key_result_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes key Result"
+  },
+  {
+   "key": "POST /v2/team/{team_id}/guest",
+   "searchable": "POST /v2/team/{team_id}/guest Invite Guest To Workspace Invite a guest to join a Workspace. To invite a member to your Workspace, use the [Invite User to Workspace](ref:inviteusertoworkspace) endpoint. \\\n \\\nYou'll also need to grant the guest access to specific items using the following endpoints: [Add Guest to Folder](ref:addguesttofolder), [Add Guest to List](ref:addguesttolist), or [Add Guest to Task](ref:addguesttotask). \\\n \\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).* team_id email can_edit_tags can_see_time_spent can_see_time_estimated can_create_views can_see_points_estimated custom_role_id",
+   "content": "{\"summary\":\"Invite Guest To Workspace\",\"description\":\"Invite a guest to join a Workspace. To invite a member to your Workspace, use the [Invite User to Workspace](ref:inviteusertoworkspace) endpoint. \\\\\\n \\\\\\nYou'll also need to grant the guest access to specific items using the following endpoints: [Add Guest to Folder](ref:addguesttofolder), [Add Guest to List](ref:addguesttolist), or [Add Guest to Task](ref:addguesttotask). \\\\\\n \\\\\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).*\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/team/{team_id}/guest\",\"path_params\":{\"team_id\":\"number\"},\"body\":{\"email\":\"string\",\"can_edit_tags?\":\"boolean\",\"can_see_time_spent?\":\"boolean\",\"can_see_time_estimated?\":\"boolean\",\"can_create_views?\":\"boolean\",\"can_see_points_estimated?\":\"boolean\",\"custom_role_id?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "invites guest to workspace"
+  },
+  {
+   "key": "GET /v2/team/{team_id}/guest/{guest_id}",
+   "searchable": "GET /v2/team/{team_id}/guest/{guest_id} Get Guest View information about a guest. \\\n \\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).* team_id guest_id",
+   "content": "{\"summary\":\"Get Guest\",\"description\":\"View information about a guest. \\\\\\n \\\\\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).*\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_id}/guest/{guest_id}\",\"path_params\":{\"team_id\":\"number\",\"guest_id\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets guest"
+  },
+  {
+   "key": "PUT /v2/team/{team_id}/guest/{guest_id}",
+   "searchable": "PUT /v2/team/{team_id}/guest/{guest_id} Edit Guest On Workspace Configure options for a guest. \\\n \\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).* team_id guest_id can_see_points_estimated can_edit_tags can_see_time_spent can_see_time_estimated can_create_views custom_role_id",
+   "content": "{\"summary\":\"Edit Guest On Workspace\",\"description\":\"Configure options for a guest. \\\\\\n \\\\\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).*\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/team/{team_id}/guest/{guest_id}\",\"path_params\":{\"team_id\":\"number\",\"guest_id\":\"number\"},\"body\":{\"can_see_points_estimated?\":\"boolean\",\"can_edit_tags?\":\"boolean\",\"can_see_time_spent?\":\"boolean\",\"can_see_time_estimated?\":\"boolean\",\"can_create_views?\":\"boolean\",\"custom_role_id?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "edits guest on workspace"
+  },
+  {
+   "key": "DELETE /v2/team/{team_id}/guest/{guest_id}",
+   "searchable": "DELETE /v2/team/{team_id}/guest/{guest_id} Remove Guest From Workspace Revoke a guest's access to a Workspace. \\\n \\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).* team_id guest_id",
+   "content": "{\"summary\":\"Remove Guest From Workspace\",\"description\":\"Revoke a guest's access to a Workspace. \\\\\\n \\\\\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).*\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/team/{team_id}/guest/{guest_id}\",\"path_params\":{\"team_id\":\"number\",\"guest_id\":\"number\"}}}",
+   "hitl": true,
+   "label": "removes guest from workspace"
+  },
+  {
+   "key": "POST /v2/task/{task_id}/guest/{guest_id}",
+   "searchable": "POST /v2/task/{task_id}/guest/{guest_id} Add Guest To Task Share a task with a guest. \\\n \\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).* task_id guest_id include_shared custom_task_ids team_id permission_level",
+   "content": "{\"summary\":\"Add Guest To Task\",\"description\":\"Share a task with a guest. \\\\\\n \\\\\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).*\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/task/{task_id}/guest/{guest_id}\",\"path_params\":{\"task_id\":\"string\",\"guest_id\":\"number\"},\"query\":{\"include_shared?\":\"boolean\",\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"},\"body\":{\"permission_level\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds guest to task"
+  },
+  {
+   "key": "DELETE /v2/task/{task_id}/guest/{guest_id}",
+   "searchable": "DELETE /v2/task/{task_id}/guest/{guest_id} Remove Guest From Task Revoke a guest's access to a task. \\\n \\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).* task_id guest_id include_shared custom_task_ids team_id",
+   "content": "{\"summary\":\"Remove Guest From Task\",\"description\":\"Revoke a guest's access to a task. \\\\\\n \\\\\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).*\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/task/{task_id}/guest/{guest_id}\",\"path_params\":{\"task_id\":\"string\",\"guest_id\":\"number\"},\"query\":{\"include_shared?\":\"boolean\",\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"}}}",
+   "hitl": true,
+   "label": "removes guest from task"
+  },
+  {
+   "key": "POST /v2/list/{list_id}/guest/{guest_id}",
+   "searchable": "POST /v2/list/{list_id}/guest/{guest_id} Add Guest To List Share a List with a guest. \\\n \\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).* list_id guest_id include_shared permission_level",
+   "content": "{\"summary\":\"Add Guest To List\",\"description\":\"Share a List with a guest. \\\\\\n \\\\\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).*\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/list/{list_id}/guest/{guest_id}\",\"path_params\":{\"list_id\":\"number\",\"guest_id\":\"number\"},\"query\":{\"include_shared?\":\"boolean\"},\"body\":{\"permission_level\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds guest to list"
+  },
+  {
+   "key": "DELETE /v2/list/{list_id}/guest/{guest_id}",
+   "searchable": "DELETE /v2/list/{list_id}/guest/{guest_id} Remove Guest From List Revoke a guest's access to a List.\\\n \\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).* list_id guest_id include_shared",
+   "content": "{\"summary\":\"Remove Guest From List\",\"description\":\"Revoke a guest's access to a List.\\\\\\n \\\\\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).*\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/list/{list_id}/guest/{guest_id}\",\"path_params\":{\"list_id\":\"number\",\"guest_id\":\"number\"},\"query\":{\"include_shared?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "removes guest from list"
+  },
+  {
+   "key": "POST /v2/folder/{folder_id}/guest/{guest_id}",
+   "searchable": "POST /v2/folder/{folder_id}/guest/{guest_id} Add Guest To Folder Share a Folder with a guest. \\\n \\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).* folder_id guest_id include_shared permission_level",
+   "content": "{\"summary\":\"Add Guest To Folder\",\"description\":\"Share a Folder with a guest. \\\\\\n \\\\\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).*\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/folder/{folder_id}/guest/{guest_id}\",\"path_params\":{\"folder_id\":\"number\",\"guest_id\":\"number\"},\"query\":{\"include_shared?\":\"boolean\"},\"body\":{\"permission_level\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds guest to folder"
+  },
+  {
+   "key": "DELETE /v2/folder/{folder_id}/guest/{guest_id}",
+   "searchable": "DELETE /v2/folder/{folder_id}/guest/{guest_id} Remove Guest From Folder Revoke a guest's access to a Folder. \\\n \\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).* folder_id guest_id include_shared",
+   "content": "{\"summary\":\"Remove Guest From Folder\",\"description\":\"Revoke a guest's access to a Folder. \\\\\\n \\\\\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).*\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/folder/{folder_id}/guest/{guest_id}\",\"path_params\":{\"folder_id\":\"number\",\"guest_id\":\"number\"},\"query\":{\"include_shared?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "removes guest from folder"
+  },
+  {
+   "key": "GET /v2/folder/{folder_id}/list",
+   "searchable": "GET /v2/folder/{folder_id}/list Get Lists View the Lists within a Folder. folder_id archived",
+   "content": "{\"summary\":\"Get Lists\",\"description\":\"View the Lists within a Folder.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/folder/{folder_id}/list\",\"path_params\":{\"folder_id\":\"number\"},\"query\":{\"archived?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets lists"
+  },
+  {
+   "key": "POST /v2/folder/{folder_id}/list",
+   "searchable": "POST /v2/folder/{folder_id}/list Create List Add a new List to a Folder. folder_id name content markdown_content due_date due_date_time priority assignee status",
+   "content": "{\"summary\":\"Create List\",\"description\":\"Add a new List to a Folder.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/folder/{folder_id}/list\",\"path_params\":{\"folder_id\":\"number\"},\"body\":{\"name\":\"string\",\"content?\":\"string\",\"markdown_content?\":\"string\",\"due_date?\":\"integer\",\"due_date_time?\":\"boolean\",\"priority?\":\"integer\",\"assignee?\":\"integer\",\"status?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates list"
+  },
+  {
+   "key": "POST /v2/space/{space_id}/folder_template/{template_id}",
+   "searchable": "POST /v2/space/{space_id}/folder_template/{template_id} Create Folder from template Create a new Folder using a Folder template within a Space. This endpoint allows you to create a folder with all its nested assets (lists, tasks, etc.) from a predefined template available in your Workspace. Publicly shared templates must be [added to your Workspace](https://help.clickup.com/hc/en-us/articles/6326023965591-Add-a-template-to-your-library) before you can use them with the public API.\nYou can optionally create the Folder as a subfolder within an existing Folder by providing `parent_folder_id` in the request body. Subfolder support must be enabled for the Workspace.\nThis request can be run asynchronously or synchronously via the `return_immediately` parameter.\n space_id template_id name parent_folder_id options",
+   "content": "{\"summary\":\"Create Folder from template\",\"description\":\"Create a new Folder using a Folder template within a Space. This endpoint allows you to create a folder with all its nested assets (lists, tasks, etc.) from a predefined template available in your Workspace. Publicly shared templates must be [added to your Workspace](https://help.clickup.com/hc/en-us/articles/6326023965591-Add-a-template-to-your-library) before you can use them with the public API.\\nYou can optionally create the Folder as a subfolder within an existing Folder by providing `parent_folder_id` in the request body. Subfolder support must be enabled for the Workspace.\\nThis request can be run asynchronously or synchronously via the `return_immediately` parameter.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/space/{space_id}/folder_template/{template_id}\",\"path_params\":{\"space_id\":\"string\",\"template_id\":\"string\"},\"body\":{\"name\":\"string\",\"parent_folder_id?\":\"string\",\"options?\":{\"return_immediately?\":\"boolean\",\"content?\":\"string\",\"time_estimate?\":\"boolean\",\"automation?\":\"boolean\",\"include_views?\":\"boolean\",\"old_due_date?\":\"boolean\",\"old_start_date?\":\"boolean\",\"old_followers?\":\"boolean\",\"comment_attachments?\":\"boolean\",\"recur_settings?\":\"boolean\",\"old_tags?\":\"boolean\",\"old_statuses?\":\"boolean\",\"subtasks?\":\"boolean\",\"custom_type?\":\"boolean\",\"old_assignees?\":\"boolean\",\"attachments?\":\"boolean\",\"comment?\":\"boolean\",\"old_status?\":\"boolean\",\"external_dependencies?\":\"boolean\",\"internal_dependencies?\":\"boolean\",\"priority?\":\"boolean\",\"custom_fields?\":\"boolean\",\"old_checklists?\":\"boolean\",\"relationships?\":\"boolean\",\"old_subtask_assignees?\":\"boolean\",\"start_date?\":\"string\",\"due_date?\":\"string\",\"remap_start_date?\":\"boolean\",\"skip_weekends?\":\"boolean\",\"archived?\":[1,2,null]}}}}",
+   "hitl": true,
+   "label": "creates folder from template"
+  },
+  {
+   "key": "GET /v2/space/{space_id}/list",
+   "searchable": "GET /v2/space/{space_id}/list Get Folderless Lists View the Lists in a Space that aren't located in a Folder. space_id archived",
+   "content": "{\"summary\":\"Get Folderless Lists\",\"description\":\"View the Lists in a Space that aren't located in a Folder.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/space/{space_id}/list\",\"path_params\":{\"space_id\":\"number\"},\"query\":{\"archived?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets folderless lists"
+  },
+  {
+   "key": "POST /v2/space/{space_id}/list",
+   "searchable": "POST /v2/space/{space_id}/list Create Folderless List Add a new List in a Space. space_id name content markdown_content due_date due_date_time priority assignee status",
+   "content": "{\"summary\":\"Create Folderless List\",\"description\":\"Add a new List in a Space.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/space/{space_id}/list\",\"path_params\":{\"space_id\":\"number\"},\"body\":{\"name\":\"string\",\"content?\":\"string\",\"markdown_content?\":\"string\",\"due_date?\":\"integer\",\"due_date_time?\":\"boolean\",\"priority?\":\"integer\",\"assignee?\":\"integer\",\"status?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates folderless list"
+  },
+  {
+   "key": "GET /v2/list/{list_id}",
+   "searchable": "GET /v2/list/{list_id} Get List View information about a List. list_id",
+   "content": "{\"summary\":\"Get List\",\"description\":\"View information about a List.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/list/{list_id}\",\"path_params\":{\"list_id\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets list"
+  },
+  {
+   "key": "PUT /v2/list/{list_id}",
+   "searchable": "PUT /v2/list/{list_id} Update List Rename a List, update the List Info description, set a due date/time, set the List's priority, set an assignee, set or remove the List color. list_id name content markdown_content due_date due_date_time priority assignee status unset_status",
+   "content": "{\"summary\":\"Update List\",\"description\":\"Rename a List, update the List Info description, set a due date/time, set the List's priority, set an assignee, set or remove the List color.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/list/{list_id}\",\"path_params\":{\"list_id\":\"string\"},\"body\":{\"name\":\"string\",\"content?\":\"string\",\"markdown_content?\":\"string\",\"due_date?\":\"integer\",\"due_date_time?\":\"boolean\",\"priority?\":\"integer\",\"assignee?\":\"string\",\"status?\":\"string\",\"unset_status?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates list"
+  },
+  {
+   "key": "DELETE /v2/list/{list_id}",
+   "searchable": "DELETE /v2/list/{list_id} Delete List Delete a List from your Workspace. list_id Content-Type",
+   "content": "{\"summary\":\"Delete List\",\"description\":\"Delete a List from your Workspace.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/list/{list_id}\",\"path_params\":{\"list_id\":\"number\"}}}",
+   "hitl": true,
+   "label": "deletes list"
+  },
+  {
+   "key": "POST /v2/list/{list_id}/task/{task_id}",
+   "searchable": "POST /v2/list/{list_id}/task/{task_id} Add Task To List Add a task to an additional List. \\\n \\\n***Note:** This endpoint requires the [Tasks in Multiple List ClickApp](https://help.clickup.com/hc/en-us/articles/6309958824727-Tasks-in-Multiple-Lists) to be enabled.* list_id task_id",
+   "content": "{\"summary\":\"Add Task To List\",\"description\":\"Add a task to an additional List. \\\\\\n \\\\\\n***Note:** This endpoint requires the [Tasks in Multiple List ClickApp](https://help.clickup.com/hc/en-us/articles/6309958824727-Tasks-in-Multiple-Lists) to be enabled.*\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/list/{list_id}/task/{task_id}\",\"path_params\":{\"list_id\":\"number\",\"task_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds task to list"
+  },
+  {
+   "key": "DELETE /v2/list/{list_id}/task/{task_id}",
+   "searchable": "DELETE /v2/list/{list_id}/task/{task_id} Remove Task From List Remove a task from an additional List. You can't remove a task from its home List. \\\n \\\n***Note:** This endpoint requires the [Tasks in Multiple List ClickApp](https://help.clickup.com/hc/en-us/articles/6309958824727-Tasks-in-Multiple-Lists) to be enabled.* list_id task_id",
+   "content": "{\"summary\":\"Remove Task From List\",\"description\":\"Remove a task from an additional List. You can't remove a task from its home List. \\\\\\n \\\\\\n***Note:** This endpoint requires the [Tasks in Multiple List ClickApp](https://help.clickup.com/hc/en-us/articles/6309958824727-Tasks-in-Multiple-Lists) to be enabled.*\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/list/{list_id}/task/{task_id}\",\"path_params\":{\"list_id\":\"number\",\"task_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes task from list"
+  },
+  {
+   "key": "GET /v2/task/{task_id}/member",
+   "searchable": "GET /v2/task/{task_id}/member Get Task Members Get Workspace members who have explicit access to a task. Responses do not include people with access through a Team, or people with access from the List, Folder, or Space where the task exists. task_id",
+   "content": "{\"summary\":\"Get Task Members\",\"description\":\"Get Workspace members who have explicit access to a task. Responses do not include people with access through a Team, or people with access from the List, Folder, or Space where the task exists.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/task/{task_id}/member\",\"path_params\":{\"task_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets task members"
+  },
+  {
+   "key": "GET /v2/list/{list_id}/member",
+   "searchable": "GET /v2/list/{list_id}/member Get List Members Get Workspace members who have explicit access to a List. Responses do not include people with access through a Team, or people with access from the Folder or Space where the List exists. list_id",
+   "content": "{\"summary\":\"Get List Members\",\"description\":\"Get Workspace members who have explicit access to a List. Responses do not include people with access through a Team, or people with access from the Folder or Space where the List exists.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/list/{list_id}/member\",\"path_params\":{\"list_id\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets list members"
+  },
+  {
+   "key": "GET /v2/team/{team_id}/customroles",
+   "searchable": "GET /v2/team/{team_id}/customroles Get Custom Roles View the Custom Roles available in a Workspace. team_id include_members",
+   "content": "{\"summary\":\"Get Custom Roles\",\"description\":\"View the Custom Roles available in a Workspace.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_id}/customroles\",\"path_params\":{\"team_id\":\"number\"},\"query\":{\"include_members?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets custom roles"
+  },
+  {
+   "key": "GET /v2/team/{team_id}/shared",
+   "searchable": "GET /v2/team/{team_id}/shared Shared Hierarchy View the tasks, Lists, and Folders that have been shared with the authenticated user. team_id",
+   "content": "{\"summary\":\"Shared Hierarchy\",\"description\":\"View the tasks, Lists, and Folders that have been shared with the authenticated user.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_id}/shared\",\"path_params\":{\"team_id\":\"number\"}}}",
+   "hitl": false,
+   "label": "reads shared Hierarchy"
+  },
+  {
+   "key": "GET /v2/team/{team_id}/space",
+   "searchable": "GET /v2/team/{team_id}/space Get Spaces View the Spaces avialable in a Workspace. You can only get member info in private Spaces. team_id archived",
+   "content": "{\"summary\":\"Get Spaces\",\"description\":\"View the Spaces avialable in a Workspace. You can only get member info in private Spaces.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_id}/space\",\"path_params\":{\"team_id\":\"number\"},\"query\":{\"archived?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets spaces"
+  },
+  {
+   "key": "POST /v2/team/{team_id}/space",
+   "searchable": "POST /v2/team/{team_id}/space Create Space Add a new Space to a Workspace. team_id name multiple_assignees features",
+   "content": "{\"summary\":\"Create Space\",\"description\":\"Add a new Space to a Workspace.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/team/{team_id}/space\",\"path_params\":{\"team_id\":\"number\"},\"body\":{\"name\":\"string\",\"multiple_assignees\":\"boolean\",\"features\":{\"due_dates\":{\"enabled\":\"boolean\",\"start_date\":\"boolean\",\"remap_due_dates\":\"boolean\",\"remap_closed_due_date\":\"boolean\"},\"time_tracking\":{\"enabled\":\"boolean\"},\"tags\":{\"enabled\":\"boolean\"},\"time_estimates\":{\"enabled\":\"boolean\"},\"checklists\":{\"enabled\":\"boolean\"},\"custom_fields\":{\"enabled\":\"boolean\"},\"remap_dependencies\":{\"enabled\":\"boolean\"},\"dependency_warning\":{\"enabled\":\"boolean\"},\"portfolios\":{\"enabled\":\"boolean\"}}}}}",
+   "hitl": true,
+   "label": "creates space"
+  },
+  {
+   "key": "GET /v2/space/{space_id}",
+   "searchable": "GET /v2/space/{space_id} Get Space View the Spaces available in a Workspace. space_id",
+   "content": "{\"summary\":\"Get Space\",\"description\":\"View the Spaces available in a Workspace.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/space/{space_id}\",\"path_params\":{\"space_id\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets space"
+  },
+  {
+   "key": "PUT /v2/space/{space_id}",
+   "searchable": "PUT /v2/space/{space_id} Update Space Rename, set the Space color, and enable ClickApps for a Space. space_id name color private admin_can_manage multiple_assignees features",
+   "content": "{\"summary\":\"Update Space\",\"description\":\"Rename, set the Space color, and enable ClickApps for a Space.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/space/{space_id}\",\"path_params\":{\"space_id\":\"number\"},\"body\":{\"name\":\"string\",\"color\":\"string\",\"private\":\"boolean\",\"admin_can_manage\":\"boolean\",\"multiple_assignees\":\"boolean\",\"features\":{\"due_dates\":{\"enabled\":\"boolean\",\"start_date\":\"boolean\",\"remap_due_dates\":\"boolean\",\"remap_closed_due_date\":\"boolean\"},\"time_tracking\":{\"enabled\":\"boolean\"},\"tags\":{\"enabled\":\"boolean\"},\"time_estimates\":{\"enabled\":\"boolean\"},\"checklists\":{\"enabled\":\"boolean\"},\"custom_fields\":{\"enabled\":\"boolean\"},\"remap_dependencies\":{\"enabled\":\"boolean\"},\"dependency_warning\":{\"enabled\":\"boolean\"},\"portfolios\":{\"enabled\":\"boolean\"}}}}}",
+   "hitl": true,
+   "label": "updates space"
+  },
+  {
+   "key": "DELETE /v2/space/{space_id}",
+   "searchable": "DELETE /v2/space/{space_id} Delete Space Delete a Space from your Workspace. space_id",
+   "content": "{\"summary\":\"Delete Space\",\"description\":\"Delete a Space from your Workspace.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/space/{space_id}\",\"path_params\":{\"space_id\":\"number\"}}}",
+   "hitl": true,
+   "label": "deletes space"
+  },
+  {
+   "key": "GET /v2/space/{space_id}/tag",
+   "searchable": "GET /v2/space/{space_id}/tag Get Space Tags View the task Tags available in a Space. space_id Content-Type",
+   "content": "{\"summary\":\"Get Space Tags\",\"description\":\"View the task Tags available in a Space.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/space/{space_id}/tag\",\"path_params\":{\"space_id\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets space tags"
+  },
+  {
+   "key": "POST /v2/space/{space_id}/tag",
+   "searchable": "POST /v2/space/{space_id}/tag Create Space Tag Add a new task Tag to a Space. space_id tag",
+   "content": "{\"summary\":\"Create Space Tag\",\"description\":\"Add a new task Tag to a Space.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/space/{space_id}/tag\",\"path_params\":{\"space_id\":\"number\"},\"body\":{\"tag\":{\"name\":\"string\",\"tag_fg\":\"string\",\"tag_bg\":\"string\"}}}}",
+   "hitl": true,
+   "label": "creates space Tag"
+  },
+  {
+   "key": "PUT /v2/space/{space_id}/tag/{tag_name}",
+   "searchable": "PUT /v2/space/{space_id}/tag/{tag_name} Edit Space Tag Update a task Tag. space_id tag_name tag",
+   "content": "{\"summary\":\"Edit Space Tag\",\"description\":\"Update a task Tag.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/space/{space_id}/tag/{tag_name}\",\"path_params\":{\"space_id\":\"number\",\"tag_name\":\"string\"},\"body\":{\"tag\":{\"name\":\"string\",\"fg_color\":\"string\",\"bg_color\":\"string\"}}}}",
+   "hitl": true,
+   "label": "edits space Tag"
+  },
+  {
+   "key": "DELETE /v2/space/{space_id}/tag/{tag_name}",
+   "searchable": "DELETE /v2/space/{space_id}/tag/{tag_name} Delete Space Tag Delete a task Tag from a Space. space_id tag_name tag",
+   "content": "{\"summary\":\"Delete Space Tag\",\"description\":\"Delete a task Tag from a Space.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/space/{space_id}/tag/{tag_name}\",\"path_params\":{\"space_id\":\"number\",\"tag_name\":\"string\"},\"body\":{\"tag\":{\"name\":\"string\",\"tag_fg\":\"string\",\"tag_bg\":\"string\"}}}}",
+   "hitl": true,
+   "label": "deletes space Tag"
+  },
+  {
+   "key": "POST /v2/task/{task_id}/tag/{tag_name}",
+   "searchable": "POST /v2/task/{task_id}/tag/{tag_name} Add Tag To Task Add a Tag to a task. task_id tag_name custom_task_ids team_id Content-Type",
+   "content": "{\"summary\":\"Add Tag To Task\",\"description\":\"Add a Tag to a task.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/task/{task_id}/tag/{tag_name}\",\"path_params\":{\"task_id\":\"string\",\"tag_name\":\"string\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"}}}",
+   "hitl": true,
+   "label": "adds tag To Task"
+  },
+  {
+   "key": "DELETE /v2/task/{task_id}/tag/{tag_name}",
+   "searchable": "DELETE /v2/task/{task_id}/tag/{tag_name} Remove Tag From Task Remove a Tag from a task. This does not delete the Tag from the Space. task_id tag_name custom_task_ids team_id Content-Type",
+   "content": "{\"summary\":\"Remove Tag From Task\",\"description\":\"Remove a Tag from a task. This does not delete the Tag from the Space.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/task/{task_id}/tag/{tag_name}\",\"path_params\":{\"task_id\":\"string\",\"tag_name\":\"string\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"}}}",
+   "hitl": true,
+   "label": "removes tag from task"
+  },
+  {
+   "key": "GET /v2/list/{list_id}/task",
+   "searchable": "GET /v2/list/{list_id}/task Get Tasks View the tasks in a List. Responses are limited to 100 tasks per page. You can only view task information of tasks you can access. \\\n \\\nThis endpoint only includes tasks where the specified `list_id` is their home List. Tasks added to the `list_id` with a different home List are not included in the response by default. To include tasks that exist in multiple lists, use the `include_timl` parameter. \\\n \\\nThe `time_spent` field displays time tracked in milliseconds, and is only included in the response for tasks with time entries.\\\n \\\nEach task's `custom_fields` array only includes Custom Fields applicable to that task's `custom_item_id`. list_id archived include_markdown_description page order_by reverse subtasks statuses include_closed include_timl assignees watchers tags due_date_gt due_date_lt date_created_gt date_created_lt date_updated_gt date_updated_lt date_done_gt date_done_lt custom_fields custom_field custom_items",
+   "content": "{\"summary\":\"Get Tasks\",\"description\":\"View the tasks in a List. Responses are limited to 100 tasks per page. You can only view task information of tasks you can access. \\\\\\n \\\\\\nThis endpoint only includes tasks where the specified `list_id` is their home List. Tasks added to the `list_id` with a different home List are not included in the response by default. To include tasks that exist in multiple lists, use the `include_timl` parameter. \\\\\\n \\\\\\nThe `time_spent` field displays time tracked in milliseconds, and is only included in the response for tasks with time entries.\\\\\\n \\\\\\nEach task's `custom_fields` array only includes Custom Fields applicable to that task's `custom_item_id`.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/list/{list_id}/task\",\"path_params\":{\"list_id\":\"number\"},\"query\":{\"archived?\":\"boolean\",\"include_markdown_description?\":\"boolean\",\"page?\":\"integer\",\"order_by?\":\"string\",\"reverse?\":\"boolean\",\"subtasks?\":\"boolean\",\"statuses?\":[\"string\"],\"include_closed?\":\"boolean\",\"include_timl?\":\"boolean\",\"assignees?\":[\"string\"],\"watchers?\":[\"string\"],\"tags?\":[\"string\"],\"due_date_gt?\":\"integer\",\"due_date_lt?\":\"integer\",\"date_created_gt?\":\"integer\",\"date_created_lt?\":\"integer\",\"date_updated_gt?\":\"integer\",\"date_updated_lt?\":\"integer\",\"date_done_gt?\":\"integer\",\"date_done_lt?\":\"integer\",\"custom_fields?\":[\"string\"],\"custom_field?\":[\"string\"],\"custom_items?\":[\"number\"]}}}",
+   "hitl": false,
+   "label": "gets tasks"
+  },
+  {
+   "key": "POST /v2/list/{list_id}/task",
+   "searchable": "POST /v2/list/{list_id}/task Create Task Create a new task.\\\n \\\nCustom Field values in the request body are only saved when the field is applicable to the task's `custom_item_id`. Use [Get Custom Fields](ref:getaccessiblecustomfields) and each field's `applied_objects` to determine applicability before creating the task. list_id name description assignees archived group_assignees tags status priority due_date due_date_time time_estimate start_date start_date_time points notify_all parent markdown_content links_to check_required_custom_fields custom_fields custom_item_id",
+   "content": "{\"summary\":\"Create Task\",\"description\":\"Create a new task.\\\\\\n \\\\\\nCustom Field values in the request body are only saved when the field is applicable to the task's `custom_item_id`. Use [Get Custom Fields](ref:getaccessiblecustomfields) and each field's `applied_objects` to determine applicability before creating the task.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/list/{list_id}/task\",\"path_params\":{\"list_id\":\"number\"},\"body\":{\"name\":\"string\",\"description?\":\"string\",\"assignees?\":[\"integer\"],\"archived?\":\"boolean\",\"group_assignees?\":[\"string\"],\"tags?\":[\"string\"],\"status?\":\"string\",\"priority?\":\"any\",\"due_date?\":\"integer\",\"due_date_time?\":\"boolean\",\"time_estimate?\":\"integer\",\"start_date?\":\"integer\",\"start_date_time?\":\"boolean\",\"points?\":\"number\",\"notify_all?\":\"boolean\",\"parent?\":\"any\",\"markdown_content?\":\"string\",\"links_to?\":\"any\",\"check_required_custom_fields?\":\"boolean\",\"custom_fields?\":[[{\"id\":\"string\",\"value\":\"any\"},{\"id\":\"string\",\"value\":\"any\"},{\"id\":\"string\",\"value\":\"any\"},{\"id\":\"string\",\"value\":\"any\"},{\"id\":\"string\",\"value\":\"any\",\"value_options?\":{\"time?\":\"boolean\"}},{\"id\":\"string\",\"value\":\"any\"},{\"id\":\"string\",\"value\":\"any\"},{\"id\":\"string\",\"value\":\"any\"},{\"id\":\"string\",\"value\":{\"add?\":[\"string\"],\"rem?\":[\"string\"]}},{\"id\":\"string\",\"value\":{\"add?\":[\"number\"],\"rem?\":[\"number\"]}},{\"id\":\"string\",\"value\":\"any\"},{\"id\":\"string\",\"value\":{\"current\":\"number\"}},{\"id\":\"string\",\"value\":[\"string\"]},{\"id\":\"string\",\"value\":{\"location?\":{\"lat?\":\"number\",\"lng?\":\"number\"},\"formatted_address?\":\"string\"}},{\"id\":\"string\",\"value\":\"any\"}]],\"custom_item_id?\":\"number\"}}}",
+   "hitl": true,
+   "label": "creates task"
+  },
+  {
+   "key": "GET /v2/task/{task_id}",
+   "searchable": "GET /v2/task/{task_id} Get Task View information about a task. You can only view task information of tasks you can access. \\\n \\\nTasks with attachments will return an \"attachments\" response. \\\n \\\nDocs attached to a task are not returned.\\\n \\\nThe `custom_fields` array only includes Custom Fields applicable to the task's `custom_item_id`. Use [Get Custom Fields](ref:getaccessiblecustomfields) and each field's `applied_objects` to discover which fields apply to which task types. task_id custom_task_ids team_id include_subtasks include_markdown_description custom_fields",
+   "content": "{\"summary\":\"Get Task\",\"description\":\"View information about a task. You can only view task information of tasks you can access. \\\\\\n \\\\\\nTasks with attachments will return an \\\"attachments\\\" response. \\\\\\n \\\\\\nDocs attached to a task are not returned.\\\\\\n \\\\\\nThe `custom_fields` array only includes Custom Fields applicable to the task's `custom_item_id`. Use [Get Custom Fields](ref:getaccessiblecustomfields) and each field's `applied_objects` to discover which fields apply to which task types.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/task/{task_id}\",\"path_params\":{\"task_id\":\"string\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\",\"include_subtasks?\":\"boolean\",\"include_markdown_description?\":\"boolean\",\"custom_fields?\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "gets task"
+  },
+  {
+   "key": "PUT /v2/task/{task_id}",
+   "searchable": "PUT /v2/task/{task_id} Update Task Update a task by including one or more fields in the request body. task_id custom_task_ids team_id custom_item_id name description markdown_content status priority due_date due_date_time parent time_estimate start_date start_date_time points assignees group_assignees watchers archived",
+   "content": "{\"summary\":\"Update Task\",\"description\":\"Update a task by including one or more fields in the request body.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/task/{task_id}\",\"path_params\":{\"task_id\":\"string\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"},\"body\":{\"custom_item_id?\":\"any\",\"name?\":\"string\",\"description?\":\"string\",\"markdown_content?\":\"string\",\"status?\":\"string\",\"priority?\":\"integer\",\"due_date?\":\"integer\",\"due_date_time?\":\"boolean\",\"parent?\":\"string\",\"time_estimate?\":\"integer\",\"start_date?\":\"integer\",\"start_date_time?\":\"boolean\",\"points?\":\"number\",\"assignees?\":{\"add\":[\"integer\"],\"rem\":[\"integer\"]},\"group_assignees?\":{\"add?\":[\"string\"],\"rem?\":[\"string\"]},\"watchers?\":{\"add\":[\"integer\"],\"rem\":[\"integer\"]},\"archived?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates task"
+  },
+  {
+   "key": "DELETE /v2/task/{task_id}",
+   "searchable": "DELETE /v2/task/{task_id} Delete Task Delete a task from your Workspace. task_id custom_task_ids team_id Content-Type",
+   "content": "{\"summary\":\"Delete Task\",\"description\":\"Delete a task from your Workspace.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/task/{task_id}\",\"path_params\":{\"task_id\":\"string\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"}}}",
+   "hitl": true,
+   "label": "deletes task"
+  },
+  {
+   "key": "GET /v2/team/{team_Id}/task",
+   "searchable": "GET /v2/team/{team_Id}/task Get Filtered Team Tasks View the tasks that meet specific criteria from a Workspace. Responses are limited to 100 tasks per page.  \\\n \\\nYou can only view task information of tasks you can access. \\\n \\\nEach task's `custom_fields` array only includes Custom Fields applicable to that task's `custom_item_id`.\\\n \\\n Our Try It modal currently supports filtering by two or more Lists, Folders, or Spaces. To filter by a single List, Folder, or Space, we recommend using a free app like [Postman](https://www.postman.com/) to test our public API. team_Id page order_by reverse subtasks space_ids[] project_ids[] list_ids[] statuses[] include_closed assignees[] tags[] due_date_gt due_date_lt date_created_gt date_created_lt date_updated_gt date_updated_lt date_done_gt date_done_lt custom_fields parent include_markdown_description custom_items[]",
+   "content": "{\"summary\":\"Get Filtered Team Tasks\",\"description\":\"View the tasks that meet specific criteria from a Workspace. Responses are limited to 100 tasks per page.  \\\\\\n \\\\\\nYou can only view task information of tasks you can access. \\\\\\n \\\\\\nEach task's `custom_fields` array only includes Custom Fields applicable to that task's `custom_item_id`.\\\\\\n \\\\\\n Our Try It modal currently supports filtering by two or more Lists, Folders, or Spaces. To filter by a single List, Folder, or Space, we recommend using a free app like [Postman](https://www.postman.com/) to test our public API.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_Id}/task\",\"path_params\":{\"team_Id\":\"number\"},\"query\":{\"page?\":\"integer\",\"order_by?\":\"string\",\"reverse?\":\"boolean\",\"subtasks?\":\"boolean\",\"space_ids[]?\":[\"string\"],\"project_ids[]?\":[\"string\"],\"list_ids[]?\":[\"string\"],\"statuses[]?\":[\"string\"],\"include_closed?\":\"boolean\",\"assignees[]?\":[\"string\"],\"tags[]?\":[\"string\"],\"due_date_gt?\":\"integer\",\"due_date_lt?\":\"integer\",\"date_created_gt?\":\"integer\",\"date_created_lt?\":\"integer\",\"date_updated_gt?\":\"integer\",\"date_updated_lt?\":\"integer\",\"date_done_gt?\":\"integer\",\"date_done_lt?\":\"integer\",\"custom_fields?\":[\"string\"],\"parent?\":\"string\",\"include_markdown_description?\":\"boolean\",\"custom_items[]?\":[\"number\"]}}}",
+   "hitl": false,
+   "label": "gets filtered team tasks"
+  },
+  {
+   "key": "POST /v2/task/{task_id}/merge",
+   "searchable": "POST /v2/task/{task_id}/merge Merge Tasks Merge multiple tasks into a target task. The target task is specified by the task_id parameter, while the source tasks to be merged are provided in the request body. Custom Task IDs are not supported. task_id source_task_ids",
+   "content": "{\"summary\":\"Merge Tasks\",\"description\":\"Merge multiple tasks into a target task. The target task is specified by the task_id parameter, while the source tasks to be merged are provided in the request body. Custom Task IDs are not supported.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/task/{task_id}/merge\",\"path_params\":{\"task_id\":\"string\"},\"body\":{\"source_task_ids\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "merges tasks"
+  },
+  {
+   "key": "GET /v2/task/{task_id}/time_in_status",
+   "searchable": "GET /v2/task/{task_id}/time_in_status Get Task's Time in Status View how long a task has been in each status. The Total time in Status ClickApp must first be enabled by the Workspace owner or an admin. task_id custom_task_ids team_id Content-Type",
+   "content": "{\"summary\":\"Get Task's Time in Status\",\"description\":\"View how long a task has been in each status. The Total time in Status ClickApp must first be enabled by the Workspace owner or an admin.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/task/{task_id}/time_in_status\",\"path_params\":{\"task_id\":\"string\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets task's time in status"
+  },
+  {
+   "key": "GET /v2/task/bulk_time_in_status/task_ids",
+   "searchable": "GET /v2/task/bulk_time_in_status/task_ids Get Bulk Tasks' Time in Status View how long two or more tasks have been in each status. The Total time in Status ClickApp must first be enabled by the Workspace owner or an admin. task_ids custom_task_ids team_id Content-Type",
+   "content": "{\"summary\":\"Get Bulk Tasks' Time in Status\",\"description\":\"View how long two or more tasks have been in each status. The Total time in Status ClickApp must first be enabled by the Workspace owner or an admin.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/task/bulk_time_in_status/task_ids\",\"query\":{\"task_ids\":\"string\",\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets bulk tasks' time in status"
+  },
+  {
+   "key": "GET /v2/team/{team_id}/taskTemplate",
+   "searchable": "GET /v2/team/{team_id}/taskTemplate Get Task Templates View the task templates available in a Workspace. team_id page Content-Type",
+   "content": "{\"summary\":\"Get Task Templates\",\"description\":\"View the task templates available in a Workspace.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_id}/taskTemplate\",\"path_params\":{\"team_id\":\"number\"},\"query\":{\"page\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets task templates"
+  },
+  {
+   "key": "GET /v2/team/{team_id}/list_template",
+   "searchable": "GET /v2/team/{team_id}/list_template Get List Templates View the List templates available in a Workspace.\n\nUse this endpoint to retrieve List template IDs for use with the [Create List From Template in Folder](#tag/Lists/operation/CreateFolderListFromTemplate) and [Create List From Template in Space](#tag/Lists/operation/CreateSpaceListFromTemplate) endpoints.\n\nTemplate IDs are returned with a `t-` prefix (e.g., `t-15363293`). Pass the full ID including the prefix as the `template_id` path parameter when creating a List from a template.\n team_id Content-Type",
+   "content": "{\"summary\":\"Get List Templates\",\"description\":\"View the List templates available in a Workspace.\\n\\nUse this endpoint to retrieve List template IDs for use with the [Create List From Template in Folder](#tag/Lists/operation/CreateFolderListFromTemplate) and [Create List From Template in Space](#tag/Lists/operation/CreateSpaceListFromTemplate) endpoints.\\n\\nTemplate IDs are returned with a `t-` prefix (e.g., `t-15363293`). Pass the full ID including the prefix as the `template_id` path parameter when creating a List from a template.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_id}/list_template\",\"path_params\":{\"team_id\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets list templates"
+  },
+  {
+   "key": "GET /v2/team/{team_id}/folder_template",
+   "searchable": "GET /v2/team/{team_id}/folder_template Get Folder Templates View the Folder templates available in a Workspace.\n\nUse this endpoint to retrieve Folder template IDs for use with the [Create Folder From Template](#tag/Folders/operation/CreateFolderFromTemplate) endpoint.\n\nTemplate IDs are returned with a `t-` prefix (e.g., `t-7162342`). Pass the full ID including the prefix as the `template_id` path parameter when creating a Folder from a template.\n team_id Content-Type",
+   "content": "{\"summary\":\"Get Folder Templates\",\"description\":\"View the Folder templates available in a Workspace.\\n\\nUse this endpoint to retrieve Folder template IDs for use with the [Create Folder From Template](#tag/Folders/operation/CreateFolderFromTemplate) endpoint.\\n\\nTemplate IDs are returned with a `t-` prefix (e.g., `t-7162342`). Pass the full ID including the prefix as the `template_id` path parameter when creating a Folder from a template.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_id}/folder_template\",\"path_params\":{\"team_id\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets folder templates"
+  },
+  {
+   "key": "POST /v2/list/{list_id}/taskTemplate/{template_id}",
+   "searchable": "POST /v2/list/{list_id}/taskTemplate/{template_id} Create Task From Template Create a new task using a task template defined in your workspace. Publicly shared templates must be [added to your Workspace](https://help.clickup.com/hc/en-us/articles/6326023965591-Add-a-template-to-your-library) before you can use them with the public API.\n list_id template_id name",
+   "content": "{\"summary\":\"Create Task From Template\",\"description\":\"Create a new task using a task template defined in your workspace. Publicly shared templates must be [added to your Workspace](https://help.clickup.com/hc/en-us/articles/6326023965591-Add-a-template-to-your-library) before you can use them with the public API.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/list/{list_id}/taskTemplate/{template_id}\",\"path_params\":{\"list_id\":\"number\",\"template_id\":\"string\"},\"body\":{\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates task from template"
+  },
+  {
+   "key": "POST /v2/folder/{folder_id}/list_template/{template_id}",
+   "searchable": "POST /v2/folder/{folder_id}/list_template/{template_id} Create List From Template in Folder Create a new list using a list template in a Folder. Publicly shared templates must be [added to your Workspace](https://help.clickup.com/hc/en-us/articles/6326023965591-Add-a-template-to-your-library) before you can use them with the public API.\nThis request runs synchronously by default with `return_immediately=true`.\nThe request returns the future List ID immediatly, but the List may not be created when the response is sent.\nSmall templates can be applied synchronously, which guarantees that all sub objects are created.\nIn case of a timeout on synchronous requests, the objects from the template will continue to be created past the timeout.\n folder_id template_id name options",
+   "content": "{\"summary\":\"Create List From Template in Folder\",\"description\":\"Create a new list using a list template in a Folder. Publicly shared templates must be [added to your Workspace](https://help.clickup.com/hc/en-us/articles/6326023965591-Add-a-template-to-your-library) before you can use them with the public API.\\nThis request runs synchronously by default with `return_immediately=true`.\\nThe request returns the future List ID immediatly, but the List may not be created when the response is sent.\\nSmall templates can be applied synchronously, which guarantees that all sub objects are created.\\nIn case of a timeout on synchronous requests, the objects from the template will continue to be created past the timeout.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/folder/{folder_id}/list_template/{template_id}\",\"path_params\":{\"folder_id\":\"string\",\"template_id\":\"string\"},\"body\":{\"name\":\"string\",\"options?\":{\"return_immediately?\":\"boolean\",\"content?\":\"string\",\"time_estimate?\":\"number\",\"automation?\":\"boolean\",\"include_views?\":\"boolean\",\"old_due_date?\":\"boolean\",\"old_start_date?\":\"boolean\",\"old_followers?\":\"boolean\",\"comment_attachments?\":\"boolean\",\"recur_settings?\":\"boolean\",\"old_tags?\":\"boolean\",\"old_statuses?\":\"boolean\",\"subtasks?\":\"boolean\",\"custom_type?\":\"boolean\",\"old_assignees?\":\"boolean\",\"attachments?\":\"boolean\",\"comment?\":\"boolean\",\"old_status?\":\"boolean\",\"external_dependencies?\":\"boolean\",\"internal_dependencies?\":\"boolean\",\"priority?\":\"boolean\",\"custom_fields?\":\"boolean\",\"old_checklists?\":\"boolean\",\"relationships?\":\"boolean\",\"old_subtask_assignees?\":\"boolean\",\"start_date?\":\"string\",\"due_date?\":\"string\",\"remap_start_date?\":\"boolean\",\"skip_weekends?\":\"boolean\",\"archived?\":[1,2,null]}}}}",
+   "hitl": true,
+   "label": "creates list from template in folder"
+  },
+  {
+   "key": "POST /v2/space/{space_id}/list_template/{template_id}",
+   "searchable": "POST /v2/space/{space_id}/list_template/{template_id} Create List From Template in Space Create a new List using a List template within a Space. Publicly shared templates must be [added to your Workspace](https://help.clickup.com/hc/en-us/articles/6326023965591-Add-a-template-to-your-library) before you can use them with the public API.\nThis request can be run asynchronously or synchronously via the `return_immediately` parameter.\n space_id template_id name options",
+   "content": "{\"summary\":\"Create List From Template in Space\",\"description\":\"Create a new List using a List template within a Space. Publicly shared templates must be [added to your Workspace](https://help.clickup.com/hc/en-us/articles/6326023965591-Add-a-template-to-your-library) before you can use them with the public API.\\nThis request can be run asynchronously or synchronously via the `return_immediately` parameter.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/space/{space_id}/list_template/{template_id}\",\"path_params\":{\"space_id\":\"string\",\"template_id\":\"string\"},\"body\":{\"name\":\"string\",\"options?\":{\"return_immediately?\":\"boolean\",\"content?\":\"string\",\"time_estimate?\":\"number\",\"automation?\":\"boolean\",\"include_views?\":\"boolean\",\"old_due_date?\":\"boolean\",\"old_start_date?\":\"boolean\",\"old_followers?\":\"boolean\",\"comment_attachments?\":\"boolean\",\"recur_settings?\":\"boolean\",\"old_tags?\":\"boolean\",\"old_statuses?\":\"boolean\",\"subtasks?\":\"boolean\",\"custom_type?\":\"boolean\",\"old_assignees?\":\"boolean\",\"attachments?\":\"boolean\",\"comment?\":\"boolean\",\"old_status?\":\"boolean\",\"external_dependencies?\":\"boolean\",\"internal_dependencies?\":\"boolean\",\"priority?\":\"boolean\",\"custom_fields?\":\"boolean\",\"old_checklists?\":\"boolean\",\"relationships?\":\"boolean\",\"old_subtask_assignees?\":\"boolean\",\"start_date?\":\"string\",\"due_date?\":\"string\",\"remap_start_date?\":\"boolean\",\"skip_weekends?\":\"boolean\",\"archived?\":[1,2,null]}}}}",
+   "hitl": true,
+   "label": "creates list from template in space"
+  },
+  {
+   "key": "GET /v2/team/{team_id}/seats",
+   "searchable": "GET /v2/team/{team_id}/seats Get Workspace seats View the used, total, and available member and guest seats for a Workspace. team_id",
+   "content": "{\"summary\":\"Get Workspace seats\",\"description\":\"View the used, total, and available member and guest seats for a Workspace.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_id}/seats\",\"path_params\":{\"team_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets workspace seats"
+  },
+  {
+   "key": "GET /v2/team/{team_id}/plan",
+   "searchable": "GET /v2/team/{team_id}/plan Get Workspace Plan View the current [Plan](https://clickup.com/pricing) for the specified Workspace. team_id",
+   "content": "{\"summary\":\"Get Workspace Plan\",\"description\":\"View the current [Plan](https://clickup.com/pricing) for the specified Workspace.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_id}/plan\",\"path_params\":{\"team_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets workspace plan"
+  },
+  {
+   "key": "POST /v2/team/{team_id}/group",
+   "searchable": "POST /v2/team/{team_id}/group Create Group This endpoint creates a [User Group](https://docs.clickup.com/en/articles/4010016-teams-how-to-create-user-groups) within a Workspace.\\\n \\\nUser Groups are used to organize and manage users within a Workspace.\\\n \\\nIn the API documentation, `team_id` refers to the Workspace ID, and `group_id` refers to the User Group ID.\\\n \\\n**Note:** Adding a guest with view-only permissions to a Team automatically converts them to a paid guest.\\\n \\\nIf no paid guest seats are available, an additional member seat will be added, increasing the number of paid guest seats.\\\n \\\nThis change incurs a prorated charge based on the billing cycle. team_id name handle members",
+   "content": "{\"summary\":\"Create Group\",\"description\":\"This endpoint creates a [User Group](https://docs.clickup.com/en/articles/4010016-teams-how-to-create-user-groups) within a Workspace.\\\\\\n \\\\\\nUser Groups are used to organize and manage users within a Workspace.\\\\\\n \\\\\\nIn the API documentation, `team_id` refers to the Workspace ID, and `group_id` refers to the User Group ID.\\\\\\n \\\\\\n**Note:** Adding a guest with view-only permissions to a Team automatically converts them to a paid guest.\\\\\\n \\\\\\nIf no paid guest seats are available, an additional member seat will be added, increasing the number of paid guest seats.\\\\\\n \\\\\\nThis change incurs a prorated charge based on the billing cycle.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/team/{team_id}/group\",\"path_params\":{\"team_id\":\"number\"},\"body\":{\"name\":\"string\",\"handle?\":\"string\",\"members\":[\"integer\"]}}}",
+   "hitl": true,
+   "label": "creates group"
+  },
+  {
+   "key": "GET /v2/team/{team_id}/custom_item",
+   "searchable": "GET /v2/team/{team_id}/custom_item Get Custom Task Types View the custom task types available in a Workspace. team_id",
+   "content": "{\"summary\":\"Get Custom Task Types\",\"description\":\"View the custom task types available in a Workspace.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_id}/custom_item\",\"path_params\":{\"team_id\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets custom task types"
+  },
+  {
+   "key": "PUT /v2/group/{group_id}",
+   "searchable": "PUT /v2/group/{group_id} Update Group This endpoint is used to manage [User Groups](https://docs.clickup.com/en/articles/4010016-teams-how-to-create-user-groups), which are groups of users within your Workspace.\\\n \\\nIn our API, `team_id` in the path refers to the Workspace ID, and `group_id` refers to the ID of a User Group.\\\n \\\n**Note:** Adding a guest with view-only permissions to a User Group automatically converts them to a paid guest.\\\n \\\nIf you don't have any paid guest seats available, a new member seat is automatically added to increase the number of paid guest seats.\\\n \\\nThis incurs a prorated charge based on your billing cycle. group_id name handle members",
+   "content": "{\"summary\":\"Update Group\",\"description\":\"This endpoint is used to manage [User Groups](https://docs.clickup.com/en/articles/4010016-teams-how-to-create-user-groups), which are groups of users within your Workspace.\\\\\\n \\\\\\nIn our API, `team_id` in the path refers to the Workspace ID, and `group_id` refers to the ID of a User Group.\\\\\\n \\\\\\n**Note:** Adding a guest with view-only permissions to a User Group automatically converts them to a paid guest.\\\\\\n \\\\\\nIf you don't have any paid guest seats available, a new member seat is automatically added to increase the number of paid guest seats.\\\\\\n \\\\\\nThis incurs a prorated charge based on your billing cycle.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/group/{group_id}\",\"path_params\":{\"group_id\":\"string\"},\"body\":{\"name?\":\"string\",\"handle?\":\"string\",\"members?\":{\"add\":[\"integer\"],\"rem\":[\"integer\"]}}}}",
+   "hitl": true,
+   "label": "updates group"
+  },
+  {
+   "key": "DELETE /v2/group/{group_id}",
+   "searchable": "DELETE /v2/group/{group_id} Delete Group This endpoint is used to remove a [User Group](https://docs.clickup.com/en/articles/4010016-teams-how-to-create-user-groups) from your Workspace.\\\n \\\nIn our API documentation, `team_id` refers to the id of a Workspace, and `group_id` refers to the id of a user group. group_id",
+   "content": "{\"summary\":\"Delete Group\",\"description\":\"This endpoint is used to remove a [User Group](https://docs.clickup.com/en/articles/4010016-teams-how-to-create-user-groups) from your Workspace.\\\\\\n \\\\\\nIn our API documentation, `team_id` refers to the id of a Workspace, and `group_id` refers to the id of a user group.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/group/{group_id}\",\"path_params\":{\"group_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes group"
+  },
+  {
+   "key": "GET /v2/group",
+   "searchable": "GET /v2/group Get Groups This endpoint is used to view [User Groups](https://docs.clickup.com/en/articles/4010016-teams-how-to-create-user-groups) in your Workspace.\\\n \\\nIn our API documentation, `team_id` refers to the ID of a Workspace, and `group_id` refers to the ID of a User Group. team_id group_ids",
+   "content": "{\"summary\":\"Get Groups\",\"description\":\"This endpoint is used to view [User Groups](https://docs.clickup.com/en/articles/4010016-teams-how-to-create-user-groups) in your Workspace.\\\\\\n \\\\\\nIn our API documentation, `team_id` refers to the ID of a Workspace, and `group_id` refers to the ID of a User Group.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/group\",\"query\":{\"team_id\":\"number\",\"group_ids?\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "gets groups"
+  },
+  {
+   "key": "GET /v2/task/{task_id}/time",
+   "searchable": "GET /v2/task/{task_id}/time Get tracked time ***Note:** This is a legacy time tracking endpoint. We recommend using the Time Tracking API endpoints to manage time entries.* task_id custom_task_ids team_id Content-Type",
+   "content": "{\"summary\":\"Get tracked time\",\"description\":\"***Note:** This is a legacy time tracking endpoint. We recommend using the Time Tracking API endpoints to manage time entries.*\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/task/{task_id}/time\",\"path_params\":{\"task_id\":\"string\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets tracked time"
+  },
+  {
+   "key": "POST /v2/task/{task_id}/time",
+   "searchable": "POST /v2/task/{task_id}/time Track time ***Note:** This is a legacy time tracking endpoint. We recommend using the Time Tracking API endpoints to manage time entries.* task_id custom_task_ids team_id start end time",
+   "content": "{\"summary\":\"Track time\",\"description\":\"***Note:** This is a legacy time tracking endpoint. We recommend using the Time Tracking API endpoints to manage time entries.*\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/task/{task_id}/time\",\"path_params\":{\"task_id\":\"string\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"},\"body\":{\"start\":\"integer\",\"end\":\"integer\",\"time\":\"integer\"}}}",
+   "hitl": true,
+   "label": "tracks time"
+  },
+  {
+   "key": "PUT /v2/task/{task_id}/time/{interval_id}",
+   "searchable": "PUT /v2/task/{task_id}/time/{interval_id} Edit time tracked ***Note:** This is a legacy time tracking endpoint. We recommend using the Time Tracking API endpoints to manage time entries.* task_id interval_id custom_task_ids team_id start end time",
+   "content": "{\"summary\":\"Edit time tracked\",\"description\":\"***Note:** This is a legacy time tracking endpoint. We recommend using the Time Tracking API endpoints to manage time entries.*\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/task/{task_id}/time/{interval_id}\",\"path_params\":{\"task_id\":\"string\",\"interval_id\":\"string\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"},\"body\":{\"start\":\"integer\",\"end\":\"integer\",\"time\":\"integer\"}}}",
+   "hitl": true,
+   "label": "edits time tracked"
+  },
+  {
+   "key": "DELETE /v2/task/{task_id}/time/{interval_id}",
+   "searchable": "DELETE /v2/task/{task_id}/time/{interval_id} Delete time tracked ***Note:** This is a legacy time tracking endpoint. We recommend using the Time Tracking API endpoints to manage time entries.* task_id interval_id custom_task_ids team_id Content-Type",
+   "content": "{\"summary\":\"Delete time tracked\",\"description\":\"***Note:** This is a legacy time tracking endpoint. We recommend using the Time Tracking API endpoints to manage time entries.*\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/task/{task_id}/time/{interval_id}\",\"path_params\":{\"task_id\":\"string\",\"interval_id\":\"string\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"}}}",
+   "hitl": true,
+   "label": "deletes time tracked"
+  },
+  {
+   "key": "GET /v2/team/{team_Id}/time_entries",
+   "searchable": "GET /v2/team/{team_Id}/time_entries Get time entries within a date range View time entries filtered by start and end date. \\\n \\\nBy default, this endpoint returns time entries from the last 30 days created by the authenticated user. \\\n \\\nTo retrieve time entries for other users, you must include the `assignee` query parameter. \\\n \\\nOnly one of the following location filters can be included at a time: `space_id`, `folder_id`, `list_id`, or `task_id`. \\\n \\\n***Note:** A time entry that has a negative duration means that timer is currently running for that user.* team_Id start_date end_date assignee include_task_tags include_location_names include_approval_history include_approval_details space_id folder_id list_id task_id custom_task_ids team_id is_billable Content-Type",
+   "content": "{\"summary\":\"Get time entries within a date range\",\"description\":\"View time entries filtered by start and end date. \\\\\\n \\\\\\nBy default, this endpoint returns time entries from the last 30 days created by the authenticated user. \\\\\\n \\\\\\nTo retrieve time entries for other users, you must include the `assignee` query parameter. \\\\\\n \\\\\\nOnly one of the following location filters can be included at a time: `space_id`, `folder_id`, `list_id`, or `task_id`. \\\\\\n \\\\\\n***Note:** A time entry that has a negative duration means that timer is currently running for that user.*\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_Id}/time_entries\",\"path_params\":{\"team_Id\":\"number\"},\"query\":{\"start_date?\":\"number\",\"end_date?\":\"number\",\"assignee?\":\"number\",\"include_task_tags?\":\"boolean\",\"include_location_names?\":\"boolean\",\"include_approval_history?\":\"boolean\",\"include_approval_details?\":\"boolean\",\"space_id?\":\"number\",\"folder_id?\":\"number\",\"list_id?\":\"number\",\"task_id?\":\"string\",\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\",\"is_billable?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets time entries within a date range"
+  },
+  {
+   "key": "POST /v2/team/{team_Id}/time_entries",
+   "searchable": "POST /v2/team/{team_Id}/time_entries Create a time entry Create a time entry. \\\n \\\n***Note:** A time entry that has a negative duration means that timer is currently running for that user.* team_Id custom_task_ids team_id description tags start stop end billable duration assignee tid",
+   "content": "{\"summary\":\"Create a time entry\",\"description\":\"Create a time entry. \\\\\\n \\\\\\n***Note:** A time entry that has a negative duration means that timer is currently running for that user.*\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/team/{team_Id}/time_entries\",\"path_params\":{\"team_Id\":\"number\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"},\"body\":{\"description?\":\"string\",\"tags?\":[{\"name\":\"string\",\"tag_fg\":\"string\",\"tag_bg\":\"string\"}],\"start\":\"integer\",\"stop?\":\"integer\",\"end?\":\"integer\",\"billable?\":\"boolean\",\"duration\":\"integer\",\"assignee?\":\"integer\",\"tid?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a time entry"
+  },
+  {
+   "key": "GET /v2/team/{team_id}/time_entries/{timer_id}",
+   "searchable": "GET /v2/team/{team_id}/time_entries/{timer_id} Get singular time entry View a single time entry. \\\n \\\n***Note:** A time entry that has a negative duration means that timer is currently running for that user.* team_id timer_id include_task_tags include_location_names include_approval_history include_approval_details Content-Type",
+   "content": "{\"summary\":\"Get singular time entry\",\"description\":\"View a single time entry. \\\\\\n \\\\\\n***Note:** A time entry that has a negative duration means that timer is currently running for that user.*\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_id}/time_entries/{timer_id}\",\"path_params\":{\"team_id\":\"number\",\"timer_id\":\"string\"},\"query\":{\"include_task_tags?\":\"boolean\",\"include_location_names?\":\"boolean\",\"include_approval_history?\":\"boolean\",\"include_approval_details?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets singular time entry"
+  },
+  {
+   "key": "PUT /v2/team/{team_id}/time_entries/{timer_id}",
+   "searchable": "PUT /v2/team/{team_id}/time_entries/{timer_id} Update a time Entry Update the details of a time entry. team_id timer_id custom_task_ids team_id description tags tag_action start end tid billable duration",
+   "content": "{\"summary\":\"Update a time Entry\",\"description\":\"Update the details of a time entry.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/team/{team_id}/time_entries/{timer_id}\",\"path_params\":{\"team_id\":\"number\",\"timer_id\":\"number\"},\"query\":{\"team_id?\":\"number\",\"custom_task_ids?\":\"boolean\"},\"body\":{\"description?\":\"string\",\"tags\":[{\"name\":\"string\",\"tag_fg\":\"string\",\"tag_bg\":\"string\"}],\"tag_action?\":\"string\",\"start?\":\"integer\",\"end?\":\"integer\",\"tid?\":\"string\",\"billable?\":\"boolean\",\"duration?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "updates a time Entry"
+  },
+  {
+   "key": "DELETE /v2/team/{team_id}/time_entries/{timer_id}",
+   "searchable": "DELETE /v2/team/{team_id}/time_entries/{timer_id} Delete a time Entry Delete a time entry from a Workspace. team_id timer_id Content-Type",
+   "content": "{\"summary\":\"Delete a time Entry\",\"description\":\"Delete a time entry from a Workspace.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/team/{team_id}/time_entries/{timer_id}\",\"path_params\":{\"team_id\":\"number\",\"timer_id\":\"number\"}}}",
+   "hitl": true,
+   "label": "deletes a time Entry"
+  },
+  {
+   "key": "GET /v2/team/{team_id}/time_entries/{timer_id}/history",
+   "searchable": "GET /v2/team/{team_id}/time_entries/{timer_id}/history Get time entry history View a list of changes made to a time entry. team_id timer_id Content-Type",
+   "content": "{\"summary\":\"Get time entry history\",\"description\":\"View a list of changes made to a time entry.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_id}/time_entries/{timer_id}/history\",\"path_params\":{\"team_id\":\"number\",\"timer_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets time entry history"
+  },
+  {
+   "key": "GET /v2/team/{team_id}/time_entries/current",
+   "searchable": "GET /v2/team/{team_id}/time_entries/current Get running time entry View a time entry that's currently tracking time for the authenticated user. \\\n \\\n***Note:** A time entry that has a negative duration means that timer is currently running for that user.* team_id assignee Content-Type",
+   "content": "{\"summary\":\"Get running time entry\",\"description\":\"View a time entry that's currently tracking time for the authenticated user. \\\\\\n \\\\\\n***Note:** A time entry that has a negative duration means that timer is currently running for that user.*\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_id}/time_entries/current\",\"path_params\":{\"team_id\":\"number\"},\"query\":{\"assignee?\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets running time entry"
+  },
+  {
+   "key": "GET /v2/team/{team_id}/time_entries/tags",
+   "searchable": "GET /v2/team/{team_id}/time_entries/tags Get all tags from time entries View all the labels that have been applied to time entries in a Workspace. team_id Content-Type",
+   "content": "{\"summary\":\"Get all tags from time entries\",\"description\":\"View all the labels that have been applied to time entries in a Workspace.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_id}/time_entries/tags\",\"path_params\":{\"team_id\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets all tags from time entries"
+  },
+  {
+   "key": "PUT /v2/team/{team_id}/time_entries/tags",
+   "searchable": "PUT /v2/team/{team_id}/time_entries/tags Change tag names from time entries Rename an time entry label. team_id name new_name tag_bg tag_fg",
+   "content": "{\"summary\":\"Change tag names from time entries\",\"description\":\"Rename an time entry label.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/team/{team_id}/time_entries/tags\",\"path_params\":{\"team_id\":\"number\"},\"body\":{\"name\":\"string\",\"new_name\":\"string\",\"tag_bg\":\"string\",\"tag_fg\":\"string\"}}}",
+   "hitl": true,
+   "label": "changes tag names from time entries"
+  },
+  {
+   "key": "POST /v2/team/{team_id}/time_entries/tags",
+   "searchable": "POST /v2/team/{team_id}/time_entries/tags Add tags from time entries Add a label to a time entry. team_id time_entry_ids tags",
+   "content": "{\"summary\":\"Add tags from time entries\",\"description\":\"Add a label to a time entry.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/team/{team_id}/time_entries/tags\",\"path_params\":{\"team_id\":\"number\"},\"body\":{\"time_entry_ids\":[\"string\"],\"tags\":[{\"name\":\"string\",\"tag_fg\":\"string\",\"tag_bg\":\"string\"}]}}}",
+   "hitl": true,
+   "label": "adds tags from time entries"
+  },
+  {
+   "key": "DELETE /v2/team/{team_id}/time_entries/tags",
+   "searchable": "DELETE /v2/team/{team_id}/time_entries/tags Remove tags from time entries Remove labels from time entries. This does not remove the label from a Workspace. team_id time_entry_ids tags",
+   "content": "{\"summary\":\"Remove tags from time entries\",\"description\":\"Remove labels from time entries. This does not remove the label from a Workspace.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/team/{team_id}/time_entries/tags\",\"path_params\":{\"team_id\":\"number\"},\"body\":{\"time_entry_ids\":[\"string\"],\"tags\":[{\"name\":\"string\"}]}}}",
+   "hitl": true,
+   "label": "removes tags from time entries"
+  },
+  {
+   "key": "POST /v2/team/{team_Id}/time_entries/start",
+   "searchable": "POST /v2/team/{team_Id}/time_entries/start Start a time Entry Start a timer for the authenticated user. team_Id custom_task_ids team_id description tags tid billable",
+   "content": "{\"summary\":\"Start a time Entry\",\"description\":\"Start a timer for the authenticated user.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/team/{team_Id}/time_entries/start\",\"path_params\":{\"team_Id\":\"number\"},\"query\":{\"custom_task_ids?\":\"boolean\",\"team_id?\":\"number\"},\"body\":{\"description?\":\"string\",\"tags?\":[{\"name\":\"string\"}],\"tid?\":\"string\",\"billable?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "starts a time Entry"
+  },
+  {
+   "key": "POST /v2/team/{team_id}/time_entries/stop",
+   "searchable": "POST /v2/team/{team_id}/time_entries/stop Stop a time Entry Stop a timer that's currently running for the authenticated user. team_id Content-Type",
+   "content": "{\"summary\":\"Stop a time Entry\",\"description\":\"Stop a timer that's currently running for the authenticated user.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/team/{team_id}/time_entries/stop\",\"path_params\":{\"team_id\":\"number\"}}}",
+   "hitl": true,
+   "label": "stops a time Entry"
+  },
+  {
+   "key": "POST /v2/team/{team_id}/user",
+   "searchable": "POST /v2/team/{team_id}/user Invite User To Workspace Invite someone to join your Workspace as a member. To invite someone as a guest, use the [Invite Guest](ref:inviteguesttoworkspace) endpoint.\\\n \\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).* team_id email admin custom_role_id",
+   "content": "{\"summary\":\"Invite User To Workspace\",\"description\":\"Invite someone to join your Workspace as a member. To invite someone as a guest, use the [Invite Guest](ref:inviteguesttoworkspace) endpoint.\\\\\\n \\\\\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).*\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/team/{team_id}/user\",\"path_params\":{\"team_id\":\"number\"},\"body\":{\"email\":\"string\",\"admin\":\"boolean\",\"custom_role_id?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "invites user to workspace"
+  },
+  {
+   "key": "GET /v2/team/{team_id}/user/{user_id}",
+   "searchable": "GET /v2/team/{team_id}/user/{user_id} Get User View information about a user in a Workspace. \\\n \\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).* team_id user_id include_shared",
+   "content": "{\"summary\":\"Get User\",\"description\":\"View information about a user in a Workspace. \\\\\\n \\\\\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).*\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_id}/user/{user_id}\",\"path_params\":{\"team_id\":\"number\",\"user_id\":\"number\"},\"query\":{\"include_shared?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets user"
+  },
+  {
+   "key": "PUT /v2/team/{team_id}/user/{user_id}",
+   "searchable": "PUT /v2/team/{team_id}/user/{user_id} Edit User On Workspace Update a user's name and role. \\\n \\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).* team_id user_id username admin custom_role_id",
+   "content": "{\"summary\":\"Edit User On Workspace\",\"description\":\"Update a user's name and role. \\\\\\n \\\\\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).*\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/team/{team_id}/user/{user_id}\",\"path_params\":{\"team_id\":\"number\",\"user_id\":\"number\"},\"body\":{\"username\":\"string\",\"admin\":\"boolean\",\"custom_role_id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "edits user on workspace"
+  },
+  {
+   "key": "DELETE /v2/team/{team_id}/user/{user_id}",
+   "searchable": "DELETE /v2/team/{team_id}/user/{user_id} Remove User From Workspace Deactivate a user from a Workspace. \\\n \\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).* team_id user_id",
+   "content": "{\"summary\":\"Remove User From Workspace\",\"description\":\"Deactivate a user from a Workspace. \\\\\\n \\\\\\n***Note:** This endpoint is only available to Workspaces on our [Enterprise Plan](https://clickup.com/pricing).*\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/team/{team_id}/user/{user_id}\",\"path_params\":{\"team_id\":\"number\",\"user_id\":\"number\"}}}",
+   "hitl": true,
+   "label": "removes user from workspace"
+  },
+  {
+   "key": "GET /v2/team/{team_id}/view",
+   "searchable": "GET /v2/team/{team_id}/view Get Workspace (Everything level) Views View the task and page views available at the Everything Level of a Workspace. team_id",
+   "content": "{\"summary\":\"Get Workspace (Everything level) Views\",\"description\":\"View the task and page views available at the Everything Level of a Workspace.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_id}/view\",\"path_params\":{\"team_id\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets workspace (Everything level) Views"
+  },
+  {
+   "key": "POST /v2/team/{team_id}/view",
+   "searchable": "POST /v2/team/{team_id}/view Create Workspace (Everything level) View Add a List, Board, Calendar, Table, Timeline, Workload, Activity, Map, Chat, or Gantt view at the Everything Level of a Workspace. team_id name type grouping divide sorting filters columns team_sidebar settings",
+   "content": "{\"summary\":\"Create Workspace (Everything level) View\",\"description\":\"Add a List, Board, Calendar, Table, Timeline, Workload, Activity, Map, Chat, or Gantt view at the Everything Level of a Workspace.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/team/{team_id}/view\",\"path_params\":{\"team_id\":\"number\"},\"body\":{\"name\":\"string\",\"type\":\"string\",\"grouping\":{\"field\":\"string\",\"dir\":\"integer\",\"collapsed\":[\"string\"],\"ignore\":\"boolean\"},\"divide\":{\"field?\":\"any\",\"dir?\":\"any\",\"collapsed\":[\"string\"]},\"sorting\":{\"fields\":[\"string\"]},\"filters\":{\"op\":\"string\",\"fields\":[\"string\"],\"search\":\"string\",\"show_closed\":\"boolean\"},\"columns\":{\"fields\":[\"string\"]},\"team_sidebar\":{\"assignees\":[\"string\"],\"assigned_comments\":\"boolean\",\"unassigned_tasks\":\"boolean\"},\"settings\":{\"show_task_locations\":\"boolean\",\"show_subtasks\":\"integer\",\"show_subtask_parent_names\":\"boolean\",\"show_closed_subtasks\":\"boolean\",\"show_assignees\":\"boolean\",\"show_images\":\"boolean\",\"collapse_empty_columns\":\"any\",\"me_comments\":\"boolean\",\"me_subtasks\":\"boolean\",\"me_checklists\":\"boolean\"}}}}",
+   "hitl": true,
+   "label": "creates workspace (Everything level) View"
+  },
+  {
+   "key": "GET /v2/space/{space_id}/view",
+   "searchable": "GET /v2/space/{space_id}/view Get Space Views View the task and page views available for a Space. space_id",
+   "content": "{\"summary\":\"Get Space Views\",\"description\":\"View the task and page views available for a Space.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/space/{space_id}/view\",\"path_params\":{\"space_id\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets space views"
+  },
+  {
+   "key": "POST /v2/space/{space_id}/view",
+   "searchable": "POST /v2/space/{space_id}/view Create Space View Add a List, Board, Calendar, Table, Timeline, Workload, Activity, Map, Chat, or Gantt view to a Space. space_id name type grouping divide sorting filters columns team_sidebar settings",
+   "content": "{\"summary\":\"Create Space View\",\"description\":\"Add a List, Board, Calendar, Table, Timeline, Workload, Activity, Map, Chat, or Gantt view to a Space.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/space/{space_id}/view\",\"path_params\":{\"space_id\":\"number\"},\"body\":{\"name\":\"string\",\"type\":\"string\",\"grouping\":{\"field\":\"string\",\"dir\":\"integer\",\"collapsed\":[\"string\"],\"ignore\":\"boolean\"},\"divide\":{\"field?\":\"any\",\"dir?\":\"any\",\"collapsed\":[\"string\"]},\"sorting\":{\"fields\":[\"string\"]},\"filters\":{\"op\":\"string\",\"fields\":[\"string\"],\"search\":\"string\",\"show_closed\":\"boolean\"},\"columns\":{\"fields\":[\"string\"]},\"team_sidebar\":{\"assignees\":[\"string\"],\"assigned_comments\":\"boolean\",\"unassigned_tasks\":\"boolean\"},\"settings\":{\"show_task_locations\":\"boolean\",\"show_subtasks\":\"integer\",\"show_subtask_parent_names\":\"boolean\",\"show_closed_subtasks\":\"boolean\",\"show_assignees\":\"boolean\",\"show_images\":\"boolean\",\"collapse_empty_columns\":\"any\",\"me_comments\":\"boolean\",\"me_subtasks\":\"boolean\",\"me_checklists\":\"boolean\"}}}}",
+   "hitl": true,
+   "label": "creates space view"
+  },
+  {
+   "key": "GET /v2/folder/{folder_id}/view",
+   "searchable": "GET /v2/folder/{folder_id}/view Get Folder Views View the task and page views available for a Folder. folder_id",
+   "content": "{\"summary\":\"Get Folder Views\",\"description\":\"View the task and page views available for a Folder.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/folder/{folder_id}/view\",\"path_params\":{\"folder_id\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets folder views"
+  },
+  {
+   "key": "POST /v2/folder/{folder_id}/view",
+   "searchable": "POST /v2/folder/{folder_id}/view Create Folder View Add a List, Board, Calendar, Table, Timeline, Workload, Activity, Map, Chat, or Gantt view to a Folder. folder_id name type grouping divide sorting filters columns team_sidebar settings",
+   "content": "{\"summary\":\"Create Folder View\",\"description\":\"Add a List, Board, Calendar, Table, Timeline, Workload, Activity, Map, Chat, or Gantt view to a Folder.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/folder/{folder_id}/view\",\"path_params\":{\"folder_id\":\"number\"},\"body\":{\"name\":\"string\",\"type\":\"string\",\"grouping\":{\"field\":\"string\",\"dir\":\"integer\",\"collapsed\":[\"string\"],\"ignore\":\"boolean\"},\"divide\":{\"field?\":\"any\",\"dir?\":\"any\",\"collapsed\":[\"string\"]},\"sorting\":{\"fields\":[\"string\"]},\"filters\":{\"op\":\"string\",\"fields\":[\"string\"],\"search\":\"string\",\"show_closed\":\"boolean\"},\"columns\":{\"fields\":[\"string\"]},\"team_sidebar\":{\"assignees\":[\"string\"],\"assigned_comments\":\"boolean\",\"unassigned_tasks\":\"boolean\"},\"settings\":{\"show_task_locations\":\"boolean\",\"show_subtasks\":\"integer\",\"show_subtask_parent_names\":\"boolean\",\"show_closed_subtasks\":\"boolean\",\"show_assignees\":\"boolean\",\"show_images\":\"boolean\",\"collapse_empty_columns\":\"any\",\"me_comments\":\"boolean\",\"me_subtasks\":\"boolean\",\"me_checklists\":\"boolean\"}}}}",
+   "hitl": true,
+   "label": "creates folder view"
+  },
+  {
+   "key": "GET /v2/list/{list_id}/view",
+   "searchable": "GET /v2/list/{list_id}/view Get List Views View the task and page views available for a List.\\\n \\\nViews and required views are separate responses. list_id",
+   "content": "{\"summary\":\"Get List Views\",\"description\":\"View the task and page views available for a List.\\\\\\n \\\\\\nViews and required views are separate responses.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/list/{list_id}/view\",\"path_params\":{\"list_id\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets list views"
+  },
+  {
+   "key": "POST /v2/list/{list_id}/view",
+   "searchable": "POST /v2/list/{list_id}/view Create List View Add a List, Board, Calendar, Table, Timeline, Workload, Activity, Map, Chat, or Gantt view to a List. list_id name type grouping divide sorting filters columns team_sidebar settings",
+   "content": "{\"summary\":\"Create List View\",\"description\":\"Add a List, Board, Calendar, Table, Timeline, Workload, Activity, Map, Chat, or Gantt view to a List.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/list/{list_id}/view\",\"path_params\":{\"list_id\":\"number\"},\"body\":{\"name\":\"string\",\"type\":\"string\",\"grouping\":{\"field\":\"string\",\"dir\":\"integer\",\"collapsed\":[\"string\"],\"ignore\":\"boolean\"},\"divide\":{\"field?\":\"any\",\"dir?\":\"any\",\"collapsed\":[\"string\"]},\"sorting\":{\"fields\":[\"string\"]},\"filters\":{\"op\":\"string\",\"fields\":[\"string\"],\"search\":\"string\",\"show_closed\":\"boolean\"},\"columns\":{\"fields\":[\"string\"]},\"team_sidebar\":{\"assignees\":[\"string\"],\"assigned_comments\":\"boolean\",\"unassigned_tasks\":\"boolean\"},\"settings\":{\"show_task_locations\":\"boolean\",\"show_subtasks\":\"integer\",\"show_subtask_parent_names\":\"boolean\",\"show_closed_subtasks\":\"boolean\",\"show_assignees\":\"boolean\",\"show_images\":\"boolean\",\"collapse_empty_columns\":\"any\",\"me_comments\":\"boolean\",\"me_subtasks\":\"boolean\",\"me_checklists\":\"boolean\"}}}}",
+   "hitl": true,
+   "label": "creates list view"
+  },
+  {
+   "key": "GET /v2/view/{view_id}",
+   "searchable": "GET /v2/view/{view_id} Get View View information about a specific task or page view. The information returned about a view varies by the type of view. view_id",
+   "content": "{\"summary\":\"Get View\",\"description\":\"View information about a specific task or page view. The information returned about a view varies by the type of view.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/view/{view_id}\",\"path_params\":{\"view_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets view"
+  },
+  {
+   "key": "PUT /v2/view/{view_id}",
+   "searchable": "PUT /v2/view/{view_id} Update View Rename a view, update the grouping, sorting, filters, columns, and settings of a view. view_id name type parent grouping divide sorting filters columns team_sidebar settings",
+   "content": "{\"summary\":\"Update View\",\"description\":\"Rename a view, update the grouping, sorting, filters, columns, and settings of a view.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/view/{view_id}\",\"path_params\":{\"view_id\":\"string\"},\"body\":{\"name\":\"string\",\"type\":\"string\",\"parent\":{\"id\":\"string\",\"type\":\"integer\"},\"grouping\":{\"field\":\"string\",\"dir\":\"integer\",\"collapsed\":[\"string\"],\"ignore\":\"boolean\"},\"divide\":{\"field?\":\"any\",\"dir?\":\"any\",\"collapsed\":[\"string\"]},\"sorting\":{\"fields\":[\"string\"]},\"filters\":{\"op\":\"string\",\"fields\":[\"string\"],\"search\":\"string\",\"show_closed\":\"boolean\"},\"columns\":{\"fields\":[\"string\"]},\"team_sidebar\":{\"assignees\":[\"string\"],\"assigned_comments\":\"boolean\",\"unassigned_tasks\":\"boolean\"},\"settings\":{\"show_task_locations\":\"boolean\",\"show_subtasks\":\"integer\",\"show_subtask_parent_names\":\"boolean\",\"show_closed_subtasks\":\"boolean\",\"show_assignees\":\"boolean\",\"show_images\":\"boolean\",\"collapse_empty_columns\":\"any\",\"me_comments\":\"boolean\",\"me_subtasks\":\"boolean\",\"me_checklists\":\"boolean\"}}}}",
+   "hitl": true,
+   "label": "updates view"
+  },
+  {
+   "key": "DELETE /v2/view/{view_id}",
+   "searchable": "DELETE /v2/view/{view_id} Delete View view_id",
+   "content": "{\"summary\":\"Delete View\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/view/{view_id}\",\"path_params\":{\"view_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes view"
+  },
+  {
+   "key": "GET /v2/view/{view_id}/task",
+   "searchable": "GET /v2/view/{view_id}/task Get View Tasks See all visible tasks in a view in ClickUp. view_id page",
+   "content": "{\"summary\":\"Get View Tasks\",\"description\":\"See all visible tasks in a view in ClickUp.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/view/{view_id}/task\",\"path_params\":{\"view_id\":\"string\"},\"query\":{\"page\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets view tasks"
+  },
+  {
+   "key": "GET /v2/team/{team_id}/webhook",
+   "searchable": "GET /v2/team/{team_id}/webhook Get Webhooks View the webhooks created via the API for a Workspace. This endpoint returns webhooks created by the authenticated user. team_id",
+   "content": "{\"summary\":\"Get Webhooks\",\"description\":\"View the webhooks created via the API for a Workspace. This endpoint returns webhooks created by the authenticated user.\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/team/{team_id}/webhook\",\"path_params\":{\"team_id\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets webhooks"
+  },
+  {
+   "key": "POST /v2/team/{team_id}/webhook",
+   "searchable": "POST /v2/team/{team_id}/webhook Create Webhook Set up a webhook to monitor for events.<br> We do not have a dedicated IP address for webhooks. We use our domain name and dynamic addressing. team_id endpoint events space_id folder_id list_id task_id",
+   "content": "{\"summary\":\"Create Webhook\",\"description\":\"Set up a webhook to monitor for events.<br> We do not have a dedicated IP address for webhooks. We use our domain name and dynamic addressing.\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/team/{team_id}/webhook\",\"path_params\":{\"team_id\":\"number\"},\"body\":{\"endpoint\":\"string\",\"events\":[\"string\"],\"space_id?\":\"integer\",\"folder_id?\":\"integer\",\"list_id?\":\"integer\",\"task_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates webhook"
+  },
+  {
+   "key": "PUT /v2/webhook/{webhook_id}",
+   "searchable": "PUT /v2/webhook/{webhook_id} Update Webhook Update a webhook to change the events to be monitored. webhook_id endpoint events status",
+   "content": "{\"summary\":\"Update Webhook\",\"description\":\"Update a webhook to change the events to be monitored.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/webhook/{webhook_id}\",\"path_params\":{\"webhook_id\":\"string\"},\"body\":{\"endpoint\":\"string\",\"events\":\"string\",\"status\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates webhook"
+  },
+  {
+   "key": "DELETE /v2/webhook/{webhook_id}",
+   "searchable": "DELETE /v2/webhook/{webhook_id} Delete Webhook Delete a webhook to stop monitoring the events and locations of the webhook. webhook_id",
+   "content": "{\"summary\":\"Delete Webhook\",\"description\":\"Delete a webhook to stop monitoring the events and locations of the webhook.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/webhook/{webhook_id}\",\"path_params\":{\"webhook_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes webhook"
+  }
+ ]
+}

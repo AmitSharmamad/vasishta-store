@@ -1,0 +1,55 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://places.googleapis.com",
+  "version": "v1"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "places.googleapis.com"
+  ],
+  "allowed_headers": [
+   "X-Goog-FieldMask"
+  ],
+  "type": "key",
+  "place": "header",
+  "name": "X-Goog-Api-Key"
+ },
+ "documents": [
+  {
+   "key": "POST /v1/places:searchNearby",
+   "searchable": "POST /v1/places:searchNearby Search for places near locations. Search for places near locations. regionCode routingParameters maxResultCount includeFutureOpeningBusinesses excludedPrimaryTypes includedTypes rankPreference languageCode excludedTypes includedPrimaryTypes locationRestriction",
+   "content": "{\"summary\":\"Search for places near locations.\",\"description\":\"Search for places near locations.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/places:searchNearby\",\"body\":{\"regionCode?\":\"string\",\"routingParameters?\":{\"routingPreference?\":[\"ROUTING_PREFERENCE_UNSPECIFIED\",\"TRAFFIC_UNAWARE\",\"TRAFFIC_AWARE\",\"TRAFFIC_AWARE_OPTIMAL\"],\"routeModifiers?\":{\"avoidHighways?\":\"boolean\",\"avoidTolls?\":\"boolean\",\"avoidIndoor?\":\"boolean\",\"avoidFerries?\":\"boolean\"},\"travelMode?\":[\"TRAVEL_MODE_UNSPECIFIED\",\"DRIVE\",\"BICYCLE\",\"WALK\",\"TWO_WHEELER\"],\"origin?\":{\"latitude?\":\"number\",\"longitude?\":\"number\"}},\"maxResultCount?\":\"integer\",\"includeFutureOpeningBusinesses?\":\"boolean\",\"excludedPrimaryTypes?\":[\"string\"],\"includedTypes?\":[\"string\"],\"rankPreference?\":[\"RANK_PREFERENCE_UNSPECIFIED\",\"DISTANCE\",\"POPULARITY\"],\"languageCode?\":\"string\",\"excludedTypes?\":[\"string\"],\"includedPrimaryTypes?\":[\"string\"],\"locationRestriction?\":{\"circle?\":{\"radius?\":\"number\",\"center?\":{\"latitude?\":\"number\",\"longitude?\":\"number\"}}}}}}",
+   "hitl": false,
+   "label": "searches for places near locations"
+  },
+  {
+   "key": "POST /v1/places:autocomplete",
+   "searchable": "POST /v1/places:autocomplete Returns predictions for the given input. Returns predictions for the given input. includeFutureOpeningBusinesses locationRestriction includedPrimaryTypes regionCode languageCode sessionToken includePureServiceAreaBusinesses locationBias input origin includedRegionCodes inputOffset includeQueryPredictions",
+   "content": "{\"summary\":\"Returns predictions for the given input.\",\"description\":\"Returns predictions for the given input.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/places:autocomplete\",\"body\":{\"includeFutureOpeningBusinesses?\":\"boolean\",\"locationRestriction?\":{\"circle?\":{\"radius?\":\"number\",\"center?\":{\"latitude?\":\"number\",\"longitude?\":\"number\"}},\"rectangle?\":{\"high?\":{\"latitude?\":\"number\",\"longitude?\":\"number\"},\"low?\":{\"latitude?\":\"number\",\"longitude?\":\"number\"}}},\"includedPrimaryTypes?\":[\"string\"],\"regionCode?\":\"string\",\"languageCode?\":\"string\",\"sessionToken?\":\"string\",\"includePureServiceAreaBusinesses?\":\"boolean\",\"locationBias?\":{\"circle?\":{\"radius?\":\"number\",\"center?\":{\"latitude?\":\"number\",\"longitude?\":\"number\"}},\"rectangle?\":{\"high?\":{\"latitude?\":\"number\",\"longitude?\":\"number\"},\"low?\":{\"latitude?\":\"number\",\"longitude?\":\"number\"}}},\"input?\":\"string\",\"origin?\":{\"latitude?\":\"number\",\"longitude?\":\"number\"},\"includedRegionCodes?\":[\"string\"],\"inputOffset?\":\"integer\",\"includeQueryPredictions?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "returns predictions for the given input"
+  },
+  {
+   "key": "GET /v1/places/{placesId}",
+   "searchable": "GET /v1/places/{placesId} Get the details of a place based on its resource name, which is a string in the `places/{place_id}` format. Get the details of a place based on its resource name, which is a string in the `places/{place_id}` format. name regionCode languageCode sessionToken",
+   "content": "{\"summary\":\"Get the details of a place based on its resource name, which is a string in the `places/{place_id}` format.\",\"description\":\"Get the details of a place based on its resource name, which is a string in the `places/{place_id}` format.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/places/{placesId}\",\"path_params\":{\"placesId\":\"string\"},\"query\":{\"regionCode?\":\"string\",\"languageCode?\":\"string\",\"sessionToken?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the details of a place based on its resource name, which is a string in the…"
+  },
+  {
+   "key": "POST /v1/places:searchText",
+   "searchable": "POST /v1/places:searchText Text query based place search. Text query based place search. textQuery languageCode pageToken minRating includePureServiceAreaBusinesses maxResultCount includeFutureOpeningBusinesses includedType routingParameters strictTypeFiltering rankPreference priceLevels regionCode openNow pageSize locationRestriction locationBias evOptions searchAlongRouteParameters",
+   "content": "{\"summary\":\"Text query based place search.\",\"description\":\"Text query based place search.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/places:searchText\",\"body\":{\"textQuery?\":\"string\",\"languageCode?\":\"string\",\"pageToken?\":\"string\",\"minRating?\":\"number\",\"includePureServiceAreaBusinesses?\":\"boolean\",\"maxResultCount?\":\"integer\",\"includeFutureOpeningBusinesses?\":\"boolean\",\"includedType?\":\"string\",\"routingParameters?\":{\"routingPreference?\":[\"ROUTING_PREFERENCE_UNSPECIFIED\",\"TRAFFIC_UNAWARE\",\"TRAFFIC_AWARE\",\"TRAFFIC_AWARE_OPTIMAL\"],\"routeModifiers?\":{\"avoidHighways?\":\"boolean\",\"avoidTolls?\":\"boolean\",\"avoidIndoor?\":\"boolean\",\"avoidFerries?\":\"boolean\"},\"travelMode?\":[\"TRAVEL_MODE_UNSPECIFIED\",\"DRIVE\",\"BICYCLE\",\"WALK\",\"TWO_WHEELER\"],\"origin?\":{\"latitude?\":\"number\",\"longitude?\":\"number\"}},\"strictTypeFiltering?\":\"boolean\",\"rankPreference?\":[\"RANK_PREFERENCE_UNSPECIFIED\",\"DISTANCE\",\"RELEVANCE\"],\"priceLevels?\":[[\"PRICE_LEVEL_UNSPECIFIED\",\"PRICE_LEVEL_FREE\",\"PRICE_LEVEL_INEXPENSIVE\",\"PRICE_LEVEL_MODERATE\",\"PRICE_LEVEL_EXPENSIVE\",\"PRICE_LEVEL_VERY_EXPENSIVE\"]],\"regionCode?\":\"string\",\"openNow?\":\"boolean\",\"pageSize?\":\"integer\",\"locationRestriction?\":{\"rectangle?\":{\"high?\":{\"latitude?\":\"number\",\"longitude?\":\"number\"},\"low?\":{\"latitude?\":\"number\",\"longitude?\":\"number\"}}},\"locationBias?\":{\"rectangle?\":{\"high?\":{\"latitude?\":\"number\",\"longitude?\":\"number\"},\"low?\":{\"latitude?\":\"number\",\"longitude?\":\"number\"}},\"circle?\":{\"radius?\":\"number\",\"center?\":{\"latitude?\":\"number\",\"longitude?\":\"number\"}}},\"evOptions?\":{\"connectorTypes?\":[[\"EV_CONNECTOR_TYPE_UNSPECIFIED\",\"EV_CONNECTOR_TYPE_OTHER\",\"EV_CONNECTOR_TYPE_J1772\",\"EV_CONNECTOR_TYPE_TYPE_2\",\"EV_CONNECTOR_TYPE_CHADEMO\",\"EV_CONNECTOR_TYPE_CCS_COMBO_1\",\"EV_CONNECTOR_TYPE_CCS_COMBO_2\",\"EV_CONNECTOR_TYPE_TESLA\",\"EV_CONNECTOR_TYPE_UNSPECIFIED_GB_T\",\"EV_CONNECTOR_TYPE_UNSPECIFIED_WALL_OUTLET\",\"EV_CONNECTOR_TYPE_NACS\"]],\"minimumChargingRateKw?\":\"number\"},\"searchAlongRouteParameters?\":{\"polyline?\":{\"encodedPolyline?\":\"string\"}}}}}",
+   "hitl": true,
+   "label": "texts query based place search"
+  },
+  {
+   "key": "GET /v1/places/{placesId}/photos/{photosId}/media",
+   "searchable": "GET /v1/places/{placesId}/photos/{photosId}/media Get a photo media with a photo reference string. Get a photo media with a photo reference string. maxHeightPx name skipHttpRedirect maxWidthPx",
+   "content": "{\"summary\":\"Get a photo media with a photo reference string.\",\"description\":\"Get a photo media with a photo reference string.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/places/{placesId}/photos/{photosId}/media\",\"path_params\":{\"placesId\":\"string\",\"photosId\":\"string\"},\"query\":{\"maxHeightPx?\":\"integer\",\"skipHttpRedirect?\":\"boolean\",\"maxWidthPx?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets a photo media with a photo reference string"
+  }
+ ]
+}

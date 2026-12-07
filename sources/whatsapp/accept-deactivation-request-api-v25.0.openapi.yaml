@@ -1,0 +1,408 @@
+---
+openapi: 3.1.0
+info:
+  title: 'WhatsApp Business Multi-Partner Solutions - Accept Deactivation Request API'
+  version: v25.0
+  description: |
+    API for accepting deactivation requests for WhatsApp Business Multi-Partner Solutions.
+    This endpoint allows solution partners to accept pending deactivation requests for their
+    Multi-Partner Solutions.
+  termsOfService: https://developers.facebook.com/terms
+  contact:
+    name: WhatsApp Business Messaging Team
+    url: https://developers.facebook.com/support
+  license:
+    name: Meta Platform Terms
+    url: https://developers.facebook.com/terms
+servers:
+  - 
+    url: https://graph.facebook.com
+    description: Meta Graph API production server
+tags:
+  - 
+    name: WhatsApp Business Solution Management
+    description: |
+      Operations for managing WhatsApp Business Multi-Partner Solutions including
+      lifecycle management, status transitions, and partnership workflows.
+paths:
+  /{Version}/{Solution-ID}/accept_deactivation_request:
+    post:
+      responses:
+        200:
+          description: |
+            Deactivation request accepted successfully. Solution status updated to DEACTIVATED.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WhatsAppBusinessSolution'
+              example:
+                id: '12345678901234567'
+                name: Sample Business Solution Partnership
+                status: DEACTIVATED
+                status_for_pending_request: NONE
+                owner_permissions:
+                  - DEVELOP
+                  - MANAGE
+        400:
+          description: |
+            Bad Request - Invalid request parameters or malformed solution ID format.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: Invalid solution ID format provided
+                  type: GraphAPIException
+                  code: 100
+                  error_subcode: 33
+                  fbtrace_id: FAKE_TRACE_ID_12345
+                  is_transient: false
+                  error_user_title: Invalid Request
+                  error_user_msg: >
+                    The solution ID format is not valid.
+                    Please check your request parameters.
+        401:
+          description: |
+            Unauthorized - Invalid, missing, or expired access token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: Invalid OAuth access token
+                  type: OAuthException
+                  code: 190
+                  error_subcode: 463
+                  fbtrace_id: FAKE_TRACE_ID_67890
+                  is_transient: false
+                  error_user_title: Authentication Required
+                  error_user_msg: >
+                    Please provide a valid access token to
+                    access this resource.
+        403:
+          description: |
+            Forbidden - Insufficient permissions or app not authorized for this solution.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    App does not have permission to access
+                    this solution
+                  type: GraphMethodException
+                  code: 10
+                  error_subcode: 2018218
+                  fbtrace_id: FAKE_TRACE_ID_11111
+                  is_transient: false
+                  error_user_title: Permission Denied
+                  error_user_msg: >
+                    Your app does not have the required
+                    permissions to perform this action on
+                    the solution.
+        404:
+          description: |
+            Not Found - Solution ID does not exist or is not accessible to the requesting app.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: Solution not found or not accessible
+                  type: GraphMethodException
+                  code: 803
+                  error_subcode: 1675030
+                  fbtrace_id: FAKE_TRACE_ID_22222
+                  is_transient: false
+                  error_user_title: Resource Not Found
+                  error_user_msg: >
+                    The requested solution could not be
+                    found or you do not have access to it.
+        422:
+          description: |
+            Unprocessable Entity - Valid parameters but business logic prevents processing (e.g., wrong solution state, outstanding payments).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    Solution is not in a valid state to
+                    accept deactivation requests
+                  type: GraphMethodException
+                  code: 100
+                  error_subcode: 2207013
+                  fbtrace_id: FAKE_TRACE_ID_33333
+                  is_transient: false
+                  error_user_title: Request Cannot Be Processed
+                  error_user_msg: >
+                    The solution must be in ACTIVE status
+                    with a pending deactivation request to
+                    accept deactivation.
+        500:
+          description: |
+            Internal Server Error - Unexpected server error. Retry with exponential backoff if is_transient is true.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    An unexpected error occurred while
+                    processing your request
+                  type: GraphAPIException
+                  code: 2
+                  error_subcode: 1349174
+                  fbtrace_id: FAKE_TRACE_ID_55555
+                  is_transient: true
+                  error_user_title: Service Temporarily Unavailable
+                  error_user_msg: >
+                    We're experiencing technical
+                    difficulties. Please try again in a few
+                    moments.
+      summary: >
+        Accept WhatsApp Business Solution
+        Deactivation Request
+      description: |
+        Accepts a pending deactivation request for a WhatsApp Business Multi-Partner Solution.
+        
+        This endpoint completes the partner approval workflow by accepting a deactivation request
+        that was previously initiated by another solution partner. Upon successful acceptance,
+        the solution status transitions from ACTIVE to DEACTIVATED, and the pending request
+        status changes from PENDING_DEACTIVATION to NONE.
+        
+        **Important Business Logic:**
+        
+        - Solution must be in ACTIVE status with PENDING_DEACTIVATION pending status
+        
+        - All outstanding payments and invoices must be settled before acceptance
+        
+        - Active marketing campaigns must be concluded or transferred
+        
+        - Webhook notifications will be sent to all solution partners upon completion
+        
+        - Solution resources and permissions will be cleaned up according to policy
+      operationId: >
+        acceptWhatsAppBusinessSolutionDeactivationRequest
+      tags:
+        - WhatsApp Business Solution Management
+      parameters:
+        - 
+          name: User-Agent
+          in: header
+          description: >
+            The user agent string identifying the
+            client software making the request.
+          required: false
+          schema:
+            type: string
+            default: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            example: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+        - 
+          name: Authorization
+          in: header
+          description: |
+            Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+          required: true
+          schema:
+            type: string
+            example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+            pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+        - 
+          name: Version
+          in: path
+          description: Graph API version
+          required: true
+          schema:
+            type: string
+            example: v25.0
+            pattern: '^v[0-9]+\.[0-9]+$'
+        - 
+          name: Solution-ID
+          in: path
+          description: >
+            Unique identifier for the WhatsApp
+            Business Solution
+          required: true
+          schema:
+            type: string
+            example: '12345678901234567'
+            pattern: '^[0-9]+$'
+        - 
+          name: fields
+          in: query
+          description: |
+            Comma-separated list of fields to return in the response.
+            
+            **Available Fields:** id, name, status, status_for_pending_request, owner_permissions
+            
+            **Default Fields:** name, status, status_for_pending_request
+          required: false
+          schema:
+            type: string
+            example: >
+              id,name,status,status_for_pending_request
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example: { }
+        description: 'Empty request body - no parameters required for this endpoint'
+      security:
+        - 
+          bearerAuth: [ ]
+components:
+  schemas:
+    WhatsAppBusinessSolution:
+      type: object
+      description: >
+        WhatsApp Business Multi-Partner Solution
+        object with core node fields only
+      required:
+        - id
+        - name
+        - status
+        - status_for_pending_request
+      properties:
+        id:
+          type: string
+          description: >
+            Unique identifier for the WhatsApp
+            Business Solution
+          example: '12345678901234567'
+        name:
+          type: string
+          description: >
+            Human-readable name for the solution
+            (UGC text, 2-75 characters)
+          example: Sample Business Solution Partnership
+          maxLength: 75
+          minLength: 2
+        status:
+          $ref: '#/components/schemas/WhatsAppBusinessSolutionStatus'
+        status_for_pending_request:
+          $ref: '#/components/schemas/WhatsAppBusinessSolutionPendingStatus'
+        owner_permissions:
+          type: array
+          description: >
+            Array of permissions granted to the
+            solution owner
+          example:
+            - MANAGE
+            - DEVELOP
+          items:
+            $ref: '#/components/schemas/WhatsAppBusinessAccountPermissionTask'
+    WhatsAppBusinessSolutionStatus:
+      type: string
+      description: >
+        Current status of the WhatsApp Business
+        Solution
+      example: DEACTIVATED
+      enum:
+        - ACTIVE
+        - DEACTIVATED
+        - DRAFT
+        - INITIATED
+        - REJECTED
+    WhatsAppBusinessSolutionPendingStatus:
+      type: string
+      description: >
+        Status of any pending requests for the
+        solution
+      example: NONE
+      enum:
+        - PENDING_ACTIVATION
+        - PENDING_DEACTIVATION
+        - NONE
+    WhatsAppBusinessAccountPermissionTask:
+      type: string
+      description: >
+        Granular permission tasks for WhatsApp
+        Business Account access
+      example: MANAGE
+      enum:
+        - DEVELOP
+        - MANAGE
+        - MANAGE_EXTENSIONS
+        - MANAGE_PHONE
+        - MANAGE_PHONE_ASSETS
+        - MANAGE_TEMPLATES
+        - MESSAGING
+        - VIEW_COST
+        - VIEW_PHONE_ASSETS
+        - VIEW_TEMPLATES
+    GraphAPIError:
+      type: object
+      description: Standard Graph API error response
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          required:
+            - message
+            - type
+            - code
+          properties:
+            message:
+              type: string
+              description: Human-readable error message
+              example: >
+                Invalid solution state for deactivation
+                acceptance
+            type:
+              type: string
+              description: Error type classification
+              example: GraphMethodException
+              enum:
+                - OAuthException
+                - GraphMethodException
+                - GraphAPIException
+            code:
+              type: integer
+              description: Numeric error code
+              example: 100
+            error_subcode:
+              type: integer
+              description: More specific error subcode
+              example: 33
+            fbtrace_id:
+              type: string
+              description: Internal trace ID for debugging
+              example: FAKE_TRACE_ID_12345
+            is_transient:
+              type: boolean
+              description: >
+                Whether this error might be resolved by
+                retrying
+              example: false
+            error_user_title:
+              type: string
+              description: User-friendly error title
+              example: Request Cannot Be Processed
+            error_user_msg:
+              type: string
+              description: User-friendly error message
+              example: >
+                The solution is not in a valid state to
+                accept deactivation requests.
+  securitySchemes:
+    bearerAuth:
+      type: http
+      description: |
+        System user access token with whatsapp_business_management permission. Format: Bearer YOUR_SYSTEM_USER_ACCESS_TOKEN
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - 
+    bearerAuth: [ ]

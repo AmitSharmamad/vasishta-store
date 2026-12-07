@@ -1,0 +1,837 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://finnhub.io/api/v1",
+  "version": "1.0.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "finnhub.io"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "query",
+  "name": "token"
+ },
+ "documents": [
+  {
+   "key": "GET /search",
+   "searchable": "GET /search Symbol Lookup Search for best-matching symbols based on your query. You can input anything from symbol, security's name to ISIN and Cusip. q exchange",
+   "content": "{\"summary\":\"Symbol Lookup\",\"description\":\"Search for best-matching symbols based on your query. You can input anything from symbol, security's name to ISIN and Cusip.\",\"api\":{\"method\":\"GET\",\"path\":\"/search\",\"query\":{\"q\":\"string\",\"exchange?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads symbol Lookup"
+  },
+  {
+   "key": "GET /stock/symbol",
+   "searchable": "GET /stock/symbol Stock Symbol List supported stocks. We use the following symbology to identify stocks on Finnhub <code>Exchange_Ticker.Exchange_Code</code>. A list of supported exchange codes can be found <a href=\"https://docs.google.com/spreadsheets/d/1I3pBxjfXB056-g_JYf_6o3Rns3BV2kMGG1nCatb91ls/edit?usp=sharing\" target=\"_blank\">here</a>. exchange mic securityType currency",
+   "content": "{\"summary\":\"Stock Symbol\",\"description\":\"List supported stocks. We use the following symbology to identify stocks on Finnhub <code>Exchange_Ticker.Exchange_Code</code>. A list of supported exchange codes can be found <a href=\\\"https://docs.google.com/spreadsheets/d/1I3pBxjfXB056-g_JYf_6o3Rns3BV2kMGG1nCatb91ls/edit?usp=sharing\\\" target=\\\"_blank\\\">here</a>.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/symbol\",\"query\":{\"exchange\":\"string\",\"mic?\":\"string\",\"securityType?\":\"string\",\"currency?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads stock Symbol"
+  },
+  {
+   "key": "GET /stock/market-status",
+   "searchable": "GET /stock/market-status Market Status Get current market status for global exchanges (whether exchanges are open or close). exchange",
+   "content": "{\"summary\":\"Market Status\",\"description\":\"Get current market status for global exchanges (whether exchanges are open or close).\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/market-status\",\"query\":{\"exchange\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads market Status"
+  },
+  {
+   "key": "GET /stock/market-holiday",
+   "searchable": "GET /stock/market-holiday Market Holiday Get a list of holidays for global exchanges. exchange",
+   "content": "{\"summary\":\"Market Holiday\",\"description\":\"Get a list of holidays for global exchanges.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/market-holiday\",\"query\":{\"exchange\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads market Holiday"
+  },
+  {
+   "key": "GET /stock/profile",
+   "searchable": "GET /stock/profile Company Profile Get general information of a company. You can query by symbol, ISIN or CUSIP symbol isin cusip",
+   "content": "{\"summary\":\"Company Profile\",\"description\":\"Get general information of a company. You can query by symbol, ISIN or CUSIP\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/profile\",\"query\":{\"symbol?\":\"string\",\"isin?\":\"string\",\"cusip?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads company Profile"
+  },
+  {
+   "key": "GET /stock/profile2",
+   "searchable": "GET /stock/profile2 Company Profile 2 Get general information of a company. You can query by symbol, ISIN or CUSIP. This is the free version of <a href=\"#company-profile\">Company Profile</a>. symbol isin cusip",
+   "content": "{\"summary\":\"Company Profile 2\",\"description\":\"Get general information of a company. You can query by symbol, ISIN or CUSIP. This is the free version of <a href=\\\"#company-profile\\\">Company Profile</a>.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/profile2\",\"query\":{\"symbol?\":\"string\",\"isin?\":\"string\",\"cusip?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads company Profile 2"
+  },
+  {
+   "key": "GET /stock/executive",
+   "searchable": "GET /stock/executive Company Executive Get a list of company's executives and members of the Board. symbol",
+   "content": "{\"summary\":\"Company Executive\",\"description\":\"Get a list of company's executives and members of the Board.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/executive\",\"query\":{\"symbol\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads company Executive"
+  },
+  {
+   "key": "GET /news",
+   "searchable": "GET /news Market News Get latest market news. category minId",
+   "content": "{\"summary\":\"Market News\",\"description\":\"Get latest market news.\",\"api\":{\"method\":\"GET\",\"path\":\"/news\",\"query\":{\"category\":\"string\",\"minId?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads market News"
+  },
+  {
+   "key": "GET /company-news",
+   "searchable": "GET /company-news Company News List latest company news by symbol. This endpoint is only available for North American companies. symbol from to",
+   "content": "{\"summary\":\"Company News\",\"description\":\"List latest company news by symbol. This endpoint is only available for North American companies.\",\"api\":{\"method\":\"GET\",\"path\":\"/company-news\",\"query\":{\"symbol\":\"string\",\"from\":\"string\",\"to\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads company News"
+  },
+  {
+   "key": "GET /press-releases",
+   "searchable": "GET /press-releases Major Press Releases <p>Get latest major press releases of a company. This data can be used to highlight the most significant events comprised of mostly press releases sourced from the exchanges, BusinessWire, AccessWire, GlobeNewswire, Newsfile, and PRNewswire.</p><p>Full-text press releases data is available for Enterprise clients. <a href=\"mailto:support@finnhub.io\">Contact Us</a> to learn more.</p> symbol from to",
+   "content": "{\"summary\":\"Major Press Releases\",\"description\":\"<p>Get latest major press releases of a company. This data can be used to highlight the most significant events comprised of mostly press releases sourced from the exchanges, BusinessWire, AccessWire, GlobeNewswire, Newsfile, and PRNewswire.</p><p>Full-text press releases data is available for Enterprise clients. <a href=\\\"mailto:support@finnhub.io\\\">Contact Us</a> to learn more.</p>\",\"api\":{\"method\":\"GET\",\"path\":\"/press-releases\",\"query\":{\"symbol\":\"string\",\"from?\":\"string\",\"to?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads major press releases"
+  },
+  {
+   "key": "GET /news-sentiment",
+   "searchable": "GET /news-sentiment News Sentiment Get company's news sentiment and statistics. This endpoint is only available for US companies. symbol",
+   "content": "{\"summary\":\"News Sentiment\",\"description\":\"Get company's news sentiment and statistics. This endpoint is only available for US companies.\",\"api\":{\"method\":\"GET\",\"path\":\"/news-sentiment\",\"query\":{\"symbol\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads news Sentiment"
+  },
+  {
+   "key": "GET /stock/peers",
+   "searchable": "GET /stock/peers Peers Get company peers. Return a list of peers operating in the same country and sector/industry. symbol grouping",
+   "content": "{\"summary\":\"Peers\",\"description\":\"Get company peers. Return a list of peers operating in the same country and sector/industry.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/peers\",\"query\":{\"symbol\":\"string\",\"grouping?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads peers"
+  },
+  {
+   "key": "GET /stock/metric",
+   "searchable": "GET /stock/metric Basic Financials Get company basic financials such as margin, P/E ratio, 52-week high/low etc. symbol metric",
+   "content": "{\"summary\":\"Basic Financials\",\"description\":\"Get company basic financials such as margin, P/E ratio, 52-week high/low etc.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/metric\",\"query\":{\"symbol\":\"string\",\"metric\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads basic Financials"
+  },
+  {
+   "key": "GET /stock/price-metric",
+   "searchable": "GET /stock/price-metric Price Metrics Get company price performance statistics such as 52-week high/low, YTD return and much more. symbol",
+   "content": "{\"summary\":\"Price Metrics\",\"description\":\"Get company price performance statistics such as 52-week high/low, YTD return and much more.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/price-metric\",\"query\":{\"symbol\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads price Metrics"
+  },
+  {
+   "key": "GET /ca/symbol-change",
+   "searchable": "GET /ca/symbol-change Symbol Change Get a list of symbol changes for US-listed, EU-listed, NSE and ASX securities. Limit to 2000 events at a time. from to",
+   "content": "{\"summary\":\"Symbol Change\",\"description\":\"Get a list of symbol changes for US-listed, EU-listed, NSE and ASX securities. Limit to 2000 events at a time.\",\"api\":{\"method\":\"GET\",\"path\":\"/ca/symbol-change\",\"query\":{\"from\":\"string\",\"to\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads symbol Change"
+  },
+  {
+   "key": "GET /ca/isin-change",
+   "searchable": "GET /ca/isin-change ISIN Change Get a list of ISIN changes for EU-listed securities. Limit to 2000 events at a time. from to",
+   "content": "{\"summary\":\"ISIN Change\",\"description\":\"Get a list of ISIN changes for EU-listed securities. Limit to 2000 events at a time.\",\"api\":{\"method\":\"GET\",\"path\":\"/ca/isin-change\",\"query\":{\"from\":\"string\",\"to\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads ISIN Change"
+  },
+  {
+   "key": "GET /stock/historical-market-cap",
+   "searchable": "GET /stock/historical-market-cap Historical Market Cap Get historical market cap data for global companies. symbol from to",
+   "content": "{\"summary\":\"Historical Market Cap\",\"description\":\"Get historical market cap data for global companies.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/historical-market-cap\",\"query\":{\"symbol\":\"string\",\"from\":\"string\",\"to\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads historical Market Cap"
+  },
+  {
+   "key": "GET /stock/historical-employee-count",
+   "searchable": "GET /stock/historical-employee-count Historical Employee Count Get historical employee count for global companies. symbol from to",
+   "content": "{\"summary\":\"Historical Employee Count\",\"description\":\"Get historical employee count for global companies.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/historical-employee-count\",\"query\":{\"symbol\":\"string\",\"from\":\"string\",\"to\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads historical employee count"
+  },
+  {
+   "key": "GET /institutional/profile",
+   "searchable": "GET /institutional/profile Institutional Profile Get a list of well-known institutional investors. Currently support 60+ profiles. cik",
+   "content": "{\"summary\":\"Institutional Profile\",\"description\":\"Get a list of well-known institutional investors. Currently support 60+ profiles.\",\"api\":{\"method\":\"GET\",\"path\":\"/institutional/profile\",\"query\":{\"cik?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads institutional Profile"
+  },
+  {
+   "key": "GET /institutional/portfolio",
+   "searchable": "GET /institutional/portfolio Institutional Portfolio Get the holdings/portfolio data of institutional investors from 13-F filings. Limit to 1 year of data at a time. You can get a list of supported CIK <a href=\"/api/v1/institutional/list?token=\" target=\"_blank\">here</a>. cik from to",
+   "content": "{\"summary\":\"Institutional Portfolio\",\"description\":\"Get the holdings/portfolio data of institutional investors from 13-F filings. Limit to 1 year of data at a time. You can get a list of supported CIK <a href=\\\"/api/v1/institutional/list?token=\\\" target=\\\"_blank\\\">here</a>.\",\"api\":{\"method\":\"GET\",\"path\":\"/institutional/portfolio\",\"query\":{\"cik\":\"string\",\"from\":\"string\",\"to\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads institutional Portfolio"
+  },
+  {
+   "key": "GET /institutional/ownership",
+   "searchable": "GET /institutional/ownership Institutional Ownership Get a list institutional investors' positions for a particular stock overtime. Data from 13-F filings. Limit to 1 year of data at a time. symbol cusip from to",
+   "content": "{\"summary\":\"Institutional Ownership\",\"description\":\"Get a list institutional investors' positions for a particular stock overtime. Data from 13-F filings. Limit to 1 year of data at a time.\",\"api\":{\"method\":\"GET\",\"path\":\"/institutional/ownership\",\"query\":{\"symbol\":\"string\",\"cusip\":\"string\",\"from\":\"string\",\"to\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads institutional Ownership"
+  },
+  {
+   "key": "GET /stock/ownership",
+   "searchable": "GET /stock/ownership Ownership Get a full list of shareholders of a company in descending order of the number of shares held. Data is sourced from <code>13F form</code>, <code>Schedule 13D</code> and <code>13G</code> for US market, <code>UK Share Register</code> for UK market, <code>SEDI</code> for Canadian market and equivalent filings for other international markets. symbol limit",
+   "content": "{\"summary\":\"Ownership\",\"description\":\"Get a full list of shareholders of a company in descending order of the number of shares held. Data is sourced from <code>13F form</code>, <code>Schedule 13D</code> and <code>13G</code> for US market, <code>UK Share Register</code> for UK market, <code>SEDI</code> for Canadian market and equivalent filings for other international markets.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/ownership\",\"query\":{\"symbol\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads ownership"
+  },
+  {
+   "key": "GET /stock/fund-ownership",
+   "searchable": "GET /stock/fund-ownership Fund Ownership Get a full list fund and institutional investors of a company in descending order of the number of shares held. Data is sourced from <code>13F form</code>, <code>Schedule 13D</code> and <code>13G</code> for US market, <code>UK Share Register</code> for UK market, <code>SEDI</code> for Canadian market and equivalent filings for other international markets. symbol limit",
+   "content": "{\"summary\":\"Fund Ownership\",\"description\":\"Get a full list fund and institutional investors of a company in descending order of the number of shares held. Data is sourced from <code>13F form</code>, <code>Schedule 13D</code> and <code>13G</code> for US market, <code>UK Share Register</code> for UK market, <code>SEDI</code> for Canadian market and equivalent filings for other international markets.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/fund-ownership\",\"query\":{\"symbol\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "funds ownership"
+  },
+  {
+   "key": "GET /stock/insider-transactions",
+   "searchable": "GET /stock/insider-transactions Insider Transactions Company insider transactions data sourced from <code>Form 3,4,5</code>, SEDI and relevant companies' filings. This endpoint covers US, UK, Canada, Australia, India, and all major EU markets. Limit to 100 transactions per API call. symbol from to",
+   "content": "{\"summary\":\"Insider Transactions\",\"description\":\"Company insider transactions data sourced from <code>Form 3,4,5</code>, SEDI and relevant companies' filings. This endpoint covers US, UK, Canada, Australia, India, and all major EU markets. Limit to 100 transactions per API call.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/insider-transactions\",\"query\":{\"symbol\":\"string\",\"from?\":\"string\",\"to?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads insider Transactions"
+  },
+  {
+   "key": "GET /stock/insider-sentiment",
+   "searchable": "GET /stock/insider-sentiment Insider Sentiment Get insider sentiment data for US companies calculated using method discussed <a href=\"https://medium.com/@stock-api/finnhub-insiders-sentiment-analysis-cc43f9f64b3a\" target=\"_blank\">here</a>. The MSPR ranges from -100 for the most negative to 100 for the most positive which can signal price changes in the coming 30-90 days. symbol from to",
+   "content": "{\"summary\":\"Insider Sentiment\",\"description\":\"Get insider sentiment data for US companies calculated using method discussed <a href=\\\"https://medium.com/@stock-api/finnhub-insiders-sentiment-analysis-cc43f9f64b3a\\\" target=\\\"_blank\\\">here</a>. The MSPR ranges from -100 for the most negative to 100 for the most positive which can signal price changes in the coming 30-90 days.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/insider-sentiment\",\"query\":{\"symbol\":\"string\",\"from\":\"string\",\"to\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads insider Sentiment"
+  },
+  {
+   "key": "GET /stock/financials",
+   "searchable": "GET /stock/financials Financial Statements <p>Get standardized balance sheet, income statement and cash flow for global companies going back 30+ years. Data is sourced from original filings most of which made available through <a href=\"#filings\">SEC Filings</a> and <a href=\"#international-filings\">International Filings</a> endpoints.</p><p>Set <code>preliminary</code> param to true for faster updates for US companies.</p><p><i>Wondering why our standardized data is different from Bloomberg, Reuters, Factset, S&P or Yahoo Finance ? Check out our <a href=\"/faq\">FAQ page</a> to learn more</i></p> symbol statement freq preliminary",
+   "content": "{\"summary\":\"Financial Statements\",\"description\":\"<p>Get standardized balance sheet, income statement and cash flow for global companies going back 30+ years. Data is sourced from original filings most of which made available through <a href=\\\"#filings\\\">SEC Filings</a> and <a href=\\\"#international-filings\\\">International Filings</a> endpoints.</p><p>Set <code>preliminary</code> param to true for faster updates for US companies.</p><p><i>Wondering why our standardized data is different from Bloomberg, Reuters, Factset, S&P or Yahoo Finance ? Check out our <a href=\\\"/faq\\\">FAQ page</a> to learn more</i></p>\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/financials\",\"query\":{\"symbol\":\"string\",\"statement\":\"string\",\"freq\":\"string\",\"preliminary?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads financial Statements"
+  },
+  {
+   "key": "GET /stock/financials-reported",
+   "searchable": "GET /stock/financials-reported Financials As Reported Get financials as reported. This data is available for bulk download on <a href=\"https://www.kaggle.com/finnhub/reported-financials\" target=\"_blank\">Kaggle SEC Financials database</a>. symbol cik accessNumber freq from to",
+   "content": "{\"summary\":\"Financials As Reported\",\"description\":\"Get financials as reported. This data is available for bulk download on <a href=\\\"https://www.kaggle.com/finnhub/reported-financials\\\" target=\\\"_blank\\\">Kaggle SEC Financials database</a>.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/financials-reported\",\"query\":{\"symbol?\":\"string\",\"cik?\":\"string\",\"accessNumber?\":\"string\",\"freq?\":\"string\",\"from?\":\"string\",\"to?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads financials As Reported"
+  },
+  {
+   "key": "GET /stock/revenue-breakdown",
+   "searchable": "GET /stock/revenue-breakdown Revenue Breakdown <p>Get revenue breakdown as-reporetd by product and geography. Users on personal plans can access data for US companies which disclose their revenue breakdown in the annual or quarterly reports.</p><p>Global standardized revenue breakdown/segments data is available for Enterprise users. <a href=\"mailto:support@finnhub.io\">Contact us</a> to inquire about the access for Global standardized data.</p> symbol cik",
+   "content": "{\"summary\":\"Revenue Breakdown\",\"description\":\"<p>Get revenue breakdown as-reporetd by product and geography. Users on personal plans can access data for US companies which disclose their revenue breakdown in the annual or quarterly reports.</p><p>Global standardized revenue breakdown/segments data is available for Enterprise users. <a href=\\\"mailto:support@finnhub.io\\\">Contact us</a> to inquire about the access for Global standardized data.</p>\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/revenue-breakdown\",\"query\":{\"symbol?\":\"string\",\"cik?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads revenue Breakdown"
+  },
+  {
+   "key": "GET /stock/filings",
+   "searchable": "GET /stock/filings SEC Filings List company's filing. Limit to 250 documents at a time. This data is available for bulk download on <a href=\"https://www.kaggle.com/finnhub/sec-filings\" target=\"_blank\">Kaggle SEC Filings database</a>. symbol cik accessNumber form from to",
+   "content": "{\"summary\":\"SEC Filings\",\"description\":\"List company's filing. Limit to 250 documents at a time. This data is available for bulk download on <a href=\\\"https://www.kaggle.com/finnhub/sec-filings\\\" target=\\\"_blank\\\">Kaggle SEC Filings database</a>.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/filings\",\"query\":{\"symbol?\":\"string\",\"cik?\":\"string\",\"accessNumber?\":\"string\",\"form?\":\"string\",\"from?\":\"string\",\"to?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads SEC Filings"
+  },
+  {
+   "key": "GET /stock/filings-sentiment",
+   "searchable": "GET /stock/filings-sentiment SEC Sentiment Analysis Get sentiment analysis of 10-K and 10-Q filings from SEC. An abnormal increase in the number of positive/negative words in filings can signal a significant change in the company's stock price in the upcoming 4 quarters. We make use of <a href= \"https://sraf.nd.edu/textual-analysis/resources/\" target=\"_blank\">Loughran and McDonald Sentiment Word Lists</a> to calculate the sentiment for each filing. accessNumber",
+   "content": "{\"summary\":\"SEC Sentiment Analysis\",\"description\":\"Get sentiment analysis of 10-K and 10-Q filings from SEC. An abnormal increase in the number of positive/negative words in filings can signal a significant change in the company's stock price in the upcoming 4 quarters. We make use of <a href= \\\"https://sraf.nd.edu/textual-analysis/resources/\\\" target=\\\"_blank\\\">Loughran and McDonald Sentiment Word Lists</a> to calculate the sentiment for each filing.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/filings-sentiment\",\"query\":{\"accessNumber\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads SEC sentiment analysis"
+  },
+  {
+   "key": "GET /stock/similarity-index",
+   "searchable": "GET /stock/similarity-index Similarity Index <p>Calculate the textual difference between a company's 10-K / 10-Q reports and the same type of report in the previous year using Cosine Similarity. For example, this endpoint compares 2019's 10-K with 2018's 10-K. Companies breaking from its routines in disclosure of financial condition and risk analysis section can signal a significant change in the company's stock price in the upcoming 4 quarters.</p> symbol cik freq",
+   "content": "{\"summary\":\"Similarity Index\",\"description\":\"<p>Calculate the textual difference between a company's 10-K / 10-Q reports and the same type of report in the previous year using Cosine Similarity. For example, this endpoint compares 2019's 10-K with 2018's 10-K. Companies breaking from its routines in disclosure of financial condition and risk analysis section can signal a significant change in the company's stock price in the upcoming 4 quarters.</p>\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/similarity-index\",\"query\":{\"symbol?\":\"string\",\"cik?\":\"string\",\"freq?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads similarity Index"
+  },
+  {
+   "key": "GET /calendar/ipo",
+   "searchable": "GET /calendar/ipo IPO Calendar Get recent and upcoming IPO. from to",
+   "content": "{\"summary\":\"IPO Calendar\",\"description\":\"Get recent and upcoming IPO.\",\"api\":{\"method\":\"GET\",\"path\":\"/calendar/ipo\",\"query\":{\"from\":\"string\",\"to\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads IPO Calendar"
+  },
+  {
+   "key": "GET /sector/metrics",
+   "searchable": "GET /sector/metrics Sector Metrics Get ratios for different sectors and regions/indices. region",
+   "content": "{\"summary\":\"Sector Metrics\",\"description\":\"Get ratios for different sectors and regions/indices.\",\"api\":{\"method\":\"GET\",\"path\":\"/sector/metrics\",\"query\":{\"region\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads sector Metrics"
+  },
+  {
+   "key": "GET /stock/dividend",
+   "searchable": "GET /stock/dividend Dividends Get dividends data for common stocks going back 30 years. symbol from to",
+   "content": "{\"summary\":\"Dividends\",\"description\":\"Get dividends data for common stocks going back 30 years.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/dividend\",\"query\":{\"symbol\":\"string\",\"from\":\"string\",\"to\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads dividends"
+  },
+  {
+   "key": "GET /stock/recommendation",
+   "searchable": "GET /stock/recommendation Recommendation Trends Get latest analyst recommendation trends for a company. symbol",
+   "content": "{\"summary\":\"Recommendation Trends\",\"description\":\"Get latest analyst recommendation trends for a company.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/recommendation\",\"query\":{\"symbol\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads recommendation Trends"
+  },
+  {
+   "key": "GET /stock/price-target",
+   "searchable": "GET /stock/price-target Price Target Get latest price target consensus. symbol",
+   "content": "{\"summary\":\"Price Target\",\"description\":\"Get latest price target consensus.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/price-target\",\"query\":{\"symbol\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads price Target"
+  },
+  {
+   "key": "GET /stock/historical-price-target",
+   "searchable": "GET /stock/historical-price-target Historical Price Target Get historical price target consensus. symbol",
+   "content": "{\"summary\":\"Historical Price Target\",\"description\":\"Get historical price target consensus.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/historical-price-target\",\"query\":{\"symbol\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads historical price target"
+  },
+  {
+   "key": "GET /stock/upgrade-downgrade",
+   "searchable": "GET /stock/upgrade-downgrade Stock Upgrade/Downgrade Get latest stock upgrade and downgrade. symbol from to",
+   "content": "{\"summary\":\"Stock Upgrade/Downgrade\",\"description\":\"Get latest stock upgrade and downgrade.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/upgrade-downgrade\",\"query\":{\"symbol?\":\"string\",\"from?\":\"string\",\"to?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads stock Upgrade/Downgrade"
+  },
+  {
+   "key": "GET /stock/revenue-estimate",
+   "searchable": "GET /stock/revenue-estimate Revenue Estimates Get company's revenue estimates. symbol freq",
+   "content": "{\"summary\":\"Revenue Estimates\",\"description\":\"Get company's revenue estimates.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/revenue-estimate\",\"query\":{\"symbol\":\"string\",\"freq?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads revenue Estimates"
+  },
+  {
+   "key": "GET /stock/ebitda-estimate",
+   "searchable": "GET /stock/ebitda-estimate EBITDA Estimates Get company's ebitda estimates. symbol freq",
+   "content": "{\"summary\":\"EBITDA Estimates\",\"description\":\"Get company's ebitda estimates.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/ebitda-estimate\",\"query\":{\"symbol\":\"string\",\"freq?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads EBITDA Estimates"
+  },
+  {
+   "key": "GET /stock/ebit-estimate",
+   "searchable": "GET /stock/ebit-estimate EBIT Estimates Get company's ebit estimates. symbol freq",
+   "content": "{\"summary\":\"EBIT Estimates\",\"description\":\"Get company's ebit estimates.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/ebit-estimate\",\"query\":{\"symbol\":\"string\",\"freq?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads EBIT Estimates"
+  },
+  {
+   "key": "GET /stock/net-income-estimate",
+   "searchable": "GET /stock/net-income-estimate Net Income Estimates Get company's net income estimates. symbol freq",
+   "content": "{\"summary\":\"Net Income Estimates\",\"description\":\"Get company's net income estimates.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/net-income-estimate\",\"query\":{\"symbol\":\"string\",\"freq?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads net income estimates"
+  },
+  {
+   "key": "GET /stock/pretax-income-estimate",
+   "searchable": "GET /stock/pretax-income-estimate Pretax Income Estimates Get company's pretax income estimates. symbol freq",
+   "content": "{\"summary\":\"Pretax Income Estimates\",\"description\":\"Get company's pretax income estimates.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/pretax-income-estimate\",\"query\":{\"symbol\":\"string\",\"freq?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads pretax income estimates"
+  },
+  {
+   "key": "GET /stock/gross-income-estimate",
+   "searchable": "GET /stock/gross-income-estimate Gross Income Estimates Get company's gross income estimates. symbol freq",
+   "content": "{\"summary\":\"Gross Income Estimates\",\"description\":\"Get company's gross income estimates.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/gross-income-estimate\",\"query\":{\"symbol\":\"string\",\"freq?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads gross income estimates"
+  },
+  {
+   "key": "GET /stock/dps-estimate",
+   "searchable": "GET /stock/dps-estimate DPS Estimates Get company's Dividend per Share estimates. symbol freq",
+   "content": "{\"summary\":\"DPS Estimates\",\"description\":\"Get company's Dividend per Share estimates.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/dps-estimate\",\"query\":{\"symbol\":\"string\",\"freq?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads DPS Estimates"
+  },
+  {
+   "key": "GET /stock/fcf-estimate",
+   "searchable": "GET /stock/fcf-estimate FCF Estimates Get company's free cash flow estimates. symbol freq",
+   "content": "{\"summary\":\"FCF Estimates\",\"description\":\"Get company's free cash flow estimates.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/fcf-estimate\",\"query\":{\"symbol\":\"string\",\"freq?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads FCF Estimates"
+  },
+  {
+   "key": "GET /stock/capex-estimate",
+   "searchable": "GET /stock/capex-estimate Capex Estimates Get company's capital expenditure estimates. symbol freq",
+   "content": "{\"summary\":\"Capex Estimates\",\"description\":\"Get company's capital expenditure estimates.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/capex-estimate\",\"query\":{\"symbol\":\"string\",\"freq?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads capex Estimates"
+  },
+  {
+   "key": "GET /stock/ocf-estimate",
+   "searchable": "GET /stock/ocf-estimate OCF Estimates Get company's operating cash flow estimates. symbol freq",
+   "content": "{\"summary\":\"OCF Estimates\",\"description\":\"Get company's operating cash flow estimates.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/ocf-estimate\",\"query\":{\"symbol\":\"string\",\"freq?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads OCF Estimates"
+  },
+  {
+   "key": "GET /stock/eps-estimate",
+   "searchable": "GET /stock/eps-estimate Earnings Estimates Get company's EPS estimates. symbol freq",
+   "content": "{\"summary\":\"Earnings Estimates\",\"description\":\"Get company's EPS estimates.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/eps-estimate\",\"query\":{\"symbol\":\"string\",\"freq?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads earnings Estimates"
+  },
+  {
+   "key": "GET /stock/earnings",
+   "searchable": "GET /stock/earnings Earnings Surprises Get company historical quarterly earnings surprise going back to 2000. symbol limit",
+   "content": "{\"summary\":\"Earnings Surprises\",\"description\":\"Get company historical quarterly earnings surprise going back to 2000.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/earnings\",\"query\":{\"symbol\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads earnings Surprises"
+  },
+  {
+   "key": "GET /calendar/earnings",
+   "searchable": "GET /calendar/earnings Earnings Calendar Get historical and coming earnings release. EPS and Revenue in this endpoint are non-GAAP, which means they are adjusted to exclude some one-time or unusual items. This is the same data investors usually react to and talked about on the media. Estimates are sourced from both sell-side and buy-side analysts. from to symbol international",
+   "content": "{\"summary\":\"Earnings Calendar\",\"description\":\"Get historical and coming earnings release. EPS and Revenue in this endpoint are non-GAAP, which means they are adjusted to exclude some one-time or unusual items. This is the same data investors usually react to and talked about on the media. Estimates are sourced from both sell-side and buy-side analysts.\",\"api\":{\"method\":\"GET\",\"path\":\"/calendar/earnings\",\"query\":{\"from?\":\"string\",\"to?\":\"string\",\"symbol?\":\"string\",\"international?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads earnings Calendar"
+  },
+  {
+   "key": "GET /quote",
+   "searchable": "GET /quote Quote <p>Get real-time quote data for US stocks. Constant polling is not recommended. Use websocket if you need real-time updates.</p><p>Real-time stock prices for international markets are supported for Enterprise clients via our partner's feed. <a href=\"mailto:support@finnhub.io\">Contact Us</a> to learn more.</p> symbol",
+   "content": "{\"summary\":\"Quote\",\"description\":\"<p>Get real-time quote data for US stocks. Constant polling is not recommended. Use websocket if you need real-time updates.</p><p>Real-time stock prices for international markets are supported for Enterprise clients via our partner's feed. <a href=\\\"mailto:support@finnhub.io\\\">Contact Us</a> to learn more.</p>\",\"api\":{\"method\":\"GET\",\"path\":\"/quote\",\"query\":{\"symbol\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads quote"
+  },
+  {
+   "key": "GET /stock/candle",
+   "searchable": "GET /stock/candle Stock Candles <p>Get candlestick data (OHLCV) for stocks.</p><p>Daily data will be adjusted for Splits. Intraday data will remain unadjusted. Only 1 month of intraday will be returned at a time. If you need more historical intraday data, please use the from and to params iteratively to request more data.</p> symbol resolution from to",
+   "content": "{\"summary\":\"Stock Candles\",\"description\":\"<p>Get candlestick data (OHLCV) for stocks.</p><p>Daily data will be adjusted for Splits. Intraday data will remain unadjusted. Only 1 month of intraday will be returned at a time. If you need more historical intraday data, please use the from and to params iteratively to request more data.</p>\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/candle\",\"query\":{\"symbol\":\"string\",\"resolution\":\"string\",\"from\":\"integer\",\"to\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads stock Candles"
+  },
+  {
+   "key": "GET /stock/tick",
+   "searchable": "GET /stock/tick Tick Data <p>Get historical tick data for global exchanges.</p><p>For more historical tick data, you can visit our bulk download page in the Dashboard <a target=\"_blank\" href=\"/dashboard/download\",>here</a> to speed up the download process.</p><table class=\"table table-hover\">\n  <thead>\n    <tr>\n      <th>Exchange</th>\n      <th>Segment</th>\n      <th>Delay</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td class=\"text-blue\">US CTA/UTP</th>\n      <td>Full SIP</td>\n      <td>End-of-day</td>\n    </tr>\n    <tr>\n      <td class=\"text-blue\">TSX</th>\n      <td><ul><li>TSX</li><li>TSX Venture</li><li>Index</li></ul></td>\n      <td>End-of-day</td>\n    </tr>\n    <tr>\n      <td class=\"text-blue\">LSE</th>\n      <td><ul><li>London Stock Exchange (L)</li><li>LSE International (L)</li><li>LSE European (L)</li></ul></td>\n      <td>15 minute</td>\n    </tr>\n    <tr>\n      <td class=\"text-blue\">Euronext</th>\n      <td><ul> <li>Euronext Paris (PA)</li> <li>Euronext Amsterdam (AS)</li> <li>Euronext Lisbon (LS)</li> <li>Euronext Brussels (BR)</li> <li>Euronext Oslo (OL)</li> <li>Euronext London (LN)</li> <li>Euronext Dublin (IR)</li> <li>Index</li> <li>Warrant</li></ul></td>\n      <td>End-of-day</td>\n    </tr>\n    <tr>\n      <td class=\"text-blue\">Deutsche Börse</th>\n      <td><ul> <li>Frankfurt (F)</li> <li>Xetra (DE)</li> <li>Duesseldorf (DU)</li> <li>Hamburg (HM)</li> <li>Berlin (BE)</li> <li>Hanover (HA)</li> <li>Stoxx (SX)</li> <li>TradeGate (TG)</li> <li>Zertifikate (SC)</li> <li>Index</li> <li>Warrant</li></ul></td>\n      <td>End-of-day</td>\n    </tr>\n  </tbody>\n</table> symbol date limit skip",
+   "content": "{\"summary\":\"Tick Data\",\"description\":\"<p>Get historical tick data for global exchanges.</p><p>For more historical tick data, you can visit our bulk download page in the Dashboard <a target=\\\"_blank\\\" href=\\\"/dashboard/download\\\",>here</a> to speed up the download process.</p><table class=\\\"table table-hover\\\">\\n  <thead>\\n    <tr>\\n      <th>Exchange</th>\\n      <th>Segment</th>\\n      <th>Delay</th>\\n    </tr>\\n  </thead>\\n  <tbody>\\n    <tr>\\n      <td class=\\\"text-blue\\\">US CTA/UTP</th>\\n      <td>Full SIP</td>\\n      <td>End-of-day</td>\\n    </tr>\\n    <tr>\\n      <td class=\\\"text-blue\\\">TSX</th>\\n      <td><ul><li>TSX</li><li>TSX Venture</li><li>Index</li></ul></td>\\n      <td>End-of-day</td>\\n    </tr>\\n    <tr>\\n      <td class=\\\"text-blue\\\">LSE</th>\\n      <td><ul><li>London Stock Exchange (L)</li><li>LSE International (L)</li><li>LSE European (L)</li></ul></td>\\n      <td>15 minute</td>\\n    </tr>\\n    <tr>\\n      <td class=\\\"text-blue\\\">Euronext</th>\\n      <td><ul> <li>Euronext Paris (PA)</li> <li>Euronext Amsterdam (AS)</li> <li>Euronext Lisbon (LS)</li> <li>Euronext Brussels (BR)</li> <li>Euronext Oslo (OL)</li> <li>Euronext London (LN)</li> <li>Euronext Dublin (IR)</li> <li>Index</li> <li>Warrant</li></ul></td>\\n      <td>End-of-day</td>\\n    </tr>\\n    <tr>\\n      <td class=\\\"text-blue\\\">Deutsche Börse</th>\\n      <td><ul> <li>Frankfurt (F)</li> <li>Xetra (DE)</li> <li>Duesseldorf (DU)</li> <li>Hamburg (HM)</li> <li>Berlin (BE)</li> <li>Hanover (HA)</li> <li>Stoxx (SX)</li> <li>TradeGate (TG)</li> <li>Zertifikate (SC)</li> <li>Index</li> <li>Warrant</li></ul></td>\\n      <td>End-of-day</td>\\n    </tr>\\n  </tbody>\\n</table>\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/tick\",\"query\":{\"symbol\":\"string\",\"date\":\"string\",\"limit\":\"integer\",\"skip\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads tick Data"
+  },
+  {
+   "key": "GET /stock/bbo",
+   "searchable": "GET /stock/bbo Historical NBBO <p>Get historical best bid and offer for US stocks, LSE, TSX, Euronext and Deutsche Borse.</p><p>For US market, this endpoint only serves historical NBBO from the beginning of 2026. To download more historical data, please visit our bulk download page in the Dashboard <a target=\"_blank\" href=\"/dashboard/download\",>here</a>.</p> symbol date limit skip",
+   "content": "{\"summary\":\"Historical NBBO\",\"description\":\"<p>Get historical best bid and offer for US stocks, LSE, TSX, Euronext and Deutsche Borse.</p><p>For US market, this endpoint only serves historical NBBO from the beginning of 2026. To download more historical data, please visit our bulk download page in the Dashboard <a target=\\\"_blank\\\" href=\\\"/dashboard/download\\\",>here</a>.</p>\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/bbo\",\"query\":{\"symbol\":\"string\",\"date\":\"string\",\"limit\":\"integer\",\"skip\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads historical NBBO"
+  },
+  {
+   "key": "GET /stock/bidask",
+   "searchable": "GET /stock/bidask Last Bid-Ask Get last bid/ask data for US stocks. symbol",
+   "content": "{\"summary\":\"Last Bid-Ask\",\"description\":\"Get last bid/ask data for US stocks.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/bidask\",\"query\":{\"symbol\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads last Bid-Ask"
+  },
+  {
+   "key": "GET /stock/split",
+   "searchable": "GET /stock/split Splits Get splits data for stocks. symbol from to",
+   "content": "{\"summary\":\"Splits\",\"description\":\"Get splits data for stocks.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/split\",\"query\":{\"symbol\":\"string\",\"from\":\"string\",\"to\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads splits"
+  },
+  {
+   "key": "GET /stock/dividend2",
+   "searchable": "GET /stock/dividend2 Dividends 2 (Basic) Get global dividends data. symbol",
+   "content": "{\"summary\":\"Dividends 2 (Basic)\",\"description\":\"Get global dividends data.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/dividend2\",\"query\":{\"symbol\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads dividends 2 (Basic)"
+  },
+  {
+   "key": "GET /index/constituents",
+   "searchable": "GET /index/constituents Indices Constituents Get a list of index's constituents. A list of supported indices for this endpoint can be found <a href=\"/api/v1/index/list?token=\" target=\"_blank\">here</a>. symbol",
+   "content": "{\"summary\":\"Indices Constituents\",\"description\":\"Get a list of index's constituents. A list of supported indices for this endpoint can be found <a href=\\\"/api/v1/index/list?token=\\\" target=\\\"_blank\\\">here</a>.\",\"api\":{\"method\":\"GET\",\"path\":\"/index/constituents\",\"query\":{\"symbol\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads indices Constituents"
+  },
+  {
+   "key": "GET /etf/profile",
+   "searchable": "GET /etf/profile ETFs Profile Get ETF profile information. This endpoint has global coverage. A list of supported ETFs can be found <a href=\"/api/v1/etf/list?type=csv&token=\" target=\"_blank\">here</a>. symbol isin",
+   "content": "{\"summary\":\"ETFs Profile\",\"description\":\"Get ETF profile information. This endpoint has global coverage. A list of supported ETFs can be found <a href=\\\"/api/v1/etf/list?type=csv&token=\\\" target=\\\"_blank\\\">here</a>.\",\"api\":{\"method\":\"GET\",\"path\":\"/etf/profile\",\"query\":{\"symbol?\":\"string\",\"isin?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads ETFs Profile"
+  },
+  {
+   "key": "GET /etf/holdings",
+   "searchable": "GET /etf/holdings ETFs Holdings Get full ETF holdings/constituents. This endpoint has global coverage. Widget only shows top 10 holdings. A list of supported ETFs can be found <a href=\"/api/v1/etf/list?token=\" target=\"_blank\">here</a>. symbol isin skip date",
+   "content": "{\"summary\":\"ETFs Holdings\",\"description\":\"Get full ETF holdings/constituents. This endpoint has global coverage. Widget only shows top 10 holdings. A list of supported ETFs can be found <a href=\\\"/api/v1/etf/list?token=\\\" target=\\\"_blank\\\">here</a>.\",\"api\":{\"method\":\"GET\",\"path\":\"/etf/holdings\",\"query\":{\"symbol?\":\"string\",\"isin?\":\"string\",\"skip?\":\"integer\",\"date?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads ETFs Holdings"
+  },
+  {
+   "key": "GET /etf/sector",
+   "searchable": "GET /etf/sector ETFs Sector Exposure Get ETF sector exposure data. symbol isin",
+   "content": "{\"summary\":\"ETFs Sector Exposure\",\"description\":\"Get ETF sector exposure data.\",\"api\":{\"method\":\"GET\",\"path\":\"/etf/sector\",\"query\":{\"symbol?\":\"string\",\"isin?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads ETFs sector exposure"
+  },
+  {
+   "key": "GET /etf/country",
+   "searchable": "GET /etf/country ETFs Country Exposure Get ETF country exposure data. symbol isin",
+   "content": "{\"summary\":\"ETFs Country Exposure\",\"description\":\"Get ETF country exposure data.\",\"api\":{\"method\":\"GET\",\"path\":\"/etf/country\",\"query\":{\"symbol?\":\"string\",\"isin?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads ETFs country exposure"
+  },
+  {
+   "key": "GET /etf/allocation",
+   "searchable": "GET /etf/allocation ETFs Equity Allocation Get ETF equity allocation based on the characteristics of the holdings. symbol isin",
+   "content": "{\"summary\":\"ETFs Equity Allocation\",\"description\":\"Get ETF equity allocation based on the characteristics of the holdings.\",\"api\":{\"method\":\"GET\",\"path\":\"/etf/allocation\",\"query\":{\"symbol?\":\"string\",\"isin?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads ETFs equity allocation"
+  },
+  {
+   "key": "GET /mutual-fund/profile",
+   "searchable": "GET /mutual-fund/profile Mutual Funds Profile Get mutual funds profile information. This endpoint covers both US and global mutual funds. For international funds, you must query the data using ISIN. A list of supported funds can be found <a href=\"/api/v1/mutual-fund/list?type=csv&token=\" target=\"_blank\">here</a>. symbol isin",
+   "content": "{\"summary\":\"Mutual Funds Profile\",\"description\":\"Get mutual funds profile information. This endpoint covers both US and global mutual funds. For international funds, you must query the data using ISIN. A list of supported funds can be found <a href=\\\"/api/v1/mutual-fund/list?type=csv&token=\\\" target=\\\"_blank\\\">here</a>.\",\"api\":{\"method\":\"GET\",\"path\":\"/mutual-fund/profile\",\"query\":{\"symbol?\":\"string\",\"isin?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads mutual funds profile"
+  },
+  {
+   "key": "GET /mutual-fund/holdings",
+   "searchable": "GET /mutual-fund/holdings Mutual Funds Holdings Get full Mutual Funds holdings/constituents. This endpoint covers both US and global mutual funds. For international funds, you must query the data using ISIN. A list of supported funds can be found <a href=\"/api/v1/mutual-fund/list?token=\" target=\"_blank\">here</a>. symbol isin skip",
+   "content": "{\"summary\":\"Mutual Funds Holdings\",\"description\":\"Get full Mutual Funds holdings/constituents. This endpoint covers both US and global mutual funds. For international funds, you must query the data using ISIN. A list of supported funds can be found <a href=\\\"/api/v1/mutual-fund/list?token=\\\" target=\\\"_blank\\\">here</a>.\",\"api\":{\"method\":\"GET\",\"path\":\"/mutual-fund/holdings\",\"query\":{\"symbol?\":\"string\",\"isin?\":\"string\",\"skip?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads mutual funds holdings"
+  },
+  {
+   "key": "GET /mutual-fund/sector",
+   "searchable": "GET /mutual-fund/sector Mutual Funds Sector Exposure Get Mutual Funds sector exposure data. symbol isin",
+   "content": "{\"summary\":\"Mutual Funds Sector Exposure\",\"description\":\"Get Mutual Funds sector exposure data.\",\"api\":{\"method\":\"GET\",\"path\":\"/mutual-fund/sector\",\"query\":{\"symbol?\":\"string\",\"isin?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads mutual funds sector exposure"
+  },
+  {
+   "key": "GET /mutual-fund/country",
+   "searchable": "GET /mutual-fund/country Mutual Funds Country Exposure Get Mutual Funds country exposure data. symbol isin",
+   "content": "{\"summary\":\"Mutual Funds Country Exposure\",\"description\":\"Get Mutual Funds country exposure data.\",\"api\":{\"method\":\"GET\",\"path\":\"/mutual-fund/country\",\"query\":{\"symbol?\":\"string\",\"isin?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads mutual funds country exposure"
+  },
+  {
+   "key": "GET /mutual-fund/eet",
+   "searchable": "GET /mutual-fund/eet Mutual Funds EET Get EET data for EU funds. For PAIs data, please see the EET PAI endpoint. isin",
+   "content": "{\"summary\":\"Mutual Funds EET\",\"description\":\"Get EET data for EU funds. For PAIs data, please see the EET PAI endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/mutual-fund/eet\",\"query\":{\"isin\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads mutual Funds EET"
+  },
+  {
+   "key": "GET /mutual-fund/eet-pai",
+   "searchable": "GET /mutual-fund/eet-pai Mutual Funds EET PAI Get EET PAI data for EU funds. isin",
+   "content": "{\"summary\":\"Mutual Funds EET PAI\",\"description\":\"Get EET PAI data for EU funds.\",\"api\":{\"method\":\"GET\",\"path\":\"/mutual-fund/eet-pai\",\"query\":{\"isin\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads mutual Funds EET PAI"
+  },
+  {
+   "key": "GET /forex/exchange",
+   "searchable": "GET /forex/exchange Forex Exchanges List supported forex exchanges",
+   "content": "{\"summary\":\"Forex Exchanges\",\"description\":\"List supported forex exchanges\",\"api\":{\"method\":\"GET\",\"path\":\"/forex/exchange\"}}",
+   "hitl": false,
+   "label": "reads forex Exchanges"
+  },
+  {
+   "key": "GET /forex/symbol",
+   "searchable": "GET /forex/symbol Forex Symbol List supported forex symbols. exchange",
+   "content": "{\"summary\":\"Forex Symbol\",\"description\":\"List supported forex symbols.\",\"api\":{\"method\":\"GET\",\"path\":\"/forex/symbol\",\"query\":{\"exchange\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads forex Symbol"
+  },
+  {
+   "key": "GET /forex/candle",
+   "searchable": "GET /forex/candle Forex Candles Get candlestick data for forex symbols. symbol resolution from to",
+   "content": "{\"summary\":\"Forex Candles\",\"description\":\"Get candlestick data for forex symbols.\",\"api\":{\"method\":\"GET\",\"path\":\"/forex/candle\",\"query\":{\"symbol\":\"string\",\"resolution\":\"string\",\"from\":\"integer\",\"to\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads forex Candles"
+  },
+  {
+   "key": "GET /forex/rates",
+   "searchable": "GET /forex/rates Forex rates Get rates for all forex pairs. Ideal for currency conversion base date",
+   "content": "{\"summary\":\"Forex rates\",\"description\":\"Get rates for all forex pairs. Ideal for currency conversion\",\"api\":{\"method\":\"GET\",\"path\":\"/forex/rates\",\"query\":{\"base?\":\"string\",\"date?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads forex rates"
+  },
+  {
+   "key": "GET /crypto/exchange",
+   "searchable": "GET /crypto/exchange Crypto Exchanges List supported crypto exchanges",
+   "content": "{\"summary\":\"Crypto Exchanges\",\"description\":\"List supported crypto exchanges\",\"api\":{\"method\":\"GET\",\"path\":\"/crypto/exchange\"}}",
+   "hitl": false,
+   "label": "reads crypto Exchanges"
+  },
+  {
+   "key": "GET /crypto/symbol",
+   "searchable": "GET /crypto/symbol Crypto Symbol List supported crypto symbols by exchange exchange",
+   "content": "{\"summary\":\"Crypto Symbol\",\"description\":\"List supported crypto symbols by exchange\",\"api\":{\"method\":\"GET\",\"path\":\"/crypto/symbol\",\"query\":{\"exchange\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads crypto Symbol"
+  },
+  {
+   "key": "GET /crypto/profile",
+   "searchable": "GET /crypto/profile Crypto Profile Get crypto's profile. symbol",
+   "content": "{\"summary\":\"Crypto Profile\",\"description\":\"Get crypto's profile.\",\"api\":{\"method\":\"GET\",\"path\":\"/crypto/profile\",\"query\":{\"symbol\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads crypto Profile"
+  },
+  {
+   "key": "GET /crypto/candle",
+   "searchable": "GET /crypto/candle Crypto Candles Get candlestick data for crypto symbols. symbol resolution from to",
+   "content": "{\"summary\":\"Crypto Candles\",\"description\":\"Get candlestick data for crypto symbols.\",\"api\":{\"method\":\"GET\",\"path\":\"/crypto/candle\",\"query\":{\"symbol\":\"string\",\"resolution\":\"string\",\"from\":\"integer\",\"to\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads crypto Candles"
+  },
+  {
+   "key": "GET /scan/pattern",
+   "searchable": "GET /scan/pattern Pattern Recognition Run pattern recognition algorithm on a symbol. Support double top/bottom, triple top/bottom, head and shoulders, triangle, wedge, channel, flag, and candlestick patterns. symbol resolution",
+   "content": "{\"summary\":\"Pattern Recognition\",\"description\":\"Run pattern recognition algorithm on a symbol. Support double top/bottom, triple top/bottom, head and shoulders, triangle, wedge, channel, flag, and candlestick patterns.\",\"api\":{\"method\":\"GET\",\"path\":\"/scan/pattern\",\"query\":{\"symbol\":\"string\",\"resolution\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads pattern Recognition"
+  },
+  {
+   "key": "GET /scan/support-resistance",
+   "searchable": "GET /scan/support-resistance Support/Resistance Get support and resistance levels for a symbol. symbol resolution",
+   "content": "{\"summary\":\"Support/Resistance\",\"description\":\"Get support and resistance levels for a symbol.\",\"api\":{\"method\":\"GET\",\"path\":\"/scan/support-resistance\",\"query\":{\"symbol\":\"string\",\"resolution\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads support/Resistance"
+  },
+  {
+   "key": "GET /scan/technical-indicator",
+   "searchable": "GET /scan/technical-indicator Aggregate Indicators Get aggregate signal of multiple technical indicators such as MACD, RSI, Moving Average v.v. A full list of indicators can be found <a href=\"https://docs.google.com/spreadsheets/d/1MWuy0WuT2yVlxr1KbPdggVygMZtJfunDnhe-C0GEXYM/edit?usp=sharing\" target=\"_blank\">here</a>. symbol resolution",
+   "content": "{\"summary\":\"Aggregate Indicators\",\"description\":\"Get aggregate signal of multiple technical indicators such as MACD, RSI, Moving Average v.v. A full list of indicators can be found <a href=\\\"https://docs.google.com/spreadsheets/d/1MWuy0WuT2yVlxr1KbPdggVygMZtJfunDnhe-C0GEXYM/edit?usp=sharing\\\" target=\\\"_blank\\\">here</a>.\",\"api\":{\"method\":\"GET\",\"path\":\"/scan/technical-indicator\",\"query\":{\"symbol\":\"string\",\"resolution\":\"string\"}}}",
+   "hitl": false,
+   "label": "aggregates indicators"
+  },
+  {
+   "key": "GET /indicator",
+   "searchable": "GET /indicator Technical Indicators Return technical indicator with price data. List of supported indicators can be found <a href=\"https://docs.google.com/spreadsheets/d/1ylUvKHVYN2E87WdwIza8ROaCpd48ggEl1k5i5SgA29k/edit?usp=sharing\" target=\"_blank\">here</a>. symbol resolution from to indicator",
+   "content": "{\"summary\":\"Technical Indicators\",\"description\":\"Return technical indicator with price data. List of supported indicators can be found <a href=\\\"https://docs.google.com/spreadsheets/d/1ylUvKHVYN2E87WdwIza8ROaCpd48ggEl1k5i5SgA29k/edit?usp=sharing\\\" target=\\\"_blank\\\">here</a>.\",\"api\":{\"method\":\"GET\",\"path\":\"/indicator\",\"query\":{\"symbol\":\"string\",\"resolution\":\"string\",\"from\":\"integer\",\"to\":\"integer\",\"indicator\":\"string\"},\"body\":{}}}",
+   "hitl": false,
+   "label": "reads technical Indicators"
+  },
+  {
+   "key": "GET /stock/transcripts/list",
+   "searchable": "GET /stock/transcripts/list Earnings Call Transcripts List List earnings call transcripts' metadata. This endpoint is available for Global companies. You can get a list of supported symbols <a target=\"_blank\" href=\"/api/v1/stock/transcripts/symbol?token=\">here</a> symbol",
+   "content": "{\"summary\":\"Earnings Call Transcripts List\",\"description\":\"List earnings call transcripts' metadata. This endpoint is available for Global companies. You can get a list of supported symbols <a target=\\\"_blank\\\" href=\\\"/api/v1/stock/transcripts/symbol?token=\\\">here</a>\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/transcripts/list\",\"query\":{\"symbol\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads earnings call transcripts list"
+  },
+  {
+   "key": "GET /stock/transcripts",
+   "searchable": "GET /stock/transcripts Earnings Call Transcripts <p>Get earnings call transcripts, audio and participants' list. Data is available for US, UK, European, Australian and Canadian companies.<p>15+ years of data is available with 220,000+ audio which add up to 7TB in size.</p> id",
+   "content": "{\"summary\":\"Earnings Call Transcripts\",\"description\":\"<p>Get earnings call transcripts, audio and participants' list. Data is available for US, UK, European, Australian and Canadian companies.<p>15+ years of data is available with 220,000+ audio which add up to 7TB in size.</p>\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/transcripts\",\"query\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads earnings call transcripts"
+  },
+  {
+   "key": "GET /stock/earnings-call-live",
+   "searchable": "GET /stock/earnings-call-live Earnings Call Audio Live <p>Stream live earnings calls with data provided in the calendar. The data will be available in m3u8 format. mp3 files will be available once the calls finish in the <code>recording</code> field.</p> from to symbol",
+   "content": "{\"summary\":\"Earnings Call Audio Live\",\"description\":\"<p>Stream live earnings calls with data provided in the calendar. The data will be available in m3u8 format. mp3 files will be available once the calls finish in the <code>recording</code> field.</p>\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/earnings-call-live\",\"query\":{\"from?\":\"string\",\"to?\":\"string\",\"symbol?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads earnings call audio live"
+  },
+  {
+   "key": "GET /stock/presentation",
+   "searchable": "GET /stock/presentation Company Presentation <p>Get presentations/slides data in PDF format that are usually used during earnings calls. You can get a list of supported symbols <a target=\"_blank\" href=\"/api/v1/stock/presentation/symbol?token=\">here</a></p> symbol",
+   "content": "{\"summary\":\"Company Presentation\",\"description\":\"<p>Get presentations/slides data in PDF format that are usually used during earnings calls. You can get a list of supported symbols <a target=\\\"_blank\\\" href=\\\"/api/v1/stock/presentation/symbol?token=\\\">here</a></p>\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/presentation\",\"query\":{\"symbol\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads company Presentation"
+  },
+  {
+   "key": "GET /stock/social-sentiment",
+   "searchable": "GET /stock/social-sentiment Social Sentiment <p>Get social sentiment for stocks on Reddit and Twitter.</p> symbol from to",
+   "content": "{\"summary\":\"Social Sentiment\",\"description\":\"<p>Get social sentiment for stocks on Reddit and Twitter.</p>\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/social-sentiment\",\"query\":{\"symbol\":\"string\",\"from?\":\"string\",\"to?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads social Sentiment"
+  },
+  {
+   "key": "GET /stock/investment-theme",
+   "searchable": "GET /stock/investment-theme Investment Themes (Thematic Investing) <p>Thematic investing involves creating a portfolio (or portion of a portfolio) by gathering together a collection of companies involved in certain areas that you predict will generate above-market returns over the long term. Themes can be based on a concept such as ageing populations or a sub-sector such as robotics, and drones. Thematic investing focuses on predicted long-term trends rather than specific companies or sectors, enabling investors to access structural, one-off shifts that can change an entire industry.</p><p>This endpoint will help you get portfolios of different investment themes that are changing our life and are the way of the future.</p><p>A full list of themes supported can be found <a target=\"_blank\" href=\"https://docs.google.com/spreadsheets/d/1ULj9xDh4iPoQj279M084adZ2_S852ttRthKKJ7madYc/edit?usp=sharing\">here</a>. The theme coverage and portfolios are updated bi-weekly by our analysts. Our approach excludes penny, super-small cap and illiquid stocks.</p> theme",
+   "content": "{\"summary\":\"Investment Themes (Thematic Investing)\",\"description\":\"<p>Thematic investing involves creating a portfolio (or portion of a portfolio) by gathering together a collection of companies involved in certain areas that you predict will generate above-market returns over the long term. Themes can be based on a concept such as ageing populations or a sub-sector such as robotics, and drones. Thematic investing focuses on predicted long-term trends rather than specific companies or sectors, enabling investors to access structural, one-off shifts that can change an entire industry.</p><p>This endpoint will help you get portfolios of different investment themes that are changing our life and are the way of the future.</p><p>A full list of themes supported can be found <a target=\\\"_blank\\\" href=\\\"https://docs.google.com/spreadsheets/d/1ULj9xDh4iPoQj279M084adZ2_S852ttRthKKJ7madYc/edit?usp=sharing\\\">here</a>. The theme coverage and portfolios are updated bi-weekly by our analysts. Our approach excludes penny, super-small cap and illiquid stocks.</p>\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/investment-theme\",\"query\":{\"theme\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads investment themes (Thematic investing)"
+  },
+  {
+   "key": "GET /stock/supply-chain",
+   "searchable": "GET /stock/supply-chain Supply Chain Relationships <p>This endpoint provides an overall map of public companies' key customers and suppliers. The data offers a deeper look into a company's supply chain and how products are created. The data will help investors manage risk, limit exposure or generate alpha-generating ideas and trading insights.</p> symbol",
+   "content": "{\"summary\":\"Supply Chain Relationships\",\"description\":\"<p>This endpoint provides an overall map of public companies' key customers and suppliers. The data offers a deeper look into a company's supply chain and how products are created. The data will help investors manage risk, limit exposure or generate alpha-generating ideas and trading insights.</p>\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/supply-chain\",\"query\":{\"symbol\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads supply chain relationships"
+  },
+  {
+   "key": "GET /stock/esg",
+   "searchable": "GET /stock/esg Company ESG Scores <p>This endpoint provides the latest ESG scores and important indicators for 7000+ global companies. The data is collected through company's public ESG disclosure and public sources.</p><p>Our ESG scoring models takes into account more than 150 different inputs to calculate the level of ESG risks and how well a company is managing them. A higher score means lower ESG risk or better ESG management. ESG scores are in the the range of 0-100. Some key indicators might contain letter-grade score from C- to A+ with C- is the lowest score and A+ is the highest score.</p> symbol",
+   "content": "{\"summary\":\"Company ESG Scores\",\"description\":\"<p>This endpoint provides the latest ESG scores and important indicators for 7000+ global companies. The data is collected through company's public ESG disclosure and public sources.</p><p>Our ESG scoring models takes into account more than 150 different inputs to calculate the level of ESG risks and how well a company is managing them. A higher score means lower ESG risk or better ESG management. ESG scores are in the the range of 0-100. Some key indicators might contain letter-grade score from C- to A+ with C- is the lowest score and A+ is the highest score.</p>\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/esg\",\"query\":{\"symbol\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads company ESG Scores"
+  },
+  {
+   "key": "GET /stock/historical-esg",
+   "searchable": "GET /stock/historical-esg Historical ESG Scores <p>This endpoint provides historical ESG scores and important indicators for 7000+ global companies. The data is collected through company's public ESG disclosure and public sources.</p><p>Our ESG scoring models takes into account more than 150 different inputs to calculate the level of ESG risks and how well a company is managing them. A higher score means lower ESG risk or better ESG management. ESG scores are in the the range of 0-100. Some key indicators might contain letter-grade score from C- to A+ with C- is the lowest score and A+ is the highest score.</p> symbol",
+   "content": "{\"summary\":\"Historical ESG Scores\",\"description\":\"<p>This endpoint provides historical ESG scores and important indicators for 7000+ global companies. The data is collected through company's public ESG disclosure and public sources.</p><p>Our ESG scoring models takes into account more than 150 different inputs to calculate the level of ESG risks and how well a company is managing them. A higher score means lower ESG risk or better ESG management. ESG scores are in the the range of 0-100. Some key indicators might contain letter-grade score from C- to A+ with C- is the lowest score and A+ is the highest score.</p>\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/historical-esg\",\"query\":{\"symbol\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads historical ESG Scores"
+  },
+  {
+   "key": "GET /stock/earnings-quality-score",
+   "searchable": "GET /stock/earnings-quality-score Company Earnings Quality Score <p>This endpoint provides Earnings Quality Score for global companies.</p><p> Earnings quality refers to the extent to which current earnings predict future earnings. \"High-quality\" earnings are expected to persist, while \"low-quality\" earnings do not. A higher score means a higher earnings quality</p><p>Finnhub uses a proprietary model which takes into consideration 4 criteria:</p> <ul style=\"list-style-type: unset; margin-left: 30px;\"><li>Profitability</li><li>Growth</li><li>Cash Generation & Capital Allocation</li><li>Leverage</li></ul><br/><p>We then compare the metrics of each company in each category against its peers in the same industry to gauge how quality its earnings is.</p> symbol freq",
+   "content": "{\"summary\":\"Company Earnings Quality Score\",\"description\":\"<p>This endpoint provides Earnings Quality Score for global companies.</p><p> Earnings quality refers to the extent to which current earnings predict future earnings. \\\"High-quality\\\" earnings are expected to persist, while \\\"low-quality\\\" earnings do not. A higher score means a higher earnings quality</p><p>Finnhub uses a proprietary model which takes into consideration 4 criteria:</p> <ul style=\\\"list-style-type: unset; margin-left: 30px;\\\"><li>Profitability</li><li>Growth</li><li>Cash Generation & Capital Allocation</li><li>Leverage</li></ul><br/><p>We then compare the metrics of each company in each category against its peers in the same industry to gauge how quality its earnings is.</p>\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/earnings-quality-score\",\"query\":{\"symbol\":\"string\",\"freq\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads company earnings quality score"
+  },
+  {
+   "key": "GET /covid19/us",
+   "searchable": "GET /covid19/us COVID-19 Get real-time updates on the number of COVID-19 (Corona virus) cases in the US with a state-by-state breakdown. Data is sourced from CDC and reputable sources. You can also access this API <a href=\"https://rapidapi.com/Finnhub/api/finnhub-real-time-covid-19\" target=\"_blank\" rel=\"nofollow\">here</a>",
+   "content": "{\"summary\":\"COVID-19\",\"description\":\"Get real-time updates on the number of COVID-19 (Corona virus) cases in the US with a state-by-state breakdown. Data is sourced from CDC and reputable sources. You can also access this API <a href=\\\"https://rapidapi.com/Finnhub/api/finnhub-real-time-covid-19\\\" target=\\\"_blank\\\" rel=\\\"nofollow\\\">here</a>\",\"api\":{\"method\":\"GET\",\"path\":\"/covid19/us\"}}",
+   "hitl": false,
+   "label": "reads COVID-19"
+  },
+  {
+   "key": "GET /fda-advisory-committee-calendar",
+   "searchable": "GET /fda-advisory-committee-calendar FDA Committee Meeting Calendar FDA's advisory committees are established to provide functions which support the agency's mission of protecting and promoting the public health, while meeting the requirements set forth in the Federal Advisory Committee Act. Committees are either mandated by statute or established at the discretion of the Department of Health and Human Services. Each committee is subject to renewal at two-year intervals unless the committee charter states otherwise.",
+   "content": "{\"summary\":\"FDA Committee Meeting Calendar\",\"description\":\"FDA's advisory committees are established to provide functions which support the agency's mission of protecting and promoting the public health, while meeting the requirements set forth in the Federal Advisory Committee Act. Committees are either mandated by statute or established at the discretion of the Department of Health and Human Services. Each committee is subject to renewal at two-year intervals unless the committee charter states otherwise.\",\"api\":{\"method\":\"GET\",\"path\":\"/fda-advisory-committee-calendar\"}}",
+   "hitl": false,
+   "label": "reads FDA committee meeting calendar"
+  },
+  {
+   "key": "GET /stock/uspto-patent",
+   "searchable": "GET /stock/uspto-patent USPTO Patents List USPTO patents for companies. Limit to 250 records per API call. symbol from to",
+   "content": "{\"summary\":\"USPTO Patents\",\"description\":\"List USPTO patents for companies. Limit to 250 records per API call.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/uspto-patent\",\"query\":{\"symbol\":\"string\",\"from\":\"string\",\"to\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads USPTO Patents"
+  },
+  {
+   "key": "GET /stock/visa-application",
+   "searchable": "GET /stock/visa-application H1-B Visa Application Get a list of H1-B and Permanent visa applications for companies from the DOL. The data is updated quarterly. symbol from to",
+   "content": "{\"summary\":\"H1-B Visa Application\",\"description\":\"Get a list of H1-B and Permanent visa applications for companies from the DOL. The data is updated quarterly.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/visa-application\",\"query\":{\"symbol\":\"string\",\"from\":\"string\",\"to\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads H1-B visa application"
+  },
+  {
+   "key": "GET /stock/lobbying",
+   "searchable": "GET /stock/lobbying Senate Lobbying Get a list of reported lobbying activities in the Senate and the House. symbol from to",
+   "content": "{\"summary\":\"Senate Lobbying\",\"description\":\"Get a list of reported lobbying activities in the Senate and the House.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/lobbying\",\"query\":{\"symbol\":\"string\",\"from\":\"string\",\"to\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads senate Lobbying"
+  },
+  {
+   "key": "GET /stock/usa-spending",
+   "searchable": "GET /stock/usa-spending USA Spending <p>Get a list of government's spending activities from USASpending dataset for public companies. This dataset can help you identify companies that win big government contracts which is extremely important for industries such as Defense, Aerospace, and Education. Only recent data is available via the API.</p><p>For historical data, you can download it here: <a href=\"/api/v1/stock/usa-spending?fileId=before_2021&token=\" target=\"_blank\">Pre-2021</a>, <a href=\"/api/v1/stock/usa-spending?fileId=2021&token=\" target=\"_blank\">2021</a>, <a href=\"/api/v1/stock/usa-spending?fileId=2022&token=\" target=\"_blank\">2022</a>, <a href=\"/api/v1/stock/usa-spending?fileId=2023&token=\" target=\"_blank\">2023</a>, <a href=\"/api/v1/stock/usa-spending?fileId=2024&token=\" target=\"_blank\">2024</a></p> symbol from to",
+   "content": "{\"summary\":\"USA Spending\",\"description\":\"<p>Get a list of government's spending activities from USASpending dataset for public companies. This dataset can help you identify companies that win big government contracts which is extremely important for industries such as Defense, Aerospace, and Education. Only recent data is available via the API.</p><p>For historical data, you can download it here: <a href=\\\"/api/v1/stock/usa-spending?fileId=before_2021&token=\\\" target=\\\"_blank\\\">Pre-2021</a>, <a href=\\\"/api/v1/stock/usa-spending?fileId=2021&token=\\\" target=\\\"_blank\\\">2021</a>, <a href=\\\"/api/v1/stock/usa-spending?fileId=2022&token=\\\" target=\\\"_blank\\\">2022</a>, <a href=\\\"/api/v1/stock/usa-spending?fileId=2023&token=\\\" target=\\\"_blank\\\">2023</a>, <a href=\\\"/api/v1/stock/usa-spending?fileId=2024&token=\\\" target=\\\"_blank\\\">2024</a></p>\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/usa-spending\",\"query\":{\"symbol\":\"string\",\"from\":\"string\",\"to\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads USA Spending"
+  },
+  {
+   "key": "GET /stock/congressional-trading",
+   "searchable": "GET /stock/congressional-trading Congressional Trading Get stock trades data disclosed by members of congress. symbol from to",
+   "content": "{\"summary\":\"Congressional Trading\",\"description\":\"Get stock trades data disclosed by members of congress.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/congressional-trading\",\"query\":{\"symbol\":\"string\",\"from\":\"string\",\"to\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads congressional Trading"
+  },
+  {
+   "key": "GET /bond/profile",
+   "searchable": "GET /bond/profile Bond Profile Get general information of a bond. You can query by FIGI, ISIN or CUSIP. A list of supported bonds can be found <a href=\"/api/v1/bond/list?type=csv&token=\" target=\"_blank\">here</a>. isin cusip figi",
+   "content": "{\"summary\":\"Bond Profile\",\"description\":\"Get general information of a bond. You can query by FIGI, ISIN or CUSIP. A list of supported bonds can be found <a href=\\\"/api/v1/bond/list?type=csv&token=\\\" target=\\\"_blank\\\">here</a>.\",\"api\":{\"method\":\"GET\",\"path\":\"/bond/profile\",\"query\":{\"isin?\":\"string\",\"cusip?\":\"string\",\"figi?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads bond Profile"
+  },
+  {
+   "key": "GET /bond/price",
+   "searchable": "GET /bond/price Bond price data <p>Get bond's price data. The following datasets are supported:</p><table class=\"table table-hover\">\n  <thead>\n    <tr>\n      <th>Exchange</th>\n      <th>Segment</th>\n      <th>Delay</th>\n    </tr>\n  </thead>\n  <tbody>\n  <tr>\n      <td class=\"text-blue\">US Government Bonds</td>\n      <td>Government Bonds</td>\n      <td>End-of-day</td>\n    </tr>\n    <tr>\n      <td class=\"text-blue\">FINRA Trace</td>\n      <td>BTDS: US Corporate Bonds</td>\n      <td>Delayed 4h</td>\n    </tr>\n    <tr>\n      <td class=\"text-blue\">FINRA Trace</td>\n      <td>144A Bonds</td>\n      <td>Delayed 4h</td>\n    </tr>\n    <tr>\n  \t  <td class=\"text-blue\">International Bonds</td>\n      <td>International Bonds</td>\n      <td>End-of-day</td>\n    </tr>\n</tbody>\n</table> isin from to",
+   "content": "{\"summary\":\"Bond price data\",\"description\":\"<p>Get bond's price data. The following datasets are supported:</p><table class=\\\"table table-hover\\\">\\n  <thead>\\n    <tr>\\n      <th>Exchange</th>\\n      <th>Segment</th>\\n      <th>Delay</th>\\n    </tr>\\n  </thead>\\n  <tbody>\\n  <tr>\\n      <td class=\\\"text-blue\\\">US Government Bonds</td>\\n      <td>Government Bonds</td>\\n      <td>End-of-day</td>\\n    </tr>\\n    <tr>\\n      <td class=\\\"text-blue\\\">FINRA Trace</td>\\n      <td>BTDS: US Corporate Bonds</td>\\n      <td>Delayed 4h</td>\\n    </tr>\\n    <tr>\\n      <td class=\\\"text-blue\\\">FINRA Trace</td>\\n      <td>144A Bonds</td>\\n      <td>Delayed 4h</td>\\n    </tr>\\n    <tr>\\n  \\t  <td class=\\\"text-blue\\\">International Bonds</td>\\n      <td>International Bonds</td>\\n      <td>End-of-day</td>\\n    </tr>\\n</tbody>\\n</table>\",\"api\":{\"method\":\"GET\",\"path\":\"/bond/price\",\"query\":{\"isin\":\"string\",\"from\":\"integer\",\"to\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads bond price data"
+  },
+  {
+   "key": "GET /bond/tick",
+   "searchable": "GET /bond/tick Bond Tick Data <p>Get trade-level data for bonds. The following datasets are supported:</p><table class=\"table table-hover\">\n  <thead>\n    <tr>\n      <th>Exchange</th>\n      <th>Segment</th>\n      <th>Delay</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td class=\"text-blue\">FINRA Trace</th>\n      <td>BTDS: US Corporate Bonds</td>\n      <td>Delayed 4h</td>\n    </tr>\n    <tr>\n      <td class=\"text-blue\">FINRA Trace</th>\n      <td>144A Bonds</td>\n      <td>Delayed 4h</td>\n    </tr>\n  </tbody>\n</table> isin date limit skip exchange",
+   "content": "{\"summary\":\"Bond Tick Data\",\"description\":\"<p>Get trade-level data for bonds. The following datasets are supported:</p><table class=\\\"table table-hover\\\">\\n  <thead>\\n    <tr>\\n      <th>Exchange</th>\\n      <th>Segment</th>\\n      <th>Delay</th>\\n    </tr>\\n  </thead>\\n  <tbody>\\n    <tr>\\n      <td class=\\\"text-blue\\\">FINRA Trace</th>\\n      <td>BTDS: US Corporate Bonds</td>\\n      <td>Delayed 4h</td>\\n    </tr>\\n    <tr>\\n      <td class=\\\"text-blue\\\">FINRA Trace</th>\\n      <td>144A Bonds</td>\\n      <td>Delayed 4h</td>\\n    </tr>\\n  </tbody>\\n</table>\",\"api\":{\"method\":\"GET\",\"path\":\"/bond/tick\",\"query\":{\"isin\":\"string\",\"date\":\"string\",\"limit\":\"integer\",\"skip\":\"integer\",\"exchange\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads bond tick data"
+  },
+  {
+   "key": "GET /bond/yield-curve",
+   "searchable": "GET /bond/yield-curve Bond Yield Curve Get yield curve data for Treasury bonds. code",
+   "content": "{\"summary\":\"Bond Yield Curve\",\"description\":\"Get yield curve data for Treasury bonds.\",\"api\":{\"method\":\"GET\",\"path\":\"/bond/yield-curve\",\"query\":{\"code\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads bond yield curve"
+  },
+  {
+   "key": "GET /bank-branch",
+   "searchable": "GET /bank-branch Bank Branch List Retrieve list of US bank branches information for a given symbol. symbol",
+   "content": "{\"summary\":\"Bank Branch List\",\"description\":\"Retrieve list of US bank branches information for a given symbol.\",\"api\":{\"method\":\"GET\",\"path\":\"/bank-branch\",\"query\":{\"symbol\":\"any\"}}}",
+   "hitl": false,
+   "label": "reads bank branch list"
+  },
+  {
+   "key": "GET /airline/price-index",
+   "searchable": "GET /airline/price-index Airline Price Index <p>The Flight Ticket Price Index API provides comprehensive data on airline ticket prices, including the average daily ticket price and its percentage change (price index). This data, collected weekly and projected two weeks ahead, aggregates daily prices and indexes from the 50 busiest and largest airports across the USA. The dataset includes detailed information on airlines, dates, and average ticket prices, offering valuable insights for market analysis and pricing strategies.</p><p>The price index is calculated as percentage change of average daily ticket price from the previous weekly reading. Raw ticket prices data is available for Enterprise users. <a href=\"mailto:support@finnhub.io\">Contact us</a> to inquire about the raw price data.</p> airline from to",
+   "content": "{\"summary\":\"Airline Price Index\",\"description\":\"<p>The Flight Ticket Price Index API provides comprehensive data on airline ticket prices, including the average daily ticket price and its percentage change (price index). This data, collected weekly and projected two weeks ahead, aggregates daily prices and indexes from the 50 busiest and largest airports across the USA. The dataset includes detailed information on airlines, dates, and average ticket prices, offering valuable insights for market analysis and pricing strategies.</p><p>The price index is calculated as percentage change of average daily ticket price from the previous weekly reading. Raw ticket prices data is available for Enterprise users. <a href=\\\"mailto:support@finnhub.io\\\">Contact us</a> to inquire about the raw price data.</p>\",\"api\":{\"method\":\"GET\",\"path\":\"/airline/price-index\",\"query\":{\"airline\":\"string\",\"from\":\"string\",\"to\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads airline price index"
+  },
+  {
+   "key": "GET /country",
+   "searchable": "GET /country Country Metadata List all countries and metadata.",
+   "content": "{\"summary\":\"Country Metadata\",\"description\":\"List all countries and metadata.\",\"api\":{\"method\":\"GET\",\"path\":\"/country\"}}",
+   "hitl": false,
+   "label": "reads country Metadata"
+  },
+  {
+   "key": "GET /calendar/economic",
+   "searchable": "GET /calendar/economic Economic Calendar <p>Get recent and upcoming economic releases.</p><p>Historical events and surprises are available for Enterprise clients.</p> from to",
+   "content": "{\"summary\":\"Economic Calendar\",\"description\":\"<p>Get recent and upcoming economic releases.</p><p>Historical events and surprises are available for Enterprise clients.</p>\",\"api\":{\"method\":\"GET\",\"path\":\"/calendar/economic\",\"query\":{\"from?\":\"string\",\"to?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads economic Calendar"
+  },
+  {
+   "key": "GET /economic/code",
+   "searchable": "GET /economic/code Economic Code List codes of supported economic data.",
+   "content": "{\"summary\":\"Economic Code\",\"description\":\"List codes of supported economic data.\",\"api\":{\"method\":\"GET\",\"path\":\"/economic/code\"}}",
+   "hitl": false,
+   "label": "reads economic Code"
+  },
+  {
+   "key": "GET /economic",
+   "searchable": "GET /economic Economic Data Get economic data. code",
+   "content": "{\"summary\":\"Economic Data\",\"description\":\"Get economic data.\",\"api\":{\"method\":\"GET\",\"path\":\"/economic\",\"query\":{\"code\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads economic Data"
+  },
+  {
+   "key": "GET /stock/international-filings",
+   "searchable": "GET /stock/international-filings International Filings List filings for international companies. Limit to 500 documents at a time. These are the documents we use to source our fundamental data. Enterprise clients who need access to the full filings for global markets should contact us for the access. symbol country from to",
+   "content": "{\"summary\":\"International Filings\",\"description\":\"List filings for international companies. Limit to 500 documents at a time. These are the documents we use to source our fundamental data. Enterprise clients who need access to the full filings for global markets should contact us for the access.\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/international-filings\",\"query\":{\"symbol?\":\"string\",\"country?\":\"string\",\"from?\":\"string\",\"to?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads international Filings"
+  },
+  {
+   "key": "GET /stock/revenue-breakdown2",
+   "searchable": "GET /stock/revenue-breakdown2 Revenue Breakdown & KPI <p>Get standardized revenue breakdown and KPIs data for 30,000+ global companies.</p> symbol",
+   "content": "{\"summary\":\"Revenue Breakdown & KPI\",\"description\":\"<p>Get standardized revenue breakdown and KPIs data for 30,000+ global companies.</p>\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/revenue-breakdown2\",\"query\":{\"symbol\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads revenue Breakdown & KPI"
+  },
+  {
+   "key": "GET /stock/newsroom",
+   "searchable": "GET /stock/newsroom Newsroom <p>Get latest articles posted directly on the companies' newsroom and investor relations page. Newsroom API along with the Press Releases API provide a comprehensive text-based dataset directly from the company. We currently cover 1,250 US Companies with this dataset.</p> symbol from to",
+   "content": "{\"summary\":\"Newsroom\",\"description\":\"<p>Get latest articles posted directly on the companies' newsroom and investor relations page. Newsroom API along with the Press Releases API provide a comprehensive text-based dataset directly from the company. We currently cover 1,250 US Companies with this dataset.</p>\",\"api\":{\"method\":\"GET\",\"path\":\"/stock/newsroom\",\"query\":{\"symbol\":\"string\",\"from?\":\"string\",\"to?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads newsroom"
+  },
+  {
+   "key": "POST /ai-chat",
+   "searchable": "POST /ai-chat AI Copilot <p>Chat with our AI copilot trained on the extensive Finnhub's global data. You can ask it any finance-related questions just like with other LLM models and receive results in texts and widgets.</p> messages stream",
+   "content": "{\"summary\":\"AI Copilot\",\"description\":\"<p>Chat with our AI copilot trained on the extensive Finnhub's global data. You can ask it any finance-related questions just like with other LLM models and receive results in texts and widgets.</p>\",\"api\":{\"method\":\"POST\",\"path\":\"/ai-chat\",\"body\":{\"messages\":[{\"role?\":\"string\",\"content?\":\"string\"}],\"stream?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates AI Copilot"
+  },
+  {
+   "key": "POST /global-filings/search",
+   "searchable": "POST /global-filings/search Global Filings Search <p>Search for best-matched filings across global companies' filings, transcripts and press releases. You can filter by anything from symbol, ISIN to form type, and document sources.</p><p>This endpoint will return a list of documents that match your search criteria. If you would like to get the excerpts as well, please set <code>highlighted</code> to <code>true</code>. Once you have the list of documents, you can get a list of excerpts and positions to highlight the document using the <code>/search-in-filing</code> endpoint</p> query isins cusips ciks sedarIds chIds symbols sedols sources forms gics naics exhibits exchanges countries acts caps fromDate toDate page sort highlighted",
+   "content": "{\"summary\":\"Global Filings Search\",\"description\":\"<p>Search for best-matched filings across global companies' filings, transcripts and press releases. You can filter by anything from symbol, ISIN to form type, and document sources.</p><p>This endpoint will return a list of documents that match your search criteria. If you would like to get the excerpts as well, please set <code>highlighted</code> to <code>true</code>. Once you have the list of documents, you can get a list of excerpts and positions to highlight the document using the <code>/search-in-filing</code> endpoint</p>\",\"api\":{\"method\":\"POST\",\"path\":\"/global-filings/search\",\"body\":{\"query\":\"string\",\"isins?\":\"string\",\"cusips?\":\"string\",\"ciks?\":\"string\",\"sedarIds?\":\"string\",\"chIds?\":\"string\",\"symbols?\":\"string\",\"sedols?\":\"string\",\"sources?\":\"string\",\"forms?\":\"string\",\"gics?\":\"string\",\"naics?\":\"string\",\"exhibits?\":\"string\",\"exchanges?\":\"string\",\"countries?\":\"string\",\"acts?\":\"string\",\"caps?\":\"string\",\"fromDate?\":\"string\",\"toDate?\":\"string\",\"page?\":\"string\",\"sort?\":\"string\",\"highlighted?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "searches global filings search"
+  },
+  {
+   "key": "POST /global-filings/search-in-filing",
+   "searchable": "POST /global-filings/search-in-filing Search In Filing <p>Get a list of excerpts and highlight positions within a document using your query.</p> query filingId",
+   "content": "{\"summary\":\"Search In Filing\",\"description\":\"<p>Get a list of excerpts and highlight positions within a document using your query.</p>\",\"api\":{\"method\":\"POST\",\"path\":\"/global-filings/search-in-filing\",\"body\":{\"query\":\"string\",\"filingId\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches in Filing"
+  },
+  {
+   "key": "GET /global-filings/filter",
+   "searchable": "GET /global-filings/filter Search Filter <p>Get available values for each filter in search body.</p> field source",
+   "content": "{\"summary\":\"Search Filter\",\"description\":\"<p>Get available values for each filter in search body.</p>\",\"api\":{\"method\":\"GET\",\"path\":\"/global-filings/filter\",\"query\":{\"field\":\"string\",\"source?\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches filter"
+  },
+  {
+   "key": "GET /global-filings/download",
+   "searchable": "GET /global-filings/download Download Filings <p>Download filings using document ids.</p> documentId",
+   "content": "{\"summary\":\"Download Filings\",\"description\":\"<p>Download filings using document ids.</p>\",\"api\":{\"method\":\"GET\",\"path\":\"/global-filings/download\",\"query\":{\"documentId\":\"string\"}}}",
+   "hitl": false,
+   "label": "downloads filings"
+  }
+ ]
+}

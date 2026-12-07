@@ -1,0 +1,703 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.spotify.com/v1",
+  "version": "1.0.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.spotify.com"
+  ],
+  "allowed_headers": [],
+  "type": "oauth",
+  "grant": "authorization_code",
+  "authorize_url": "https://accounts.spotify.com/authorize",
+  "token_url": "https://accounts.spotify.com/api/token",
+  "scopes": [
+   "user-read-private",
+   "user-library-read",
+   "user-library-modify",
+   "playlist-read-private",
+   "playlist-modify-private",
+   "playlist-modify-public",
+   "user-read-playback-state",
+   "user-modify-playback-state",
+   "user-read-recently-played",
+   "user-top-read"
+  ]
+ },
+ "documents": [
+  {
+   "key": "GET /albums/{id}",
+   "searchable": "GET /albums/{id} Get Album\n Get Spotify catalog information for a single album.\n id market",
+   "content": "{\"summary\":\"Get Album\\n\",\"description\":\"Get Spotify catalog information for a single album.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/albums/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"market?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets album"
+  },
+  {
+   "key": "GET /albums",
+   "searchable": "GET /albums Get Several Albums\n Get Spotify catalog information for multiple albums identified by their Spotify IDs.\n ids market",
+   "content": "{\"summary\":\"Get Several Albums\\n\",\"description\":\"Get Spotify catalog information for multiple albums identified by their Spotify IDs.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/albums\",\"query\":{\"ids\":\"string\",\"market?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets several albums"
+  },
+  {
+   "key": "GET /albums/{id}/tracks",
+   "searchable": "GET /albums/{id}/tracks Get Album Tracks\n Get Spotify catalog information about an album’s tracks.\nOptional parameters can be used to limit the number of tracks returned.\n id market limit offset",
+   "content": "{\"summary\":\"Get Album Tracks\\n\",\"description\":\"Get Spotify catalog information about an album’s tracks.\\nOptional parameters can be used to limit the number of tracks returned.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/albums/{id}/tracks\",\"path_params\":{\"id\":\"string\"},\"query\":{\"market?\":\"string\",\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets album tracks"
+  },
+  {
+   "key": "GET /artists/{id}",
+   "searchable": "GET /artists/{id} Get Artist\n Get Spotify catalog information for a single artist identified by their unique Spotify ID.\n id",
+   "content": "{\"summary\":\"Get Artist\\n\",\"description\":\"Get Spotify catalog information for a single artist identified by their unique Spotify ID.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/artists/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets artist"
+  },
+  {
+   "key": "GET /artists",
+   "searchable": "GET /artists Get Several Artists\n Get Spotify catalog information for several artists based on their Spotify IDs.\n ids",
+   "content": "{\"summary\":\"Get Several Artists\\n\",\"description\":\"Get Spotify catalog information for several artists based on their Spotify IDs.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/artists\",\"query\":{\"ids\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets several artists"
+  },
+  {
+   "key": "GET /artists/{id}/albums",
+   "searchable": "GET /artists/{id}/albums Get Artist's Albums\n Get Spotify catalog information about an artist's albums.\n id include_groups market limit offset",
+   "content": "{\"summary\":\"Get Artist's Albums\\n\",\"description\":\"Get Spotify catalog information about an artist's albums.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/artists/{id}/albums\",\"path_params\":{\"id\":\"string\"},\"query\":{\"include_groups?\":\"string\",\"market?\":\"string\",\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets artist's albums"
+  },
+  {
+   "key": "GET /artists/{id}/top-tracks",
+   "searchable": "GET /artists/{id}/top-tracks Get Artist's Top Tracks\n Get Spotify catalog information about an artist's top tracks by country.\n id market",
+   "content": "{\"summary\":\"Get Artist's Top Tracks\\n\",\"description\":\"Get Spotify catalog information about an artist's top tracks by country.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/artists/{id}/top-tracks\",\"path_params\":{\"id\":\"string\"},\"query\":{\"market?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets artist's top tracks"
+  },
+  {
+   "key": "GET /artists/{id}/related-artists",
+   "searchable": "GET /artists/{id}/related-artists Get Artist's Related Artists\n Get Spotify catalog information about artists similar to a given artist. Similarity is based on analysis of the Spotify community's listening history.\n id",
+   "content": "{\"summary\":\"Get Artist's Related Artists\\n\",\"description\":\"Get Spotify catalog information about artists similar to a given artist. Similarity is based on analysis of the Spotify community's listening history.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/artists/{id}/related-artists\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets artist's related artists"
+  },
+  {
+   "key": "GET /shows/{id}",
+   "searchable": "GET /shows/{id} Get Show\n Get Spotify catalog information for a single show identified by its\nunique Spotify ID.\n market id",
+   "content": "{\"summary\":\"Get Show\\n\",\"description\":\"Get Spotify catalog information for a single show identified by its\\nunique Spotify ID.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/shows/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"market?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets show"
+  },
+  {
+   "key": "GET /shows",
+   "searchable": "GET /shows Get Several Shows\n Get Spotify catalog information for several shows based on their Spotify IDs.\n market ids",
+   "content": "{\"summary\":\"Get Several Shows\\n\",\"description\":\"Get Spotify catalog information for several shows based on their Spotify IDs.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/shows\",\"query\":{\"market?\":\"string\",\"ids\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets several shows"
+  },
+  {
+   "key": "GET /shows/{id}/episodes",
+   "searchable": "GET /shows/{id}/episodes Get Show Episodes\n Get Spotify catalog information about an show’s episodes. Optional parameters can be used to limit the number of episodes returned.\n id market limit offset",
+   "content": "{\"summary\":\"Get Show Episodes\\n\",\"description\":\"Get Spotify catalog information about an show’s episodes. Optional parameters can be used to limit the number of episodes returned.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/shows/{id}/episodes\",\"path_params\":{\"id\":\"string\"},\"query\":{\"market?\":\"string\",\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets show episodes"
+  },
+  {
+   "key": "GET /episodes/{id}",
+   "searchable": "GET /episodes/{id} Get Episode\n Get Spotify catalog information for a single episode identified by its\nunique Spotify ID.\n id market",
+   "content": "{\"summary\":\"Get Episode\\n\",\"description\":\"Get Spotify catalog information for a single episode identified by its\\nunique Spotify ID.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/episodes/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"market?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets episode"
+  },
+  {
+   "key": "GET /episodes",
+   "searchable": "GET /episodes Get Several Episodes\n Get Spotify catalog information for several episodes based on their Spotify IDs.\n ids market",
+   "content": "{\"summary\":\"Get Several Episodes\\n\",\"description\":\"Get Spotify catalog information for several episodes based on their Spotify IDs.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/episodes\",\"query\":{\"ids\":\"string\",\"market?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets several episodes"
+  },
+  {
+   "key": "GET /audiobooks/{id}",
+   "searchable": "GET /audiobooks/{id} Get an Audiobook\n Get Spotify catalog information for a single audiobook. Audiobooks are only available within the US, UK, Canada, Ireland, New Zealand and Australia markets.\n id market",
+   "content": "{\"summary\":\"Get an Audiobook\\n\",\"description\":\"Get Spotify catalog information for a single audiobook. Audiobooks are only available within the US, UK, Canada, Ireland, New Zealand and Australia markets.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/audiobooks/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"market?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an Audiobook"
+  },
+  {
+   "key": "GET /audiobooks",
+   "searchable": "GET /audiobooks Get Several Audiobooks\n Get Spotify catalog information for several audiobooks identified by their Spotify IDs. Audiobooks are only available within the US, UK, Canada, Ireland, New Zealand and Australia markets.\n ids market",
+   "content": "{\"summary\":\"Get Several Audiobooks\\n\",\"description\":\"Get Spotify catalog information for several audiobooks identified by their Spotify IDs. Audiobooks are only available within the US, UK, Canada, Ireland, New Zealand and Australia markets.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/audiobooks\",\"query\":{\"ids\":\"string\",\"market?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets several audiobooks"
+  },
+  {
+   "key": "GET /audiobooks/{id}/chapters",
+   "searchable": "GET /audiobooks/{id}/chapters Get Audiobook Chapters\n Get Spotify catalog information about an audiobook's chapters. Audiobooks are only available within the US, UK, Canada, Ireland, New Zealand and Australia markets.\n id market limit offset",
+   "content": "{\"summary\":\"Get Audiobook Chapters\\n\",\"description\":\"Get Spotify catalog information about an audiobook's chapters. Audiobooks are only available within the US, UK, Canada, Ireland, New Zealand and Australia markets.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/audiobooks/{id}/chapters\",\"path_params\":{\"id\":\"string\"},\"query\":{\"market?\":\"string\",\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets audiobook chapters"
+  },
+  {
+   "key": "GET /me/audiobooks",
+   "searchable": "GET /me/audiobooks Get User's Saved Audiobooks\n Get a list of the audiobooks saved in the current Spotify user's 'Your Music' library.\n limit offset",
+   "content": "{\"summary\":\"Get User's Saved Audiobooks\\n\",\"description\":\"Get a list of the audiobooks saved in the current Spotify user's 'Your Music' library.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me/audiobooks\",\"query\":{\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets user's saved audiobooks"
+  },
+  {
+   "key": "PUT /me/audiobooks",
+   "searchable": "PUT /me/audiobooks Save Audiobooks for Current User\n Save one or more audiobooks to the current Spotify user's library.\n\n**Note:** This endpoint is deprecated. Use [Save Items to Library](/documentation/web-api/reference/save-library-items) instead.\n ids",
+   "content": "{\"summary\":\"Save Audiobooks for Current User\\n\",\"description\":\"Save one or more audiobooks to the current Spotify user's library.\\n\\n**Note:** This endpoint is deprecated. Use [Save Items to Library](/documentation/web-api/reference/save-library-items) instead.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/me/audiobooks\",\"query\":{\"ids\":\"string\"}}}",
+   "hitl": true,
+   "label": "saves audiobooks for current user"
+  },
+  {
+   "key": "DELETE /me/audiobooks",
+   "searchable": "DELETE /me/audiobooks Remove User's Saved Audiobooks\n Remove one or more audiobooks from the Spotify user's library.\n\n**Note:** This endpoint is deprecated. Use [Remove Items from Library](/documentation/web-api/reference/remove-library-items) instead.\n ids",
+   "content": "{\"summary\":\"Remove User's Saved Audiobooks\\n\",\"description\":\"Remove one or more audiobooks from the Spotify user's library.\\n\\n**Note:** This endpoint is deprecated. Use [Remove Items from Library](/documentation/web-api/reference/remove-library-items) instead.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/me/audiobooks\",\"query\":{\"ids\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes user's saved audiobooks"
+  },
+  {
+   "key": "GET /me/audiobooks/contains",
+   "searchable": "GET /me/audiobooks/contains Check User's Saved Audiobooks\n Check if one or more audiobooks are already saved in the current Spotify user's library.\n\n**Note:** This endpoint is deprecated. Use [Check User's Saved Items](/documentation/web-api/reference/check-library-contains) instead.\n ids",
+   "content": "{\"summary\":\"Check User's Saved Audiobooks\\n\",\"description\":\"Check if one or more audiobooks are already saved in the current Spotify user's library.\\n\\n**Note:** This endpoint is deprecated. Use [Check User's Saved Items](/documentation/web-api/reference/check-library-contains) instead.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me/audiobooks/contains\",\"query\":{\"ids\":\"string\"}}}",
+   "hitl": false,
+   "label": "checks user's saved audiobooks"
+  },
+  {
+   "key": "GET /chapters/{id}",
+   "searchable": "GET /chapters/{id} Get a Chapter\n Get Spotify catalog information for a single audiobook chapter. Chapters are only available within the US, UK, Canada, Ireland, New Zealand and Australia markets.\n id market",
+   "content": "{\"summary\":\"Get a Chapter\\n\",\"description\":\"Get Spotify catalog information for a single audiobook chapter. Chapters are only available within the US, UK, Canada, Ireland, New Zealand and Australia markets.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/chapters/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"market?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a Chapter"
+  },
+  {
+   "key": "GET /chapters",
+   "searchable": "GET /chapters Get Several Chapters\n Get Spotify catalog information for several audiobook chapters identified by their Spotify IDs. Chapters are only available within the US, UK, Canada, Ireland, New Zealand and Australia markets.\n ids market",
+   "content": "{\"summary\":\"Get Several Chapters\\n\",\"description\":\"Get Spotify catalog information for several audiobook chapters identified by their Spotify IDs. Chapters are only available within the US, UK, Canada, Ireland, New Zealand and Australia markets.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/chapters\",\"query\":{\"ids\":\"string\",\"market?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets several chapters"
+  },
+  {
+   "key": "GET /tracks/{id}",
+   "searchable": "GET /tracks/{id} Get Track\n Get Spotify catalog information for a single track identified by its\nunique Spotify ID.\n id market",
+   "content": "{\"summary\":\"Get Track\\n\",\"description\":\"Get Spotify catalog information for a single track identified by its\\nunique Spotify ID.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/tracks/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"market?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets track"
+  },
+  {
+   "key": "GET /tracks",
+   "searchable": "GET /tracks Get Several Tracks\n Get Spotify catalog information for multiple tracks based on their Spotify IDs.\n market ids",
+   "content": "{\"summary\":\"Get Several Tracks\\n\",\"description\":\"Get Spotify catalog information for multiple tracks based on their Spotify IDs.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/tracks\",\"query\":{\"market?\":\"string\",\"ids\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets several tracks"
+  },
+  {
+   "key": "GET /search",
+   "searchable": "GET /search Search for Item\n Get Spotify catalog information about albums, artists, playlists, tracks, shows, episodes or audiobooks\nthat match a keyword string. Audiobooks are only available within the US, UK, Canada, Ireland, New Zealand and Australia markets.\n q type market limit offset include_external",
+   "content": "{\"summary\":\"Search for Item\\n\",\"description\":\"Get Spotify catalog information about albums, artists, playlists, tracks, shows, episodes or audiobooks\\nthat match a keyword string. Audiobooks are only available within the US, UK, Canada, Ireland, New Zealand and Australia markets.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/search\",\"query\":{\"q\":\"string\",\"type\":[[\"album\",\"artist\",\"playlist\",\"track\",\"show\",\"episode\",\"audiobook\"]],\"market?\":\"string\",\"limit?\":\"integer\",\"offset?\":\"integer\",\"include_external?\":[\"audio\"]}}}",
+   "hitl": false,
+   "label": "searches for Item"
+  },
+  {
+   "key": "GET /me",
+   "searchable": "GET /me Get Current User's Profile\n Get detailed profile information about the current user (including the\ncurrent user's username).",
+   "content": "{\"summary\":\"Get Current User's Profile\\n\",\"description\":\"Get detailed profile information about the current user (including the\\ncurrent user's username).\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me\"}}",
+   "hitl": false,
+   "label": "gets current user's profile"
+  },
+  {
+   "key": "GET /playlists/{playlist_id}",
+   "searchable": "GET /playlists/{playlist_id} Get Playlist\n Get a playlist owned by a Spotify user.\n playlist_id market fields additional_types",
+   "content": "{\"summary\":\"Get Playlist\\n\",\"description\":\"Get a playlist owned by a Spotify user.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/playlists/{playlist_id}\",\"path_params\":{\"playlist_id\":\"string\"},\"query\":{\"market?\":\"string\",\"fields?\":\"string\",\"additional_types?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets playlist"
+  },
+  {
+   "key": "PUT /playlists/{playlist_id}",
+   "searchable": "PUT /playlists/{playlist_id} Change Playlist Details\n Change a playlist's name and public/private state. (The user must, of\ncourse, own the playlist.)\n playlist_id name public collaborative description",
+   "content": "{\"summary\":\"Change Playlist Details\\n\",\"description\":\"Change a playlist's name and public/private state. (The user must, of\\ncourse, own the playlist.)\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/playlists/{playlist_id}\",\"path_params\":{\"playlist_id\":\"string\"},\"body\":{\"name?\":\"string\",\"public?\":\"boolean\",\"collaborative?\":\"boolean\",\"description?\":\"string\"}}}",
+   "hitl": true,
+   "label": "changes playlist details"
+  },
+  {
+   "key": "GET /playlists/{playlist_id}/tracks",
+   "searchable": "GET /playlists/{playlist_id}/tracks Get Playlist Items [DEPRECATED]\n **Deprecated:** Use [Get Playlist Items](/documentation/web-api/reference/get-playlists-items) instead.\n\nGet full details of the items of a playlist owned by a Spotify user.\n playlist_id market fields limit offset additional_types",
+   "content": "{\"summary\":\"Get Playlist Items [DEPRECATED]\\n\",\"description\":\"**Deprecated:** Use [Get Playlist Items](/documentation/web-api/reference/get-playlists-items) instead.\\n\\nGet full details of the items of a playlist owned by a Spotify user.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/playlists/{playlist_id}/tracks\",\"path_params\":{\"playlist_id\":\"string\"},\"query\":{\"market?\":\"string\",\"fields?\":\"string\",\"limit?\":\"integer\",\"offset?\":\"integer\",\"additional_types?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets playlist items [DEPRECATED]"
+  },
+  {
+   "key": "PUT /playlists/{playlist_id}/tracks",
+   "searchable": "PUT /playlists/{playlist_id}/tracks Update Playlist Items [DEPRECATED]\n **Deprecated:** Use [Update Playlist Items](/documentation/web-api/reference/reorder-or-replace-playlists-items) instead.\n\nEither reorder or replace items in a playlist depending on the request's parameters.\nTo reorder items, include `range_start`, `insert_before`, `range_length` and `snapshot_id` in the request's body.\nTo replace items, include `uris` as either a query parameter or in the request's body.\nReplacing items in a playlist will overwrite its existing items. This operation can be used for replacing or clearing items in a playlist.\n<br/>\n**Note**: Replace and reorder are mutually exclusive operations which share the same endpoint, but have different parameters.\nThese operations can't be applied together in a single request.\n playlist_id uris uris range_start insert_before range_length snapshot_id",
+   "content": "{\"summary\":\"Update Playlist Items [DEPRECATED]\\n\",\"description\":\"**Deprecated:** Use [Update Playlist Items](/documentation/web-api/reference/reorder-or-replace-playlists-items) instead.\\n\\nEither reorder or replace items in a playlist depending on the request's parameters.\\nTo reorder items, include `range_start`, `insert_before`, `range_length` and `snapshot_id` in the request's body.\\nTo replace items, include `uris` as either a query parameter or in the request's body.\\nReplacing items in a playlist will overwrite its existing items. This operation can be used for replacing or clearing items in a playlist.\\n<br/>\\n**Note**: Replace and reorder are mutually exclusive operations which share the same endpoint, but have different parameters.\\nThese operations can't be applied together in a single request.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/playlists/{playlist_id}/tracks\",\"path_params\":{\"playlist_id\":\"string\"},\"query\":{\"uris?\":\"string\"},\"body\":{\"uris?\":[\"string\"],\"range_start?\":\"integer\",\"insert_before?\":\"integer\",\"range_length?\":\"integer\",\"snapshot_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates playlist items [DEPRECATED]"
+  },
+  {
+   "key": "POST /playlists/{playlist_id}/tracks",
+   "searchable": "POST /playlists/{playlist_id}/tracks Add Items to Playlist [DEPRECATED]\n **Deprecated:** Use [Add Items to Playlist](/documentation/web-api/reference/add-items-to-playlist) instead.\n\nAdd one or more items to a user's playlist.\n playlist_id position uris uris position",
+   "content": "{\"summary\":\"Add Items to Playlist [DEPRECATED]\\n\",\"description\":\"**Deprecated:** Use [Add Items to Playlist](/documentation/web-api/reference/add-items-to-playlist) instead.\\n\\nAdd one or more items to a user's playlist.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/playlists/{playlist_id}/tracks\",\"path_params\":{\"playlist_id\":\"string\"},\"query\":{\"position?\":\"integer\",\"uris?\":\"string\"},\"body\":{\"uris?\":[\"string\"],\"position?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "adds items to playlist [DEPRECATED]"
+  },
+  {
+   "key": "DELETE /playlists/{playlist_id}/tracks",
+   "searchable": "DELETE /playlists/{playlist_id}/tracks Remove Playlist Items [DEPRECATED]\n **Deprecated:** Use [Remove Playlist Items](/documentation/web-api/reference/remove-items-playlist) instead.\n\nRemove one or more items from a user's playlist.\n playlist_id tracks snapshot_id",
+   "content": "{\"summary\":\"Remove Playlist Items [DEPRECATED]\\n\",\"description\":\"**Deprecated:** Use [Remove Playlist Items](/documentation/web-api/reference/remove-items-playlist) instead.\\n\\nRemove one or more items from a user's playlist.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/playlists/{playlist_id}/tracks\",\"path_params\":{\"playlist_id\":\"string\"},\"body\":{\"tracks\":[{\"uri?\":\"string\"}],\"snapshot_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes playlist items [DEPRECATED]"
+  },
+  {
+   "key": "GET /playlists/{playlist_id}/items",
+   "searchable": "GET /playlists/{playlist_id}/items Get Playlist Items\n Get full details of the items of a playlist owned by a Spotify user.\n\n**Note**: This endpoint is only accessible for playlists owned by the current user or playlists the user is a collaborator of. A `403 Forbidden` status code will be returned if the user is neither the owner nor a collaborator of the playlist.\n playlist_id market fields limit offset additional_types",
+   "content": "{\"summary\":\"Get Playlist Items\\n\",\"description\":\"Get full details of the items of a playlist owned by a Spotify user.\\n\\n**Note**: This endpoint is only accessible for playlists owned by the current user or playlists the user is a collaborator of. A `403 Forbidden` status code will be returned if the user is neither the owner nor a collaborator of the playlist.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/playlists/{playlist_id}/items\",\"path_params\":{\"playlist_id\":\"string\"},\"query\":{\"market?\":\"string\",\"fields?\":\"string\",\"limit?\":\"integer\",\"offset?\":\"integer\",\"additional_types?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets playlist items"
+  },
+  {
+   "key": "PUT /playlists/{playlist_id}/items",
+   "searchable": "PUT /playlists/{playlist_id}/items Update Playlist Items\n Either reorder or replace items in a playlist depending on the request's parameters.\nTo reorder items, include `range_start`, `insert_before`, `range_length` and `snapshot_id` in the request's body.\nTo replace items, include `uris` as either a query parameter or in the request's body.\nReplacing items in a playlist will overwrite its existing items. This operation can be used for replacing or clearing items in a playlist.\n<br/>\n**Note**: Replace and reorder are mutually exclusive operations which share the same endpoint, but have different parameters.\nThese operations can't be applied together in a single request.\n playlist_id uris uris range_start insert_before range_length snapshot_id",
+   "content": "{\"summary\":\"Update Playlist Items\\n\",\"description\":\"Either reorder or replace items in a playlist depending on the request's parameters.\\nTo reorder items, include `range_start`, `insert_before`, `range_length` and `snapshot_id` in the request's body.\\nTo replace items, include `uris` as either a query parameter or in the request's body.\\nReplacing items in a playlist will overwrite its existing items. This operation can be used for replacing or clearing items in a playlist.\\n<br/>\\n**Note**: Replace and reorder are mutually exclusive operations which share the same endpoint, but have different parameters.\\nThese operations can't be applied together in a single request.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/playlists/{playlist_id}/items\",\"path_params\":{\"playlist_id\":\"string\"},\"query\":{\"uris?\":\"string\"},\"body\":{\"uris?\":[\"string\"],\"range_start?\":\"integer\",\"insert_before?\":\"integer\",\"range_length?\":\"integer\",\"snapshot_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates playlist items"
+  },
+  {
+   "key": "POST /playlists/{playlist_id}/items",
+   "searchable": "POST /playlists/{playlist_id}/items Add Items to Playlist\n Add one or more items to a user's playlist.\n playlist_id position uris uris position",
+   "content": "{\"summary\":\"Add Items to Playlist\\n\",\"description\":\"Add one or more items to a user's playlist.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/playlists/{playlist_id}/items\",\"path_params\":{\"playlist_id\":\"string\"},\"query\":{\"position?\":\"integer\",\"uris?\":\"string\"},\"body\":{\"uris?\":[\"string\"],\"position?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "adds items to playlist"
+  },
+  {
+   "key": "DELETE /playlists/{playlist_id}/items",
+   "searchable": "DELETE /playlists/{playlist_id}/items Remove Playlist Items\n Remove one or more items from a user's playlist.\n playlist_id items snapshot_id",
+   "content": "{\"summary\":\"Remove Playlist Items\\n\",\"description\":\"Remove one or more items from a user's playlist.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/playlists/{playlist_id}/items\",\"path_params\":{\"playlist_id\":\"string\"},\"body\":{\"items\":[{\"uri?\":\"string\"}],\"snapshot_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes playlist items"
+  },
+  {
+   "key": "GET /me/playlists",
+   "searchable": "GET /me/playlists Get Current User's Playlists\n Get a list of the playlists owned or followed by the current Spotify\nuser.\n limit offset",
+   "content": "{\"summary\":\"Get Current User's Playlists\\n\",\"description\":\"Get a list of the playlists owned or followed by the current Spotify\\nuser.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me/playlists\",\"query\":{\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets current user's playlists"
+  },
+  {
+   "key": "POST /me/playlists",
+   "searchable": "POST /me/playlists Create Playlist\n Create a playlist for the current Spotify user. (The playlist will be empty until\nyou [add tracks](/documentation/web-api/reference/add-tracks-to-playlist).)\nEach user is generally limited to a maximum of 11000 playlists.\n name public collaborative description",
+   "content": "{\"summary\":\"Create Playlist\\n\",\"description\":\"Create a playlist for the current Spotify user. (The playlist will be empty until\\nyou [add tracks](/documentation/web-api/reference/add-tracks-to-playlist).)\\nEach user is generally limited to a maximum of 11000 playlists.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/me/playlists\",\"body\":{\"name\":\"string\",\"public?\":\"boolean\",\"collaborative?\":\"boolean\",\"description?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates playlist"
+  },
+  {
+   "key": "PUT /me/library",
+   "searchable": "PUT /me/library Save Items to Library\n Add one or more items to the current user's library. Accepts Spotify URIs for tracks, albums, episodes, shows, audiobooks, users, and playlists.\n uris",
+   "content": "{\"summary\":\"Save Items to Library\\n\",\"description\":\"Add one or more items to the current user's library. Accepts Spotify URIs for tracks, albums, episodes, shows, audiobooks, users, and playlists.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/me/library\",\"query\":{\"uris\":\"string\"}}}",
+   "hitl": true,
+   "label": "saves items to library"
+  },
+  {
+   "key": "DELETE /me/library",
+   "searchable": "DELETE /me/library Remove Items from Library\n Remove one or more items from the current user's library. Accepts Spotify URIs for tracks, albums, episodes, shows, audiobooks, users, and playlists.\n uris",
+   "content": "{\"summary\":\"Remove Items from Library\\n\",\"description\":\"Remove one or more items from the current user's library. Accepts Spotify URIs for tracks, albums, episodes, shows, audiobooks, users, and playlists.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/me/library\",\"query\":{\"uris\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes items from library"
+  },
+  {
+   "key": "GET /me/library/contains",
+   "searchable": "GET /me/library/contains Check User's Saved Items\n Check if one or more items are already saved in the current user's library. Accepts Spotify URIs for tracks, albums, episodes, shows, audiobooks, artists, users, and playlists.\n uris",
+   "content": "{\"summary\":\"Check User's Saved Items\\n\",\"description\":\"Check if one or more items are already saved in the current user's library. Accepts Spotify URIs for tracks, albums, episodes, shows, audiobooks, artists, users, and playlists.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me/library/contains\",\"query\":{\"uris\":\"string\"}}}",
+   "hitl": false,
+   "label": "checks user's saved items"
+  },
+  {
+   "key": "GET /me/albums",
+   "searchable": "GET /me/albums Get User's Saved Albums\n Get a list of the albums saved in the current Spotify user's 'Your Music' library.\n limit offset market",
+   "content": "{\"summary\":\"Get User's Saved Albums\\n\",\"description\":\"Get a list of the albums saved in the current Spotify user's 'Your Music' library.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me/albums\",\"query\":{\"limit?\":\"integer\",\"offset?\":\"integer\",\"market?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets user's saved albums"
+  },
+  {
+   "key": "PUT /me/albums",
+   "searchable": "PUT /me/albums Save Albums for Current User\n Save one or more albums to the current user's 'Your Music' library.\n\n**Note:** This endpoint is deprecated. Use [Save Items to Library](/documentation/web-api/reference/save-library-items) instead.\n ids ids",
+   "content": "{\"summary\":\"Save Albums for Current User\\n\",\"description\":\"Save one or more albums to the current user's 'Your Music' library.\\n\\n**Note:** This endpoint is deprecated. Use [Save Items to Library](/documentation/web-api/reference/save-library-items) instead.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/me/albums\",\"query\":{\"ids\":\"string\"},\"body\":{\"ids?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "saves albums for current user"
+  },
+  {
+   "key": "DELETE /me/albums",
+   "searchable": "DELETE /me/albums Remove Users' Saved Albums\n Remove one or more albums from the current user's 'Your Music' library.\n\n**Note:** This endpoint is deprecated. Use [Remove Items from Library](/documentation/web-api/reference/remove-library-items) instead.\n ids ids",
+   "content": "{\"summary\":\"Remove Users' Saved Albums\\n\",\"description\":\"Remove one or more albums from the current user's 'Your Music' library.\\n\\n**Note:** This endpoint is deprecated. Use [Remove Items from Library](/documentation/web-api/reference/remove-library-items) instead.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/me/albums\",\"query\":{\"ids\":\"string\"},\"body\":{\"ids?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "removes users' saved albums"
+  },
+  {
+   "key": "GET /me/albums/contains",
+   "searchable": "GET /me/albums/contains Check User's Saved Albums\n Check if one or more albums is already saved in the current Spotify user's 'Your Music' library.\n\n**Note:** This endpoint is deprecated. Use [Check User's Saved Items](/documentation/web-api/reference/check-library-contains) instead.\n ids",
+   "content": "{\"summary\":\"Check User's Saved Albums\\n\",\"description\":\"Check if one or more albums is already saved in the current Spotify user's 'Your Music' library.\\n\\n**Note:** This endpoint is deprecated. Use [Check User's Saved Items](/documentation/web-api/reference/check-library-contains) instead.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me/albums/contains\",\"query\":{\"ids\":\"string\"}}}",
+   "hitl": false,
+   "label": "checks user's saved albums"
+  },
+  {
+   "key": "GET /me/tracks",
+   "searchable": "GET /me/tracks Get User's Saved Tracks\n Get a list of the songs saved in the current Spotify user's 'Your Music' library.\n market limit offset",
+   "content": "{\"summary\":\"Get User's Saved Tracks\\n\",\"description\":\"Get a list of the songs saved in the current Spotify user's 'Your Music' library.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me/tracks\",\"query\":{\"market?\":\"string\",\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets user's saved tracks"
+  },
+  {
+   "key": "PUT /me/tracks",
+   "searchable": "PUT /me/tracks Save Tracks for Current User\n Save one or more tracks to the current user's 'Your Music' library.\n\n**Note:** This endpoint is deprecated. Use [Save Items to Library](/documentation/web-api/reference/save-library-items) instead.\n ids timestamped_ids",
+   "content": "{\"summary\":\"Save Tracks for Current User\\n\",\"description\":\"Save one or more tracks to the current user's 'Your Music' library.\\n\\n**Note:** This endpoint is deprecated. Use [Save Items to Library](/documentation/web-api/reference/save-library-items) instead.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/me/tracks\",\"body\":{\"ids?\":[\"string\"],\"timestamped_ids?\":[{\"id\":\"string\",\"added_at\":\"string\"}]}}}",
+   "hitl": true,
+   "label": "saves tracks for current user"
+  },
+  {
+   "key": "DELETE /me/tracks",
+   "searchable": "DELETE /me/tracks Remove User's Saved Tracks\n Remove one or more tracks from the current user's 'Your Music' library.\n\n**Note:** This endpoint is deprecated. Use [Remove Items from Library](/documentation/web-api/reference/remove-library-items) instead.\n ids ids",
+   "content": "{\"summary\":\"Remove User's Saved Tracks\\n\",\"description\":\"Remove one or more tracks from the current user's 'Your Music' library.\\n\\n**Note:** This endpoint is deprecated. Use [Remove Items from Library](/documentation/web-api/reference/remove-library-items) instead.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/me/tracks\",\"query\":{\"ids\":\"string\"},\"body\":{\"ids?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "removes user's saved tracks"
+  },
+  {
+   "key": "GET /me/tracks/contains",
+   "searchable": "GET /me/tracks/contains Check User's Saved Tracks\n Check if one or more tracks is already saved in the current Spotify user's 'Your Music' library.\n\n**Note:** This endpoint is deprecated. Use [Check User's Saved Items](/documentation/web-api/reference/check-library-contains) instead.\n ids",
+   "content": "{\"summary\":\"Check User's Saved Tracks\\n\",\"description\":\"Check if one or more tracks is already saved in the current Spotify user's 'Your Music' library.\\n\\n**Note:** This endpoint is deprecated. Use [Check User's Saved Items](/documentation/web-api/reference/check-library-contains) instead.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me/tracks/contains\",\"query\":{\"ids\":\"string\"}}}",
+   "hitl": false,
+   "label": "checks user's saved tracks"
+  },
+  {
+   "key": "GET /me/episodes",
+   "searchable": "GET /me/episodes Get User's Saved Episodes\n Get a list of the episodes saved in the current Spotify user's library.\n market limit offset",
+   "content": "{\"summary\":\"Get User's Saved Episodes\\n\",\"description\":\"Get a list of the episodes saved in the current Spotify user's library.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me/episodes\",\"query\":{\"market?\":\"string\",\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets user's saved episodes"
+  },
+  {
+   "key": "PUT /me/episodes",
+   "searchable": "PUT /me/episodes Save Episodes for Current User\n Save one or more episodes to the current user's library.\n\n**Note:** This endpoint is deprecated. Use [Save Items to Library](/documentation/web-api/reference/save-library-items) instead.\n ids ids",
+   "content": "{\"summary\":\"Save Episodes for Current User\\n\",\"description\":\"Save one or more episodes to the current user's library.\\n\\n**Note:** This endpoint is deprecated. Use [Save Items to Library](/documentation/web-api/reference/save-library-items) instead.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/me/episodes\",\"query\":{\"ids\":\"string\"},\"body\":{\"ids?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "saves episodes for current user"
+  },
+  {
+   "key": "DELETE /me/episodes",
+   "searchable": "DELETE /me/episodes Remove User's Saved Episodes\n Remove one or more episodes from the current user's library.\n\n**Note:** This endpoint is deprecated. Use [Remove Items from Library](/documentation/web-api/reference/remove-library-items) instead.\n ids ids",
+   "content": "{\"summary\":\"Remove User's Saved Episodes\\n\",\"description\":\"Remove one or more episodes from the current user's library.\\n\\n**Note:** This endpoint is deprecated. Use [Remove Items from Library](/documentation/web-api/reference/remove-library-items) instead.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/me/episodes\",\"query\":{\"ids\":\"string\"},\"body\":{\"ids?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "removes user's saved episodes"
+  },
+  {
+   "key": "GET /me/episodes/contains",
+   "searchable": "GET /me/episodes/contains Check User's Saved Episodes\n Check if one or more episodes is already saved in the current Spotify user's 'Your Episodes' library.\n\n**Note:** This endpoint is deprecated. Use [Check User's Saved Items](/documentation/web-api/reference/check-library-contains) instead.\n ids",
+   "content": "{\"summary\":\"Check User's Saved Episodes\\n\",\"description\":\"Check if one or more episodes is already saved in the current Spotify user's 'Your Episodes' library.\\n\\n**Note:** This endpoint is deprecated. Use [Check User's Saved Items](/documentation/web-api/reference/check-library-contains) instead.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me/episodes/contains\",\"query\":{\"ids\":\"string\"}}}",
+   "hitl": false,
+   "label": "checks user's saved episodes"
+  },
+  {
+   "key": "GET /me/shows",
+   "searchable": "GET /me/shows Get User's Saved Shows\n Get a list of shows saved in the current Spotify user's library. Optional parameters can be used to limit the number of shows returned.\n limit offset",
+   "content": "{\"summary\":\"Get User's Saved Shows\\n\",\"description\":\"Get a list of shows saved in the current Spotify user's library. Optional parameters can be used to limit the number of shows returned.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me/shows\",\"query\":{\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets user's saved shows"
+  },
+  {
+   "key": "PUT /me/shows",
+   "searchable": "PUT /me/shows Save Shows for Current User\n Save one or more shows to current Spotify user's library.\n\n**Note:** This endpoint is deprecated. Use [Save Items to Library](/documentation/web-api/reference/save-library-items) instead.\n ids",
+   "content": "{\"summary\":\"Save Shows for Current User\\n\",\"description\":\"Save one or more shows to current Spotify user's library.\\n\\n**Note:** This endpoint is deprecated. Use [Save Items to Library](/documentation/web-api/reference/save-library-items) instead.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/me/shows\",\"query\":{\"ids\":\"string\"}}}",
+   "hitl": true,
+   "label": "saves shows for current user"
+  },
+  {
+   "key": "DELETE /me/shows",
+   "searchable": "DELETE /me/shows Remove User's Saved Shows\n Delete one or more shows from current Spotify user's library.\n\n**Note:** This endpoint is deprecated. Use [Remove Items from Library](/documentation/web-api/reference/remove-library-items) instead.\n ids market",
+   "content": "{\"summary\":\"Remove User's Saved Shows\\n\",\"description\":\"Delete one or more shows from current Spotify user's library.\\n\\n**Note:** This endpoint is deprecated. Use [Remove Items from Library](/documentation/web-api/reference/remove-library-items) instead.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/me/shows\",\"query\":{\"ids\":\"string\",\"market?\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes user's saved shows"
+  },
+  {
+   "key": "GET /me/shows/contains",
+   "searchable": "GET /me/shows/contains Check User's Saved Shows\n Check if one or more shows is already saved in the current Spotify user's library.\n\n**Note:** This endpoint is deprecated. Use [Check User's Saved Items](/documentation/web-api/reference/check-library-contains) instead.\n ids",
+   "content": "{\"summary\":\"Check User's Saved Shows\\n\",\"description\":\"Check if one or more shows is already saved in the current Spotify user's library.\\n\\n**Note:** This endpoint is deprecated. Use [Check User's Saved Items](/documentation/web-api/reference/check-library-contains) instead.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me/shows/contains\",\"query\":{\"ids\":\"string\"}}}",
+   "hitl": false,
+   "label": "checks user's saved shows"
+  },
+  {
+   "key": "GET /me/top/{type}",
+   "searchable": "GET /me/top/{type} Get User's Top Items\n Get the current user's top artists or tracks based on calculated affinity.\n type time_range limit offset",
+   "content": "{\"summary\":\"Get User's Top Items\\n\",\"description\":\"Get the current user's top artists or tracks based on calculated affinity.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me/top/{type}\",\"path_params\":{\"type\":[\"artists\",\"tracks\"]},\"query\":{\"time_range?\":\"string\",\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets user's top items"
+  },
+  {
+   "key": "GET /users/{user_id}",
+   "searchable": "GET /users/{user_id} Get User's Profile\n Get public profile information about a Spotify user.\n user_id",
+   "content": "{\"summary\":\"Get User's Profile\\n\",\"description\":\"Get public profile information about a Spotify user.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/users/{user_id}\",\"path_params\":{\"user_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets user's profile"
+  },
+  {
+   "key": "GET /users/{user_id}/playlists",
+   "searchable": "GET /users/{user_id}/playlists Get User's Playlists\n Get a list of the playlists owned or followed by a Spotify user.\n user_id limit offset",
+   "content": "{\"summary\":\"Get User's Playlists\\n\",\"description\":\"Get a list of the playlists owned or followed by a Spotify user.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/users/{user_id}/playlists\",\"path_params\":{\"user_id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets user's playlists"
+  },
+  {
+   "key": "POST /users/{user_id}/playlists",
+   "searchable": "POST /users/{user_id}/playlists Create Playlist for user\n **Deprecated**: Use [Create Playlist](/documentation/web-api/reference/create-playlist) instead.\n\nCreate a playlist for a Spotify user. (The playlist will be empty until\nyou [add tracks](/documentation/web-api/reference/add-tracks-to-playlist).)\nEach user is generally limited to a maximum of 11000 playlists.\n user_id name public collaborative description",
+   "content": "{\"summary\":\"Create Playlist for user\\n\",\"description\":\"**Deprecated**: Use [Create Playlist](/documentation/web-api/reference/create-playlist) instead.\\n\\nCreate a playlist for a Spotify user. (The playlist will be empty until\\nyou [add tracks](/documentation/web-api/reference/add-tracks-to-playlist).)\\nEach user is generally limited to a maximum of 11000 playlists.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/users/{user_id}/playlists\",\"path_params\":{\"user_id\":\"string\"},\"body\":{\"name\":\"string\",\"public?\":\"boolean\",\"collaborative?\":\"boolean\",\"description?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates playlist for user"
+  },
+  {
+   "key": "PUT /playlists/{playlist_id}/followers",
+   "searchable": "PUT /playlists/{playlist_id}/followers Follow Playlist\n Add the current user as a follower of a playlist.\n\n**Note:** This endpoint is deprecated. Use [Save Items to Library](/documentation/web-api/reference/save-library-items) instead.\n playlist_id public",
+   "content": "{\"summary\":\"Follow Playlist\\n\",\"description\":\"Add the current user as a follower of a playlist.\\n\\n**Note:** This endpoint is deprecated. Use [Save Items to Library](/documentation/web-api/reference/save-library-items) instead.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/playlists/{playlist_id}/followers\",\"path_params\":{\"playlist_id\":\"string\"},\"body\":{\"public?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "follows playlist"
+  },
+  {
+   "key": "DELETE /playlists/{playlist_id}/followers",
+   "searchable": "DELETE /playlists/{playlist_id}/followers Unfollow Playlist\n Remove the current user as a follower of a playlist.\n\n**Note:** This endpoint is deprecated. Use [Remove Items from Library](/documentation/web-api/reference/remove-library-items) instead.\n playlist_id",
+   "content": "{\"summary\":\"Unfollow Playlist\\n\",\"description\":\"Remove the current user as a follower of a playlist.\\n\\n**Note:** This endpoint is deprecated. Use [Remove Items from Library](/documentation/web-api/reference/remove-library-items) instead.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/playlists/{playlist_id}/followers\",\"path_params\":{\"playlist_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "unfollows playlist"
+  },
+  {
+   "key": "GET /browse/featured-playlists",
+   "searchable": "GET /browse/featured-playlists Get Featured Playlists\n Get a list of Spotify featured playlists (shown, for example, on a Spotify player's 'Browse' tab).\n locale limit offset",
+   "content": "{\"summary\":\"Get Featured Playlists\\n\",\"description\":\"Get a list of Spotify featured playlists (shown, for example, on a Spotify player's 'Browse' tab).\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/browse/featured-playlists\",\"query\":{\"locale?\":\"string\",\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets featured playlists"
+  },
+  {
+   "key": "GET /browse/categories",
+   "searchable": "GET /browse/categories Get Several Browse Categories\n Get a list of categories used to tag items in Spotify (on, for example, the Spotify player’s “Browse” tab).\n locale limit offset",
+   "content": "{\"summary\":\"Get Several Browse Categories\\n\",\"description\":\"Get a list of categories used to tag items in Spotify (on, for example, the Spotify player’s “Browse” tab).\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/browse/categories\",\"query\":{\"locale?\":\"string\",\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets several browse categories"
+  },
+  {
+   "key": "GET /browse/categories/{category_id}",
+   "searchable": "GET /browse/categories/{category_id} Get Single Browse Category\n Get a single category used to tag items in Spotify (on, for example, the Spotify player’s “Browse” tab).\n category_id locale",
+   "content": "{\"summary\":\"Get Single Browse Category\\n\",\"description\":\"Get a single category used to tag items in Spotify (on, for example, the Spotify player’s “Browse” tab).\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/browse/categories/{category_id}\",\"path_params\":{\"category_id\":\"string\"},\"query\":{\"locale?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets single browse category"
+  },
+  {
+   "key": "GET /browse/categories/{category_id}/playlists",
+   "searchable": "GET /browse/categories/{category_id}/playlists Get Category's Playlists\n Get a list of Spotify playlists tagged with a particular category.\n category_id limit offset",
+   "content": "{\"summary\":\"Get Category's Playlists\\n\",\"description\":\"Get a list of Spotify playlists tagged with a particular category.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/browse/categories/{category_id}/playlists\",\"path_params\":{\"category_id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets category's playlists"
+  },
+  {
+   "key": "GET /playlists/{playlist_id}/images",
+   "searchable": "GET /playlists/{playlist_id}/images Get Playlist Cover Image\n Get the current image associated with a specific playlist.\n playlist_id",
+   "content": "{\"summary\":\"Get Playlist Cover Image\\n\",\"description\":\"Get the current image associated with a specific playlist.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/playlists/{playlist_id}/images\",\"path_params\":{\"playlist_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets playlist cover image"
+  },
+  {
+   "key": "PUT /playlists/{playlist_id}/images",
+   "searchable": "PUT /playlists/{playlist_id}/images Add Custom Playlist Cover Image\n Replace the image used to represent a specific playlist.\n playlist_id",
+   "content": "{\"summary\":\"Add Custom Playlist Cover Image\\n\",\"description\":\"Replace the image used to represent a specific playlist.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/playlists/{playlist_id}/images\",\"path_params\":{\"playlist_id\":\"string\"},\"body\":\"string\"}}",
+   "hitl": true,
+   "label": "adds custom playlist cover image"
+  },
+  {
+   "key": "GET /browse/new-releases",
+   "searchable": "GET /browse/new-releases Get New Releases\n Get a list of new album releases featured in Spotify (shown, for example, on a Spotify player’s “Browse” tab).\n limit offset",
+   "content": "{\"summary\":\"Get New Releases\\n\",\"description\":\"Get a list of new album releases featured in Spotify (shown, for example, on a Spotify player’s “Browse” tab).\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/browse/new-releases\",\"query\":{\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets new Releases"
+  },
+  {
+   "key": "GET /me/following",
+   "searchable": "GET /me/following Get Followed Artists\n Get the current user's followed artists.\n type after limit",
+   "content": "{\"summary\":\"Get Followed Artists\\n\",\"description\":\"Get the current user's followed artists.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me/following\",\"query\":{\"type\":[\"artist\"],\"after?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets followed artists"
+  },
+  {
+   "key": "PUT /me/following",
+   "searchable": "PUT /me/following Follow Artists or Users\n Add the current user as a follower of one or more artists or other Spotify users.\n\n**Note:** This endpoint is deprecated. Use [Save Items to Library](/documentation/web-api/reference/save-library-items) instead.\n type ids ids",
+   "content": "{\"summary\":\"Follow Artists or Users\\n\",\"description\":\"Add the current user as a follower of one or more artists or other Spotify users.\\n\\n**Note:** This endpoint is deprecated. Use [Save Items to Library](/documentation/web-api/reference/save-library-items) instead.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/me/following\",\"query\":{\"type\":[\"artist\",\"user\"],\"ids\":\"string\"},\"body\":{\"ids\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "follows artists or users"
+  },
+  {
+   "key": "DELETE /me/following",
+   "searchable": "DELETE /me/following Unfollow Artists or Users\n Remove the current user as a follower of one or more artists or other Spotify users.\n\n**Note:** This endpoint is deprecated. Use [Remove Items from Library](/documentation/web-api/reference/remove-library-items) instead.\n type ids ids",
+   "content": "{\"summary\":\"Unfollow Artists or Users\\n\",\"description\":\"Remove the current user as a follower of one or more artists or other Spotify users.\\n\\n**Note:** This endpoint is deprecated. Use [Remove Items from Library](/documentation/web-api/reference/remove-library-items) instead.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/me/following\",\"query\":{\"type\":[\"artist\",\"user\"],\"ids\":\"string\"},\"body\":{\"ids?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "unfollows artists or users"
+  },
+  {
+   "key": "GET /me/following/contains",
+   "searchable": "GET /me/following/contains Check If User Follows Artists or Users\n Check to see if the current user is following one or more artists or other Spotify users.\n\n**Note:** This endpoint is deprecated. Use [Check User's Saved Items](/documentation/web-api/reference/check-library-contains) instead.\n type ids",
+   "content": "{\"summary\":\"Check If User Follows Artists or Users\\n\",\"description\":\"Check to see if the current user is following one or more artists or other Spotify users.\\n\\n**Note:** This endpoint is deprecated. Use [Check User's Saved Items](/documentation/web-api/reference/check-library-contains) instead.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me/following/contains\",\"query\":{\"type\":[\"artist\",\"user\"],\"ids\":\"string\"}}}",
+   "hitl": false,
+   "label": "checks if user follows artists or users"
+  },
+  {
+   "key": "GET /playlists/{playlist_id}/followers/contains",
+   "searchable": "GET /playlists/{playlist_id}/followers/contains Check if Current User Follows Playlist\n Check to see if the current user is following a specified playlist.\n\n**Note:** This endpoint is deprecated. Use [Check User's Saved Items](/documentation/web-api/reference/check-library-contains) instead.\n playlist_id ids",
+   "content": "{\"summary\":\"Check if Current User Follows Playlist\\n\",\"description\":\"Check to see if the current user is following a specified playlist.\\n\\n**Note:** This endpoint is deprecated. Use [Check User's Saved Items](/documentation/web-api/reference/check-library-contains) instead.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/playlists/{playlist_id}/followers/contains\",\"path_params\":{\"playlist_id\":\"string\"},\"query\":{\"ids?\":\"string\"}}}",
+   "hitl": false,
+   "label": "checks if current user follows playlist"
+  },
+  {
+   "key": "GET /audio-features",
+   "searchable": "GET /audio-features Get Several Tracks' Audio Features\n Get audio features for multiple tracks based on their Spotify IDs.\n ids",
+   "content": "{\"summary\":\"Get Several Tracks' Audio Features\\n\",\"description\":\"Get audio features for multiple tracks based on their Spotify IDs.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/audio-features\",\"query\":{\"ids\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets several tracks' audio features"
+  },
+  {
+   "key": "GET /audio-features/{id}",
+   "searchable": "GET /audio-features/{id} Get Track's Audio Features\n Get audio feature information for a single track identified by its unique\nSpotify ID.\n id",
+   "content": "{\"summary\":\"Get Track's Audio Features\\n\",\"description\":\"Get audio feature information for a single track identified by its unique\\nSpotify ID.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/audio-features/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets track's audio features"
+  },
+  {
+   "key": "GET /audio-analysis/{id}",
+   "searchable": "GET /audio-analysis/{id} Get Track's Audio Analysis\n Get a low-level audio analysis for a track in the Spotify catalog. The audio analysis describes the track’s structure and musical content, including rhythm, pitch, and timbre.\n id",
+   "content": "{\"summary\":\"Get Track's Audio Analysis\\n\",\"description\":\"Get a low-level audio analysis for a track in the Spotify catalog. The audio analysis describes the track’s structure and musical content, including rhythm, pitch, and timbre.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/audio-analysis/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets track's audio analysis"
+  },
+  {
+   "key": "GET /recommendations",
+   "searchable": "GET /recommendations Get Recommendations\n Recommendations are generated based on the available information for a given seed entity and matched against similar artists and tracks. If there is sufficient information about the provided seeds, a list of tracks will be returned together with pool size details.\n\nFor artists and tracks that are very new or obscure there might not be enough data to generate a list of tracks.\n limit market seed_artists seed_genres seed_tracks min_acousticness max_acousticness target_acousticness min_danceability max_danceability target_danceability min_duration_ms max_duration_ms target_duration_ms min_energy max_energy target_energy min_instrumentalness max_instrumentalness target_instrumentalness min_key max_key target_key min_liveness max_liveness target_liveness min_loudness max_loudness target_loudness min_mode max_mode target_mode min_popularity max_popularity target_popularity min_speechiness max_speechiness target_speechiness min_tempo max_tempo target_tempo min_time_signature max_time_signature target_time_signature min_valence max_valence target_valence",
+   "content": "{\"summary\":\"Get Recommendations\\n\",\"description\":\"Recommendations are generated based on the available information for a given seed entity and matched against similar artists and tracks. If there is sufficient information about the provided seeds, a list of tracks will be returned together with pool size details.\\n\\nFor artists and tracks that are very new or obscure there might not be enough data to generate a list of tracks.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/recommendations\",\"query\":{\"limit?\":\"integer\",\"market?\":\"string\",\"seed_artists\":\"string\",\"seed_genres\":\"string\",\"seed_tracks\":\"string\",\"min_acousticness?\":\"number\",\"max_acousticness?\":\"number\",\"target_acousticness?\":\"number\",\"min_danceability?\":\"number\",\"max_danceability?\":\"number\",\"target_danceability?\":\"number\",\"min_duration_ms?\":\"integer\",\"max_duration_ms?\":\"integer\",\"target_duration_ms?\":\"integer\",\"min_energy?\":\"number\",\"max_energy?\":\"number\",\"target_energy?\":\"number\",\"min_instrumentalness?\":\"number\",\"max_instrumentalness?\":\"number\",\"target_instrumentalness?\":\"number\",\"min_key?\":\"integer\",\"max_key?\":\"integer\",\"target_key?\":\"integer\",\"min_liveness?\":\"number\",\"max_liveness?\":\"number\",\"target_liveness?\":\"number\",\"min_loudness?\":\"number\",\"max_loudness?\":\"number\",\"target_loudness?\":\"number\",\"min_mode?\":\"integer\",\"max_mode?\":\"integer\",\"target_mode?\":\"integer\",\"min_popularity?\":\"integer\",\"max_popularity?\":\"integer\",\"target_popularity?\":\"integer\",\"min_speechiness?\":\"number\",\"max_speechiness?\":\"number\",\"target_speechiness?\":\"number\",\"min_tempo?\":\"number\",\"max_tempo?\":\"number\",\"target_tempo?\":\"number\",\"min_time_signature?\":\"integer\",\"max_time_signature?\":\"integer\",\"target_time_signature?\":\"integer\",\"min_valence?\":\"number\",\"max_valence?\":\"number\",\"target_valence?\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets recommendations"
+  },
+  {
+   "key": "GET /recommendations/available-genre-seeds",
+   "searchable": "GET /recommendations/available-genre-seeds Get Available Genre Seeds\n Retrieve a list of available genres seed parameter values for [recommendations](/documentation/web-api/reference/get-recommendations).",
+   "content": "{\"summary\":\"Get Available Genre Seeds\\n\",\"description\":\"Retrieve a list of available genres seed parameter values for [recommendations](/documentation/web-api/reference/get-recommendations).\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/recommendations/available-genre-seeds\"}}",
+   "hitl": false,
+   "label": "gets available genre seeds"
+  },
+  {
+   "key": "GET /me/player",
+   "searchable": "GET /me/player Get Playback State\n Get information about the user’s current playback state, including track or episode, progress, and active device.\n market additional_types",
+   "content": "{\"summary\":\"Get Playback State\\n\",\"description\":\"Get information about the user’s current playback state, including track or episode, progress, and active device.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me/player\",\"query\":{\"market?\":\"string\",\"additional_types?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets playback state"
+  },
+  {
+   "key": "PUT /me/player",
+   "searchable": "PUT /me/player Transfer Playback\n Transfer playback to a new device and optionally begin playback. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.\n device_ids play",
+   "content": "{\"summary\":\"Transfer Playback\\n\",\"description\":\"Transfer playback to a new device and optionally begin playback. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/me/player\",\"body\":{\"device_ids\":[\"string\"],\"play?\":{}}}}",
+   "hitl": true,
+   "label": "transfers playback"
+  },
+  {
+   "key": "GET /me/player/devices",
+   "searchable": "GET /me/player/devices Get Available Devices\n Get information about a user’s available Spotify Connect devices. Some device models are not supported and will not be listed in the API response.",
+   "content": "{\"summary\":\"Get Available Devices\\n\",\"description\":\"Get information about a user’s available Spotify Connect devices. Some device models are not supported and will not be listed in the API response.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me/player/devices\"}}",
+   "hitl": false,
+   "label": "gets available devices"
+  },
+  {
+   "key": "GET /me/player/currently-playing",
+   "searchable": "GET /me/player/currently-playing Get Currently Playing Track\n Get the object currently being played on the user's Spotify account.\n market additional_types",
+   "content": "{\"summary\":\"Get Currently Playing Track\\n\",\"description\":\"Get the object currently being played on the user's Spotify account.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me/player/currently-playing\",\"query\":{\"market?\":\"string\",\"additional_types?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets currently playing track"
+  },
+  {
+   "key": "PUT /me/player/play",
+   "searchable": "PUT /me/player/play Start/Resume Playback\n Start a new context or resume current playback on the user's active device. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.\n device_id context_uri uris offset position_ms",
+   "content": "{\"summary\":\"Start/Resume Playback\\n\",\"description\":\"Start a new context or resume current playback on the user's active device. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/me/player/play\",\"query\":{\"device_id?\":\"string\"},\"body\":{\"context_uri?\":{},\"uris?\":[\"string\"],\"offset?\":{},\"position_ms?\":{}}}}",
+   "hitl": true,
+   "label": "starts or resumes Playback"
+  },
+  {
+   "key": "PUT /me/player/pause",
+   "searchable": "PUT /me/player/pause Pause Playback\n Pause playback on the user's account. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.\n device_id",
+   "content": "{\"summary\":\"Pause Playback\\n\",\"description\":\"Pause playback on the user's account. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/me/player/pause\",\"query\":{\"device_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "pauses playback"
+  },
+  {
+   "key": "POST /me/player/next",
+   "searchable": "POST /me/player/next Skip To Next\n Skips to next track in the user’s queue. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.\n device_id",
+   "content": "{\"summary\":\"Skip To Next\\n\",\"description\":\"Skips to next track in the user’s queue. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/me/player/next\",\"query\":{\"device_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "skips to Next"
+  },
+  {
+   "key": "POST /me/player/previous",
+   "searchable": "POST /me/player/previous Skip To Previous\n Skips to previous track in the user’s queue. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.\n device_id",
+   "content": "{\"summary\":\"Skip To Previous\\n\",\"description\":\"Skips to previous track in the user’s queue. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/me/player/previous\",\"query\":{\"device_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "skips to Previous"
+  },
+  {
+   "key": "PUT /me/player/seek",
+   "searchable": "PUT /me/player/seek Seek To Position\n Seeks to the given position in the user’s currently playing track. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.\n position_ms device_id",
+   "content": "{\"summary\":\"Seek To Position\\n\",\"description\":\"Seeks to the given position in the user’s currently playing track. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/me/player/seek\",\"query\":{\"position_ms\":\"integer\",\"device_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "replaces seek To Position"
+  },
+  {
+   "key": "PUT /me/player/repeat",
+   "searchable": "PUT /me/player/repeat Set Repeat Mode\n Set the repeat mode for the user's playback. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.\n state device_id",
+   "content": "{\"summary\":\"Set Repeat Mode\\n\",\"description\":\"Set the repeat mode for the user's playback. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/me/player/repeat\",\"query\":{\"state\":\"string\",\"device_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "sets repeat mode"
+  },
+  {
+   "key": "PUT /me/player/volume",
+   "searchable": "PUT /me/player/volume Set Playback Volume\n Set the volume for the user’s current playback device. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.\n volume_percent device_id",
+   "content": "{\"summary\":\"Set Playback Volume\\n\",\"description\":\"Set the volume for the user’s current playback device. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/me/player/volume\",\"query\":{\"volume_percent\":\"integer\",\"device_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "sets playback volume"
+  },
+  {
+   "key": "PUT /me/player/shuffle",
+   "searchable": "PUT /me/player/shuffle Toggle Playback Shuffle\n Toggle shuffle on or off for user’s playback. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.\n state device_id",
+   "content": "{\"summary\":\"Toggle Playback Shuffle\\n\",\"description\":\"Toggle shuffle on or off for user’s playback. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/me/player/shuffle\",\"query\":{\"state\":\"boolean\",\"device_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "toggles playback shuffle"
+  },
+  {
+   "key": "GET /me/player/recently-played",
+   "searchable": "GET /me/player/recently-played Get Recently Played Tracks\n Get tracks from the current user's recently played tracks.\n_**Note**: Currently doesn't support podcast episodes._\n limit after before",
+   "content": "{\"summary\":\"Get Recently Played Tracks\\n\",\"description\":\"Get tracks from the current user's recently played tracks.\\n_**Note**: Currently doesn't support podcast episodes._\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me/player/recently-played\",\"query\":{\"limit?\":\"integer\",\"after?\":\"integer\",\"before?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets recently played tracks"
+  },
+  {
+   "key": "GET /me/player/queue",
+   "searchable": "GET /me/player/queue Get the User's Queue\n Get the list of objects that make up the user's queue.",
+   "content": "{\"summary\":\"Get the User's Queue\\n\",\"description\":\"Get the list of objects that make up the user's queue.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/me/player/queue\"}}",
+   "hitl": false,
+   "label": "gets the user's queue"
+  },
+  {
+   "key": "POST /me/player/queue",
+   "searchable": "POST /me/player/queue Add Item to Playback Queue\n Add an item to be played next in the user's current playback queue. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.\n uri device_id",
+   "content": "{\"summary\":\"Add Item to Playback Queue\\n\",\"description\":\"Add an item to be played next in the user's current playback queue. This API only works for users who have Spotify Premium. The order of execution is not guaranteed when you use this API with other Player API endpoints.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/me/player/queue\",\"query\":{\"uri\":\"string\",\"device_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds item to playback queue"
+  },
+  {
+   "key": "GET /markets",
+   "searchable": "GET /markets Get Available Markets\n Get the list of markets where Spotify is available.",
+   "content": "{\"summary\":\"Get Available Markets\\n\",\"description\":\"Get the list of markets where Spotify is available.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/markets\"}}",
+   "hitl": false,
+   "label": "gets available markets"
+  }
+ ]
+}

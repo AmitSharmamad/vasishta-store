@@ -1,0 +1,1019 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.app.shortcut.com",
+  "version": "3.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.app.shortcut.com"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "Shortcut-Token"
+ },
+ "documents": [
+  {
+   "key": "GET /api/v3/categories",
+   "searchable": "GET /api/v3/categories List Categories List Categories returns a list of all Categories and their attributes.",
+   "content": "{\"summary\":\"List Categories\",\"description\":\"List Categories returns a list of all Categories and their attributes.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/categories\"}}",
+   "hitl": false,
+   "label": "lists categories"
+  },
+  {
+   "key": "POST /api/v3/categories",
+   "searchable": "POST /api/v3/categories Create Category Create Category allows you to create a new Category in Shortcut. name color external_id type",
+   "content": "{\"summary\":\"Create Category\",\"description\":\"Create Category allows you to create a new Category in Shortcut.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/categories\",\"body\":{\"name\":\"string\",\"color?\":\"string\",\"external_id?\":\"string\",\"type?\":\"any\"}}}",
+   "hitl": true,
+   "label": "creates category"
+  },
+  {
+   "key": "GET /api/v3/categories/{category-public-id}",
+   "searchable": "GET /api/v3/categories/{category-public-id} Get Category Get Category returns information about the selected Category. category-public-id",
+   "content": "{\"summary\":\"Get Category\",\"description\":\"Get Category returns information about the selected Category.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/categories/{category-public-id}\",\"path_params\":{\"category-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets category"
+  },
+  {
+   "key": "PUT /api/v3/categories/{category-public-id}",
+   "searchable": "PUT /api/v3/categories/{category-public-id} Update Category Update Category allows you to replace a Category name with another name. If you try to name a Category something that already exists, you will receive a 422 response. category-public-id name color archived",
+   "content": "{\"summary\":\"Update Category\",\"description\":\"Update Category allows you to replace a Category name with another name. If you try to name a Category something that already exists, you will receive a 422 response.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/categories/{category-public-id}\",\"path_params\":{\"category-public-id\":\"integer\"},\"body\":{\"name?\":\"string\",\"color?\":\"string\",\"archived?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates category"
+  },
+  {
+   "key": "DELETE /api/v3/categories/{category-public-id}",
+   "searchable": "DELETE /api/v3/categories/{category-public-id} Delete Category Delete Category can be used to delete any Category. category-public-id",
+   "content": "{\"summary\":\"Delete Category\",\"description\":\"Delete Category can be used to delete any Category.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/categories/{category-public-id}\",\"path_params\":{\"category-public-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes category"
+  },
+  {
+   "key": "GET /api/v3/categories/{category-public-id}/milestones",
+   "searchable": "GET /api/v3/categories/{category-public-id}/milestones List Category Milestones List Category Milestones returns a list of all Milestones with the Category. category-public-id",
+   "content": "{\"summary\":\"List Category Milestones\",\"description\":\"List Category Milestones returns a list of all Milestones with the Category.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/categories/{category-public-id}/milestones\",\"path_params\":{\"category-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists category milestones"
+  },
+  {
+   "key": "GET /api/v3/categories/{category-public-id}/objectives",
+   "searchable": "GET /api/v3/categories/{category-public-id}/objectives List Category Objectives Returns a list of all Objectives with the Category. category-public-id",
+   "content": "{\"summary\":\"List Category Objectives\",\"description\":\"Returns a list of all Objectives with the Category.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/categories/{category-public-id}/objectives\",\"path_params\":{\"category-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists category objectives"
+  },
+  {
+   "key": "GET /api/v3/custom-fields",
+   "searchable": "GET /api/v3/custom-fields List Custom Fields",
+   "content": "{\"summary\":\"List Custom Fields\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/custom-fields\"}}",
+   "hitl": false,
+   "label": "lists custom fields"
+  },
+  {
+   "key": "GET /api/v3/custom-fields/{custom-field-public-id}",
+   "searchable": "GET /api/v3/custom-fields/{custom-field-public-id} Get Custom Field custom-field-public-id",
+   "content": "{\"summary\":\"Get Custom Field\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/custom-fields/{custom-field-public-id}\",\"path_params\":{\"custom-field-public-id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets custom field"
+  },
+  {
+   "key": "PUT /api/v3/custom-fields/{custom-field-public-id}",
+   "searchable": "PUT /api/v3/custom-fields/{custom-field-public-id} Update Custom Field Update Custom Field can be used to update the definition of a Custom Field. The order of items in the 'values' collection is interpreted to be their ascending sort order.To delete an existing enum value, simply omit it from the 'values' collection. New enum values may be created inline by including an object in the 'values' collection having a 'value' entry with no 'id' (eg. {'value': 'myNewValue', 'color_key': 'green'}). custom-field-public-id enabled name values icon_set_identifier description before_id after_id",
+   "content": "{\"summary\":\"Update Custom Field\",\"description\":\"Update Custom Field can be used to update the definition of a Custom Field. The order of items in the 'values' collection is interpreted to be their ascending sort order.To delete an existing enum value, simply omit it from the 'values' collection. New enum values may be created inline by including an object in the 'values' collection having a 'value' entry with no 'id' (eg. {'value': 'myNewValue', 'color_key': 'green'}).\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/custom-fields/{custom-field-public-id}\",\"path_params\":{\"custom-field-public-id\":\"string\"},\"body\":{\"enabled?\":\"boolean\",\"name?\":\"string\",\"values?\":[{\"id?\":\"string\",\"value?\":\"string\",\"color_key?\":[\"blue\",\"purple\",\"midnight-blue\",\"orange\",\"yellow-green\",\"brass\",\"gray\",\"fuchsia\",\"yellow\",\"pink\",\"sky-blue\",\"green\",\"red\",\"black\",\"slate\",\"turquoise\"],\"enabled?\":\"boolean\"}],\"icon_set_identifier?\":\"string\",\"description?\":\"string\",\"before_id?\":\"string\",\"after_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates custom field"
+  },
+  {
+   "key": "DELETE /api/v3/custom-fields/{custom-field-public-id}",
+   "searchable": "DELETE /api/v3/custom-fields/{custom-field-public-id} Delete Custom Field custom-field-public-id",
+   "content": "{\"summary\":\"Delete Custom Field\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/custom-fields/{custom-field-public-id}\",\"path_params\":{\"custom-field-public-id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes custom field"
+  },
+  {
+   "key": "GET /api/v3/documents",
+   "searchable": "GET /api/v3/documents List Docs List Docs returns a list of Doc that the current user can read.",
+   "content": "{\"summary\":\"List Docs\",\"description\":\"List Docs returns a list of Doc that the current user can read.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/documents\"}}",
+   "hitl": false,
+   "label": "lists docs"
+  },
+  {
+   "key": "POST /api/v3/documents",
+   "searchable": "POST /api/v3/documents Create Doc Creates a new Doc. Supports markdown or HTML input via content_format parameter. WARNING: if content_format is not supplied, `content` input defaults to html. title content content_format",
+   "content": "{\"summary\":\"Create Doc\",\"description\":\"Creates a new Doc. Supports markdown or HTML input via content_format parameter. WARNING: if content_format is not supplied, `content` input defaults to html.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/documents\",\"body\":{\"title\":\"string\",\"content\":\"string\",\"content_format?\":[\"markdown\",\"html\"]}}}",
+   "hitl": true,
+   "label": "creates doc"
+  },
+  {
+   "key": "GET /api/v3/documents/{doc-public-id}",
+   "searchable": "GET /api/v3/documents/{doc-public-id} Get Doc Get a Doc by its public ID with content. Use content_format=html query parameter to include HTML content. doc-public-id content_format",
+   "content": "{\"summary\":\"Get Doc\",\"description\":\"Get a Doc by its public ID with content. Use content_format=html query parameter to include HTML content.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/documents/{doc-public-id}\",\"path_params\":{\"doc-public-id\":\"string\"},\"query\":{\"content_format?\":[\"markdown\",\"html\"]}}}",
+   "hitl": false,
+   "label": "gets doc"
+  },
+  {
+   "key": "PUT /api/v3/documents/{doc-public-id}",
+   "searchable": "PUT /api/v3/documents/{doc-public-id} Update Doc Updates an existing Doc's title and/or content. Supports markdown or HTML input via content_format parameter. WARNING: if content_format is not supplied, `content` input defaults to html. When a document is updated: (1) For Tiptap-migrated docs, SSE events notify connected Tiptap clients to refresh. (2) For non-migrated docs, CKEditor cache is flushed and SSE events notify connected CKEditor users. doc-public-id title content content_format",
+   "content": "{\"summary\":\"Update Doc\",\"description\":\"Updates an existing Doc's title and/or content. Supports markdown or HTML input via content_format parameter. WARNING: if content_format is not supplied, `content` input defaults to html. When a document is updated: (1) For Tiptap-migrated docs, SSE events notify connected Tiptap clients to refresh. (2) For non-migrated docs, CKEditor cache is flushed and SSE events notify connected CKEditor users.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/documents/{doc-public-id}\",\"path_params\":{\"doc-public-id\":\"string\"},\"body\":{\"title?\":\"string\",\"content?\":\"string\",\"content_format?\":[\"markdown\",\"html\"]}}}",
+   "hitl": true,
+   "label": "updates doc"
+  },
+  {
+   "key": "DELETE /api/v3/documents/{doc-public-id}",
+   "searchable": "DELETE /api/v3/documents/{doc-public-id} Delete Doc Permanently deletes a Doc and its associated data. Requires admin access to the doc. When a document is deleted, connected clients will be notified via SSE events. doc-public-id content_format",
+   "content": "{\"summary\":\"Delete Doc\",\"description\":\"Permanently deletes a Doc and its associated data. Requires admin access to the doc. When a document is deleted, connected clients will be notified via SSE events.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/documents/{doc-public-id}\",\"path_params\":{\"doc-public-id\":\"string\"},\"body\":{\"content_format?\":[\"markdown\",\"html\"]}}}",
+   "hitl": true,
+   "label": "deletes doc"
+  },
+  {
+   "key": "GET /api/v3/documents/{doc-public-id}/epics",
+   "searchable": "GET /api/v3/documents/{doc-public-id}/epics List Document Epics Get a list of all Epics related to this Document. doc-public-id",
+   "content": "{\"summary\":\"List Document Epics\",\"description\":\"Get a list of all Epics related to this Document.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/documents/{doc-public-id}/epics\",\"path_params\":{\"doc-public-id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists document epics"
+  },
+  {
+   "key": "PUT /api/v3/documents/{doc-public-id}/epics/{epic-public-id}",
+   "searchable": "PUT /api/v3/documents/{doc-public-id}/epics/{epic-public-id} Link Document to Epic Create a relationship between a Document and an Epic. doc-public-id epic-public-id",
+   "content": "{\"summary\":\"Link Document to Epic\",\"description\":\"Create a relationship between a Document and an Epic.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/documents/{doc-public-id}/epics/{epic-public-id}\",\"path_params\":{\"doc-public-id\":\"string\",\"epic-public-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "links document to epic"
+  },
+  {
+   "key": "DELETE /api/v3/documents/{doc-public-id}/epics/{epic-public-id}",
+   "searchable": "DELETE /api/v3/documents/{doc-public-id}/epics/{epic-public-id} Unlink Document from Epic Remove a relationship between a Document and an Epic. doc-public-id epic-public-id",
+   "content": "{\"summary\":\"Unlink Document from Epic\",\"description\":\"Remove a relationship between a Document and an Epic.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/documents/{doc-public-id}/epics/{epic-public-id}\",\"path_params\":{\"doc-public-id\":\"string\",\"epic-public-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "unlinks document from epic"
+  },
+  {
+   "key": "GET /api/v3/entity-templates",
+   "searchable": "GET /api/v3/entity-templates List Entity Templates List all the entity templates for the Workspace.",
+   "content": "{\"summary\":\"List Entity Templates\",\"description\":\"List all the entity templates for the Workspace.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/entity-templates\"}}",
+   "hitl": false,
+   "label": "lists entity templates"
+  },
+  {
+   "key": "POST /api/v3/entity-templates",
+   "searchable": "POST /api/v3/entity-templates Create Entity Template Create a new entity template for the Workspace. name author_id story_contents",
+   "content": "{\"summary\":\"Create Entity Template\",\"description\":\"Create a new entity template for the Workspace.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/entity-templates\",\"body\":{\"name\":\"string\",\"author_id?\":\"string\",\"story_contents\":{\"description?\":\"string\",\"labels?\":[{\"name\":\"string\",\"description?\":\"string\",\"color?\":\"string\",\"external_id?\":\"string\"}],\"story_type?\":\"string\",\"custom_fields?\":[{\"field_id\":\"string\",\"value_id\":\"string\",\"value?\":\"string\"}],\"file_ids?\":[\"integer\"],\"name?\":\"string\",\"epic_id?\":\"integer\",\"external_links?\":[\"string\"],\"sub_tasks?\":[{\"name\":\"string\",\"owner_ids?\":[\"string\"],\"workflow_state_id?\":\"integer\"}],\"iteration_id?\":\"integer\",\"tasks?\":[{\"description\":\"string\",\"complete?\":\"boolean\",\"owner_ids?\":[\"string\"],\"external_id?\":\"string\"}],\"group_id?\":\"string\",\"workflow_state_id?\":\"integer\",\"follower_ids?\":[\"string\"],\"owner_ids?\":[\"string\"],\"estimate?\":\"integer\",\"project_id?\":\"integer\",\"linked_file_ids?\":[\"integer\"],\"deadline?\":\"string\"}}}}",
+   "hitl": true,
+   "label": "creates entity template"
+  },
+  {
+   "key": "PUT /api/v3/entity-templates/disable",
+   "searchable": "PUT /api/v3/entity-templates/disable Disable Story Templates Disables the Story Template feature for the Workspace.",
+   "content": "{\"summary\":\"Disable Story Templates\",\"description\":\"Disables the Story Template feature for the Workspace.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/entity-templates/disable\"}}",
+   "hitl": true,
+   "label": "disables story templates"
+  },
+  {
+   "key": "PUT /api/v3/entity-templates/enable",
+   "searchable": "PUT /api/v3/entity-templates/enable Enable Story Templates Enables the Story Template feature for the Workspace.",
+   "content": "{\"summary\":\"Enable Story Templates\",\"description\":\"Enables the Story Template feature for the Workspace.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/entity-templates/enable\"}}",
+   "hitl": true,
+   "label": "enables story templates"
+  },
+  {
+   "key": "GET /api/v3/entity-templates/{entity-template-public-id}",
+   "searchable": "GET /api/v3/entity-templates/{entity-template-public-id} Get Entity Template Get Entity Template returns information about a given entity template. entity-template-public-id",
+   "content": "{\"summary\":\"Get Entity Template\",\"description\":\"Get Entity Template returns information about a given entity template.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/entity-templates/{entity-template-public-id}\",\"path_params\":{\"entity-template-public-id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets entity template"
+  },
+  {
+   "key": "PUT /api/v3/entity-templates/{entity-template-public-id}",
+   "searchable": "PUT /api/v3/entity-templates/{entity-template-public-id} Update Entity Template Update an entity template's name or its contents. entity-template-public-id name story_contents",
+   "content": "{\"summary\":\"Update Entity Template\",\"description\":\"Update an entity template's name or its contents.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/entity-templates/{entity-template-public-id}\",\"path_params\":{\"entity-template-public-id\":\"string\"},\"body\":{\"name?\":\"string\",\"story_contents?\":{\"description?\":\"string\",\"labels?\":[{\"name\":\"string\",\"description?\":\"string\",\"color?\":\"string\",\"external_id?\":\"string\"}],\"story_type?\":\"string\",\"custom_fields?\":[{\"field_id\":\"string\",\"value_id\":\"string\",\"value?\":\"string\"}],\"file_ids?\":[\"integer\"],\"name?\":\"string\",\"epic_id?\":\"integer\",\"external_links?\":[\"string\"],\"sub_tasks?\":[{\"name\":\"string\",\"owner_ids?\":[\"string\"],\"workflow_state_id?\":\"integer\"}],\"iteration_id?\":\"integer\",\"tasks?\":[{\"description\":\"string\",\"complete?\":\"boolean\",\"owner_ids?\":[\"string\"],\"external_id?\":\"string\"}],\"group_id?\":\"string\",\"workflow_state_id?\":\"integer\",\"follower_ids?\":[\"string\"],\"owner_ids?\":[\"string\"],\"estimate?\":\"integer\",\"project_id?\":\"integer\",\"linked_file_ids?\":[\"integer\"],\"deadline?\":\"string\"}}}}",
+   "hitl": true,
+   "label": "updates entity template"
+  },
+  {
+   "key": "DELETE /api/v3/entity-templates/{entity-template-public-id}",
+   "searchable": "DELETE /api/v3/entity-templates/{entity-template-public-id} Delete Entity Template entity-template-public-id",
+   "content": "{\"summary\":\"Delete Entity Template\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/entity-templates/{entity-template-public-id}\",\"path_params\":{\"entity-template-public-id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes entity template"
+  },
+  {
+   "key": "GET /api/v3/epic-workflow",
+   "searchable": "GET /api/v3/epic-workflow Get Epic Workflow Returns the Epic Workflow for the Workspace.",
+   "content": "{\"summary\":\"Get Epic Workflow\",\"description\":\"Returns the Epic Workflow for the Workspace.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/epic-workflow\"}}",
+   "hitl": false,
+   "label": "gets epic workflow"
+  },
+  {
+   "key": "GET /api/v3/epics",
+   "searchable": "GET /api/v3/epics List Epics List Epics returns a list of all Epics and their attributes. includes_description",
+   "content": "{\"summary\":\"List Epics\",\"description\":\"List Epics returns a list of all Epics and their attributes.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/epics\",\"query\":{\"includes_description?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists epics"
+  },
+  {
+   "key": "POST /api/v3/epics",
+   "searchable": "POST /api/v3/epics Create Epic Create Epic allows you to create a new Epic in Shortcut. description labels completed_at_override objective_ids name planned_start_date state milestone_id requested_by_id size epic_state_id started_at_override group_id updated_at follower_ids group_ids converted_from_story_id owner_ids external_id deadline created_at",
+   "content": "{\"summary\":\"Create Epic\",\"description\":\"Create Epic allows you to create a new Epic in Shortcut.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/epics\",\"body\":{\"description?\":\"string\",\"labels?\":[{\"name\":\"string\",\"description?\":\"string\",\"color?\":\"string\",\"external_id?\":\"string\"}],\"completed_at_override?\":\"string\",\"objective_ids?\":[\"integer\"],\"name\":\"string\",\"planned_start_date?\":\"string\",\"state?\":[\"in progress\",\"to do\",\"done\"],\"milestone_id?\":\"integer\",\"requested_by_id?\":\"string\",\"size?\":[\"small\",\"xlarge\",\"medium\",\"large\"],\"epic_state_id?\":\"integer\",\"started_at_override?\":\"string\",\"group_id?\":\"string\",\"updated_at?\":\"string\",\"follower_ids?\":[\"string\"],\"group_ids?\":[\"string\"],\"converted_from_story_id?\":\"integer\",\"owner_ids?\":[\"string\"],\"external_id?\":\"string\",\"deadline?\":\"string\",\"created_at?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates epic"
+  },
+  {
+   "key": "GET /api/v3/epics/paginated",
+   "searchable": "GET /api/v3/epics/paginated List Epics Paginated List Epics with pagination returns a paginated list of Epics and their attributes. includes_description page page_size",
+   "content": "{\"summary\":\"List Epics Paginated\",\"description\":\"List Epics with pagination returns a paginated list of Epics and their attributes.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/epics/paginated\",\"query\":{\"includes_description?\":\"boolean\",\"page?\":\"integer\",\"page_size?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists epics paginated"
+  },
+  {
+   "key": "GET /api/v3/epics/{epic-public-id}",
+   "searchable": "GET /api/v3/epics/{epic-public-id} Get Epic Get Epic returns information about the selected Epic. epic-public-id",
+   "content": "{\"summary\":\"Get Epic\",\"description\":\"Get Epic returns information about the selected Epic.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/epics/{epic-public-id}\",\"path_params\":{\"epic-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets epic"
+  },
+  {
+   "key": "PUT /api/v3/epics/{epic-public-id}",
+   "searchable": "PUT /api/v3/epics/{epic-public-id} Update Epic Update Epic can be used to update numerous fields in the Epic. The only required parameter is Epic ID, which can be found in the Shortcut UI. epic-public-id description archived labels completed_at_override objective_ids name planned_start_date state milestone_id requested_by_id size epic_state_id started_at_override group_id follower_ids group_ids owner_ids external_id before_id after_id deadline",
+   "content": "{\"summary\":\"Update Epic\",\"description\":\"Update Epic can be used to update numerous fields in the Epic. The only required parameter is Epic ID, which can be found in the Shortcut UI.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/epics/{epic-public-id}\",\"path_params\":{\"epic-public-id\":\"integer\"},\"body\":{\"description?\":\"string\",\"archived?\":\"boolean\",\"labels?\":[{\"name\":\"string\",\"description?\":\"string\",\"color?\":\"string\",\"external_id?\":\"string\"}],\"completed_at_override?\":\"string\",\"objective_ids?\":[\"integer\"],\"name?\":\"string\",\"planned_start_date?\":\"string\",\"state?\":[\"in progress\",\"to do\",\"done\"],\"milestone_id?\":\"integer\",\"requested_by_id?\":\"string\",\"size?\":[\"small\",\"xlarge\",\"medium\",\"large\"],\"epic_state_id?\":\"integer\",\"started_at_override?\":\"string\",\"group_id?\":\"string\",\"follower_ids?\":[\"string\"],\"group_ids?\":[\"string\"],\"owner_ids?\":[\"string\"],\"external_id?\":\"string\",\"before_id?\":\"integer\",\"after_id?\":\"integer\",\"deadline?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates epic"
+  },
+  {
+   "key": "DELETE /api/v3/epics/{epic-public-id}",
+   "searchable": "DELETE /api/v3/epics/{epic-public-id} Delete Epic Delete Epic can be used to delete the Epic. The only required parameter is Epic ID. epic-public-id",
+   "content": "{\"summary\":\"Delete Epic\",\"description\":\"Delete Epic can be used to delete the Epic. The only required parameter is Epic ID.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/epics/{epic-public-id}\",\"path_params\":{\"epic-public-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes epic"
+  },
+  {
+   "key": "GET /api/v3/epics/{epic-public-id}/comments",
+   "searchable": "GET /api/v3/epics/{epic-public-id}/comments List Epic Comments Get a list of all Comments on an Epic. epic-public-id",
+   "content": "{\"summary\":\"List Epic Comments\",\"description\":\"Get a list of all Comments on an Epic.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/epics/{epic-public-id}/comments\",\"path_params\":{\"epic-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists epic comments"
+  },
+  {
+   "key": "POST /api/v3/epics/{epic-public-id}/comments",
+   "searchable": "POST /api/v3/epics/{epic-public-id}/comments Create Epic Comment This endpoint allows you to create a threaded Comment on an Epic. epic-public-id text author_id created_at updated_at external_id",
+   "content": "{\"summary\":\"Create Epic Comment\",\"description\":\"This endpoint allows you to create a threaded Comment on an Epic.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/epics/{epic-public-id}/comments\",\"path_params\":{\"epic-public-id\":\"integer\"},\"body\":{\"text\":\"string\",\"author_id?\":\"string\",\"created_at?\":\"string\",\"updated_at?\":\"string\",\"external_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates epic comment"
+  },
+  {
+   "key": "GET /api/v3/epics/{epic-public-id}/comments/{comment-public-id}",
+   "searchable": "GET /api/v3/epics/{epic-public-id}/comments/{comment-public-id} Get Epic Comment This endpoint returns information about the selected Epic Comment. epic-public-id comment-public-id",
+   "content": "{\"summary\":\"Get Epic Comment\",\"description\":\"This endpoint returns information about the selected Epic Comment.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/epics/{epic-public-id}/comments/{comment-public-id}\",\"path_params\":{\"epic-public-id\":\"integer\",\"comment-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets epic comment"
+  },
+  {
+   "key": "PUT /api/v3/epics/{epic-public-id}/comments/{comment-public-id}",
+   "searchable": "PUT /api/v3/epics/{epic-public-id}/comments/{comment-public-id} Update Epic Comment This endpoint allows you to update a threaded Comment on an Epic. epic-public-id comment-public-id text",
+   "content": "{\"summary\":\"Update Epic Comment\",\"description\":\"This endpoint allows you to update a threaded Comment on an Epic.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/epics/{epic-public-id}/comments/{comment-public-id}\",\"path_params\":{\"epic-public-id\":\"integer\",\"comment-public-id\":\"integer\"},\"body\":{\"text\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates epic comment"
+  },
+  {
+   "key": "POST /api/v3/epics/{epic-public-id}/comments/{comment-public-id}",
+   "searchable": "POST /api/v3/epics/{epic-public-id}/comments/{comment-public-id} Create Epic Comment Comment This endpoint allows you to create a nested Comment reply to an existing Epic Comment. epic-public-id comment-public-id text author_id created_at updated_at external_id",
+   "content": "{\"summary\":\"Create Epic Comment Comment\",\"description\":\"This endpoint allows you to create a nested Comment reply to an existing Epic Comment.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/epics/{epic-public-id}/comments/{comment-public-id}\",\"path_params\":{\"epic-public-id\":\"integer\",\"comment-public-id\":\"integer\"},\"body\":{\"text\":\"string\",\"author_id?\":\"string\",\"created_at?\":\"string\",\"updated_at?\":\"string\",\"external_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates epic comment"
+  },
+  {
+   "key": "DELETE /api/v3/epics/{epic-public-id}/comments/{comment-public-id}",
+   "searchable": "DELETE /api/v3/epics/{epic-public-id}/comments/{comment-public-id} Delete Epic Comment This endpoint allows you to delete a Comment from an Epic. epic-public-id comment-public-id",
+   "content": "{\"summary\":\"Delete Epic Comment\",\"description\":\"This endpoint allows you to delete a Comment from an Epic.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/epics/{epic-public-id}/comments/{comment-public-id}\",\"path_params\":{\"epic-public-id\":\"integer\",\"comment-public-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes epic comment"
+  },
+  {
+   "key": "GET /api/v3/epics/{epic-public-id}/documents",
+   "searchable": "GET /api/v3/epics/{epic-public-id}/documents List Epic Documents Get a list of all Documents related to this Epic. epic-public-id",
+   "content": "{\"summary\":\"List Epic Documents\",\"description\":\"Get a list of all Documents related to this Epic.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/epics/{epic-public-id}/documents\",\"path_params\":{\"epic-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists epic documents"
+  },
+  {
+   "key": "GET /api/v3/epics/{epic-public-id}/health",
+   "searchable": "GET /api/v3/epics/{epic-public-id}/health Get Epic Health Get the current health for the specified Epic. epic-public-id",
+   "content": "{\"summary\":\"Get Epic Health\",\"description\":\"Get the current health for the specified Epic.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/epics/{epic-public-id}/health\",\"path_params\":{\"epic-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets epic health"
+  },
+  {
+   "key": "POST /api/v3/epics/{epic-public-id}/health",
+   "searchable": "POST /api/v3/epics/{epic-public-id}/health Create Epic Health Create a new health status for the specified Epic. epic-public-id status text",
+   "content": "{\"summary\":\"Create Epic Health\",\"description\":\"Create a new health status for the specified Epic.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/epics/{epic-public-id}/health\",\"path_params\":{\"epic-public-id\":\"integer\"},\"body\":{\"status\":[\"At Risk\",\"On Track\",\"Off Track\",\"No Health\"],\"text?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates epic health"
+  },
+  {
+   "key": "GET /api/v3/epics/{epic-public-id}/health-history",
+   "searchable": "GET /api/v3/epics/{epic-public-id}/health-history List Epic Healths List the history of health statuses for the specified Epic, most recent first. epic-public-id",
+   "content": "{\"summary\":\"List Epic Healths\",\"description\":\"List the history of health statuses for the specified Epic, most recent first.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/epics/{epic-public-id}/health-history\",\"path_params\":{\"epic-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists epic healths"
+  },
+  {
+   "key": "GET /api/v3/epics/{epic-public-id}/stories",
+   "searchable": "GET /api/v3/epics/{epic-public-id}/stories List Epic Stories Get a list of all Stories in an Epic. epic-public-id includes_description",
+   "content": "{\"summary\":\"List Epic Stories\",\"description\":\"Get a list of all Stories in an Epic.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/epics/{epic-public-id}/stories\",\"path_params\":{\"epic-public-id\":\"integer\"},\"query\":{\"includes_description?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists epic stories"
+  },
+  {
+   "key": "GET /api/v3/external-link/stories",
+   "searchable": "GET /api/v3/external-link/stories Get External Link Stories Get Stories which have a given External Link associated with them. external_link",
+   "content": "{\"summary\":\"Get External Link Stories\",\"description\":\"Get Stories which have a given External Link associated with them.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/external-link/stories\",\"query\":{\"external_link\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets external link stories"
+  },
+  {
+   "key": "GET /api/v3/files",
+   "searchable": "GET /api/v3/files List Files List Files returns a list of all UploadedFiles in the workspace.",
+   "content": "{\"summary\":\"List Files\",\"description\":\"List Files returns a list of all UploadedFiles in the workspace.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/files\"}}",
+   "hitl": false,
+   "label": "lists files"
+  },
+  {
+   "key": "POST /api/v3/files",
+   "searchable": "POST /api/v3/files Upload Files Upload Files uploads one or many files and optionally associates them with a story.\n   Use the multipart/form-data content-type to upload.\n   Each `file` key should contain a separate file.\n   Each UploadedFile's name comes from the Content-Disposition header \"filename\" directive for that field. story_id file0 file1 file2 file3",
+   "content": "{\"summary\":\"Upload Files\",\"description\":\"Upload Files uploads one or many files and optionally associates them with a story.\\n   Use the multipart/form-data content-type to upload.\\n   Each `file` key should contain a separate file.\\n   Each UploadedFile's name comes from the Content-Disposition header \\\"filename\\\" directive for that field.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/files\",\"body\":{\"story_id?\":\"integer\",\"file0\":\"any\",\"file1?\":\"any\",\"file2?\":\"any\",\"file3?\":\"any\"}}}",
+   "hitl": true,
+   "label": "uploads files"
+  },
+  {
+   "key": "GET /api/v3/files/{file-public-id}",
+   "searchable": "GET /api/v3/files/{file-public-id} Get File Get File returns information about the selected UploadedFile. file-public-id",
+   "content": "{\"summary\":\"Get File\",\"description\":\"Get File returns information about the selected UploadedFile.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/files/{file-public-id}\",\"path_params\":{\"file-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets file"
+  },
+  {
+   "key": "PUT /api/v3/files/{file-public-id}",
+   "searchable": "PUT /api/v3/files/{file-public-id} Update File Update File updates the properties of an UploadedFile (but not its content). file-public-id description created_at updated_at name uploader_id external_id",
+   "content": "{\"summary\":\"Update File\",\"description\":\"Update File updates the properties of an UploadedFile (but not its content).\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/files/{file-public-id}\",\"path_params\":{\"file-public-id\":\"integer\"},\"body\":{\"description?\":\"string\",\"created_at?\":\"string\",\"updated_at?\":\"string\",\"name?\":\"string\",\"uploader_id?\":\"string\",\"external_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates file"
+  },
+  {
+   "key": "DELETE /api/v3/files/{file-public-id}",
+   "searchable": "DELETE /api/v3/files/{file-public-id} Delete File Delete File deletes a previously uploaded file. file-public-id",
+   "content": "{\"summary\":\"Delete File\",\"description\":\"Delete File deletes a previously uploaded file.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/files/{file-public-id}\",\"path_params\":{\"file-public-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes file"
+  },
+  {
+   "key": "GET /api/v3/groups",
+   "searchable": "GET /api/v3/groups List Groups A group in our API maps to a \"Team\" within the Shortcut Product. A Team is a collection of Users that can be associated to Stories, Epics, and Iterations within Shortcut. archived",
+   "content": "{\"summary\":\"List Groups\",\"description\":\"A group in our API maps to a \\\"Team\\\" within the Shortcut Product. A Team is a collection of Users that can be associated to Stories, Epics, and Iterations within Shortcut.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/groups\",\"query\":{\"archived?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists groups"
+  },
+  {
+   "key": "POST /api/v3/groups",
+   "searchable": "POST /api/v3/groups Create Group description card_aging_mode color card_aging_threshold_days display_icon_id mention_name name color_key member_ids workflow_ids",
+   "content": "{\"summary\":\"Create Group\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/groups\",\"body\":{\"description?\":\"string\",\"card_aging_mode?\":[\"off\",\"gradual\",\"immediate\"],\"color?\":\"string\",\"card_aging_threshold_days?\":\"integer\",\"display_icon_id?\":\"string\",\"mention_name\":\"string\",\"name\":\"string\",\"color_key?\":[\"blue\",\"purple\",\"midnight-blue\",\"orange\",\"yellow-green\",\"brass\",\"gray\",\"fuchsia\",\"yellow\",\"pink\",\"sky-blue\",\"green\",\"red\",\"black\",\"slate\",\"turquoise\"],\"member_ids?\":[\"string\"],\"workflow_ids?\":[\"integer\"]}}}",
+   "hitl": true,
+   "label": "creates group"
+  },
+  {
+   "key": "GET /api/v3/groups/{group-public-id}",
+   "searchable": "GET /api/v3/groups/{group-public-id} Get Group group-public-id",
+   "content": "{\"summary\":\"Get Group\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/groups/{group-public-id}\",\"path_params\":{\"group-public-id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets group"
+  },
+  {
+   "key": "PUT /api/v3/groups/{group-public-id}",
+   "searchable": "PUT /api/v3/groups/{group-public-id} Update Group group-public-id description archived card_aging_mode color card_aging_threshold_days display_icon_id mention_name name color_key default_workflow_id member_ids workflow_ids",
+   "content": "{\"summary\":\"Update Group\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/groups/{group-public-id}\",\"path_params\":{\"group-public-id\":\"string\"},\"body\":{\"description?\":\"string\",\"archived?\":\"boolean\",\"card_aging_mode?\":[\"off\",\"gradual\",\"immediate\"],\"color?\":\"string\",\"card_aging_threshold_days?\":\"integer\",\"display_icon_id?\":\"string\",\"mention_name?\":\"string\",\"name?\":\"string\",\"color_key?\":[\"blue\",\"purple\",\"midnight-blue\",\"orange\",\"yellow-green\",\"brass\",\"gray\",\"fuchsia\",\"yellow\",\"pink\",\"sky-blue\",\"green\",\"red\",\"black\",\"slate\",\"turquoise\"],\"default_workflow_id?\":\"integer\",\"member_ids?\":[\"string\"],\"workflow_ids?\":[\"integer\"]}}}",
+   "hitl": true,
+   "label": "updates group"
+  },
+  {
+   "key": "GET /api/v3/groups/{group-public-id}/stories",
+   "searchable": "GET /api/v3/groups/{group-public-id}/stories List Group Stories List the Stories assigned to the Group. (By default, limited to 1,000). group-public-id limit offset",
+   "content": "{\"summary\":\"List Group Stories\",\"description\":\"List the Stories assigned to the Group. (By default, limited to 1,000).\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/groups/{group-public-id}/stories\",\"path_params\":{\"group-public-id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists group stories"
+  },
+  {
+   "key": "PUT /api/v3/health/{health-public-id}",
+   "searchable": "PUT /api/v3/health/{health-public-id} Update Health Update an existing health status by its ID. health-public-id status text",
+   "content": "{\"summary\":\"Update Health\",\"description\":\"Update an existing health status by its ID.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/health/{health-public-id}\",\"path_params\":{\"health-public-id\":\"string\"},\"body\":{\"status?\":[\"At Risk\",\"On Track\",\"Off Track\",\"No Health\"],\"text?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates health"
+  },
+  {
+   "key": "POST /api/v3/integrations/webhook",
+   "searchable": "POST /api/v3/integrations/webhook Create Generic Integration webhook_url secret",
+   "content": "{\"summary\":\"Create Generic Integration\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/integrations/webhook\",\"body\":{\"webhook_url\":\"string\",\"secret?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates generic integration"
+  },
+  {
+   "key": "GET /api/v3/integrations/webhook/{integration-public-id}",
+   "searchable": "GET /api/v3/integrations/webhook/{integration-public-id} Get Generic Integration integration-public-id",
+   "content": "{\"summary\":\"Get Generic Integration\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/integrations/webhook/{integration-public-id}\",\"path_params\":{\"integration-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets generic integration"
+  },
+  {
+   "key": "DELETE /api/v3/integrations/webhook/{integration-public-id}",
+   "searchable": "DELETE /api/v3/integrations/webhook/{integration-public-id} Delete Generic Integration integration-public-id",
+   "content": "{\"summary\":\"Delete Generic Integration\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/integrations/webhook/{integration-public-id}\",\"path_params\":{\"integration-public-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes generic integration"
+  },
+  {
+   "key": "GET /api/v3/iterations",
+   "searchable": "GET /api/v3/iterations List Iterations",
+   "content": "{\"summary\":\"List Iterations\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/iterations\"}}",
+   "hitl": false,
+   "label": "lists iterations"
+  },
+  {
+   "key": "POST /api/v3/iterations",
+   "searchable": "POST /api/v3/iterations Create Iteration follower_ids group_ids labels description name start_date end_date",
+   "content": "{\"summary\":\"Create Iteration\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/iterations\",\"body\":{\"follower_ids?\":[\"string\"],\"group_ids?\":[\"string\"],\"labels?\":[{\"name\":\"string\",\"description?\":\"string\",\"color?\":\"string\",\"external_id?\":\"string\"}],\"description?\":\"string\",\"name\":\"string\",\"start_date\":\"string\",\"end_date\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates iteration"
+  },
+  {
+   "key": "PUT /api/v3/iterations/disable",
+   "searchable": "PUT /api/v3/iterations/disable Disable Iterations Disables Iterations for the current workspace",
+   "content": "{\"summary\":\"Disable Iterations\",\"description\":\"Disables Iterations for the current workspace\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/iterations/disable\"}}",
+   "hitl": true,
+   "label": "disables iterations"
+  },
+  {
+   "key": "PUT /api/v3/iterations/enable",
+   "searchable": "PUT /api/v3/iterations/enable Enable Iterations Enables Iterations for the current workspace",
+   "content": "{\"summary\":\"Enable Iterations\",\"description\":\"Enables Iterations for the current workspace\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/iterations/enable\"}}",
+   "hitl": true,
+   "label": "enables iterations"
+  },
+  {
+   "key": "GET /api/v3/iterations/{iteration-public-id}",
+   "searchable": "GET /api/v3/iterations/{iteration-public-id} Get Iteration iteration-public-id",
+   "content": "{\"summary\":\"Get Iteration\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/iterations/{iteration-public-id}\",\"path_params\":{\"iteration-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets iteration"
+  },
+  {
+   "key": "PUT /api/v3/iterations/{iteration-public-id}",
+   "searchable": "PUT /api/v3/iterations/{iteration-public-id} Update Iteration iteration-public-id follower_ids group_ids labels description name start_date end_date",
+   "content": "{\"summary\":\"Update Iteration\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/iterations/{iteration-public-id}\",\"path_params\":{\"iteration-public-id\":\"integer\"},\"body\":{\"follower_ids?\":[\"string\"],\"group_ids?\":[\"string\"],\"labels?\":[{\"name\":\"string\",\"description?\":\"string\",\"color?\":\"string\",\"external_id?\":\"string\"}],\"description?\":\"string\",\"name?\":\"string\",\"start_date?\":\"string\",\"end_date?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates iteration"
+  },
+  {
+   "key": "DELETE /api/v3/iterations/{iteration-public-id}",
+   "searchable": "DELETE /api/v3/iterations/{iteration-public-id} Delete Iteration iteration-public-id",
+   "content": "{\"summary\":\"Delete Iteration\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/iterations/{iteration-public-id}\",\"path_params\":{\"iteration-public-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes iteration"
+  },
+  {
+   "key": "GET /api/v3/iterations/{iteration-public-id}/stories",
+   "searchable": "GET /api/v3/iterations/{iteration-public-id}/stories List Iteration Stories Get a list of all Stories in an Iteration. iteration-public-id includes_description",
+   "content": "{\"summary\":\"List Iteration Stories\",\"description\":\"Get a list of all Stories in an Iteration.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/iterations/{iteration-public-id}/stories\",\"path_params\":{\"iteration-public-id\":\"integer\"},\"query\":{\"includes_description?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists iteration stories"
+  },
+  {
+   "key": "GET /api/v3/key-results/{key-result-public-id}",
+   "searchable": "GET /api/v3/key-results/{key-result-public-id} Get Key Result Get Key Result returns information about a chosen Key Result. key-result-public-id",
+   "content": "{\"summary\":\"Get Key Result\",\"description\":\"Get Key Result returns information about a chosen Key Result.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/key-results/{key-result-public-id}\",\"path_params\":{\"key-result-public-id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets key Result"
+  },
+  {
+   "key": "PUT /api/v3/key-results/{key-result-public-id}",
+   "searchable": "PUT /api/v3/key-results/{key-result-public-id} Update Key Result Update Key Result allows updating a Key Result's name or initial, observed, or target values. key-result-public-id name initial_observed_value observed_value target_value",
+   "content": "{\"summary\":\"Update Key Result\",\"description\":\"Update Key Result allows updating a Key Result's name or initial, observed, or target values.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/key-results/{key-result-public-id}\",\"path_params\":{\"key-result-public-id\":\"string\"},\"body\":{\"name?\":\"string\",\"initial_observed_value?\":{\"numeric_value?\":\"string\",\"boolean_value?\":\"boolean\"},\"observed_value?\":{\"numeric_value?\":\"string\",\"boolean_value?\":\"boolean\"},\"target_value?\":{\"numeric_value?\":\"string\",\"boolean_value?\":\"boolean\"}}}}",
+   "hitl": true,
+   "label": "updates key Result"
+  },
+  {
+   "key": "GET /api/v3/labels",
+   "searchable": "GET /api/v3/labels List Labels List Labels returns a list of all Labels and their attributes. slim",
+   "content": "{\"summary\":\"List Labels\",\"description\":\"List Labels returns a list of all Labels and their attributes.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/labels\",\"query\":{\"slim?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists labels"
+  },
+  {
+   "key": "POST /api/v3/labels",
+   "searchable": "POST /api/v3/labels Create Label Create Label allows you to create a new Label in Shortcut. name description color external_id",
+   "content": "{\"summary\":\"Create Label\",\"description\":\"Create Label allows you to create a new Label in Shortcut.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/labels\",\"body\":{\"name\":\"string\",\"description?\":\"string\",\"color?\":\"string\",\"external_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates label"
+  },
+  {
+   "key": "GET /api/v3/labels/{label-public-id}",
+   "searchable": "GET /api/v3/labels/{label-public-id} Get Label Get Label returns information about the selected Label. label-public-id",
+   "content": "{\"summary\":\"Get Label\",\"description\":\"Get Label returns information about the selected Label.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/labels/{label-public-id}\",\"path_params\":{\"label-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets label"
+  },
+  {
+   "key": "PUT /api/v3/labels/{label-public-id}",
+   "searchable": "PUT /api/v3/labels/{label-public-id} Update Label Update Label allows you to replace a Label name with another name. If you try to name a Label something that already exists, you will receive a 422 response. label-public-id name description color archived",
+   "content": "{\"summary\":\"Update Label\",\"description\":\"Update Label allows you to replace a Label name with another name. If you try to name a Label something that already exists, you will receive a 422 response.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/labels/{label-public-id}\",\"path_params\":{\"label-public-id\":\"integer\"},\"body\":{\"name?\":\"string\",\"description?\":\"string\",\"color?\":\"string\",\"archived?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates label"
+  },
+  {
+   "key": "DELETE /api/v3/labels/{label-public-id}",
+   "searchable": "DELETE /api/v3/labels/{label-public-id} Delete Label Delete Label can be used to delete any Label. label-public-id",
+   "content": "{\"summary\":\"Delete Label\",\"description\":\"Delete Label can be used to delete any Label.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/labels/{label-public-id}\",\"path_params\":{\"label-public-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes label"
+  },
+  {
+   "key": "GET /api/v3/labels/{label-public-id}/epics",
+   "searchable": "GET /api/v3/labels/{label-public-id}/epics List Label Epics List all of the Epics with the Label. label-public-id",
+   "content": "{\"summary\":\"List Label Epics\",\"description\":\"List all of the Epics with the Label.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/labels/{label-public-id}/epics\",\"path_params\":{\"label-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists label epics"
+  },
+  {
+   "key": "GET /api/v3/labels/{label-public-id}/stories",
+   "searchable": "GET /api/v3/labels/{label-public-id}/stories List Label Stories List all of the Stories with the Label. label-public-id includes_description",
+   "content": "{\"summary\":\"List Label Stories\",\"description\":\"List all of the Stories with the Label.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/labels/{label-public-id}/stories\",\"path_params\":{\"label-public-id\":\"integer\"},\"query\":{\"includes_description?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists label stories"
+  },
+  {
+   "key": "GET /api/v3/linked-files",
+   "searchable": "GET /api/v3/linked-files List Linked Files List Linked Files returns a list of all Linked-Files and their attributes.",
+   "content": "{\"summary\":\"List Linked Files\",\"description\":\"List Linked Files returns a list of all Linked-Files and their attributes.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/linked-files\"}}",
+   "hitl": false,
+   "label": "lists linked files"
+  },
+  {
+   "key": "POST /api/v3/linked-files",
+   "searchable": "POST /api/v3/linked-files Create Linked File Create Linked File allows you to create a new Linked File in Shortcut. description story_id name thumbnail_url type size uploader_id content_type url",
+   "content": "{\"summary\":\"Create Linked File\",\"description\":\"Create Linked File allows you to create a new Linked File in Shortcut.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/linked-files\",\"body\":{\"description?\":\"string\",\"story_id?\":\"integer\",\"name\":\"string\",\"thumbnail_url?\":\"string\",\"type\":[\"google\",\"url\",\"dropbox\",\"box\",\"onedrive\"],\"size?\":\"integer\",\"uploader_id?\":\"string\",\"content_type?\":\"string\",\"url\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates linked file"
+  },
+  {
+   "key": "GET /api/v3/linked-files/{linked-file-public-id}",
+   "searchable": "GET /api/v3/linked-files/{linked-file-public-id} Get Linked File Get File returns information about the selected Linked File. linked-file-public-id",
+   "content": "{\"summary\":\"Get Linked File\",\"description\":\"Get File returns information about the selected Linked File.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/linked-files/{linked-file-public-id}\",\"path_params\":{\"linked-file-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets linked file"
+  },
+  {
+   "key": "PUT /api/v3/linked-files/{linked-file-public-id}",
+   "searchable": "PUT /api/v3/linked-files/{linked-file-public-id} Update Linked File Updated Linked File allows you to update properties of a previously attached Linked-File. linked-file-public-id description story_id name thumbnail_url type size uploader_id url",
+   "content": "{\"summary\":\"Update Linked File\",\"description\":\"Updated Linked File allows you to update properties of a previously attached Linked-File.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/linked-files/{linked-file-public-id}\",\"path_params\":{\"linked-file-public-id\":\"integer\"},\"body\":{\"description?\":\"string\",\"story_id?\":\"integer\",\"name?\":\"string\",\"thumbnail_url?\":\"string\",\"type?\":[\"google\",\"url\",\"dropbox\",\"box\",\"onedrive\"],\"size?\":\"integer\",\"uploader_id?\":\"string\",\"url?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates linked file"
+  },
+  {
+   "key": "DELETE /api/v3/linked-files/{linked-file-public-id}",
+   "searchable": "DELETE /api/v3/linked-files/{linked-file-public-id} Delete Linked File Delete Linked File can be used to delete any previously attached Linked-File. linked-file-public-id",
+   "content": "{\"summary\":\"Delete Linked File\",\"description\":\"Delete Linked File can be used to delete any previously attached Linked-File.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/linked-files/{linked-file-public-id}\",\"path_params\":{\"linked-file-public-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes linked file"
+  },
+  {
+   "key": "GET /api/v3/member",
+   "searchable": "GET /api/v3/member Get Current Member Info Returns information about the authenticated member.",
+   "content": "{\"summary\":\"Get Current Member Info\",\"description\":\"Returns information about the authenticated member.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/member\"}}",
+   "hitl": false,
+   "label": "gets current member info"
+  },
+  {
+   "key": "GET /api/v3/members",
+   "searchable": "GET /api/v3/members List Members Returns information about members of the Workspace. org-public-id disabled",
+   "content": "{\"summary\":\"List Members\",\"description\":\"Returns information about members of the Workspace.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/members\",\"query\":{\"org-public-id?\":\"string\",\"disabled?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists members"
+  },
+  {
+   "key": "GET /api/v3/members/{member-public-id}",
+   "searchable": "GET /api/v3/members/{member-public-id} Get Member Returns information about a Member. member-public-id org-public-id",
+   "content": "{\"summary\":\"Get Member\",\"description\":\"Returns information about a Member.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/members/{member-public-id}\",\"path_params\":{\"member-public-id\":\"string\"},\"query\":{\"org-public-id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets member"
+  },
+  {
+   "key": "GET /api/v3/milestones",
+   "searchable": "GET /api/v3/milestones List Milestones (Deprecated: Use 'List Objectives') List Milestones returns a list of all Milestones and their attributes.",
+   "content": "{\"summary\":\"List Milestones\",\"description\":\"(Deprecated: Use 'List Objectives') List Milestones returns a list of all Milestones and their attributes.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/milestones\"}}",
+   "hitl": false,
+   "label": "lists milestones"
+  },
+  {
+   "key": "POST /api/v3/milestones",
+   "searchable": "POST /api/v3/milestones Create Milestone (Deprecated: Use 'Create Objective') Create Milestone allows you to create a new Milestone in Shortcut. name description state started_at_override completed_at_override categories",
+   "content": "{\"summary\":\"Create Milestone\",\"description\":\"(Deprecated: Use 'Create Objective') Create Milestone allows you to create a new Milestone in Shortcut.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/milestones\",\"body\":{\"name\":\"string\",\"description?\":\"string\",\"state?\":[\"in progress\",\"to do\",\"done\"],\"started_at_override?\":\"string\",\"completed_at_override?\":\"string\",\"categories?\":[{\"name\":\"string\",\"color?\":\"string\",\"external_id?\":\"string\"}]}}}",
+   "hitl": true,
+   "label": "creates milestone"
+  },
+  {
+   "key": "GET /api/v3/milestones/{milestone-public-id}",
+   "searchable": "GET /api/v3/milestones/{milestone-public-id} Get Milestone (Deprecated: Use 'Get Objective') Get Milestone returns information about a chosen Milestone. milestone-public-id",
+   "content": "{\"summary\":\"Get Milestone\",\"description\":\"(Deprecated: Use 'Get Objective') Get Milestone returns information about a chosen Milestone.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/milestones/{milestone-public-id}\",\"path_params\":{\"milestone-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets milestone"
+  },
+  {
+   "key": "PUT /api/v3/milestones/{milestone-public-id}",
+   "searchable": "PUT /api/v3/milestones/{milestone-public-id} Update Milestone (Deprecated: Use 'Update Objective') Update Milestone can be used to update Milestone properties. milestone-public-id description archived completed_at_override name state started_at_override categories before_id after_id",
+   "content": "{\"summary\":\"Update Milestone\",\"description\":\"(Deprecated: Use 'Update Objective') Update Milestone can be used to update Milestone properties.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/milestones/{milestone-public-id}\",\"path_params\":{\"milestone-public-id\":\"integer\"},\"body\":{\"description?\":\"string\",\"archived?\":\"boolean\",\"completed_at_override?\":\"string\",\"name?\":\"string\",\"state?\":[\"in progress\",\"to do\",\"done\"],\"started_at_override?\":\"string\",\"categories?\":[{\"name\":\"string\",\"color?\":\"string\",\"external_id?\":\"string\"}],\"before_id?\":\"integer\",\"after_id?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "updates milestone"
+  },
+  {
+   "key": "DELETE /api/v3/milestones/{milestone-public-id}",
+   "searchable": "DELETE /api/v3/milestones/{milestone-public-id} Delete Milestone (Deprecated: Use 'Delete Objective') Delete Milestone can be used to delete any Milestone. milestone-public-id",
+   "content": "{\"summary\":\"Delete Milestone\",\"description\":\"(Deprecated: Use 'Delete Objective') Delete Milestone can be used to delete any Milestone.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/milestones/{milestone-public-id}\",\"path_params\":{\"milestone-public-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes milestone"
+  },
+  {
+   "key": "GET /api/v3/milestones/{milestone-public-id}/epics",
+   "searchable": "GET /api/v3/milestones/{milestone-public-id}/epics List Milestone Epics (Deprecated: Use 'List Objective Epics') List all of the Epics within the Milestone. milestone-public-id",
+   "content": "{\"summary\":\"List Milestone Epics\",\"description\":\"(Deprecated: Use 'List Objective Epics') List all of the Epics within the Milestone.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/milestones/{milestone-public-id}/epics\",\"path_params\":{\"milestone-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists milestone epics"
+  },
+  {
+   "key": "GET /api/v3/objectives",
+   "searchable": "GET /api/v3/objectives List Objectives List Objectives returns a list of all Objectives and their attributes.",
+   "content": "{\"summary\":\"List Objectives\",\"description\":\"List Objectives returns a list of all Objectives and their attributes.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/objectives\"}}",
+   "hitl": false,
+   "label": "lists objectives"
+  },
+  {
+   "key": "POST /api/v3/objectives",
+   "searchable": "POST /api/v3/objectives Create Objective Create Objective allows you to create a new Objective in Shortcut. name description state started_at_override completed_at_override categories",
+   "content": "{\"summary\":\"Create Objective\",\"description\":\"Create Objective allows you to create a new Objective in Shortcut.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/objectives\",\"body\":{\"name\":\"string\",\"description?\":\"string\",\"state?\":[\"in progress\",\"to do\",\"done\"],\"started_at_override?\":\"string\",\"completed_at_override?\":\"string\",\"categories?\":[{\"name\":\"string\",\"color?\":\"string\",\"external_id?\":\"string\"}]}}}",
+   "hitl": true,
+   "label": "creates objective"
+  },
+  {
+   "key": "GET /api/v3/objectives/{objective-public-id}",
+   "searchable": "GET /api/v3/objectives/{objective-public-id} Get Objective Get Objective returns information about a chosen Objective. objective-public-id",
+   "content": "{\"summary\":\"Get Objective\",\"description\":\"Get Objective returns information about a chosen Objective.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/objectives/{objective-public-id}\",\"path_params\":{\"objective-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets objective"
+  },
+  {
+   "key": "PUT /api/v3/objectives/{objective-public-id}",
+   "searchable": "PUT /api/v3/objectives/{objective-public-id} Update Objective Update Objective can be used to update Objective properties. objective-public-id description archived completed_at_override name state started_at_override categories before_id after_id",
+   "content": "{\"summary\":\"Update Objective\",\"description\":\"Update Objective can be used to update Objective properties.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/objectives/{objective-public-id}\",\"path_params\":{\"objective-public-id\":\"integer\"},\"body\":{\"description?\":\"string\",\"archived?\":\"boolean\",\"completed_at_override?\":\"string\",\"name?\":\"string\",\"state?\":[\"in progress\",\"to do\",\"done\"],\"started_at_override?\":\"string\",\"categories?\":[{\"name\":\"string\",\"color?\":\"string\",\"external_id?\":\"string\"}],\"before_id?\":\"integer\",\"after_id?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "updates objective"
+  },
+  {
+   "key": "DELETE /api/v3/objectives/{objective-public-id}",
+   "searchable": "DELETE /api/v3/objectives/{objective-public-id} Delete Objective Delete Objective can be used to delete any Objective. objective-public-id",
+   "content": "{\"summary\":\"Delete Objective\",\"description\":\"Delete Objective can be used to delete any Objective.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/objectives/{objective-public-id}\",\"path_params\":{\"objective-public-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes objective"
+  },
+  {
+   "key": "GET /api/v3/objectives/{objective-public-id}/epics",
+   "searchable": "GET /api/v3/objectives/{objective-public-id}/epics List Objective Epics List all of the Epics within the Objective. objective-public-id",
+   "content": "{\"summary\":\"List Objective Epics\",\"description\":\"List all of the Epics within the Objective.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/objectives/{objective-public-id}/epics\",\"path_params\":{\"objective-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists objective epics"
+  },
+  {
+   "key": "GET /api/v3/objectives/{objective-public-id}/health",
+   "searchable": "GET /api/v3/objectives/{objective-public-id}/health Get Objective Health Get the current health for the specified Objective. objective-public-id",
+   "content": "{\"summary\":\"Get Objective Health\",\"description\":\"Get the current health for the specified Objective.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/objectives/{objective-public-id}/health\",\"path_params\":{\"objective-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets objective health"
+  },
+  {
+   "key": "POST /api/v3/objectives/{objective-public-id}/health",
+   "searchable": "POST /api/v3/objectives/{objective-public-id}/health Create Objective Health Create a new health status for the specified Objective. objective-public-id status text",
+   "content": "{\"summary\":\"Create Objective Health\",\"description\":\"Create a new health status for the specified Objective.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/objectives/{objective-public-id}/health\",\"path_params\":{\"objective-public-id\":\"integer\"},\"body\":{\"status\":[\"At Risk\",\"On Track\",\"Off Track\",\"No Health\"],\"text?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates objective health"
+  },
+  {
+   "key": "GET /api/v3/objectives/{objective-public-id}/health-history",
+   "searchable": "GET /api/v3/objectives/{objective-public-id}/health-history List Objective Healths List the history of health statuses for the specified Objective, most recent first. objective-public-id",
+   "content": "{\"summary\":\"List Objective Healths\",\"description\":\"List the history of health statuses for the specified Objective, most recent first.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/objectives/{objective-public-id}/health-history\",\"path_params\":{\"objective-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists objective healths"
+  },
+  {
+   "key": "GET /api/v3/projects",
+   "searchable": "GET /api/v3/projects List Projects List Projects returns a list of all Projects and their attributes.",
+   "content": "{\"summary\":\"List Projects\",\"description\":\"List Projects returns a list of all Projects and their attributes.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/projects\"}}",
+   "hitl": false,
+   "label": "lists projects"
+  },
+  {
+   "key": "POST /api/v3/projects",
+   "searchable": "POST /api/v3/projects Create Project Create Project is used to create a new Shortcut Project. description color name start_time updated_at follower_ids external_id team_id iteration_length abbreviation created_at",
+   "content": "{\"summary\":\"Create Project\",\"description\":\"Create Project is used to create a new Shortcut Project.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/projects\",\"body\":{\"description?\":\"string\",\"color?\":\"string\",\"name\":\"string\",\"start_time?\":\"string\",\"updated_at?\":\"string\",\"follower_ids?\":[\"string\"],\"external_id?\":\"string\",\"team_id\":\"integer\",\"iteration_length?\":\"integer\",\"abbreviation?\":\"string\",\"created_at?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates project"
+  },
+  {
+   "key": "GET /api/v3/projects/{project-public-id}",
+   "searchable": "GET /api/v3/projects/{project-public-id} Get Project Get Project returns information about the selected Project. project-public-id",
+   "content": "{\"summary\":\"Get Project\",\"description\":\"Get Project returns information about the selected Project.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/projects/{project-public-id}\",\"path_params\":{\"project-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets project"
+  },
+  {
+   "key": "PUT /api/v3/projects/{project-public-id}",
+   "searchable": "PUT /api/v3/projects/{project-public-id} Update Project Update Project can be used to change properties of a Project. project-public-id description archived days_to_thermometer color name follower_ids show_thermometer team_id abbreviation",
+   "content": "{\"summary\":\"Update Project\",\"description\":\"Update Project can be used to change properties of a Project.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/projects/{project-public-id}\",\"path_params\":{\"project-public-id\":\"integer\"},\"body\":{\"description?\":\"string\",\"archived?\":\"boolean\",\"days_to_thermometer?\":\"integer\",\"color?\":\"string\",\"name?\":\"string\",\"follower_ids?\":[\"string\"],\"show_thermometer?\":\"boolean\",\"team_id?\":\"integer\",\"abbreviation?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates project"
+  },
+  {
+   "key": "DELETE /api/v3/projects/{project-public-id}",
+   "searchable": "DELETE /api/v3/projects/{project-public-id} Delete Project Delete Project can be used to delete a Project. Projects can only be deleted if all associated Stories are moved or deleted. In the case that the Project cannot be deleted, you will receive a 422 response. project-public-id",
+   "content": "{\"summary\":\"Delete Project\",\"description\":\"Delete Project can be used to delete a Project. Projects can only be deleted if all associated Stories are moved or deleted. In the case that the Project cannot be deleted, you will receive a 422 response.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/projects/{project-public-id}\",\"path_params\":{\"project-public-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes project"
+  },
+  {
+   "key": "GET /api/v3/projects/{project-public-id}/stories",
+   "searchable": "GET /api/v3/projects/{project-public-id}/stories List Stories List Stories returns a list of all Stories in a selected Project and their attributes. project-public-id includes_description",
+   "content": "{\"summary\":\"List Stories\",\"description\":\"List Stories returns a list of all Stories in a selected Project and their attributes.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/projects/{project-public-id}/stories\",\"path_params\":{\"project-public-id\":\"integer\"},\"query\":{\"includes_description?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists stories"
+  },
+  {
+   "key": "GET /api/v3/repositories",
+   "searchable": "GET /api/v3/repositories List Repositories List Repositories returns a list of all Repositories and their attributes.",
+   "content": "{\"summary\":\"List Repositories\",\"description\":\"List Repositories returns a list of all Repositories and their attributes.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/repositories\"}}",
+   "hitl": false,
+   "label": "lists repositories"
+  },
+  {
+   "key": "GET /api/v3/repositories/{repo-public-id}",
+   "searchable": "GET /api/v3/repositories/{repo-public-id} Get Repository Get Repository returns information about the selected Repository. repo-public-id",
+   "content": "{\"summary\":\"Get Repository\",\"description\":\"Get Repository returns information about the selected Repository.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/repositories/{repo-public-id}\",\"path_params\":{\"repo-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets repository"
+  },
+  {
+   "key": "GET /api/v3/search",
+   "searchable": "GET /api/v3/search Search Search lets you search Epics and Stories based on desired parameters. Since ordering of the results can change over time (due to search ranking decay, new Epics and Stories being created), the `next` value from the previous response can be used as the path and query string for the next page to ensure stable ordering. query page_size detail next entity_types",
+   "content": "{\"summary\":\"Search\",\"description\":\"Search lets you search Epics and Stories based on desired parameters. Since ordering of the results can change over time (due to search ranking decay, new Epics and Stories being created), the `next` value from the previous response can be used as the path and query string for the next page to ensure stable ordering.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/search\",\"query\":{\"query\":\"string\",\"page_size?\":\"integer\",\"detail?\":[\"full\",\"slim\"],\"next?\":\"string\",\"entity_types?\":[[\"story\",\"milestone\",\"epic\",\"iteration\",\"objective\"]]}}}",
+   "hitl": false,
+   "label": "searches"
+  },
+  {
+   "key": "GET /api/v3/search/documents",
+   "searchable": "GET /api/v3/search/documents Search Documents Search Documents lets you search Documents based on desired parameters.\n                          Supports structured filters: title, archived, created_by_me, followed_by_me. title archived created_by_me followed_by_me page_size next",
+   "content": "{\"summary\":\"Search Documents\",\"description\":\"Search Documents lets you search Documents based on desired parameters.\\n                          Supports structured filters: title, archived, created_by_me, followed_by_me.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/search/documents\",\"query\":{\"title\":\"string\",\"archived?\":\"boolean\",\"created_by_me?\":\"boolean\",\"followed_by_me?\":\"boolean\",\"page_size?\":\"integer\",\"next?\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches documents"
+  },
+  {
+   "key": "GET /api/v3/search/epics",
+   "searchable": "GET /api/v3/search/epics Search Epics Search Epics lets you search Epics based on desired parameters. Since ordering of stories can change over time (due to search ranking decay, new Epics being created), the `next` value from the previous response can be used as the path and query string for the next page to ensure stable ordering. query page_size detail next entity_types",
+   "content": "{\"summary\":\"Search Epics\",\"description\":\"Search Epics lets you search Epics based on desired parameters. Since ordering of stories can change over time (due to search ranking decay, new Epics being created), the `next` value from the previous response can be used as the path and query string for the next page to ensure stable ordering.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/search/epics\",\"query\":{\"query\":\"string\",\"page_size?\":\"integer\",\"detail?\":[\"full\",\"slim\"],\"next?\":\"string\",\"entity_types?\":[[\"story\",\"milestone\",\"epic\",\"iteration\",\"objective\"]]}}}",
+   "hitl": false,
+   "label": "searches epics"
+  },
+  {
+   "key": "GET /api/v3/search/iterations",
+   "searchable": "GET /api/v3/search/iterations Search Iterations Search Iterations lets you search Iterations based on desired parameters. Since ordering of results can change over time (due to search ranking decay, new Iterations being created), the `next` value from the previous response can be used as the path and query string for the next page to ensure stable ordering. query page_size detail next entity_types",
+   "content": "{\"summary\":\"Search Iterations\",\"description\":\"Search Iterations lets you search Iterations based on desired parameters. Since ordering of results can change over time (due to search ranking decay, new Iterations being created), the `next` value from the previous response can be used as the path and query string for the next page to ensure stable ordering.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/search/iterations\",\"query\":{\"query\":\"string\",\"page_size?\":\"integer\",\"detail?\":[\"full\",\"slim\"],\"next?\":\"string\",\"entity_types?\":[[\"story\",\"milestone\",\"epic\",\"iteration\",\"objective\"]]}}}",
+   "hitl": false,
+   "label": "searches iterations"
+  },
+  {
+   "key": "GET /api/v3/search/milestones",
+   "searchable": "GET /api/v3/search/milestones Search Milestones Search Milestones lets you search Milestones based on desired parameters. Since ordering of results can change over time (due to search ranking decay, new Milestones being created), the `next` value from the previous response can be used as the path and query string for the next page to ensure stable ordering. query page_size detail next entity_types",
+   "content": "{\"summary\":\"Search Milestones\",\"description\":\"Search Milestones lets you search Milestones based on desired parameters. Since ordering of results can change over time (due to search ranking decay, new Milestones being created), the `next` value from the previous response can be used as the path and query string for the next page to ensure stable ordering.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/search/milestones\",\"query\":{\"query\":\"string\",\"page_size?\":\"integer\",\"detail?\":[\"full\",\"slim\"],\"next?\":\"string\",\"entity_types?\":[[\"story\",\"milestone\",\"epic\",\"iteration\",\"objective\"]]}}}",
+   "hitl": false,
+   "label": "searches milestones"
+  },
+  {
+   "key": "GET /api/v3/search/objectives",
+   "searchable": "GET /api/v3/search/objectives Search Objectives Search Objectives lets you search Objectives based on desired parameters. Since ordering of results can change over time (due to search ranking decay, new Objectives being created), the `next` value from the previous response can be used as the path and query string for the next page to ensure stable ordering. query page_size detail next entity_types",
+   "content": "{\"summary\":\"Search Objectives\",\"description\":\"Search Objectives lets you search Objectives based on desired parameters. Since ordering of results can change over time (due to search ranking decay, new Objectives being created), the `next` value from the previous response can be used as the path and query string for the next page to ensure stable ordering.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/search/objectives\",\"query\":{\"query\":\"string\",\"page_size?\":\"integer\",\"detail?\":[\"full\",\"slim\"],\"next?\":\"string\",\"entity_types?\":[[\"story\",\"milestone\",\"epic\",\"iteration\",\"objective\"]]}}}",
+   "hitl": false,
+   "label": "searches objectives"
+  },
+  {
+   "key": "GET /api/v3/search/stories",
+   "searchable": "GET /api/v3/search/stories Search Stories Search Stories lets you search Stories based on desired parameters. Since ordering of stories can change over time (due to search ranking decay, new stories being created), the `next` value from the previous response can be used as the path and query string for the next page to ensure stable ordering. query page_size detail next entity_types",
+   "content": "{\"summary\":\"Search Stories\",\"description\":\"Search Stories lets you search Stories based on desired parameters. Since ordering of stories can change over time (due to search ranking decay, new stories being created), the `next` value from the previous response can be used as the path and query string for the next page to ensure stable ordering.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/search/stories\",\"query\":{\"query\":\"string\",\"page_size?\":\"integer\",\"detail?\":[\"full\",\"slim\"],\"next?\":\"string\",\"entity_types?\":[[\"story\",\"milestone\",\"epic\",\"iteration\",\"objective\"]]}}}",
+   "hitl": false,
+   "label": "searches stories"
+  },
+  {
+   "key": "POST /api/v3/stories",
+   "searchable": "POST /api/v3/stories Create Story Create Story is used to add a new story to your Shortcut Workspace.\n    This endpoint requires that either **workflow_state_id** or **project_id** be provided, but will reject the request if both or neither are specified. The workflow_state_id has been marked as required and is the recommended field to specify because we are in the process of sunsetting Projects in Shortcut. description archived story_links labels story_type custom_fields move_to file_ids source_task_id completed_at_override name comments epic_id story_template_id external_links sub_tasks requested_by_id iteration_id tasks started_at_override group_id workflow_state_id updated_at follower_ids owner_ids external_id parent_story_id estimate project_id linked_file_ids deadline created_at",
+   "content": "{\"summary\":\"Create Story\",\"description\":\"Create Story is used to add a new story to your Shortcut Workspace.\\n    This endpoint requires that either **workflow_state_id** or **project_id** be provided, but will reject the request if both or neither are specified. The workflow_state_id has been marked as required and is the recommended field to specify because we are in the process of sunsetting Projects in Shortcut.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/stories\",\"body\":{\"description?\":\"string\",\"archived?\":\"boolean\",\"story_links?\":[{\"subject_id?\":\"integer\",\"verb\":[\"blocks\",\"duplicates\",\"relates to\"],\"object_id?\":\"integer\"}],\"labels?\":[{\"name\":\"string\",\"description?\":\"string\",\"color?\":\"string\",\"external_id?\":\"string\"}],\"story_type?\":[\"feature\",\"chore\",\"bug\"],\"custom_fields?\":[{\"field_id\":\"string\",\"value_id\":\"string\",\"value?\":\"string\"}],\"move_to?\":[\"last\",\"first\"],\"file_ids?\":[\"integer\"],\"source_task_id?\":\"integer\",\"completed_at_override?\":\"string\",\"name\":\"string\",\"comments?\":[{\"text\":\"string\",\"author_id?\":\"string\",\"created_at?\":\"string\",\"updated_at?\":\"string\",\"external_id?\":\"string\",\"parent_id?\":\"integer\"}],\"epic_id?\":\"integer\",\"story_template_id?\":\"string\",\"external_links?\":[\"string\"],\"sub_tasks?\":[\"any\"],\"requested_by_id?\":\"string\",\"iteration_id?\":\"integer\",\"tasks?\":[{\"description\":\"string\",\"complete?\":\"boolean\",\"owner_ids?\":[\"string\"],\"external_id?\":\"string\",\"created_at?\":\"string\",\"updated_at?\":\"string\"}],\"started_at_override?\":\"string\",\"group_id?\":\"string\",\"workflow_state_id?\":\"integer\",\"updated_at?\":\"string\",\"follower_ids?\":[\"string\"],\"owner_ids?\":[\"string\"],\"external_id?\":\"string\",\"parent_story_id?\":\"integer\",\"estimate?\":\"integer\",\"project_id?\":\"integer\",\"linked_file_ids?\":[\"integer\"],\"deadline?\":\"string\",\"created_at?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates story"
+  },
+  {
+   "key": "PUT /api/v3/stories/bulk",
+   "searchable": "PUT /api/v3/stories/bulk Update Multiple Stories Update Multiple Stories allows you to make changes to numerous stories at once. archived story_ids story_type move_to follower_ids_add epic_id external_links follower_ids_remove requested_by_id iteration_id custom_fields_remove labels_add group_id workflow_state_id before_id estimate after_id owner_ids_remove custom_fields_add project_id labels_remove deadline owner_ids_add",
+   "content": "{\"summary\":\"Update Multiple Stories\",\"description\":\"Update Multiple Stories allows you to make changes to numerous stories at once.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/stories/bulk\",\"body\":{\"archived?\":\"boolean\",\"story_ids\":[\"integer\"],\"story_type?\":[\"feature\",\"chore\",\"bug\"],\"move_to?\":[\"last\",\"first\"],\"follower_ids_add?\":[\"string\"],\"epic_id?\":\"integer\",\"external_links?\":[\"string\"],\"follower_ids_remove?\":[\"string\"],\"requested_by_id?\":\"string\",\"iteration_id?\":\"integer\",\"custom_fields_remove?\":[{\"field_id\":\"string\",\"value_id\":\"string\",\"value?\":\"string\"}],\"labels_add?\":[{\"name\":\"string\",\"description?\":\"string\",\"color?\":\"string\",\"external_id?\":\"string\"}],\"group_id?\":\"string\",\"workflow_state_id?\":\"integer\",\"before_id?\":\"integer\",\"estimate?\":\"integer\",\"after_id?\":\"integer\",\"owner_ids_remove?\":[\"string\"],\"custom_fields_add?\":[{\"field_id\":\"string\",\"value_id\":\"string\",\"value?\":\"string\"}],\"project_id?\":\"integer\",\"labels_remove?\":[{\"name\":\"string\",\"description?\":\"string\",\"color?\":\"string\",\"external_id?\":\"string\"}],\"deadline?\":\"string\",\"owner_ids_add?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "updates multiple stories"
+  },
+  {
+   "key": "POST /api/v3/stories/bulk",
+   "searchable": "POST /api/v3/stories/bulk Create Multiple Stories Create Multiple Stories allows you to create multiple stories in a single request using the same syntax as [Create Story](https://developer.shortcut.com/api/rest/v3#create-story). stories",
+   "content": "{\"summary\":\"Create Multiple Stories\",\"description\":\"Create Multiple Stories allows you to create multiple stories in a single request using the same syntax as [Create Story](https://developer.shortcut.com/api/rest/v3#create-story).\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/stories/bulk\",\"body\":{\"stories\":[{\"description?\":\"string\",\"archived?\":\"boolean\",\"story_links?\":[{\"subject_id?\":\"integer\",\"verb\":[\"blocks\",\"duplicates\",\"relates to\"],\"object_id?\":\"integer\"}],\"labels?\":[{\"name\":\"string\",\"description?\":\"string\",\"color?\":\"string\",\"external_id?\":\"string\"}],\"story_type?\":[\"feature\",\"chore\",\"bug\"],\"custom_fields?\":[{\"field_id\":\"string\",\"value_id\":\"string\",\"value?\":\"string\"}],\"move_to?\":[\"last\",\"first\"],\"file_ids?\":[\"integer\"],\"source_task_id?\":\"integer\",\"completed_at_override?\":\"string\",\"name\":\"string\",\"comments?\":[{\"text\":\"string\",\"author_id?\":\"string\",\"created_at?\":\"string\",\"updated_at?\":\"string\",\"external_id?\":\"string\",\"parent_id?\":\"integer\"}],\"epic_id?\":\"integer\",\"story_template_id?\":\"string\",\"external_links?\":[\"string\"],\"sub_tasks?\":[\"any\"],\"requested_by_id?\":\"string\",\"iteration_id?\":\"integer\",\"tasks?\":[{\"description\":\"string\",\"complete?\":\"boolean\",\"owner_ids?\":[\"string\"],\"external_id?\":\"string\",\"created_at?\":\"string\",\"updated_at?\":\"string\"}],\"started_at_override?\":\"string\",\"group_id?\":\"string\",\"workflow_state_id?\":\"integer\",\"updated_at?\":\"string\",\"follower_ids?\":[\"string\"],\"owner_ids?\":[\"string\"],\"external_id?\":\"string\",\"parent_story_id?\":\"integer\",\"estimate?\":\"integer\",\"project_id?\":\"integer\",\"linked_file_ids?\":[\"integer\"],\"deadline?\":\"string\",\"created_at?\":\"string\"}]}}}",
+   "hitl": true,
+   "label": "creates multiple stories"
+  },
+  {
+   "key": "DELETE /api/v3/stories/bulk",
+   "searchable": "DELETE /api/v3/stories/bulk Delete Multiple Stories Delete Multiple Stories allows you to delete multiple archived stories at once. story_ids",
+   "content": "{\"summary\":\"Delete Multiple Stories\",\"description\":\"Delete Multiple Stories allows you to delete multiple archived stories at once.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/stories/bulk\",\"body\":{\"story_ids\":[\"integer\"]}}}",
+   "hitl": true,
+   "label": "deletes multiple stories"
+  },
+  {
+   "key": "POST /api/v3/stories/from-template",
+   "searchable": "POST /api/v3/stories/from-template Create Story From Template Create Story From Template is used to add a new story derived from a template to your Shortcut Workspace. description archived story_links labels external_links_add story_type custom_fields move_to file_ids source_task_id completed_at_override name file_ids_add file_ids_remove comments follower_ids_add epic_id story_template_id external_links follower_ids_remove sub_tasks linked_file_ids_remove requested_by_id iteration_id custom_fields_remove tasks started_at_override labels_add group_id workflow_state_id updated_at follower_ids owner_ids external_id parent_story_id estimate owner_ids_remove custom_fields_add project_id linked_file_ids_add linked_file_ids labels_remove deadline owner_ids_add created_at external_links_remove",
+   "content": "{\"summary\":\"Create Story From Template\",\"description\":\"Create Story From Template is used to add a new story derived from a template to your Shortcut Workspace.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/stories/from-template\",\"body\":{\"description?\":\"string\",\"archived?\":\"boolean\",\"story_links?\":[{\"subject_id?\":\"integer\",\"verb\":[\"blocks\",\"duplicates\",\"relates to\"],\"object_id?\":\"integer\"}],\"labels?\":[{\"name\":\"string\",\"description?\":\"string\",\"color?\":\"string\",\"external_id?\":\"string\"}],\"external_links_add?\":[\"string\"],\"story_type?\":[\"feature\",\"chore\",\"bug\"],\"custom_fields?\":[{\"field_id\":\"string\",\"value_id\":\"string\",\"value?\":\"string\"}],\"move_to?\":[\"last\",\"first\"],\"file_ids?\":[\"integer\"],\"source_task_id?\":\"integer\",\"completed_at_override?\":\"string\",\"name?\":\"string\",\"file_ids_add?\":[\"integer\"],\"file_ids_remove?\":[\"integer\"],\"comments?\":[{\"text\":\"string\",\"author_id?\":\"string\",\"created_at?\":\"string\",\"updated_at?\":\"string\",\"external_id?\":\"string\",\"parent_id?\":\"integer\"}],\"follower_ids_add?\":[\"string\"],\"epic_id?\":\"integer\",\"story_template_id\":\"string\",\"external_links?\":[\"string\"],\"follower_ids_remove?\":[\"string\"],\"sub_tasks?\":[\"any\"],\"linked_file_ids_remove?\":[\"integer\"],\"requested_by_id?\":\"string\",\"iteration_id?\":\"integer\",\"custom_fields_remove?\":[{\"field_id\":\"string\"}],\"tasks?\":[{\"description\":\"string\",\"complete?\":\"boolean\",\"owner_ids?\":[\"string\"],\"external_id?\":\"string\",\"created_at?\":\"string\",\"updated_at?\":\"string\"}],\"started_at_override?\":\"string\",\"labels_add?\":[{\"name\":\"string\",\"description?\":\"string\",\"color?\":\"string\",\"external_id?\":\"string\"}],\"group_id?\":\"string\",\"workflow_state_id?\":\"integer\",\"updated_at?\":\"string\",\"follower_ids?\":[\"string\"],\"owner_ids?\":[\"string\"],\"external_id?\":\"string\",\"parent_story_id?\":\"integer\",\"estimate?\":\"integer\",\"owner_ids_remove?\":[\"string\"],\"custom_fields_add?\":[{\"field_id\":\"string\",\"value_id\":\"string\",\"value?\":\"string\"}],\"project_id?\":\"integer\",\"linked_file_ids_add?\":[\"integer\"],\"linked_file_ids?\":[\"integer\"],\"labels_remove?\":[{\"name\":\"string\"}],\"deadline?\":\"string\",\"owner_ids_add?\":[\"string\"],\"created_at?\":\"string\",\"external_links_remove?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "creates story from template"
+  },
+  {
+   "key": "POST /api/v3/stories/search",
+   "searchable": "POST /api/v3/stories/search Query Stories Search Stories lets you search Stories based on desired parameters. archived owner_id story_type epic_ids project_ids updated_at_end completed_at_end workflow_state_types deadline_end created_at_start epic_id label_name requested_by_id iteration_id label_ids group_id workflow_state_id iteration_ids created_at_end deadline_start group_ids owner_ids external_id includes_description estimate project_id completed_at_start updated_at_start",
+   "content": "{\"summary\":\"Query Stories\",\"description\":\"Search Stories lets you search Stories based on desired parameters.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/stories/search\",\"body\":{\"archived?\":\"boolean\",\"owner_id?\":\"string\",\"story_type?\":[\"feature\",\"chore\",\"bug\"],\"epic_ids?\":[\"integer\"],\"project_ids?\":[\"integer\"],\"updated_at_end?\":\"string\",\"completed_at_end?\":\"string\",\"workflow_state_types?\":[[\"started\",\"backlog\",\"unstarted\",\"done\"]],\"deadline_end?\":\"string\",\"created_at_start?\":\"string\",\"epic_id?\":\"integer\",\"label_name?\":\"string\",\"requested_by_id?\":\"string\",\"iteration_id?\":\"integer\",\"label_ids?\":[\"integer\"],\"group_id?\":\"string\",\"workflow_state_id?\":\"integer\",\"iteration_ids?\":[\"integer\"],\"created_at_end?\":\"string\",\"deadline_start?\":\"string\",\"group_ids?\":[\"string\"],\"owner_ids?\":[\"string\"],\"external_id?\":\"string\",\"includes_description?\":\"boolean\",\"estimate?\":\"integer\",\"project_id?\":\"integer\",\"completed_at_start?\":\"string\",\"updated_at_start?\":\"string\"}}}",
+   "hitl": false,
+   "label": "queries stories"
+  },
+  {
+   "key": "GET /api/v3/stories/{story-public-id}",
+   "searchable": "GET /api/v3/stories/{story-public-id} Get Story Get Story returns information about a chosen Story. story-public-id",
+   "content": "{\"summary\":\"Get Story\",\"description\":\"Get Story returns information about a chosen Story.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/stories/{story-public-id}\",\"path_params\":{\"story-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets story"
+  },
+  {
+   "key": "PUT /api/v3/stories/{story-public-id}",
+   "searchable": "PUT /api/v3/stories/{story-public-id} Update Story Update Story can be used to update Story properties. story-public-id description archived labels pull_request_ids story_type custom_fields move_to file_ids completed_at_override name epic_id external_links branch_ids commit_ids sub_tasks requested_by_id iteration_id started_at_override group_id workflow_state_id follower_ids owner_ids parent_story_id before_id estimate after_id project_id linked_file_ids deadline",
+   "content": "{\"summary\":\"Update Story\",\"description\":\"Update Story can be used to update Story properties.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/stories/{story-public-id}\",\"path_params\":{\"story-public-id\":\"integer\"},\"body\":{\"description?\":\"string\",\"archived?\":\"boolean\",\"labels?\":[{\"name\":\"string\",\"description?\":\"string\",\"color?\":\"string\",\"external_id?\":\"string\"}],\"pull_request_ids?\":[\"integer\"],\"story_type?\":[\"feature\",\"chore\",\"bug\"],\"custom_fields?\":[{\"field_id\":\"string\",\"value_id\":\"string\",\"value?\":\"string\"}],\"move_to?\":[\"last\",\"first\"],\"file_ids?\":[\"integer\"],\"completed_at_override?\":\"string\",\"name?\":\"string\",\"epic_id?\":\"integer\",\"external_links?\":[\"string\"],\"branch_ids?\":[\"integer\"],\"commit_ids?\":[\"integer\"],\"sub_tasks?\":[{\"story_id\":\"integer\"}],\"requested_by_id?\":\"string\",\"iteration_id?\":\"integer\",\"started_at_override?\":\"string\",\"group_id?\":\"string\",\"workflow_state_id?\":\"integer\",\"follower_ids?\":[\"string\"],\"owner_ids?\":[\"string\"],\"parent_story_id?\":\"integer\",\"before_id?\":\"integer\",\"estimate?\":\"integer\",\"after_id?\":\"integer\",\"project_id?\":\"integer\",\"linked_file_ids?\":[\"integer\"],\"deadline?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates story"
+  },
+  {
+   "key": "DELETE /api/v3/stories/{story-public-id}",
+   "searchable": "DELETE /api/v3/stories/{story-public-id} Delete Story Delete Story can be used to delete any Story. story-public-id",
+   "content": "{\"summary\":\"Delete Story\",\"description\":\"Delete Story can be used to delete any Story.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/stories/{story-public-id}\",\"path_params\":{\"story-public-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes story"
+  },
+  {
+   "key": "GET /api/v3/stories/{story-public-id}/comments",
+   "searchable": "GET /api/v3/stories/{story-public-id}/comments List Story Comment Lists Comments associated with a Story story-public-id",
+   "content": "{\"summary\":\"List Story Comment\",\"description\":\"Lists Comments associated with a Story\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/stories/{story-public-id}/comments\",\"path_params\":{\"story-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists story comment"
+  },
+  {
+   "key": "POST /api/v3/stories/{story-public-id}/comments",
+   "searchable": "POST /api/v3/stories/{story-public-id}/comments Create Story Comment Create Comment allows you to create a Comment on any Story. story-public-id text author_id created_at updated_at external_id parent_id",
+   "content": "{\"summary\":\"Create Story Comment\",\"description\":\"Create Comment allows you to create a Comment on any Story.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/stories/{story-public-id}/comments\",\"path_params\":{\"story-public-id\":\"integer\"},\"body\":{\"text\":\"string\",\"author_id?\":\"string\",\"created_at?\":\"string\",\"updated_at?\":\"string\",\"external_id?\":\"string\",\"parent_id?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "creates story comment"
+  },
+  {
+   "key": "GET /api/v3/stories/{story-public-id}/comments/{comment-public-id}",
+   "searchable": "GET /api/v3/stories/{story-public-id}/comments/{comment-public-id} Get Story Comment Get Comment is used to get Comment information. story-public-id comment-public-id",
+   "content": "{\"summary\":\"Get Story Comment\",\"description\":\"Get Comment is used to get Comment information.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/stories/{story-public-id}/comments/{comment-public-id}\",\"path_params\":{\"story-public-id\":\"integer\",\"comment-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets story comment"
+  },
+  {
+   "key": "PUT /api/v3/stories/{story-public-id}/comments/{comment-public-id}",
+   "searchable": "PUT /api/v3/stories/{story-public-id}/comments/{comment-public-id} Update Story Comment Update Comment replaces the text of the existing Comment. story-public-id comment-public-id text",
+   "content": "{\"summary\":\"Update Story Comment\",\"description\":\"Update Comment replaces the text of the existing Comment.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/stories/{story-public-id}/comments/{comment-public-id}\",\"path_params\":{\"story-public-id\":\"integer\",\"comment-public-id\":\"integer\"},\"body\":{\"text\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates story comment"
+  },
+  {
+   "key": "DELETE /api/v3/stories/{story-public-id}/comments/{comment-public-id}",
+   "searchable": "DELETE /api/v3/stories/{story-public-id}/comments/{comment-public-id} Delete Story Comment Delete a Comment from any story. story-public-id comment-public-id",
+   "content": "{\"summary\":\"Delete Story Comment\",\"description\":\"Delete a Comment from any story.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/stories/{story-public-id}/comments/{comment-public-id}\",\"path_params\":{\"story-public-id\":\"integer\",\"comment-public-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes story comment"
+  },
+  {
+   "key": "POST /api/v3/stories/{story-public-id}/comments/{comment-public-id}/reactions",
+   "searchable": "POST /api/v3/stories/{story-public-id}/comments/{comment-public-id}/reactions Create Story Reaction Create a reaction to a story comment. story-public-id comment-public-id emoji",
+   "content": "{\"summary\":\"Create Story Reaction\",\"description\":\"Create a reaction to a story comment.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/stories/{story-public-id}/comments/{comment-public-id}/reactions\",\"path_params\":{\"story-public-id\":\"integer\",\"comment-public-id\":\"integer\"},\"body\":{\"emoji\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates story reaction"
+  },
+  {
+   "key": "DELETE /api/v3/stories/{story-public-id}/comments/{comment-public-id}/reactions",
+   "searchable": "DELETE /api/v3/stories/{story-public-id}/comments/{comment-public-id}/reactions Delete Story Reaction Delete a reaction from any story comment. story-public-id comment-public-id emoji",
+   "content": "{\"summary\":\"Delete Story Reaction\",\"description\":\"Delete a reaction from any story comment.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/stories/{story-public-id}/comments/{comment-public-id}/reactions\",\"path_params\":{\"story-public-id\":\"integer\",\"comment-public-id\":\"integer\"},\"body\":{\"emoji\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes story reaction"
+  },
+  {
+   "key": "POST /api/v3/stories/{story-public-id}/comments/{comment-public-id}/unlink-from-slack",
+   "searchable": "POST /api/v3/stories/{story-public-id}/comments/{comment-public-id}/unlink-from-slack Unlink Comment thread from Slack Unlinks a Comment from its linked Slack thread (Comment replies and Slack replies will no longer be synced) story-public-id comment-public-id",
+   "content": "{\"summary\":\"Unlink Comment thread from Slack\",\"description\":\"Unlinks a Comment from its linked Slack thread (Comment replies and Slack replies will no longer be synced)\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/stories/{story-public-id}/comments/{comment-public-id}/unlink-from-slack\",\"path_params\":{\"story-public-id\":\"integer\",\"comment-public-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "unlinks comment thread from Slack"
+  },
+  {
+   "key": "GET /api/v3/stories/{story-public-id}/history",
+   "searchable": "GET /api/v3/stories/{story-public-id}/history Story History story-public-id",
+   "content": "{\"summary\":\"Story History\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/stories/{story-public-id}/history\",\"path_params\":{\"story-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads story History"
+  },
+  {
+   "key": "GET /api/v3/stories/{story-public-id}/sub-tasks",
+   "searchable": "GET /api/v3/stories/{story-public-id}/sub-tasks List Story Sub tasks List Story Sub tasks returns a list of all Sub-task Stories for a given parent Story. story-public-id",
+   "content": "{\"summary\":\"List Story Sub tasks\",\"description\":\"List Story Sub tasks returns a list of all Sub-task Stories for a given parent Story.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/stories/{story-public-id}/sub-tasks\",\"path_params\":{\"story-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists story Sub tasks"
+  },
+  {
+   "key": "POST /api/v3/stories/{story-public-id}/tasks",
+   "searchable": "POST /api/v3/stories/{story-public-id}/tasks Create Task Create Task is used to create a new task in a Story. story-public-id description complete owner_ids external_id created_at updated_at",
+   "content": "{\"summary\":\"Create Task\",\"description\":\"Create Task is used to create a new task in a Story.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/stories/{story-public-id}/tasks\",\"path_params\":{\"story-public-id\":\"integer\"},\"body\":{\"description\":\"string\",\"complete?\":\"boolean\",\"owner_ids?\":[\"string\"],\"external_id?\":\"string\",\"created_at?\":\"string\",\"updated_at?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates task"
+  },
+  {
+   "key": "GET /api/v3/stories/{story-public-id}/tasks/{task-public-id}",
+   "searchable": "GET /api/v3/stories/{story-public-id}/tasks/{task-public-id} Get Task Returns information about a chosen Task. story-public-id task-public-id",
+   "content": "{\"summary\":\"Get Task\",\"description\":\"Returns information about a chosen Task.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/stories/{story-public-id}/tasks/{task-public-id}\",\"path_params\":{\"story-public-id\":\"integer\",\"task-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets task"
+  },
+  {
+   "key": "PUT /api/v3/stories/{story-public-id}/tasks/{task-public-id}",
+   "searchable": "PUT /api/v3/stories/{story-public-id}/tasks/{task-public-id} Update Task Update Task can be used to update Task properties. story-public-id task-public-id description owner_ids complete before_id after_id",
+   "content": "{\"summary\":\"Update Task\",\"description\":\"Update Task can be used to update Task properties.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/stories/{story-public-id}/tasks/{task-public-id}\",\"path_params\":{\"story-public-id\":\"integer\",\"task-public-id\":\"integer\"},\"body\":{\"description?\":\"string\",\"owner_ids?\":[\"string\"],\"complete?\":\"boolean\",\"before_id?\":\"integer\",\"after_id?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "updates task"
+  },
+  {
+   "key": "DELETE /api/v3/stories/{story-public-id}/tasks/{task-public-id}",
+   "searchable": "DELETE /api/v3/stories/{story-public-id}/tasks/{task-public-id} Delete Task Delete Task can be used to delete any previously created Task on a Story. story-public-id task-public-id",
+   "content": "{\"summary\":\"Delete Task\",\"description\":\"Delete Task can be used to delete any previously created Task on a Story.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/stories/{story-public-id}/tasks/{task-public-id}\",\"path_params\":{\"story-public-id\":\"integer\",\"task-public-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes task"
+  },
+  {
+   "key": "POST /api/v3/story-links",
+   "searchable": "POST /api/v3/story-links Create Story Link Story Links (called Story Relationships in the UI) allow you create semantic relationships between two stories. The parameters read like an active voice grammatical sentence:  subject -> verb -> object.\n\nThe subject story acts on the object Story; the object story is the direct object of the sentence.\n\nThe subject story \"blocks\", \"duplicates\", or \"relates to\" the object story.  Examples:\n- \"story 5 blocks story 6” -- story 6 is now \"blocked\" until story 5 is moved to a Done workflow state.\n- \"story 2 duplicates story 1” -- Story 2 represents the same body of work as Story 1 (and should probably be archived).\n- \"story 7 relates to story 3” verb subject_id object_id",
+   "content": "{\"summary\":\"Create Story Link\",\"description\":\"Story Links (called Story Relationships in the UI) allow you create semantic relationships between two stories. The parameters read like an active voice grammatical sentence:  subject -> verb -> object.\\n\\nThe subject story acts on the object Story; the object story is the direct object of the sentence.\\n\\nThe subject story \\\"blocks\\\", \\\"duplicates\\\", or \\\"relates to\\\" the object story.  Examples:\\n- \\\"story 5 blocks story 6” -- story 6 is now \\\"blocked\\\" until story 5 is moved to a Done workflow state.\\n- \\\"story 2 duplicates story 1” -- Story 2 represents the same body of work as Story 1 (and should probably be archived).\\n- \\\"story 7 relates to story 3”\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/story-links\",\"body\":{\"verb\":[\"blocks\",\"duplicates\",\"relates to\"],\"subject_id\":\"integer\",\"object_id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "creates story link"
+  },
+  {
+   "key": "GET /api/v3/story-links/{story-link-public-id}",
+   "searchable": "GET /api/v3/story-links/{story-link-public-id} Get Story Link Returns the stories and their relationship for the given Story Link. story-link-public-id",
+   "content": "{\"summary\":\"Get Story Link\",\"description\":\"Returns the stories and their relationship for the given Story Link.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/story-links/{story-link-public-id}\",\"path_params\":{\"story-link-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets story link"
+  },
+  {
+   "key": "PUT /api/v3/story-links/{story-link-public-id}",
+   "searchable": "PUT /api/v3/story-links/{story-link-public-id} Update Story Link Updates the stories and/or the relationship for the given Story Link. story-link-public-id verb subject_id object_id",
+   "content": "{\"summary\":\"Update Story Link\",\"description\":\"Updates the stories and/or the relationship for the given Story Link.\",\"api\":{\"method\":\"PUT\",\"path\":\"/api/v3/story-links/{story-link-public-id}\",\"path_params\":{\"story-link-public-id\":\"integer\"},\"body\":{\"verb?\":[\"blocks\",\"duplicates\",\"relates to\"],\"subject_id?\":\"integer\",\"object_id?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "updates story link"
+  },
+  {
+   "key": "DELETE /api/v3/story-links/{story-link-public-id}",
+   "searchable": "DELETE /api/v3/story-links/{story-link-public-id} Delete Story Link Removes the relationship between the stories for the given Story Link. story-link-public-id",
+   "content": "{\"summary\":\"Delete Story Link\",\"description\":\"Removes the relationship between the stories for the given Story Link.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/story-links/{story-link-public-id}\",\"path_params\":{\"story-link-public-id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes story link"
+  },
+  {
+   "key": "GET /api/v3/workflows",
+   "searchable": "GET /api/v3/workflows List Workflows Returns a list of all Workflows in the Workspace.",
+   "content": "{\"summary\":\"List Workflows\",\"description\":\"Returns a list of all Workflows in the Workspace.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/workflows\"}}",
+   "hitl": false,
+   "label": "lists workflows"
+  },
+  {
+   "key": "GET /api/v3/workflows/{workflow-public-id}",
+   "searchable": "GET /api/v3/workflows/{workflow-public-id} Get Workflow Get Workflow returns information about a chosen Workflow. workflow-public-id",
+   "content": "{\"summary\":\"Get Workflow\",\"description\":\"Get Workflow returns information about a chosen Workflow.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/workflows/{workflow-public-id}\",\"path_params\":{\"workflow-public-id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets workflow"
+  }
+ ]
+}

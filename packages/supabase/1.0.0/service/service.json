@@ -1,0 +1,1237 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.supabase.com",
+  "version": "1.0.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.supabase.com"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "GET /v1/branches/{branch_id_or_ref}",
+   "searchable": "GET /v1/branches/{branch_id_or_ref} Get database branch config Fetches configurations of the specified database branch branch_id_or_ref",
+   "content": "{\"summary\":\"Get database branch config\",\"description\":\"Fetches configurations of the specified database branch\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/branches/{branch_id_or_ref}\",\"path_params\":{\"branch_id_or_ref\":[\"string\",\"string\"]}}}",
+   "hitl": false,
+   "label": "gets database branch config"
+  },
+  {
+   "key": "DELETE /v1/branches/{branch_id_or_ref}",
+   "searchable": "DELETE /v1/branches/{branch_id_or_ref} Delete a database branch Deletes the specified database branch. By default, deletes immediately. Use force=false to schedule deletion with 1-hour grace period (only when soft deletion is enabled). branch_id_or_ref force",
+   "content": "{\"summary\":\"Delete a database branch\",\"description\":\"Deletes the specified database branch. By default, deletes immediately. Use force=false to schedule deletion with 1-hour grace period (only when soft deletion is enabled).\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/branches/{branch_id_or_ref}\",\"path_params\":{\"branch_id_or_ref\":[\"string\",\"string\"]},\"query\":{\"force?\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a database branch"
+  },
+  {
+   "key": "PATCH /v1/branches/{branch_id_or_ref}",
+   "searchable": "PATCH /v1/branches/{branch_id_or_ref} Update database branch config Updates the configuration of the specified database branch branch_id_or_ref branch_name git_branch reset_on_push persistent status request_review notify_url",
+   "content": "{\"summary\":\"Update database branch config\",\"description\":\"Updates the configuration of the specified database branch\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/branches/{branch_id_or_ref}\",\"path_params\":{\"branch_id_or_ref\":[\"string\",\"string\"]},\"body\":{\"branch_name?\":\"string\",\"git_branch?\":\"string\",\"reset_on_push?\":\"boolean\",\"persistent?\":\"boolean\",\"status?\":[\"CREATING_PROJECT\",\"RUNNING_MIGRATIONS\",\"MIGRATIONS_PASSED\",\"MIGRATIONS_FAILED\",\"FUNCTIONS_DEPLOYED\",\"FUNCTIONS_FAILED\"],\"request_review?\":\"boolean\",\"notify_url?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates database branch config"
+  },
+  {
+   "key": "POST /v1/branches/{branch_id_or_ref}/push",
+   "searchable": "POST /v1/branches/{branch_id_or_ref}/push Pushes a database branch Pushes the specified database branch branch_id_or_ref migration_version",
+   "content": "{\"summary\":\"Pushes a database branch\",\"description\":\"Pushes the specified database branch\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/branches/{branch_id_or_ref}/push\",\"path_params\":{\"branch_id_or_ref\":[\"string\",\"string\"]},\"body\":{\"migration_version?\":\"string\"}}}",
+   "hitl": true,
+   "label": "pushes a database branch"
+  },
+  {
+   "key": "POST /v1/branches/{branch_id_or_ref}/merge",
+   "searchable": "POST /v1/branches/{branch_id_or_ref}/merge Merges a database branch Merges the specified database branch branch_id_or_ref migration_version",
+   "content": "{\"summary\":\"Merges a database branch\",\"description\":\"Merges the specified database branch\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/branches/{branch_id_or_ref}/merge\",\"path_params\":{\"branch_id_or_ref\":[\"string\",\"string\"]},\"body\":{\"migration_version?\":\"string\"}}}",
+   "hitl": true,
+   "label": "merges a database branch"
+  },
+  {
+   "key": "POST /v1/branches/{branch_id_or_ref}/reset",
+   "searchable": "POST /v1/branches/{branch_id_or_ref}/reset Resets a database branch Resets the specified database branch branch_id_or_ref migration_version",
+   "content": "{\"summary\":\"Resets a database branch\",\"description\":\"Resets the specified database branch\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/branches/{branch_id_or_ref}/reset\",\"path_params\":{\"branch_id_or_ref\":[\"string\",\"string\"]},\"body\":{\"migration_version?\":\"string\"}}}",
+   "hitl": true,
+   "label": "resets a database branch"
+  },
+  {
+   "key": "POST /v1/branches/{branch_id_or_ref}/restore",
+   "searchable": "POST /v1/branches/{branch_id_or_ref}/restore Restore a scheduled branch deletion Cancels scheduled deletion and restores the branch to active state branch_id_or_ref",
+   "content": "{\"summary\":\"Restore a scheduled branch deletion\",\"description\":\"Cancels scheduled deletion and restores the branch to active state\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/branches/{branch_id_or_ref}/restore\",\"path_params\":{\"branch_id_or_ref\":[\"string\",\"string\"]}}}",
+   "hitl": true,
+   "label": "restores a scheduled branch deletion"
+  },
+  {
+   "key": "GET /v1/branches/{branch_id_or_ref}/diff",
+   "searchable": "GET /v1/branches/{branch_id_or_ref}/diff Diffs a database branch Diffs the specified database branch\n\nThis endpoint is currently in its **Beta** stage. branch_id_or_ref included_schemas pgdelta",
+   "content": "{\"summary\":\"Diffs a database branch\",\"description\":\"Diffs the specified database branch\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/branches/{branch_id_or_ref}/diff\",\"path_params\":{\"branch_id_or_ref\":[\"string\",\"string\"]},\"query\":{\"included_schemas?\":\"string\",\"pgdelta?\":\"string\"}}}",
+   "hitl": false,
+   "label": "diffs a database branch"
+  },
+  {
+   "key": "GET /v1/projects",
+   "searchable": "GET /v1/projects List all projects Returns a list of all projects you've previously created.",
+   "content": "{\"summary\":\"List all projects\",\"description\":\"Returns a list of all projects you've previously created.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects\"}}",
+   "hitl": false,
+   "label": "lists all projects"
+  },
+  {
+   "key": "POST /v1/projects",
+   "searchable": "POST /v1/projects Create a project db_pass name organization_id organization_slug plan region region_selection kps_enabled desired_instance_size template_url release_channel postgres_engine high_availability db_sql auth_site_url data_api_exposed_schemas data_api_use_api_schema data_api_revoke_default_privileges github_installation_id github_repository_id",
+   "content": "{\"summary\":\"Create a project\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects\",\"body\":{\"db_pass\":\"string\",\"name\":\"string\",\"organization_id?\":\"string\",\"organization_slug\":\"string\",\"plan?\":[\"free\",\"pro\"],\"region?\":[\"us-east-1\",\"us-east-2\",\"us-west-1\",\"us-west-2\",\"ap-east-1\",\"ap-southeast-1\",\"ap-northeast-1\",\"ap-northeast-2\",\"ap-southeast-2\",\"eu-west-1\",\"eu-west-2\",\"eu-west-3\",\"eu-north-1\",\"eu-central-1\",\"eu-central-2\",\"ca-central-1\",\"ap-south-1\",\"sa-east-1\"],\"region_selection?\":[{\"type\":[\"specific\"],\"code\":[\"us-east-1\",\"us-east-2\",\"us-west-1\",\"us-west-2\",\"ap-east-1\",\"ap-southeast-1\",\"ap-northeast-1\",\"ap-northeast-2\",\"ap-southeast-2\",\"eu-west-1\",\"eu-west-2\",\"eu-west-3\",\"eu-north-1\",\"eu-central-1\",\"eu-central-2\",\"ca-central-1\",\"ap-south-1\",\"sa-east-1\"]},{\"type\":[\"smartGroup\"],\"code\":[\"americas\",\"emea\",\"apac\"]}],\"kps_enabled?\":\"boolean\",\"desired_instance_size?\":[\"nano\",\"micro\",\"small\",\"medium\",\"large\",\"xlarge\",\"2xlarge\",\"4xlarge\",\"8xlarge\",\"12xlarge\",\"16xlarge\",\"24xlarge\",\"24xlarge_optimized_memory\",\"24xlarge_optimized_cpu\",\"24xlarge_high_memory\",\"48xlarge\",\"48xlarge_optimized_memory\",\"48xlarge_optimized_cpu\",\"48xlarge_high_memory\"],\"template_url?\":\"string\",\"release_channel?\":\"null\",\"postgres_engine?\":\"null\",\"high_availability?\":\"boolean\",\"db_sql?\":\"string\",\"auth_site_url?\":\"string\",\"data_api_exposed_schemas?\":[\"string\"],\"data_api_use_api_schema?\":\"boolean\",\"data_api_revoke_default_privileges?\":\"boolean\",\"github_installation_id?\":\"integer\",\"github_repository_id?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "creates a project"
+  },
+  {
+   "key": "GET /v1/projects/available-regions",
+   "searchable": "GET /v1/projects/available-regions Gets the list of available regions that can be used for a new project This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. organization_slug continent desired_instance_size",
+   "content": "{\"summary\":\"Gets the list of available regions that can be used for a new project\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/available-regions\",\"query\":{\"organization_slug\":\"string\",\"continent?\":[\"NA\",\"SA\",\"EU\",\"AF\",\"AS\",\"OC\",\"AN\"],\"desired_instance_size?\":[\"nano\",\"micro\",\"small\",\"medium\",\"large\",\"xlarge\",\"2xlarge\",\"4xlarge\",\"8xlarge\",\"12xlarge\",\"16xlarge\",\"24xlarge\",\"24xlarge_optimized_memory\",\"24xlarge_optimized_cpu\",\"24xlarge_high_memory\",\"48xlarge\",\"48xlarge_optimized_memory\",\"48xlarge_optimized_cpu\",\"48xlarge_high_memory\"]}}}",
+   "hitl": false,
+   "label": "gets the list of available regions that can be used for a new project"
+  },
+  {
+   "key": "GET /v1/organizations",
+   "searchable": "GET /v1/organizations List all organizations Returns a list of organizations that you currently belong to.",
+   "content": "{\"summary\":\"List all organizations\",\"description\":\"Returns a list of organizations that you currently belong to.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/organizations\"}}",
+   "hitl": false,
+   "label": "lists all organizations"
+  },
+  {
+   "key": "POST /v1/organizations",
+   "searchable": "POST /v1/organizations Create an organization name",
+   "content": "{\"summary\":\"Create an organization\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/organizations\",\"body\":{\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates an organization"
+  },
+  {
+   "key": "GET /v1/oauth/authorize",
+   "searchable": "GET /v1/oauth/authorize Authorize user through oauth This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. client_id response_type redirect_uri scope state response_mode code_challenge code_challenge_method organization_slug project_ref target_flow resource",
+   "content": "{\"summary\":\"Authorize user through oauth\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/oauth/authorize\",\"query\":{\"client_id\":\"string\",\"response_type\":[\"code\",\"token\",\"id_token token\"],\"redirect_uri\":\"string\",\"scope?\":\"string\",\"state?\":\"string\",\"response_mode?\":\"string\",\"code_challenge?\":\"string\",\"code_challenge_method?\":[\"plain\",\"sha256\",\"S256\"],\"organization_slug?\":\"string\",\"project_ref?\":\"string\",\"target_flow?\":\"string\",\"resource?\":\"string\"}}}",
+   "hitl": false,
+   "label": "authorizes user through oauth"
+  },
+  {
+   "key": "POST /v1/oauth/token",
+   "searchable": "POST /v1/oauth/token Exchange auth code for user's access and refresh token Supports `authorization_code`, `refresh_token`, and `urn:ietf:params:oauth:grant-type:jwt-bearer` grant types. The `jwt-bearer` grant type (IDJAG — identity-directed JWT assertion) is in beta and available on Team and Enterprise plans only.\n\nThis endpoint is currently in its **Beta** stage. grant_type client_id client_secret code code_verifier redirect_uri refresh_token assertion resource scope",
+   "content": "{\"summary\":\"Exchange auth code for user's access and refresh token\",\"description\":\"Supports `authorization_code`, `refresh_token`, and `urn:ietf:params:oauth:grant-type:jwt-bearer` grant types. The `jwt-bearer` grant type (IDJAG — identity-directed JWT assertion) is in beta and available on Team and Enterprise plans only.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/oauth/token\",\"body\":{\"grant_type?\":[\"authorization_code\",\"refresh_token\",\"urn:ietf:params:oauth:grant-type:jwt-bearer\"],\"client_id?\":\"string\",\"client_secret?\":\"string\",\"code?\":\"string\",\"code_verifier?\":\"string\",\"redirect_uri?\":\"string\",\"refresh_token?\":\"string\",\"assertion?\":\"string\",\"resource?\":\"string\",\"scope?\":\"string\"}}}",
+   "hitl": true,
+   "label": "exchanges auth code for user's access and refresh token"
+  },
+  {
+   "key": "POST /v1/oauth/revoke",
+   "searchable": "POST /v1/oauth/revoke Revoke oauth app authorization and it's corresponding tokens This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. client_id client_secret refresh_token",
+   "content": "{\"summary\":\"Revoke oauth app authorization and it's corresponding tokens\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/oauth/revoke\",\"body\":{\"client_id\":\"string\",\"client_secret\":\"string\",\"refresh_token\":\"string\"}}}",
+   "hitl": true,
+   "label": "revokes oauth app authorization and it's corresponding tokens"
+  },
+  {
+   "key": "GET /v1/oauth/authorize/project-claim",
+   "searchable": "GET /v1/oauth/authorize/project-claim Authorize user through oauth and claim a project Initiates the OAuth authorization flow for the specified provider. After successful authentication, the user can claim ownership of the specified project. project_ref client_id response_type redirect_uri state response_mode code_challenge code_challenge_method",
+   "content": "{\"summary\":\"Authorize user through oauth and claim a project\",\"description\":\"Initiates the OAuth authorization flow for the specified provider. After successful authentication, the user can claim ownership of the specified project.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/oauth/authorize/project-claim\",\"query\":{\"project_ref\":\"string\",\"client_id\":\"string\",\"response_type\":[\"code\",\"token\",\"id_token token\"],\"redirect_uri\":\"string\",\"state?\":\"string\",\"response_mode?\":\"string\",\"code_challenge?\":\"string\",\"code_challenge_method?\":[\"plain\",\"sha256\",\"S256\"]}}}",
+   "hitl": false,
+   "label": "authorizes user through oauth and claim a project"
+  },
+  {
+   "key": "GET /v1/snippets",
+   "searchable": "GET /v1/snippets Lists SQL snippets for the logged in user project_ref cursor limit sort_by sort_order",
+   "content": "{\"summary\":\"Lists SQL snippets for the logged in user\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/snippets\",\"query\":{\"project_ref?\":\"string\",\"cursor?\":\"string\",\"limit?\":\"string\",\"sort_by?\":[\"name\",\"inserted_at\"],\"sort_order?\":[\"asc\",\"desc\"]}}}",
+   "hitl": false,
+   "label": "lists SQL snippets for the logged in user"
+  },
+  {
+   "key": "GET /v1/snippets/{id}",
+   "searchable": "GET /v1/snippets/{id} Gets a specific SQL snippet id",
+   "content": "{\"summary\":\"Gets a specific SQL snippet\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/snippets/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a specific SQL snippet"
+  },
+  {
+   "key": "GET /v1/profile",
+   "searchable": "GET /v1/profile Gets the user's profile",
+   "content": "{\"summary\":\"Gets the user's profile\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/profile\"}}",
+   "hitl": false,
+   "label": "gets the user's profile"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/actions",
+   "searchable": "GET /v1/projects/{ref}/actions List all action runs Returns a paginated list of action runs of the specified project. ref offset limit",
+   "content": "{\"summary\":\"List all action runs\",\"description\":\"Returns a paginated list of action runs of the specified project.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/actions\",\"path_params\":{\"ref\":\"string\"},\"query\":{\"offset?\":\"number\",\"limit?\":\"number\"}}}",
+   "hitl": false,
+   "label": "lists all action runs"
+  },
+  {
+   "key": "HEAD /v1/projects/{ref}/actions",
+   "searchable": "HEAD /v1/projects/{ref}/actions Count the number of action runs Returns the total number of action runs of the specified project. ref",
+   "content": "{\"summary\":\"Count the number of action runs\",\"description\":\"Returns the total number of action runs of the specified project.\",\"api\":{\"method\":\"HEAD\",\"path\":\"/v1/projects/{ref}/actions\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "counts the number of action runs"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/actions/{run_id}",
+   "searchable": "GET /v1/projects/{ref}/actions/{run_id} Get the status of an action run Returns the current status of the specified action run. ref run_id",
+   "content": "{\"summary\":\"Get the status of an action run\",\"description\":\"Returns the current status of the specified action run.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/actions/{run_id}\",\"path_params\":{\"ref\":\"string\",\"run_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the status of an action run"
+  },
+  {
+   "key": "PATCH /v1/projects/{ref}/actions/{run_id}/status",
+   "searchable": "PATCH /v1/projects/{ref}/actions/{run_id}/status Update the status of an action run Updates the status of an ongoing action run. ref run_id clone pull health configure migrate seed deploy api_errors",
+   "content": "{\"summary\":\"Update the status of an action run\",\"description\":\"Updates the status of an ongoing action run.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/projects/{ref}/actions/{run_id}/status\",\"path_params\":{\"ref\":\"string\",\"run_id\":\"string\"},\"body\":{\"clone?\":[\"CREATED\",\"DEAD\",\"EXITED\",\"PAUSED\",\"REMOVING\",\"RESTARTING\",\"RUNNING\"],\"pull?\":[\"CREATED\",\"DEAD\",\"EXITED\",\"PAUSED\",\"REMOVING\",\"RESTARTING\",\"RUNNING\"],\"health?\":[\"CREATED\",\"DEAD\",\"EXITED\",\"PAUSED\",\"REMOVING\",\"RESTARTING\",\"RUNNING\"],\"configure?\":[\"CREATED\",\"DEAD\",\"EXITED\",\"PAUSED\",\"REMOVING\",\"RESTARTING\",\"RUNNING\"],\"migrate?\":[\"CREATED\",\"DEAD\",\"EXITED\",\"PAUSED\",\"REMOVING\",\"RESTARTING\",\"RUNNING\"],\"seed?\":[\"CREATED\",\"DEAD\",\"EXITED\",\"PAUSED\",\"REMOVING\",\"RESTARTING\",\"RUNNING\"],\"deploy?\":[\"CREATED\",\"DEAD\",\"EXITED\",\"PAUSED\",\"REMOVING\",\"RESTARTING\",\"RUNNING\"],\"api_errors?\":[{\"step\":[\"clone\",\"pull\",\"health\",\"configure\",\"migrate\",\"seed\",\"deploy\"],\"method\":\"string\",\"path\":\"string\",\"status_code\":\"integer\"}]}}}",
+   "hitl": true,
+   "label": "updates the status of an action run"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/actions/{run_id}/logs",
+   "searchable": "GET /v1/projects/{ref}/actions/{run_id}/logs Get the logs of an action run Returns the logs from the specified action run. ref run_id",
+   "content": "{\"summary\":\"Get the logs of an action run\",\"description\":\"Returns the logs from the specified action run.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/actions/{run_id}/logs\",\"path_params\":{\"ref\":\"string\",\"run_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the logs of an action run"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/api-keys",
+   "searchable": "GET /v1/projects/{ref}/api-keys Get project api keys ref reveal",
+   "content": "{\"summary\":\"Get project api keys\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/api-keys\",\"path_params\":{\"ref\":\"string\"},\"query\":{\"reveal?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project api keys"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/api-keys",
+   "searchable": "POST /v1/projects/{ref}/api-keys Creates a new API key for the project ref reveal type name description secret_jwt_template",
+   "content": "{\"summary\":\"Creates a new API key for the project\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/api-keys\",\"path_params\":{\"ref\":\"string\"},\"query\":{\"reveal?\":\"string\"},\"body\":{\"type\":[\"publishable\",\"secret\"],\"name\":\"string\",\"description?\":\"string\",\"secret_jwt_template?\":{\"[key]\":\"any\"}}}}",
+   "hitl": true,
+   "label": "creates a new API key for the project"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/api-keys/legacy",
+   "searchable": "GET /v1/projects/{ref}/api-keys/legacy Check whether JWT based legacy (anon, service_role) API keys are enabled. This API endpoint will be removed in the future, check for HTTP 404 Not Found. ref",
+   "content": "{\"summary\":\"Check whether JWT based legacy (anon, service_role) API keys are enabled. This API endpoint will be removed in the future, check for HTTP 404 Not Found.\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/api-keys/legacy\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "checks whether JWT based legacy (anon, servicerole) API keys are enabled"
+  },
+  {
+   "key": "PUT /v1/projects/{ref}/api-keys/legacy",
+   "searchable": "PUT /v1/projects/{ref}/api-keys/legacy Disable or re-enable JWT based legacy (anon, service_role) API keys. This API endpoint will be removed in the future, check for HTTP 404 Not Found. ref enabled",
+   "content": "{\"summary\":\"Disable or re-enable JWT based legacy (anon, service_role) API keys. This API endpoint will be removed in the future, check for HTTP 404 Not Found.\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/projects/{ref}/api-keys/legacy\",\"path_params\":{\"ref\":\"string\"},\"query\":{\"enabled\":\"string\"}}}",
+   "hitl": true,
+   "label": "disables or re-enable JWT based legacy (anon, servicerole) API keys"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/api-keys/{id}",
+   "searchable": "GET /v1/projects/{ref}/api-keys/{id} Get API key ref id reveal",
+   "content": "{\"summary\":\"Get API key\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/api-keys/{id}\",\"path_params\":{\"ref\":\"string\",\"id\":\"string\"},\"query\":{\"reveal?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets API key"
+  },
+  {
+   "key": "DELETE /v1/projects/{ref}/api-keys/{id}",
+   "searchable": "DELETE /v1/projects/{ref}/api-keys/{id} Deletes an API key for the project ref id reveal was_compromised reason",
+   "content": "{\"summary\":\"Deletes an API key for the project\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/projects/{ref}/api-keys/{id}\",\"path_params\":{\"ref\":\"string\",\"id\":\"string\"},\"query\":{\"reveal?\":\"string\",\"was_compromised?\":\"string\",\"reason?\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes an API key for the project"
+  },
+  {
+   "key": "PATCH /v1/projects/{ref}/api-keys/{id}",
+   "searchable": "PATCH /v1/projects/{ref}/api-keys/{id} Updates an API key for the project ref id reveal name description secret_jwt_template",
+   "content": "{\"summary\":\"Updates an API key for the project\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/projects/{ref}/api-keys/{id}\",\"path_params\":{\"ref\":\"string\",\"id\":\"string\"},\"query\":{\"reveal?\":\"string\"},\"body\":{\"name?\":\"string\",\"description?\":\"string\",\"secret_jwt_template?\":{\"[key]\":\"any\"}}}}",
+   "hitl": true,
+   "label": "updates an API key for the project"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/branches",
+   "searchable": "GET /v1/projects/{ref}/branches List all database branches Returns all database branches of the specified project. ref",
+   "content": "{\"summary\":\"List all database branches\",\"description\":\"Returns all database branches of the specified project.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/branches\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists all database branches"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/branches",
+   "searchable": "POST /v1/projects/{ref}/branches Create a database branch Creates a database branch from the specified project. ref branch_name git_branch is_default persistent region desired_instance_size release_channel postgres_engine secrets with_data notify_url",
+   "content": "{\"summary\":\"Create a database branch\",\"description\":\"Creates a database branch from the specified project.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/branches\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"branch_name\":\"string\",\"git_branch?\":\"string\",\"is_default?\":\"boolean\",\"persistent?\":\"boolean\",\"region?\":\"string\",\"desired_instance_size?\":[\"pico\",\"nano\",\"micro\",\"small\",\"medium\",\"large\",\"xlarge\",\"2xlarge\",\"4xlarge\",\"8xlarge\",\"12xlarge\",\"16xlarge\",\"24xlarge\",\"24xlarge_optimized_memory\",\"24xlarge_optimized_cpu\",\"24xlarge_high_memory\",\"48xlarge\",\"48xlarge_optimized_memory\",\"48xlarge_optimized_cpu\",\"48xlarge_high_memory\"],\"release_channel?\":[\"internal\",\"alpha\",\"beta\",\"ga\",\"withdrawn\",\"preview\"],\"postgres_engine?\":[\"15\",\"17\",\"17-oriole\"],\"secrets?\":{\"[key]\":\"string\"},\"with_data?\":\"boolean\",\"notify_url?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a database branch"
+  },
+  {
+   "key": "DELETE /v1/projects/{ref}/branches",
+   "searchable": "DELETE /v1/projects/{ref}/branches Disables preview branching Disables preview branching for the specified project ref",
+   "content": "{\"summary\":\"Disables preview branching\",\"description\":\"Disables preview branching for the specified project\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/projects/{ref}/branches\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": true,
+   "label": "disables preview branching"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/branches/{name}",
+   "searchable": "GET /v1/projects/{ref}/branches/{name} Get a database branch Fetches the specified database branch by its name. ref name",
+   "content": "{\"summary\":\"Get a database branch\",\"description\":\"Fetches the specified database branch by its name.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/branches/{name}\",\"path_params\":{\"ref\":\"string\",\"name\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a database branch"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/custom-hostname",
+   "searchable": "GET /v1/projects/{ref}/custom-hostname Gets project's custom hostname config This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref",
+   "content": "{\"summary\":\"Gets project's custom hostname config\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/custom-hostname\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project's custom hostname config"
+  },
+  {
+   "key": "DELETE /v1/projects/{ref}/custom-hostname",
+   "searchable": "DELETE /v1/projects/{ref}/custom-hostname Deletes a project's custom hostname configuration This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref remove_addon",
+   "content": "{\"summary\":\"Deletes a project's custom hostname configuration\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/projects/{ref}/custom-hostname\",\"path_params\":{\"ref\":\"string\"},\"query\":{\"remove_addon?\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a project's custom hostname configuration"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/custom-hostname/initialize",
+   "searchable": "POST /v1/projects/{ref}/custom-hostname/initialize Updates project's custom hostname configuration This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref custom_hostname",
+   "content": "{\"summary\":\"Updates project's custom hostname configuration\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/custom-hostname/initialize\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"custom_hostname\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates project's custom hostname configuration"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/custom-hostname/reverify",
+   "searchable": "POST /v1/projects/{ref}/custom-hostname/reverify Attempts to verify the DNS configuration for project's custom hostname configuration This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref",
+   "content": "{\"summary\":\"Attempts to verify the DNS configuration for project's custom hostname configuration\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/custom-hostname/reverify\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates attempts to verify the DNS configuration for project's custom hostname…"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/custom-hostname/activate",
+   "searchable": "POST /v1/projects/{ref}/custom-hostname/activate Activates a custom hostname for a project. This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref",
+   "content": "{\"summary\":\"Activates a custom hostname for a project.\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/custom-hostname/activate\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": true,
+   "label": "activates a custom hostname for a project"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/jit-access",
+   "searchable": "GET /v1/projects/{ref}/jit-access Get project's temporary access configuration. This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref",
+   "content": "{\"summary\":\"Get project's temporary access configuration.\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/jit-access\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project's temporary access configuration"
+  },
+  {
+   "key": "PUT /v1/projects/{ref}/jit-access",
+   "searchable": "PUT /v1/projects/{ref}/jit-access Update project's temporary access configuration. This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref state",
+   "content": "{\"summary\":\"Update project's temporary access configuration.\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/projects/{ref}/jit-access\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"state\":[\"enabled\",\"disabled\"]}}}",
+   "hitl": true,
+   "label": "updates project's temporary access configuration"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/network-bans/retrieve",
+   "searchable": "POST /v1/projects/{ref}/network-bans/retrieve Gets project's network bans This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref",
+   "content": "{\"summary\":\"Gets project's network bans\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/network-bans/retrieve\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project's network bans"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/network-bans/retrieve/enriched",
+   "searchable": "POST /v1/projects/{ref}/network-bans/retrieve/enriched Gets project's network bans with additional information about which databases they affect This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref",
+   "content": "{\"summary\":\"Gets project's network bans with additional information about which databases they affect\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/network-bans/retrieve/enriched\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project's network bans with additional information about which databases they affect"
+  },
+  {
+   "key": "DELETE /v1/projects/{ref}/network-bans",
+   "searchable": "DELETE /v1/projects/{ref}/network-bans Remove network bans. This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref ipv4_addresses requester_ip identifier",
+   "content": "{\"summary\":\"Remove network bans.\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/projects/{ref}/network-bans\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"ipv4_addresses\":[\"string\"],\"requester_ip?\":\"boolean\",\"identifier?\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes network bans"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/network-restrictions",
+   "searchable": "GET /v1/projects/{ref}/network-restrictions Gets project's network restrictions This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref",
+   "content": "{\"summary\":\"Gets project's network restrictions\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/network-restrictions\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project's network restrictions"
+  },
+  {
+   "key": "PATCH /v1/projects/{ref}/network-restrictions",
+   "searchable": "PATCH /v1/projects/{ref}/network-restrictions Updates project's network restrictions by adding or removing CIDRs This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Alpha** stage. ref add remove",
+   "content": "{\"summary\":\"Updates project's network restrictions by adding or removing CIDRs\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Alpha** stage.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/projects/{ref}/network-restrictions\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"add?\":{\"dbAllowedCidrs?\":[\"string\"],\"dbAllowedCidrsV6?\":[\"string\"]},\"remove?\":{\"dbAllowedCidrs?\":[\"string\"],\"dbAllowedCidrsV6?\":[\"string\"]}}}}",
+   "hitl": true,
+   "label": "updates project's network restrictions by adding or removing CIDRs"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/network-restrictions/apply",
+   "searchable": "POST /v1/projects/{ref}/network-restrictions/apply Updates project's network restrictions This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref dbAllowedCidrs dbAllowedCidrsV6",
+   "content": "{\"summary\":\"Updates project's network restrictions\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/network-restrictions/apply\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"dbAllowedCidrs?\":[\"string\"],\"dbAllowedCidrsV6?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "updates project's network restrictions"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/network-restrictions/review",
+   "searchable": "POST /v1/projects/{ref}/network-restrictions/review Applies or rejects the change in review in a project's network restrictions This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Alpha** stage. ref action requested_at",
+   "content": "{\"summary\":\"Applies or rejects the change in review in a project's network restrictions\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Alpha** stage.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/network-restrictions/review\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"action\":[\"apply\",\"reject\"],\"requested_at\":\"string\"}}}",
+   "hitl": true,
+   "label": "applies or rejects the change in review in a project's network restrictions"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/pgsodium",
+   "searchable": "GET /v1/projects/{ref}/pgsodium Gets project's pgsodium config This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref",
+   "content": "{\"summary\":\"Gets project's pgsodium config\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/pgsodium\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project's pgsodium config"
+  },
+  {
+   "key": "PUT /v1/projects/{ref}/pgsodium",
+   "searchable": "PUT /v1/projects/{ref}/pgsodium Updates project's pgsodium config. Updating the root_key can cause all data encrypted with the older key to become inaccessible. This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref root_key",
+   "content": "{\"summary\":\"Updates project's pgsodium config. Updating the root_key can cause all data encrypted with the older key to become inaccessible.\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/projects/{ref}/pgsodium\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"root_key\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates project's pgsodium config"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/postgrest",
+   "searchable": "GET /v1/projects/{ref}/postgrest Gets project's postgrest config ref",
+   "content": "{\"summary\":\"Gets project's postgrest config\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/postgrest\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project's postgrest config"
+  },
+  {
+   "key": "PATCH /v1/projects/{ref}/postgrest",
+   "searchable": "PATCH /v1/projects/{ref}/postgrest Updates project's postgrest config ref db_extra_search_path db_schema max_rows db_pool db_pool_acquisition_timeout db_pool_max_lifetime db_pool_max_idletime",
+   "content": "{\"summary\":\"Updates project's postgrest config\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/projects/{ref}/postgrest\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"db_extra_search_path?\":\"string\",\"db_schema?\":\"string\",\"max_rows?\":\"integer\",\"db_pool?\":\"integer\",\"db_pool_acquisition_timeout?\":\"integer\",\"db_pool_max_lifetime?\":\"integer\",\"db_pool_max_idletime?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "updates project's postgrest config"
+  },
+  {
+   "key": "GET /v1/projects/{ref}",
+   "searchable": "GET /v1/projects/{ref} Gets a specific project that belongs to the authenticated user ref",
+   "content": "{\"summary\":\"Gets a specific project that belongs to the authenticated user\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a specific project that belongs to the authenticated user"
+  },
+  {
+   "key": "DELETE /v1/projects/{ref}",
+   "searchable": "DELETE /v1/projects/{ref} Deletes the given project ref",
+   "content": "{\"summary\":\"Deletes the given project\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/projects/{ref}\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes the given project"
+  },
+  {
+   "key": "PATCH /v1/projects/{ref}",
+   "searchable": "PATCH /v1/projects/{ref} Updates the given project ref name",
+   "content": "{\"summary\":\"Updates the given project\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/projects/{ref}\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates the given project"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/secrets",
+   "searchable": "GET /v1/projects/{ref}/secrets List all secrets Returns all secrets you've previously added to the specified project. ref",
+   "content": "{\"summary\":\"List all secrets\",\"description\":\"Returns all secrets you've previously added to the specified project.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/secrets\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists all secrets"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/secrets",
+   "searchable": "POST /v1/projects/{ref}/secrets Bulk create secrets Creates multiple secrets and adds them to the specified project. ref",
+   "content": "{\"summary\":\"Bulk create secrets\",\"description\":\"Creates multiple secrets and adds them to the specified project.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/secrets\",\"path_params\":{\"ref\":\"string\"},\"body\":[{\"name\":\"string\",\"value\":\"string\"}]}}",
+   "hitl": true,
+   "label": "creates secrets (bulk)"
+  },
+  {
+   "key": "DELETE /v1/projects/{ref}/secrets",
+   "searchable": "DELETE /v1/projects/{ref}/secrets Bulk delete secrets Deletes all secrets with the given names from the specified project ref",
+   "content": "{\"summary\":\"Bulk delete secrets\",\"description\":\"Deletes all secrets with the given names from the specified project\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/projects/{ref}/secrets\",\"path_params\":{\"ref\":\"string\"},\"body\":[\"string\"]}}",
+   "hitl": true,
+   "label": "deletes secrets (bulk)"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/ssl-enforcement",
+   "searchable": "GET /v1/projects/{ref}/ssl-enforcement Get project's SSL enforcement configuration. This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref",
+   "content": "{\"summary\":\"Get project's SSL enforcement configuration.\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/ssl-enforcement\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project's SSL enforcement configuration"
+  },
+  {
+   "key": "PUT /v1/projects/{ref}/ssl-enforcement",
+   "searchable": "PUT /v1/projects/{ref}/ssl-enforcement Update project's SSL enforcement configuration. This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref requestedConfig",
+   "content": "{\"summary\":\"Update project's SSL enforcement configuration.\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/projects/{ref}/ssl-enforcement\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"requestedConfig\":{\"database\":\"boolean\"}}}}",
+   "hitl": true,
+   "label": "updates project's SSL enforcement configuration"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/types/typescript",
+   "searchable": "GET /v1/projects/{ref}/types/typescript Generate TypeScript types Returns the TypeScript types of your schema for use with supabase-js. included_schemas ref",
+   "content": "{\"summary\":\"Generate TypeScript types\",\"description\":\"Returns the TypeScript types of your schema for use with supabase-js.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/types/typescript\",\"path_params\":{\"ref\":\"string\"},\"query\":{\"included_schemas?\":\"string\"}}}",
+   "hitl": false,
+   "label": "generates typeScript types"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/vanity-subdomain",
+   "searchable": "GET /v1/projects/{ref}/vanity-subdomain Gets current vanity subdomain config This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref",
+   "content": "{\"summary\":\"Gets current vanity subdomain config\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/vanity-subdomain\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets current vanity subdomain config"
+  },
+  {
+   "key": "DELETE /v1/projects/{ref}/vanity-subdomain",
+   "searchable": "DELETE /v1/projects/{ref}/vanity-subdomain Deletes a project's vanity subdomain configuration This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref",
+   "content": "{\"summary\":\"Deletes a project's vanity subdomain configuration\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/projects/{ref}/vanity-subdomain\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a project's vanity subdomain configuration"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/vanity-subdomain/check-availability",
+   "searchable": "POST /v1/projects/{ref}/vanity-subdomain/check-availability Checks vanity subdomain availability This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref vanity_subdomain",
+   "content": "{\"summary\":\"Checks vanity subdomain availability\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/vanity-subdomain/check-availability\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"vanity_subdomain\":\"string\"}}}",
+   "hitl": false,
+   "label": "checks vanity subdomain availability"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/vanity-subdomain/activate",
+   "searchable": "POST /v1/projects/{ref}/vanity-subdomain/activate Activates a vanity subdomain for a project. This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref vanity_subdomain",
+   "content": "{\"summary\":\"Activates a vanity subdomain for a project.\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/vanity-subdomain/activate\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"vanity_subdomain\":\"string\"}}}",
+   "hitl": true,
+   "label": "activates a vanity subdomain for a project"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/upgrade",
+   "searchable": "POST /v1/projects/{ref}/upgrade Upgrades the project's Postgres version This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref target_version release_channel",
+   "content": "{\"summary\":\"Upgrades the project's Postgres version\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/upgrade\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"target_version\":\"string\",\"release_channel?\":[\"internal\",\"alpha\",\"beta\",\"ga\",\"withdrawn\",\"preview\"]}}}",
+   "hitl": true,
+   "label": "upgrades the project's Postgres version"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/upgrade/eligibility",
+   "searchable": "GET /v1/projects/{ref}/upgrade/eligibility Returns the project's eligibility for upgrades This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref",
+   "content": "{\"summary\":\"Returns the project's eligibility for upgrades\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/upgrade/eligibility\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "returns the project's eligibility for upgrades"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/upgrade/status",
+   "searchable": "GET /v1/projects/{ref}/upgrade/status Gets the latest status of the project's upgrade This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref tracking_id",
+   "content": "{\"summary\":\"Gets the latest status of the project's upgrade\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/upgrade/status\",\"path_params\":{\"ref\":\"string\"},\"query\":{\"tracking_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the latest status of the project's upgrade"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/readonly",
+   "searchable": "GET /v1/projects/{ref}/readonly Returns project's readonly mode status ref",
+   "content": "{\"summary\":\"Returns project's readonly mode status\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/readonly\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "returns project's readonly mode status"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/readonly/temporary-disable",
+   "searchable": "POST /v1/projects/{ref}/readonly/temporary-disable Disables project's readonly mode for the next 15 minutes ref",
+   "content": "{\"summary\":\"Disables project's readonly mode for the next 15 minutes\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/readonly/temporary-disable\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": true,
+   "label": "disables project's readonly mode for the next 15 minutes"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/read-replicas/setup",
+   "searchable": "POST /v1/projects/{ref}/read-replicas/setup Set up a read replica This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref read_replica_region",
+   "content": "{\"summary\":\"Set up a read replica\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/read-replicas/setup\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"read_replica_region\":[\"us-east-1\",\"us-east-2\",\"us-west-1\",\"us-west-2\",\"ap-east-1\",\"ap-southeast-1\",\"ap-northeast-1\",\"ap-northeast-2\",\"ap-southeast-2\",\"eu-west-1\",\"eu-west-2\",\"eu-west-3\",\"eu-north-1\",\"eu-central-1\",\"eu-central-2\",\"ca-central-1\",\"ap-south-1\",\"sa-east-1\"]}}}",
+   "hitl": true,
+   "label": "sets up a read replica"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/read-replicas/remove",
+   "searchable": "POST /v1/projects/{ref}/read-replicas/remove Remove a read replica This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref database_identifier",
+   "content": "{\"summary\":\"Remove a read replica\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/read-replicas/remove\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"database_identifier\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes a read replica"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/health",
+   "searchable": "GET /v1/projects/{ref}/health Gets project's service health status ref services timeout_ms",
+   "content": "{\"summary\":\"Gets project's service health status\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/health\",\"path_params\":{\"ref\":\"string\"},\"query\":{\"services\":[\"string\",[[\"auth\",\"db\",\"db_postgres_user\",\"pooler\",\"realtime\",\"rest\",\"storage\",\"pg_bouncer\"]]],\"timeout_ms?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets project's service health status"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/config/auth/signing-keys/legacy",
+   "searchable": "GET /v1/projects/{ref}/config/auth/signing-keys/legacy Get the signing key information for the JWT secret imported as signing key for this project. This endpoint will be removed in the future, check for HTTP 404 Not Found. ref",
+   "content": "{\"summary\":\"Get the signing key information for the JWT secret imported as signing key for this project. This endpoint will be removed in the future, check for HTTP 404 Not Found.\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/config/auth/signing-keys/legacy\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the signing key information for the JWT secret imported as signing key for this…"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/config/auth/signing-keys/legacy",
+   "searchable": "POST /v1/projects/{ref}/config/auth/signing-keys/legacy Set up the project's existing JWT secret as an in_use JWT signing key. This endpoint will be removed in the future always check for HTTP 404 Not Found. ref",
+   "content": "{\"summary\":\"Set up the project's existing JWT secret as an in_use JWT signing key. This endpoint will be removed in the future always check for HTTP 404 Not Found.\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/config/auth/signing-keys/legacy\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": true,
+   "label": "sets up the project's existing JWT secret as an inuse JWT signing key"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/config/auth/signing-keys",
+   "searchable": "GET /v1/projects/{ref}/config/auth/signing-keys List all signing keys for the project ref",
+   "content": "{\"summary\":\"List all signing keys for the project\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/config/auth/signing-keys\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists all signing keys for the project"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/config/auth/signing-keys",
+   "searchable": "POST /v1/projects/{ref}/config/auth/signing-keys Create a new signing key for the project in standby status ref algorithm status private_jwk",
+   "content": "{\"summary\":\"Create a new signing key for the project in standby status\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/config/auth/signing-keys\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"algorithm\":[\"EdDSA\",\"ES256\",\"RS256\",\"HS256\"],\"status?\":[\"in_use\",\"standby\"],\"private_jwk?\":[{\"kid?\":\"string\",\"use?\":[\"sig\"],\"key_ops?\":[[\"sign\",\"verify\"]],\"ext?\":[true],\"kty\":[\"RSA\"],\"alg?\":[\"RS256\"],\"n\":\"string\",\"e\":[\"AQAB\"],\"d\":\"string\",\"p\":\"string\",\"q\":\"string\",\"dp\":\"string\",\"dq\":\"string\",\"qi\":\"string\"},{\"kid?\":\"string\",\"use?\":[\"sig\"],\"key_ops?\":[[\"sign\",\"verify\"]],\"ext?\":[true],\"kty\":[\"EC\"],\"alg?\":[\"ES256\"],\"crv\":[\"P-256\"],\"x\":\"string\",\"y\":\"string\",\"d\":\"string\"},{\"kid?\":\"string\",\"use?\":[\"sig\"],\"key_ops?\":[[\"sign\",\"verify\"]],\"ext?\":[true],\"kty\":[\"OKP\"],\"alg?\":[\"EdDSA\"],\"crv\":[\"Ed25519\"],\"x\":\"string\",\"d\":\"string\"},{\"kid?\":\"string\",\"use?\":[\"sig\"],\"key_ops?\":[[\"sign\",\"verify\"]],\"ext?\":[true],\"kty\":[\"oct\"],\"alg?\":[\"HS256\"],\"k\":\"string\"}]}}}",
+   "hitl": true,
+   "label": "creates a new signing key for the project in standby status"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/config/auth/signing-keys/{id}",
+   "searchable": "GET /v1/projects/{ref}/config/auth/signing-keys/{id} Get information about a signing key id ref",
+   "content": "{\"summary\":\"Get information about a signing key\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/config/auth/signing-keys/{id}\",\"path_params\":{\"ref\":\"string\",\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets information about a signing key"
+  },
+  {
+   "key": "DELETE /v1/projects/{ref}/config/auth/signing-keys/{id}",
+   "searchable": "DELETE /v1/projects/{ref}/config/auth/signing-keys/{id} Remove a signing key from a project. Only possible if the key has been in revoked status for a while. id ref",
+   "content": "{\"summary\":\"Remove a signing key from a project. Only possible if the key has been in revoked status for a while.\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/projects/{ref}/config/auth/signing-keys/{id}\",\"path_params\":{\"ref\":\"string\",\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes a signing key from a project"
+  },
+  {
+   "key": "PATCH /v1/projects/{ref}/config/auth/signing-keys/{id}",
+   "searchable": "PATCH /v1/projects/{ref}/config/auth/signing-keys/{id} Update a signing key, mainly its status id ref status",
+   "content": "{\"summary\":\"Update a signing key, mainly its status\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/projects/{ref}/config/auth/signing-keys/{id}\",\"path_params\":{\"ref\":\"string\",\"id\":\"string\"},\"body\":{\"status\":[\"in_use\",\"previously_used\",\"revoked\",\"standby\"]}}}",
+   "hitl": true,
+   "label": "updates a signing key, mainly its status"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/config/auth",
+   "searchable": "GET /v1/projects/{ref}/config/auth Gets project's auth config ref",
+   "content": "{\"summary\":\"Gets project's auth config\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/config/auth\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project's auth config"
+  },
+  {
+   "key": "PATCH /v1/projects/{ref}/config/auth",
+   "searchable": "PATCH /v1/projects/{ref}/config/auth Updates a project's auth config ref site_url disable_signup jwt_exp smtp_admin_email smtp_host smtp_port smtp_user smtp_pass smtp_max_frequency smtp_sender_name mailer_allow_unverified_email_sign_ins mailer_autoconfirm mailer_subjects_invite mailer_subjects_confirmation mailer_subjects_recovery mailer_subjects_email_change mailer_subjects_magic_link mailer_subjects_reauthentication mailer_subjects_password_changed_notification mailer_subjects_email_changed_notification mailer_subjects_phone_changed_notification mailer_subjects_mfa_factor_enrolled_notification mailer_subjects_mfa_factor_unenrolled_notification mailer_subjects_identity_linked_notification mailer_subjects_identity_unlinked_notification mailer_templates_invite_content mailer_templates_confirmation_content mailer_templates_recovery_content mailer_templates_email_change_content mailer_templates_magic_link_content mailer_templates_reauthentication_content mailer_templates_password_changed_notification_content mailer_templates_email_changed_notification_content mailer_templates_phone_changed_notification_content mailer_templates_mfa_factor_enrolled_notification_content mailer_templates_mfa_factor_unenrolled_notification_content mailer_templates_identity_linked_notification_content mailer_templates_identity_unlinked_notification_content mailer_notifications_password_changed_enabled mailer_notifications_email_changed_enabled mailer_notifications_phone_changed_enabled mailer_notifications_mfa_factor_enrolled_enabled mailer_notifications_mfa_factor_unenrolled_enabled mailer_notifications_identity_linked_enabled mailer_notifications_identity_unlinked_enabled mfa_max_enrolled_factors uri_allow_list external_anonymous_users_enabled external_email_enabled external_phone_enabled saml_enabled saml_external_url security_sb_forwarded_for_enabled external_email_magic_link_disabled security_captcha_enabled security_captcha_provider security_captcha_secret sessions_timebox sessions_inactivity_timeout sessions_single_per_user sessions_tags rate_limit_anonymous_users rate_limit_email_sent rate_limit_sms_sent rate_limit_verify rate_limit_token_refresh rate_limit_otp rate_limit_web3 mailer_secure_email_change_enabled refresh_token_rotation_enabled password_hibp_enabled password_min_length password_required_characters security_manual_linking_enabled security_update_password_require_reauthentication security_update_password_require_current_password security_refresh_token_reuse_interval mailer_otp_exp mailer_otp_length sms_autoconfirm sms_max_frequency sms_otp_exp sms_otp_length sms_provider sms_messagebird_access_key sms_messagebird_originator sms_test_otp sms_test_otp_valid_until sms_textlocal_api_key sms_textlocal_sender sms_twilio_account_sid sms_twilio_auth_token sms_twilio_content_sid sms_twilio_message_service_sid sms_twilio_verify_account_sid sms_twilio_verify_auth_token sms_twilio_verify_message_service_sid sms_vonage_api_key sms_vonage_api_secret sms_vonage_from sms_template hook_mfa_verification_attempt_enabled hook_mfa_verification_attempt_uri hook_mfa_verification_attempt_secrets hook_password_verification_attempt_enabled hook_password_verification_attempt_uri hook_password_verification_attempt_secrets hook_custom_access_token_enabled hook_custom_access_token_uri hook_custom_access_token_secrets hook_send_sms_enabled hook_send_sms_uri hook_send_sms_secrets hook_send_email_enabled hook_send_email_uri hook_send_email_secrets hook_before_user_created_enabled hook_before_user_created_uri hook_before_user_created_secrets hook_after_user_created_enabled hook_after_user_created_uri hook_after_user_created_secrets external_apple_enabled external_apple_client_id external_apple_email_optional external_apple_secret external_apple_additional_client_ids external_azure_enabled external_azure_client_id external_azure_email_optional external_azure_secret external_azure_url external_bitbucket_enabled external_bitbucket_client_id external_bitbucket_email_optional external_bitbucket_secret external_discord_enabled external_discord_client_id external_discord_email_optional external_discord_secret external_facebook_enabled external_facebook_client_id external_facebook_email_optional external_facebook_secret external_figma_enabled external_figma_client_id external_figma_email_optional external_figma_secret external_github_enabled external_github_client_id external_github_email_optional external_github_secret external_gitlab_enabled external_gitlab_client_id external_gitlab_email_optional external_gitlab_secret external_gitlab_url external_google_enabled external_google_client_id external_google_email_optional external_google_secret external_google_additional_client_ids external_google_skip_nonce_check external_kakao_enabled external_kakao_client_id external_kakao_email_optional external_kakao_secret external_keycloak_enabled external_keycloak_client_id external_keycloak_email_optional external_keycloak_secret external_keycloak_url external_linkedin_oidc_enabled external_linkedin_oidc_client_id external_linkedin_oidc_email_optional external_linkedin_oidc_secret external_slack_oidc_enabled external_slack_oidc_client_id external_slack_oidc_email_optional external_slack_oidc_secret external_notion_enabled external_notion_client_id external_notion_email_optional external_notion_secret external_slack_enabled external_slack_client_id external_slack_email_optional external_slack_secret external_spotify_enabled external_spotify_client_id external_spotify_email_optional external_spotify_secret external_twitch_enabled external_twitch_client_id external_twitch_email_optional external_twitch_secret external_twitter_enabled external_twitter_client_id external_twitter_email_optional external_twitter_secret external_x_enabled external_x_client_id external_x_email_optional external_x_secret external_workos_enabled external_workos_client_id external_workos_secret external_workos_url external_web3_solana_enabled external_web3_ethereum_enabled external_zoom_enabled external_zoom_client_id external_zoom_email_optional external_zoom_secret db_max_pool_size db_max_pool_size_unit api_max_request_duration mfa_totp_enroll_enabled mfa_totp_verify_enabled mfa_web_authn_enroll_enabled mfa_web_authn_verify_enabled passkey_enabled webauthn_rp_display_name webauthn_rp_id webauthn_rp_origins mfa_phone_enroll_enabled mfa_phone_verify_enabled mfa_phone_max_frequency mfa_phone_otp_length mfa_phone_template nimbus_oauth_client_id nimbus_oauth_client_secret oauth_server_enabled oauth_server_allow_dynamic_registration oauth_server_authorization_path custom_oauth_enabled",
+   "content": "{\"summary\":\"Updates a project's auth config\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/projects/{ref}/config/auth\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"site_url?\":\"string\",\"disable_signup?\":\"boolean\",\"jwt_exp?\":\"integer\",\"smtp_admin_email?\":\"string\",\"smtp_host?\":\"string\",\"smtp_port?\":\"string\",\"smtp_user?\":\"string\",\"smtp_pass?\":\"string\",\"smtp_max_frequency?\":\"integer\",\"smtp_sender_name?\":\"string\",\"mailer_allow_unverified_email_sign_ins?\":\"boolean\",\"mailer_autoconfirm?\":\"boolean\",\"mailer_subjects_invite?\":\"string\",\"mailer_subjects_confirmation?\":\"string\",\"mailer_subjects_recovery?\":\"string\",\"mailer_subjects_email_change?\":\"string\",\"mailer_subjects_magic_link?\":\"string\",\"mailer_subjects_reauthentication?\":\"string\",\"mailer_subjects_password_changed_notification?\":\"string\",\"mailer_subjects_email_changed_notification?\":\"string\",\"mailer_subjects_phone_changed_notification?\":\"string\",\"mailer_subjects_mfa_factor_enrolled_notification?\":\"string\",\"mailer_subjects_mfa_factor_unenrolled_notification?\":\"string\",\"mailer_subjects_identity_linked_notification?\":\"string\",\"mailer_subjects_identity_unlinked_notification?\":\"string\",\"mailer_templates_invite_content?\":\"string\",\"mailer_templates_confirmation_content?\":\"string\",\"mailer_templates_recovery_content?\":\"string\",\"mailer_templates_email_change_content?\":\"string\",\"mailer_templates_magic_link_content?\":\"string\",\"mailer_templates_reauthentication_content?\":\"string\",\"mailer_templates_password_changed_notification_content?\":\"string\",\"mailer_templates_email_changed_notification_content?\":\"string\",\"mailer_templates_phone_changed_notification_content?\":\"string\",\"mailer_templates_mfa_factor_enrolled_notification_content?\":\"string\",\"mailer_templates_mfa_factor_unenrolled_notification_content?\":\"string\",\"mailer_templates_identity_linked_notification_content?\":\"string\",\"mailer_templates_identity_unlinked_notification_content?\":\"string\",\"mailer_notifications_password_changed_enabled?\":\"boolean\",\"mailer_notifications_email_changed_enabled?\":\"boolean\",\"mailer_notifications_phone_changed_enabled?\":\"boolean\",\"mailer_notifications_mfa_factor_enrolled_enabled?\":\"boolean\",\"mailer_notifications_mfa_factor_unenrolled_enabled?\":\"boolean\",\"mailer_notifications_identity_linked_enabled?\":\"boolean\",\"mailer_notifications_identity_unlinked_enabled?\":\"boolean\",\"mfa_max_enrolled_factors?\":\"integer\",\"uri_allow_list?\":\"string\",\"external_anonymous_users_enabled?\":\"boolean\",\"external_email_enabled?\":\"boolean\",\"external_phone_enabled?\":\"boolean\",\"saml_enabled?\":\"boolean\",\"saml_external_url?\":\"string\",\"security_sb_forwarded_for_enabled?\":\"boolean\",\"external_email_magic_link_disabled?\":\"boolean\",\"security_captcha_enabled?\":\"boolean\",\"security_captcha_provider?\":[\"turnstile\",\"hcaptcha\",null],\"security_captcha_secret?\":\"string\",\"sessions_timebox?\":\"number\",\"sessions_inactivity_timeout?\":\"number\",\"sessions_single_per_user?\":\"boolean\",\"sessions_tags?\":\"string\",\"rate_limit_anonymous_users?\":\"integer\",\"rate_limit_email_sent?\":\"integer\",\"rate_limit_sms_sent?\":\"integer\",\"rate_limit_verify?\":\"integer\",\"rate_limit_token_refresh?\":\"integer\",\"rate_limit_otp?\":\"integer\",\"rate_limit_web3?\":\"integer\",\"mailer_secure_email_change_enabled?\":\"boolean\",\"refresh_token_rotation_enabled?\":\"boolean\",\"password_hibp_enabled?\":\"boolean\",\"password_min_length?\":\"integer\",\"password_required_characters?\":[\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ:0123456789\",\"abcdefghijklmnopqrstuvwxyz:ABCDEFGHIJKLMNOPQRSTUVWXYZ:0123456789\",\"abcdefghijklmnopqrstuvwxyz:ABCDEFGHIJKLMNOPQRSTUVWXYZ:0123456789:!@#$%^&*()_+-=[]{};'\\\\\\\\:\\\"|<>?,./`~\",\"\",null],\"security_manual_linking_enabled?\":\"boolean\",\"security_update_password_require_reauthentication?\":\"boolean\",\"security_update_password_require_current_password?\":\"boolean\",\"security_refresh_token_reuse_interval?\":\"integer\",\"mailer_otp_exp?\":\"integer\",\"mailer_otp_length?\":\"integer\",\"sms_autoconfirm?\":\"boolean\",\"sms_max_frequency?\":\"integer\",\"sms_otp_exp?\":\"integer\",\"sms_otp_length?\":\"integer\",\"sms_provider?\":[\"messagebird\",\"textlocal\",\"twilio\",\"twilio_verify\",\"vonage\",null],\"sms_messagebird_access_key?\":\"string\",\"sms_messagebird_originator?\":\"string\",\"sms_test_otp?\":\"string\",\"sms_test_otp_valid_until?\":\"string\",\"sms_textlocal_api_key?\":\"string\",\"sms_textlocal_sender?\":\"string\",\"sms_twilio_account_sid?\":\"string\",\"sms_twilio_auth_token?\":\"string\",\"sms_twilio_content_sid?\":\"string\",\"sms_twilio_message_service_sid?\":\"string\",\"sms_twilio_verify_account_sid?\":\"string\",\"sms_twilio_verify_auth_token?\":\"string\",\"sms_twilio_verify_message_service_sid?\":\"string\",\"sms_vonage_api_key?\":\"string\",\"sms_vonage_api_secret?\":\"string\",\"sms_vonage_from?\":\"string\",\"sms_template?\":\"string\",\"hook_mfa_verification_attempt_enabled?\":\"boolean\",\"hook_mfa_verification_attempt_uri?\":\"string\",\"hook_mfa_verification_attempt_secrets?\":\"string\",\"hook_password_verification_attempt_enabled?\":\"boolean\",\"hook_password_verification_attempt_uri?\":\"string\",\"hook_password_verification_attempt_secrets?\":\"string\",\"hook_custom_access_token_enabled?\":\"boolean\",\"hook_custom_access_token_uri?\":\"string\",\"hook_custom_access_token_secrets?\":\"string\",\"hook_send_sms_enabled?\":\"boolean\",\"hook_send_sms_uri?\":\"string\",\"hook_send_sms_secrets?\":\"string\",\"hook_send_email_enabled?\":\"boolean\",\"hook_send_email_uri?\":\"string\",\"hook_send_email_secrets?\":\"string\",\"hook_before_user_created_enabled?\":\"boolean\",\"hook_before_user_created_uri?\":\"string\",\"hook_before_user_created_secrets?\":\"string\",\"hook_after_user_created_enabled?\":\"boolean\",\"hook_after_user_created_uri?\":\"string\",\"hook_after_user_created_secrets?\":\"string\",\"external_apple_enabled?\":\"boolean\",\"external_apple_client_id?\":\"string\",\"external_apple_email_optional?\":\"boolean\",\"external_apple_secret?\":\"string\",\"external_apple_additional_client_ids?\":\"string\",\"external_azure_enabled?\":\"boolean\",\"external_azure_client_id?\":\"string\",\"external_azure_email_optional?\":\"boolean\",\"external_azure_secret?\":\"string\",\"external_azure_url?\":\"string\",\"external_bitbucket_enabled?\":\"boolean\",\"external_bitbucket_client_id?\":\"string\",\"external_bitbucket_email_optional?\":\"boolean\",\"external_bitbucket_secret?\":\"string\",\"external_discord_enabled?\":\"boolean\",\"external_discord_client_id?\":\"string\",\"external_discord_email_optional?\":\"boolean\",\"external_discord_secret?\":\"string\",\"external_facebook_enabled?\":\"boolean\",\"external_facebook_client_id?\":\"string\",\"external_facebook_email_optional?\":\"boolean\",\"external_facebook_secret?\":\"string\",\"external_figma_enabled?\":\"boolean\",\"external_figma_client_id?\":\"string\",\"external_figma_email_optional?\":\"boolean\",\"external_figma_secret?\":\"string\",\"external_github_enabled?\":\"boolean\",\"external_github_client_id?\":\"string\",\"external_github_email_optional?\":\"boolean\",\"external_github_secret?\":\"string\",\"external_gitlab_enabled?\":\"boolean\",\"external_gitlab_client_id?\":\"string\",\"external_gitlab_email_optional?\":\"boolean\",\"external_gitlab_secret?\":\"string\",\"external_gitlab_url?\":\"string\",\"external_google_enabled?\":\"boolean\",\"external_google_client_id?\":\"string\",\"external_google_email_optional?\":\"boolean\",\"external_google_secret?\":\"string\",\"external_google_additional_client_ids?\":\"string\",\"external_google_skip_nonce_check?\":\"boolean\",\"external_kakao_enabled?\":\"boolean\",\"external_kakao_client_id?\":\"string\",\"external_kakao_email_optional?\":\"boolean\",\"external_kakao_secret?\":\"string\",\"external_keycloak_enabled?\":\"boolean\",\"external_keycloak_client_id?\":\"string\",\"external_keycloak_email_optional?\":\"boolean\",\"external_keycloak_secret?\":\"string\",\"external_keycloak_url?\":\"string\",\"external_linkedin_oidc_enabled?\":\"boolean\",\"external_linkedin_oidc_client_id?\":\"string\",\"external_linkedin_oidc_email_optional?\":\"boolean\",\"external_linkedin_oidc_secret?\":\"string\",\"external_slack_oidc_enabled?\":\"boolean\",\"external_slack_oidc_client_id?\":\"string\",\"external_slack_oidc_email_optional?\":\"boolean\",\"external_slack_oidc_secret?\":\"string\",\"external_notion_enabled?\":\"boolean\",\"external_notion_client_id?\":\"string\",\"external_notion_email_optional?\":\"boolean\",\"external_notion_secret?\":\"string\",\"external_slack_enabled?\":\"boolean\",\"external_slack_client_id?\":\"string\",\"external_slack_email_optional?\":\"boolean\",\"external_slack_secret?\":\"string\",\"external_spotify_enabled?\":\"boolean\",\"external_spotify_client_id?\":\"string\",\"external_spotify_email_optional?\":\"boolean\",\"external_spotify_secret?\":\"string\",\"external_twitch_enabled?\":\"boolean\",\"external_twitch_client_id?\":\"string\",\"external_twitch_email_optional?\":\"boolean\",\"external_twitch_secret?\":\"string\",\"external_twitter_enabled?\":\"boolean\",\"external_twitter_client_id?\":\"string\",\"external_twitter_email_optional?\":\"boolean\",\"external_twitter_secret?\":\"string\",\"external_x_enabled?\":\"boolean\",\"external_x_client_id?\":\"string\",\"external_x_email_optional?\":\"boolean\",\"external_x_secret?\":\"string\",\"external_workos_enabled?\":\"boolean\",\"external_workos_client_id?\":\"string\",\"external_workos_secret?\":\"string\",\"external_workos_url?\":\"string\",\"external_web3_solana_enabled?\":\"boolean\",\"external_web3_ethereum_enabled?\":\"boolean\",\"external_zoom_enabled?\":\"boolean\",\"external_zoom_client_id?\":\"string\",\"external_zoom_email_optional?\":\"boolean\",\"external_zoom_secret?\":\"string\",\"db_max_pool_size?\":\"integer\",\"db_max_pool_size_unit?\":[\"connections\",\"percent\",null],\"api_max_request_duration?\":\"integer\",\"mfa_totp_enroll_enabled?\":\"boolean\",\"mfa_totp_verify_enabled?\":\"boolean\",\"mfa_web_authn_enroll_enabled?\":\"boolean\",\"mfa_web_authn_verify_enabled?\":\"boolean\",\"passkey_enabled?\":\"boolean\",\"webauthn_rp_display_name?\":\"string\",\"webauthn_rp_id?\":\"string\",\"webauthn_rp_origins?\":\"string\",\"mfa_phone_enroll_enabled?\":\"boolean\",\"mfa_phone_verify_enabled?\":\"boolean\",\"mfa_phone_max_frequency?\":\"integer\",\"mfa_phone_otp_length?\":\"integer\",\"mfa_phone_template?\":\"string\",\"nimbus_oauth_client_id?\":\"string\",\"nimbus_oauth_client_secret?\":\"string\",\"oauth_server_enabled?\":\"boolean\",\"oauth_server_allow_dynamic_registration?\":\"boolean\",\"oauth_server_authorization_path?\":\"string\",\"custom_oauth_enabled?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates a project's auth config"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/config/auth/third-party-auth",
+   "searchable": "GET /v1/projects/{ref}/config/auth/third-party-auth Lists all third-party auth integrations ref",
+   "content": "{\"summary\":\"Lists all third-party auth integrations\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/config/auth/third-party-auth\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists all third-party auth integrations"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/config/auth/third-party-auth",
+   "searchable": "POST /v1/projects/{ref}/config/auth/third-party-auth Creates a new third-party auth integration ref oidc_issuer_url jwks_url custom_jwks",
+   "content": "{\"summary\":\"Creates a new third-party auth integration\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/config/auth/third-party-auth\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"oidc_issuer_url?\":\"string\",\"jwks_url?\":\"string\",\"custom_jwks?\":\"any\"}}}",
+   "hitl": true,
+   "label": "creates a new third-party auth integration"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/config/auth/third-party-auth/{tpa_id}",
+   "searchable": "GET /v1/projects/{ref}/config/auth/third-party-auth/{tpa_id} Get a third-party integration ref tpa_id",
+   "content": "{\"summary\":\"Get a third-party integration\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/config/auth/third-party-auth/{tpa_id}\",\"path_params\":{\"ref\":\"string\",\"tpa_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a third-party integration"
+  },
+  {
+   "key": "DELETE /v1/projects/{ref}/config/auth/third-party-auth/{tpa_id}",
+   "searchable": "DELETE /v1/projects/{ref}/config/auth/third-party-auth/{tpa_id} Removes a third-party auth integration ref tpa_id",
+   "content": "{\"summary\":\"Removes a third-party auth integration\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/projects/{ref}/config/auth/third-party-auth/{tpa_id}\",\"path_params\":{\"ref\":\"string\",\"tpa_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes a third-party auth integration"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/pause",
+   "searchable": "POST /v1/projects/{ref}/pause Pauses the given project ref",
+   "content": "{\"summary\":\"Pauses the given project\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/pause\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": true,
+   "label": "pauses the given project"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/restart",
+   "searchable": "POST /v1/projects/{ref}/restart Restarts the given project ref",
+   "content": "{\"summary\":\"Restarts the given project\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/restart\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": true,
+   "label": "restarts the given project"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/restore",
+   "searchable": "GET /v1/projects/{ref}/restore Lists available restore versions for the given project ref",
+   "content": "{\"summary\":\"Lists available restore versions for the given project\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/restore\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists available restore versions for the given project"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/restore",
+   "searchable": "POST /v1/projects/{ref}/restore Restores the given project ref",
+   "content": "{\"summary\":\"Restores the given project\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/restore\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": true,
+   "label": "restores the given project"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/restore/cancel",
+   "searchable": "POST /v1/projects/{ref}/restore/cancel Cancels the given project restoration ref",
+   "content": "{\"summary\":\"Cancels the given project restoration\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/restore/cancel\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": true,
+   "label": "cancels the given project restoration"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/billing/addons",
+   "searchable": "GET /v1/projects/{ref}/billing/addons List billing addons and compute instance selections Returns the billing addons that are currently applied, including the active compute instance size, and lists every addon option that can be provisioned with pricing metadata. ref",
+   "content": "{\"summary\":\"List billing addons and compute instance selections\",\"description\":\"Returns the billing addons that are currently applied, including the active compute instance size, and lists every addon option that can be provisioned with pricing metadata.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/billing/addons\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists billing addons and compute instance selections"
+  },
+  {
+   "key": "PATCH /v1/projects/{ref}/billing/addons",
+   "searchable": "PATCH /v1/projects/{ref}/billing/addons Apply or update billing addons, including compute instance size Selects an addon variant, for example scaling the project’s compute instance up or down, and applies it to the project. ref addon_variant addon_type",
+   "content": "{\"summary\":\"Apply or update billing addons, including compute instance size\",\"description\":\"Selects an addon variant, for example scaling the project’s compute instance up or down, and applies it to the project.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/projects/{ref}/billing/addons\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"addon_variant\":[[\"ci_micro\",\"ci_small\",\"ci_medium\",\"ci_large\",\"ci_xlarge\",\"ci_2xlarge\",\"ci_4xlarge\",\"ci_8xlarge\",\"ci_12xlarge\",\"ci_16xlarge\",\"ci_24xlarge\",\"ci_24xlarge_optimized_cpu\",\"ci_24xlarge_optimized_memory\",\"ci_24xlarge_high_memory\",\"ci_48xlarge\",\"ci_48xlarge_optimized_cpu\",\"ci_48xlarge_optimized_memory\",\"ci_48xlarge_high_memory\"],[\"cd_default\"],[\"pitr_7\",\"pitr_14\",\"pitr_28\"],[\"ipv4_default\"]],\"addon_type\":[\"custom_domain\",\"compute_instance\",\"pitr\",\"ipv4\",\"auth_mfa_phone\",\"auth_mfa_web_authn\",\"log_drain\",\"etl_pipeline\"]}}}",
+   "hitl": true,
+   "label": "applies or updates billing addons, including compute instance size"
+  },
+  {
+   "key": "DELETE /v1/projects/{ref}/billing/addons/{addon_variant}",
+   "searchable": "DELETE /v1/projects/{ref}/billing/addons/{addon_variant} Remove billing addons or revert compute instance sizing Disables the selected addon variant, including rolling the compute instance back to its previous size. ref addon_variant",
+   "content": "{\"summary\":\"Remove billing addons or revert compute instance sizing\",\"description\":\"Disables the selected addon variant, including rolling the compute instance back to its previous size.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/projects/{ref}/billing/addons/{addon_variant}\",\"path_params\":{\"ref\":\"string\",\"addon_variant\":[[\"ci_micro\",\"ci_small\",\"ci_medium\",\"ci_large\",\"ci_xlarge\",\"ci_2xlarge\",\"ci_4xlarge\",\"ci_8xlarge\",\"ci_12xlarge\",\"ci_16xlarge\",\"ci_24xlarge\",\"ci_24xlarge_optimized_cpu\",\"ci_24xlarge_optimized_memory\",\"ci_24xlarge_high_memory\",\"ci_48xlarge\",\"ci_48xlarge_optimized_cpu\",\"ci_48xlarge_optimized_memory\",\"ci_48xlarge_high_memory\"],[\"cd_default\"],[\"pitr_7\",\"pitr_14\",\"pitr_28\"],[\"ipv4_default\"]]}}}",
+   "hitl": true,
+   "label": "removes billing addons or revert compute instance sizing"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/claim-token",
+   "searchable": "GET /v1/projects/{ref}/claim-token Gets project claim token ref",
+   "content": "{\"summary\":\"Gets project claim token\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/claim-token\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project claim token"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/claim-token",
+   "searchable": "POST /v1/projects/{ref}/claim-token Creates project claim token ref",
+   "content": "{\"summary\":\"Creates project claim token\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/claim-token\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates project claim token"
+  },
+  {
+   "key": "DELETE /v1/projects/{ref}/claim-token",
+   "searchable": "DELETE /v1/projects/{ref}/claim-token Revokes project claim token ref",
+   "content": "{\"summary\":\"Revokes project claim token\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/projects/{ref}/claim-token\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": true,
+   "label": "revokes project claim token"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/advisors/performance",
+   "searchable": "GET /v1/projects/{ref}/advisors/performance Gets project performance advisors. This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable. ref",
+   "content": "{\"summary\":\"Gets project performance advisors.\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/advisors/performance\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project performance advisors"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/advisors/security",
+   "searchable": "GET /v1/projects/{ref}/advisors/security Gets project security advisors. This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable. ref lint_type",
+   "content": "{\"summary\":\"Gets project security advisors.\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/advisors/security\",\"path_params\":{\"ref\":\"string\"},\"query\":{\"lint_type?\":[\"sql\"]}}}",
+   "hitl": false,
+   "label": "gets project security advisors"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/analytics/endpoints/logs.all",
+   "searchable": "GET /v1/projects/{ref}/analytics/endpoints/logs.all Gets project's logs This endpoint has been removed and always responds with `410 Gone`. Use `GET /v1/projects/{ref}/analytics/endpoints/logs` instead. See the [migration guide](https://supabase.com/changelog/48235-migration-of-supabase-management-api-logs-all-analytics-endpoint-to-logs-endpoint). ref",
+   "content": "{\"summary\":\"Gets project's logs\",\"description\":\"This endpoint has been removed and always responds with `410 Gone`. Use `GET /v1/projects/{ref}/analytics/endpoints/logs` instead. See the [migration guide](https://supabase.com/changelog/48235-migration-of-supabase-management-api-logs-all-analytics-endpoint-to-logs-endpoint).\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/analytics/endpoints/logs.all\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project's logs"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/analytics/endpoints/logs",
+   "searchable": "GET /v1/projects/{ref}/analytics/endpoints/logs Gets all project's logs in a single log stream Executes an SQL or LQL query on the project's unified logs stream.\n\n  Either the `iso_timestamp_start` and `iso_timestamp_end` parameters must be provided.\n  If both are not provided, only the last 1 minute of logs will be queried.\n  The timestamp range must be no more than 24 hours and is rounded to the nearest minute. If the range is more than 24 hours, a validation error will be thrown.\n\n  Filter by the `source` column to specify specific log sources, such as edge_logs, postgres_logs, etc.\n\n  Note: SQL must be written in **ClickHouse SQL dialect**.\n ref sql lql iso_timestamp_start iso_timestamp_end",
+   "content": "{\"summary\":\"Gets all project's logs in a single log stream\",\"description\":\"Executes an SQL or LQL query on the project's unified logs stream.\\n\\n  Either the `iso_timestamp_start` and `iso_timestamp_end` parameters must be provided.\\n  If both are not provided, only the last 1 minute of logs will be queried.\\n  The timestamp range must be no more than 24 hours and is rounded to the nearest minute. If the range is more than 24 hours, a validation error will be thrown.\\n\\n  Filter by the `source` column to specify specific log sources, such as edge_logs, postgres_logs, etc.\\n\\n  Note: SQL must be written in **ClickHouse SQL dialect**.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/analytics/endpoints/logs\",\"path_params\":{\"ref\":\"string\"},\"query\":{\"sql?\":\"string\",\"lql?\":\"string\",\"iso_timestamp_start?\":\"string\",\"iso_timestamp_end?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all project's logs in a single log stream"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/analytics/endpoints/logs",
+   "searchable": "POST /v1/projects/{ref}/analytics/endpoints/logs Gets all project's logs in a single log stream Executes an SQL or LQL query on the project's unified logs stream.\n\n  Either the `iso_timestamp_start` and `iso_timestamp_end` parameters must be provided.\n  If both are not provided, only the last 1 minute of logs will be queried.\n  The timestamp range must be no more than 24 hours and is rounded to the nearest minute. If the range is more than 24 hours, a validation error will be thrown.\n\n  Filter by the `source` column to specify specific log sources, such as edge_logs, postgres_logs, etc.\n\n  Note: SQL must be written in **ClickHouse SQL dialect**.\n ref sql lql iso_timestamp_start iso_timestamp_end",
+   "content": "{\"summary\":\"Gets all project's logs in a single log stream\",\"description\":\"Executes an SQL or LQL query on the project's unified logs stream.\\n\\n  Either the `iso_timestamp_start` and `iso_timestamp_end` parameters must be provided.\\n  If both are not provided, only the last 1 minute of logs will be queried.\\n  The timestamp range must be no more than 24 hours and is rounded to the nearest minute. If the range is more than 24 hours, a validation error will be thrown.\\n\\n  Filter by the `source` column to specify specific log sources, such as edge_logs, postgres_logs, etc.\\n\\n  Note: SQL must be written in **ClickHouse SQL dialect**.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/analytics/endpoints/logs\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"sql?\":\"string\",\"lql?\":\"string\",\"iso_timestamp_start?\":\"string\",\"iso_timestamp_end?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all project's logs in a single log stream"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/analytics/endpoints/usage.api-counts",
+   "searchable": "GET /v1/projects/{ref}/analytics/endpoints/usage.api-counts Gets project's usage api counts ref interval",
+   "content": "{\"summary\":\"Gets project's usage api counts\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/analytics/endpoints/usage.api-counts\",\"path_params\":{\"ref\":\"string\"},\"query\":{\"interval?\":[\"15min\",\"30min\",\"1hr\",\"3hr\",\"1day\",\"3day\",\"7day\"]}}}",
+   "hitl": false,
+   "label": "gets project's usage api counts"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/analytics/endpoints/usage.api-requests-count",
+   "searchable": "GET /v1/projects/{ref}/analytics/endpoints/usage.api-requests-count Gets project's usage api requests count ref",
+   "content": "{\"summary\":\"Gets project's usage api requests count\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/analytics/endpoints/usage.api-requests-count\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project's usage api requests count"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/analytics/endpoints/functions.combined-stats",
+   "searchable": "GET /v1/projects/{ref}/analytics/endpoints/functions.combined-stats Gets a project's function combined statistics ref interval function_id",
+   "content": "{\"summary\":\"Gets a project's function combined statistics\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/analytics/endpoints/functions.combined-stats\",\"path_params\":{\"ref\":\"string\"},\"query\":{\"interval\":[\"15min\",\"1hr\",\"3hr\",\"1day\"],\"function_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a project's function combined statistics"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/analytics/endpoints/metrics",
+   "searchable": "GET /v1/projects/{ref}/analytics/endpoints/metrics Scrape a project's metrics Prometheus scrape endpoint. Returns metrics of a customer project in the Prometheus open exposition format. ref",
+   "content": "{\"summary\":\"Scrape a project's metrics\",\"description\":\"Prometheus scrape endpoint. Returns metrics of a customer project in the Prometheus open exposition format.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/analytics/endpoints/metrics\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "scrapes a project's metrics"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/cli/login-role",
+   "searchable": "POST /v1/projects/{ref}/cli/login-role Create a login role for CLI with temporary password This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref read_only",
+   "content": "{\"summary\":\"Create a login role for CLI with temporary password\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/cli/login-role\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"read_only\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates a login role for CLI with temporary password"
+  },
+  {
+   "key": "DELETE /v1/projects/{ref}/cli/login-role",
+   "searchable": "DELETE /v1/projects/{ref}/cli/login-role Delete existing login roles used by CLI This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref",
+   "content": "{\"summary\":\"Delete existing login roles used by CLI\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/projects/{ref}/cli/login-role\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes existing login roles used by CLI"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/database/migrations",
+   "searchable": "GET /v1/projects/{ref}/database/migrations List applied migration versions ref",
+   "content": "{\"summary\":\"List applied migration versions\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/database/migrations\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists applied migration versions"
+  },
+  {
+   "key": "PUT /v1/projects/{ref}/database/migrations",
+   "searchable": "PUT /v1/projects/{ref}/database/migrations Upsert a database migration without applying ref Idempotency-Key query name rollback",
+   "content": "{\"summary\":\"Upsert a database migration without applying\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/projects/{ref}/database/migrations\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"query\":\"string\",\"name?\":\"string\",\"rollback?\":\"string\"}}}",
+   "hitl": true,
+   "label": "upserts a database migration without applying"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/database/migrations",
+   "searchable": "POST /v1/projects/{ref}/database/migrations Apply a database migration ref Idempotency-Key query name rollback",
+   "content": "{\"summary\":\"Apply a database migration\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/database/migrations\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"query\":\"string\",\"name?\":\"string\",\"rollback?\":\"string\"}}}",
+   "hitl": true,
+   "label": "applies a database migration"
+  },
+  {
+   "key": "DELETE /v1/projects/{ref}/database/migrations",
+   "searchable": "DELETE /v1/projects/{ref}/database/migrations Rollback database migrations and remove them from history table ref gte",
+   "content": "{\"summary\":\"Rollback database migrations and remove them from history table\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/projects/{ref}/database/migrations\",\"path_params\":{\"ref\":\"string\"},\"query\":{\"gte\":\"string\"}}}",
+   "hitl": true,
+   "label": "rollbacks database migrations and remove them from history table"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/database/migrations/{version}",
+   "searchable": "GET /v1/projects/{ref}/database/migrations/{version} Fetch an existing entry from migration history ref version",
+   "content": "{\"summary\":\"Fetch an existing entry from migration history\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/database/migrations/{version}\",\"path_params\":{\"ref\":\"string\",\"version\":\"string\"}}}",
+   "hitl": false,
+   "label": "fetches an existing entry from migration history"
+  },
+  {
+   "key": "PATCH /v1/projects/{ref}/database/migrations/{version}",
+   "searchable": "PATCH /v1/projects/{ref}/database/migrations/{version} Patch an existing entry in migration history ref version name rollback",
+   "content": "{\"summary\":\"Patch an existing entry in migration history\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/projects/{ref}/database/migrations/{version}\",\"path_params\":{\"ref\":\"string\",\"version\":\"string\"},\"body\":{\"name?\":\"string\",\"rollback?\":\"string\"}}}",
+   "hitl": true,
+   "label": "patches an existing entry in migration history"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/database/query",
+   "searchable": "POST /v1/projects/{ref}/database/query Run sql query This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref query parameters read_only disable_statement_timeout",
+   "content": "{\"summary\":\"Run sql query\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/database/query\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"query\":\"string\",\"parameters?\":[\"any\"],\"read_only?\":\"boolean\",\"disable_statement_timeout?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "runs sql query"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/database/query/read-only",
+   "searchable": "POST /v1/projects/{ref}/database/query/read-only Run a sql query as supabase_read_only_user All entity references must be schema qualified.\n\nThis endpoint is currently in its **Beta** stage. ref query parameters disable_statement_timeout",
+   "content": "{\"summary\":\"Run a sql query as supabase_read_only_user\",\"description\":\"All entity references must be schema qualified.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/database/query/read-only\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"query\":\"string\",\"parameters?\":[\"any\"],\"disable_statement_timeout?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "runs a sql query as supabasereadonlyuser"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/database/webhooks/enable",
+   "searchable": "POST /v1/projects/{ref}/database/webhooks/enable Enables Database Webhooks on the project This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\n\nThis endpoint is currently in its **Beta** stage. ref",
+   "content": "{\"summary\":\"Enables Database Webhooks on the project\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\\n\\nThis endpoint is currently in its **Beta** stage.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/database/webhooks/enable\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": true,
+   "label": "enables database webhooks on the project"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/database/context",
+   "searchable": "GET /v1/projects/{ref}/database/context Gets database metadata for the given project. This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable. ref",
+   "content": "{\"summary\":\"Gets database metadata for the given project.\",\"description\":\"This is an **experimental** endpoint. It is subject to change or removal in future versions. Use it with caution, as it may not remain supported or stable.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/database/context\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets database metadata for the given project"
+  },
+  {
+   "key": "PATCH /v1/projects/{ref}/database/password",
+   "searchable": "PATCH /v1/projects/{ref}/database/password Updates the database password ref password",
+   "content": "{\"summary\":\"Updates the database password\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/projects/{ref}/database/password\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"password\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates the database password"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/database/jit",
+   "searchable": "GET /v1/projects/{ref}/database/jit Get user-id to role mappings for JIT access Mappings of roles a user can assume in the project database ref",
+   "content": "{\"summary\":\"Get user-id to role mappings for JIT access\",\"description\":\"Mappings of roles a user can assume in the project database\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/database/jit\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets user-id to role mappings for JIT access"
+  },
+  {
+   "key": "PUT /v1/projects/{ref}/database/jit",
+   "searchable": "PUT /v1/projects/{ref}/database/jit Updates a user mapping for JIT access Modifies the roles that can be assumed and for how long ref user_id roles",
+   "content": "{\"summary\":\"Updates a user mapping for JIT access\",\"description\":\"Modifies the roles that can be assumed and for how long\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/projects/{ref}/database/jit\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"user_id\":\"string\",\"roles\":[{\"role\":\"string\",\"expires_at?\":\"number\",\"allowed_networks?\":{\"allowed_cidrs?\":[{\"cidr\":\"string\"}],\"allowed_cidrs_v6?\":[{\"cidr\":\"string\"}]},\"branches_only?\":\"boolean\"}]}}}",
+   "hitl": true,
+   "label": "updates a user mapping for JIT access"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/database/jit",
+   "searchable": "POST /v1/projects/{ref}/database/jit Authorize user-id to role mappings for JIT access Authorizes the request to assume a role in the project database ref role rhost",
+   "content": "{\"summary\":\"Authorize user-id to role mappings for JIT access\",\"description\":\"Authorizes the request to assume a role in the project database\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/database/jit\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"role\":\"string\",\"rhost\":[\"string\",\"string\"]}}}",
+   "hitl": true,
+   "label": "authorizes user-id to role mappings for JIT access"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/database/jit/list",
+   "searchable": "GET /v1/projects/{ref}/database/jit/list List all user-id to role mappings for JIT access Mappings of roles a user can assume in the project database ref",
+   "content": "{\"summary\":\"List all user-id to role mappings for JIT access\",\"description\":\"Mappings of roles a user can assume in the project database\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/database/jit/list\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists all user-id to role mappings for JIT access"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/database/jit/invite",
+   "searchable": "POST /v1/projects/{ref}/database/jit/invite Invites an external user to a database for JIT access Invites the external user and sets initial roles that can be assumed and for how long ref email roles",
+   "content": "{\"summary\":\"Invites an external user to a database for JIT access\",\"description\":\"Invites the external user and sets initial roles that can be assumed and for how long\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/database/jit/invite\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"email\":\"string\",\"roles\":[{\"role\":\"string\",\"expires_at?\":\"number\",\"allowed_networks?\":{\"allowed_cidrs?\":[{\"cidr\":\"string\"}],\"allowed_cidrs_v6?\":[{\"cidr\":\"string\"}]},\"branches_only?\":\"boolean\"}]}}}",
+   "hitl": true,
+   "label": "invites an external user to a database for JIT access"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/database/jit/invite/accept",
+   "searchable": "POST /v1/projects/{ref}/database/jit/invite/accept Accepts invitation for JIT database access Accepts the invitation to JIT database access ref email token",
+   "content": "{\"summary\":\"Accepts invitation for JIT database access\",\"description\":\"Accepts the invitation to JIT database access\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/database/jit/invite/accept\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"email\":\"string\",\"token\":\"string\"}}}",
+   "hitl": true,
+   "label": "accepts invitation for JIT database access"
+  },
+  {
+   "key": "DELETE /v1/projects/{ref}/database/jit/invite/{invite_id}",
+   "searchable": "DELETE /v1/projects/{ref}/database/jit/invite/{invite_id} Deletes the invite for an external user to a database for JIT access Revokes and deletes the invitation ref invite_id",
+   "content": "{\"summary\":\"Deletes the invite for an external user to a database for JIT access\",\"description\":\"Revokes and deletes the invitation\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/projects/{ref}/database/jit/invite/{invite_id}\",\"path_params\":{\"ref\":\"string\",\"invite_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes the invite for an external user to a database for JIT access"
+  },
+  {
+   "key": "DELETE /v1/projects/{ref}/database/jit/{user_id}",
+   "searchable": "DELETE /v1/projects/{ref}/database/jit/{user_id} Delete JIT access by user-id Remove JIT mappings of a user, revoking all JIT database access ref user_id",
+   "content": "{\"summary\":\"Delete JIT access by user-id\",\"description\":\"Remove JIT mappings of a user, revoking all JIT database access\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/projects/{ref}/database/jit/{user_id}\",\"path_params\":{\"ref\":\"string\",\"user_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes JIT access by user-id"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/database/openapi",
+   "searchable": "GET /v1/projects/{ref}/database/openapi Get PostgREST OpenAPI spec Returns the PostgREST OpenAPI specification for the project. This is the replacement for querying `/rest/v1/` directly with the anon key. ref schema",
+   "content": "{\"summary\":\"Get PostgREST OpenAPI spec\",\"description\":\"Returns the PostgREST OpenAPI specification for the project. This is the replacement for querying `/rest/v1/` directly with the anon key.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/database/openapi\",\"path_params\":{\"ref\":\"string\"},\"query\":{\"schema?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets postgREST OpenAPI spec"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/functions",
+   "searchable": "GET /v1/projects/{ref}/functions List all functions Returns all functions you've previously added to the specified project. ref",
+   "content": "{\"summary\":\"List all functions\",\"description\":\"Returns all functions you've previously added to the specified project.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/functions\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists all functions"
+  },
+  {
+   "key": "PUT /v1/projects/{ref}/functions",
+   "searchable": "PUT /v1/projects/{ref}/functions Bulk update functions Bulk update functions. It will create a new function or replace existing. The operation is idempotent. NOTE: You will need to manually bump the version. ref",
+   "content": "{\"summary\":\"Bulk update functions\",\"description\":\"Bulk update functions. It will create a new function or replace existing. The operation is idempotent. NOTE: You will need to manually bump the version.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/projects/{ref}/functions\",\"path_params\":{\"ref\":\"string\"},\"body\":[{\"id\":\"string\",\"slug\":\"string\",\"name\":\"string\",\"status\":[\"ACTIVE\",\"REMOVED\",\"THROTTLED\"],\"version\":\"integer\",\"created_at?\":\"integer\",\"verify_jwt?\":\"boolean\",\"import_map?\":\"boolean\",\"entrypoint_path?\":\"string\",\"import_map_path?\":\"string\",\"ezbr_sha256?\":\"string\"}]}}",
+   "hitl": true,
+   "label": "updates functions (bulk)"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/functions",
+   "searchable": "POST /v1/projects/{ref}/functions Create a function This endpoint is deprecated - use the deploy endpoint. Creates a function and adds it to the specified project. ref slug name verify_jwt import_map entrypoint_path import_map_path ezbr_sha256 slug name body verify_jwt",
+   "content": "{\"summary\":\"Create a function\",\"description\":\"This endpoint is deprecated - use the deploy endpoint. Creates a function and adds it to the specified project.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/functions\",\"path_params\":{\"ref\":\"string\"},\"query\":{\"slug?\":\"string\",\"name?\":\"string\",\"verify_jwt?\":\"string\",\"import_map?\":\"string\",\"entrypoint_path?\":\"string\",\"import_map_path?\":\"string\",\"ezbr_sha256?\":\"string\"},\"body\":{\"slug\":\"string\",\"name\":\"string\",\"body\":\"string\",\"verify_jwt?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates a function"
+  },
+  {
+   "key": "DELETE /v1/projects/{ref}/functions",
+   "searchable": "DELETE /v1/projects/{ref}/functions Deletes all Edge Functions from a project ref",
+   "content": "{\"summary\":\"Deletes all Edge Functions from a project\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/projects/{ref}/functions\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes all Edge Functions from a project"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/functions/deploy",
+   "searchable": "POST /v1/projects/{ref}/functions/deploy Deploy a function A new endpoint to deploy functions. It will create if function does not exist. ref slug bundleOnly file metadata",
+   "content": "{\"summary\":\"Deploy a function\",\"description\":\"A new endpoint to deploy functions. It will create if function does not exist.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/functions/deploy\",\"path_params\":{\"ref\":\"string\"},\"query\":{\"slug?\":\"string\",\"bundleOnly?\":\"string\"},\"body\":{\"file\":[\"string\"],\"metadata\":{\"entrypoint_path\":\"string\",\"import_map_path?\":\"string\",\"static_patterns?\":[\"string\"],\"verify_jwt?\":\"boolean\",\"name?\":\"string\"}}}}",
+   "hitl": true,
+   "label": "deploys a function"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/functions/{function_slug}",
+   "searchable": "GET /v1/projects/{ref}/functions/{function_slug} Retrieve a function Retrieves a function with the specified slug and project. ref function_slug",
+   "content": "{\"summary\":\"Retrieve a function\",\"description\":\"Retrieves a function with the specified slug and project.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/functions/{function_slug}\",\"path_params\":{\"ref\":\"string\",\"function_slug\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a function"
+  },
+  {
+   "key": "DELETE /v1/projects/{ref}/functions/{function_slug}",
+   "searchable": "DELETE /v1/projects/{ref}/functions/{function_slug} Delete a function Deletes a function with the specified slug from the specified project. ref function_slug",
+   "content": "{\"summary\":\"Delete a function\",\"description\":\"Deletes a function with the specified slug from the specified project.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/projects/{ref}/functions/{function_slug}\",\"path_params\":{\"ref\":\"string\",\"function_slug\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a function"
+  },
+  {
+   "key": "PATCH /v1/projects/{ref}/functions/{function_slug}",
+   "searchable": "PATCH /v1/projects/{ref}/functions/{function_slug} Update a function Updates a function with the specified slug and project. ref function_slug slug name verify_jwt import_map entrypoint_path import_map_path ezbr_sha256 name body verify_jwt",
+   "content": "{\"summary\":\"Update a function\",\"description\":\"Updates a function with the specified slug and project.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/projects/{ref}/functions/{function_slug}\",\"path_params\":{\"ref\":\"string\",\"function_slug\":\"string\"},\"query\":{\"slug?\":\"string\",\"name?\":\"string\",\"verify_jwt?\":\"string\",\"import_map?\":\"string\",\"entrypoint_path?\":\"string\",\"import_map_path?\":\"string\",\"ezbr_sha256?\":\"string\"},\"body\":{\"name?\":\"string\",\"body?\":\"string\",\"verify_jwt?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates a function"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/functions/{function_slug}/body",
+   "searchable": "GET /v1/projects/{ref}/functions/{function_slug}/body Retrieve a function body Retrieves a function body for the specified slug and project. ref function_slug",
+   "content": "{\"summary\":\"Retrieve a function body\",\"description\":\"Retrieves a function body for the specified slug and project.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/functions/{function_slug}/body\",\"path_params\":{\"ref\":\"string\",\"function_slug\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a function body"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/storage/buckets",
+   "searchable": "GET /v1/projects/{ref}/storage/buckets Lists all buckets ref",
+   "content": "{\"summary\":\"Lists all buckets\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/storage/buckets\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists all buckets"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/config/disk",
+   "searchable": "GET /v1/projects/{ref}/config/disk Get database disk attributes ref",
+   "content": "{\"summary\":\"Get database disk attributes\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/config/disk\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets database disk attributes"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/config/disk",
+   "searchable": "POST /v1/projects/{ref}/config/disk Modify database disk ref attributes",
+   "content": "{\"summary\":\"Modify database disk\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/config/disk\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"attributes\":[{\"iops\":\"integer\",\"size_gb\":\"integer\",\"throughput_mibps?\":\"integer\",\"type\":[\"gp3\"]},{\"iops\":\"integer\",\"size_gb\":\"integer\",\"type\":[\"io2\"]}]}}}",
+   "hitl": true,
+   "label": "modifies database disk"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/config/disk/util",
+   "searchable": "GET /v1/projects/{ref}/config/disk/util Get disk utilization ref",
+   "content": "{\"summary\":\"Get disk utilization\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/config/disk/util\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets disk utilization"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/config/disk/autoscale",
+   "searchable": "GET /v1/projects/{ref}/config/disk/autoscale Gets project disk autoscale config ref",
+   "content": "{\"summary\":\"Gets project disk autoscale config\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/config/disk/autoscale\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project disk autoscale config"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/config/storage",
+   "searchable": "GET /v1/projects/{ref}/config/storage Gets project's storage config ref",
+   "content": "{\"summary\":\"Gets project's storage config\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/config/storage\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project's storage config"
+  },
+  {
+   "key": "PATCH /v1/projects/{ref}/config/storage",
+   "searchable": "PATCH /v1/projects/{ref}/config/storage Updates project's storage config ref fileSizeLimit features external",
+   "content": "{\"summary\":\"Updates project's storage config\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/projects/{ref}/config/storage\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"fileSizeLimit?\":\"integer\",\"features?\":{\"imageTransformation?\":{\"enabled\":\"boolean\"},\"s3Protocol?\":{\"enabled\":\"boolean\"},\"purgeCache?\":{\"enabled\":\"boolean\"},\"icebergCatalog?\":{\"enabled\":\"boolean\",\"maxNamespaces\":\"integer\",\"maxTables\":\"integer\",\"maxCatalogs\":\"integer\"},\"vectorBuckets?\":{\"enabled\":\"boolean\",\"maxBuckets\":\"integer\",\"maxIndexes\":\"integer\"}},\"external?\":{\"upstreamTarget\":[\"main\",\"canary\"]}}}}",
+   "hitl": true,
+   "label": "updates project's storage config"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/config/database/pgbouncer",
+   "searchable": "GET /v1/projects/{ref}/config/database/pgbouncer Get project's pgbouncer config ref",
+   "content": "{\"summary\":\"Get project's pgbouncer config\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/config/database/pgbouncer\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project's pgbouncer config"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/config/database/pooler",
+   "searchable": "GET /v1/projects/{ref}/config/database/pooler Gets project's supavisor config ref",
+   "content": "{\"summary\":\"Gets project's supavisor config\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/config/database/pooler\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project's supavisor config"
+  },
+  {
+   "key": "PATCH /v1/projects/{ref}/config/database/pooler",
+   "searchable": "PATCH /v1/projects/{ref}/config/database/pooler Updates project's supavisor config ref default_pool_size pool_mode",
+   "content": "{\"summary\":\"Updates project's supavisor config\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/projects/{ref}/config/database/pooler\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"default_pool_size?\":\"integer\",\"pool_mode?\":[\"transaction\",\"session\"]}}}",
+   "hitl": true,
+   "label": "updates project's supavisor config"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/config/database/postgres",
+   "searchable": "GET /v1/projects/{ref}/config/database/postgres Gets project's Postgres config ref",
+   "content": "{\"summary\":\"Gets project's Postgres config\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/config/database/postgres\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project's Postgres config"
+  },
+  {
+   "key": "PUT /v1/projects/{ref}/config/database/postgres",
+   "searchable": "PUT /v1/projects/{ref}/config/database/postgres Updates project's Postgres config ref effective_cache_size logical_decoding_work_mem pg_stat_statements.max pg_net.batch_size autovacuum_max_workers autovacuum_work_mem cron.log_statement log_autovacuum_min_duration log_checkpoints log_connections log_disconnections log_duration log_lock_waits log_recovery_conflict_waits log_replication_commands log_startup_progress_interval log_temp_files maintenance_work_mem track_activity_query_size max_connections max_locks_per_transaction max_logical_replication_workers max_parallel_maintenance_workers max_parallel_workers max_parallel_workers_per_gather max_replication_slots max_slot_wal_keep_size max_standby_archive_delay max_standby_streaming_delay max_sync_workers_per_subscription max_wal_size max_wal_senders max_worker_processes session_replication_role shared_buffers statement_timeout track_commit_timestamp wal_keep_size wal_sender_timeout work_mem checkpoint_timeout hot_standby_feedback restart_database",
+   "content": "{\"summary\":\"Updates project's Postgres config\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/projects/{ref}/config/database/postgres\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"effective_cache_size?\":\"string\",\"logical_decoding_work_mem?\":\"string\",\"pg_stat_statements.max?\":\"integer\",\"pg_net.batch_size?\":\"integer\",\"autovacuum_max_workers?\":\"integer\",\"autovacuum_work_mem?\":\"string\",\"cron.log_statement?\":\"boolean\",\"log_autovacuum_min_duration?\":\"string\",\"log_checkpoints?\":\"boolean\",\"log_connections?\":\"boolean\",\"log_disconnections?\":\"boolean\",\"log_duration?\":\"boolean\",\"log_lock_waits?\":\"boolean\",\"log_recovery_conflict_waits?\":\"boolean\",\"log_replication_commands?\":\"boolean\",\"log_startup_progress_interval?\":\"string\",\"log_temp_files?\":\"string\",\"maintenance_work_mem?\":\"string\",\"track_activity_query_size?\":\"string\",\"max_connections?\":\"integer\",\"max_locks_per_transaction?\":\"integer\",\"max_logical_replication_workers?\":\"integer\",\"max_parallel_maintenance_workers?\":\"integer\",\"max_parallel_workers?\":\"integer\",\"max_parallel_workers_per_gather?\":\"integer\",\"max_replication_slots?\":\"integer\",\"max_slot_wal_keep_size?\":\"string\",\"max_standby_archive_delay?\":\"string\",\"max_standby_streaming_delay?\":\"string\",\"max_sync_workers_per_subscription?\":\"integer\",\"max_wal_size?\":\"string\",\"max_wal_senders?\":\"integer\",\"max_worker_processes?\":\"integer\",\"session_replication_role?\":[\"origin\",\"replica\",\"local\"],\"shared_buffers?\":\"string\",\"statement_timeout?\":\"string\",\"track_commit_timestamp?\":\"boolean\",\"wal_keep_size?\":\"string\",\"wal_sender_timeout?\":\"string\",\"work_mem?\":\"string\",\"checkpoint_timeout?\":\"string\",\"hot_standby_feedback?\":\"boolean\",\"restart_database?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates project's Postgres config"
+  },
+  {
+   "key": "PATCH /v1/projects/{ref}/config/database/postgres",
+   "searchable": "PATCH /v1/projects/{ref}/config/database/postgres Partially updates project's Postgres config ref effective_cache_size logical_decoding_work_mem pg_stat_statements.max pg_net.batch_size autovacuum_max_workers autovacuum_work_mem cron.log_statement log_autovacuum_min_duration log_checkpoints log_connections log_disconnections log_duration log_lock_waits log_recovery_conflict_waits log_replication_commands log_startup_progress_interval log_temp_files maintenance_work_mem track_activity_query_size max_connections max_locks_per_transaction max_logical_replication_workers max_parallel_maintenance_workers max_parallel_workers max_parallel_workers_per_gather max_replication_slots max_slot_wal_keep_size max_standby_archive_delay max_standby_streaming_delay max_sync_workers_per_subscription max_wal_size max_wal_senders max_worker_processes session_replication_role shared_buffers statement_timeout track_commit_timestamp wal_keep_size wal_sender_timeout work_mem checkpoint_timeout hot_standby_feedback restart_database",
+   "content": "{\"summary\":\"Partially updates project's Postgres config\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/projects/{ref}/config/database/postgres\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"effective_cache_size?\":\"string\",\"logical_decoding_work_mem?\":\"string\",\"pg_stat_statements.max?\":\"integer\",\"pg_net.batch_size?\":\"integer\",\"autovacuum_max_workers?\":\"integer\",\"autovacuum_work_mem?\":\"string\",\"cron.log_statement?\":\"boolean\",\"log_autovacuum_min_duration?\":\"string\",\"log_checkpoints?\":\"boolean\",\"log_connections?\":\"boolean\",\"log_disconnections?\":\"boolean\",\"log_duration?\":\"boolean\",\"log_lock_waits?\":\"boolean\",\"log_recovery_conflict_waits?\":\"boolean\",\"log_replication_commands?\":\"boolean\",\"log_startup_progress_interval?\":\"string\",\"log_temp_files?\":\"string\",\"maintenance_work_mem?\":\"string\",\"track_activity_query_size?\":\"string\",\"max_connections?\":\"integer\",\"max_locks_per_transaction?\":\"integer\",\"max_logical_replication_workers?\":\"integer\",\"max_parallel_maintenance_workers?\":\"integer\",\"max_parallel_workers?\":\"integer\",\"max_parallel_workers_per_gather?\":\"integer\",\"max_replication_slots?\":\"integer\",\"max_slot_wal_keep_size?\":\"string\",\"max_standby_archive_delay?\":\"string\",\"max_standby_streaming_delay?\":\"string\",\"max_sync_workers_per_subscription?\":\"integer\",\"max_wal_size?\":\"string\",\"max_wal_senders?\":\"integer\",\"max_worker_processes?\":\"integer\",\"session_replication_role?\":[\"origin\",\"replica\",\"local\"],\"shared_buffers?\":\"string\",\"statement_timeout?\":\"string\",\"track_commit_timestamp?\":\"boolean\",\"wal_keep_size?\":\"string\",\"wal_sender_timeout?\":\"string\",\"work_mem?\":\"string\",\"checkpoint_timeout?\":\"string\",\"hot_standby_feedback?\":\"boolean\",\"restart_database?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates project's Postgres config"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/config/realtime",
+   "searchable": "GET /v1/projects/{ref}/config/realtime Gets realtime configuration ref",
+   "content": "{\"summary\":\"Gets realtime configuration\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/config/realtime\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets realtime configuration"
+  },
+  {
+   "key": "PATCH /v1/projects/{ref}/config/realtime",
+   "searchable": "PATCH /v1/projects/{ref}/config/realtime Updates realtime configuration ref private_only connection_pool postgres_changes_pool max_concurrent_users max_events_per_second max_bytes_per_second max_channels_per_client max_joins_per_second max_presence_events_per_second max_payload_size_in_kb suspend presence_enabled",
+   "content": "{\"summary\":\"Updates realtime configuration\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/projects/{ref}/config/realtime\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"private_only?\":\"boolean\",\"connection_pool?\":\"integer\",\"postgres_changes_pool?\":\"integer\",\"max_concurrent_users?\":\"integer\",\"max_events_per_second?\":\"integer\",\"max_bytes_per_second?\":\"integer\",\"max_channels_per_client?\":\"integer\",\"max_joins_per_second?\":\"integer\",\"max_presence_events_per_second?\":\"integer\",\"max_payload_size_in_kb?\":\"integer\",\"suspend?\":\"boolean\",\"presence_enabled?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates realtime configuration"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/config/realtime/shutdown",
+   "searchable": "POST /v1/projects/{ref}/config/realtime/shutdown Shutdowns realtime connections for a project ref",
+   "content": "{\"summary\":\"Shutdowns realtime connections for a project\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/config/realtime/shutdown\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates shutdowns realtime connections for a project"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/config/auth/sso/providers",
+   "searchable": "GET /v1/projects/{ref}/config/auth/sso/providers Lists all SSO providers ref",
+   "content": "{\"summary\":\"Lists all SSO providers\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/config/auth/sso/providers\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists all SSO providers"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/config/auth/sso/providers",
+   "searchable": "POST /v1/projects/{ref}/config/auth/sso/providers Creates a new SSO provider ref type metadata_xml metadata_url domains attribute_mapping name_id_format dedicated_scope",
+   "content": "{\"summary\":\"Creates a new SSO provider\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/config/auth/sso/providers\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"type\":[\"saml\"],\"metadata_xml?\":\"string\",\"metadata_url?\":\"string\",\"domains?\":[\"string\"],\"attribute_mapping?\":{\"keys\":{\"[key]\":{\"name?\":\"string\",\"names?\":[\"string\"],\"array?\":\"boolean\",\"default?\":[{},\"number\",\"string\",\"boolean\"]}}},\"name_id_format?\":[\"urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified\",\"urn:oasis:names:tc:SAML:2.0:nameid-format:transient\",\"urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress\",\"urn:oasis:names:tc:SAML:2.0:nameid-format:persistent\"],\"dedicated_scope?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates a new SSO provider"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/config/auth/sso/providers/{provider_id}",
+   "searchable": "GET /v1/projects/{ref}/config/auth/sso/providers/{provider_id} Gets a SSO provider by its UUID ref provider_id",
+   "content": "{\"summary\":\"Gets a SSO provider by its UUID\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/config/auth/sso/providers/{provider_id}\",\"path_params\":{\"ref\":\"string\",\"provider_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a SSO provider by its UUID"
+  },
+  {
+   "key": "PUT /v1/projects/{ref}/config/auth/sso/providers/{provider_id}",
+   "searchable": "PUT /v1/projects/{ref}/config/auth/sso/providers/{provider_id} Updates a SSO provider by its UUID ref provider_id metadata_xml metadata_url domains attribute_mapping name_id_format",
+   "content": "{\"summary\":\"Updates a SSO provider by its UUID\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/projects/{ref}/config/auth/sso/providers/{provider_id}\",\"path_params\":{\"ref\":\"string\",\"provider_id\":\"string\"},\"body\":{\"metadata_xml?\":\"string\",\"metadata_url?\":\"string\",\"domains?\":[\"string\"],\"attribute_mapping?\":{\"keys\":{\"[key]\":{\"name?\":\"string\",\"names?\":[\"string\"],\"array?\":\"boolean\",\"default?\":[{},\"number\",\"string\",\"boolean\"]}}},\"name_id_format?\":[\"urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified\",\"urn:oasis:names:tc:SAML:2.0:nameid-format:transient\",\"urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress\",\"urn:oasis:names:tc:SAML:2.0:nameid-format:persistent\"]}}}",
+   "hitl": true,
+   "label": "updates a SSO provider by its UUID"
+  },
+  {
+   "key": "DELETE /v1/projects/{ref}/config/auth/sso/providers/{provider_id}",
+   "searchable": "DELETE /v1/projects/{ref}/config/auth/sso/providers/{provider_id} Removes a SSO provider by its UUID ref provider_id",
+   "content": "{\"summary\":\"Removes a SSO provider by its UUID\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/projects/{ref}/config/auth/sso/providers/{provider_id}\",\"path_params\":{\"ref\":\"string\",\"provider_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes a SSO provider by its UUID"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/database/backups",
+   "searchable": "GET /v1/projects/{ref}/database/backups Lists all backups ref",
+   "content": "{\"summary\":\"Lists all backups\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/database/backups\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists all backups"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/database/backups/restore-pitr",
+   "searchable": "POST /v1/projects/{ref}/database/backups/restore-pitr Restores a PITR backup for a database ref recovery_time_target_unix",
+   "content": "{\"summary\":\"Restores a PITR backup for a database\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/database/backups/restore-pitr\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"recovery_time_target_unix\":\"integer\"}}}",
+   "hitl": true,
+   "label": "restores a PITR backup for a database"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/database/backups/restore-point",
+   "searchable": "GET /v1/projects/{ref}/database/backups/restore-point Get restore points for project ref name",
+   "content": "{\"summary\":\"Get restore points for project\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/database/backups/restore-point\",\"path_params\":{\"ref\":\"string\"},\"query\":{\"name?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets restore points for project"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/database/backups/restore-point",
+   "searchable": "POST /v1/projects/{ref}/database/backups/restore-point Initiates a creation of a restore point for a database ref name",
+   "content": "{\"summary\":\"Initiates a creation of a restore point for a database\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/database/backups/restore-point\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "initiates a creation of a restore point for a database"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/database/backups/restore",
+   "searchable": "POST /v1/projects/{ref}/database/backups/restore Restores a physical backup for a database ref id",
+   "content": "{\"summary\":\"Restores a physical backup for a database\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/database/backups/restore\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "restores a physical backup for a database"
+  },
+  {
+   "key": "GET /v1/projects/{ref}/database/backups/schedule",
+   "searchable": "GET /v1/projects/{ref}/database/backups/schedule Gets the backup schedule for a project ref",
+   "content": "{\"summary\":\"Gets the backup schedule for a project\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/projects/{ref}/database/backups/schedule\",\"path_params\":{\"ref\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the backup schedule for a project"
+  },
+  {
+   "key": "PATCH /v1/projects/{ref}/database/backups/schedule",
+   "searchable": "PATCH /v1/projects/{ref}/database/backups/schedule Updates the backup schedule time for a project Sets the time at which the daily backup runs. The change takes effect on the next backup window that includes the new time. If the new time has already passed for today, the first backup at the new time will occur the following day. It can only be updated 3 times per 24 hours. ref schedule_for",
+   "content": "{\"summary\":\"Updates the backup schedule time for a project\",\"description\":\"Sets the time at which the daily backup runs. The change takes effect on the next backup window that includes the new time. If the new time has already passed for today, the first backup at the new time will occur the following day. It can only be updated 3 times per 24 hours.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v1/projects/{ref}/database/backups/schedule\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"schedule_for\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates the backup schedule time for a project"
+  },
+  {
+   "key": "POST /v1/projects/{ref}/database/backups/undo",
+   "searchable": "POST /v1/projects/{ref}/database/backups/undo Initiates an undo to a given restore point ref name",
+   "content": "{\"summary\":\"Initiates an undo to a given restore point\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/projects/{ref}/database/backups/undo\",\"path_params\":{\"ref\":\"string\"},\"body\":{\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "initiates an undo to a given restore point"
+  },
+  {
+   "key": "GET /v1/organizations/{slug}/entitlements",
+   "searchable": "GET /v1/organizations/{slug}/entitlements Get entitlements for an organization Returns the entitlements available to the organization based on their plan and any overrides. slug",
+   "content": "{\"summary\":\"Get entitlements for an organization\",\"description\":\"Returns the entitlements available to the organization based on their plan and any overrides.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/organizations/{slug}/entitlements\",\"path_params\":{\"slug\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets entitlements for an organization"
+  },
+  {
+   "key": "GET /v1/organizations/{slug}/members",
+   "searchable": "GET /v1/organizations/{slug}/members List members of an organization slug",
+   "content": "{\"summary\":\"List members of an organization\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/organizations/{slug}/members\",\"path_params\":{\"slug\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists members of an organization"
+  },
+  {
+   "key": "GET /v1/organizations/{slug}",
+   "searchable": "GET /v1/organizations/{slug} Gets information about the organization slug",
+   "content": "{\"summary\":\"Gets information about the organization\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/organizations/{slug}\",\"path_params\":{\"slug\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets information about the organization"
+  },
+  {
+   "key": "GET /v1/organizations/{slug}/project-claim/{token}",
+   "searchable": "GET /v1/organizations/{slug}/project-claim/{token} Gets project details for the specified organization and claim token slug token",
+   "content": "{\"summary\":\"Gets project details for the specified organization and claim token\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/organizations/{slug}/project-claim/{token}\",\"path_params\":{\"slug\":\"string\",\"token\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets project details for the specified organization and claim token"
+  },
+  {
+   "key": "POST /v1/organizations/{slug}/project-claim/{token}",
+   "searchable": "POST /v1/organizations/{slug}/project-claim/{token} Claims project for the specified organization slug token",
+   "content": "{\"summary\":\"Claims project for the specified organization\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/organizations/{slug}/project-claim/{token}\",\"path_params\":{\"slug\":\"string\",\"token\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates claims project for the specified organization"
+  },
+  {
+   "key": "GET /v1/organizations/{slug}/projects",
+   "searchable": "GET /v1/organizations/{slug}/projects Gets all projects for the given organization Returns a paginated list of projects for the specified organization.\n\nThis endpoint uses offset-based pagination. Use the `offset` parameter to skip a number of projects and the `limit` parameter to control the number of projects returned per page. slug offset limit search sort statuses",
+   "content": "{\"summary\":\"Gets all projects for the given organization\",\"description\":\"Returns a paginated list of projects for the specified organization.\\n\\nThis endpoint uses offset-based pagination. Use the `offset` parameter to skip a number of projects and the `limit` parameter to control the number of projects returned per page.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/organizations/{slug}/projects\",\"path_params\":{\"slug\":\"string\"},\"query\":{\"offset?\":\"integer\",\"limit?\":\"integer\",\"search?\":\"string\",\"sort?\":[\"name_asc\",\"name_desc\",\"created_asc\",\"created_desc\"],\"statuses?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all projects for the given organization"
+  }
+ ]
+}

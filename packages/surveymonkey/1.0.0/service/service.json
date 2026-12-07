@@ -1,0 +1,1013 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.surveymonkey.com/v3",
+  "version": "v3"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.surveymonkey.com"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "GET /users/me",
+   "searchable": "GET /users/me Get the current user’s account details including their plan Returns the current user’s account details including their plan. Public App users need access to the View Users scope parameters:",
+   "content": "{\"summary\":\"Get the current user’s account details including their plan\",\"description\":\"Returns the current user’s account details including their plan. Public App users need access to the View Users scope parameters:\",\"api\":{\"method\":\"GET\",\"path\":\"/users/me\"}}",
+   "hitl": false,
+   "label": "gets the current user’s account details including their plan"
+  },
+  {
+   "key": "GET /users/{user_id}/workgroups",
+   "searchable": "GET /users/{user_id}/workgroups Get the workgroups that a specific user is in Returns the workgroups that a specific user is in. Public App users need access to the View Workgroups scope user_id per_page page",
+   "content": "{\"summary\":\"Get the workgroups that a specific user is in\",\"description\":\"Returns the workgroups that a specific user is in. Public App users need access to the View Workgroups scope\",\"api\":{\"method\":\"GET\",\"path\":\"/users/{user_id}/workgroups\",\"path_params\":{\"user_id\":\"string\"},\"query\":{\"per_page?\":\"string\",\"page?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the workgroups that a specific user is in"
+  },
+  {
+   "key": "GET /users/{user_id}/shared",
+   "searchable": "GET /users/{user_id}/shared Get the resources shared with the user across all workgroups Returns the resources shared with the user across all workgroups. Public App users need access to the View Workgroup Shares scope user_id per_page page resource_type resource_id include",
+   "content": "{\"summary\":\"Get the resources shared with the user across all workgroups\",\"description\":\"Returns the resources shared with the user across all workgroups. Public App users need access to the View Workgroup Shares scope\",\"api\":{\"method\":\"GET\",\"path\":\"/users/{user_id}/shared\",\"path_params\":{\"user_id\":\"string\"},\"query\":{\"per_page?\":\"string\",\"page?\":\"string\",\"resource_type?\":\"string\",\"resource_id?\":\"string\",\"include?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the resources shared with the user across all workgroups"
+  },
+  {
+   "key": "GET /groups",
+   "searchable": "GET /groups Get a list of groups Returns a list of groups. Public App users need access to the View Teams scope per_page page",
+   "content": "{\"summary\":\"Get a list of groups\",\"description\":\"Returns a list of groups. Public App users need access to the View Teams scope\",\"api\":{\"method\":\"GET\",\"path\":\"/groups\",\"query\":{\"per_page?\":\"integer\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets a list of groups"
+  },
+  {
+   "key": "GET /groups/{group_id}",
+   "searchable": "GET /groups/{group_id} Get group information Returns group information. Public App users need access to the View Teams scope group_id",
+   "content": "{\"summary\":\"Get group information\",\"description\":\"Returns group information. Public App users need access to the View Teams scope\",\"api\":{\"method\":\"GET\",\"path\":\"/groups/{group_id}\",\"path_params\":{\"group_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets group information"
+  },
+  {
+   "key": "GET /groups/{group_id}/activities",
+   "searchable": "GET /groups/{group_id}/activities Get a list of activity related data for the specified group Returns a list of activity related data for the specified group. Public App users must be admin. group_id limit offset start_date end_date",
+   "content": "{\"summary\":\"Get a list of activity related data for the specified group\",\"description\":\"Returns a list of activity related data for the specified group. Public App users must be admin.\",\"api\":{\"method\":\"GET\",\"path\":\"/groups/{group_id}/activities\",\"path_params\":{\"group_id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"offset?\":\"integer\",\"start_date?\":\"string\",\"end_date?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of activity related data for the specified group"
+  },
+  {
+   "key": "GET /groups/{group_id}/activities/{action_type}",
+   "searchable": "GET /groups/{group_id}/activities/{action_type} Get a count of a specific activity by interval for the specified group given an action type enum value Returns a count of a specific activity by interval for the specified group given an action type enum value. Public App users must be admin Action Type Enum Values: authentication_succeeded, authentication_failed, authentication_signout, group_info_updated_group_name, invite_created, invite_resent, member_deleted, member_joined, survey_info_create, survey_info_delete, survey_info_copy, survey_info_update, survey_info_transfer, collector_info_created, collector_info_deleted, collector_info_updated, member_updated_group_member_type, permission_created, permission_updated, shared_view_created, shared_view_updated, export_export_create, export_downloaded, respondent_updated, respondent_deleted, grant_info_created, grant_info_deleted. group_id action_type interval start_date end_date",
+   "content": "{\"summary\":\"Get a count of a specific activity by interval for the specified group given an action type enum value\",\"description\":\"Returns a count of a specific activity by interval for the specified group given an action type enum value. Public App users must be admin Action Type Enum Values: authentication_succeeded, authentication_failed, authentication_signout, group_info_updated_group_name, invite_created, invite_resent, member_deleted, member_joined, survey_info_create, survey_info_delete, survey_info_copy, survey_info_update, survey_info_transfer, collector_info_created, collector_info_deleted, collector_info_updated, member_updated_group_member_type, permission_created, permission_updated, shared_view_created, shared_view_updated, export_export_create, export_downloaded, respondent_updated, respondent_deleted, grant_info_created, grant_info_deleted.\",\"api\":{\"method\":\"GET\",\"path\":\"/groups/{group_id}/activities/{action_type}\",\"path_params\":{\"group_id\":\"string\",\"action_type\":\"string\"},\"query\":{\"interval\":[\"daily\",\"weekly\",\"monthly\",\"yearly\"],\"start_date?\":\"string\",\"end_date?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a count of a specific activity by interval for the specified group given an action…"
+  },
+  {
+   "key": "GET /groups/{group_id}/members",
+   "searchable": "GET /groups/{group_id}/members Get a list of users who have been added as members of the specified group Returns a list of users who have been added as members of the specified group. Public App users need access to the View Teams scope include: whether or not to include properties options are first_name, last_name, user_id, email, type, language, status group_id per_page page division_ids include",
+   "content": "{\"summary\":\"Get a list of users who have been added as members of the specified group\",\"description\":\"Returns a list of users who have been added as members of the specified group. Public App users need access to the View Teams scope include: whether or not to include properties options are first_name, last_name, user_id, email, type, language, status\",\"api\":{\"method\":\"GET\",\"path\":\"/groups/{group_id}/members\",\"path_params\":{\"group_id\":\"string\"},\"query\":{\"per_page?\":\"integer\",\"page?\":\"integer\",\"division_ids?\":\"string\",\"include?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of users who have been added as members of the specified group"
+  },
+  {
+   "key": "GET /groups/{group_id}/members/{member_id}",
+   "searchable": "GET /groups/{group_id}/members/{member_id} Get a group member’s details including their `role` and `status` Returns a group member’s details including their `role` and `status`. Public App users need access to the View Teams scope group_id member_id",
+   "content": "{\"summary\":\"Get a group member’s details including their `role` and `status`\",\"description\":\"Returns a group member’s details including their `role` and `status`. Public App users need access to the View Teams scope\",\"api\":{\"method\":\"GET\",\"path\":\"/groups/{group_id}/members/{member_id}\",\"path_params\":{\"group_id\":\"string\",\"member_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a group member’s details including their role and status"
+  },
+  {
+   "key": "PATCH /groups/{group_id}/members/{member_id}",
+   "searchable": "PATCH /groups/{group_id}/members/{member_id} Update a group members email address Update a group members email address The vendor page has no body field table for this method; the body fields here come from its example request. group_id member_id email",
+   "content": "{\"summary\":\"Update a group members email address\",\"description\":\"Update a group members email address The vendor page has no body field table for this method; the body fields here come from its example request.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/groups/{group_id}/members/{member_id}\",\"path_params\":{\"group_id\":\"string\",\"member_id\":\"string\"},\"body\":{\"email?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a group members email address"
+  },
+  {
+   "key": "GET /workgroups",
+   "searchable": "GET /workgroups Get a list of all workgroups that are available Returns a list of all workgroups that are available. Public App users need access to the View Workgroup Shares scope",
+   "content": "{\"summary\":\"Get a list of all workgroups that are available\",\"description\":\"Returns a list of all workgroups that are available. Public App users need access to the View Workgroup Shares scope\",\"api\":{\"method\":\"GET\",\"path\":\"/workgroups\"}}",
+   "hitl": false,
+   "label": "gets a list of all workgroups that are available"
+  },
+  {
+   "key": "POST /workgroups",
+   "searchable": "POST /workgroups Create a workgroup Add a new shared resource to the workgroup. Public App users need access to the Create/Modify Workgroup Shares scope name is_visible metadata",
+   "content": "{\"summary\":\"Create a workgroup\",\"description\":\"Add a new shared resource to the workgroup. Public App users need access to the Create/Modify Workgroup Shares scope\",\"api\":{\"method\":\"POST\",\"path\":\"/workgroups\",\"body\":{\"name\":\"string\",\"is_visible\":\"boolean\",\"metadata?\":{}}}}",
+   "hitl": true,
+   "label": "creates a workgroup"
+  },
+  {
+   "key": "GET /workgroups/{workgroup_id}",
+   "searchable": "GET /workgroups/{workgroup_id} Get a workgroup Returns information on the selected workgroup View Workgroup Shares scope workgroup_id",
+   "content": "{\"summary\":\"Get a workgroup\",\"description\":\"Returns information on the selected workgroup View Workgroup Shares scope\",\"api\":{\"method\":\"GET\",\"path\":\"/workgroups/{workgroup_id}\",\"path_params\":{\"workgroup_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a workgroup"
+  },
+  {
+   "key": "PATCH /workgroups/{workgroup_id}",
+   "searchable": "PATCH /workgroups/{workgroup_id} Update a workgroup modify information on the workgroup. Public App users need access to the Create/Modify Workgroup Shares scope workgroup_id name is_visible metadata",
+   "content": "{\"summary\":\"Update a workgroup\",\"description\":\"modify information on the workgroup. Public App users need access to the Create/Modify Workgroup Shares scope\",\"api\":{\"method\":\"PATCH\",\"path\":\"/workgroups/{workgroup_id}\",\"path_params\":{\"workgroup_id\":\"string\"},\"body\":{\"name?\":\"string\",\"is_visible?\":\"boolean\",\"metadata?\":{}}}}",
+   "hitl": true,
+   "label": "updates a workgroup"
+  },
+  {
+   "key": "GET /workgroups/{workgroup_id}/shares",
+   "searchable": "GET /workgroups/{workgroup_id}/shares Get the resources shared with the user across all workgroups Returns the resources shared with the user across all workgroups. Public App users need access to the View Workgroup Shares scope workgroup_id per_page page",
+   "content": "{\"summary\":\"Get the resources shared with the user across all workgroups\",\"description\":\"Returns the resources shared with the user across all workgroups. Public App users need access to the View Workgroup Shares scope\",\"api\":{\"method\":\"GET\",\"path\":\"/workgroups/{workgroup_id}/shares\",\"path_params\":{\"workgroup_id\":\"string\"},\"query\":{\"per_page?\":\"string\",\"page?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the resources shared with the user across all workgroups"
+  },
+  {
+   "key": "POST /workgroups/{workgroup_id}/shares",
+   "searchable": "POST /workgroups/{workgroup_id}/shares Add a new shared resource to the workgroup Add a new shared resource to the workgroup. Public App users need access to the Create/Modify Workgroup Shares scope workgroup_id resource_type resource_id",
+   "content": "{\"summary\":\"Add a new shared resource to the workgroup\",\"description\":\"Add a new shared resource to the workgroup. Public App users need access to the Create/Modify Workgroup Shares scope\",\"api\":{\"method\":\"POST\",\"path\":\"/workgroups/{workgroup_id}/shares\",\"path_params\":{\"workgroup_id\":\"string\"},\"body\":{\"resource_type\":\"string\",\"resource_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds a new shared resource to the workgroup"
+  },
+  {
+   "key": "GET /workgroups/{workgroup_id}/shares/{share_id}",
+   "searchable": "GET /workgroups/{workgroup_id}/shares/{share_id} Get a resource shared with the user across all workgroups Returns a resource shared with the user across all workgroups. Public App users need access to the View Workgroup Shares scope workgroup_id share_id",
+   "content": "{\"summary\":\"Get a resource shared with the user across all workgroups\",\"description\":\"Returns a resource shared with the user across all workgroups. Public App users need access to the View Workgroup Shares scope\",\"api\":{\"method\":\"GET\",\"path\":\"/workgroups/{workgroup_id}/shares/{share_id}\",\"path_params\":{\"workgroup_id\":\"string\",\"share_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a resource shared with the user across all workgroups"
+  },
+  {
+   "key": "DELETE /workgroups/{workgroup_id}/shares/{share_id}",
+   "searchable": "DELETE /workgroups/{workgroup_id}/shares/{share_id} Remove a resource from being shared within a workgroup Remove a resource from being shared within a workgroup. Public App users need access to the Create/Modify Workgroup Shares scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented. workgroup_id share_id",
+   "content": "{\"summary\":\"Remove a resource from being shared within a workgroup\",\"description\":\"Remove a resource from being shared within a workgroup. Public App users need access to the Create/Modify Workgroup Shares scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/workgroups/{workgroup_id}/shares/{share_id}\",\"path_params\":{\"workgroup_id\":\"string\",\"share_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes a resource from being shared within a workgroup"
+  },
+  {
+   "key": "POST /workgroups/{workgroup_id}/shares/bulk",
+   "searchable": "POST /workgroups/{workgroup_id}/shares/bulk Add bulk amount of shared resource to the workgroup Add bulk amount of shared resource to the workgroup. Public App users need access to the Create/Modify Workgroup Shares scope workgroup_id resource_type resource_id",
+   "content": "{\"summary\":\"Add bulk amount of shared resource to the workgroup\",\"description\":\"Add bulk amount of shared resource to the workgroup. Public App users need access to the Create/Modify Workgroup Shares scope\",\"api\":{\"method\":\"POST\",\"path\":\"/workgroups/{workgroup_id}/shares/bulk\",\"path_params\":{\"workgroup_id\":\"string\"},\"body\":{\"resource_type\":\"string\",\"resource_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds bulk amount of shared resource to the workgroup"
+  },
+  {
+   "key": "GET /surveys",
+   "searchable": "GET /surveys Get a list of surveys owned or shared with the authenticated user Returns a list of surveys owned or shared with the authenticated user. Public App users need access to the View Surveys scope page per_page sort_by sort_order include title start_modified_at end_modified_at folder_id",
+   "content": "{\"summary\":\"Get a list of surveys owned or shared with the authenticated user\",\"description\":\"Returns a list of surveys owned or shared with the authenticated user. Public App users need access to the View Surveys scope\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys\",\"query\":{\"page?\":\"string\",\"per_page?\":\"string\",\"sort_by?\":\"string\",\"sort_order?\":\"string\",\"include?\":\"string\",\"title?\":\"string\",\"start_modified_at?\":\"string\",\"end_modified_at?\":\"string\",\"folder_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of surveys owned or shared with the authenticated user"
+  },
+  {
+   "key": "POST /surveys",
+   "searchable": "POST /surveys Create a survey Creates a new empty survey or, if a template id or an existing survey id is specified, a survey prepopulated with pages and questions. Public App users need access to the Create/Modify Surveys scope title from_template_id from_survey_id from_team_template_id nickname language buttons_text custom_variables footer folder_id theme_id quiz_options pages",
+   "content": "{\"summary\":\"Create a survey\",\"description\":\"Creates a new empty survey or, if a template id or an existing survey id is specified, a survey prepopulated with pages and questions. Public App users need access to the Create/Modify Surveys scope\",\"api\":{\"method\":\"POST\",\"path\":\"/surveys\",\"body\":{\"title?\":\"string\",\"from_template_id?\":\"string\",\"from_survey_id?\":\"string\",\"from_team_template_id?\":\"string\",\"nickname?\":\"string\",\"language?\":\"string\",\"buttons_text?\":{\"next_button?\":\"string\",\"prev_button?\":\"string\",\"exit_button?\":\"string\",\"done_button?\":\"string\"},\"custom_variables?\":{},\"footer?\":\"boolean\",\"folder_id?\":\"string\",\"theme_id?\":\"integer\",\"quiz_options?\":{\"is_quiz_mode\":\"boolean\",\"default_question_feedback?\":{\"correct_text\":\"string\",\"incorrect_text\":\"string\",\"partial_text\":\"string\"},\"show_results_type\":\"string\",\"feedback\":{\"ranges_type\":\"string\",\"ranges\":[{\"min\":\"integer\",\"max\":\"integer\",\"message\":\"string\"}]}},\"pages\":[{\"questions\":[\"any\"]}]}}}",
+   "hitl": true,
+   "label": "creates a survey"
+  },
+  {
+   "key": "GET /surveys/search",
+   "searchable": "GET /surveys/search Search surveys Search surveys for the authenticated user. Use this for “find my survey” / survey discovery. Returns a paginated list. This endpoint is a pass-through to the internal survey search service (acsvc). All search criteria are passed as query parameters: query: Optional search term. Searches both survey title and nickname (maps to unified_title_nickname in backend). query page per_page response_count_min response_count_max sort_by sort_order start_date end_date date_type sharing_status folder_id survey_state survey_tags",
+   "content": "{\"summary\":\"Search surveys\",\"description\":\"Search surveys for the authenticated user. Use this for “find my survey” / survey discovery. Returns a paginated list. This endpoint is a pass-through to the internal survey search service (acsvc). All search criteria are passed as query parameters: query: Optional search term. Searches both survey title and nickname (maps to unified_title_nickname in backend).\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/search\",\"query\":{\"query?\":\"string\",\"page?\":\"integer\",\"per_page?\":\"integer\",\"response_count_min?\":\"integer\",\"response_count_max?\":\"integer\",\"sort_by?\":[\"date_modified\",\"date_created\",\"title\",\"nickname\",\"response_count\"],\"sort_order?\":[\"asc\",\"desc\"],\"start_date?\":\"string\",\"end_date?\":\"string\",\"date_type?\":[\"date_modified\",\"date_created\"],\"sharing_status?\":[[\"NOT_SHARED\",\"SHARED_WITH_ME\",\"SHARED_BY_ME\"]],\"folder_id?\":[\"integer\"],\"survey_state?\":[[\"OPEN\",\"CLOSED\",\"OPEN\",\"CLOSED\",\"DRAFT\"]],\"survey_tags?\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "searches surveys"
+  },
+  {
+   "key": "GET /surveys/{id}",
+   "searchable": "GET /surveys/{id} Get a survey’s details Returns a survey’s details. To get an expanded version showing all pages and questions use /surveys/{survey_id}/details. Requires View Surveys scope id include",
+   "content": "{\"summary\":\"Get a survey’s details\",\"description\":\"Returns a survey’s details. To get an expanded version showing all pages and questions use /surveys/{survey_id}/details. Requires View Surveys scope\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"include?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a survey’s details"
+  },
+  {
+   "key": "PUT /surveys/{id}",
+   "searchable": "PUT /surveys/{id} Replace a survey Replaces a survey. Request body arguments the same as POST /surveys. Public App users need access to the Create/Modify Surveys scope Request body identical to POST /surveys The vendor page has no body field table for this method; the body fields here come from its example request. id title from_template_id from_survey_id from_team_template_id nickname language buttons_text custom_variables footer folder_id theme_id quiz_options pages",
+   "content": "{\"summary\":\"Replace a survey\",\"description\":\"Replaces a survey. Request body arguments the same as POST /surveys. Public App users need access to the Create/Modify Surveys scope Request body identical to POST /surveys The vendor page has no body field table for this method; the body fields here come from its example request.\",\"api\":{\"method\":\"PUT\",\"path\":\"/surveys/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"title?\":\"string\",\"from_template_id?\":\"string\",\"from_survey_id?\":\"string\",\"from_team_template_id?\":\"string\",\"nickname?\":\"string\",\"language?\":\"string\",\"buttons_text?\":{\"next_button?\":\"string\",\"prev_button?\":\"string\",\"exit_button?\":\"string\",\"done_button?\":\"string\"},\"custom_variables?\":{},\"footer?\":\"boolean\",\"folder_id?\":\"string\",\"theme_id?\":\"integer\",\"quiz_options?\":{\"is_quiz_mode?\":\"boolean\",\"default_question_feedback?\":{\"correct_text?\":\"string\",\"incorrect_text?\":\"string\",\"partial_text?\":\"string\"},\"show_results_type?\":\"string\",\"feedback?\":{\"ranges_type?\":\"string\",\"ranges?\":[{\"min?\":\"integer\",\"max?\":\"integer\",\"message?\":\"string\"}]}},\"pages?\":[{\"questions?\":[\"string\"]}]}}}",
+   "hitl": true,
+   "label": "replaces a survey"
+  },
+  {
+   "key": "DELETE /surveys/{id}",
+   "searchable": "DELETE /surveys/{id} Delete a survey Deletes a survey. Public App users need access to the Create/Modify Surveys scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented. id",
+   "content": "{\"summary\":\"Delete a survey\",\"description\":\"Deletes a survey. Public App users need access to the Create/Modify Surveys scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/surveys/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a survey"
+  },
+  {
+   "key": "PATCH /surveys/{id}",
+   "searchable": "PATCH /surveys/{id} Update a survey’s title, nickname or language Modifies a survey’s title, nickname or language. Public App users need access to the Create/Modify Surveys scope id title nickname language buttons_text custom_variables footer folder_id",
+   "content": "{\"summary\":\"Update a survey’s title, nickname or language\",\"description\":\"Modifies a survey’s title, nickname or language. Public App users need access to the Create/Modify Surveys scope\",\"api\":{\"method\":\"PATCH\",\"path\":\"/surveys/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"title?\":\"string\",\"nickname?\":\"string\",\"language?\":\"string\",\"buttons_text?\":{\"next_button?\":\"string\",\"prev_button?\":\"string\",\"exit_button?\":\"string\",\"done_button?\":\"string\"},\"custom_variables?\":{},\"footer?\":\"boolean\",\"folder_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a survey’s title, nickname or language"
+  },
+  {
+   "key": "GET /surveys/{id}/details",
+   "searchable": "GET /surveys/{id}/details Get a survey with its pages and questions Returns an expanded survey resource with a `pages` element containing a list of all page objects, each containing a list of questions objects. Public App users need access to the View Surveys scope id",
+   "content": "{\"summary\":\"Get a survey with its pages and questions\",\"description\":\"Returns an expanded survey resource with a `pages` element containing a list of all page objects, each containing a list of questions objects. Public App users need access to the View Surveys scope\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{id}/details\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a survey with its pages and questions"
+  },
+  {
+   "key": "PUT /surveys/{survey_id}/share",
+   "searchable": "PUT /surveys/{survey_id}/share Update an existing survey results page link Update an existing survey results page link. Public App users need access to the View Responses scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented. survey_id",
+   "content": "{\"summary\":\"Update an existing survey results page link\",\"description\":\"Update an existing survey results page link. Public App users need access to the View Responses scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented.\",\"api\":{\"method\":\"PUT\",\"path\":\"/surveys/{survey_id}/share\",\"path_params\":{\"survey_id\":\"string\"},\"body\":{}}}",
+   "hitl": true,
+   "label": "updates an existing survey results page link"
+  },
+  {
+   "key": "POST /surveys/{survey_id}/share",
+   "searchable": "POST /surveys/{survey_id}/share Create a survey results page link Create a survey results page link. Public App users need access to the View Responses scope survey_id title description modes enabled is_public branded hide_open_ended password domain",
+   "content": "{\"summary\":\"Create a survey results page link\",\"description\":\"Create a survey results page link. Public App users need access to the View Responses scope\",\"api\":{\"method\":\"POST\",\"path\":\"/surveys/{survey_id}/share\",\"path_params\":{\"survey_id\":\"string\"},\"body\":{\"title\":\"string\",\"description?\":\"string\",\"modes?\":[\"string\"],\"enabled?\":\"boolean\",\"is_public?\":\"boolean\",\"branded?\":\"boolean\",\"hide_open_ended?\":\"boolean\",\"password?\":\"string\",\"domain?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a survey results page link"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/share_list",
+   "searchable": "GET /surveys/{survey_id}/share_list List the results page links of a survey Return a list of survey results page links generated for the survey with this `survey_id`. survey_id",
+   "content": "{\"summary\":\"List the results page links of a survey\",\"description\":\"Return a list of survey results page links generated for the survey with this `survey_id`.\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/share_list\",\"path_params\":{\"survey_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the results page links of a survey"
+  },
+  {
+   "key": "GET /survey_categories",
+   "searchable": "GET /survey_categories Get a list of survey categories that can be used to filter survey templates Returns a list of survey categories that can be used to filter survey templates. Public App users need access to the View Library Assets scope page per_page language",
+   "content": "{\"summary\":\"Get a list of survey categories that can be used to filter survey templates\",\"description\":\"Returns a list of survey categories that can be used to filter survey templates. Public App users need access to the View Library Assets scope\",\"api\":{\"method\":\"GET\",\"path\":\"/survey_categories\",\"query\":{\"page?\":\"string\",\"per_page?\":\"string\",\"language?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of survey categories that can be used to filter survey templates"
+  },
+  {
+   "key": "GET /survey_templates",
+   "searchable": "GET /survey_templates Get a list of survey templates Returns a list of survey templates. Survey template ids can be used as an argument to `POST` a new survey. Public App users need access to the View Library Assets scope page per_page language category",
+   "content": "{\"summary\":\"Get a list of survey templates\",\"description\":\"Returns a list of survey templates. Survey template ids can be used as an argument to `POST` a new survey. Public App users need access to the View Library Assets scope\",\"api\":{\"method\":\"GET\",\"path\":\"/survey_templates\",\"query\":{\"page?\":\"string\",\"per_page?\":\"string\",\"language?\":\"string\",\"category?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of survey templates"
+  },
+  {
+   "key": "GET /team_survey_templates",
+   "searchable": "GET /team_survey_templates Get a list of team survey templates corresponding to the team to which the calling user belongs Returns a list of team survey templates corresponding to the team to which the calling user belongs. Team survey template ids (team_template_id) can be used as an argument to `POST` a new survey. Public App users need access to the View Library Assets scope page per_page",
+   "content": "{\"summary\":\"Get a list of team survey templates corresponding to the team to which the calling user belongs\",\"description\":\"Returns a list of team survey templates corresponding to the team to which the calling user belongs. Team survey template ids (team_template_id) can be used as an argument to `POST` a new survey. Public App users need access to the View Library Assets scope\",\"api\":{\"method\":\"GET\",\"path\":\"/team_survey_templates\",\"query\":{\"page?\":\"string\",\"per_page?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of team survey templates corresponding to the team to which the calling user…"
+  },
+  {
+   "key": "GET /survey_languages",
+   "searchable": "GET /survey_languages Get a list of survey languages that can be used to generate translations for multilingual surveys Returns a list of survey languages that can be used to generate translations for multilingual surveys page per_page",
+   "content": "{\"summary\":\"Get a list of survey languages that can be used to generate translations for multilingual surveys\",\"description\":\"Returns a list of survey languages that can be used to generate translations for multilingual surveys\",\"api\":{\"method\":\"GET\",\"path\":\"/survey_languages\",\"query\":{\"page?\":\"string\",\"per_page?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of survey languages that can be used to generate translations for…"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/pages",
+   "searchable": "GET /surveys/{survey_id}/pages List the pages of a survey Returns a page’s details. Public App users need access to the View Surveys scope survey_id per_page page",
+   "content": "{\"summary\":\"List the pages of a survey\",\"description\":\"Returns a page’s details. Public App users need access to the View Surveys scope\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/pages\",\"path_params\":{\"survey_id\":\"string\"},\"query\":{\"per_page?\":\"integer\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists the pages of a survey"
+  },
+  {
+   "key": "POST /surveys/{survey_id}/pages",
+   "searchable": "POST /surveys/{survey_id}/pages Create a survey page Creates a new, empty page, see /surveys/{id}/pages/{id}/questions to add questions to pages. Public App users need access to the Create/Modify Surveys scope survey_id title description position",
+   "content": "{\"summary\":\"Create a survey page\",\"description\":\"Creates a new, empty page, see /surveys/{id}/pages/{id}/questions to add questions to pages. Public App users need access to the Create/Modify Surveys scope\",\"api\":{\"method\":\"POST\",\"path\":\"/surveys/{survey_id}/pages\",\"path_params\":{\"survey_id\":\"string\"},\"body\":{\"title?\":\"string\",\"description?\":\"string\",\"position?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "creates a survey page"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/pages/{page_id}",
+   "searchable": "GET /surveys/{survey_id}/pages/{page_id} Get a page’s details Returns a page’s details. Public App users need access to the View Surveys scope survey_id page_id",
+   "content": "{\"summary\":\"Get a page’s details\",\"description\":\"Returns a page’s details. Public App users need access to the View Surveys scope\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/pages/{page_id}\",\"path_params\":{\"survey_id\":\"string\",\"page_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a page’s details"
+  },
+  {
+   "key": "PUT /surveys/{survey_id}/pages/{page_id}",
+   "searchable": "PUT /surveys/{survey_id}/pages/{page_id} Replace a survey page Replaces a page (same arguments and requirements as `POST` /surveys{id}/pages). Public App users need access to the Create/Modify Surveys scope The vendor page has no body field table for this method; the body fields here come from its example request. survey_id page_id title description position",
+   "content": "{\"summary\":\"Replace a survey page\",\"description\":\"Replaces a page (same arguments and requirements as `POST` /surveys{id}/pages). Public App users need access to the Create/Modify Surveys scope The vendor page has no body field table for this method; the body fields here come from its example request.\",\"api\":{\"method\":\"PUT\",\"path\":\"/surveys/{survey_id}/pages/{page_id}\",\"path_params\":{\"survey_id\":\"string\",\"page_id\":\"string\"},\"body\":{\"title?\":\"string\",\"description?\":\"string\",\"position?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "replaces a survey page"
+  },
+  {
+   "key": "DELETE /surveys/{survey_id}/pages/{page_id}",
+   "searchable": "DELETE /surveys/{survey_id}/pages/{page_id} Delete a page Deletes a page. Public App users need access to the Create/Modify Surveys scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented. survey_id page_id",
+   "content": "{\"summary\":\"Delete a page\",\"description\":\"Deletes a page. Public App users need access to the Create/Modify Surveys scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/surveys/{survey_id}/pages/{page_id}\",\"path_params\":{\"survey_id\":\"string\",\"page_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a page"
+  },
+  {
+   "key": "PATCH /surveys/{survey_id}/pages/{page_id}",
+   "searchable": "PATCH /surveys/{survey_id}/pages/{page_id} Update a survey page Modifies a page (updates any fields accepted as arguments to `POST` /surveys{id}/pages). Public App users need access to the Create/Modify Surveys scope The vendor page has no body field table for this method; the body fields here come from its example request. survey_id page_id title description position",
+   "content": "{\"summary\":\"Update a survey page\",\"description\":\"Modifies a page (updates any fields accepted as arguments to `POST` /surveys{id}/pages). Public App users need access to the Create/Modify Surveys scope The vendor page has no body field table for this method; the body fields here come from its example request.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/surveys/{survey_id}/pages/{page_id}\",\"path_params\":{\"survey_id\":\"string\",\"page_id\":\"string\"},\"body\":{\"title?\":\"string\",\"description?\":\"string\",\"position?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "updates a survey page"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/pages/{page_id}/questions",
+   "searchable": "GET /surveys/{survey_id}/pages/{page_id}/questions Get a list of questions on a survey page Returns a list of questions on a survey page. Public App users need access to the View Surveys scope survey_id page_id per_page page",
+   "content": "{\"summary\":\"Get a list of questions on a survey page\",\"description\":\"Returns a list of questions on a survey page. Public App users need access to the View Surveys scope\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/pages/{page_id}/questions\",\"path_params\":{\"survey_id\":\"string\",\"page_id\":\"string\"},\"query\":{\"per_page?\":\"integer\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets a list of questions on a survey page"
+  },
+  {
+   "key": "POST /surveys/{survey_id}/pages/{page_id}/questions",
+   "searchable": "POST /surveys/{survey_id}/pages/{page_id}/questions Create a new question on a survey page, see formatting question types Creates a new question on a survey page, see formatting question types. Public App users need access to the Create/Modify Surveys scope survey_id page_id headings position family subtype sorting required validation forced_ranking quiz_options answers display_options",
+   "content": "{\"summary\":\"Create a new question on a survey page, see formatting question types\",\"description\":\"Creates a new question on a survey page, see formatting question types. Public App users need access to the Create/Modify Surveys scope\",\"api\":{\"method\":\"POST\",\"path\":\"/surveys/{survey_id}/pages/{page_id}/questions\",\"path_params\":{\"survey_id\":\"string\",\"page_id\":\"string\"},\"body\":{\"headings\":[{\"heading\":\"string\",\"description?\":\"string\",\"image?\":{\"url?\":\"string\"},\"random_assignment?\":{\"percent\":\"integer\",\"position?\":\"integer\",\"variable_name?\":\"string\"}}],\"position?\":\"integer\",\"family\":\"string\",\"subtype\":\"string\",\"sorting?\":{\"type\":\"string\",\"ignore_last?\":\"boolean\"},\"required?\":{\"text\":\"string\",\"type\":\"string\",\"amount\":\"string\"},\"validation?\":{\"type\":\"string\",\"text\":\"string\",\"min\":\"string\",\"max\":\"string\",\"sum?\":\"integer\",\"sum_text?\":\"string\"},\"forced_ranking?\":\"boolean\",\"quiz_options?\":{\"scoring_enabled\":\"boolean\",\"feedback\":{},\"feedback.correct_text\":\"string\",\"feedback.incorrect_text\":\"string\",\"feedback.partial_text\":\"string\"},\"answers\":{},\"display_options?\":{}}}}",
+   "hitl": true,
+   "label": "creates a new question on a survey page, see formatting question types"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/pages/{page_id}/questions/{question_id}",
+   "searchable": "GET /surveys/{survey_id}/pages/{page_id}/questions/{question_id} Get a question Returns a question. Requires View Surveys scope survey_id page_id question_id",
+   "content": "{\"summary\":\"Get a question\",\"description\":\"Returns a question. Requires View Surveys scope\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/pages/{page_id}/questions/{question_id}\",\"path_params\":{\"survey_id\":\"string\",\"page_id\":\"string\",\"question_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a question"
+  },
+  {
+   "key": "PUT /surveys/{survey_id}/pages/{page_id}/questions/{question_id}",
+   "searchable": "PUT /surveys/{survey_id}/pages/{page_id}/questions/{question_id} Replace a question Replaces a question (same arguments and requirements as `POST` /surveys/{id}/pages/questions. Public App users need access to the Create/Modify Surveys scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented. survey_id page_id question_id",
+   "content": "{\"summary\":\"Replace a question\",\"description\":\"Replaces a question (same arguments and requirements as `POST` /surveys/{id}/pages/questions. Public App users need access to the Create/Modify Surveys scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented.\",\"api\":{\"method\":\"PUT\",\"path\":\"/surveys/{survey_id}/pages/{page_id}/questions/{question_id}\",\"path_params\":{\"survey_id\":\"string\",\"page_id\":\"string\",\"question_id\":\"string\"},\"body\":{}}}",
+   "hitl": true,
+   "label": "replaces a question"
+  },
+  {
+   "key": "DELETE /surveys/{survey_id}/pages/{page_id}/questions/{question_id}",
+   "searchable": "DELETE /surveys/{survey_id}/pages/{page_id}/questions/{question_id} Delete a question Deletes a question. Public App users need access to the Create/Modify Surveys scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented. survey_id page_id question_id",
+   "content": "{\"summary\":\"Delete a question\",\"description\":\"Deletes a question. Public App users need access to the Create/Modify Surveys scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/surveys/{survey_id}/pages/{page_id}/questions/{question_id}\",\"path_params\":{\"survey_id\":\"string\",\"page_id\":\"string\",\"question_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a question"
+  },
+  {
+   "key": "PATCH /surveys/{survey_id}/pages/{page_id}/questions/{question_id}",
+   "searchable": "PATCH /surveys/{survey_id}/pages/{page_id}/questions/{question_id} Update a question Updates a question (updates any fields accepted as arguments to `POST` /surveys/{id}/pages/questions. Public App users need access to the Create/Modify Surveys scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented. survey_id page_id question_id",
+   "content": "{\"summary\":\"Update a question\",\"description\":\"Updates a question (updates any fields accepted as arguments to `POST` /surveys/{id}/pages/questions. Public App users need access to the Create/Modify Surveys scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/surveys/{survey_id}/pages/{page_id}/questions/{question_id}\",\"path_params\":{\"survey_id\":\"string\",\"page_id\":\"string\",\"question_id\":\"string\"},\"body\":{}}}",
+   "hitl": true,
+   "label": "updates a question"
+  },
+  {
+   "key": "GET /question_bank/questions",
+   "searchable": "GET /question_bank/questions Get a list of question bank questions available to the user Returns a list of question bank questions available to the user page per_page locale search custom",
+   "content": "{\"summary\":\"Get a list of question bank questions available to the user\",\"description\":\"Returns a list of question bank questions available to the user\",\"api\":{\"method\":\"GET\",\"path\":\"/question_bank/questions\",\"query\":{\"page?\":\"string\",\"per_page?\":\"string\",\"locale?\":\"string\",\"search?\":\"string\",\"custom?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets a list of question bank questions available to the user"
+  },
+  {
+   "key": "GET /survey_folders",
+   "searchable": "GET /survey_folders Get available folders Returns available folders Endpoint currently not available for Canadian users. page per_page",
+   "content": "{\"summary\":\"Get available folders\",\"description\":\"Returns available folders Endpoint currently not available for Canadian users.\",\"api\":{\"method\":\"GET\",\"path\":\"/survey_folders\",\"query\":{\"page?\":\"string\",\"per_page?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets available folders"
+  },
+  {
+   "key": "POST /survey_folders",
+   "searchable": "POST /survey_folders Create a survey folder Creates Endpoint currently not available for Canadian users. title",
+   "content": "{\"summary\":\"Create a survey folder\",\"description\":\"Creates Endpoint currently not available for Canadian users.\",\"api\":{\"method\":\"POST\",\"path\":\"/survey_folders\",\"body\":{\"title?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a survey folder"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/languages",
+   "searchable": "GET /surveys/{survey_id}/languages Get all existing translations Returns all existing translations survey_id page per_page",
+   "content": "{\"summary\":\"Get all existing translations\",\"description\":\"Returns all existing translations\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/languages\",\"path_params\":{\"survey_id\":\"string\"},\"query\":{\"page?\":\"string\",\"per_page?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all existing translations"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/languages/{language_code}",
+   "searchable": "GET /surveys/{survey_id}/languages/{language_code} Get existing translations or the translation structure Returns existing translations or the translation structure survey_id language_code",
+   "content": "{\"summary\":\"Get existing translations or the translation structure\",\"description\":\"Returns existing translations or the translation structure\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/languages/{language_code}\",\"path_params\":{\"survey_id\":\"string\",\"language_code\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets existing translations or the translation structure"
+  },
+  {
+   "key": "POST /surveys/{survey_id}/languages/{language_code}",
+   "searchable": "POST /surveys/{survey_id}/languages/{language_code} Create a translation Creates a translation survey_id language_code enabled translations",
+   "content": "{\"summary\":\"Create a translation\",\"description\":\"Creates a translation\",\"api\":{\"method\":\"POST\",\"path\":\"/surveys/{survey_id}/languages/{language_code}\",\"path_params\":{\"survey_id\":\"string\",\"language_code\":\"string\"},\"body\":{\"enabled?\":\"boolean\",\"translations\":[\"any\"]}}}",
+   "hitl": true,
+   "label": "creates a translation"
+  },
+  {
+   "key": "DELETE /surveys/{survey_id}/languages/{language_code}",
+   "searchable": "DELETE /surveys/{survey_id}/languages/{language_code} Delete a translation Deletes a translation Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented. survey_id language_code",
+   "content": "{\"summary\":\"Delete a translation\",\"description\":\"Deletes a translation Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/surveys/{survey_id}/languages/{language_code}\",\"path_params\":{\"survey_id\":\"string\",\"language_code\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a translation"
+  },
+  {
+   "key": "PATCH /surveys/{survey_id}/languages/{language_code}",
+   "searchable": "PATCH /surveys/{survey_id}/languages/{language_code} Update a translation Updates a translation survey_id language_code enabled translations",
+   "content": "{\"summary\":\"Update a translation\",\"description\":\"Updates a translation\",\"api\":{\"method\":\"PATCH\",\"path\":\"/surveys/{survey_id}/languages/{language_code}\",\"path_params\":{\"survey_id\":\"string\",\"language_code\":\"string\"},\"body\":{\"enabled?\":\"boolean\",\"translations\":[\"any\"]}}}",
+   "hitl": true,
+   "label": "updates a translation"
+  },
+  {
+   "key": "GET /contact_lists",
+   "searchable": "GET /contact_lists Get all contact lists Returns all contact lists. Public App users need access to the View Contacts scope page per_page",
+   "content": "{\"summary\":\"Get all contact lists\",\"description\":\"Returns all contact lists. Public App users need access to the View Contacts scope\",\"api\":{\"method\":\"GET\",\"path\":\"/contact_lists\",\"query\":{\"page?\":\"string\",\"per_page?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all contact lists"
+  },
+  {
+   "key": "POST /contact_lists",
+   "searchable": "POST /contact_lists Create a contact list Creates a contact list, contacts can be sent survey invite messages using an email invite or sms collector, see Collectors and Invite Messages. Public App users need access to the Create/Modify Contacts scope Used to create a new contact list name",
+   "content": "{\"summary\":\"Create a contact list\",\"description\":\"Creates a contact list, contacts can be sent survey invite messages using an email invite or sms collector, see Collectors and Invite Messages. Public App users need access to the Create/Modify Contacts scope Used to create a new contact list\",\"api\":{\"method\":\"POST\",\"path\":\"/contact_lists\",\"body\":{\"name?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a contact list"
+  },
+  {
+   "key": "GET /contact_lists/{contact_list_id}",
+   "searchable": "GET /contact_lists/{contact_list_id} Get a contact list Returns a contact list. Public App users need access to the View Contacts scope contact_list_id",
+   "content": "{\"summary\":\"Get a contact list\",\"description\":\"Returns a contact list. Public App users need access to the View Contacts scope\",\"api\":{\"method\":\"GET\",\"path\":\"/contact_lists/{contact_list_id}\",\"path_params\":{\"contact_list_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a contact list"
+  },
+  {
+   "key": "PUT /contact_lists/{contact_list_id}",
+   "searchable": "PUT /contact_lists/{contact_list_id} Replace a contact list Replaces a contact list `POST` (same arguments and requirements as `POST`/contact_lists). Public App users need access to the Create/Modify Contacts scope The vendor page has no body field table for this method; the body fields here come from its example request. contact_list_id name",
+   "content": "{\"summary\":\"Replace a contact list\",\"description\":\"Replaces a contact list `POST` (same arguments and requirements as `POST`/contact_lists). Public App users need access to the Create/Modify Contacts scope The vendor page has no body field table for this method; the body fields here come from its example request.\",\"api\":{\"method\":\"PUT\",\"path\":\"/contact_lists/{contact_list_id}\",\"path_params\":{\"contact_list_id\":\"string\"},\"body\":{\"name?\":\"string\"}}}",
+   "hitl": true,
+   "label": "replaces a contact list"
+  },
+  {
+   "key": "DELETE /contact_lists/{contact_list_id}",
+   "searchable": "DELETE /contact_lists/{contact_list_id} Delete a contact list Deletes a contact list. Public App users need access to the Create/Modify Contacts scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented. contact_list_id",
+   "content": "{\"summary\":\"Delete a contact list\",\"description\":\"Deletes a contact list. Public App users need access to the Create/Modify Contacts scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/contact_lists/{contact_list_id}\",\"path_params\":{\"contact_list_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a contact list"
+  },
+  {
+   "key": "PATCH /contact_lists/{contact_list_id}",
+   "searchable": "PATCH /contact_lists/{contact_list_id} Update a contact list Modifies a contact list (updates any fields accepted as arguments to `POST` /contact_lists). Public App users need access to the Create/Modify Contacts scope The vendor page has no body field table for this method; the body fields here come from its example request. contact_list_id name",
+   "content": "{\"summary\":\"Update a contact list\",\"description\":\"Modifies a contact list (updates any fields accepted as arguments to `POST` /contact_lists). Public App users need access to the Create/Modify Contacts scope The vendor page has no body field table for this method; the body fields here come from its example request.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/contact_lists/{contact_list_id}\",\"path_params\":{\"contact_list_id\":\"string\"},\"body\":{\"name?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a contact list"
+  },
+  {
+   "key": "POST /contact_lists/{contact_list_id}/copy",
+   "searchable": "POST /contact_lists/{contact_list_id}/copy Create a copy of an existing contact list Creates a copy of an existing contact list. Requires Create/Modify Contacts scope The vendor page shows no body fields for this method. contact_list_id",
+   "content": "{\"summary\":\"Create a copy of an existing contact list\",\"description\":\"Creates a copy of an existing contact list. Requires Create/Modify Contacts scope The vendor page shows no body fields for this method.\",\"api\":{\"method\":\"POST\",\"path\":\"/contact_lists/{contact_list_id}/copy\",\"path_params\":{\"contact_list_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a copy of an existing contact list"
+  },
+  {
+   "key": "POST /contact_lists/{contact_list_id}/merge",
+   "searchable": "POST /contact_lists/{contact_list_id}/merge Copy contacts in the list specified in the request body and adds to the list specified in the resource URL Copies contacts in the list specified in the request body and adds to the list specified in the resource URL. Public App users need access to the Create/Modify Contacts scope contact_list_id list_id",
+   "content": "{\"summary\":\"Copy contacts in the list specified in the request body and adds to the list specified in the resource URL\",\"description\":\"Copies contacts in the list specified in the request body and adds to the list specified in the resource URL. Public App users need access to the Create/Modify Contacts scope\",\"api\":{\"method\":\"POST\",\"path\":\"/contact_lists/{contact_list_id}/merge\",\"path_params\":{\"contact_list_id\":\"string\"},\"body\":{\"list_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "copies contacts in the list specified in the request body and adds to the list specified…"
+  },
+  {
+   "key": "GET /contact_lists/{contact_list_id}/contacts",
+   "searchable": "GET /contact_lists/{contact_list_id}/contacts Get all contacts in a contact list Returns all contacts in a contact list. Public App users need access to the View Contacts scope Response Example for GET and POST /contact_lists/{id}/contacts contact_list_id page per_page status sort_by sort_order search_by search",
+   "content": "{\"summary\":\"Get all contacts in a contact list\",\"description\":\"Returns all contacts in a contact list. Public App users need access to the View Contacts scope Response Example for GET and POST /contact_lists/{id}/contacts\",\"api\":{\"method\":\"GET\",\"path\":\"/contact_lists/{contact_list_id}/contacts\",\"path_params\":{\"contact_list_id\":\"string\"},\"query\":{\"page?\":\"string\",\"per_page?\":\"string\",\"status?\":[\"active\",\"optout\",\"bounced\"],\"sort_by?\":[\"email\",\"first_name\",\"last_name\"],\"sort_order?\":[\"ASC\",\"asc\",\"DESC\",\"desc\"],\"search_by?\":[\"email\",\"first_name\",\"last_name\",\"phone_number\"],\"search?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all contacts in a contact list"
+  },
+  {
+   "key": "POST /contact_lists/{contact_list_id}/contacts",
+   "searchable": "POST /contact_lists/{contact_list_id}/contacts Create a contact in a contact list Creates a new contact and adds them to a contact list, contacts can be sent survey invite messages using an email invite or sms collector, see Collectors and Invite Messages. Public App users need access to the Create/Modify Contacts scope The vendor page shows no body fields for this method. contact_list_id",
+   "content": "{\"summary\":\"Create a contact in a contact list\",\"description\":\"Creates a new contact and adds them to a contact list, contacts can be sent survey invite messages using an email invite or sms collector, see Collectors and Invite Messages. Public App users need access to the Create/Modify Contacts scope The vendor page shows no body fields for this method.\",\"api\":{\"method\":\"POST\",\"path\":\"/contact_lists/{contact_list_id}/contacts\",\"path_params\":{\"contact_list_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a contact in a contact list"
+  },
+  {
+   "key": "GET /contact_lists/{contact_list_id}/contacts/bulk",
+   "searchable": "GET /contact_lists/{contact_list_id}/contacts/bulk Get a list of all contacts in the list with all available fields Returns a list of all contacts in the list with all available fields. Public App users need access to the View Contacts scope contact_list_id page per_page sort_by status sort_order search_by search",
+   "content": "{\"summary\":\"Get a list of all contacts in the list with all available fields\",\"description\":\"Returns a list of all contacts in the list with all available fields. Public App users need access to the View Contacts scope\",\"api\":{\"method\":\"GET\",\"path\":\"/contact_lists/{contact_list_id}/contacts/bulk\",\"path_params\":{\"contact_list_id\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"sort_by?\":[\"email\",\"first_name\",\"last_name\"],\"status?\":\"string\",\"sort_order?\":\"string\",\"search_by?\":\"string\",\"search?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of all contacts in the list with all available fields"
+  },
+  {
+   "key": "POST /contact_lists/{contact_list_id}/contacts/bulk",
+   "searchable": "POST /contact_lists/{contact_list_id}/contacts/bulk Create multiple contacts in a contact list Creates multiple contacts and adds them to a list, contacts can be sent survey invite messages using an email invite or sms collector, see Collectors and Invite Messages. Public App users need access to the Create/Modify Contacts scope contact_list_id update_existing contacts",
+   "content": "{\"summary\":\"Create multiple contacts in a contact list\",\"description\":\"Creates multiple contacts and adds them to a list, contacts can be sent survey invite messages using an email invite or sms collector, see Collectors and Invite Messages. Public App users need access to the Create/Modify Contacts scope\",\"api\":{\"method\":\"POST\",\"path\":\"/contact_lists/{contact_list_id}/contacts/bulk\",\"path_params\":{\"contact_list_id\":\"string\"},\"body\":{\"update_existing?\":\"boolean\",\"contacts\":[\"any\"]}}}",
+   "hitl": true,
+   "label": "creates multiple contacts in a contact list"
+  },
+  {
+   "key": "GET /contacts",
+   "searchable": "GET /contacts Get a list of all contacts Returns a list of all contacts. Public App users need access to the View Contacts scope page per_page status sort_by sort_order search_by search",
+   "content": "{\"summary\":\"Get a list of all contacts\",\"description\":\"Returns a list of all contacts. Public App users need access to the View Contacts scope\",\"api\":{\"method\":\"GET\",\"path\":\"/contacts\",\"query\":{\"page?\":\"string\",\"per_page?\":\"string\",\"status?\":[\"active\",\"optout\",\"bounced\"],\"sort_by?\":[\"email\",\"first_name\",\"last_name\"],\"sort_order?\":[\"ASC\",\"asc\",\"DESC\",\"desc\"],\"search_by?\":[\"email\",\"first_name\",\"last_name\",\"phone_number\"],\"search?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of all contacts"
+  },
+  {
+   "key": "POST /contacts",
+   "searchable": "POST /contacts Create a contact Creates a new contact, contacts can be sent survey invite messages using an email invite or sms collector, see Collectors and Invite Messages. Public App users need access to the Create/Modify Contacts scope The vendor page has no body field table for this method; the body fields here come from its example request. first_name last_name email phone_number",
+   "content": "{\"summary\":\"Create a contact\",\"description\":\"Creates a new contact, contacts can be sent survey invite messages using an email invite or sms collector, see Collectors and Invite Messages. Public App users need access to the Create/Modify Contacts scope The vendor page has no body field table for this method; the body fields here come from its example request.\",\"api\":{\"method\":\"POST\",\"path\":\"/contacts\",\"body\":{\"first_name?\":\"string\",\"last_name?\":\"string\",\"email?\":\"string\",\"phone_number?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a contact"
+  },
+  {
+   "key": "GET /contacts/bulk",
+   "searchable": "GET /contacts/bulk Get a list of all contacts with all available fields Returns a list of all contacts with all available fields. Public App users need access to the View Contacts scope page per_page sort_by status sort_order search_by search",
+   "content": "{\"summary\":\"Get a list of all contacts with all available fields\",\"description\":\"Returns a list of all contacts with all available fields. Public App users need access to the View Contacts scope\",\"api\":{\"method\":\"GET\",\"path\":\"/contacts/bulk\",\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"sort_by?\":[\"email\",\"first_name\",\"last_name\"],\"status?\":\"string\",\"sort_order?\":\"string\",\"search_by?\":\"string\",\"search?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of all contacts with all available fields"
+  },
+  {
+   "key": "POST /contacts/bulk",
+   "searchable": "POST /contacts/bulk Create multiple contacts Creates multiple contacts, contacts can be sent survey invite messages using an email invite or sms collector, see Collectors and Invite Messages. Public App users need access to the Create/Modify Contacts scope update_existing contacts",
+   "content": "{\"summary\":\"Create multiple contacts\",\"description\":\"Creates multiple contacts, contacts can be sent survey invite messages using an email invite or sms collector, see Collectors and Invite Messages. Public App users need access to the Create/Modify Contacts scope\",\"api\":{\"method\":\"POST\",\"path\":\"/contacts/bulk\",\"body\":{\"update_existing?\":\"boolean\",\"contacts\":[\"any\"]}}}",
+   "hitl": true,
+   "label": "creates multiple contacts"
+  },
+  {
+   "key": "GET /contacts/{contact_id}",
+   "searchable": "GET /contacts/{contact_id} Get a contact Returns a contact. Public App users need access to the View Contacts scope contact_id",
+   "content": "{\"summary\":\"Get a contact\",\"description\":\"Returns a contact. Public App users need access to the View Contacts scope\",\"api\":{\"method\":\"GET\",\"path\":\"/contacts/{contact_id}\",\"path_params\":{\"contact_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a contact"
+  },
+  {
+   "key": "PUT /contacts/{contact_id}",
+   "searchable": "PUT /contacts/{contact_id} Replace a contact Replaces a contact (same arguments and requirements as `POST`/contacts). Public App users need access to the Create/Modify Contacts scope The vendor page has no body field table for this method; the body fields here come from its example request. contact_id first_name last_name email phone_number",
+   "content": "{\"summary\":\"Replace a contact\",\"description\":\"Replaces a contact (same arguments and requirements as `POST`/contacts). Public App users need access to the Create/Modify Contacts scope The vendor page has no body field table for this method; the body fields here come from its example request.\",\"api\":{\"method\":\"PUT\",\"path\":\"/contacts/{contact_id}\",\"path_params\":{\"contact_id\":\"string\"},\"body\":{\"first_name?\":\"string\",\"last_name?\":\"string\",\"email?\":\"string\",\"phone_number?\":\"string\"}}}",
+   "hitl": true,
+   "label": "replaces a contact"
+  },
+  {
+   "key": "DELETE /contacts/{contact_id}",
+   "searchable": "DELETE /contacts/{contact_id} Delete a contact Deletes a contact. Public App users need access to the Create/Modify Contacts scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented. contact_id",
+   "content": "{\"summary\":\"Delete a contact\",\"description\":\"Deletes a contact. Public App users need access to the Create/Modify Contacts scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/contacts/{contact_id}\",\"path_params\":{\"contact_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a contact"
+  },
+  {
+   "key": "PATCH /contacts/{contact_id}",
+   "searchable": "PATCH /contacts/{contact_id} Update a contact Modifies a contact (updates any fields accepted as arguments to `POST` /contacts. Public App users need access to the Create/Modify Contacts scope The vendor page has no body field table for this method; the body fields here come from its example request. contact_id first_name last_name email phone_number",
+   "content": "{\"summary\":\"Update a contact\",\"description\":\"Modifies a contact (updates any fields accepted as arguments to `POST` /contacts. Public App users need access to the Create/Modify Contacts scope The vendor page has no body field table for this method; the body fields here come from its example request.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/contacts/{contact_id}\",\"path_params\":{\"contact_id\":\"string\"},\"body\":{\"first_name?\":\"string\",\"last_name?\":\"string\",\"email?\":\"string\",\"phone_number?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a contact"
+  },
+  {
+   "key": "GET /contact_fields",
+   "searchable": "GET /contact_fields Get a list of all custom contacts fields Returns a list of all custom contacts fields. Public App users need access to the View Contacts scope page per_page",
+   "content": "{\"summary\":\"Get a list of all custom contacts fields\",\"description\":\"Returns a list of all custom contacts fields. Public App users need access to the View Contacts scope\",\"api\":{\"method\":\"GET\",\"path\":\"/contact_fields\",\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets a list of all custom contacts fields"
+  },
+  {
+   "key": "GET /contact_fields/{contact_field_id}",
+   "searchable": "GET /contact_fields/{contact_field_id} Get the specified custom contact field Returns the specified custom contact field. Public App users need access to the View Contacts scope contact_field_id",
+   "content": "{\"summary\":\"Get the specified custom contact field\",\"description\":\"Returns the specified custom contact field. Public App users need access to the View Contacts scope\",\"api\":{\"method\":\"GET\",\"path\":\"/contact_fields/{contact_field_id}\",\"path_params\":{\"contact_field_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the specified custom contact field"
+  },
+  {
+   "key": "PATCH /contact_fields/{contact_field_id}",
+   "searchable": "PATCH /contact_fields/{contact_field_id} Update a custom contact field’s label Modifies a custom contact field’s label. Public App users need access to the Create/Modify Contacts scope contact_field_id label",
+   "content": "{\"summary\":\"Update a custom contact field’s label\",\"description\":\"Modifies a custom contact field’s label. Public App users need access to the Create/Modify Contacts scope\",\"api\":{\"method\":\"PATCH\",\"path\":\"/contact_fields/{contact_field_id}\",\"path_params\":{\"contact_field_id\":\"string\"},\"body\":{\"label\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a custom contact field’s label"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/collectors",
+   "searchable": "GET /surveys/{survey_id}/collectors Get a list of collectors for a given survey Returns a list of collectors for a given survey. Public App users need access to the View Collectors scope survey_id page per_page sort_by sort_order name start_date end_date include",
+   "content": "{\"summary\":\"Get a list of collectors for a given survey\",\"description\":\"Returns a list of collectors for a given survey. Public App users need access to the View Collectors scope\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/collectors\",\"path_params\":{\"survey_id\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"sort_by?\":\"string\",\"sort_order?\":\"string\",\"name?\":\"string\",\"start_date?\":\"string\",\"end_date?\":\"string\",\"include?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of collectors for a given survey"
+  },
+  {
+   "key": "POST /surveys/{survey_id}/collectors",
+   "searchable": "POST /surveys/{survey_id}/collectors Create an sms, weblink, email collector or popup collector for a given survey Creates an sms, weblink, email collector or popup collector for a given survey. Public App users need access to the Create/Modify Collectors scope Response for POST /surveys/{survey_id}/collectors survey_id type name thank_you_page thank_you_message disqualification_message disqualification_url close_date closed_page_message redirect_url display_survey_results edit_response_type anonymous_type allow_multiple_responses password sender_email response_limit redirect_type width height border_color is_branding_enabled headline message sample_rate primary_button secondary_button respondent_authentication from_collector_id",
+   "content": "{\"summary\":\"Create an sms, weblink, email collector or popup collector for a given survey\",\"description\":\"Creates an sms, weblink, email collector or popup collector for a given survey. Public App users need access to the Create/Modify Collectors scope Response for POST /surveys/{survey_id}/collectors\",\"api\":{\"method\":\"POST\",\"path\":\"/surveys/{survey_id}/collectors\",\"path_params\":{\"survey_id\":\"string\"},\"body\":{\"type?\":\"string\",\"name\":\"string\",\"thank_you_page?\":{\"is_enabled\":\"boolean\",\"message?\":\"string\"},\"thank_you_message?\":\"string\",\"disqualification_message?\":\"string\",\"disqualification_url?\":\"string\",\"close_date?\":\"string\",\"closed_page_message?\":\"string\",\"redirect_url?\":\"string\",\"display_survey_results?\":\"boolean\",\"edit_response_type?\":\"string\",\"anonymous_type?\":\"string\",\"allow_multiple_responses?\":\"boolean\",\"password?\":\"string\",\"sender_email?\":\"string\",\"response_limit?\":\"integer\",\"redirect_type?\":\"string\",\"width?\":\"integer\",\"height?\":\"integer\",\"border_color?\":\"string\",\"is_branding_enabled?\":\"boolean\",\"headline?\":\"string\",\"message?\":\"string\",\"sample_rate?\":\"integer\",\"primary_button?\":{\"bg_color?\":\"string\",\"text_color?\":\"string\",\"text?\":\"string\"},\"secondary_button?\":{\"bg_color?\":\"string\",\"text_color?\":\"string\",\"text?\":\"string\"},\"respondent_authentication?\":\"boolean\",\"from_collector_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates an sms, weblink, email collector or popup collector for a given survey"
+  },
+  {
+   "key": "GET /collectors/{collector_id}",
+   "searchable": "GET /collectors/{collector_id} Get a collector Returns a collector collector_id",
+   "content": "{\"summary\":\"Get a collector\",\"description\":\"Returns a collector\",\"api\":{\"method\":\"GET\",\"path\":\"/collectors/{collector_id}\",\"path_params\":{\"collector_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a collector"
+  },
+  {
+   "key": "PUT /collectors/{collector_id}",
+   "searchable": "PUT /collectors/{collector_id} Replace a collector Replaces a collector (same arguments and requirements as `POST`/surveys/{survey_id}/collectors, with the addition of `status` and the removal of `type`). Public App users need access to the Create/Modify Collectors scope The vendor page has no body field table for this method; the body fields here come from its example request. collector_id status name thank_you_message thank_you_page disqualification_message disqualification_url close_date closed_page_message redirect_url display_survey_results edit_response_type anonymous_type allow_multiple_responses password sender_email response_limit redirect_type width height border_color is_branding_enabled headline message sample_rate primary_button secondary_button respondent_authentication",
+   "content": "{\"summary\":\"Replace a collector\",\"description\":\"Replaces a collector (same arguments and requirements as `POST`/surveys/{survey_id}/collectors, with the addition of `status` and the removal of `type`). Public App users need access to the Create/Modify Collectors scope The vendor page has no body field table for this method; the body fields here come from its example request.\",\"api\":{\"method\":\"PUT\",\"path\":\"/collectors/{collector_id}\",\"path_params\":{\"collector_id\":\"string\"},\"body\":{\"status?\":\"string\",\"name?\":\"string\",\"thank_you_message?\":\"string\",\"thank_you_page?\":{\"is_enabled?\":\"boolean\",\"message?\":\"string\"},\"disqualification_message?\":\"string\",\"disqualification_url?\":\"string\",\"close_date?\":\"string\",\"closed_page_message?\":\"string\",\"redirect_url?\":\"string\",\"display_survey_results?\":\"boolean\",\"edit_response_type?\":\"string\",\"anonymous_type?\":\"string\",\"allow_multiple_responses?\":\"boolean\",\"password?\":\"string\",\"sender_email?\":\"string\",\"response_limit?\":\"integer\",\"redirect_type?\":\"string\",\"width?\":\"integer\",\"height?\":\"integer\",\"border_color?\":\"string\",\"is_branding_enabled?\":\"boolean\",\"headline?\":\"string\",\"message?\":\"string\",\"sample_rate?\":\"integer\",\"primary_button?\":{\"bg_color?\":\"string\",\"text_color?\":\"string\",\"text?\":\"string\"},\"secondary_button?\":{\"bg_color?\":\"string\",\"text_color?\":\"string\",\"text?\":\"string\"},\"respondent_authentication?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "replaces a collector"
+  },
+  {
+   "key": "DELETE /collectors/{collector_id}",
+   "searchable": "DELETE /collectors/{collector_id} Delete a collector Deletes a collector. Public App users need access to the Create/Modify Collectors scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented. collector_id",
+   "content": "{\"summary\":\"Delete a collector\",\"description\":\"Deletes a collector. Public App users need access to the Create/Modify Collectors scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/collectors/{collector_id}\",\"path_params\":{\"collector_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a collector"
+  },
+  {
+   "key": "PATCH /collectors/{collector_id}",
+   "searchable": "PATCH /collectors/{collector_id} Update a collector Modifies a collector (updates any fields accepted as arguments to `POST` /surveys/{survey_id}/collectors, with the addition of `status` and the removal of `type`). Public App users need access to the Create/Modify Collectors scope The vendor page has no body field table for this method; the body fields here come from its example request. collector_id status name thank_you_message thank_you_page disqualification_message disqualification_url close_date closed_page_message redirect_url display_survey_results edit_response_type anonymous_type allow_multiple_responses password sender_email response_limit redirect_type width height border_color is_branding_enabled headline message sample_rate primary_button secondary_button respondent_authentication",
+   "content": "{\"summary\":\"Update a collector\",\"description\":\"Modifies a collector (updates any fields accepted as arguments to `POST` /surveys/{survey_id}/collectors, with the addition of `status` and the removal of `type`). Public App users need access to the Create/Modify Collectors scope The vendor page has no body field table for this method; the body fields here come from its example request.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/collectors/{collector_id}\",\"path_params\":{\"collector_id\":\"string\"},\"body\":{\"status?\":\"string\",\"name?\":\"string\",\"thank_you_message?\":\"string\",\"thank_you_page?\":{\"is_enabled?\":\"boolean\",\"message?\":\"string\"},\"disqualification_message?\":\"string\",\"disqualification_url?\":\"string\",\"close_date?\":\"string\",\"closed_page_message?\":\"string\",\"redirect_url?\":\"string\",\"display_survey_results?\":\"boolean\",\"edit_response_type?\":\"string\",\"anonymous_type?\":\"string\",\"allow_multiple_responses?\":\"boolean\",\"password?\":\"string\",\"sender_email?\":\"string\",\"response_limit?\":\"integer\",\"redirect_type?\":\"string\",\"width?\":\"integer\",\"height?\":\"integer\",\"border_color?\":\"string\",\"is_branding_enabled?\":\"boolean\",\"headline?\":\"string\",\"message?\":\"string\",\"sample_rate?\":\"integer\",\"primary_button?\":{\"bg_color?\":\"string\",\"text_color?\":\"string\",\"text?\":\"string\"},\"secondary_button?\":{\"bg_color?\":\"string\",\"text_color?\":\"string\",\"text?\":\"string\"},\"respondent_authentication?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates a collector"
+  },
+  {
+   "key": "GET /collectors/{collector_id}/messages",
+   "searchable": "GET /collectors/{collector_id}/messages List the messages of a collector Returns a message. Public App users need access to the View Collectors scope collector_id per_page page",
+   "content": "{\"summary\":\"List the messages of a collector\",\"description\":\"Returns a message. Public App users need access to the View Collectors scope\",\"api\":{\"method\":\"GET\",\"path\":\"/collectors/{collector_id}/messages\",\"path_params\":{\"collector_id\":\"string\"},\"query\":{\"per_page?\":\"integer\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists the messages of a collector"
+  },
+  {
+   "key": "POST /collectors/{collector_id}/messages",
+   "searchable": "POST /collectors/{collector_id}/messages Create a message Creates a message. See /collectors/{id}/messages/{id}/recipients to add recipients and /collectors/{id}/messages/{id}/send to send or schedule. Public App users need access to the Create/Modify Collectors scope The vendor page has no body field table for this method; the body fields here come from its example request. collector_id type from_collector_id from_message_id include_recipients recipient_status subject body_text (for email invitations) body_text (for sms messages) body_html embed_first_question is_branding_enabled",
+   "content": "{\"summary\":\"Create a message\",\"description\":\"Creates a message. See /collectors/{id}/messages/{id}/recipients to add recipients and /collectors/{id}/messages/{id}/send to send or schedule. Public App users need access to the Create/Modify Collectors scope The vendor page has no body field table for this method; the body fields here come from its example request.\",\"api\":{\"method\":\"POST\",\"path\":\"/collectors/{collector_id}/messages\",\"path_params\":{\"collector_id\":\"string\"},\"body\":{\"type?\":\"string\",\"from_collector_id?\":\"string\",\"from_message_id?\":\"string\",\"include_recipients?\":\"boolean\",\"recipient_status?\":\"string\",\"subject?\":\"string\",\"body_text (for email invitations)?\":\"string\",\"body_text (for sms messages)?\":\"string\",\"body_html?\":\"string\",\"embed_first_question?\":\"boolean\",\"is_branding_enabled?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates a message"
+  },
+  {
+   "key": "GET /collectors/{collector_id}/messages/{message_id}",
+   "searchable": "GET /collectors/{collector_id}/messages/{message_id} Get a message Returns a message. Public App users need access to the View Collectors scope collector_id message_id per_page page",
+   "content": "{\"summary\":\"Get a message\",\"description\":\"Returns a message. Public App users need access to the View Collectors scope\",\"api\":{\"method\":\"GET\",\"path\":\"/collectors/{collector_id}/messages/{message_id}\",\"path_params\":{\"collector_id\":\"string\",\"message_id\":\"string\"},\"query\":{\"per_page?\":\"integer\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets a message"
+  },
+  {
+   "key": "PUT /collectors/{collector_id}/messages/{message_id}",
+   "searchable": "PUT /collectors/{collector_id}/messages/{message_id} Replace a message Replaces a message (only subject, body_text, body_html, is_branding, and recipient_status if ‘reminder’ or ‘thank_you’, can be modified). Public App users need access to the Create/Modify Collectors scope The vendor page shows no body fields for this method. collector_id message_id",
+   "content": "{\"summary\":\"Replace a message\",\"description\":\"Replaces a message (only subject, body_text, body_html, is_branding, and recipient_status if ‘reminder’ or ‘thank_you’, can be modified). Public App users need access to the Create/Modify Collectors scope The vendor page shows no body fields for this method.\",\"api\":{\"method\":\"PUT\",\"path\":\"/collectors/{collector_id}/messages/{message_id}\",\"path_params\":{\"collector_id\":\"string\",\"message_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "replaces a message"
+  },
+  {
+   "key": "DELETE /collectors/{collector_id}/messages/{message_id}",
+   "searchable": "DELETE /collectors/{collector_id}/messages/{message_id} Delete a message Deletes a message. Public App users need access to the Create/Modify Collectors scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented. collector_id message_id",
+   "content": "{\"summary\":\"Delete a message\",\"description\":\"Deletes a message. Public App users need access to the Create/Modify Collectors scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/collectors/{collector_id}/messages/{message_id}\",\"path_params\":{\"collector_id\":\"string\",\"message_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a message"
+  },
+  {
+   "key": "PATCH /collectors/{collector_id}/messages/{message_id}",
+   "searchable": "PATCH /collectors/{collector_id}/messages/{message_id} Update a message Modifies a message (only subject, body_text, body_html, is_branding, and recipient_status if ‘reminder’ or ‘thank_you’, can be modified). Public App users need access to the Create/Modify Collectors scope The vendor page shows no body fields for this method. collector_id message_id",
+   "content": "{\"summary\":\"Update a message\",\"description\":\"Modifies a message (only subject, body_text, body_html, is_branding, and recipient_status if ‘reminder’ or ‘thank_you’, can be modified). Public App users need access to the Create/Modify Collectors scope The vendor page shows no body fields for this method.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/collectors/{collector_id}/messages/{message_id}\",\"path_params\":{\"collector_id\":\"string\",\"message_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a message"
+  },
+  {
+   "key": "POST /collectors/{collector_id}/messages/{message_id}/send",
+   "searchable": "POST /collectors/{collector_id}/messages/{message_id}/send Send or schedule to send an existing message to all message recipients Send or schedule to send an existing message to all message recipients. Targeted message must have a `status` of `not_sent`. See /collectors/{id}/messages/{id}/recipients to add recipients to a message and /collectors/{id}/messages to create messages. Public App users need access to the Create/Modify Collectors scope collector_id message_id scheduled_date",
+   "content": "{\"summary\":\"Send or schedule to send an existing message to all message recipients\",\"description\":\"Send or schedule to send an existing message to all message recipients. Targeted message must have a `status` of `not_sent`. See /collectors/{id}/messages/{id}/recipients to add recipients to a message and /collectors/{id}/messages to create messages. Public App users need access to the Create/Modify Collectors scope\",\"api\":{\"method\":\"POST\",\"path\":\"/collectors/{collector_id}/messages/{message_id}/send\",\"path_params\":{\"collector_id\":\"string\",\"message_id\":\"string\"},\"body\":{\"scheduled_date?\":\"string\"}}}",
+   "hitl": true,
+   "label": "sends or schedules to send an existing message to all message recipients"
+  },
+  {
+   "key": "GET /collectors/{collector_id}/messages/{message_id}/recipients",
+   "searchable": "GET /collectors/{collector_id}/messages/{message_id}/recipients Get a list of recipients Returns a list of recipients. Public App users need access to the View Collectors scope collector_id message_id per_page page include sort_order",
+   "content": "{\"summary\":\"Get a list of recipients\",\"description\":\"Returns a list of recipients. Public App users need access to the View Collectors scope\",\"api\":{\"method\":\"GET\",\"path\":\"/collectors/{collector_id}/messages/{message_id}/recipients\",\"path_params\":{\"collector_id\":\"string\",\"message_id\":\"string\"},\"query\":{\"per_page?\":\"integer\",\"page?\":\"integer\",\"include?\":\"string\",\"sort_order?\":[\"asc\",\"dsc\",\"none\"]}}}",
+   "hitl": false,
+   "label": "gets a list of recipients"
+  },
+  {
+   "key": "POST /collectors/{collector_id}/messages/{message_id}/recipients",
+   "searchable": "POST /collectors/{collector_id}/messages/{message_id}/recipients Create a new recipient for the specified message Creates a new recipient for the specified message. See /collectors/{id}/messages/{id}/send for sending. This method only available to messages of type `sms`, or `invite` if they have not already been sent. Public App users need access to the Create/Modify Collectors scope collector_id message_id email phone_number first_name last_name custom_fields extra_fields duplicates contact_id",
+   "content": "{\"summary\":\"Create a new recipient for the specified message\",\"description\":\"Creates a new recipient for the specified message. See /collectors/{id}/messages/{id}/send for sending. This method only available to messages of type `sms`, or `invite` if they have not already been sent. Public App users need access to the Create/Modify Collectors scope\",\"api\":{\"method\":\"POST\",\"path\":\"/collectors/{collector_id}/messages/{message_id}/recipients\",\"path_params\":{\"collector_id\":\"string\",\"message_id\":\"string\"},\"body\":{\"email?\":\"string\",\"phone_number?\":\"string\",\"first_name?\":\"string\",\"last_name?\":\"string\",\"custom_fields?\":{},\"extra_fields?\":{},\"duplicates?\":\"string\",\"contact_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a new recipient for the specified message"
+  },
+  {
+   "key": "POST /collectors/{collector_id}/messages/{message_id}/recipients/bulk",
+   "searchable": "POST /collectors/{collector_id}/messages/{message_id}/recipients/bulk Create multiple recipients Creates multiple recipients. Public App users need access to the Create/Modify Collectors scope collector_id message_id contact_ids contact_list_ids contacts",
+   "content": "{\"summary\":\"Create multiple recipients\",\"description\":\"Creates multiple recipients. Public App users need access to the Create/Modify Collectors scope\",\"api\":{\"method\":\"POST\",\"path\":\"/collectors/{collector_id}/messages/{message_id}/recipients/bulk\",\"path_params\":{\"collector_id\":\"string\",\"message_id\":\"string\"},\"body\":{\"contact_ids?\":[\"any\"],\"contact_list_ids?\":[\"any\"],\"contacts?\":[{\"email?\":\"string\",\"phone_number?\":\"string\",\"first_name?\":\"string\",\"last_name?\":\"string\",\"custom_fields?\":{},\"extra_fields?\":{}}]}}}",
+   "hitl": true,
+   "label": "creates multiple recipients"
+  },
+  {
+   "key": "GET /collectors/{collector_id}/recipients",
+   "searchable": "GET /collectors/{collector_id}/recipients Get a list of recipients Returns a list of recipients. Public App users need access to the View Collectors scope collector_id page per_page include sort_order",
+   "content": "{\"summary\":\"Get a list of recipients\",\"description\":\"Returns a list of recipients. Public App users need access to the View Collectors scope\",\"api\":{\"method\":\"GET\",\"path\":\"/collectors/{collector_id}/recipients\",\"path_params\":{\"collector_id\":\"string\"},\"query\":{\"page?\":\"string\",\"per_page?\":\"string\",\"include?\":\"string\",\"sort_order?\":[\"asc\",\"dsc\",\"none\"]}}}",
+   "hitl": false,
+   "label": "gets a list of recipients"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/collectors/{collector_id}/recipients/{recipient_id}",
+   "searchable": "GET /surveys/{survey_id}/collectors/{collector_id}/recipients/{recipient_id} Get a recipient Returns a recipient. Public App users need access to the View Collectors scope survey_id collector_id recipient_id",
+   "content": "{\"summary\":\"Get a recipient\",\"description\":\"Returns a recipient. Public App users need access to the View Collectors scope\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/collectors/{collector_id}/recipients/{recipient_id}\",\"path_params\":{\"survey_id\":\"string\",\"collector_id\":\"string\",\"recipient_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a recipient"
+  },
+  {
+   "key": "DELETE /surveys/{survey_id}/collectors/{collector_id}/recipients/{recipient_id}",
+   "searchable": "DELETE /surveys/{survey_id}/collectors/{collector_id}/recipients/{recipient_id} Delete a recipient Deletes a recipient. Public App users need access to the Create/Modify Collectors scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented. survey_id collector_id recipient_id",
+   "content": "{\"summary\":\"Delete a recipient\",\"description\":\"Deletes a recipient. Public App users need access to the Create/Modify Collectors scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/surveys/{survey_id}/collectors/{collector_id}/recipients/{recipient_id}\",\"path_params\":{\"survey_id\":\"string\",\"collector_id\":\"string\",\"recipient_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a recipient"
+  },
+  {
+   "key": "GET /collectors/{collector_id}/stats",
+   "searchable": "GET /collectors/{collector_id}/stats Get stats for all messages of a collector Same as /collectors/{collector_id}/messages/{message_id}/stats but returns stats for all messages sent from the collector. collector_id",
+   "content": "{\"summary\":\"Get stats for all messages of a collector\",\"description\":\"Same as /collectors/{collector_id}/messages/{message_id}/stats but returns stats for all messages sent from the collector.\",\"api\":{\"method\":\"GET\",\"path\":\"/collectors/{collector_id}/stats\",\"path_params\":{\"collector_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets stats for all messages of a collector"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/collectors/{collector_id}/messages/{message_id}/stats",
+   "searchable": "GET /surveys/{survey_id}/collectors/{collector_id}/messages/{message_id}/stats Get a stats for a collector’s message Returns a stats for a collector’s message survey_id collector_id message_id",
+   "content": "{\"summary\":\"Get a stats for a collector’s message\",\"description\":\"Returns a stats for a collector’s message\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/collectors/{collector_id}/messages/{message_id}/stats\",\"path_params\":{\"survey_id\":\"string\",\"collector_id\":\"string\",\"message_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a stats for a collector’s message"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/responses",
+   "searchable": "GET /surveys/{survey_id}/responses Get a list of responses Returns a list of responses. Public App users need access to the View Responses scope survey_id custom_variables",
+   "content": "{\"summary\":\"Get a list of responses\",\"description\":\"Returns a list of responses. Public App users need access to the View Responses scope\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/responses\",\"path_params\":{\"survey_id\":\"string\"},\"query\":{\"custom_variables?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of responses"
+  },
+  {
+   "key": "GET /collectors/{collector_id}/responses",
+   "searchable": "GET /collectors/{collector_id}/responses Get a list of responses Returns a list of responses. Public App users need access to the View Responses scope collector_id page per_page start_created_at end_created_at start_modified_at end_modified_at status email first_name last_name ip custom total_time_max total_time_min total_time_units sort_order sort_by custom_variables",
+   "content": "{\"summary\":\"Get a list of responses\",\"description\":\"Returns a list of responses. Public App users need access to the View Responses scope\",\"api\":{\"method\":\"GET\",\"path\":\"/collectors/{collector_id}/responses\",\"path_params\":{\"collector_id\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"start_created_at?\":\"string\",\"end_created_at?\":\"string\",\"start_modified_at?\":\"string\",\"end_modified_at?\":\"string\",\"status?\":\"string\",\"email?\":\"string\",\"first_name?\":\"string\",\"last_name?\":\"string\",\"ip?\":\"string\",\"custom?\":\"string\",\"total_time_max?\":\"integer\",\"total_time_min?\":\"integer\",\"total_time_units?\":\"string\",\"sort_order?\":\"string\",\"sort_by?\":\"string\",\"custom_variables?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of responses"
+  },
+  {
+   "key": "POST /collectors/{collector_id}/responses",
+   "searchable": "POST /collectors/{collector_id}/responses Create a response Creates a response. Public App users need access to the Create/Modify Responses scope collector_id custom_variables custom_value response_status ip_address recipient_id pages",
+   "content": "{\"summary\":\"Create a response\",\"description\":\"Creates a response. Public App users need access to the Create/Modify Responses scope\",\"api\":{\"method\":\"POST\",\"path\":\"/collectors/{collector_id}/responses\",\"path_params\":{\"collector_id\":\"string\"},\"body\":{\"custom_variables?\":{},\"custom_value?\":\"string\",\"response_status?\":\"string\",\"ip_address?\":\"string\",\"recipient_id?\":\"string\",\"pages\":[{\"id\":\"string\",\"questions?\":[{\"id?\":\"string\",\"variable_id?\":\"string\",\"answers?\":[{\"choice_id?\":\"string\",\"row_id?\":\"string\",\"col_id?\":\"string\",\"other_id?\":\"string\",\"text?\":\"string\"}]}]}]}}}",
+   "hitl": true,
+   "label": "creates a response"
+  },
+  {
+   "key": "DELETE /collectors/{collector_id}/responses",
+   "searchable": "DELETE /collectors/{collector_id}/responses Delete all the responses from the Collector Deletes all the responses from the Collector. Public App users need access to the Create/Modify Responses scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented. collector_id",
+   "content": "{\"summary\":\"Delete all the responses from the Collector\",\"description\":\"Deletes all the responses from the Collector. Public App users need access to the Create/Modify Responses scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/collectors/{collector_id}/responses\",\"path_params\":{\"collector_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes all the responses from the Collector"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/responses/bulk",
+   "searchable": "GET /surveys/{survey_id}/responses/bulk List full responses of a survey Same as /collectors/{survey_id}/responses/bulk survey_id custom_variables",
+   "content": "{\"summary\":\"List full responses of a survey\",\"description\":\"Same as /collectors/{survey_id}/responses/bulk\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/responses/bulk\",\"path_params\":{\"survey_id\":\"string\"},\"query\":{\"custom_variables?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists full responses of a survey"
+  },
+  {
+   "key": "GET /collectors/{collector_id}/responses/bulk",
+   "searchable": "GET /collectors/{collector_id}/responses/bulk Get a list of full expanded responses, including answers to all questions Retrieves a list of full expanded responses, including answers to all questions. Public App users need access to the View Response Details scope Note that responses for file upload questions are indicated with an expiring URL. The URL will have a query-string parameter called `Expires` which indicates the epoch timestamp of the expiration. The expiration is about 12 hours from the time of the request. collector_id page per_page simple collector_ids start_created_at end_created_at start_modified_at end_modified_at status email first_name last_name ip custom total_time_max total_time_min total_time_units sort_order sort_by page_ids question_ids custom_variables",
+   "content": "{\"summary\":\"Get a list of full expanded responses, including answers to all questions\",\"description\":\"Retrieves a list of full expanded responses, including answers to all questions. Public App users need access to the View Response Details scope Note that responses for file upload questions are indicated with an expiring URL. The URL will have a query-string parameter called `Expires` which indicates the epoch timestamp of the expiration. The expiration is about 12 hours from the time of the request.\",\"api\":{\"method\":\"GET\",\"path\":\"/collectors/{collector_id}/responses/bulk\",\"path_params\":{\"collector_id\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"simple?\":\"boolean\",\"collector_ids?\":\"string\",\"start_created_at?\":\"string\",\"end_created_at?\":\"string\",\"start_modified_at?\":\"string\",\"end_modified_at?\":\"string\",\"status?\":\"string\",\"email?\":\"string\",\"first_name?\":\"string\",\"last_name?\":\"string\",\"ip?\":\"string\",\"custom?\":\"string\",\"total_time_max?\":\"integer\",\"total_time_min?\":\"integer\",\"total_time_units?\":\"string\",\"sort_order?\":\"string\",\"sort_by?\":\"string\",\"page_ids?\":\"string\",\"question_ids?\":\"string\",\"custom_variables?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of full expanded responses, including answers to all questions"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/responses/{response_id}",
+   "searchable": "GET /surveys/{survey_id}/responses/{response_id} Get a response of a survey Same as GET /collectors/{collector_id}/responses/{response_id} survey_id response_id",
+   "content": "{\"summary\":\"Get a response of a survey\",\"description\":\"Same as GET /collectors/{collector_id}/responses/{response_id}\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/responses/{response_id}\",\"path_params\":{\"survey_id\":\"string\",\"response_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a response of a survey"
+  },
+  {
+   "key": "PUT /surveys/{survey_id}/responses/{response_id}",
+   "searchable": "PUT /surveys/{survey_id}/responses/{response_id} Replace a response of a survey Same as PUT /collectors/{collector_id}/responses/{response_id} The vendor page has no body field table for this method; the body fields here come from its example request. survey_id response_id custom_variables custom_value date_created response_status ip_address recipient_id pages",
+   "content": "{\"summary\":\"Replace a response of a survey\",\"description\":\"Same as PUT /collectors/{collector_id}/responses/{response_id} The vendor page has no body field table for this method; the body fields here come from its example request.\",\"api\":{\"method\":\"PUT\",\"path\":\"/surveys/{survey_id}/responses/{response_id}\",\"path_params\":{\"survey_id\":\"string\",\"response_id\":\"string\"},\"body\":{\"custom_variables?\":{},\"custom_value?\":\"string\",\"date_created?\":\"string\",\"response_status?\":\"string\",\"ip_address?\":\"string\",\"recipient_id?\":\"string\",\"pages?\":[{\"id?\":\"string\",\"questions?\":[{\"id?\":\"string\",\"variable_id?\":\"string\",\"answers?\":[{\"choice_id?\":\"string\",\"row_id?\":\"string\",\"col_id?\":\"string\",\"other_id?\":\"string\",\"text?\":\"string\"}]}]}]}}}",
+   "hitl": true,
+   "label": "replaces a response of a survey"
+  },
+  {
+   "key": "PATCH /surveys/{survey_id}/responses/{response_id}",
+   "searchable": "PATCH /surveys/{survey_id}/responses/{response_id} Update a response of a survey Same as PATCH /collectors/{collector_id}/responses/{response_id} The vendor page has no body field table for this method; the body fields here come from its example request. survey_id response_id custom_variables custom_value date_created response_status ip_address recipient_id pages",
+   "content": "{\"summary\":\"Update a response of a survey\",\"description\":\"Same as PATCH /collectors/{collector_id}/responses/{response_id} The vendor page has no body field table for this method; the body fields here come from its example request.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/surveys/{survey_id}/responses/{response_id}\",\"path_params\":{\"survey_id\":\"string\",\"response_id\":\"string\"},\"body\":{\"custom_variables?\":{},\"custom_value?\":\"string\",\"date_created?\":\"string\",\"response_status?\":\"string\",\"ip_address?\":\"string\",\"recipient_id?\":\"string\",\"pages?\":[{\"id?\":\"string\",\"questions?\":[{\"id?\":\"string\",\"variable_id?\":\"string\",\"answers?\":[{\"choice_id?\":\"string\",\"row_id?\":\"string\",\"col_id?\":\"string\",\"other_id?\":\"string\",\"text?\":\"string\"}]}]}]}}}",
+   "hitl": true,
+   "label": "updates a response of a survey"
+  },
+  {
+   "key": "GET /collectors/{collector_id}/responses/{response_id}",
+   "searchable": "GET /collectors/{collector_id}/responses/{response_id} Get a response Returns a response. Public App users need access to the View Responses scope collector_id response_id",
+   "content": "{\"summary\":\"Get a response\",\"description\":\"Returns a response. Public App users need access to the View Responses scope\",\"api\":{\"method\":\"GET\",\"path\":\"/collectors/{collector_id}/responses/{response_id}\",\"path_params\":{\"collector_id\":\"string\",\"response_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a response"
+  },
+  {
+   "key": "PUT /collectors/{collector_id}/responses/{response_id}",
+   "searchable": "PUT /collectors/{collector_id}/responses/{response_id} Replace a response Replaces a response (same arguments and requirements as `POST` /surveys/{id}/responses). Public App users need access to the Create/Modify Responses scope The vendor page has no body field table for this method; the body fields here come from its example request. collector_id response_id custom_variables custom_value date_created response_status ip_address pages",
+   "content": "{\"summary\":\"Replace a response\",\"description\":\"Replaces a response (same arguments and requirements as `POST` /surveys/{id}/responses). Public App users need access to the Create/Modify Responses scope The vendor page has no body field table for this method; the body fields here come from its example request.\",\"api\":{\"method\":\"PUT\",\"path\":\"/collectors/{collector_id}/responses/{response_id}\",\"path_params\":{\"collector_id\":\"string\",\"response_id\":\"string\"},\"body\":{\"custom_variables?\":{},\"custom_value?\":\"string\",\"date_created?\":\"string\",\"response_status?\":\"string\",\"ip_address?\":\"string\",\"pages?\":[{\"id?\":\"string\",\"questions?\":[{\"id?\":\"string\",\"variable_id?\":\"string\",\"answers?\":[{\"choice_id?\":\"string\",\"row_id?\":\"string\",\"col_id?\":\"string\",\"other_id?\":\"string\",\"text?\":\"string\"}]}]}]}}}",
+   "hitl": true,
+   "label": "replaces a response"
+  },
+  {
+   "key": "DELETE /collectors/{collector_id}/responses/{response_id}",
+   "searchable": "DELETE /collectors/{collector_id}/responses/{response_id} Delete a response Deletes a response. Public App users need access to the Create/Modify Responses scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented. collector_id response_id",
+   "content": "{\"summary\":\"Delete a response\",\"description\":\"Deletes a response. Public App users need access to the Create/Modify Responses scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/collectors/{collector_id}/responses/{response_id}\",\"path_params\":{\"collector_id\":\"string\",\"response_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a response"
+  },
+  {
+   "key": "PATCH /collectors/{collector_id}/responses/{response_id}",
+   "searchable": "PATCH /collectors/{collector_id}/responses/{response_id} Update a response Modifies a response (updates any fields accepted as arguments to `POST` /surveys/{id}/responses). Public App users need access to the Create/Modify Responses scope The vendor page has no body field table for this method; the body fields here come from its example request. collector_id response_id custom_value date_created response_status ip_address pages",
+   "content": "{\"summary\":\"Update a response\",\"description\":\"Modifies a response (updates any fields accepted as arguments to `POST` /surveys/{id}/responses). Public App users need access to the Create/Modify Responses scope The vendor page has no body field table for this method; the body fields here come from its example request.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/collectors/{collector_id}/responses/{response_id}\",\"path_params\":{\"collector_id\":\"string\",\"response_id\":\"string\"},\"body\":{\"custom_value?\":\"string\",\"date_created?\":\"string\",\"response_status?\":\"string\",\"ip_address?\":\"string\",\"pages?\":[{\"id?\":\"string\",\"questions?\":[{\"id?\":\"string\",\"variable_id?\":\"string\",\"answers?\":[{\"choice_id?\":\"string\",\"row_id?\":\"string\",\"col_id?\":\"string\",\"other_id?\":\"string\",\"text?\":\"string\"}]}]}]}}}",
+   "hitl": true,
+   "label": "updates a response"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/responses/{response_id}/details",
+   "searchable": "GET /surveys/{survey_id}/responses/{response_id}/details Get a full response of a survey Same as /collectors/{id}/responses/{id}/details survey_id response_id",
+   "content": "{\"summary\":\"Get a full response of a survey\",\"description\":\"Same as /collectors/{id}/responses/{id}/details\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/responses/{response_id}/details\",\"path_params\":{\"survey_id\":\"string\",\"response_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a full response of a survey"
+  },
+  {
+   "key": "GET /collectors/{collector_id}/responses/{response_id}/details",
+   "searchable": "GET /collectors/{collector_id}/responses/{response_id}/details Retrieve a full expanded response, including answers to all questions Retrieve a full expanded response, including answers to all questions. Public App users need access to the View Response Details scope collector_id response_id page_ids question_ids simple",
+   "content": "{\"summary\":\"Retrieve a full expanded response, including answers to all questions\",\"description\":\"Retrieve a full expanded response, including answers to all questions. Public App users need access to the View Response Details scope\",\"api\":{\"method\":\"GET\",\"path\":\"/collectors/{collector_id}/responses/{response_id}/details\",\"path_params\":{\"collector_id\":\"string\",\"response_id\":\"string\"},\"query\":{\"page_ids?\":\"string\",\"question_ids?\":\"string\",\"simple?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "retrieves a full expanded response, including answers to all questions"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/rollups",
+   "searchable": "GET /surveys/{survey_id}/rollups Get rollups for all questions in a survey Returns rollups for all questions in a survey. Public App users need access to the View Response Details scope survey_id collector_ids start_created_at end_created_at start_modified_at end_modified_at status email first_name last_name ip custom total_time_max total_time_min total_time_units",
+   "content": "{\"summary\":\"Get rollups for all questions in a survey\",\"description\":\"Returns rollups for all questions in a survey. Public App users need access to the View Response Details scope\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/rollups\",\"path_params\":{\"survey_id\":\"string\"},\"query\":{\"collector_ids?\":\"string\",\"start_created_at?\":\"string\",\"end_created_at?\":\"string\",\"start_modified_at?\":\"string\",\"end_modified_at?\":\"string\",\"status?\":\"string\",\"email?\":\"string\",\"first_name?\":\"string\",\"last_name?\":\"string\",\"ip?\":\"string\",\"custom?\":\"string\",\"total_time_max?\":\"string\",\"total_time_min?\":\"string\",\"total_time_units?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets rollups for all questions in a survey"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/pages/{page_id}/rollups",
+   "searchable": "GET /surveys/{survey_id}/pages/{page_id}/rollups Get rollups for a survey page Same as /surveys/{id}/rollups but returns rollups for only the survey page specified. survey_id page_id start_modified_at end_modified_at",
+   "content": "{\"summary\":\"Get rollups for a survey page\",\"description\":\"Same as /surveys/{id}/rollups but returns rollups for only the survey page specified.\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/pages/{page_id}/rollups\",\"path_params\":{\"survey_id\":\"string\",\"page_id\":\"string\"},\"query\":{\"start_modified_at?\":\"string\",\"end_modified_at?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets rollups for a survey page"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/pages/{page_id}/questions/{question_id}/rollups",
+   "searchable": "GET /surveys/{survey_id}/pages/{page_id}/questions/{question_id}/rollups Get rollups for a question Same as /surveys/{id}/rollups but returns rollups for only the survey question specified. survey_id page_id question_id start_modified_at end_modified_at",
+   "content": "{\"summary\":\"Get rollups for a question\",\"description\":\"Same as /surveys/{id}/rollups but returns rollups for only the survey question specified.\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/pages/{page_id}/questions/{question_id}/rollups\",\"path_params\":{\"survey_id\":\"string\",\"page_id\":\"string\",\"question_id\":\"string\"},\"query\":{\"start_modified_at?\":\"string\",\"end_modified_at?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets rollups for a question"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/trends",
+   "searchable": "GET /surveys/{survey_id}/trends Get answer counts for a particular time periods Returns answer counts for a particular time periods. Public App users need access to the View Response Details scope survey_id first_respondent last_respondnet trend_by start_modified_at end_modified_at",
+   "content": "{\"summary\":\"Get answer counts for a particular time periods\",\"description\":\"Returns answer counts for a particular time periods. Public App users need access to the View Response Details scope\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/trends\",\"path_params\":{\"survey_id\":\"string\"},\"query\":{\"first_respondent?\":\"string\",\"last_respondnet?\":\"string\",\"trend_by?\":\"string\",\"start_modified_at?\":\"string\",\"end_modified_at?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets answer counts for a particular time periods"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/pages/{page_id}/trends",
+   "searchable": "GET /surveys/{survey_id}/pages/{page_id}/trends Get trends for a survey page Same as /surveys/{id}/trends but returns trends for only the survey page specified. survey_id page_id start_modified_at end_modified_at",
+   "content": "{\"summary\":\"Get trends for a survey page\",\"description\":\"Same as /surveys/{id}/trends but returns trends for only the survey page specified.\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/pages/{page_id}/trends\",\"path_params\":{\"survey_id\":\"string\",\"page_id\":\"string\"},\"query\":{\"start_modified_at?\":\"string\",\"end_modified_at?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets trends for a survey page"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/pages/{page_id}/questions/{question_id}/trends",
+   "searchable": "GET /surveys/{survey_id}/pages/{page_id}/questions/{question_id}/trends Get trends for a question Same as /surveys/{id}/trends but returns trends for only the survey question specified. survey_id page_id question_id start_modified_at end_modified_at",
+   "content": "{\"summary\":\"Get trends for a question\",\"description\":\"Same as /surveys/{id}/trends but returns trends for only the survey question specified.\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/pages/{page_id}/questions/{question_id}/trends\",\"path_params\":{\"survey_id\":\"string\",\"page_id\":\"string\",\"question_id\":\"string\"},\"query\":{\"start_modified_at?\":\"string\",\"end_modified_at?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets trends for a question"
+  },
+  {
+   "key": "GET /webhooks",
+   "searchable": "GET /webhooks Get a list of webhooks Returns a list of webhooks. Public App users need access to the View Webhooks scope page per_page event_type",
+   "content": "{\"summary\":\"Get a list of webhooks\",\"description\":\"Returns a list of webhooks. Public App users need access to the View Webhooks scope\",\"api\":{\"method\":\"GET\",\"path\":\"/webhooks\",\"query\":{\"page?\":\"string\",\"per_page?\":\"string\",\"event_type?\":[\"response_completed\",\"response_updated\",\"response_disqualified\",\"response_created\",\"response_deleted\",\"response_overquota\",\"collector_created\",\"collector_updated\",\"collector_deleted\",\"survey_created\",\"survey_updated\",\"survey_deleted\",\"app_installed\",\"app_uninstalled\"]}}}",
+   "hitl": false,
+   "label": "gets a list of webhooks"
+  },
+  {
+   "key": "POST /webhooks",
+   "searchable": "POST /webhooks Create a webhook, see below for callback format Create a webhook, see below for callback format. Public App users need access to the Create/Modify Webhooks scope bypass_ping name subscription_url authorization verify_ssl event_type object_type object_ids",
+   "content": "{\"summary\":\"Create a webhook, see below for callback format\",\"description\":\"Create a webhook, see below for callback format. Public App users need access to the Create/Modify Webhooks scope\",\"api\":{\"method\":\"POST\",\"path\":\"/webhooks\",\"query\":{\"bypass_ping?\":\"boolean\"},\"body\":{\"name\":\"string\",\"subscription_url\":\"string\",\"authorization?\":\"string\",\"verify_ssl?\":\"boolean\",\"event_type\":\"string\",\"object_type?\":\"string\",\"object_ids?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "creates a webhook, see below for callback format"
+  },
+  {
+   "key": "GET /webhooks/{webhook_id}",
+   "searchable": "GET /webhooks/{webhook_id} Get a webhook Returns a webhook. Public App users need access to the View Webhooks scope webhook_id",
+   "content": "{\"summary\":\"Get a webhook\",\"description\":\"Returns a webhook. Public App users need access to the View Webhooks scope\",\"api\":{\"method\":\"GET\",\"path\":\"/webhooks/{webhook_id}\",\"path_params\":{\"webhook_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a webhook"
+  },
+  {
+   "key": "PUT /webhooks/{webhook_id}",
+   "searchable": "PUT /webhooks/{webhook_id} Replace a webhook Replaces a webhook (same arguments and requirements as `POST` /webhooks). Public App users need access to the Create/Modify Webhooks scope The vendor page has no body field table for this method; the body fields here come from its example request. webhook_id bypass_ping name subscription_url authorization verify_ssl event_type object_type object_ids",
+   "content": "{\"summary\":\"Replace a webhook\",\"description\":\"Replaces a webhook (same arguments and requirements as `POST` /webhooks). Public App users need access to the Create/Modify Webhooks scope The vendor page has no body field table for this method; the body fields here come from its example request.\",\"api\":{\"method\":\"PUT\",\"path\":\"/webhooks/{webhook_id}\",\"path_params\":{\"webhook_id\":\"string\"},\"query\":{\"bypass_ping?\":\"boolean\"},\"body\":{\"name?\":\"string\",\"subscription_url?\":\"string\",\"authorization?\":\"string\",\"verify_ssl?\":\"boolean\",\"event_type?\":\"string\",\"object_type?\":\"string\",\"object_ids?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "replaces a webhook"
+  },
+  {
+   "key": "DELETE /webhooks/{webhook_id}",
+   "searchable": "DELETE /webhooks/{webhook_id} Delete a webhook Deletes a webhook. Public App users need access to the Create/Modify Webhooks scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented. webhook_id",
+   "content": "{\"summary\":\"Delete a webhook\",\"description\":\"Deletes a webhook. Public App users need access to the Create/Modify Webhooks scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/webhooks/{webhook_id}\",\"path_params\":{\"webhook_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a webhook"
+  },
+  {
+   "key": "PATCH /webhooks/{webhook_id}",
+   "searchable": "PATCH /webhooks/{webhook_id} Update a webhook Modifies a webhook (updates any fields accepted as arguments to `POST` /webhooks, except `app_installed` and `app_uninstalled` event types). Public App users need access to the Create/Modify Webhooks scope webhook_id bypass_ping name subscription_url authorization verify_ssl event_type object_type object_ids",
+   "content": "{\"summary\":\"Update a webhook\",\"description\":\"Modifies a webhook (updates any fields accepted as arguments to `POST` /webhooks, except `app_installed` and `app_uninstalled` event types). Public App users need access to the Create/Modify Webhooks scope\",\"api\":{\"method\":\"PATCH\",\"path\":\"/webhooks/{webhook_id}\",\"path_params\":{\"webhook_id\":\"string\"},\"query\":{\"bypass_ping?\":\"boolean\"},\"body\":{\"name?\":\"string\",\"subscription_url?\":\"string\",\"authorization?\":\"string\",\"verify_ssl?\":\"boolean\",\"event_type?\":\"string\",\"object_type?\":\"string\",\"object_ids?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "updates a webhook"
+  },
+  {
+   "key": "GET /benchmark_bundles",
+   "searchable": "GET /benchmark_bundles Get a list of benchmark bundles you have access to Returns a list of benchmark bundles you have access to page country",
+   "content": "{\"summary\":\"Get a list of benchmark bundles you have access to\",\"description\":\"Returns a list of benchmark bundles you have access to\",\"api\":{\"method\":\"GET\",\"path\":\"/benchmark_bundles\",\"query\":{\"page?\":\"string\",\"country?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets a list of benchmark bundles you have access to"
+  },
+  {
+   "key": "GET /benchmark_bundles/{bundle_id}",
+   "searchable": "GET /benchmark_bundles/{bundle_id} Get the questions and details included in a given bundle Returns the questions and details included in a given bundle bundle_id",
+   "content": "{\"summary\":\"Get the questions and details included in a given bundle\",\"description\":\"Returns the questions and details included in a given bundle\",\"api\":{\"method\":\"GET\",\"path\":\"/benchmark_bundles/{bundle_id}\",\"path_params\":{\"bundle_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the questions and details included in a given bundle"
+  },
+  {
+   "key": "GET /benchmark_bundles/{id}/analyze",
+   "searchable": "GET /benchmark_bundles/{id}/analyze Get the benchmark for the given bundle Returns the benchmark for the given bundle id question_ids percentile_start (optional) percentile_end (optional)",
+   "content": "{\"summary\":\"Get the benchmark for the given bundle\",\"description\":\"Returns the benchmark for the given bundle\",\"api\":{\"method\":\"GET\",\"path\":\"/benchmark_bundles/{id}/analyze\",\"path_params\":{\"id\":\"string\"},\"query\":{\"question_ids?\":\"string\",\"percentile_start (optional)?\":\"integer\",\"percentile_end (optional)?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets the benchmark for the given bundle"
+  },
+  {
+   "key": "GET /surveys/{survey_id}/pages/{page_id}/questions/{question_id}/benchmark",
+   "searchable": "GET /surveys/{survey_id}/pages/{page_id}/questions/{question_id}/benchmark Get the benchmark for the given question Returns the benchmark for the given question survey_id page_id question_id percentile_start (optional) percentile_end (optional)",
+   "content": "{\"summary\":\"Get the benchmark for the given question\",\"description\":\"Returns the benchmark for the given question\",\"api\":{\"method\":\"GET\",\"path\":\"/surveys/{survey_id}/pages/{page_id}/questions/{question_id}/benchmark\",\"path_params\":{\"survey_id\":\"string\",\"page_id\":\"string\",\"question_id\":\"string\"},\"query\":{\"percentile_start (optional)?\":\"integer\",\"percentile_end (optional)?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets the benchmark for the given question"
+  },
+  {
+   "key": "GET /workgroups/{workgroup_id}/members",
+   "searchable": "GET /workgroups/{workgroup_id}/members Get the members in a workgroup Returns the members in a workgroup. Public App users need access to the View Workgroup Members scope workgroup_id page per_page",
+   "content": "{\"summary\":\"Get the members in a workgroup\",\"description\":\"Returns the members in a workgroup. Public App users need access to the View Workgroup Members scope\",\"api\":{\"method\":\"GET\",\"path\":\"/workgroups/{workgroup_id}/members\",\"path_params\":{\"workgroup_id\":\"string\"},\"query\":{\"page?\":\"string\",\"per_page?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the members in a workgroup"
+  },
+  {
+   "key": "POST /workgroups/{workgroup_id}/members",
+   "searchable": "POST /workgroups/{workgroup_id}/members Create a new workgroup member Creates a new workgroup member. Public App users need access to the Create/Modify Workgroup Members scope workgroup_id user_id is_workgroup_owner",
+   "content": "{\"summary\":\"Create a new workgroup member\",\"description\":\"Creates a new workgroup member. Public App users need access to the Create/Modify Workgroup Members scope\",\"api\":{\"method\":\"POST\",\"path\":\"/workgroups/{workgroup_id}/members\",\"path_params\":{\"workgroup_id\":\"string\"},\"body\":{\"user_id?\":\"string\",\"is_workgroup_owner?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates a new workgroup member"
+  },
+  {
+   "key": "POST /workgroups/{workgroup_id}/members/bulk",
+   "searchable": "POST /workgroups/{workgroup_id}/members/bulk Create many new workgroup members Creates many new workgroup members. Public App users need access to the Create/Modify Workgroup Members scope workgroup_id members",
+   "content": "{\"summary\":\"Create many new workgroup members\",\"description\":\"Creates many new workgroup members. Public App users need access to the Create/Modify Workgroup Members scope\",\"api\":{\"method\":\"POST\",\"path\":\"/workgroups/{workgroup_id}/members/bulk\",\"path_params\":{\"workgroup_id\":\"string\"},\"body\":{\"members?\":[{\"user_id?\":\"string\",\"is_workgroup_owner?\":\"boolean\"}]}}}",
+   "hitl": true,
+   "label": "creates many new workgroup members"
+  },
+  {
+   "key": "GET /workgroups/{workgroup_id}/members/{member_id}",
+   "searchable": "GET /workgroups/{workgroup_id}/members/{member_id} Get a member Returns a member. Public App users need access to the View Workgroup Members scope workgroup_id member_id",
+   "content": "{\"summary\":\"Get a member\",\"description\":\"Returns a member. Public App users need access to the View Workgroup Members scope\",\"api\":{\"method\":\"GET\",\"path\":\"/workgroups/{workgroup_id}/members/{member_id}\",\"path_params\":{\"workgroup_id\":\"string\",\"member_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a member"
+  },
+  {
+   "key": "DELETE /workgroups/{workgroup_id}/members/{member_id}",
+   "searchable": "DELETE /workgroups/{workgroup_id}/members/{member_id} Delete a member from a workgroup Deletes a member from a workgroup. Public App users need access to the Create/Modify Workgroup Members scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented. workgroup_id member_id",
+   "content": "{\"summary\":\"Delete a member from a workgroup\",\"description\":\"Deletes a member from a workgroup. Public App users need access to the Create/Modify Workgroup Members scope Listed under Available Methods on the vendor page without its own section, so no parameters or body fields are documented.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/workgroups/{workgroup_id}/members/{member_id}\",\"path_params\":{\"workgroup_id\":\"string\",\"member_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a member from a workgroup"
+  },
+  {
+   "key": "PATCH /workgroups/{workgroup_id}/members/{member_id}",
+   "searchable": "PATCH /workgroups/{workgroup_id}/members/{member_id} Update a workgroup member Modifies a member (updates any fields accepted as arguments to `POST` /workgroups/{workgroup_id}/members). Public App users need access to the Create/Modify Workgroup Members scope workgroup_id member_id is_workgroup_owner",
+   "content": "{\"summary\":\"Update a workgroup member\",\"description\":\"Modifies a member (updates any fields accepted as arguments to `POST` /workgroups/{workgroup_id}/members). Public App users need access to the Create/Modify Workgroup Members scope\",\"api\":{\"method\":\"PATCH\",\"path\":\"/workgroups/{workgroup_id}/members/{member_id}\",\"path_params\":{\"workgroup_id\":\"string\",\"member_id\":\"string\"},\"body\":{\"is_workgroup_owner?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates a workgroup member"
+  },
+  {
+   "key": "GET /organizations",
+   "searchable": "GET /organizations Get properties of your organizations (group, team) that pertain to workgroups functionality Returns properties of your organizations (group, team) that pertain to workgroups functionality. Public App users need access to the View Workgroups scope per_page page",
+   "content": "{\"summary\":\"Get properties of your organizations (group, team) that pertain to workgroups functionality\",\"description\":\"Returns properties of your organizations (group, team) that pertain to workgroups functionality. Public App users need access to the View Workgroups scope\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations\",\"query\":{\"per_page?\":\"string\",\"page?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets properties of your organizations (group, team) that pertain to workgroups…"
+  },
+  {
+   "key": "POST /organizations",
+   "searchable": "POST /organizations Initialize workgroups for your organization Initializes workgroups functionality for your organization (group, team). Only needs to be done once (and is done implicitly the first time a workgroup is created on surveymonkey.com). Public App users need access to the Create/Modify Workgroups scope The vendor page shows no body fields for this method.",
+   "content": "{\"summary\":\"Initialize workgroups for your organization\",\"description\":\"Initializes workgroups functionality for your organization (group, team). Only needs to be done once (and is done implicitly the first time a workgroup is created on surveymonkey.com). Public App users need access to the Create/Modify Workgroups scope The vendor page shows no body fields for this method.\",\"api\":{\"method\":\"POST\",\"path\":\"/organizations\"}}",
+   "hitl": true,
+   "label": "initializes workgroups for your organization"
+  },
+  {
+   "key": "GET /organization/{organization_id}",
+   "searchable": "GET /organization/{organization_id} Get properties of your organization you specify that pertain to workgroups functionality Returns properties of your organization you specify that pertain to workgroups functionality. Public App users need access to the View Workgroups scope organization_id",
+   "content": "{\"summary\":\"Get properties of your organization you specify that pertain to workgroups functionality\",\"description\":\"Returns properties of your organization you specify that pertain to workgroups functionality. Public App users need access to the View Workgroups scope\",\"api\":{\"method\":\"GET\",\"path\":\"/organization/{organization_id}\",\"path_params\":{\"organization_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets properties of your organization you specify that pertain to workgroups functionality"
+  },
+  {
+   "key": "PATCH /organization/{organization_id}",
+   "searchable": "PATCH /organization/{organization_id} Update the workgroups functionality for your organization (group, team) Modifies the workgroups functionality for your organization (group, team). Public App users need access to the Create/Modify Workgroups scope organization_id id default_role_id users_can_create_workgroups updated_at",
+   "content": "{\"summary\":\"Update the workgroups functionality for your organization (group, team)\",\"description\":\"Modifies the workgroups functionality for your organization (group, team). Public App users need access to the Create/Modify Workgroups scope\",\"api\":{\"method\":\"PATCH\",\"path\":\"/organization/{organization_id}\",\"path_params\":{\"organization_id\":\"string\"},\"body\":{\"id?\":\"string\",\"default_role_id?\":\"string\",\"users_can_create_workgroups?\":\"boolean\",\"updated_at?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates the workgroups functionality for your organization (group, team)"
+  },
+  {
+   "key": "GET /roles",
+   "searchable": "GET /roles Get the list of user roles in an organization Returns the list of user roles in an organization. Public App users need access to the View Roles scope per_page page",
+   "content": "{\"summary\":\"Get the list of user roles in an organization\",\"description\":\"Returns the list of user roles in an organization. Public App users need access to the View Roles scope\",\"api\":{\"method\":\"GET\",\"path\":\"/roles\",\"query\":{\"per_page?\":\"string\",\"page?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the list of user roles in an organization"
+  },
+  {
+   "key": "GET /errors",
+   "searchable": "GET /errors Get a list of known errors Returns a list of known errors page per_page",
+   "content": "{\"summary\":\"Get a list of known errors\",\"description\":\"Returns a list of known errors\",\"api\":{\"method\":\"GET\",\"path\":\"/errors\",\"query\":{\"page?\":\"string\",\"per_page?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of known errors"
+  },
+  {
+   "key": "GET /errors/{error_id}",
+   "searchable": "GET /errors/{error_id} Get the details of a known error Returns the details of a known error error_id",
+   "content": "{\"summary\":\"Get the details of a known error\",\"description\":\"Returns the details of a known error\",\"api\":{\"method\":\"GET\",\"path\":\"/errors/{error_id}\",\"path_params\":{\"error_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the details of a known error"
+  }
+ ]
+}

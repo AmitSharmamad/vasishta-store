@@ -1,0 +1,294 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Hacker News API",
+    "version": "v0",
+    "description": "The public Hacker News data in near real time, served from Firebase. Read-only. There is currently no rate limit. The v0 API is a dump of in-memory structures: to count comments or read a thread, load an item, take its `kids` ids and load them."
+  },
+  "servers": [
+    {
+      "url": "https://hacker-news.firebaseio.com/v0"
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/item/{id}.json": {
+      "get": {
+        "operationId": "getItem",
+        "summary": "Get an item",
+        "description": "Stories, comments, jobs, Ask HNs and polls are all items, identified by unique integer ids. Properties (only id is always present): id, deleted (true if deleted), type (job, story, comment, poll or pollopt), by (author's username), time (Unix time), text (comment, story or poll text, HTML), dead, parent (a comment's parent: another comment or the story), poll (a pollopt's poll), kids (ids of the item's comments in ranked display order), url, score (story score or pollopt votes), title (HTML), parts (a poll's pollopts in display order), descendants (total comment count of a story or poll).",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The item's unique id, e.g. 8863."
+          },
+          {
+            "in": "query",
+            "name": "print",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pretty"
+              ]
+            },
+            "description": "Set to `pretty` for indented JSON, as the docs' examples do."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/user/{id}.json": {
+      "get": {
+        "operationId": "getUser",
+        "summary": "Get a user",
+        "description": "Only users that have public activity (comments or story submissions) on the site are available. Properties: id (username), created (Unix time), karma, about (optional self-description, HTML), submitted (list of the user's stories, polls and comments).",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The user's unique username. Case-sensitive. E.g. jl."
+          },
+          {
+            "in": "query",
+            "name": "print",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pretty"
+              ]
+            },
+            "description": "Set to `pretty` for indented JSON, as the docs' examples do."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/maxitem.json": {
+      "get": {
+        "operationId": "getMaxItem",
+        "summary": "Get the largest item id",
+        "description": "The current largest item id. Walk backward from here to discover all items.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "print",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pretty"
+              ]
+            },
+            "description": "Set to `pretty` for indented JSON, as the docs' examples do."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/topstories.json": {
+      "get": {
+        "operationId": "listTopStories",
+        "summary": "List top stories",
+        "description": "Up to 500 top stories (also contains jobs). Answers a JSON array of item ids; read each with /item/{id}.json.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "print",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pretty"
+              ]
+            },
+            "description": "Set to `pretty` for indented JSON, as the docs' examples do."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/newstories.json": {
+      "get": {
+        "operationId": "listNewStories",
+        "summary": "List new stories",
+        "description": "Up to 500 new stories. Answers a JSON array of item ids; read each with /item/{id}.json.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "print",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pretty"
+              ]
+            },
+            "description": "Set to `pretty` for indented JSON, as the docs' examples do."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/beststories.json": {
+      "get": {
+        "operationId": "listBestStories",
+        "summary": "List best stories",
+        "description": "The best stories. Answers a JSON array of item ids; read each with /item/{id}.json.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "print",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pretty"
+              ]
+            },
+            "description": "Set to `pretty` for indented JSON, as the docs' examples do."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/askstories.json": {
+      "get": {
+        "operationId": "listAskStories",
+        "summary": "List Ask HN stories",
+        "description": "Up to 200 of the latest Ask HN stories. Answers a JSON array of item ids; read each with /item/{id}.json.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "print",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pretty"
+              ]
+            },
+            "description": "Set to `pretty` for indented JSON, as the docs' examples do."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/showstories.json": {
+      "get": {
+        "operationId": "listShowStories",
+        "summary": "List Show HN stories",
+        "description": "Up to 200 of the latest Show HN stories. Answers a JSON array of item ids; read each with /item/{id}.json.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "print",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pretty"
+              ]
+            },
+            "description": "Set to `pretty` for indented JSON, as the docs' examples do."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/jobstories.json": {
+      "get": {
+        "operationId": "listJobStories",
+        "summary": "List job stories",
+        "description": "Up to 200 of the latest Job stories. Answers a JSON array of item ids; read each with /item/{id}.json.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "print",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pretty"
+              ]
+            },
+            "description": "Set to `pretty` for indented JSON, as the docs' examples do."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/updates.json": {
+      "get": {
+        "operationId": "getUpdates",
+        "summary": "List changed items and profiles",
+        "description": "The item and profile changes: an object with `items` (ids of changed items) and `profiles` (usernames of changed profiles).",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "print",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pretty"
+              ]
+            },
+            "description": "Set to `pretty` for indented JSON, as the docs' examples do."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  }
+}

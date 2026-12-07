@@ -1,0 +1,354 @@
+---
+openapi: 3.1.0
+info:
+  title: 'WhatsApp Business Cloud API - Groups Join Requests API'
+  version: v23.0
+  description: |
+    The Groups API gives you simple functions to control groups through their lifecycle.
+    
+    When you create a new group, an invite link is created for inviting participants to the group.
+    Since you cannot manually add participants to the group, simply send a message with your invite link to WhatsApp users who you would like to join the group.
+  contact:
+    name: WhatsApp Business API Support
+    url: >
+      https://developers.facebook.com/docs/business-messaging/whatsapp/groups/
+servers:
+  - 
+    url: https://graph.facebook.com
+    description: WhatsApp Business Cloud API
+paths:
+  /{Version}/{group_id}/join_requests:
+    get:
+      responses:
+        200:
+          description: List of join requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        join_request_id:
+                          type: string
+                          description: Join request ID
+                          example: MTY0NjcwNDM1OTU6MTIwMzYzNDA0Njk0MjMzODIw
+                        wa_id:
+                          type: string
+                          description: WhatsApp user ID
+                          example: '16505551234'
+                        creation_timestamp:
+                          type: integer
+                          description: >
+                            Unix timestamp indicating when the join
+                            request was created
+                          example: 1755548877
+                  paging:
+                    $ref: '#/components/schemas/PagingInfo'
+      summary: Get Join Requests
+      description: >
+        Get a list of open join requests for a
+        group
+      operationId: getJoinRequests
+      parameters:
+        - 
+          name: User-Agent
+          in: header
+          description: >
+            The user agent string identifying the
+            client software making the request.
+          required: false
+          schema:
+            type: string
+            default: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            example: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+        - 
+          name: Authorization
+          in: header
+          description: |
+            Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+          required: true
+          schema:
+            type: string
+            example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+            pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+        - 
+          name: Version
+          in: path
+          required: true
+          schema:
+            type: string
+        - 
+          name: group_id
+          in: path
+          description: Group ID
+          required: true
+          schema:
+            type: string
+    post:
+      responses:
+        200:
+          description: Join requests approval response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  messaging_product:
+                    type: string
+                    example: whatsapp
+                  approved_join_requests:
+                    type: array
+                    items:
+                      type: string
+                      description: ID of approved join request
+                  failed_join_requests:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        join_request_id:
+                          type: string
+                        errors:
+                          type: array
+                          items:
+                            $ref: '#/components/schemas/Error'
+                  errors:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Error'
+      summary: Approve Join Requests
+      description: Approve one or more join requests
+      operationId: approveJoinRequests
+      parameters:
+        - 
+          name: User-Agent
+          in: header
+          description: >
+            The user agent string identifying the
+            client software making the request.
+          required: false
+          schema:
+            type: string
+            default: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            example: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+        - 
+          name: Authorization
+          in: header
+          description: |
+            Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+          required: true
+          schema:
+            type: string
+            example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+            pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+        - 
+          name: Content-Type
+          in: header
+          description: Media type of the request body
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+            enum:
+              - application/json
+              - application/x-www-form-urlencoded
+              - multipart/form-data
+        - 
+          name: Version
+          in: path
+          required: true
+          schema:
+            type: string
+        - 
+          name: group_id
+          in: path
+          description: Group ID
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - messaging_product
+                - join_requests
+              properties:
+                messaging_product:
+                  type: string
+                  enum:
+                    - whatsapp
+                join_requests:
+                  type: array
+                  description: Array of join request IDs to approve
+                  items:
+                    type: string
+                    description: Join request ID
+                    example: MTY0NjcwNDM1OTU6MTIwMzYzNDA0Njk0MjMzODIw
+        required: true
+    delete:
+      responses:
+        200:
+          description: Join requests rejection response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  messaging_product:
+                    type: string
+                    example: whatsapp
+                  rejected_join_requests:
+                    type: array
+                    items:
+                      type: string
+                      description: ID of rejected join request
+                  failed_join_requests:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        join_request_id:
+                          type: string
+                        errors:
+                          type: array
+                          items:
+                            $ref: '#/components/schemas/Error'
+                  errors:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Error'
+      summary: Reject Join Requests
+      description: Reject one or more join requests
+      operationId: rejectJoinRequests
+      parameters:
+        - 
+          name: User-Agent
+          in: header
+          description: >
+            The user agent string identifying the
+            client software making the request.
+          required: false
+          schema:
+            type: string
+            default: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            example: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+        - 
+          name: Authorization
+          in: header
+          description: |
+            Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+          required: true
+          schema:
+            type: string
+            example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+            pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+        - 
+          name: Content-Type
+          in: header
+          description: Media type of the request body
+          required: true
+          schema:
+            type: string
+            default: application/json
+            example: application/json
+            enum:
+              - application/json
+              - application/x-www-form-urlencoded
+              - multipart/form-data
+        - 
+          name: Version
+          in: path
+          required: true
+          schema:
+            type: string
+        - 
+          name: group_id
+          in: path
+          description: Group ID
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - messaging_product
+                - join_requests
+              properties:
+                messaging_product:
+                  type: string
+                  enum:
+                    - whatsapp
+                join_requests:
+                  type: array
+                  description: Array of join request IDs to reject
+                  items:
+                    type: string
+                    description: Join request ID
+        required: true
+components:
+  schemas:
+    Error:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: Error code
+        message:
+          type: string
+          description: Error message
+        title:
+          type: string
+          description: Error title
+        error_data:
+          type: object
+          properties:
+            details:
+              type: string
+              description: Error details
+    PagingInfo:
+      type: object
+      properties:
+        cursors:
+          type: object
+          properties:
+            before:
+              type: string
+              description: Before cursor
+            after:
+              type: string
+              description: After cursor
+        previous:
+          type: string
+          description: Previous page URL
+        next:
+          type: string
+          description: Next page URL
+  securitySchemes:
+    bearerAuth:
+      type: http
+      description: |
+        System user access token with whatsapp_business_management permission. Format: Bearer YOUR_SYSTEM_USER_ACCESS_TOKEN
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - 
+    bearerAuth: [ ]

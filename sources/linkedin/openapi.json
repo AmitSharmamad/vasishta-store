@@ -1,0 +1,1229 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "LinkedIn API",
+  "version": "202611",
+  "description": "The parts of the LinkedIn API a developer can reach: sign-in and profile (/v2/userinfo) and sharing (/v2/ugcPosts) are open self-serve products; the versioned /rest APIs (Posts, Images, Comments, Reactions) need the headers Linkedin-Version: YYYYMM and X-Restli-Protocol-Version: 2.0.0, and everything beyond posting as the member needs the Community Management API product, which LinkedIn must approve. Advertising, Sales Navigator, Learning and Talent APIs are partner programs and are not written here."
+ },
+ "servers": [
+  {
+   "url": "https://api.linkedin.com"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "bearerAuth": {
+    "type": "http",
+    "scheme": "bearer"
+   },
+   "oauth2": {
+    "type": "oauth2",
+    "flows": {
+     "authorizationCode": {
+      "authorizationUrl": "https://www.linkedin.com/oauth/v2/authorization",
+      "tokenUrl": "https://www.linkedin.com/oauth/v2/accessToken",
+      "scopes": {
+       "openid": "Use OpenID Connect to authenticate the member (open).",
+       "profile": "The member's lite profile: id, name, picture (open).",
+       "email": "The member's primary email address (open).",
+       "w_member_social": "Post, comment and like on behalf of the member (open, Share on LinkedIn).",
+       "r_member_social": "Read the member's posts, comments and likes (restricted, approved users only).",
+       "w_organization_social": "Post, comment and like on behalf of an organization (Community Management API).",
+       "r_organization_social": "Read organizations' posts, comments and likes (Community Management API).",
+       "w_member_social_feed": "Post, comment and react on behalf of the member (Community Management API).",
+       "r_member_social_feed": "Read posts, reactions and likes on behalf of the member (select developers only).",
+       "w_organization_social_feed": "Post, comment and react on behalf of an organization (Community Management API).",
+       "r_organization_social_feed": "Read organizations' posts, comments and reactions (Community Management API)."
+      }
+     }
+    }
+   }
+  }
+ },
+ "security": [
+  {
+   "bearerAuth": []
+  }
+ ],
+ "paths": {
+  "/v2/userinfo": {
+   "get": {
+    "operationId": "getUserInfo",
+    "summary": "Get the signed-in member's profile (OpenID Connect userinfo)",
+    "description": "Returns sub (the member's identifier, used to build the person URN urn:li:person:{sub}), name, given_name, family_name, picture, locale and, when granted, email and email_verified. Scopes: openid and profile; email for the email fields. Product: Sign In with LinkedIn using OpenID Connect. Open to every developer: add the product in the LinkedIn Developer Portal (self-serve). Limits: 500 requests a day per member, 100,000 per application.",
+    "tags": [
+     "sign-in"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/v2/me": {
+   "get": {
+    "operationId": "getCurrentMemberProfile",
+    "summary": "Get the current member's profile (Profile API)",
+    "description": "Returns the member's id, localized first and last name, headline, vanityName and profilePicture. Needs one of the scopes r_liteprofile, r_basicprofile or r_compliance. The reference says use of the Profile API is restricted to developers approved by LinkedIn; new apps get the same identity from /v2/userinfo. Send X-Restli-Protocol-Version: 2.0.0.",
+    "tags": [
+     "profile"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/v2/ugcPosts": {
+   "post": {
+    "operationId": "createUgcPost",
+    "summary": "Create a share on LinkedIn for a member (UGC Posts API)",
+    "description": "Creates a text, article/URL or image/video share on behalf of the signed-in member. Scope: w_member_social. Product: Share on LinkedIn. Open to every developer: add the product in the LinkedIn Developer Portal (self-serve). Needs the header X-Restli-Protocol-Version: 2.0.0. Answers 201 Created; the new post's ID is in the X-RestLi-Id response header. For an image or video, first register the upload with POST /v2/assets?action=registerUpload, upload the bytes to the returned uploadUrl, then use the asset URN in media. Limits: 150 requests a day per member, 100,000 per application.",
+    "tags": [
+     "share"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "author": {
+          "type": "string",
+          "description": "Person URN of the member creating the share, e.g. urn:li:person:8675309."
+         },
+         "lifecycleState": {
+          "type": "string",
+          "description": "Always PUBLISHED when creating a share.",
+          "enum": [
+           "PUBLISHED"
+          ]
+         },
+         "specificContent": {
+          "type": "object",
+          "description": "The content of the share.",
+          "required": [
+           "com.linkedin.ugc.ShareContent"
+          ],
+          "properties": {
+           "com.linkedin.ugc.ShareContent": {
+            "type": "object",
+            "required": [
+             "shareCommentary",
+             "shareMediaCategory"
+            ],
+            "properties": {
+             "shareCommentary": {
+              "type": "object",
+              "description": "The primary content (text) of the share.",
+              "properties": {
+               "text": {
+                "type": "string",
+                "description": "The text of the share."
+               }
+              }
+             },
+             "shareMediaCategory": {
+              "type": "string",
+              "description": "NONE: text only. ARTICLE: the share contains a URL. IMAGE: the share contains an image. VIDEO: the share contains a video.",
+              "enum": [
+               "NONE",
+               "ARTICLE",
+               "IMAGE",
+               "VIDEO"
+              ]
+             },
+             "media": {
+              "type": "array",
+              "description": "The media assets, when shareMediaCategory is ARTICLE, IMAGE or VIDEO.",
+              "items": {
+               "type": "object",
+               "required": [
+                "status"
+               ],
+               "properties": {
+                "status": {
+                 "type": "string",
+                 "description": "Must be READY.",
+                 "enum": [
+                  "READY"
+                 ]
+                },
+                "description": {
+                 "type": "object",
+                 "description": "A short description of the image or article.",
+                 "properties": {
+                  "text": {
+                   "type": "string",
+                   "description": "The description text."
+                  }
+                 }
+                },
+                "media": {
+                 "type": "string",
+                 "description": "DigitalMediaAsset URN of the uploaded image or video. Not needed for an article."
+                },
+                "originalUrl": {
+                 "type": "string",
+                 "description": "The URL of the article to share."
+                },
+                "title": {
+                 "type": "object",
+                 "description": "A title for the image or article.",
+                 "properties": {
+                  "text": {
+                   "type": "string",
+                   "description": "The title text."
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         "visibility": {
+          "type": "object",
+          "description": "Visibility restrictions for the share.",
+          "required": [
+           "com.linkedin.ugc.MemberNetworkVisibility"
+          ],
+          "properties": {
+           "com.linkedin.ugc.MemberNetworkVisibility": {
+            "type": "string",
+            "description": "CONNECTIONS: 1st-degree connections only. PUBLIC: anyone on LinkedIn.",
+            "enum": [
+             "CONNECTIONS",
+             "PUBLIC"
+            ]
+           }
+          }
+         }
+        },
+        "required": [
+         "author",
+         "lifecycleState",
+         "specificContent",
+         "visibility"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/v2/assets": {
+   "post": {
+    "operationId": "registerAssetUpload",
+    "summary": "Register an image or video upload for a share (Assets API)",
+    "description": "First step of an image or video share with Share on LinkedIn: call with action=registerUpload. The answer's value.uploadMechanism holds an uploadUrl and value.asset the asset URN. Then upload the file's bytes to uploadUrl (a separate request to that URL, with the same bearer token) and use the asset URN in the ugcPosts media field. Scope: w_member_social. Open to every developer: add the product in the LinkedIn Developer Portal (self-serve). Send X-Restli-Protocol-Version: 2.0.0.",
+    "tags": [
+     "share"
+    ],
+    "parameters": [
+     {
+      "in": "query",
+      "name": "action",
+      "required": true,
+      "description": "Must be registerUpload.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "registerUpload"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "registerUploadRequest": {
+          "type": "object",
+          "required": [
+           "recipes",
+           "owner",
+           "serviceRelationships"
+          ],
+          "properties": {
+           "recipes": {
+            "type": "array",
+            "description": "The kind of content.",
+            "items": {
+             "type": "string",
+             "enum": [
+              "urn:li:digitalmediaRecipe:feedshare-image",
+              "urn:li:digitalmediaRecipe:feedshare-video"
+             ]
+            }
+           },
+           "owner": {
+            "type": "string",
+            "description": "Person URN of the member, e.g. urn:li:person:8675309."
+           },
+           "serviceRelationships": {
+            "type": "array",
+            "description": "Always one entry with relationshipType OWNER and identifier urn:li:userGeneratedContent.",
+            "items": {
+             "type": "object",
+             "properties": {
+              "relationshipType": {
+               "type": "string",
+               "description": "OWNER.",
+               "enum": [
+                "OWNER"
+               ]
+              },
+              "identifier": {
+               "type": "string",
+               "description": "urn:li:userGeneratedContent.",
+               "enum": [
+                "urn:li:userGeneratedContent"
+               ]
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "required": [
+         "registerUploadRequest"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/rest/posts": {
+   "post": {
+    "operationId": "createPost",
+    "summary": "Create a post for a member or an organization (Posts API)",
+    "description": "Creates an organic post: text only, with an image, video or document, an article, or a reshare (set reshareContext.parent). Answers 201; the post's URN (urn:li:share:{id} or urn:li:ugcPost:{id}) is in the x-restli-id response header. Scopes: w_member_social to post as the member, w_organization_social to post as an organization the member administers. The Posts API replaces ugcPosts. Needs the headers Linkedin-Version: <YYYYMM> (for example 202611) and X-Restli-Protocol-Version: 2.0.0. URNs placed in the path or query must be URL-encoded (urn:li:share:123 becomes urn%3Ali%3Ashare%3A123). Access: w_member_social is open (Share on LinkedIn product); w_organization_social needs the Community Management API, which LinkedIn must approve.",
+    "tags": [
+     "posts"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "author": {
+          "type": "string",
+          "description": "URN of the author: urn:li:person:{id} or urn:li:organization:{id}."
+         },
+         "commentary": {
+          "type": "string",
+          "description": "The text of the post. Mentions and hashtags use the Posts commentary format."
+         },
+         "visibility": {
+          "type": "string",
+          "description": "Who can see the post. The reference's examples use PUBLIC."
+         },
+         "distribution": {
+          "type": "object",
+          "description": "Where the post is distributed.",
+          "properties": {
+           "feedDistribution": {
+            "type": "string",
+            "description": "MAIN_FEED for the main feed; NONE for a dark post.",
+            "enum": [
+             "MAIN_FEED",
+             "NONE"
+            ]
+           },
+           "targetEntities": {
+            "type": "array",
+            "description": "Targeting facets for a targeted organic post (audience must exceed 300 members); one object holding arrays of URNs such as geoLocations and seniorities. Empty for no targeting.",
+            "items": {
+             "type": "object"
+            }
+           },
+           "thirdPartyDistributionChannels": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            },
+            "description": "Third-party channels; empty in the reference's examples."
+           }
+          }
+         },
+         "content": {
+          "type": "object",
+          "description": "What the post carries besides text. One of media or article.",
+          "properties": {
+           "media": {
+            "type": "object",
+            "description": "An uploaded image, video or document.",
+            "properties": {
+             "id": {
+              "type": "string",
+              "description": "URN of the asset: urn:li:image:{id}, urn:li:video:{id} or urn:li:document:{id}."
+             },
+             "title": {
+              "type": "string",
+              "description": "Title of the media."
+             }
+            }
+           },
+           "article": {
+            "type": "object",
+            "description": "An article link. URL scraping is not done: set the fields yourself.",
+            "properties": {
+             "source": {
+              "type": "string",
+              "description": "URL of the article."
+             },
+             "thumbnail": {
+              "type": "string",
+              "description": "Image URN (urn:li:image:{id}) of the thumbnail, uploaded with the Images API."
+             },
+             "title": {
+              "type": "string",
+              "description": "Title of the article."
+             },
+             "description": {
+              "type": "string",
+              "description": "Description of the article."
+             }
+            }
+           }
+          }
+         },
+         "lifecycleState": {
+          "type": "string",
+          "description": "PUBLISHED is the only value accepted on creation.",
+          "enum": [
+           "PUBLISHED"
+          ]
+         },
+         "isReshareDisabledByAuthor": {
+          "type": "boolean",
+          "description": "Whether resharing of the post is disabled."
+         },
+         "reshareContext": {
+          "type": "object",
+          "description": "Set to reshare an existing post.",
+          "properties": {
+           "parent": {
+            "type": "string",
+            "description": "URN of the post being reshared (urn:li:share:{id} or urn:li:ugcPost:{id})."
+           }
+          }
+         }
+        },
+        "required": [
+         "author",
+         "commentary",
+         "visibility",
+         "distribution",
+         "lifecycleState"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "get": {
+    "operationId": "findPosts",
+    "summary": "List posts by author, by ad account, or by a list of URNs (Posts API)",
+    "description": "Three documented uses of GET /rest/posts. (1) Find by author: q=author with author=<encoded person or organization URN>, paged with start and count, sorted by sortBy; send the header X-RestLi-Method: FINDER. Posts of a member need r_member_social (restricted, approved users only); posts of an organization need r_organization_social. (2) Find by sponsored account: q=dscAdAccount with dscAdAccount and dscAdTypes; header X-RestLi-Method: FINDER. (3) Batch get: ids=List(<encoded URN>,<encoded URN>) with the header X-RestLi-Method: BATCH_GET. A page may hold fewer than count items even when more exist; follow the next link in paging.links. Needs the headers Linkedin-Version: <YYYYMM> (for example 202611) and X-Restli-Protocol-Version: 2.0.0. URNs placed in the path or query must be URL-encoded (urn:li:share:123 becomes urn%3Ali%3Ashare%3A123). Needs LinkedIn approval: these scopes come only with the Community Management API product (a vetted product with a Development tier and a Standard tier), requested in the Developer Portal.",
+    "tags": [
+     "posts"
+    ],
+    "parameters": [
+     {
+      "in": "query",
+      "name": "q",
+      "required": false,
+      "description": "The finder to use: author or dscAdAccount. Leave out for a batch get.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "author",
+        "dscAdAccount"
+       ]
+      }
+     },
+     {
+      "in": "query",
+      "name": "author",
+      "required": false,
+      "description": "With q=author: URL-encoded person URN or organization URN of the posts' author.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "dscAdAccount",
+      "required": false,
+      "description": "With q=dscAdAccount: URL-encoded sponsored account URN associated with the posts.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "dscAdTypes",
+      "required": false,
+      "description": "With q=dscAdAccount: a Rest.li list of content types, e.g. List(STANDARD,VIDEO).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "ids",
+      "required": false,
+      "description": "For a batch get: a Rest.li list of URL-encoded post URNs, List({urn},{urn}).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "viewContext",
+      "required": false,
+      "description": "READER (default) is the published version a general audience sees; AUTHOR is the latest version, which may be DRAFT, PUBLISHED or PROCESSING.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "READER",
+        "AUTHOR"
+       ]
+      }
+     },
+     {
+      "in": "query",
+      "name": "start",
+      "required": false,
+      "description": "Index of the first item wanted. Default 0.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "description": "Items per page. Default 10, maximum 100.",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "sortBy",
+      "required": false,
+      "description": "Sort order, descending: LAST_MODIFIED (default) or CREATED.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "LAST_MODIFIED",
+        "CREATED"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/rest/posts/{postUrn}": {
+   "get": {
+    "operationId": "getPost",
+    "summary": "Get a post by URN (Posts API)",
+    "description": "Returns one post: author, commentary, content, visibility, distribution, lifecycleState, createdAt, publishedAt, lastModifiedAt and, for sponsored content, adContext. Needs r_member_social (restricted) for a member's post or r_organization_social for an organization's. Needs the headers Linkedin-Version: <YYYYMM> (for example 202611) and X-Restli-Protocol-Version: 2.0.0. URNs placed in the path or query must be URL-encoded (urn:li:share:123 becomes urn%3Ali%3Ashare%3A123). Needs LinkedIn approval: these scopes come only with the Community Management API product (a vetted product with a Development tier and a Standard tier), requested in the Developer Portal.",
+    "tags": [
+     "posts"
+    ],
+    "parameters": [
+     {
+      "in": "path",
+      "name": "postUrn",
+      "required": true,
+      "description": "URL-encoded ugcPost URN (urn:li:ugcPost:{id}) or share URN (urn:li:share:{id}).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "viewContext",
+      "required": false,
+      "description": "READER (default) is the published version a general audience sees; AUTHOR is the latest version, which may be DRAFT, PUBLISHED or PROCESSING.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "READER",
+        "AUTHOR"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "post": {
+    "operationId": "updatePost",
+    "summary": "Update a post (Posts API partial update)",
+    "description": "Partially updates a post. Send the header X-RestLi-Method: PARTIAL_UPDATE. Only commentary, contentCallToActionLabel, contentLandingPage, lifecycleState and adContext (dscName, dscStatus) can be changed. Answers 204. Scopes: w_member_social or w_organization_social. Needs the headers Linkedin-Version: <YYYYMM> (for example 202611) and X-Restli-Protocol-Version: 2.0.0. URNs placed in the path or query must be URL-encoded (urn:li:share:123 becomes urn%3Ali%3Ashare%3A123).",
+    "tags": [
+     "posts"
+    ],
+    "parameters": [
+     {
+      "in": "path",
+      "name": "postUrn",
+      "required": true,
+      "description": "URL-encoded ugcPost URN (urn:li:ugcPost:{id}) or share URN (urn:li:share:{id}).",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "patch": {
+          "type": "object",
+          "description": "The changes, in Rest.li patch form.",
+          "properties": {
+           "$set": {
+            "type": "object",
+            "description": "Top-level fields to set.",
+            "properties": {
+             "commentary": {
+              "type": "string",
+              "description": "The new text of the post."
+             },
+             "contentCallToActionLabel": {
+              "type": "string",
+              "description": "The call-to-action label, e.g. LEARN_MORE."
+             },
+             "contentLandingPage": {
+              "type": "string",
+              "description": "URL of the landing page."
+             },
+             "lifecycleState": {
+              "type": "string",
+              "description": "The state of the content."
+             }
+            }
+           },
+           "adContext": {
+            "type": "object",
+            "description": "Changes to sponsored-content fields.",
+            "properties": {
+             "$set": {
+              "type": "object",
+              "properties": {
+               "dscName": {
+                "type": "string",
+                "description": "New name of the sponsored content."
+               },
+               "dscStatus": {
+                "type": "string",
+                "description": "New status of the sponsored content."
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "required": [
+         "patch"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deletePost",
+    "summary": "Delete a post (Posts API)",
+    "description": "Deletes a post. Deletion is idempotent: deleting an already deleted post also answers 204. Batch delete is not supported. The reference's sample sends the header X-RestLi-Method: DELETE. Scopes: w_member_social or w_organization_social. Needs the headers Linkedin-Version: <YYYYMM> (for example 202611) and X-Restli-Protocol-Version: 2.0.0. URNs placed in the path or query must be URL-encoded (urn:li:share:123 becomes urn%3Ali%3Ashare%3A123).",
+    "tags": [
+     "posts"
+    ],
+    "parameters": [
+     {
+      "in": "path",
+      "name": "postUrn",
+      "required": true,
+      "description": "URL-encoded ugcPost URN (urn:li:ugcPost:{id}) or share URN (urn:li:share:{id}).",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/rest/images": {
+   "post": {
+    "operationId": "initializeImageUpload",
+    "summary": "Initialize an image upload (Images API)",
+    "description": "Registers an upcoming image upload: call with action=initializeUpload. The answer's value holds uploadUrl, uploadUrlExpiresAt and image (the image URN, urn:li:image:{id}). Upload the image bytes to uploadUrl in a separate request, then use the URN as content.media.id of a post. The Images API replaces the Assets API. Needs the headers Linkedin-Version: <YYYYMM> (for example 202611) and X-Restli-Protocol-Version: 2.0.0. URNs placed in the path or query must be URL-encoded (urn:li:share:123 becomes urn%3Ali%3Ashare%3A123).",
+    "tags": [
+     "images"
+    ],
+    "parameters": [
+     {
+      "in": "query",
+      "name": "action",
+      "required": true,
+      "description": "Must be initializeUpload.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "initializeUpload"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "initializeUploadRequest": {
+          "type": "object",
+          "required": [
+           "owner"
+          ],
+          "properties": {
+           "owner": {
+            "type": "string",
+            "description": "URN of the owner: urn:li:organization:{id} or urn:li:person:{id}."
+           }
+          }
+         }
+        },
+        "required": [
+         "initializeUploadRequest"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/rest/images/{imageUrn}": {
+   "get": {
+    "operationId": "getImage",
+    "summary": "Get an image by URN (Images API)",
+    "description": "Returns an image asset's details, such as downloadUrl, downloadUrlExpiresAt, aspect ratio and status. Needs the headers Linkedin-Version: <YYYYMM> (for example 202611) and X-Restli-Protocol-Version: 2.0.0. URNs placed in the path or query must be URL-encoded (urn:li:share:123 becomes urn%3Ali%3Ashare%3A123).",
+    "tags": [
+     "images"
+    ],
+    "parameters": [
+     {
+      "in": "path",
+      "name": "imageUrn",
+      "required": true,
+      "description": "The image URN, urn:li:image:{id}.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/rest/socialActions/{entityUrn}/comments": {
+   "get": {
+    "operationId": "listComments",
+    "summary": "List the comments on a post or on a comment (Comments API)",
+    "description": "Returns the comments on a share, ugcPost or comment (for nested comments, give the comment's URN). Scopes: r_organization_social_feed, or r_member_social_feed (restricted to select developers). Needs the headers Linkedin-Version: <YYYYMM> (for example 202611) and X-Restli-Protocol-Version: 2.0.0. URNs placed in the path or query must be URL-encoded (urn:li:share:123 becomes urn%3Ali%3Ashare%3A123). Needs LinkedIn approval: these scopes come only with the Community Management API product (a vetted product with a Development tier and a Standard tier), requested in the Developer Portal.",
+    "tags": [
+     "comments"
+    ],
+    "parameters": [
+     {
+      "in": "path",
+      "name": "entityUrn",
+      "required": true,
+      "description": "URL-encoded share URN, ugcPost URN or comment URN the comments are on.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "post": {
+    "operationId": "createComment",
+    "summary": "Create a comment on a post or on a comment (Comments API)",
+    "description": "Adds a comment. For a nested comment, set parentComment to the parent's composite URN. The new comment's ID is in the response header and the body holds its URN. Scopes: w_member_social_feed to comment as the member, w_organization_social_feed to comment as an organization. Needs the headers Linkedin-Version: <YYYYMM> (for example 202611) and X-Restli-Protocol-Version: 2.0.0. URNs placed in the path or query must be URL-encoded (urn:li:share:123 becomes urn%3Ali%3Ashare%3A123). Needs LinkedIn approval: these scopes come only with the Community Management API product (a vetted product with a Development tier and a Standard tier), requested in the Developer Portal.",
+    "tags": [
+     "comments"
+    ],
+    "parameters": [
+     {
+      "in": "path",
+      "name": "entityUrn",
+      "required": true,
+      "description": "URL-encoded share URN, ugcPost URN or comment URN the comments are on.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "actor": {
+          "type": "string",
+          "description": "URN of the entity authoring the comment: urn:li:person:{id} or urn:li:organization:{id}."
+         },
+         "object": {
+          "type": "string",
+          "description": "URN of the share, ugcPost or activity that contains the comment."
+         },
+         "message": {
+          "type": "object",
+          "description": "The comment's text; may carry attributes such as links to people and organizations.",
+          "properties": {
+           "text": {
+            "type": "string",
+            "description": "The text of the comment."
+           }
+          },
+          "required": [
+           "text"
+          ]
+         },
+         "content": {
+          "type": "array",
+          "description": "Content of the comment, such as an image.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "entity": {
+             "type": "object",
+             "properties": {
+              "image": {
+               "type": "string",
+               "description": "Image URN, urn:li:image:{id}."
+              }
+             }
+            }
+           }
+          }
+         },
+         "parentComment": {
+          "type": "string",
+          "description": "For a nested comment: composite URN of the parent, urn:li:comment:({activity URN},{comment ID})."
+         }
+        },
+        "required": [
+         "actor",
+         "message"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/rest/socialActions/{entityUrn}/comments/{commentId}": {
+   "get": {
+    "operationId": "getComment",
+    "summary": "Get a comment (Comments API)",
+    "description": "Returns one comment on a share, ugcPost or comment. Scopes: r_organization_social_feed, or r_member_social_feed (restricted). Needs the headers Linkedin-Version: <YYYYMM> (for example 202611) and X-Restli-Protocol-Version: 2.0.0. URNs placed in the path or query must be URL-encoded (urn:li:share:123 becomes urn%3Ali%3Ashare%3A123). Needs LinkedIn approval: these scopes come only with the Community Management API product (a vetted product with a Development tier and a Standard tier), requested in the Developer Portal.",
+    "tags": [
+     "comments"
+    ],
+    "parameters": [
+     {
+      "in": "path",
+      "name": "entityUrn",
+      "required": true,
+      "description": "URL-encoded share URN, ugcPost URN or comment URN the comments are on.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "commentId",
+      "required": true,
+      "description": "The comment's ID.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "post": {
+    "operationId": "updateComment",
+    "summary": "Edit a comment (Comments API partial update)",
+    "description": "Edits a comment's message; only the text and attributes of message can change. Send the header X-RestLi-Method: PARTIAL_UPDATE. Needs the headers Linkedin-Version: <YYYYMM> (for example 202611) and X-Restli-Protocol-Version: 2.0.0. URNs placed in the path or query must be URL-encoded (urn:li:share:123 becomes urn%3Ali%3Ashare%3A123). Needs LinkedIn approval: these scopes come only with the Community Management API product (a vetted product with a Development tier and a Standard tier), requested in the Developer Portal.",
+    "tags": [
+     "comments"
+    ],
+    "parameters": [
+     {
+      "in": "path",
+      "name": "entityUrn",
+      "required": true,
+      "description": "URL-encoded share URN, ugcPost URN or comment URN the comments are on.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "commentId",
+      "required": true,
+      "description": "The comment's ID.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "actor",
+      "required": false,
+      "description": "URL-encoded organization URN; only when editing the comment as an organization.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "patch": {
+          "type": "object",
+          "properties": {
+           "message": {
+            "type": "object",
+            "properties": {
+             "$set": {
+              "type": "object",
+              "properties": {
+               "text": {
+                "type": "string",
+                "description": "The new text of the comment."
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "required": [
+         "patch"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteComment",
+    "summary": "Delete a comment (Comments API)",
+    "description": "Deletes a comment. Needs the headers Linkedin-Version: <YYYYMM> (for example 202611) and X-Restli-Protocol-Version: 2.0.0. URNs placed in the path or query must be URL-encoded (urn:li:share:123 becomes urn%3Ali%3Ashare%3A123). Needs LinkedIn approval: these scopes come only with the Community Management API product (a vetted product with a Development tier and a Standard tier), requested in the Developer Portal.",
+    "tags": [
+     "comments"
+    ],
+    "parameters": [
+     {
+      "in": "path",
+      "name": "entityUrn",
+      "required": true,
+      "description": "URL-encoded share URN, ugcPost URN or comment URN the comments are on.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "commentId",
+      "required": true,
+      "description": "The comment's ID.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "actor",
+      "required": false,
+      "description": "URL-encoded organization URN; only when deleting the comment as an organization.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/rest/reactions": {
+   "post": {
+    "operationId": "createReaction",
+    "summary": "Create a reaction on a post or a comment (Reactions API)",
+    "description": "Reacts to a share, ugcPost or comment as the actor. Answers 201 with the reaction. MAYBE is deprecated and answers 400. Scopes: w_member_social_feed or w_organization_social_feed. Needs the headers Linkedin-Version: <YYYYMM> (for example 202611) and X-Restli-Protocol-Version: 2.0.0. URNs placed in the path or query must be URL-encoded (urn:li:share:123 becomes urn%3Ali%3Ashare%3A123). Needs LinkedIn approval: these scopes come only with the Community Management API product (a vetted product with a Development tier and a Standard tier), requested in the Developer Portal.",
+    "tags": [
+     "reactions"
+    ],
+    "parameters": [
+     {
+      "in": "query",
+      "name": "actor",
+      "required": true,
+      "description": "URL-encoded person URN or organization URN that reacts.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "root": {
+          "type": "string",
+          "description": "Unencoded URN of what is reacted to: the activity URN of a share, a share URN, a ugcPost URN, or a comment URN."
+         },
+         "reactionType": {
+          "type": "string",
+          "description": "LIKE (Like), PRAISE (Celebrate), EMPATHY (Love), INTEREST (Insightful), APPRECIATION (Support), ENTERTAINMENT (Funny).",
+          "enum": [
+           "LIKE",
+           "PRAISE",
+           "EMPATHY",
+           "INTEREST",
+           "APPRECIATION",
+           "ENTERTAINMENT"
+          ]
+         }
+        },
+        "required": [
+         "root",
+         "reactionType"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/rest/reactions/(entity:{entityUrn})": {
+   "get": {
+    "operationId": "listReactions",
+    "summary": "List the reactions on a post or a comment (Reactions API)",
+    "description": "Returns the reactions on an entity, paged (paging.start, count, total). Scopes: r_organization_social_feed, or r_member_social_feed (restricted). Needs the headers Linkedin-Version: <YYYYMM> (for example 202611) and X-Restli-Protocol-Version: 2.0.0. URNs placed in the path or query must be URL-encoded (urn:li:share:123 becomes urn%3Ali%3Ashare%3A123). Needs LinkedIn approval: these scopes come only with the Community Management API product (a vetted product with a Development tier and a Standard tier), requested in the Developer Portal.",
+    "tags": [
+     "reactions"
+    ],
+    "parameters": [
+     {
+      "in": "path",
+      "name": "entityUrn",
+      "required": true,
+      "description": "URL-encoded URN of the share, ugcPost or comment.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "q",
+      "required": true,
+      "description": "Must be entity.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "entity"
+       ]
+      }
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "description": "(value:CHRONOLOGICAL), (value:REVERSE_CHRONOLOGICAL) (default) or (value:RELEVANCE).",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/rest/reactions/(actor:{actorUrn},entity:{entityUrn})": {
+   "get": {
+    "operationId": "getReaction",
+    "summary": "Get one actor's reaction on a post or a comment (Reactions API)",
+    "description": "Returns the reaction a person or organization left on an entity. Needs the headers Linkedin-Version: <YYYYMM> (for example 202611) and X-Restli-Protocol-Version: 2.0.0. URNs placed in the path or query must be URL-encoded (urn:li:share:123 becomes urn%3Ali%3Ashare%3A123). Needs LinkedIn approval: these scopes come only with the Community Management API product (a vetted product with a Development tier and a Standard tier), requested in the Developer Portal.",
+    "tags": [
+     "reactions"
+    ],
+    "parameters": [
+     {
+      "in": "path",
+      "name": "actorUrn",
+      "required": true,
+      "description": "URL-encoded person URN or organization URN.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "entityUrn",
+      "required": true,
+      "description": "URL-encoded share URN, ugcPost URN or comment URN.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteReaction",
+    "summary": "Delete a reaction (Reactions API)",
+    "description": "Removes the actor's reaction from the entity. Answers 204 No Content. Needs the headers Linkedin-Version: <YYYYMM> (for example 202611) and X-Restli-Protocol-Version: 2.0.0. URNs placed in the path or query must be URL-encoded (urn:li:share:123 becomes urn%3Ali%3Ashare%3A123). Needs LinkedIn approval: these scopes come only with the Community Management API product (a vetted product with a Development tier and a Standard tier), requested in the Developer Portal.",
+    "tags": [
+     "reactions"
+    ],
+    "parameters": [
+     {
+      "in": "path",
+      "name": "actorUrn",
+      "required": true,
+      "description": "URL-encoded person URN or organization URN.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "entityUrn",
+      "required": true,
+      "description": "URL-encoded share URN, ugcPost URN or comment URN.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ }
+}

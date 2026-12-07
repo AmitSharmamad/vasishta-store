@@ -1,0 +1,834 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://vehicle.api.smartcar.com/v3",
+  "version": "3.0.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "vehicle.api.smartcar.com",
+   "iam.smartcar.com"
+  ],
+  "allowed_headers": [
+   "sc-user-id",
+   "Prefer"
+  ],
+  "type": "oauth",
+  "grant": "client_credentials",
+  "token_url": "https://iam.smartcar.com/oauth2/token"
+ },
+ "documents": [
+  {
+   "key": "GET /connections",
+   "searchable": "GET /connections List connections Get all vehicle connections for the application, with optional filters for user ID, vehicle ID, mode, user external ID, and connection status. Results are paginated. filter[userId] filter[vehicleId] filter[vehicle.mode] filter[user.externalId] filter[status.name] page[number] page[size]",
+   "content": "{\"summary\":\"List connections\",\"description\":\"Get all vehicle connections for the application, with optional filters for user ID, vehicle ID, mode, user external ID, and connection status. Results are paginated.\",\"api\":{\"method\":\"GET\",\"path\":\"/connections\",\"query\":{\"filter[userId]?\":\"string\",\"filter[vehicleId]?\":\"string\",\"filter[vehicle.mode]?\":[\"live\",\"simulated\"],\"filter[user.externalId]?\":\"string\",\"filter[status.name]?\":[\"ACTIVE\",\"DEGRADED\",\"DISABLED\"],\"page[number]?\":\"integer\",\"page[size]?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists connections"
+  },
+  {
+   "key": "GET /connections/{connectionId}",
+   "searchable": "GET /connections/{connectionId} Get connection Get a specific user/vehicle connection for the application connectionId",
+   "content": "{\"summary\":\"Get connection\",\"description\":\"Get a specific user/vehicle connection for the application\",\"api\":{\"method\":\"GET\",\"path\":\"/connections/{connectionId}\",\"path_params\":{\"connectionId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets connection"
+  },
+  {
+   "key": "DELETE /connections/{connectionId}",
+   "searchable": "DELETE /connections/{connectionId} Remove connection Delete a specific connection for the application connectionId",
+   "content": "{\"summary\":\"Remove connection\",\"description\":\"Delete a specific connection for the application\",\"api\":{\"method\":\"DELETE\",\"path\":\"/connections/{connectionId}\",\"path_params\":{\"connectionId\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes connection"
+  },
+  {
+   "key": "DELETE /users/{userId}",
+   "searchable": "DELETE /users/{userId} Remove user Delete a specific user for the application. All connections and other data is purged. userId",
+   "content": "{\"summary\":\"Remove user\",\"description\":\"Delete a specific user for the application. All connections and other data is purged.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/users/{userId}\",\"path_params\":{\"userId\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes user"
+  },
+  {
+   "key": "POST /interactions/select-battery-capacity",
+   "searchable": "POST /interactions/select-battery-capacity Create a select-battery-capacity interaction Creates a URL that takes the vehicle owner to Smartcar Connect to\nchoose the vehicle's battery capacity. While the URL's token is valid,\nthe owner isn't asked to log in again. The token is valid until\n`expiresAt` (30 days) at the latest. It may stop being valid earlier,\nfor example after the owner completes a selection or when a newer URL\nis created for the same vehicle. After that the URL still works, but\nthe owner has to log in first.\n\nReturns 422 if the vehicle has fewer than two capacity options, because\nthere's nothing for the owner to choose.\n data",
+   "content": "{\"summary\":\"Create a select-battery-capacity interaction\",\"description\":\"Creates a URL that takes the vehicle owner to Smartcar Connect to\\nchoose the vehicle's battery capacity. While the URL's token is valid,\\nthe owner isn't asked to log in again. The token is valid until\\n`expiresAt` (30 days) at the latest. It may stop being valid earlier,\\nfor example after the owner completes a selection or when a newer URL\\nis created for the same vehicle. After that the URL still works, but\\nthe owner has to log in first.\\n\\nReturns 422 if the vehicle has fewer than two capacity options, because\\nthere's nothing for the owner to choose.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/interactions/select-battery-capacity\",\"body\":{\"data\":{\"attributes\":{\"vehicleId\":\"string\",\"userId?\":\"string\",\"redirectUri?\":\"string\"}}}}}",
+   "hitl": true,
+   "label": "creates a select-battery-capacity interaction"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}",
+   "searchable": "GET /vehicles/{vehicleId} Get vehicle Get Vehicle by ID. vehicleId",
+   "content": "{\"summary\":\"Get vehicle\",\"description\":\"Get Vehicle by ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets vehicle"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals",
+   "searchable": "GET /vehicles/{vehicleId}/signals List signals Get list of signals for a vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"List signals\",\"description\":\"Get list of signals for a vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists signals"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/{signalCode}",
+   "searchable": "GET /vehicles/{vehicleId}/signals/{signalCode} Get signal Get individual signal details by signal code. vehicleId sc-user-id signalCode",
+   "content": "{\"summary\":\"Get signal\",\"description\":\"Get individual signal details by signal code.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/{signalCode}\",\"path_params\":{\"vehicleId\":\"string\",\"signalCode\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets signal"
+  },
+  {
+   "key": "POST /vehicles/{vehicleId}/settings/tractionbattery-nominalcapacity",
+   "searchable": "POST /vehicles/{vehicleId}/settings/tractionbattery-nominalcapacity Set nominal battery capacity Set the vehicle's nominal battery capacity, overriding the value Smartcar derives for it.\nMust be one of the `availableCapacities` reported by the `tractionbattery-nominalcapacity` signal.\nSimulated vehicles accept any capacity from 10 to 200 kWh.\n\nReturns 422 if a live vehicle has fewer than two capacity options, because\nthere's nothing to choose.\n vehicleId sc-user-id data",
+   "content": "{\"summary\":\"Set nominal battery capacity\",\"description\":\"Set the vehicle's nominal battery capacity, overriding the value Smartcar derives for it.\\nMust be one of the `availableCapacities` reported by the `tractionbattery-nominalcapacity` signal.\\nSimulated vehicles accept any capacity from 10 to 200 kWh.\\n\\nReturns 422 if a live vehicle has fewer than two capacity options, because\\nthere's nothing to choose.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/vehicles/{vehicleId}/settings/tractionbattery-nominalcapacity\",\"path_params\":{\"vehicleId\":\"string\"},\"body\":{\"data\":{\"attributes\":{\"capacity\":\"number\"}}}}}",
+   "hitl": true,
+   "label": "sets nominal battery capacity"
+  },
+  {
+   "key": "POST /vehicles/{vehicleId}/commands/charge/start",
+   "searchable": "POST /vehicles/{vehicleId}/commands/charge/start Start charging Initiates charging for the vehicle battery.\n\nWaits up to the request's wait time (see `Prefer`). Finished in time:\n`200` with the execution, or the error status with an `ErrorResponse`.\nStill running: `202` with the execution `PENDING`; poll `Location` every\n`Retry-After` seconds until `status.value` is not `PENDING`.\n\nConflicts with a charge start or charge stop in progress on this vehicle.\n vehicleId sc-user-id Prefer",
+   "content": "{\"summary\":\"Start charging\",\"description\":\"Initiates charging for the vehicle battery.\\n\\nWaits up to the request's wait time (see `Prefer`). Finished in time:\\n`200` with the execution, or the error status with an `ErrorResponse`.\\nStill running: `202` with the execution `PENDING`; poll `Location` every\\n`Retry-After` seconds until `status.value` is not `PENDING`.\\n\\nConflicts with a charge start or charge stop in progress on this vehicle.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/vehicles/{vehicleId}/commands/charge/start\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": true,
+   "label": "starts charging"
+  },
+  {
+   "key": "POST /vehicles/{vehicleId}/commands/charge/stop",
+   "searchable": "POST /vehicles/{vehicleId}/commands/charge/stop Stop charging Stops charging for the vehicle battery.\n\nWaits up to the request's wait time (see `Prefer`). Finished in time:\n`200` with the execution, or the error status with an `ErrorResponse`.\nStill running: `202` with the execution `PENDING`; poll `Location` every\n`Retry-After` seconds until `status.value` is not `PENDING`.\n\nConflicts with a charge start or charge stop in progress on this vehicle.\n vehicleId sc-user-id Prefer",
+   "content": "{\"summary\":\"Stop charging\",\"description\":\"Stops charging for the vehicle battery.\\n\\nWaits up to the request's wait time (see `Prefer`). Finished in time:\\n`200` with the execution, or the error status with an `ErrorResponse`.\\nStill running: `202` with the execution `PENDING`; poll `Location` every\\n`Retry-After` seconds until `status.value` is not `PENDING`.\\n\\nConflicts with a charge start or charge stop in progress on this vehicle.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/vehicles/{vehicleId}/commands/charge/stop\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": true,
+   "label": "stops charging"
+  },
+  {
+   "key": "POST /vehicles/{vehicleId}/commands/charge/set-limit",
+   "searchable": "POST /vehicles/{vehicleId}/commands/charge/set-limit Set charge limit Sets the maximum charge percentage for the vehicle battery.\n\nWaits up to the request's wait time (see `Prefer`). Finished in time:\n`200` with the execution, or the error status with an `ErrorResponse`.\nStill running: `202` with the execution `PENDING`; poll `Location` every\n`Retry-After` seconds until `status.value` is not `PENDING`.\n\nConflicts with another set-limit in progress on this vehicle.\n vehicleId sc-user-id Prefer data",
+   "content": "{\"summary\":\"Set charge limit\",\"description\":\"Sets the maximum charge percentage for the vehicle battery.\\n\\nWaits up to the request's wait time (see `Prefer`). Finished in time:\\n`200` with the execution, or the error status with an `ErrorResponse`.\\nStill running: `202` with the execution `PENDING`; poll `Location` every\\n`Retry-After` seconds until `status.value` is not `PENDING`.\\n\\nConflicts with another set-limit in progress on this vehicle.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/vehicles/{vehicleId}/commands/charge/set-limit\",\"path_params\":{\"vehicleId\":\"string\"},\"body\":{\"data\":{\"attributes\":{\"percent\":\"integer\"}}}}}",
+   "hitl": true,
+   "label": "sets charge limit"
+  },
+  {
+   "key": "POST /vehicles/{vehicleId}/commands/charge-port/open",
+   "searchable": "POST /vehicles/{vehicleId}/commands/charge-port/open Open charge port Opens the charge port door on the vehicle.\n\nWaits up to the request's wait time (see `Prefer`). Finished in time:\n`200` with the execution, or the error status with an `ErrorResponse`.\nStill running: `202` with the execution `PENDING`; poll `Location` every\n`Retry-After` seconds until `status.value` is not `PENDING`.\n\nConflicts with a charge port open or close in progress on this vehicle.\n vehicleId sc-user-id Prefer",
+   "content": "{\"summary\":\"Open charge port\",\"description\":\"Opens the charge port door on the vehicle.\\n\\nWaits up to the request's wait time (see `Prefer`). Finished in time:\\n`200` with the execution, or the error status with an `ErrorResponse`.\\nStill running: `202` with the execution `PENDING`; poll `Location` every\\n`Retry-After` seconds until `status.value` is not `PENDING`.\\n\\nConflicts with a charge port open or close in progress on this vehicle.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/vehicles/{vehicleId}/commands/charge-port/open\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": true,
+   "label": "opens charge port"
+  },
+  {
+   "key": "POST /vehicles/{vehicleId}/commands/charge-port/close",
+   "searchable": "POST /vehicles/{vehicleId}/commands/charge-port/close Close charge port Closes the charge port door on the vehicle.\n\nWaits up to the request's wait time (see `Prefer`). Finished in time:\n`200` with the execution, or the error status with an `ErrorResponse`.\nStill running: `202` with the execution `PENDING`; poll `Location` every\n`Retry-After` seconds until `status.value` is not `PENDING`.\n\nConflicts with a charge port open or close in progress on this vehicle.\n vehicleId sc-user-id Prefer",
+   "content": "{\"summary\":\"Close charge port\",\"description\":\"Closes the charge port door on the vehicle.\\n\\nWaits up to the request's wait time (see `Prefer`). Finished in time:\\n`200` with the execution, or the error status with an `ErrorResponse`.\\nStill running: `202` with the execution `PENDING`; poll `Location` every\\n`Retry-After` seconds until `status.value` is not `PENDING`.\\n\\nConflicts with a charge port open or close in progress on this vehicle.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/vehicles/{vehicleId}/commands/charge-port/close\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": true,
+   "label": "closes charge port"
+  },
+  {
+   "key": "POST /vehicles/{vehicleId}/commands/security/lock",
+   "searchable": "POST /vehicles/{vehicleId}/commands/security/lock Lock doors Locks all vehicle doors.\n\nWaits up to the request's wait time (see `Prefer`). Finished in time:\n`200` with the execution, or the error status with an `ErrorResponse`.\nStill running: `202` with the execution `PENDING`; poll `Location` every\n`Retry-After` seconds until `status.value` is not `PENDING`.\n\nConflicts with a lock or unlock in progress on this vehicle.\n vehicleId sc-user-id Prefer",
+   "content": "{\"summary\":\"Lock doors\",\"description\":\"Locks all vehicle doors.\\n\\nWaits up to the request's wait time (see `Prefer`). Finished in time:\\n`200` with the execution, or the error status with an `ErrorResponse`.\\nStill running: `202` with the execution `PENDING`; poll `Location` every\\n`Retry-After` seconds until `status.value` is not `PENDING`.\\n\\nConflicts with a lock or unlock in progress on this vehicle.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/vehicles/{vehicleId}/commands/security/lock\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": true,
+   "label": "locks doors"
+  },
+  {
+   "key": "POST /vehicles/{vehicleId}/commands/security/unlock",
+   "searchable": "POST /vehicles/{vehicleId}/commands/security/unlock Unlock doors Unlocks all vehicle doors.\n\nWaits up to the request's wait time (see `Prefer`). Finished in time:\n`200` with the execution, or the error status with an `ErrorResponse`.\nStill running: `202` with the execution `PENDING`; poll `Location` every\n`Retry-After` seconds until `status.value` is not `PENDING`.\n\nConflicts with a lock or unlock in progress on this vehicle.\n vehicleId sc-user-id Prefer",
+   "content": "{\"summary\":\"Unlock doors\",\"description\":\"Unlocks all vehicle doors.\\n\\nWaits up to the request's wait time (see `Prefer`). Finished in time:\\n`200` with the execution, or the error status with an `ErrorResponse`.\\nStill running: `202` with the execution `PENDING`; poll `Location` every\\n`Retry-After` seconds until `status.value` is not `PENDING`.\\n\\nConflicts with a lock or unlock in progress on this vehicle.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/vehicles/{vehicleId}/commands/security/unlock\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": true,
+   "label": "unlocks doors"
+  },
+  {
+   "key": "POST /vehicles/{vehicleId}/commands/navigation/set-destination",
+   "searchable": "POST /vehicles/{vehicleId}/commands/navigation/set-destination Set destination Sets a destination in the vehicle's navigation system.\n\nWaits up to the request's wait time (see `Prefer`). Finished in time:\n`200` with the execution, or the error status with an `ErrorResponse`.\nStill running: `202` with the execution `PENDING`; poll `Location` every\n`Retry-After` seconds until `status.value` is not `PENDING`.\n\nConflicts with another set-destination in progress on this vehicle.\n vehicleId sc-user-id Prefer data",
+   "content": "{\"summary\":\"Set destination\",\"description\":\"Sets a destination in the vehicle's navigation system.\\n\\nWaits up to the request's wait time (see `Prefer`). Finished in time:\\n`200` with the execution, or the error status with an `ErrorResponse`.\\nStill running: `202` with the execution `PENDING`; poll `Location` every\\n`Retry-After` seconds until `status.value` is not `PENDING`.\\n\\nConflicts with another set-destination in progress on this vehicle.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/vehicles/{vehicleId}/commands/navigation/set-destination\",\"path_params\":{\"vehicleId\":\"string\"},\"body\":{\"data\":{\"attributes\":{\"latitude\":\"number\",\"longitude\":\"number\"}}}}}",
+   "hitl": true,
+   "label": "sets destination"
+  },
+  {
+   "key": "POST /vehicles/{vehicleId}/charge-schedules/daily",
+   "searchable": "POST /vehicles/{vehicleId}/charge-schedules/daily Set daily charge schedule Set daily charge schedule.\n\nWaits up to the request's wait time (see `Prefer`). Finished in time:\n`200` with the execution, or the error status with an `ErrorResponse`.\nStill running: `202` with the execution `PENDING`; poll `Location` every\n`Retry-After` seconds until `status.value` is not `PENDING`.\n\nConflicts with another create of the same schedule type for the same location in progress on this vehicle.\n vehicleId sc-user-id Prefer data",
+   "content": "{\"summary\":\"Set daily charge schedule\",\"description\":\"Set daily charge schedule.\\n\\nWaits up to the request's wait time (see `Prefer`). Finished in time:\\n`200` with the execution, or the error status with an `ErrorResponse`.\\nStill running: `202` with the execution `PENDING`; poll `Location` every\\n`Retry-After` seconds until `status.value` is not `PENDING`.\\n\\nConflicts with another create of the same schedule type for the same location in progress on this vehicle.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/vehicles/{vehicleId}/charge-schedules/daily\",\"path_params\":{\"vehicleId\":\"string\"},\"body\":{\"data\":{\"attributes\":{\"location\":{\"latitude\":\"number\",\"longitude\":\"number\"},\"startTime\":\"string\",\"stopTime\":\"string\"}}}}}",
+   "hitl": true,
+   "label": "sets daily charge schedule"
+  },
+  {
+   "key": "POST /vehicles/{vehicleId}/charge-schedules/weekly",
+   "searchable": "POST /vehicles/{vehicleId}/charge-schedules/weekly Set weekly charge schedule Set weekly charge schedule with per-day time windows.\n\nWaits up to the request's wait time (see `Prefer`). Finished in time:\n`200` with the execution, or the error status with an `ErrorResponse`.\nStill running: `202` with the execution `PENDING`; poll `Location` every\n`Retry-After` seconds until `status.value` is not `PENDING`.\n\nConflicts with another create of the same schedule type for the same location in progress on this vehicle.\n vehicleId sc-user-id Prefer data",
+   "content": "{\"summary\":\"Set weekly charge schedule\",\"description\":\"Set weekly charge schedule with per-day time windows.\\n\\nWaits up to the request's wait time (see `Prefer`). Finished in time:\\n`200` with the execution, or the error status with an `ErrorResponse`.\\nStill running: `202` with the execution `PENDING`; poll `Location` every\\n`Retry-After` seconds until `status.value` is not `PENDING`.\\n\\nConflicts with another create of the same schedule type for the same location in progress on this vehicle.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/vehicles/{vehicleId}/charge-schedules/weekly\",\"path_params\":{\"vehicleId\":\"string\"},\"body\":{\"data\":{\"attributes\":{\"location\":{\"latitude\":\"number\",\"longitude\":\"number\"},\"days\":{\"monday?\":{\"startTime\":\"string\",\"stopTime\":\"string\"},\"tuesday?\":{\"startTime\":\"string\",\"stopTime\":\"string\"},\"wednesday?\":{\"startTime\":\"string\",\"stopTime\":\"string\"},\"thursday?\":{\"startTime\":\"string\",\"stopTime\":\"string\"},\"friday?\":{\"startTime\":\"string\",\"stopTime\":\"string\"},\"saturday?\":{\"startTime\":\"string\",\"stopTime\":\"string\"},\"sunday?\":{\"startTime\":\"string\",\"stopTime\":\"string\"}}}}}}}",
+   "hitl": true,
+   "label": "sets weekly charge schedule"
+  },
+  {
+   "key": "POST /vehicles/{vehicleId}/charge-schedules/workweek",
+   "searchable": "POST /vehicles/{vehicleId}/charge-schedules/workweek Set workweek charge schedule Set workweek charge schedule with separate time windows for weekdays\nand weekends.\n\nWaits up to the request's wait time (see `Prefer`). Finished in time:\n`200` with the execution, or the error status with an `ErrorResponse`.\nStill running: `202` with the execution `PENDING`; poll `Location` every\n`Retry-After` seconds until `status.value` is not `PENDING`.\n\nConflicts with another create of the same schedule type for the same location in progress on this vehicle.\n vehicleId sc-user-id Prefer data",
+   "content": "{\"summary\":\"Set workweek charge schedule\",\"description\":\"Set workweek charge schedule with separate time windows for weekdays\\nand weekends.\\n\\nWaits up to the request's wait time (see `Prefer`). Finished in time:\\n`200` with the execution, or the error status with an `ErrorResponse`.\\nStill running: `202` with the execution `PENDING`; poll `Location` every\\n`Retry-After` seconds until `status.value` is not `PENDING`.\\n\\nConflicts with another create of the same schedule type for the same location in progress on this vehicle.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/vehicles/{vehicleId}/charge-schedules/workweek\",\"path_params\":{\"vehicleId\":\"string\"},\"body\":{\"data\":{\"attributes\":{\"location\":{\"latitude\":\"number\",\"longitude\":\"number\"},\"weekdays\":{\"startTime\":\"string\",\"stopTime\":\"string\"},\"weekends\":{\"startTime\":\"string\",\"stopTime\":\"string\"}}}}}}",
+   "hitl": true,
+   "label": "sets workweek charge schedule"
+  },
+  {
+   "key": "DELETE /vehicles/{vehicleId}/charge-schedules/{scheduleId}",
+   "searchable": "DELETE /vehicles/{vehicleId}/charge-schedules/{scheduleId} Delete charge schedule Deletes a charge schedule by schedule id. The deletion request is sent\nto the vehicle.\n\nWaits up to the request's wait time (see `Prefer`). Finished in time:\n`200` with the execution, or the error status with an `ErrorResponse`.\nStill running: `202` with the execution `PENDING`; poll `Location` every\n`Retry-After` seconds until `status.value` is not `PENDING`.\n\nConflicts with another delete of the same schedule in progress on this vehicle.\n vehicleId sc-user-id Prefer scheduleId",
+   "content": "{\"summary\":\"Delete charge schedule\",\"description\":\"Deletes a charge schedule by schedule id. The deletion request is sent\\nto the vehicle.\\n\\nWaits up to the request's wait time (see `Prefer`). Finished in time:\\n`200` with the execution, or the error status with an `ErrorResponse`.\\nStill running: `202` with the execution `PENDING`; poll `Location` every\\n`Retry-After` seconds until `status.value` is not `PENDING`.\\n\\nConflicts with another delete of the same schedule in progress on this vehicle.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/vehicles/{vehicleId}/charge-schedules/{scheduleId}\",\"path_params\":{\"vehicleId\":\"string\",\"scheduleId\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes charge schedule"
+  },
+  {
+   "key": "GET /command-executions/{executionId}",
+   "searchable": "GET /command-executions/{executionId} Get command execution Returns the recorded state of a previously issued vehicle command, identified by its execution id. The execution of any operation issued by the calling application can be read, regardless of the user or vehicle it was issued for. Every command response includes this endpoint's URL in data.links.self, so follow that link to check an operation's status, or to follow the operation named in meta.blockingOperation of an OPERATION_IN_PROGRESS error.\n\nWhen a request returns 202, its `Location` header holds this endpoint's URL, and its outcome is available only here. Poll this endpoint every Retry-After seconds until status.value is no longer PENDING. Every operation reaches a final status, so this loop always ends. Today that takes at most about 5 minutes from `meta.executedAt`, but the limit may change, so don't rely on a fixed timeout. If `meta.requestId` no longer matches the one you received, the execution now describes a newer operation, and yours has finished.\n\nA status.value of EXPIRED means the operation didn't record a result within the time allowed, so the outcome is unknown: it may or may not have taken effect on the vehicle. It no longer blocks other requests, so you can retry it.\n\nAn execution is kept for at least 30 days after its most recent operation. After it is removed, this endpoint returns 404.\n executionId",
+   "content": "{\"summary\":\"Get command execution\",\"description\":\"Returns the recorded state of a previously issued vehicle command, identified by its execution id. The execution of any operation issued by the calling application can be read, regardless of the user or vehicle it was issued for. Every command response includes this endpoint's URL in data.links.self, so follow that link to check an operation's status, or to follow the operation named in meta.blockingOperation of an OPERATION_IN_PROGRESS error.\\n\\nWhen a request returns 202, its `Location` header holds this endpoint's URL, and its outcome is available only here. Poll this endpoint every Retry-After seconds until status.value is no longer PENDING. Every operation reaches a final status, so this loop always ends. Today that takes at most about 5 minutes from `meta.executedAt`, but the limit may change, so don't rely on a fixed timeout. If `meta.requestId` no longer matches the one you received, the execution now describes a newer operation, and yours has finished.\\n\\nA status.value of EXPIRED means the operation didn't record a result within the time allowed, so the outcome is unknown: it may or may not have taken effect on the vehicle. It no longer blocks other requests, so you can retry it.\\n\\nAn execution is kept for at least 30 days after its most recent operation. After it is removed, this endpoint returns 404.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/command-executions/{executionId}\",\"path_params\":{\"executionId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets command execution"
+  },
+  {
+   "key": "GET /charge-schedule-executions/{executionId}",
+   "searchable": "GET /charge-schedule-executions/{executionId} Get charge schedule execution Returns the recorded state of a previously issued charge schedule create or delete request, identified by its execution id. The response includes data.attributes.action (\"create\" or \"delete\") so callers can distinguish which operation the record describes. The execution of any operation issued by the calling application can be read, regardless of the user or vehicle it was issued for. Every charge schedule response includes this endpoint's URL in data.links.self, so follow that link to check an operation's status, or to follow the operation named in meta.blockingOperation of an OPERATION_IN_PROGRESS error.\n\nWhen a request returns 202, its `Location` header holds this endpoint's URL, and its outcome is available only here. Poll this endpoint every Retry-After seconds until status.value is no longer PENDING. Every operation reaches a final status, so this loop always ends. Today that takes at most about 5 minutes from `meta.executedAt`, but the limit may change, so don't rely on a fixed timeout. If `meta.requestId` no longer matches the one you received, the execution now describes a newer operation, and yours has finished.\n\nA status.value of EXPIRED means the operation didn't record a result within the time allowed, so the outcome is unknown: it may or may not have taken effect on the vehicle. It no longer blocks other requests, so you can retry it.\n\nAn execution is kept for at least 30 days after its most recent operation. After it is removed, this endpoint returns 404.\n executionId",
+   "content": "{\"summary\":\"Get charge schedule execution\",\"description\":\"Returns the recorded state of a previously issued charge schedule create or delete request, identified by its execution id. The response includes data.attributes.action (\\\"create\\\" or \\\"delete\\\") so callers can distinguish which operation the record describes. The execution of any operation issued by the calling application can be read, regardless of the user or vehicle it was issued for. Every charge schedule response includes this endpoint's URL in data.links.self, so follow that link to check an operation's status, or to follow the operation named in meta.blockingOperation of an OPERATION_IN_PROGRESS error.\\n\\nWhen a request returns 202, its `Location` header holds this endpoint's URL, and its outcome is available only here. Poll this endpoint every Retry-After seconds until status.value is no longer PENDING. Every operation reaches a final status, so this loop always ends. Today that takes at most about 5 minutes from `meta.executedAt`, but the limit may change, so don't rely on a fixed timeout. If `meta.requestId` no longer matches the one you received, the execution now describes a newer operation, and yours has finished.\\n\\nA status.value of EXPIRED means the operation didn't record a result within the time allowed, so the outcome is unknown: it may or may not have taken effect on the vehicle. It no longer blocks other requests, so you can retry it.\\n\\nAn execution is kept for at least 30 days after its most recent operation. After it is removed, this endpoint returns 404.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/charge-schedule-executions/{executionId}\",\"path_params\":{\"executionId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge schedule execution"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-amperage",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-amperage GET Charge - Amperage Retrieve the current value of the `charge-amperage` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - Amperage\",\"description\":\"Retrieve the current value of the `charge-amperage` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-amperage\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - amperage"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-amperagemax",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-amperagemax GET Charge - AmperageMax Retrieve the current value of the `charge-amperagemax` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - AmperageMax\",\"description\":\"Retrieve the current value of the `charge-amperagemax` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-amperagemax\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - AmperageMax"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-amperagerequested",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-amperagerequested GET Charge - AmperageRequested Retrieve the current value of the `charge-amperagerequested` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - AmperageRequested\",\"description\":\"Retrieve the current value of the `charge-amperagerequested` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-amperagerequested\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - AmperageRequested"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-chargelimits",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-chargelimits GET Charge - ChargeLimits Retrieve the current value of the `charge-chargelimits` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - ChargeLimits\",\"description\":\"Retrieve the current value of the `charge-chargelimits` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-chargelimits\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - ChargeLimits"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-chargeportstatuscolor",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-chargeportstatuscolor GET Charge - ChargePortStatusColor Retrieve the current value of the `charge-chargeportstatuscolor` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - ChargePortStatusColor\",\"description\":\"Retrieve the current value of the `charge-chargeportstatuscolor` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-chargeportstatuscolor\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - ChargePortStatusColor"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-chargerate",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-chargerate GET Charge - ChargeRate Retrieve the current value of the `charge-chargerate` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - ChargeRate\",\"description\":\"Retrieve the current value of the `charge-chargerate` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-chargerate\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - ChargeRate"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-chargerecords",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-chargerecords GET Charge - ChargeRecords Retrieve the current value of the `charge-chargerecords` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - ChargeRecords\",\"description\":\"Retrieve the current value of the `charge-chargerecords` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-chargerecords\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - ChargeRecords"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-chargerphases",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-chargerphases GET Charge - ChargerPhases Retrieve the current value of the `charge-chargerphases` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - ChargerPhases\",\"description\":\"Retrieve the current value of the `charge-chargerphases` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-chargerphases\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - ChargerPhases"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-chargetimers",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-chargetimers GET Charge - ChargeTimers Retrieve the current value of the `charge-chargetimers` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - ChargeTimers\",\"description\":\"Retrieve the current value of the `charge-chargetimers` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-chargetimers\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - ChargeTimers"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-chargingconnectortype",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-chargingconnectortype GET Charge - ChargingConnectorType Retrieve the current value of the `charge-chargingconnectortype` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - ChargingConnectorType\",\"description\":\"Retrieve the current value of the `charge-chargingconnectortype` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-chargingconnectortype\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - ChargingConnectorType"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-detailedchargingstatus",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-detailedchargingstatus GET Charge - DetailedChargingStatus Retrieve the current value of the `charge-detailedchargingstatus` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - DetailedChargingStatus\",\"description\":\"Retrieve the current value of the `charge-detailedchargingstatus` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-detailedchargingstatus\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - DetailedChargingStatus"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-energyadded",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-energyadded GET Charge - EnergyAdded Retrieve the current value of the `charge-energyadded` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - EnergyAdded\",\"description\":\"Retrieve the current value of the `charge-energyadded` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-energyadded\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - EnergyAdded"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-fastchargertype",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-fastchargertype GET Charge - FastChargerType Retrieve the current value of the `charge-fastchargertype` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - FastChargerType\",\"description\":\"Retrieve the current value of the `charge-fastchargertype` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-fastchargertype\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - FastChargerType"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-ischarging",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-ischarging GET Charge - IsCharging Retrieve the current value of the `charge-ischarging` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - IsCharging\",\"description\":\"Retrieve the current value of the `charge-ischarging` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-ischarging\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - IsCharging"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-ischargingcableconnected",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-ischargingcableconnected GET Charge - IsChargingCableConnected Retrieve the current value of the `charge-ischargingcableconnected` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - IsChargingCableConnected\",\"description\":\"Retrieve the current value of the `charge-ischargingcableconnected` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-ischargingcableconnected\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - IsChargingCableConnected"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-ischargingcablelatched",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-ischargingcablelatched GET Charge - IsChargingCableLatched Retrieve the current value of the `charge-ischargingcablelatched` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - IsChargingCableLatched\",\"description\":\"Retrieve the current value of the `charge-ischargingcablelatched` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-ischargingcablelatched\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - IsChargingCableLatched"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-ischargingportflapopen",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-ischargingportflapopen GET Charge - IsChargingPortFlapOpen Retrieve the current value of the `charge-ischargingportflapopen` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - IsChargingPortFlapOpen\",\"description\":\"Retrieve the current value of the `charge-ischargingportflapopen` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-ischargingportflapopen\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - IsChargingPortFlapOpen"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-isfastchargerpresent",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-isfastchargerpresent GET Charge - IsFastChargerPresent Retrieve the current value of the `charge-isfastchargerpresent` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - IsFastChargerPresent\",\"description\":\"Retrieve the current value of the `charge-isfastchargerpresent` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-isfastchargerpresent\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - IsFastChargerPresent"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-timetocomplete",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-timetocomplete GET Charge - TimeToComplete Retrieve the current value of the `charge-timetocomplete` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - TimeToComplete\",\"description\":\"Retrieve the current value of the `charge-timetocomplete` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-timetocomplete\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - TimeToComplete"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-voltage",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-voltage GET Charge - Voltage Retrieve the current value of the `charge-voltage` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - Voltage\",\"description\":\"Retrieve the current value of the `charge-voltage` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-voltage\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - voltage"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/charge-wattage",
+   "searchable": "GET /vehicles/{vehicleId}/signals/charge-wattage GET Charge - Wattage Retrieve the current value of the `charge-wattage` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Charge - Wattage\",\"description\":\"Retrieve the current value of the `charge-wattage` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/charge-wattage\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets charge - wattage"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/climate-externaltemperature",
+   "searchable": "GET /vehicles/{vehicleId}/signals/climate-externaltemperature GET Climate - ExternalTemperature Retrieve the current value of the `climate-externaltemperature` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Climate - ExternalTemperature\",\"description\":\"Retrieve the current value of the `climate-externaltemperature` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/climate-externaltemperature\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets climate - ExternalTemperature"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/climate-internaltemperature",
+   "searchable": "GET /vehicles/{vehicleId}/signals/climate-internaltemperature GET Climate - InternalTemperature Retrieve the current value of the `climate-internaltemperature` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Climate - InternalTemperature\",\"description\":\"Retrieve the current value of the `climate-internaltemperature` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/climate-internaltemperature\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets climate - InternalTemperature"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/closure-doors",
+   "searchable": "GET /vehicles/{vehicleId}/signals/closure-doors GET Closure - Doors Retrieve the current value of the `closure-doors` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Closure - Doors\",\"description\":\"Retrieve the current value of the `closure-doors` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/closure-doors\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets closure - doors"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/closure-enginecover",
+   "searchable": "GET /vehicles/{vehicleId}/signals/closure-enginecover GET Closure - EngineCover Retrieve the current value of the `closure-enginecover` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Closure - EngineCover\",\"description\":\"Retrieve the current value of the `closure-enginecover` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/closure-enginecover\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets closure - EngineCover"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/closure-fronttrunk",
+   "searchable": "GET /vehicles/{vehicleId}/signals/closure-fronttrunk GET Closure - FrontTrunk Retrieve the current value of the `closure-fronttrunk` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Closure - FrontTrunk\",\"description\":\"Retrieve the current value of the `closure-fronttrunk` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/closure-fronttrunk\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets closure - FrontTrunk"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/closure-islocked",
+   "searchable": "GET /vehicles/{vehicleId}/signals/closure-islocked GET Closure - IsLocked Retrieve the current value of the `closure-islocked` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Closure - IsLocked\",\"description\":\"Retrieve the current value of the `closure-islocked` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/closure-islocked\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets closure - IsLocked"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/closure-reartrunk",
+   "searchable": "GET /vehicles/{vehicleId}/signals/closure-reartrunk GET Closure - RearTrunk Retrieve the current value of the `closure-reartrunk` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Closure - RearTrunk\",\"description\":\"Retrieve the current value of the `closure-reartrunk` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/closure-reartrunk\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets closure - RearTrunk"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/closure-sunroof",
+   "searchable": "GET /vehicles/{vehicleId}/signals/closure-sunroof GET Closure - Sunroof Retrieve the current value of the `closure-sunroof` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Closure - Sunroof\",\"description\":\"Retrieve the current value of the `closure-sunroof` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/closure-sunroof\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets closure - sunroof"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/closure-tailgate",
+   "searchable": "GET /vehicles/{vehicleId}/signals/closure-tailgate GET Closure - Tailgate Retrieve the current value of the `closure-tailgate` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Closure - Tailgate\",\"description\":\"Retrieve the current value of the `closure-tailgate` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/closure-tailgate\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets closure - tailgate"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/closure-windows",
+   "searchable": "GET /vehicles/{vehicleId}/signals/closure-windows GET Closure - Windows Retrieve the current value of the `closure-windows` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Closure - Windows\",\"description\":\"Retrieve the current value of the `closure-windows` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/closure-windows\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets closure - windows"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/connectivitysoftware-currentfirmwareversion",
+   "searchable": "GET /vehicles/{vehicleId}/signals/connectivitysoftware-currentfirmwareversion GET ConnectivitySoftware - CurrentFirmwareVersion Retrieve the current value of the `connectivitysoftware-currentfirmwareversion` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET ConnectivitySoftware - CurrentFirmwareVersion\",\"description\":\"Retrieve the current value of the `connectivitysoftware-currentfirmwareversion` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/connectivitysoftware-currentfirmwareversion\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets connectivitySoftware - CurrentFirmwareVersion"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/connectivitystatus-isasleep",
+   "searchable": "GET /vehicles/{vehicleId}/signals/connectivitystatus-isasleep GET ConnectivityStatus - IsAsleep Retrieve the current value of the `connectivitystatus-isasleep` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET ConnectivityStatus - IsAsleep\",\"description\":\"Retrieve the current value of the `connectivitystatus-isasleep` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/connectivitystatus-isasleep\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets connectivityStatus - IsAsleep"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/connectivitystatus-isdigitalkeypaired",
+   "searchable": "GET /vehicles/{vehicleId}/signals/connectivitystatus-isdigitalkeypaired GET ConnectivityStatus - IsDigitalKeyPaired Retrieve the current value of the `connectivitystatus-isdigitalkeypaired` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET ConnectivityStatus - IsDigitalKeyPaired\",\"description\":\"Retrieve the current value of the `connectivitystatus-isdigitalkeypaired` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/connectivitystatus-isdigitalkeypaired\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets connectivityStatus - IsDigitalKeyPaired"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/connectivitystatus-isonline",
+   "searchable": "GET /vehicles/{vehicleId}/signals/connectivitystatus-isonline GET ConnectivityStatus - IsOnline Retrieve the current value of the `connectivitystatus-isonline` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET ConnectivityStatus - IsOnline\",\"description\":\"Retrieve the current value of the `connectivitystatus-isonline` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/connectivitystatus-isonline\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets connectivityStatus - IsOnline"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-abs",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-abs GET Diagnostics - ABS Retrieve the current value of the `diagnostics-abs` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - ABS\",\"description\":\"Retrieve the current value of the `diagnostics-abs` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-abs\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - ABS"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-activesafety",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-activesafety GET Diagnostics - ActiveSafety Retrieve the current value of the `diagnostics-activesafety` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - ActiveSafety\",\"description\":\"Retrieve the current value of the `diagnostics-activesafety` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-activesafety\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - ActiveSafety"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-airbag",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-airbag GET Diagnostics - Airbag Retrieve the current value of the `diagnostics-airbag` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - Airbag\",\"description\":\"Retrieve the current value of the `diagnostics-airbag` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-airbag\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - airbag"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-brakefluid",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-brakefluid GET Diagnostics - BrakeFluid Retrieve the current value of the `diagnostics-brakefluid` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - BrakeFluid\",\"description\":\"Retrieve the current value of the `diagnostics-brakefluid` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-brakefluid\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - BrakeFluid"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-driverassistance",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-driverassistance GET Diagnostics - DriverAssistance Retrieve the current value of the `diagnostics-driverassistance` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - DriverAssistance\",\"description\":\"Retrieve the current value of the `diagnostics-driverassistance` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-driverassistance\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - DriverAssistance"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-dtccount",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-dtccount GET Diagnostics - DTCCount Retrieve the current value of the `diagnostics-dtccount` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - DTCCount\",\"description\":\"Retrieve the current value of the `diagnostics-dtccount` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-dtccount\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - DTCCount"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-dtclist",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-dtclist GET Diagnostics - DTCList Retrieve the current value of the `diagnostics-dtclist` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - DTCList\",\"description\":\"Retrieve the current value of the `diagnostics-dtclist` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-dtclist\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - DTCList"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-emissions",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-emissions GET Diagnostics - Emissions Retrieve the current value of the `diagnostics-emissions` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - Emissions\",\"description\":\"Retrieve the current value of the `diagnostics-emissions` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-emissions\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - emissions"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-evbatteryconditioning",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-evbatteryconditioning GET Diagnostics - EVBatteryConditioning Retrieve the current value of the `diagnostics-evbatteryconditioning` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - EVBatteryConditioning\",\"description\":\"Retrieve the current value of the `diagnostics-evbatteryconditioning` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-evbatteryconditioning\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - EVBatteryConditioning"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-evcharging",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-evcharging GET Diagnostics - EVCharging Retrieve the current value of the `diagnostics-evcharging` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - EVCharging\",\"description\":\"Retrieve the current value of the `diagnostics-evcharging` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-evcharging\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - EVCharging"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-evdriveunit",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-evdriveunit GET Diagnostics - EVDriveUnit Retrieve the current value of the `diagnostics-evdriveunit` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - EVDriveUnit\",\"description\":\"Retrieve the current value of the `diagnostics-evdriveunit` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-evdriveunit\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - EVDriveUnit"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-evhvbattery",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-evhvbattery GET Diagnostics - EVHVBattery Retrieve the current value of the `diagnostics-evhvbattery` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - EVHVBattery\",\"description\":\"Retrieve the current value of the `diagnostics-evhvbattery` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-evhvbattery\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - EVHVBattery"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-lighting",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-lighting GET Diagnostics - Lighting Retrieve the current value of the `diagnostics-lighting` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - Lighting\",\"description\":\"Retrieve the current value of the `diagnostics-lighting` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-lighting\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - lighting"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-mil",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-mil GET Diagnostics - MIL Retrieve the current value of the `diagnostics-mil` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - MIL\",\"description\":\"Retrieve the current value of the `diagnostics-mil` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-mil\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - MIL"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-oillife",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-oillife GET Diagnostics - OilLife Retrieve the current value of the `diagnostics-oillife` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - OilLife\",\"description\":\"Retrieve the current value of the `diagnostics-oillife` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-oillife\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - OilLife"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-oilpressure",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-oilpressure GET Diagnostics - OilPressure Retrieve the current value of the `diagnostics-oilpressure` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - OilPressure\",\"description\":\"Retrieve the current value of the `diagnostics-oilpressure` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-oilpressure\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - OilPressure"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-oiltemperature",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-oiltemperature GET Diagnostics - OilTemperature Retrieve the current value of the `diagnostics-oiltemperature` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - OilTemperature\",\"description\":\"Retrieve the current value of the `diagnostics-oiltemperature` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-oiltemperature\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - OilTemperature"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-telematics",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-telematics GET Diagnostics - Telematics Retrieve the current value of the `diagnostics-telematics` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - Telematics\",\"description\":\"Retrieve the current value of the `diagnostics-telematics` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-telematics\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - telematics"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-tirepressure",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-tirepressure GET Diagnostics - TirePressure Retrieve the current value of the `diagnostics-tirepressure` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - TirePressure\",\"description\":\"Retrieve the current value of the `diagnostics-tirepressure` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-tirepressure\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - TirePressure"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-tirepressuremonitoring",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-tirepressuremonitoring GET Diagnostics - TirePressureMonitoring Retrieve the current value of the `diagnostics-tirepressuremonitoring` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - TirePressureMonitoring\",\"description\":\"Retrieve the current value of the `diagnostics-tirepressuremonitoring` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-tirepressuremonitoring\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - TirePressureMonitoring"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-transmission",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-transmission GET Diagnostics - Transmission Retrieve the current value of the `diagnostics-transmission` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - Transmission\",\"description\":\"Retrieve the current value of the `diagnostics-transmission` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-transmission\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - transmission"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-washerfluid",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-washerfluid GET Diagnostics - WasherFluid Retrieve the current value of the `diagnostics-washerfluid` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - WasherFluid\",\"description\":\"Retrieve the current value of the `diagnostics-washerfluid` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-washerfluid\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - WasherFluid"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/diagnostics-waterinfuel",
+   "searchable": "GET /vehicles/{vehicleId}/signals/diagnostics-waterinfuel GET Diagnostics - WaterInFuel Retrieve the current value of the `diagnostics-waterinfuel` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Diagnostics - WaterInFuel\",\"description\":\"Retrieve the current value of the `diagnostics-waterinfuel` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/diagnostics-waterinfuel\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets diagnostics - WaterInFuel"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/hvac-cabintargettemperature",
+   "searchable": "GET /vehicles/{vehicleId}/signals/hvac-cabintargettemperature GET HVAC - CabinTargetTemperature Retrieve the current value of the `hvac-cabintargettemperature` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET HVAC - CabinTargetTemperature\",\"description\":\"Retrieve the current value of the `hvac-cabintargettemperature` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/hvac-cabintargettemperature\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets HVAC - CabinTargetTemperature"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/hvac-iscabinhvacactive",
+   "searchable": "GET /vehicles/{vehicleId}/signals/hvac-iscabinhvacactive GET HVAC - IsCabinHVACActive Retrieve the current value of the `hvac-iscabinhvacactive` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET HVAC - IsCabinHVACActive\",\"description\":\"Retrieve the current value of the `hvac-iscabinhvacactive` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/hvac-iscabinhvacactive\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets HVAC - IsCabinHVACActive"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/hvac-isfrontdefrosteractive",
+   "searchable": "GET /vehicles/{vehicleId}/signals/hvac-isfrontdefrosteractive GET HVAC - IsFrontDefrosterActive Retrieve the current value of the `hvac-isfrontdefrosteractive` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET HVAC - IsFrontDefrosterActive\",\"description\":\"Retrieve the current value of the `hvac-isfrontdefrosteractive` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/hvac-isfrontdefrosteractive\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets HVAC - IsFrontDefrosterActive"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/hvac-isreardefrosteractive",
+   "searchable": "GET /vehicles/{vehicleId}/signals/hvac-isreardefrosteractive GET HVAC - IsRearDefrosterActive Retrieve the current value of the `hvac-isreardefrosteractive` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET HVAC - IsRearDefrosterActive\",\"description\":\"Retrieve the current value of the `hvac-isreardefrosteractive` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/hvac-isreardefrosteractive\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets HVAC - IsRearDefrosterActive"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/hvac-issteeringheateractive",
+   "searchable": "GET /vehicles/{vehicleId}/signals/hvac-issteeringheateractive GET HVAC - IsSteeringHeaterActive Retrieve the current value of the `hvac-issteeringheateractive` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET HVAC - IsSteeringHeaterActive\",\"description\":\"Retrieve the current value of the `hvac-issteeringheateractive` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/hvac-issteeringheateractive\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets HVAC - IsSteeringHeaterActive"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/internalcombustionengine-amountremaining",
+   "searchable": "GET /vehicles/{vehicleId}/signals/internalcombustionengine-amountremaining GET InternalCombustionEngine - AmountRemaining Retrieve the current value of the `internalcombustionengine-amountremaining` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET InternalCombustionEngine - AmountRemaining\",\"description\":\"Retrieve the current value of the `internalcombustionengine-amountremaining` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/internalcombustionengine-amountremaining\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets internalCombustionEngine - AmountRemaining"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/internalcombustionengine-fuellevel",
+   "searchable": "GET /vehicles/{vehicleId}/signals/internalcombustionengine-fuellevel GET InternalCombustionEngine - FuelLevel Retrieve the current value of the `internalcombustionengine-fuellevel` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET InternalCombustionEngine - FuelLevel\",\"description\":\"Retrieve the current value of the `internalcombustionengine-fuellevel` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/internalcombustionengine-fuellevel\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets internalCombustionEngine - FuelLevel"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/internalcombustionengine-oillife",
+   "searchable": "GET /vehicles/{vehicleId}/signals/internalcombustionengine-oillife GET InternalCombustionEngine - OilLife Retrieve the current value of the `internalcombustionengine-oillife` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET InternalCombustionEngine - OilLife\",\"description\":\"Retrieve the current value of the `internalcombustionengine-oillife` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/internalcombustionengine-oillife\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets internalCombustionEngine - OilLife"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/internalcombustionengine-range",
+   "searchable": "GET /vehicles/{vehicleId}/signals/internalcombustionengine-range GET InternalCombustionEngine - Range Retrieve the current value of the `internalcombustionengine-range` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET InternalCombustionEngine - Range\",\"description\":\"Retrieve the current value of the `internalcombustionengine-range` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/internalcombustionengine-range\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets internalCombustionEngine - Range"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/location-isathome",
+   "searchable": "GET /vehicles/{vehicleId}/signals/location-isathome GET Location - IsAtHome Retrieve the current value of the `location-isathome` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Location - IsAtHome\",\"description\":\"Retrieve the current value of the `location-isathome` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/location-isathome\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets location - IsAtHome"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/location-preciselocation",
+   "searchable": "GET /vehicles/{vehicleId}/signals/location-preciselocation GET Location - PreciseLocation Retrieve the current value of the `location-preciselocation` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Location - PreciseLocation\",\"description\":\"Retrieve the current value of the `location-preciselocation` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/location-preciselocation\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets location - PreciseLocation"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/lowvoltagebattery-stateofcharge",
+   "searchable": "GET /vehicles/{vehicleId}/signals/lowvoltagebattery-stateofcharge GET LowVoltageBattery - StateOfCharge Retrieve the current value of the `lowvoltagebattery-stateofcharge` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET LowVoltageBattery - StateOfCharge\",\"description\":\"Retrieve the current value of the `lowvoltagebattery-stateofcharge` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/lowvoltagebattery-stateofcharge\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets lowVoltageBattery - StateOfCharge"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/lowvoltagebattery-status",
+   "searchable": "GET /vehicles/{vehicleId}/signals/lowvoltagebattery-status GET LowVoltageBattery - Status Retrieve the current value of the `lowvoltagebattery-status` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET LowVoltageBattery - Status\",\"description\":\"Retrieve the current value of the `lowvoltagebattery-status` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/lowvoltagebattery-status\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets lowVoltageBattery - Status"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/motion-currentspeed",
+   "searchable": "GET /vehicles/{vehicleId}/signals/motion-currentspeed GET Motion - CurrentSpeed Retrieve the current value of the `motion-currentspeed` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Motion - CurrentSpeed\",\"description\":\"Retrieve the current value of the `motion-currentspeed` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/motion-currentspeed\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets motion - CurrentSpeed"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/odometer-traveleddistance",
+   "searchable": "GET /vehicles/{vehicleId}/signals/odometer-traveleddistance GET Odometer - TraveledDistance Retrieve the current value of the `odometer-traveleddistance` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Odometer - TraveledDistance\",\"description\":\"Retrieve the current value of the `odometer-traveleddistance` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/odometer-traveleddistance\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets odometer - TraveledDistance"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/service-isinservice",
+   "searchable": "GET /vehicles/{vehicleId}/signals/service-isinservice GET Service - IsInService Retrieve the current value of the `service-isinservice` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Service - IsInService\",\"description\":\"Retrieve the current value of the `service-isinservice` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/service-isinservice\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets service - IsInService"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/service-records",
+   "searchable": "GET /vehicles/{vehicleId}/signals/service-records GET Service - Records Retrieve the current value of the `service-records` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Service - Records\",\"description\":\"Retrieve the current value of the `service-records` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/service-records\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets service - records"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/surveillance-brand",
+   "searchable": "GET /vehicles/{vehicleId}/signals/surveillance-brand GET Surveillance - Brand Retrieve the current value of the `surveillance-brand` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Surveillance - Brand\",\"description\":\"Retrieve the current value of the `surveillance-brand` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/surveillance-brand\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets surveillance - brand"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/surveillance-isenabled",
+   "searchable": "GET /vehicles/{vehicleId}/signals/surveillance-isenabled GET Surveillance - IsEnabled Retrieve the current value of the `surveillance-isenabled` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Surveillance - IsEnabled\",\"description\":\"Retrieve the current value of the `surveillance-isenabled` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/surveillance-isenabled\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets surveillance - IsEnabled"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/tractionbattery-isheateractive",
+   "searchable": "GET /vehicles/{vehicleId}/signals/tractionbattery-isheateractive GET TractionBattery - IsHeaterActive Retrieve the current value of the `tractionbattery-isheateractive` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET TractionBattery - IsHeaterActive\",\"description\":\"Retrieve the current value of the `tractionbattery-isheateractive` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/tractionbattery-isheateractive\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets tractionBattery - IsHeaterActive"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/tractionbattery-maxrangechargecounter",
+   "searchable": "GET /vehicles/{vehicleId}/signals/tractionbattery-maxrangechargecounter GET TractionBattery - MaxRangeChargeCounter Retrieve the current value of the `tractionbattery-maxrangechargecounter` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET TractionBattery - MaxRangeChargeCounter\",\"description\":\"Retrieve the current value of the `tractionbattery-maxrangechargecounter` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/tractionbattery-maxrangechargecounter\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets tractionBattery - MaxRangeChargeCounter"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/tractionbattery-nominalcapacity",
+   "searchable": "GET /vehicles/{vehicleId}/signals/tractionbattery-nominalcapacity GET TractionBattery - NominalCapacity Retrieve the current value of the `tractionbattery-nominalcapacity` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET TractionBattery - NominalCapacity\",\"description\":\"Retrieve the current value of the `tractionbattery-nominalcapacity` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/tractionbattery-nominalcapacity\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets tractionBattery - NominalCapacity"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/tractionbattery-range",
+   "searchable": "GET /vehicles/{vehicleId}/signals/tractionbattery-range GET TractionBattery - Range Retrieve the current value of the `tractionbattery-range` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET TractionBattery - Range\",\"description\":\"Retrieve the current value of the `tractionbattery-range` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/tractionbattery-range\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets tractionBattery - Range"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/tractionbattery-stateofcharge",
+   "searchable": "GET /vehicles/{vehicleId}/signals/tractionbattery-stateofcharge GET TractionBattery - StateOfCharge Retrieve the current value of the `tractionbattery-stateofcharge` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET TractionBattery - StateOfCharge\",\"description\":\"Retrieve the current value of the `tractionbattery-stateofcharge` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/tractionbattery-stateofcharge\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets tractionBattery - StateOfCharge"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/transmission-drivemode",
+   "searchable": "GET /vehicles/{vehicleId}/signals/transmission-drivemode GET Transmission - DriveMode Retrieve the current value of the `transmission-drivemode` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Transmission - DriveMode\",\"description\":\"Retrieve the current value of the `transmission-drivemode` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/transmission-drivemode\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets transmission - DriveMode"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/transmission-gearstate",
+   "searchable": "GET /vehicles/{vehicleId}/signals/transmission-gearstate GET Transmission - GearState Retrieve the current value of the `transmission-gearstate` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Transmission - GearState\",\"description\":\"Retrieve the current value of the `transmission-gearstate` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/transmission-gearstate\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets transmission - GearState"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/vehicleidentification-exteriorcolor",
+   "searchable": "GET /vehicles/{vehicleId}/signals/vehicleidentification-exteriorcolor GET VehicleIdentification - ExteriorColor Retrieve the current value of the `vehicleidentification-exteriorcolor` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET VehicleIdentification - ExteriorColor\",\"description\":\"Retrieve the current value of the `vehicleidentification-exteriorcolor` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/vehicleidentification-exteriorcolor\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets vehicleIdentification - ExteriorColor"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/vehicleidentification-nickname",
+   "searchable": "GET /vehicles/{vehicleId}/signals/vehicleidentification-nickname GET VehicleIdentification - Nickname Retrieve the current value of the `vehicleidentification-nickname` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET VehicleIdentification - Nickname\",\"description\":\"Retrieve the current value of the `vehicleidentification-nickname` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/vehicleidentification-nickname\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets vehicleIdentification - Nickname"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/vehicleidentification-packages",
+   "searchable": "GET /vehicles/{vehicleId}/signals/vehicleidentification-packages GET VehicleIdentification - Packages Retrieve the current value of the `vehicleidentification-packages` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET VehicleIdentification - Packages\",\"description\":\"Retrieve the current value of the `vehicleidentification-packages` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/vehicleidentification-packages\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets vehicleIdentification - Packages"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/vehicleidentification-trim",
+   "searchable": "GET /vehicles/{vehicleId}/signals/vehicleidentification-trim GET VehicleIdentification - Trim Retrieve the current value of the `vehicleidentification-trim` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET VehicleIdentification - Trim\",\"description\":\"Retrieve the current value of the `vehicleidentification-trim` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/vehicleidentification-trim\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets vehicleIdentification - Trim"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/vehicleidentification-vin",
+   "searchable": "GET /vehicles/{vehicleId}/signals/vehicleidentification-vin GET VehicleIdentification - VIN Retrieve the current value of the `vehicleidentification-vin` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET VehicleIdentification - VIN\",\"description\":\"Retrieve the current value of the `vehicleidentification-vin` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/vehicleidentification-vin\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets vehicleIdentification - VIN"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/vehicleuseraccount-permissions",
+   "searchable": "GET /vehicles/{vehicleId}/signals/vehicleuseraccount-permissions GET VehicleUserAccount - Permissions Retrieve the current value of the `vehicleuseraccount-permissions` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET VehicleUserAccount - Permissions\",\"description\":\"Retrieve the current value of the `vehicleuseraccount-permissions` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/vehicleuseraccount-permissions\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets vehicleUserAccount - Permissions"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/vehicleuseraccount-role",
+   "searchable": "GET /vehicles/{vehicleId}/signals/vehicleuseraccount-role GET VehicleUserAccount - Role Retrieve the current value of the `vehicleuseraccount-role` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET VehicleUserAccount - Role\",\"description\":\"Retrieve the current value of the `vehicleuseraccount-role` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/vehicleuseraccount-role\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets vehicleUserAccount - Role"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/wheel-style",
+   "searchable": "GET /vehicles/{vehicleId}/signals/wheel-style GET Wheel - Style Retrieve the current value of the `wheel-style` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Wheel - Style\",\"description\":\"Retrieve the current value of the `wheel-style` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/wheel-style\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets wheel - style"
+  },
+  {
+   "key": "GET /vehicles/{vehicleId}/signals/wheel-tires",
+   "searchable": "GET /vehicles/{vehicleId}/signals/wheel-tires GET Wheel - Tires Retrieve the current value of the `wheel-tires` signal for a specific vehicle. vehicleId sc-user-id",
+   "content": "{\"summary\":\"GET Wheel - Tires\",\"description\":\"Retrieve the current value of the `wheel-tires` signal for a specific vehicle.\",\"api\":{\"method\":\"GET\",\"path\":\"/vehicles/{vehicleId}/signals/wheel-tires\",\"path_params\":{\"vehicleId\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets wheel - tires"
+  }
+ ]
+}

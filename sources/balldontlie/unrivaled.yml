@@ -1,0 +1,1419 @@
+openapi: 3.1.0
+info:
+  title: BALLDONTLIE Unrivaled API
+  version: 1.0.0
+  description: Unrivaled teams, players, schedules, results, standings, rosters, lineups and box scores.
+servers:
+  - url: https://api.balldontlie.io
+security:
+  - ApiKeyAuth: []
+paths:
+  /unrivaled/v1/teams:
+    get:
+      operationId: getUnrivaledTeams
+      summary: Teams
+      description: List teams. The season filter selects teams in that season’s schedule. Minimum tier is Free.
+      parameters:
+        - name: season
+          in: query
+          description: Calendar year of the season.
+          required: false
+          schema:
+            type: integer
+            minimum: 1000
+            maximum: 9999
+        - name: per_page
+          in: query
+          description: Number of records per page. Default 25. Maximum 100.
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+        - name: cursor
+          in: query
+          description: Use next_cursor from the previous response.
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 9007199254740991
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Team'
+                  meta:
+                    $ref: '#/components/schemas/Pagination'
+              example:
+                data:
+                  - id: 1
+                    name: Mist
+                meta:
+                  next_cursor: 1
+                  per_page: 1
+        '400':
+          description: Invalid request parameters
+        '401':
+          description: Missing or invalid API key or insufficient subscription tier
+        '429':
+          description: Rate limit exceeded
+  /unrivaled/v1/teams/{id}:
+    get:
+      operationId: getUnrivaledTeambyID
+      summary: Team by ID
+      description: Get one team. Minimum tier is Free.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Record ID.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 9007199254740991
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Team'
+              example:
+                data:
+                  id: 1
+                  name: Mist
+        '400':
+          description: Invalid request parameters
+        '401':
+          description: Missing or invalid API key or insufficient subscription tier
+        '404':
+          description: Record not found
+        '429':
+          description: Rate limit exceeded
+  /unrivaled/v1/players:
+    get:
+      operationId: getUnrivaledPlayers
+      summary: Players
+      description: List players or search by name. Minimum tier is Free.
+      parameters:
+        - name: search
+          in: query
+          description: Case-insensitive name search.
+          required: false
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+        - name: per_page
+          in: query
+          description: Number of records per page. Default 25. Maximum 100.
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+        - name: cursor
+          in: query
+          description: Use next_cursor from the previous response.
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 9007199254740991
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Player'
+                  meta:
+                    $ref: '#/components/schemas/Pagination'
+              example:
+                data:
+                  - id: 5
+                    last_name: Collier
+                    first_name: Napheesa
+                meta:
+                  next_cursor: 5
+                  per_page: 1
+        '400':
+          description: Invalid request parameters
+        '401':
+          description: Missing or invalid API key or insufficient subscription tier
+        '429':
+          description: Rate limit exceeded
+  /unrivaled/v1/players/{id}:
+    get:
+      operationId: getUnrivaledPlayerbyID
+      summary: Player by ID
+      description: Get one player. Minimum tier is Free.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Record ID.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 9007199254740991
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Player'
+              example:
+                data:
+                  id: 5
+                  last_name: Collier
+                  first_name: Napheesa
+        '400':
+          description: Invalid request parameters
+        '401':
+          description: Missing or invalid API key or insufficient subscription tier
+        '404':
+          description: Record not found
+        '429':
+          description: Rate limit exceeded
+  /unrivaled/v1/games:
+    get:
+      operationId: getUnrivaledGames
+      summary: Games
+      description: >-
+        List scheduled games, live games and results. Tip time and scores can be null. Date filters omit games
+        without a tip time. Minimum tier is Free.
+      parameters:
+        - name: seasons[]
+          in: query
+          description: Filter by season year.
+          required: false
+          schema:
+            type: array
+            items:
+              type: integer
+              minimum: 1000
+              maximum: 9999
+            minItems: 1
+            maxItems: 100
+          style: form
+          explode: true
+        - name: team_ids[]
+          in: query
+          description: Filter by team ID.
+          required: false
+          schema:
+            type: array
+            items:
+              type: integer
+              minimum: 1
+              maximum: 9007199254740991
+            minItems: 1
+            maxItems: 100
+          style: form
+          explode: true
+        - name: status
+          in: query
+          description: Filter by game status.
+          required: false
+          schema:
+            type: string
+            enum:
+              - scheduled
+              - live
+              - final
+              - canceled
+              - delayed
+              - postponed
+        - name: start_date
+          in: query
+          description: Earliest UTC game date, inclusive. Use YYYY-MM-DD.
+          required: false
+          schema:
+            type: string
+            format: date
+        - name: end_date
+          in: query
+          description: Latest UTC game date, inclusive. Use YYYY-MM-DD.
+          required: false
+          schema:
+            type: string
+            format: date
+        - name: per_page
+          in: query
+          description: Number of records per page. Default 25. Maximum 100.
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+        - name: cursor
+          in: query
+          description: Use next_cursor from the previous response.
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 9007199254740991
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Game'
+                  meta:
+                    $ref: '#/components/schemas/Pagination'
+              example:
+                data:
+                  - id: 107
+                    phase: regular
+                    season: 2027
+                    status: scheduled
+                    datetime: '2027-01-09T00:00:00.000Z'
+                    home_team:
+                      id: 1
+                      name: Mist
+                    visitor_team:
+                      id: 5
+                      name: Phantom
+                    home_team_score: null
+                    visitor_team_score: null
+                meta:
+                  next_cursor: 107
+                  per_page: 1
+        '400':
+          description: Invalid request parameters
+        '401':
+          description: Missing or invalid API key or insufficient subscription tier
+        '429':
+          description: Rate limit exceeded
+  /unrivaled/v1/games/{id}:
+    get:
+      operationId: getUnrivaledGamebyID
+      summary: Game by ID
+      description: Get one game and its score when available. Minimum tier is Free.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Record ID.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 9007199254740991
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Game'
+              example:
+                data:
+                  id: 26
+                  phase: regular
+                  season: 2025
+                  status: final
+                  datetime: '2025-02-22T23:00:00.000Z'
+                  home_team:
+                    id: 2
+                    name: Lunar Owls
+                  visitor_team:
+                    id: 6
+                    name: Laces
+                  home_team_score: 88
+                  visitor_team_score: 60
+        '400':
+          description: Invalid request parameters
+        '401':
+          description: Missing or invalid API key or insufficient subscription tier
+        '404':
+          description: Record not found
+        '429':
+          description: Rate limit exceeded
+  /unrivaled/v1/standings:
+    get:
+      operationId: getUnrivaledStandings
+      summary: Standings
+      description: >-
+        Get the complete regular-season standings for a season from 2025 onward.
+        Teams are ordered by winning percentage, then team ID. Teams tied on winning percentage share a rank,
+        and the next rank skips the tied places. Teams with no games played have a null winning percentage and rank
+        and appear last. A season without standings returns an empty data array. Minimum tier is Free.
+      parameters:
+        - name: season
+          in: query
+          description: Calendar year of the season.
+          required: true
+          schema:
+            type: integer
+            minimum: 1000
+            maximum: 9999
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Standing'
+              example:
+                data:
+                  - season: 2025
+                    team:
+                      id: 2
+                      name: Lunar Owls
+                    wins: 13
+                    losses: 1
+                    winning_percentage: 0.9285714285714286
+                    points_for: 1130
+                    points_against: 960
+                    point_differential: 170
+                    rank: 1
+                  - season: 2025
+                    team:
+                      id: 3
+                      name: Rose
+                    wins: 8
+                    losses: 6
+                    winning_percentage: 0.5714285714285714
+                    points_for: 949
+                    points_against: 915
+                    point_differential: 34
+                    rank: 2
+                  - season: 2025
+                    team:
+                      id: 6
+                      name: Laces
+                    wins: 7
+                    losses: 7
+                    winning_percentage: 0.5
+                    points_for: 894
+                    points_against: 874
+                    point_differential: 20
+                    rank: 3
+                  - season: 2025
+                    team:
+                      id: 1
+                      name: Mist
+                    wins: 5
+                    losses: 9
+                    winning_percentage: 0.35714285714285715
+                    points_for: 959
+                    points_against: 989
+                    point_differential: -30
+                    rank: 4
+                  - season: 2025
+                    team:
+                      id: 4
+                      name: Vinyl
+                    wins: 5
+                    losses: 9
+                    winning_percentage: 0.35714285714285715
+                    points_for: 900
+                    points_against: 956
+                    point_differential: -56
+                    rank: 4
+                  - season: 2025
+                    team:
+                      id: 5
+                      name: Phantom
+                    wins: 4
+                    losses: 10
+                    winning_percentage: 0.2857142857142857
+                    points_for: 949
+                    points_against: 1087
+                    point_differential: -138
+                    rank: 6
+        '400':
+          description: Invalid request parameters
+        '401':
+          description: Missing or invalid API key or insufficient subscription tier
+        '429':
+          description: Rate limit exceeded
+  /unrivaled/v1/rosters:
+    get:
+      operationId: getUnrivaledRosters
+      summary: Rosters
+      description: >-
+        List published season rosters, grouped and paginated by team. A player may appear for more than one
+        team during the season. Minimum tier is ALL-STAR.
+      parameters:
+        - name: season
+          in: query
+          description: Calendar year of the season.
+          required: true
+          schema:
+            type: integer
+            minimum: 1000
+            maximum: 9999
+        - name: team_ids[]
+          in: query
+          description: Filter by team ID.
+          required: false
+          schema:
+            type: array
+            items:
+              type: integer
+              minimum: 1
+              maximum: 9007199254740991
+            minItems: 1
+            maxItems: 100
+          style: form
+          explode: true
+        - name: per_page
+          in: query
+          description: Number of records per page. Default 25. Maximum 100.
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+        - name: cursor
+          in: query
+          description: Use next_cursor from the previous response.
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 9007199254740991
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Roster'
+                  meta:
+                    $ref: '#/components/schemas/Pagination'
+              example:
+                data:
+                  - team:
+                      id: 6
+                      name: Laces
+                    season: 2025
+                    players:
+                      - id: 25
+                        last_name: Thomas
+                        first_name: Alyssa
+                      - id: 27
+                        last_name: Dolson
+                        first_name: Stefanie
+                      - id: 28
+                        last_name: McBride
+                        first_name: Kayla
+                      - id: 29
+                        last_name: Young
+                        first_name: Jackie
+                      - id: 32
+                        last_name: Martin
+                        first_name: Kate
+                      - id: 34
+                        last_name: Hayes
+                        first_name: Tiffany
+                      - id: 56
+                        last_name: Hiedeman
+                        first_name: Natisha
+                      - id: 280
+                        last_name: Jefferson
+                        first_name: Kiki
+                      - id: 290
+                        last_name: Laney-Hamilton
+                        first_name: Betnijah
+                      - id: 331
+                        last_name: Atkins
+                        first_name: Ariel
+                meta:
+                  next_cursor: 6
+                  per_page: 1
+        '400':
+          description: Invalid request parameters
+        '401':
+          description: Missing or invalid API key or insufficient subscription tier
+        '429':
+          description: Rate limit exceeded
+  /unrivaled/v1/lineups:
+    get:
+      operationId: getUnrivaledLineups
+      summary: Lineups
+      description: >-
+        Get one game’s published roster by team. Starter status and jersey numbers can be null. The teams
+        array is empty when no game roster is available. Minimum tier is ALL-STAR.
+      parameters:
+        - name: game_id
+          in: query
+          description: Game ID.
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 9007199254740991
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Lineups'
+              example:
+                data:
+                  teams:
+                    - team:
+                        id: 4
+                        name: Vinyl
+                      players:
+                        - player:
+                            id: 2
+                            last_name: Gray
+                            first_name: Allisha
+                          starter: null
+                          jersey_number: null
+                        - player:
+                            id: 15
+                            last_name: Howard
+                            first_name: Rhyne
+                          starter: null
+                          jersey_number: null
+                        - player:
+                            id: 16
+                            last_name: Hamby
+                            first_name: Dearica
+                          starter: null
+                          jersey_number: null
+                        - player:
+                            id: 23
+                            last_name: Canada
+                            first_name: Jordin
+                          starter: null
+                          jersey_number: null
+                        - player:
+                            id: 1372
+                            last_name: Johnson
+                            first_name: Flau'jae
+                          starter: null
+                          jersey_number: null
+                        - player:
+                            id: 1378
+                            last_name: Morrow
+                            first_name: Aneesah
+                          starter: null
+                          jersey_number: null
+                    - team:
+                        id: 98
+                        name: Breeze
+                      players:
+                        - player:
+                            id: 8
+                            last_name: Carrington
+                            first_name: DiJonai
+                          starter: null
+                          jersey_number: null
+                        - player:
+                            id: 13
+                            last_name: Copper
+                            first_name: Kahleah
+                          starter: null
+                          jersey_number: null
+                        - player:
+                            id: 578
+                            last_name: Billings
+                            first_name: Monique
+                          starter: null
+                          jersey_number: null
+                        - player:
+                            id: 615
+                            last_name: Malonga
+                            first_name: Dominique
+                          starter: null
+                          jersey_number: null
+                        - player:
+                            id: 620
+                            last_name: Bueckers
+                            first_name: Paige
+                          starter: null
+                          jersey_number: null
+                        - player:
+                            id: 1371
+                            last_name: Chen
+                            first_name: Kaitlyn
+                          starter: null
+                          jersey_number: null
+                  game_id: 159
+        '400':
+          description: Invalid request parameters
+        '401':
+          description: Missing or invalid API key or insufficient subscription tier
+        '404':
+          description: Record not found
+        '429':
+          description: Rate limit exceeded
+  /unrivaled/v1/player_stats:
+    get:
+      operationId: getUnrivaledPlayerStats
+      summary: Player Stats
+      description: >-
+        List player box scores, paginated by game and grouped by team. Playing time is in seconds and can be
+        null. The players_complete field reflects the full team box score even when a player filter is used.
+        Minimum tier is GOAT.
+      parameters:
+        - name: seasons[]
+          in: query
+          description: Filter by season year.
+          required: false
+          schema:
+            type: array
+            items:
+              type: integer
+              minimum: 1000
+              maximum: 9999
+            minItems: 1
+            maxItems: 100
+          style: form
+          explode: true
+        - name: game_ids[]
+          in: query
+          description: Filter by game ID.
+          required: false
+          schema:
+            type: array
+            items:
+              type: integer
+              minimum: 1
+              maximum: 9007199254740991
+            minItems: 1
+            maxItems: 100
+          style: form
+          explode: true
+        - name: team_ids[]
+          in: query
+          description: Filter by team ID.
+          required: false
+          schema:
+            type: array
+            items:
+              type: integer
+              minimum: 1
+              maximum: 9007199254740991
+            minItems: 1
+            maxItems: 100
+          style: form
+          explode: true
+        - name: player_ids[]
+          in: query
+          description: Filter by player ID.
+          required: false
+          schema:
+            type: array
+            items:
+              type: integer
+              minimum: 1
+              maximum: 9007199254740991
+            minItems: 1
+            maxItems: 100
+          style: form
+          explode: true
+        - name: per_page
+          in: query
+          description: Number of records per page. Default 25. Maximum 100.
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+        - name: cursor
+          in: query
+          description: Use next_cursor from the previous response.
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 9007199254740991
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PlayerStats'
+                  meta:
+                    $ref: '#/components/schemas/Pagination'
+              example:
+                data:
+                  - teams:
+                      - team:
+                          id: 6
+                          name: Laces
+                        players:
+                          - pf: 0
+                            ast: 1
+                            blk: 0
+                            fta: 0
+                            ftm: 0
+                            pts: 7
+                            reb: 5
+                            stl: 1
+                            dreb: 4
+                            fg2a: 6
+                            fg2m: 2
+                            fg3a: 2
+                            fg3m: 1
+                            oreb: 1
+                            player:
+                              id: 27
+                              last_name: Dolson
+                              first_name: Stefanie
+                            turnover: 2
+                            plus_minus: -2
+                            seconds_played: 866
+                            free_throw_points: 0
+                        players_complete: false
+                    game_id: 26
+                meta:
+                  next_cursor: 26
+                  per_page: 1
+        '400':
+          description: Invalid request parameters
+        '401':
+          description: Missing or invalid API key or insufficient subscription tier
+        '429':
+          description: Rate limit exceeded
+  /unrivaled/v1/team_stats:
+    get:
+      operationId: getUnrivaledTeamStats
+      summary: Team Stats
+      description: >-
+        List team box scores, paginated by game. Period points appear in playing order. Free-throw points are
+        recorded separately from made free throws. Minimum tier is GOAT.
+      parameters:
+        - name: seasons[]
+          in: query
+          description: Filter by season year.
+          required: false
+          schema:
+            type: array
+            items:
+              type: integer
+              minimum: 1000
+              maximum: 9999
+            minItems: 1
+            maxItems: 100
+          style: form
+          explode: true
+        - name: game_ids[]
+          in: query
+          description: Filter by game ID.
+          required: false
+          schema:
+            type: array
+            items:
+              type: integer
+              minimum: 1
+              maximum: 9007199254740991
+            minItems: 1
+            maxItems: 100
+          style: form
+          explode: true
+        - name: team_ids[]
+          in: query
+          description: Filter by team ID.
+          required: false
+          schema:
+            type: array
+            items:
+              type: integer
+              minimum: 1
+              maximum: 9007199254740991
+            minItems: 1
+            maxItems: 100
+          style: form
+          explode: true
+        - name: per_page
+          in: query
+          description: Number of records per page. Default 25. Maximum 100.
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+        - name: cursor
+          in: query
+          description: Use next_cursor from the previous response.
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 9007199254740991
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TeamStats'
+                  meta:
+                    $ref: '#/components/schemas/Pagination'
+              example:
+                data:
+                  - teams:
+                      - pf: 11
+                        ast: 8
+                        blk: 1
+                        fta: 9
+                        ftm: 9
+                        pts: 60
+                        reb: 24
+                        stl: 1
+                        dreb: 20
+                        fg2a: 32
+                        fg2m: 16
+                        fg3a: 16
+                        fg3m: 4
+                        oreb: 4
+                        team:
+                          id: 6
+                          name: Laces
+                        turnover: 12
+                        period_points:
+                          - 27
+                          - 15
+                          - 11
+                          - 7
+                        free_throw_points: 16
+                    game_id: 26
+                meta:
+                  next_cursor: 26
+                  per_page: 1
+        '400':
+          description: Invalid request parameters
+        '401':
+          description: Missing or invalid API key or insufficient subscription tier
+        '429':
+          description: Rate limit exceeded
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      name: Authorization
+      in: header
+  schemas:
+    Team:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        name:
+          type: string
+    Standing:
+      type: object
+      required:
+        - season
+        - team
+        - wins
+        - losses
+        - winning_percentage
+        - points_for
+        - points_against
+        - point_differential
+        - rank
+      properties:
+        season:
+          type: integer
+          description: Calendar year of the season.
+        team:
+          $ref: '#/components/schemas/Team'
+        wins:
+          type: integer
+          minimum: 0
+        losses:
+          type: integer
+          minimum: 0
+        winning_percentage:
+          type: [number, 'null']
+          minimum: 0
+          maximum: 1
+          description: Wins divided by games played. Null before a team has played.
+        points_for:
+          type: integer
+          minimum: 0
+        points_against:
+          type: integer
+          minimum: 0
+        point_differential:
+          type: integer
+          description: Points for minus points against.
+        rank:
+          type: [integer, 'null']
+          minimum: 1
+          description: Rank by winning percentage. Null before a team has played.
+    Player:
+      type: object
+      required:
+        - id
+        - first_name
+        - last_name
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        first_name:
+          type: string
+        last_name:
+          type: string
+    Game:
+      type: object
+      required:
+        - id
+        - season
+        - phase
+        - status
+        - datetime
+        - home_team
+        - visitor_team
+        - home_team_score
+        - visitor_team_score
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        season:
+          type: integer
+          minimum: 1000
+          maximum: 9999
+        phase:
+          type: string
+          enum:
+            - regular
+            - playoffs
+        status:
+          type: string
+          enum:
+            - scheduled
+            - live
+            - final
+            - canceled
+            - delayed
+            - postponed
+        datetime:
+          type:
+            - string
+            - 'null'
+          format: date-time
+        home_team:
+          $ref: '#/components/schemas/Team'
+        visitor_team:
+          $ref: '#/components/schemas/Team'
+        home_team_score:
+          type:
+            - integer
+            - 'null'
+        visitor_team_score:
+          type:
+            - integer
+            - 'null'
+    Roster:
+      type: object
+      required:
+        - season
+        - team
+        - players
+      properties:
+        season:
+          type: integer
+          minimum: 1000
+          maximum: 9999
+        team:
+          $ref: '#/components/schemas/Team'
+        players:
+          type: array
+          items:
+            $ref: '#/components/schemas/Player'
+    LineupPlayer:
+      type: object
+      required:
+        - player
+        - jersey_number
+        - starter
+      properties:
+        player:
+          $ref: '#/components/schemas/Player'
+        jersey_number:
+          type:
+            - string
+            - 'null'
+        starter:
+          type:
+            - boolean
+            - 'null'
+          description: Null when starter status is unavailable.
+    LineupTeam:
+      type: object
+      required:
+        - team
+        - players
+      properties:
+        team:
+          $ref: '#/components/schemas/Team'
+        players:
+          type: array
+          items:
+            $ref: '#/components/schemas/LineupPlayer'
+    Lineups:
+      type: object
+      required:
+        - game_id
+        - teams
+      properties:
+        game_id:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        teams:
+          type: array
+          items:
+            $ref: '#/components/schemas/LineupTeam'
+    PlayerBox:
+      type: object
+      required:
+        - player
+        - fg2m
+        - fg2a
+        - fg3m
+        - fg3a
+        - ftm
+        - fta
+        - free_throw_points
+        - reb
+        - oreb
+        - dreb
+        - ast
+        - stl
+        - blk
+        - turnover
+        - pf
+        - pts
+        - seconds_played
+        - plus_minus
+      properties:
+        player:
+          $ref: '#/components/schemas/Player'
+        fg2m:
+          type:
+            - integer
+            - 'null'
+        fg2a:
+          type:
+            - integer
+            - 'null'
+        fg3m:
+          type:
+            - integer
+            - 'null'
+        fg3a:
+          type:
+            - integer
+            - 'null'
+        ftm:
+          type:
+            - integer
+            - 'null'
+        fta:
+          type:
+            - integer
+            - 'null'
+        free_throw_points:
+          type:
+            - integer
+            - 'null'
+          description: Points awarded for made free throws.
+        reb:
+          type:
+            - integer
+            - 'null'
+        oreb:
+          type:
+            - integer
+            - 'null'
+        dreb:
+          type:
+            - integer
+            - 'null'
+        ast:
+          type:
+            - integer
+            - 'null'
+        stl:
+          type:
+            - integer
+            - 'null'
+        blk:
+          type:
+            - integer
+            - 'null'
+        turnover:
+          type:
+            - integer
+            - 'null'
+        pf:
+          type:
+            - integer
+            - 'null'
+        pts:
+          type: integer
+        seconds_played:
+          type:
+            - integer
+            - 'null'
+        plus_minus:
+          type:
+            - integer
+            - 'null'
+    PlayerBoxTeam:
+      type: object
+      required:
+        - team
+        - players_complete
+        - players
+      properties:
+        team:
+          $ref: '#/components/schemas/Team'
+        players_complete:
+          type:
+            - boolean
+            - 'null'
+          description: >-
+            Whether the available player rows account for the team scoring, when known. Unaffected by player
+            filters.
+        players:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlayerBox'
+    PlayerStats:
+      type: object
+      required:
+        - game_id
+        - teams
+      properties:
+        game_id:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        teams:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlayerBoxTeam'
+    TeamBox:
+      type: object
+      required:
+        - team
+        - fg2m
+        - fg2a
+        - fg3m
+        - fg3a
+        - ftm
+        - fta
+        - free_throw_points
+        - reb
+        - oreb
+        - dreb
+        - ast
+        - stl
+        - blk
+        - turnover
+        - pf
+        - pts
+        - period_points
+      properties:
+        team:
+          $ref: '#/components/schemas/Team'
+        fg2m:
+          type:
+            - integer
+            - 'null'
+        fg2a:
+          type:
+            - integer
+            - 'null'
+        fg3m:
+          type:
+            - integer
+            - 'null'
+        fg3a:
+          type:
+            - integer
+            - 'null'
+        ftm:
+          type:
+            - integer
+            - 'null'
+        fta:
+          type:
+            - integer
+            - 'null'
+        free_throw_points:
+          type:
+            - integer
+            - 'null'
+          description: Points awarded for made free throws.
+        reb:
+          type:
+            - integer
+            - 'null'
+        oreb:
+          type:
+            - integer
+            - 'null'
+        dreb:
+          type:
+            - integer
+            - 'null'
+        ast:
+          type:
+            - integer
+            - 'null'
+        stl:
+          type:
+            - integer
+            - 'null'
+        blk:
+          type:
+            - integer
+            - 'null'
+        turnover:
+          type:
+            - integer
+            - 'null'
+        pf:
+          type:
+            - integer
+            - 'null'
+        pts:
+          type: integer
+        period_points:
+          type:
+            - array
+            - 'null'
+          items:
+            type: integer
+    TeamStats:
+      type: object
+      required:
+        - game_id
+        - teams
+      properties:
+        game_id:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        teams:
+          type: array
+          items:
+            $ref: '#/components/schemas/TeamBox'
+    Pagination:
+      type: object
+      required:
+        - per_page
+      properties:
+        per_page:
+          type: integer
+          minimum: 1
+          maximum: 100
+        prev_cursor:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        next_cursor:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991

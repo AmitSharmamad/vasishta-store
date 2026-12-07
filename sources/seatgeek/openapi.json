@@ -1,0 +1,1300 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "SeatGeek Platform API",
+  "version": "2",
+  "description": "Directory of live events, performers and venues. Written from the last public copy of the official documentation (platform.seatgeek.com, archived 2024-05-25); the vendor documentation now sits behind a developer-portal login and could not be re-read."
+ },
+ "servers": [
+  {
+   "url": "https://api.seatgeek.com/2"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "clientId": {
+    "type": "apiKey",
+    "in": "query",
+    "name": "client_id",
+    "description": "client_id from the SeatGeek developers page; client_secret is an optional second query parameter."
+   },
+   "basic": {
+    "type": "http",
+    "scheme": "basic",
+    "description": "client_id as username, optional client_secret as password."
+   }
+  }
+ },
+ "security": [
+  {
+   "clientId": []
+  },
+  {
+   "basic": []
+  }
+ ],
+ "paths": {
+  "/events": {
+   "get": {
+    "operationId": "list_events",
+    "summary": "Search events",
+    "description": "Find events matching search criteria; with no arguments returns a paginated list of all events. All arguments can be combined except id, which can only be used with API-wide arguments such as pagination and sorting. Supports geolocation, sorting, pagination and filtering by listing_count, average_price, lowest_price and highest_price. Returns a bulk response: a meta object (took, geolocation, per_page, total, page) plus the array of documents.",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Broad search across all parts of the event document (title, venue, performers). Allows some natural language such as \"yankees march\" or \"skrillex on june 4th\"."
+     },
+     {
+      "name": "id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Match events with the given unique ids; repeatable or a comma separated list. Using this argument overrides all other query arguments."
+     },
+     {
+      "name": "performers.id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Events with these performers; a comma separated list of ids makes an OR query. Repeatable."
+     },
+     {
+      "name": "performers.slug",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Events with the performer with this slug, e.g. new-york-mets. Repeatable."
+     },
+     {
+      "name": "performers[home_team].id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Events where this performer id is the home team. The specificity in brackets can be home_team, away_team, primary or any; the field can be id or slug."
+     },
+     {
+      "name": "performers[away_team].id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Events where this performer id is the away team."
+     },
+     {
+      "name": "performers[primary].id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Events where this performer id is the primary (headlining) performer."
+     },
+     {
+      "name": "performers[home_team].slug",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Events where the performer with this slug is the home team."
+     },
+     {
+      "name": "performers[away_team].slug",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Events where the performer with this slug is the away team."
+     },
+     {
+      "name": "performers[primary].slug",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Events where the performer with this slug is the primary performer."
+     },
+     {
+      "name": "venue.id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Events at these venue ids; a comma separated list makes an OR query."
+     },
+     {
+      "name": "venue.city",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Events at venues in this city."
+     },
+     {
+      "name": "venue.state",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Events at venues in this state (two letter abbreviation), e.g. NY."
+     },
+     {
+      "name": "venue.country",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Events at venues in this country (two letter code)."
+     },
+     {
+      "name": "venue.postal_code",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Events at venues with this postal code."
+     },
+     {
+      "name": "datetime_utc",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return events with an exactly matching datetime_utc. Formats: YYYY-MM-DDTHH:MM:SS or YYYY-MM-DD (treated as midnight)."
+     },
+     {
+      "name": "datetime_utc.gt",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return events whose datetime_utc is gt this date/time. Formats: YYYY-MM-DDTHH:MM:SS or YYYY-MM-DD."
+     },
+     {
+      "name": "datetime_utc.gte",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return events whose datetime_utc is gte this date/time. Formats: YYYY-MM-DDTHH:MM:SS or YYYY-MM-DD."
+     },
+     {
+      "name": "datetime_utc.lt",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return events whose datetime_utc is lt this date/time. Formats: YYYY-MM-DDTHH:MM:SS or YYYY-MM-DD."
+     },
+     {
+      "name": "datetime_utc.lte",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return events whose datetime_utc is lte this date/time. Formats: YYYY-MM-DDTHH:MM:SS or YYYY-MM-DD."
+     },
+     {
+      "name": "datetime_local",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return events with an exactly matching datetime_local. Formats: YYYY-MM-DDTHH:MM:SS or YYYY-MM-DD (treated as midnight)."
+     },
+     {
+      "name": "datetime_local.gt",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return events whose datetime_local is gt this date/time. Formats: YYYY-MM-DDTHH:MM:SS or YYYY-MM-DD."
+     },
+     {
+      "name": "datetime_local.gte",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return events whose datetime_local is gte this date/time. Formats: YYYY-MM-DDTHH:MM:SS or YYYY-MM-DD."
+     },
+     {
+      "name": "datetime_local.lt",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return events whose datetime_local is lt this date/time. Formats: YYYY-MM-DDTHH:MM:SS or YYYY-MM-DD."
+     },
+     {
+      "name": "datetime_local.lte",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return events whose datetime_local is lte this date/time. Formats: YYYY-MM-DDTHH:MM:SS or YYYY-MM-DD."
+     },
+     {
+      "name": "taxonomies.name",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Scope results to a taxonomy name, e.g. sports, concert, monster_truck. Repeatable. See GET /taxonomies."
+     },
+     {
+      "name": "taxonomies.id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Scope results to a taxonomy id. Repeatable."
+     },
+     {
+      "name": "taxonomies.parent_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Scope results to a parent taxonomy id."
+     },
+     {
+      "name": "listing_count.gt",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Filter events whose listing_count is gt this number, e.g. listing_count.gt=0 returns only events with ticket listings."
+     },
+     {
+      "name": "listing_count.gte",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Filter events whose listing_count is gte this number, e.g. listing_count.gt=0 returns only events with ticket listings."
+     },
+     {
+      "name": "listing_count.lt",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Filter events whose listing_count is lt this number, e.g. listing_count.gt=0 returns only events with ticket listings."
+     },
+     {
+      "name": "listing_count.lte",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Filter events whose listing_count is lte this number, e.g. listing_count.gt=0 returns only events with ticket listings."
+     },
+     {
+      "name": "average_price.gt",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Filter events whose average_price is gt this number, e.g. listing_count.gt=0 returns only events with ticket listings."
+     },
+     {
+      "name": "average_price.gte",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Filter events whose average_price is gte this number, e.g. listing_count.gt=0 returns only events with ticket listings."
+     },
+     {
+      "name": "average_price.lt",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Filter events whose average_price is lt this number, e.g. listing_count.gt=0 returns only events with ticket listings."
+     },
+     {
+      "name": "average_price.lte",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Filter events whose average_price is lte this number, e.g. listing_count.gt=0 returns only events with ticket listings."
+     },
+     {
+      "name": "lowest_price.gt",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Filter events whose lowest_price is gt this number, e.g. listing_count.gt=0 returns only events with ticket listings."
+     },
+     {
+      "name": "lowest_price.gte",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Filter events whose lowest_price is gte this number, e.g. listing_count.gt=0 returns only events with ticket listings."
+     },
+     {
+      "name": "lowest_price.lt",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Filter events whose lowest_price is lt this number, e.g. listing_count.gt=0 returns only events with ticket listings."
+     },
+     {
+      "name": "lowest_price.lte",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Filter events whose lowest_price is lte this number, e.g. listing_count.gt=0 returns only events with ticket listings."
+     },
+     {
+      "name": "highest_price.gt",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Filter events whose highest_price is gt this number, e.g. listing_count.gt=0 returns only events with ticket listings."
+     },
+     {
+      "name": "highest_price.gte",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Filter events whose highest_price is gte this number, e.g. listing_count.gt=0 returns only events with ticket listings."
+     },
+     {
+      "name": "highest_price.lt",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Filter events whose highest_price is lt this number, e.g. listing_count.gt=0 returns only events with ticket listings."
+     },
+     {
+      "name": "highest_price.lte",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Filter events whose highest_price is lte this number, e.g. listing_count.gt=0 returns only events with ticket listings."
+     },
+     {
+      "name": "geoip",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Geolocate the request: a valid IP address, a US or Canadian postal code, or true to use the requesting client IP. Default false."
+     },
+     {
+      "name": "lat",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Latitude in decimal degrees; lon is required if used."
+     },
+     {
+      "name": "lon",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Longitude in decimal degrees; lat is required if used."
+     },
+     {
+      "name": "range",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Distance to search around the location in miles, or kilometres with km, e.g. 12mi. Default 30mi."
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field and direction separated by a period, e.g. score.desc. Directions: asc, desc. Fields: datetime_local, datetime_utc, announce_date, id, score. Events default to datetime_utc.asc; venues and performers default to score.desc."
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 10
+      },
+      "description": "Number of resource documents to return per page. Default 10."
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 1
+      },
+      "description": "Page number, 1-indexed. Default 1."
+     },
+     {
+      "name": "aid",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Partner aid; appended to all URLs in the response."
+     },
+     {
+      "name": "rid",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Partner rid; appended to all URLs in the response."
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ],
+       "default": "json"
+      },
+      "description": "Response format. This package uses json (xml is also accepted by the API)."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/events/{event_id}": {
+   "get": {
+    "operationId": "get_event",
+    "summary": "Get an event by id",
+    "description": "Return a single event document: stats (ticket listing summary), title, url, datetime_local, datetime_utc, announce_date, visible_until, time_tbd, date_tbd, performers, venue, short_title, score, taxonomies, type, id. When time_tbd is true, datetime_local carries a sentinel time of 3:30 AM.",
+    "parameters": [
+     {
+      "name": "event_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Unique integer identifier of the event."
+     },
+     {
+      "name": "aid",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Partner aid; appended to all URLs in the response."
+     },
+     {
+      "name": "rid",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Partner rid; appended to all URLs in the response."
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ],
+       "default": "json"
+      },
+      "description": "Response format. This package uses json (xml is also accepted by the API)."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/performers": {
+   "get": {
+    "operationId": "list_performers",
+    "summary": "Search performers",
+    "description": "Find performers matching search criteria; with no arguments returns a paginated list of all performers. All arguments can be combined except id. Geolocation is not available for performers. Returns a bulk response: a meta object (took, geolocation, per_page, total, page) plus the array of documents.",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Broad search across all parts of the performer document."
+     },
+     {
+      "name": "slug",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return the performer matching this slug, e.g. new-york-mets."
+     },
+     {
+      "name": "id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Match performers with the given unique ids; repeatable or a comma separated list. Using this argument overrides all other query arguments."
+     },
+     {
+      "name": "taxonomies.name",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Scope results to a taxonomy name, e.g. sports, concert, monster_truck. Repeatable. See GET /taxonomies."
+     },
+     {
+      "name": "taxonomies.id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Scope results to a taxonomy id. Repeatable."
+     },
+     {
+      "name": "taxonomies.parent_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Scope results to a parent taxonomy id."
+     },
+     {
+      "name": "genres.slug",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Performers with this music genre slug, e.g. rock."
+     },
+     {
+      "name": "genres[primary].slug",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Performers whose primary genre has this slug."
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field and direction separated by a period, e.g. score.desc. Directions: asc, desc. Fields: datetime_local, datetime_utc, announce_date, id, score. Events default to datetime_utc.asc; venues and performers default to score.desc."
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 10
+      },
+      "description": "Number of resource documents to return per page. Default 10."
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 1
+      },
+      "description": "Page number, 1-indexed. Default 1."
+     },
+     {
+      "name": "aid",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Partner aid; appended to all URLs in the response."
+     },
+     {
+      "name": "rid",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Partner rid; appended to all URLs in the response."
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ],
+       "default": "json"
+      },
+      "description": "Response format. This package uses json (xml is also accepted by the API)."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/performers/{performer_id}": {
+   "get": {
+    "operationId": "get_performer",
+    "summary": "Get a performer by id",
+    "description": "Return a single performer document: name, short_name, url, image, images, score, slug, taxonomies, id, has_upcoming_events, links (Spotify, Last.fm), divisions, genres.",
+    "parameters": [
+     {
+      "name": "performer_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Unique identifier of the performer."
+     },
+     {
+      "name": "aid",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Partner aid; appended to all URLs in the response."
+     },
+     {
+      "name": "rid",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Partner rid; appended to all URLs in the response."
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ],
+       "default": "json"
+      },
+      "description": "Response format. This package uses json (xml is also accepted by the API)."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/venues": {
+   "get": {
+    "operationId": "list_venues",
+    "summary": "Search venues",
+    "description": "Find venues matching search criteria; with no arguments returns a paginated list of all venues. All arguments can be combined except id. Supports geolocation, sorting and pagination. Returns a bulk response: a meta object (took, geolocation, per_page, total, page) plus the array of documents.",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Broad search across all parts of the venue document."
+     },
+     {
+      "name": "city",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Venues located in this city, e.g. rockford."
+     },
+     {
+      "name": "state",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Venues in this state; two letter abbreviation, e.g. IL."
+     },
+     {
+      "name": "country",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Venues in this country; two letter country code, e.g. US."
+     },
+     {
+      "name": "postal_code",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Venues with this postal/zip code."
+     },
+     {
+      "name": "id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Match venues with the given unique ids; repeatable or a comma separated list. Using this argument overrides all other query arguments."
+     },
+     {
+      "name": "geoip",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Geolocate the request: a valid IP address, a US or Canadian postal code, or true to use the requesting client IP. Default false."
+     },
+     {
+      "name": "lat",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Latitude in decimal degrees; lon is required if used."
+     },
+     {
+      "name": "lon",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Longitude in decimal degrees; lat is required if used."
+     },
+     {
+      "name": "range",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Distance to search around the location in miles, or kilometres with km, e.g. 12mi. Default 30mi."
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field and direction separated by a period, e.g. score.desc. Directions: asc, desc. Fields: datetime_local, datetime_utc, announce_date, id, score. Events default to datetime_utc.asc; venues and performers default to score.desc."
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 10
+      },
+      "description": "Number of resource documents to return per page. Default 10."
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 1
+      },
+      "description": "Page number, 1-indexed. Default 1."
+     },
+     {
+      "name": "aid",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Partner aid; appended to all URLs in the response."
+     },
+     {
+      "name": "rid",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Partner rid; appended to all URLs in the response."
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ],
+       "default": "json"
+      },
+      "description": "Response format. This package uses json (xml is also accepted by the API)."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/venues/{venue_id}": {
+   "get": {
+    "operationId": "get_venue",
+    "summary": "Get a venue by id",
+    "description": "Return a single venue document: name, address, extended_address, city, postal_code, state, country, location (lat, lon), url, score, id.",
+    "parameters": [
+     {
+      "name": "venue_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Unique integer identifier of the venue."
+     },
+     {
+      "name": "aid",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Partner aid; appended to all URLs in the response."
+     },
+     {
+      "name": "rid",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Partner rid; appended to all URLs in the response."
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ],
+       "default": "json"
+      },
+      "description": "Response format. This package uses json (xml is also accepted by the API)."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/taxonomies": {
+   "get": {
+    "operationId": "list_taxonomies",
+    "summary": "List taxonomies",
+    "description": "Return all taxonomies available for taxonomy filtering. Each has parent_id, name and id.",
+    "parameters": [
+     {
+      "name": "format",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json"
+       ],
+       "default": "json"
+      },
+      "description": "Response format. This package uses json (xml is also accepted by the API)."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/recommendations": {
+   "get": {
+    "operationId": "list_event_recommendations",
+    "summary": "List recommended events for a seed",
+    "description": "Return a paginated list of recommendation documents, each with one event and an affinity score, sorted by score from highest to lowest. Needs a seed (performers.id or events.id) and geolocation (geoip, lat and lon, or postal_code). Most event query parameters are also valid here.",
+    "parameters": [
+     {
+      "name": "performers.id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Seed: one or more performer ids (repeatable)."
+     },
+     {
+      "name": "events.id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Seed: one event id."
+     },
+     {
+      "name": "geoip",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A valid IP address, a US or Canadian postal code, or true to geolocate by the requesting client IP."
+     },
+     {
+      "name": "lat",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Latitude in decimal degrees; lon is required if used."
+     },
+     {
+      "name": "lon",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Longitude in decimal degrees; lat is required if used."
+     },
+     {
+      "name": "postal_code",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Valid US or Canadian postal (zip) code."
+     },
+     {
+      "name": "range",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Only return events within this radius of the geolocation point. Default 200mi."
+     },
+     {
+      "name": "datetime_utc.gt",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return events whose datetime_utc is gt this date/time. Formats: YYYY-MM-DDTHH:MM:SS or YYYY-MM-DD."
+     },
+     {
+      "name": "datetime_utc.gte",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return events whose datetime_utc is gte this date/time. Formats: YYYY-MM-DDTHH:MM:SS or YYYY-MM-DD."
+     },
+     {
+      "name": "datetime_utc.lt",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return events whose datetime_utc is lt this date/time. Formats: YYYY-MM-DDTHH:MM:SS or YYYY-MM-DD."
+     },
+     {
+      "name": "datetime_utc.lte",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return events whose datetime_utc is lte this date/time. Formats: YYYY-MM-DDTHH:MM:SS or YYYY-MM-DD."
+     },
+     {
+      "name": "datetime_local.gt",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return events whose datetime_local is gt this date/time. Formats: YYYY-MM-DDTHH:MM:SS or YYYY-MM-DD."
+     },
+     {
+      "name": "datetime_local.gte",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return events whose datetime_local is gte this date/time. Formats: YYYY-MM-DDTHH:MM:SS or YYYY-MM-DD."
+     },
+     {
+      "name": "datetime_local.lt",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return events whose datetime_local is lt this date/time. Formats: YYYY-MM-DDTHH:MM:SS or YYYY-MM-DD."
+     },
+     {
+      "name": "datetime_local.lte",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return events whose datetime_local is lte this date/time. Formats: YYYY-MM-DDTHH:MM:SS or YYYY-MM-DD."
+     },
+     {
+      "name": "venue.id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Restrict recommendations to a specific venue id."
+     },
+     {
+      "name": "venue.slug",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Restrict recommendations to a specific venue slug."
+     },
+     {
+      "name": "taxonomies.id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Scope results to a taxonomy id. Repeatable."
+     },
+     {
+      "name": "taxonomies.name",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Scope results to a taxonomy name, e.g. sports, concert, monster_truck. Repeatable. See GET /taxonomies."
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 10
+      },
+      "description": "Number of resource documents to return per page. Default 10."
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 1
+      },
+      "description": "Page number, 1-indexed. Default 1."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/recommendations/performers": {
+   "get": {
+    "operationId": "list_performer_recommendations",
+    "summary": "List recommended performers for a seed",
+    "description": "Return a paginated list of recommendation documents, each with one performer and an affinity score, sorted by score from highest to lowest. A performer used as a seed is excluded from the results; performers of a seed event may be returned.",
+    "parameters": [
+     {
+      "name": "performers.id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Seed: one or more performer ids (repeatable)."
+     },
+     {
+      "name": "events.id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Seed: one event id."
+     },
+     {
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 10
+      },
+      "description": "Number of resource documents to return per page. Default 10."
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 1
+      },
+      "description": "Page number, 1-indexed. Default 1."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ }
+}

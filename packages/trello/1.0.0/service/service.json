@@ -1,0 +1,1845 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.trello.com/1",
+  "version": "0.0.1"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.trello.com"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "query",
+  "name": "token"
+ },
+ "documents": [
+  {
+   "key": "GET /actions/{id}",
+   "searchable": "GET /actions/{id} Get an Action Get an Action\n\n*Note: An action can live on a board or a workspace, so accessing it needs `read:board:trello` or `read:organization:trello`.*\n id display entities fields member member_fields memberCreator memberCreator_fields",
+   "content": "{\"summary\":\"Get an Action\",\"description\":\"Get an Action\\n\\n*Note: An action can live on a board or a workspace, so accessing it needs `read:board:trello` or `read:organization:trello`.*\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/actions/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"display?\":\"boolean\",\"entities?\":\"boolean\",\"fields?\":\"string\",\"member?\":\"boolean\",\"member_fields?\":\"string\",\"memberCreator?\":\"boolean\",\"memberCreator_fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an Action"
+  },
+  {
+   "key": "PUT /actions/{id}",
+   "searchable": "PUT /actions/{id} Update an Action Update a specific Action. Only comment actions can be updated. Used to edit the content of a comment.\n id text",
+   "content": "{\"summary\":\"Update an Action\",\"description\":\"Update a specific Action. Only comment actions can be updated. Used to edit the content of a comment.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/actions/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"text\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates an Action"
+  },
+  {
+   "key": "DELETE /actions/{id}",
+   "searchable": "DELETE /actions/{id} Delete an Action Delete a specific action. Only comment actions can be deleted.\n id",
+   "content": "{\"summary\":\"Delete an Action\",\"description\":\"Delete a specific action. Only comment actions can be deleted.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/actions/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes an Action"
+  },
+  {
+   "key": "GET /actions/{id}/{field}",
+   "searchable": "GET /actions/{id}/{field} Get a specific field on an Action Get a specific property of an action\n\n*Note: An action can live on a board or a workspace, so accessing it needs `read:board:trello` or `read:organization:trello`.*\n id field",
+   "content": "{\"summary\":\"Get a specific field on an Action\",\"description\":\"Get a specific property of an action\\n\\n*Note: An action can live on a board or a workspace, so accessing it needs `read:board:trello` or `read:organization:trello`.*\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/actions/{id}/{field}\",\"path_params\":{\"id\":\"string\",\"field\":[\"id\",\"idMemberCreator\",\"data\",\"type\",\"date\",\"limits\",\"display\",\"memberCreator\"]}}}",
+   "hitl": false,
+   "label": "gets a specific field on an Action"
+  },
+  {
+   "key": "GET /actions/{id}/board",
+   "searchable": "GET /actions/{id}/board Get the Board for an Action Get the Board for an Action id fields",
+   "content": "{\"summary\":\"Get the Board for an Action\",\"description\":\"Get the Board for an Action\",\"api\":{\"method\":\"GET\",\"path\":\"/actions/{id}/board\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":[\"id\",\"name\",\"desc\",\"descData\",\"closed\",\"idMemberCreator\",\"idOrganization\",\"pinned\",\"url\",\"shortUrl\",\"prefs\",\"labelNames\",\"starred\",\"limits\",\"memberships\",\"enterpriseOwned\"]}}}",
+   "hitl": false,
+   "label": "gets the board for an action"
+  },
+  {
+   "key": "GET /actions/{id}/card",
+   "searchable": "GET /actions/{id}/card Get the Card for an Action Get the card for an action id fields",
+   "content": "{\"summary\":\"Get the Card for an Action\",\"description\":\"Get the card for an action\",\"api\":{\"method\":\"GET\",\"path\":\"/actions/{id}/card\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":[\"id\",\"address\",\"badges\",\"checkItemStates\",\"closed\",\"coordinates\",\"creationMethod\",\"dueComplete\",\"dateLastActivity\",\"desc\",\"descData\",\"due\",\"dueReminder\",\"idBoard\",\"idChecklists\",\"idLabels\",\"idList\",\"idMembers\",\"idMembersVoted\",\"idShort\",\"idAttachmentCover\",\"labels\",\"limits\",\"locationName\",\"manualCoverAttachment\",\"name\",\"pos\",\"shortLink\",\"shortUrl\",\"subscribed\",\"url\",\"cover\",\"isTemplate\"]}}}",
+   "hitl": false,
+   "label": "gets the card for an action"
+  },
+  {
+   "key": "GET /actions/{id}/list",
+   "searchable": "GET /actions/{id}/list Get the List for an Action Get the List for an Action id fields",
+   "content": "{\"summary\":\"Get the List for an Action\",\"description\":\"Get the List for an Action\",\"api\":{\"method\":\"GET\",\"path\":\"/actions/{id}/list\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":[\"id\"]}}}",
+   "hitl": false,
+   "label": "gets the list for an action"
+  },
+  {
+   "key": "GET /actions/{id}/member",
+   "searchable": "GET /actions/{id}/member Get the Member of an Action Gets the member of an action (not the creator)\n\n*Note: An action can live on a board or a workspace, so accessing it needs `read:board:trello` or `read:organization:trello`.*\n id fields",
+   "content": "{\"summary\":\"Get the Member of an Action\",\"description\":\"Gets the member of an action (not the creator)\\n\\n*Note: An action can live on a board or a workspace, so accessing it needs `read:board:trello` or `read:organization:trello`.*\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/actions/{id}/member\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":[\"id\"]}}}",
+   "hitl": false,
+   "label": "gets the member of an action"
+  },
+  {
+   "key": "GET /actions/{id}/memberCreator",
+   "searchable": "GET /actions/{id}/memberCreator Get the Member Creator of an Action Get the Member who created the Action\n\n*Note: An action can live on a board or a workspace, so accessing it needs `read:board:trello` or `read:organization:trello`.*\n id fields",
+   "content": "{\"summary\":\"Get the Member Creator of an Action\",\"description\":\"Get the Member who created the Action\\n\\n*Note: An action can live on a board or a workspace, so accessing it needs `read:board:trello` or `read:organization:trello`.*\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/actions/{id}/memberCreator\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":[\"id\"]}}}",
+   "hitl": false,
+   "label": "gets the member creator of an action"
+  },
+  {
+   "key": "GET /actions/{id}/organization",
+   "searchable": "GET /actions/{id}/organization Get the Organization of an Action Get the Organization of an Action id fields",
+   "content": "{\"summary\":\"Get the Organization of an Action\",\"description\":\"Get the Organization of an Action\",\"api\":{\"method\":\"GET\",\"path\":\"/actions/{id}/organization\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":[\"id\",\"name\"]}}}",
+   "hitl": false,
+   "label": "gets the organization of an action"
+  },
+  {
+   "key": "PUT /actions/{id}/text",
+   "searchable": "PUT /actions/{id}/text Update a Comment Action Update a comment action\n id value",
+   "content": "{\"summary\":\"Update a Comment Action\",\"description\":\"Update a comment action\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/actions/{id}/text\",\"path_params\":{\"id\":\"string\"},\"query\":{\"value\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a comment action"
+  },
+  {
+   "key": "GET /actions/{idAction}/reactions",
+   "searchable": "GET /actions/{idAction}/reactions Get Action's Reactions List reactions for an action idAction member emoji",
+   "content": "{\"summary\":\"Get Action's Reactions\",\"description\":\"List reactions for an action\",\"api\":{\"method\":\"GET\",\"path\":\"/actions/{idAction}/reactions\",\"path_params\":{\"idAction\":\"string\"},\"query\":{\"member?\":\"boolean\",\"emoji?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets action's reactions"
+  },
+  {
+   "key": "POST /actions/{idAction}/reactions",
+   "searchable": "POST /actions/{idAction}/reactions Create Reaction for Action Adds a new reaction to an action\n idAction shortName skinVariation native unified",
+   "content": "{\"summary\":\"Create Reaction for Action\",\"description\":\"Adds a new reaction to an action\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/actions/{idAction}/reactions\",\"path_params\":{\"idAction\":\"string\"},\"body\":{\"shortName?\":\"string\",\"skinVariation?\":\"string\",\"native?\":\"string\",\"unified?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates reaction for action"
+  },
+  {
+   "key": "GET /actions/{idAction}/reactions/{id}",
+   "searchable": "GET /actions/{idAction}/reactions/{id} Get Action's Reaction Get information for a reaction idAction id member emoji",
+   "content": "{\"summary\":\"Get Action's Reaction\",\"description\":\"Get information for a reaction\",\"api\":{\"method\":\"GET\",\"path\":\"/actions/{idAction}/reactions/{id}\",\"path_params\":{\"idAction\":\"string\",\"id\":\"string\"},\"query\":{\"member?\":\"boolean\",\"emoji?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets action's reaction"
+  },
+  {
+   "key": "DELETE /actions/{idAction}/reactions/{id}",
+   "searchable": "DELETE /actions/{idAction}/reactions/{id} Delete Action's Reaction Deletes a reaction\n idAction id",
+   "content": "{\"summary\":\"Delete Action's Reaction\",\"description\":\"Deletes a reaction\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/actions/{idAction}/reactions/{id}\",\"path_params\":{\"idAction\":\"string\",\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes action's reaction"
+  },
+  {
+   "key": "GET /actions/{idAction}/reactionsSummary",
+   "searchable": "GET /actions/{idAction}/reactionsSummary List Action's summary of Reactions List a summary of all reactions for an action idAction",
+   "content": "{\"summary\":\"List Action's summary of Reactions\",\"description\":\"List a summary of all reactions for an action\",\"api\":{\"method\":\"GET\",\"path\":\"/actions/{idAction}/reactionsSummary\",\"path_params\":{\"idAction\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists action's summary of reactions"
+  },
+  {
+   "key": "GET /applications/{key}/compliance",
+   "searchable": "GET /applications/{key}/compliance Get Application's compliance data key",
+   "content": "{\"summary\":\"Get Application's compliance data\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/applications/{key}/compliance\",\"path_params\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets application's compliance data"
+  },
+  {
+   "key": "GET /batch",
+   "searchable": "GET /batch Batch Requests Make up to 10 GET requests in a single, batched API call. urls",
+   "content": "{\"summary\":\"Batch Requests\",\"description\":\"Make up to 10 GET requests in a single, batched API call.\",\"api\":{\"method\":\"GET\",\"path\":\"/batch\",\"query\":{\"urls\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads batch Requests"
+  },
+  {
+   "key": "GET /boards/{id}/memberships",
+   "searchable": "GET /boards/{id}/memberships Get Memberships of a Board Get information about the memberships users have to the board. id filter activity orgMemberType member member_fields",
+   "content": "{\"summary\":\"Get Memberships of a Board\",\"description\":\"Get information about the memberships users have to the board.\",\"api\":{\"method\":\"GET\",\"path\":\"/boards/{id}/memberships\",\"path_params\":{\"id\":\"string\"},\"query\":{\"filter?\":[\"admins\",\"all\",\"none\",\"normal\"],\"activity?\":\"boolean\",\"orgMemberType?\":\"boolean\",\"member?\":\"boolean\",\"member_fields?\":[\"id\"]}}}",
+   "hitl": false,
+   "label": "gets memberships of a board"
+  },
+  {
+   "key": "GET /boards/{id}",
+   "searchable": "GET /boards/{id} Get a Board Request a single board. id actions boardStars cards card_pluginData checklists customFields fields labels lists members memberships pluginData organization organization_pluginData myPrefs tags",
+   "content": "{\"summary\":\"Get a Board\",\"description\":\"Request a single board.\",\"api\":{\"method\":\"GET\",\"path\":\"/boards/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"actions?\":\"string\",\"boardStars?\":\"string\",\"cards?\":\"string\",\"card_pluginData?\":\"boolean\",\"checklists?\":\"string\",\"customFields?\":\"boolean\",\"fields?\":\"string\",\"labels?\":\"string\",\"lists?\":\"string\",\"members?\":\"string\",\"memberships?\":\"string\",\"pluginData?\":\"boolean\",\"organization?\":\"boolean\",\"organization_pluginData?\":\"boolean\",\"myPrefs?\":\"boolean\",\"tags?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets a Board"
+  },
+  {
+   "key": "PUT /boards/{id}",
+   "searchable": "PUT /boards/{id} Update a Board Update an existing board by id id name desc closed subscribed idOrganization prefs/permissionLevel prefs/selfJoin prefs/cardCovers prefs/hideVotes prefs/invitations prefs/voting prefs/comments prefs/background prefs/cardAging prefs/calendarFeedEnabled",
+   "content": "{\"summary\":\"Update a Board\",\"description\":\"Update an existing board by id\",\"api\":{\"method\":\"PUT\",\"path\":\"/boards/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"name?\":\"string\",\"desc?\":\"string\",\"closed?\":\"boolean\",\"subscribed?\":\"string\",\"idOrganization?\":\"string\",\"prefs/permissionLevel?\":\"string\",\"prefs/selfJoin?\":\"boolean\",\"prefs/cardCovers?\":\"boolean\",\"prefs/hideVotes?\":\"boolean\",\"prefs/invitations?\":\"string\",\"prefs/voting?\":\"string\",\"prefs/comments?\":\"string\",\"prefs/background?\":\"string\",\"prefs/cardAging?\":\"string\",\"prefs/calendarFeedEnabled?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates a Board"
+  },
+  {
+   "key": "DELETE /boards/{id}",
+   "searchable": "DELETE /boards/{id} Delete a Board Delete a board. id id",
+   "content": "{\"summary\":\"Delete a Board\",\"description\":\"Delete a board.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/boards/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a Board"
+  },
+  {
+   "key": "GET /boards/{id}/{field}",
+   "searchable": "GET /boards/{id}/{field} Get a field on a Board Get a single, specific field on a board id field",
+   "content": "{\"summary\":\"Get a field on a Board\",\"description\":\"Get a single, specific field on a board\",\"api\":{\"method\":\"GET\",\"path\":\"/boards/{id}/{field}\",\"path_params\":{\"id\":\"string\",\"field\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a field on a Board"
+  },
+  {
+   "key": "GET /boards/{boardId}/actions",
+   "searchable": "GET /boards/{boardId}/actions Get Actions of a Board Get all of the actions of a Board. See [Nested Resources](/cloud/trello/guides/rest-api/nested-resources/) for more information. boardId fields filter format idModels limit member member_fields memberCreator memberCreator_fields page reactions before since",
+   "content": "{\"summary\":\"Get Actions of a Board\",\"description\":\"Get all of the actions of a Board. See [Nested Resources](/cloud/trello/guides/rest-api/nested-resources/) for more information.\",\"api\":{\"method\":\"GET\",\"path\":\"/boards/{boardId}/actions\",\"path_params\":{\"boardId\":\"string\"},\"query\":{\"fields?\":{\"id?\":\"string\",\"idMemberCreator?\":\"string\",\"data?\":{\"text?\":\"string\",\"card?\":{\"id?\":\"string\",\"name?\":\"string\",\"idShort?\":\"integer\",\"shortLink?\":\"string\"},\"board?\":{\"id?\":\"string\",\"name?\":\"string\",\"shortLink?\":\"string\"},\"list?\":{\"id?\":\"string\",\"name?\":\"string\"}},\"type?\":\"string\",\"date?\":\"string\",\"limits?\":{\"reactions?\":{\"perAction?\":{\"status?\":\"string\",\"disableAt?\":\"number\",\"warnAt?\":\"number\"},\"uniquePerAction?\":{\"status?\":\"string\",\"disableAt?\":\"number\",\"warnAt?\":\"number\"}}},\"display?\":{\"translationKey?\":\"string\",\"entities?\":{\"contextOn?\":{\"type?\":\"string\",\"translationKey?\":\"string\",\"hideIfContext?\":\"boolean\",\"idContext?\":\"string\"},\"card?\":{\"type?\":\"string\",\"hideIfContext?\":\"boolean\",\"id?\":\"string\",\"shortLink?\":\"string\",\"text?\":\"string\"},\"comment?\":{\"type?\":\"string\",\"text?\":\"string\"},\"memberCreator?\":{\"type?\":\"string\",\"id?\":\"string\",\"username?\":\"string\",\"text?\":\"string\"}}},\"memberCreator?\":{\"id?\":\"string\",\"activityBlocked?\":\"boolean\",\"avatarHash?\":\"string\",\"avatarUrl?\":\"string\",\"fullName?\":\"string\",\"idMemberReferrer?\":\"string\",\"initials?\":\"string\",\"username?\":\"string\"}},\"filter?\":\"string\",\"format?\":\"string\",\"idModels?\":\"string\",\"limit?\":\"number\",\"member?\":\"boolean\",\"member_fields?\":\"string\",\"memberCreator?\":\"boolean\",\"memberCreator_fields?\":\"string\",\"page?\":\"number\",\"reactions?\":\"boolean\",\"before?\":\"string\",\"since?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets actions of a board"
+  },
+  {
+   "key": "GET /boards/{boardId}/boardStars",
+   "searchable": "GET /boards/{boardId}/boardStars Get boardStars on a Board boardId filter",
+   "content": "{\"summary\":\"Get boardStars on a Board\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/boards/{boardId}/boardStars\",\"path_params\":{\"boardId\":\"string\"},\"query\":{\"filter?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets boardStars on a Board"
+  },
+  {
+   "key": "GET /boards/{id}/checklists",
+   "searchable": "GET /boards/{id}/checklists Get Checklists on a Board Get all of the checklists on a Board. id",
+   "content": "{\"summary\":\"Get Checklists on a Board\",\"description\":\"Get all of the checklists on a Board.\",\"api\":{\"method\":\"GET\",\"path\":\"/boards/{id}/checklists\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets checklists on a board"
+  },
+  {
+   "key": "GET /boards/{id}/cards",
+   "searchable": "GET /boards/{id}/cards Get Cards on a Board Get all of the open Cards on a Board. See [Nested Resources](/cloud/trello/guides/rest-api/nested-resources/) for more information. id",
+   "content": "{\"summary\":\"Get Cards on a Board\",\"description\":\"Get all of the open Cards on a Board. See [Nested Resources](/cloud/trello/guides/rest-api/nested-resources/) for more information.\",\"api\":{\"method\":\"GET\",\"path\":\"/boards/{id}/cards\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets cards on a board"
+  },
+  {
+   "key": "GET /boards/{id}/cards/{filter}",
+   "searchable": "GET /boards/{id}/cards/{filter} Get filtered Cards on a Board Get the Cards on a Board that match a given filter. See [Nested Resources](/cloud/trello/guides/rest-api/nested-resources/) for more information. id filter",
+   "content": "{\"summary\":\"Get filtered Cards on a Board\",\"description\":\"Get the Cards on a Board that match a given filter. See [Nested Resources](/cloud/trello/guides/rest-api/nested-resources/) for more information.\",\"api\":{\"method\":\"GET\",\"path\":\"/boards/{id}/cards/{filter}\",\"path_params\":{\"id\":\"string\",\"filter\":[\"all\",\"closed\",\"complete\",\"incomplete\",\"none\",\"open\",\"visible\"]}}}",
+   "hitl": false,
+   "label": "gets filtered cards on a board"
+  },
+  {
+   "key": "GET /boards/{id}/customFields",
+   "searchable": "GET /boards/{id}/customFields Get Custom Fields for Board Get the Custom Field Definitions that exist on a board. id",
+   "content": "{\"summary\":\"Get Custom Fields for Board\",\"description\":\"Get the Custom Field Definitions that exist on a board.\",\"api\":{\"method\":\"GET\",\"path\":\"/boards/{id}/customFields\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets custom fields for board"
+  },
+  {
+   "key": "GET /boards/{id}/labels",
+   "searchable": "GET /boards/{id}/labels Get Labels on a Board Get all of the Labels on a Board. id fields limit",
+   "content": "{\"summary\":\"Get Labels on a Board\",\"description\":\"Get all of the Labels on a Board.\",\"api\":{\"method\":\"GET\",\"path\":\"/boards/{id}/labels\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":{\"id?\":\"string\",\"idBoard?\":\"string\",\"name?\":\"string\",\"color?\":[\"yellow\",\"purple\",\"blue\",\"red\",\"green\",\"orange\",\"black\",\"sky\",\"pink\",\"lime\"]},\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets labels on a board"
+  },
+  {
+   "key": "POST /boards/{id}/labels",
+   "searchable": "POST /boards/{id}/labels Create a Label on a Board Create a new Label on a Board. id name color",
+   "content": "{\"summary\":\"Create a Label on a Board\",\"description\":\"Create a new Label on a Board.\",\"api\":{\"method\":\"POST\",\"path\":\"/boards/{id}/labels\",\"path_params\":{\"id\":\"string\"},\"query\":{\"name\":\"string\",\"color\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a label on a board"
+  },
+  {
+   "key": "GET /boards/{id}/lists",
+   "searchable": "GET /boards/{id}/lists Get Lists on a Board Get the Lists on a Board id cards card_fields filter fields",
+   "content": "{\"summary\":\"Get Lists on a Board\",\"description\":\"Get the Lists on a Board\",\"api\":{\"method\":\"GET\",\"path\":\"/boards/{id}/lists\",\"path_params\":{\"id\":\"string\"},\"query\":{\"cards?\":[\"all\",\"closed\",\"none\",\"open\"],\"card_fields?\":\"string\",\"filter?\":[\"all\",\"closed\",\"none\",\"open\"],\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets lists on a board"
+  },
+  {
+   "key": "POST /boards/{id}/lists",
+   "searchable": "POST /boards/{id}/lists Create a List on a Board Create a new List on a Board. id name pos",
+   "content": "{\"summary\":\"Create a List on a Board\",\"description\":\"Create a new List on a Board.\",\"api\":{\"method\":\"POST\",\"path\":\"/boards/{id}/lists\",\"path_params\":{\"id\":\"string\"},\"query\":{\"name\":\"string\",\"pos?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a list on a board"
+  },
+  {
+   "key": "GET /boards/{id}/lists/{filter}",
+   "searchable": "GET /boards/{id}/lists/{filter} Get filtered Lists on a Board id filter",
+   "content": "{\"summary\":\"Get filtered Lists on a Board\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/boards/{id}/lists/{filter}\",\"path_params\":{\"id\":\"string\",\"filter\":[\"all\",\"closed\",\"none\",\"open\"]}}}",
+   "hitl": false,
+   "label": "gets filtered lists on a board"
+  },
+  {
+   "key": "GET /boards/{id}/members",
+   "searchable": "GET /boards/{id}/members Get the Members of a Board Get the Members for a board id",
+   "content": "{\"summary\":\"Get the Members of a Board\",\"description\":\"Get the Members for a board\",\"api\":{\"method\":\"GET\",\"path\":\"/boards/{id}/members\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the members of a board"
+  },
+  {
+   "key": "PUT /boards/{id}/members",
+   "searchable": "PUT /boards/{id}/members Invite Member to Board via email Invite a Member to a Board via their email address. id email type fullName",
+   "content": "{\"summary\":\"Invite Member to Board via email\",\"description\":\"Invite a Member to a Board via their email address.\",\"api\":{\"method\":\"PUT\",\"path\":\"/boards/{id}/members\",\"path_params\":{\"id\":\"string\"},\"query\":{\"email\":\"string\",\"type?\":[\"admin\",\"normal\",\"observer\"]},\"body\":{\"fullName?\":\"string\"}}}",
+   "hitl": true,
+   "label": "invites member to board via email"
+  },
+  {
+   "key": "PUT /boards/{id}/members/{idMember}",
+   "searchable": "PUT /boards/{id}/members/{idMember} Add a Member to a Board Add a member to the board. id idMember type allowBillableGuest",
+   "content": "{\"summary\":\"Add a Member to a Board\",\"description\":\"Add a member to the board.\",\"api\":{\"method\":\"PUT\",\"path\":\"/boards/{id}/members/{idMember}\",\"path_params\":{\"id\":\"string\",\"idMember\":\"string\"},\"query\":{\"type\":[\"admin\",\"normal\",\"observer\"],\"allowBillableGuest?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "adds a member to a board"
+  },
+  {
+   "key": "DELETE /boards/{id}/members/{idMember}",
+   "searchable": "DELETE /boards/{id}/members/{idMember} Remove Member from Board id idMember",
+   "content": "{\"summary\":\"Remove Member from Board\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/boards/{id}/members/{idMember}\",\"path_params\":{\"id\":\"string\",\"idMember\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes member from board"
+  },
+  {
+   "key": "PUT /boards/{id}/memberships/{idMembership}",
+   "searchable": "PUT /boards/{id}/memberships/{idMembership} Update Membership of Member on a Board Update an existing board by id id idMembership type member_fields",
+   "content": "{\"summary\":\"Update Membership of Member on a Board\",\"description\":\"Update an existing board by id\",\"api\":{\"method\":\"PUT\",\"path\":\"/boards/{id}/memberships/{idMembership}\",\"path_params\":{\"id\":\"string\",\"idMembership\":\"string\"},\"query\":{\"type\":[\"admin\",\"normal\",\"observer\"],\"member_fields?\":[\"all\",\"avatarHash\",\"bio\",\"bioData\",\"confirmed\",\"fullName\",\"idPremOrgsAdmin\",\"initials\",\"memberType\",\"products\",\"status\",\"url\",\"username\"]}}}",
+   "hitl": true,
+   "label": "updates membership of member on a board"
+  },
+  {
+   "key": "PUT /boards/{id}/myPrefs/emailPosition",
+   "searchable": "PUT /boards/{id}/myPrefs/emailPosition Update emailPosition Pref on a Board Update emailPosition Pref on a Board id value",
+   "content": "{\"summary\":\"Update emailPosition Pref on a Board\",\"description\":\"Update emailPosition Pref on a Board\",\"api\":{\"method\":\"PUT\",\"path\":\"/boards/{id}/myPrefs/emailPosition\",\"path_params\":{\"id\":\"string\"},\"query\":{\"value\":[\"bottom\",\"top\"]}}}",
+   "hitl": true,
+   "label": "updates emailPosition pref on a board"
+  },
+  {
+   "key": "PUT /boards/{id}/myPrefs/idEmailList",
+   "searchable": "PUT /boards/{id}/myPrefs/idEmailList Update idEmailList Pref on a Board Change the default list that email-to-board cards are created in. id value",
+   "content": "{\"summary\":\"Update idEmailList Pref on a Board\",\"description\":\"Change the default list that email-to-board cards are created in.\",\"api\":{\"method\":\"PUT\",\"path\":\"/boards/{id}/myPrefs/idEmailList\",\"path_params\":{\"id\":\"string\"},\"query\":{\"value\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates idEmailList pref on a board"
+  },
+  {
+   "key": "PUT /boards/{id}/myPrefs/showSidebar",
+   "searchable": "PUT /boards/{id}/myPrefs/showSidebar Update showSidebar Pref on a Board id value",
+   "content": "{\"summary\":\"Update showSidebar Pref on a Board\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/boards/{id}/myPrefs/showSidebar\",\"path_params\":{\"id\":\"string\"},\"query\":{\"value\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates showSidebar pref on a board"
+  },
+  {
+   "key": "PUT /boards/{id}/myPrefs/showSidebarActivity",
+   "searchable": "PUT /boards/{id}/myPrefs/showSidebarActivity Update showSidebarActivity Pref on a Board id value",
+   "content": "{\"summary\":\"Update showSidebarActivity Pref on a Board\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/boards/{id}/myPrefs/showSidebarActivity\",\"path_params\":{\"id\":\"string\"},\"query\":{\"value\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates showSidebarActivity pref on a board"
+  },
+  {
+   "key": "PUT /boards/{id}/myPrefs/showSidebarBoardActions",
+   "searchable": "PUT /boards/{id}/myPrefs/showSidebarBoardActions Update showSidebarBoardActions Pref on a Board id value",
+   "content": "{\"summary\":\"Update showSidebarBoardActions Pref on a Board\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/boards/{id}/myPrefs/showSidebarBoardActions\",\"path_params\":{\"id\":\"string\"},\"query\":{\"value\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates showSidebarBoardActions pref on a board"
+  },
+  {
+   "key": "PUT /boards/{id}/myPrefs/showSidebarMembers",
+   "searchable": "PUT /boards/{id}/myPrefs/showSidebarMembers Update showSidebarMembers Pref on a Board id value",
+   "content": "{\"summary\":\"Update showSidebarMembers Pref on a Board\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/boards/{id}/myPrefs/showSidebarMembers\",\"path_params\":{\"id\":\"string\"},\"query\":{\"value\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates showSidebarMembers pref on a board"
+  },
+  {
+   "key": "POST /boards/",
+   "searchable": "POST /boards/ Create a Board Create a new board. name defaultLabels defaultLists desc idOrganization idBoardSource keepFromSource powerUps prefs_permissionLevel prefs_voting prefs_comments prefs_invitations prefs_selfJoin prefs_cardCovers prefs_background prefs_cardAging",
+   "content": "{\"summary\":\"Create a Board\",\"description\":\"Create a new board.\",\"api\":{\"method\":\"POST\",\"path\":\"/boards/\",\"query\":{\"name\":\"string\",\"defaultLabels?\":\"boolean\",\"defaultLists?\":\"boolean\",\"desc?\":\"string\",\"idOrganization?\":\"string\",\"idBoardSource?\":\"string\",\"keepFromSource?\":[\"cards\",\"none\"],\"powerUps?\":[\"all\",\"calendar\",\"cardAging\",\"recap\",\"voting\"],\"prefs_permissionLevel?\":[\"org\",\"private\",\"public\"],\"prefs_voting?\":[\"disabled\",\"members\",\"observers\",\"org\",\"public\"],\"prefs_comments?\":[\"disabled\",\"members\",\"observers\",\"org\",\"public\"],\"prefs_invitations?\":[\"members\",\"admins\"],\"prefs_selfJoin?\":\"boolean\",\"prefs_cardCovers?\":\"boolean\",\"prefs_background?\":[\"blue\",\"orange\",\"green\",\"red\",\"purple\",\"pink\",\"lime\",\"sky\",\"grey\"],\"prefs_cardAging?\":[\"pirate\",\"regular\"]}}}",
+   "hitl": true,
+   "label": "creates a Board"
+  },
+  {
+   "key": "POST /boards/{id}/calendarKey/generate",
+   "searchable": "POST /boards/{id}/calendarKey/generate Create a calendarKey for a Board Create a new board. id",
+   "content": "{\"summary\":\"Create a calendarKey for a Board\",\"description\":\"Create a new board.\",\"api\":{\"method\":\"POST\",\"path\":\"/boards/{id}/calendarKey/generate\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a calendarKey for a Board"
+  },
+  {
+   "key": "POST /boards/{id}/emailKey/generate",
+   "searchable": "POST /boards/{id}/emailKey/generate Create a emailKey for a Board id",
+   "content": "{\"summary\":\"Create a emailKey for a Board\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/boards/{id}/emailKey/generate\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a emailKey for a Board"
+  },
+  {
+   "key": "POST /boards/{id}/idTags",
+   "searchable": "POST /boards/{id}/idTags Create a Tag for a Board id value",
+   "content": "{\"summary\":\"Create a Tag for a Board\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/boards/{id}/idTags\",\"path_params\":{\"id\":\"string\"},\"query\":{\"value\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a Tag for a Board"
+  },
+  {
+   "key": "POST /boards/{id}/markAsViewed",
+   "searchable": "POST /boards/{id}/markAsViewed Mark Board as viewed id",
+   "content": "{\"summary\":\"Mark Board as viewed\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/boards/{id}/markAsViewed\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "marks board as viewed"
+  },
+  {
+   "key": "GET /boards/{id}/boardPlugins",
+   "searchable": "GET /boards/{id}/boardPlugins Get Enabled Power-Ups on Board Get the enabled Power-Ups on a board id",
+   "content": "{\"summary\":\"Get Enabled Power-Ups on Board\",\"description\":\"Get the enabled Power-Ups on a board\",\"api\":{\"method\":\"GET\",\"path\":\"/boards/{id}/boardPlugins\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets enabled Power-Ups on board"
+  },
+  {
+   "key": "POST /boards/{id}/boardPlugins",
+   "searchable": "POST /boards/{id}/boardPlugins Enable a Power-Up on a Board Enable a Power-Up on a Board id idPlugin",
+   "content": "{\"summary\":\"Enable a Power-Up on a Board\",\"description\":\"Enable a Power-Up on a Board\",\"api\":{\"method\":\"POST\",\"path\":\"/boards/{id}/boardPlugins\",\"path_params\":{\"id\":\"string\"},\"query\":{\"idPlugin?\":\"string\"}}}",
+   "hitl": true,
+   "label": "enables a Power-Up on a Board"
+  },
+  {
+   "key": "DELETE /boards/{id}/boardPlugins/{idPlugin}",
+   "searchable": "DELETE /boards/{id}/boardPlugins/{idPlugin} Disable a Power-Up on a Board Disable a Power-Up on a board id idPlugin",
+   "content": "{\"summary\":\"Disable a Power-Up on a Board\",\"description\":\"Disable a Power-Up on a board\",\"api\":{\"method\":\"DELETE\",\"path\":\"/boards/{id}/boardPlugins/{idPlugin}\",\"path_params\":{\"id\":\"string\",\"idPlugin\":\"string\"}}}",
+   "hitl": true,
+   "label": "disables a Power-Up on a Board"
+  },
+  {
+   "key": "GET /boards/{id}/plugins",
+   "searchable": "GET /boards/{id}/plugins Get Power-Ups on a Board List the Power-Ups on a board id filter",
+   "content": "{\"summary\":\"Get Power-Ups on a Board\",\"description\":\"List the Power-Ups on a board\",\"api\":{\"method\":\"GET\",\"path\":\"/boards/{id}/plugins\",\"path_params\":{\"id\":\"string\"},\"query\":{\"filter?\":[\"enabled\",\"available\"]}}}",
+   "hitl": false,
+   "label": "gets power-Ups on a Board"
+  },
+  {
+   "key": "POST /boards/{id}/exports",
+   "searchable": "POST /boards/{id}/exports Create an Export for a Board Kick off an export of a board. Only one export may be in progress for a board at a time. id attachments attachment_age",
+   "content": "{\"summary\":\"Create an Export for a Board\",\"description\":\"Kick off an export of a board. Only one export may be in progress for a board at a time.\",\"api\":{\"method\":\"POST\",\"path\":\"/boards/{id}/exports\",\"path_params\":{\"id\":\"string\"},\"query\":{\"attachments?\":\"boolean\",\"attachment_age?\":\"number\"}}}",
+   "hitl": true,
+   "label": "creates an export for a board"
+  },
+  {
+   "key": "GET /boards/{id}/exports/{idExport}",
+   "searchable": "GET /boards/{id}/exports/{idExport} Get an Export for a Board Get the status of a board export id idExport",
+   "content": "{\"summary\":\"Get an Export for a Board\",\"description\":\"Get the status of a board export\",\"api\":{\"method\":\"GET\",\"path\":\"/boards/{id}/exports/{idExport}\",\"path_params\":{\"id\":\"string\",\"idExport\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an export for a board"
+  },
+  {
+   "key": "DELETE /boards/{id}/exports/{idExport}",
+   "searchable": "DELETE /boards/{id}/exports/{idExport} Delete an Export for a Board Soft-delete a board export id idExport",
+   "content": "{\"summary\":\"Delete an Export for a Board\",\"description\":\"Soft-delete a board export\",\"api\":{\"method\":\"DELETE\",\"path\":\"/boards/{id}/exports/{idExport}\",\"path_params\":{\"id\":\"string\",\"idExport\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes an export for a board"
+  },
+  {
+   "key": "GET /boards/{id}/exports/{idExport}/download",
+   "searchable": "GET /boards/{id}/exports/{idExport}/download Download an Export for a Board Download the exported file. Redirects to the file location if the export is ready, or errors if it is not. id idExport",
+   "content": "{\"summary\":\"Download an Export for a Board\",\"description\":\"Download the exported file. Redirects to the file location if the export is ready, or errors if it is not.\",\"api\":{\"method\":\"GET\",\"path\":\"/boards/{id}/exports/{idExport}/download\",\"path_params\":{\"id\":\"string\",\"idExport\":\"string\"}}}",
+   "hitl": false,
+   "label": "downloads an export for a board"
+  },
+  {
+   "key": "GET /boards/{id}/exports/mostRecent",
+   "searchable": "GET /boards/{id}/exports/mostRecent Get a Board's Most Recent Export Get the most recent successful export for a board id",
+   "content": "{\"summary\":\"Get a Board's Most Recent Export\",\"description\":\"Get the most recent successful export for a board\",\"api\":{\"method\":\"GET\",\"path\":\"/boards/{id}/exports/mostRecent\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a board's most recent export"
+  },
+  {
+   "key": "POST /cards",
+   "searchable": "POST /cards Create a new Card Create a new card. Query parameters may also be replaced with a JSON request body instead. name desc pos due start dueComplete idList idMembers idLabels urlSource fileSource mimeType idCardSource keepFromSource address locationName coordinates cardRole",
+   "content": "{\"summary\":\"Create a new Card\",\"description\":\"Create a new card. Query parameters may also be replaced with a JSON request body instead.\",\"api\":{\"method\":\"POST\",\"path\":\"/cards\",\"query\":{\"name?\":\"string\",\"desc?\":\"string\",\"pos?\":[[\"top\",\"bottom\"],\"number\"],\"due?\":\"string\",\"start?\":\"string\",\"dueComplete?\":\"boolean\",\"idList\":\"string\",\"idMembers?\":[[\"string\"]],\"idLabels?\":[[\"string\"]],\"urlSource?\":\"string\",\"fileSource?\":\"string\",\"mimeType?\":\"string\",\"idCardSource?\":\"string\",\"keepFromSource?\":[\"all\",\"attachments\",\"checklists\",\"comments\",\"customFields\",\"due\",\"start\",\"labels\",\"members\",\"start\",\"stickers\"],\"address?\":\"string\",\"locationName?\":\"string\",\"coordinates?\":\"string\",\"cardRole?\":[\"separator\",\"board\",\"mirror\",\"link\"]}}}",
+   "hitl": true,
+   "label": "creates a new Card"
+  },
+  {
+   "key": "GET /cards/{id}",
+   "searchable": "GET /cards/{id} Get a Card Get a card by its ID id fields actions attachments attachment_fields members member_fields membersVoted memberVoted_fields checkItemStates checklists checklist_fields board board_fields list pluginData stickers sticker_fields customFieldItems",
+   "content": "{\"summary\":\"Get a Card\",\"description\":\"Get a card by its ID\",\"api\":{\"method\":\"GET\",\"path\":\"/cards/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":\"string\",\"actions?\":\"string\",\"attachments?\":[[\"cover\"],\"boolean\"],\"attachment_fields?\":\"string\",\"members?\":\"boolean\",\"member_fields?\":\"string\",\"membersVoted?\":\"boolean\",\"memberVoted_fields?\":\"string\",\"checkItemStates?\":\"boolean\",\"checklists?\":\"string\",\"checklist_fields?\":\"string\",\"board?\":\"boolean\",\"board_fields?\":\"string\",\"list?\":\"boolean\",\"pluginData?\":\"boolean\",\"stickers?\":\"boolean\",\"sticker_fields?\":\"string\",\"customFieldItems?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets a Card"
+  },
+  {
+   "key": "PUT /cards/{id}",
+   "searchable": "PUT /cards/{id} Update a Card Update a card. Query parameters may also be replaced with a JSON request body instead. id name desc closed idMembers idAttachmentCover idList idLabels idBoard pos due start dueComplete subscribed address locationName coordinates cover",
+   "content": "{\"summary\":\"Update a Card\",\"description\":\"Update a card. Query parameters may also be replaced with a JSON request body instead.\",\"api\":{\"method\":\"PUT\",\"path\":\"/cards/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"name?\":\"string\",\"desc?\":\"string\",\"closed?\":\"boolean\",\"idMembers?\":\"string\",\"idAttachmentCover?\":\"string\",\"idList?\":\"string\",\"idLabels?\":\"string\",\"idBoard?\":\"string\",\"pos?\":[[\"top\",\"bottom\"],\"number\"],\"due?\":\"string\",\"start?\":\"string\",\"dueComplete?\":\"boolean\",\"subscribed?\":\"boolean\",\"address?\":\"string\",\"locationName?\":\"string\",\"coordinates?\":\"string\",\"cover?\":{\"value?\":{\"color?\":[\"pink\",\"yellow\",\"lime\",\"blue\",\"black\",\"orange\",\"red\",\"purple\",\"sky\",\"green\"],\"brightness?\":[\"dark\",\"light\"],\"url?\":\"string\"}}}}}",
+   "hitl": true,
+   "label": "updates a Card"
+  },
+  {
+   "key": "DELETE /cards/{id}",
+   "searchable": "DELETE /cards/{id} Delete a Card Delete a Card id",
+   "content": "{\"summary\":\"Delete a Card\",\"description\":\"Delete a Card\",\"api\":{\"method\":\"DELETE\",\"path\":\"/cards/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a Card"
+  },
+  {
+   "key": "GET /cards/{id}/{field}",
+   "searchable": "GET /cards/{id}/{field} Get a field on a Card Get a specific property of a card id field",
+   "content": "{\"summary\":\"Get a field on a Card\",\"description\":\"Get a specific property of a card\",\"api\":{\"method\":\"GET\",\"path\":\"/cards/{id}/{field}\",\"path_params\":{\"id\":\"string\",\"field\":[\"id\",\"address\",\"badges\",\"checkItemStates\",\"closed\",\"coordinates\",\"creationMethod\",\"dueComplete\",\"dateLastActivity\",\"desc\",\"descData\",\"due\",\"dueReminder\",\"idBoard\",\"idChecklists\",\"idLabels\",\"idList\",\"idMembers\",\"idMembersVoted\",\"idShort\",\"idAttachmentCover\",\"labels\",\"limits\",\"locationName\",\"manualCoverAttachment\",\"name\",\"pos\",\"shortLink\",\"shortUrl\",\"subscribed\",\"url\",\"cover\",\"isTemplate\"]}}}",
+   "hitl": false,
+   "label": "gets a field on a Card"
+  },
+  {
+   "key": "GET /cards/{id}/actions",
+   "searchable": "GET /cards/{id}/actions Get Actions on a Card List the Actions on a Card. See [Nested Resources](/cloud/trello/guides/rest-api/nested-resources/) for more information. id filter page",
+   "content": "{\"summary\":\"Get Actions on a Card\",\"description\":\"List the Actions on a Card. See [Nested Resources](/cloud/trello/guides/rest-api/nested-resources/) for more information.\",\"api\":{\"method\":\"GET\",\"path\":\"/cards/{id}/actions\",\"path_params\":{\"id\":\"string\"},\"query\":{\"filter?\":\"string\",\"page?\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets actions on a card"
+  },
+  {
+   "key": "GET /cards/{id}/attachments",
+   "searchable": "GET /cards/{id}/attachments Get Attachments on a Card List the attachments on a card id fields filter",
+   "content": "{\"summary\":\"Get Attachments on a Card\",\"description\":\"List the attachments on a card\",\"api\":{\"method\":\"GET\",\"path\":\"/cards/{id}/attachments\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":\"string\",\"filter?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets attachments on a card"
+  },
+  {
+   "key": "POST /cards/{id}/attachments",
+   "searchable": "POST /cards/{id}/attachments Create Attachment On Card Create an Attachment to a Card. See https://glitch.com/~trello-attachments-api for code examples. You may need to remix the project in order to view it. id name file mimeType url setCover",
+   "content": "{\"summary\":\"Create Attachment On Card\",\"description\":\"Create an Attachment to a Card. See https://glitch.com/~trello-attachments-api for code examples. You may need to remix the project in order to view it.\",\"api\":{\"method\":\"POST\",\"path\":\"/cards/{id}/attachments\",\"path_params\":{\"id\":\"string\"},\"query\":{\"name?\":\"string\",\"file?\":\"string\",\"mimeType?\":\"string\",\"url?\":\"string\",\"setCover?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates attachment on card"
+  },
+  {
+   "key": "GET /cards/{id}/attachments/{idAttachment}",
+   "searchable": "GET /cards/{id}/attachments/{idAttachment} Get an Attachment on a Card Get a specific Attachment on a Card. id idAttachment fields",
+   "content": "{\"summary\":\"Get an Attachment on a Card\",\"description\":\"Get a specific Attachment on a Card.\",\"api\":{\"method\":\"GET\",\"path\":\"/cards/{id}/attachments/{idAttachment}\",\"path_params\":{\"id\":\"string\",\"idAttachment\":\"string\"},\"query\":{\"fields?\":[[[\"id\",\"bytes\",\"date\",\"edgeColor\",\"idMember\",\"isUpload\",\"mimeType\",\"name\",\"previews\",\"url\",\"pos\"]]]}}}",
+   "hitl": false,
+   "label": "gets an attachment on a card"
+  },
+  {
+   "key": "DELETE /cards/{id}/attachments/{idAttachment}",
+   "searchable": "DELETE /cards/{id}/attachments/{idAttachment} Delete an Attachment on a Card Delete an Attachment id idAttachment id idAttachment",
+   "content": "{\"summary\":\"Delete an Attachment on a Card\",\"description\":\"Delete an Attachment\",\"api\":{\"method\":\"DELETE\",\"path\":\"/cards/{id}/attachments/{idAttachment}\",\"path_params\":{\"id\":\"string\",\"idAttachment\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes an attachment on a card"
+  },
+  {
+   "key": "GET /cards/{id}/board",
+   "searchable": "GET /cards/{id}/board Get the Board the Card is on Get the board a card is on id fields",
+   "content": "{\"summary\":\"Get the Board the Card is on\",\"description\":\"Get the board a card is on\",\"api\":{\"method\":\"GET\",\"path\":\"/cards/{id}/board\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the board the card is on"
+  },
+  {
+   "key": "GET /cards/{id}/checkItemStates",
+   "searchable": "GET /cards/{id}/checkItemStates Get checkItems on a Card Get the completed checklist items on a card id fields",
+   "content": "{\"summary\":\"Get checkItems on a Card\",\"description\":\"Get the completed checklist items on a card\",\"api\":{\"method\":\"GET\",\"path\":\"/cards/{id}/checkItemStates\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets checkItems on a Card"
+  },
+  {
+   "key": "GET /cards/{id}/checklists",
+   "searchable": "GET /cards/{id}/checklists Get Checklists on a Card Get the checklists on a card id checkItems checkItem_fields filter fields",
+   "content": "{\"summary\":\"Get Checklists on a Card\",\"description\":\"Get the checklists on a card\",\"api\":{\"method\":\"GET\",\"path\":\"/cards/{id}/checklists\",\"path_params\":{\"id\":\"string\"},\"query\":{\"checkItems?\":[\"all\",\"none\"],\"checkItem_fields?\":[\"name\",\"nameData\",\"pos\",\"state\",\"type\",\"due\",\"dueReminder\",\"idMember\"],\"filter?\":[\"all\",\"none\"],\"fields?\":[\"all\",\"name\",\"nameData\",\"pos\",\"state\",\"type\"]}}}",
+   "hitl": false,
+   "label": "gets checklists on a card"
+  },
+  {
+   "key": "POST /cards/{id}/checklists",
+   "searchable": "POST /cards/{id}/checklists Create Checklist on a Card Create a new checklist on a card id name idChecklistSource pos",
+   "content": "{\"summary\":\"Create Checklist on a Card\",\"description\":\"Create a new checklist on a card\",\"api\":{\"method\":\"POST\",\"path\":\"/cards/{id}/checklists\",\"path_params\":{\"id\":\"string\"},\"query\":{\"name?\":\"string\",\"idChecklistSource?\":\"string\",\"pos?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates checklist on a card"
+  },
+  {
+   "key": "GET /cards/{id}/checkItem/{idCheckItem}",
+   "searchable": "GET /cards/{id}/checkItem/{idCheckItem} Get checkItem on a Card Get a specific checkItem on a card id idCheckItem fields",
+   "content": "{\"summary\":\"Get checkItem on a Card\",\"description\":\"Get a specific checkItem on a card\",\"api\":{\"method\":\"GET\",\"path\":\"/cards/{id}/checkItem/{idCheckItem}\",\"path_params\":{\"id\":\"string\",\"idCheckItem\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets checkItem on a Card"
+  },
+  {
+   "key": "PUT /cards/{id}/checkItem/{idCheckItem}",
+   "searchable": "PUT /cards/{id}/checkItem/{idCheckItem} Update a checkItem on a Card Update an item in a checklist on a card. id idCheckItem name state idChecklist pos due dueReminder idMember",
+   "content": "{\"summary\":\"Update a checkItem on a Card\",\"description\":\"Update an item in a checklist on a card.\",\"api\":{\"method\":\"PUT\",\"path\":\"/cards/{id}/checkItem/{idCheckItem}\",\"path_params\":{\"id\":\"string\",\"idCheckItem\":\"string\"},\"query\":{\"name?\":\"string\",\"state?\":[\"complete\",\"incomplete\"],\"idChecklist?\":\"string\",\"pos?\":[[\"top\",\"bottom\"],\"number\"],\"due?\":\"string\",\"dueReminder?\":\"number\",\"idMember?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a checkItem on a Card"
+  },
+  {
+   "key": "DELETE /cards/{id}/checkItem/{idCheckItem}",
+   "searchable": "DELETE /cards/{id}/checkItem/{idCheckItem} Delete checkItem on a Card Delete a checklist item id idCheckItem",
+   "content": "{\"summary\":\"Delete checkItem on a Card\",\"description\":\"Delete a checklist item\",\"api\":{\"method\":\"DELETE\",\"path\":\"/cards/{id}/checkItem/{idCheckItem}\",\"path_params\":{\"id\":\"string\",\"idCheckItem\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes checkItem on a Card"
+  },
+  {
+   "key": "GET /cards/{id}/list",
+   "searchable": "GET /cards/{id}/list Get the List of a Card Get the list a card is in id fields",
+   "content": "{\"summary\":\"Get the List of a Card\",\"description\":\"Get the list a card is in\",\"api\":{\"method\":\"GET\",\"path\":\"/cards/{id}/list\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the list of a card"
+  },
+  {
+   "key": "GET /cards/{id}/members",
+   "searchable": "GET /cards/{id}/members Get the Members of a Card Get the members on a card id fields",
+   "content": "{\"summary\":\"Get the Members of a Card\",\"description\":\"Get the members on a card\",\"api\":{\"method\":\"GET\",\"path\":\"/cards/{id}/members\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the members of a card"
+  },
+  {
+   "key": "GET /cards/{id}/membersVoted",
+   "searchable": "GET /cards/{id}/membersVoted Get Members who have voted on a Card Get the members who have voted on a card id fields",
+   "content": "{\"summary\":\"Get Members who have voted on a Card\",\"description\":\"Get the members who have voted on a card\",\"api\":{\"method\":\"GET\",\"path\":\"/cards/{id}/membersVoted\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets members who have voted on a Card"
+  },
+  {
+   "key": "POST /cards/{id}/membersVoted",
+   "searchable": "POST /cards/{id}/membersVoted Add Member vote to Card Vote on the card for a given member. id value",
+   "content": "{\"summary\":\"Add Member vote to Card\",\"description\":\"Vote on the card for a given member.\",\"api\":{\"method\":\"POST\",\"path\":\"/cards/{id}/membersVoted\",\"path_params\":{\"id\":\"string\"},\"query\":{\"value\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds member vote to card"
+  },
+  {
+   "key": "GET /cards/{id}/pluginData",
+   "searchable": "GET /cards/{id}/pluginData Get pluginData on a Card Get any shared pluginData on a card. id",
+   "content": "{\"summary\":\"Get pluginData on a Card\",\"description\":\"Get any shared pluginData on a card.\",\"api\":{\"method\":\"GET\",\"path\":\"/cards/{id}/pluginData\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets pluginData on a Card"
+  },
+  {
+   "key": "GET /cards/{id}/stickers",
+   "searchable": "GET /cards/{id}/stickers Get Stickers on a Card Get the stickers on a card id id fields",
+   "content": "{\"summary\":\"Get Stickers on a Card\",\"description\":\"Get the stickers on a card\",\"api\":{\"method\":\"GET\",\"path\":\"/cards/{id}/stickers\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets stickers on a card"
+  },
+  {
+   "key": "POST /cards/{id}/stickers",
+   "searchable": "POST /cards/{id}/stickers Add a Sticker to a Card Add a sticker to a card id image top left zIndex rotate",
+   "content": "{\"summary\":\"Add a Sticker to a Card\",\"description\":\"Add a sticker to a card\",\"api\":{\"method\":\"POST\",\"path\":\"/cards/{id}/stickers\",\"path_params\":{\"id\":\"string\"},\"query\":{\"image\":\"string\",\"top\":\"number\",\"left\":\"number\",\"zIndex\":\"integer\",\"rotate?\":\"number\"}}}",
+   "hitl": true,
+   "label": "adds a sticker to a card"
+  },
+  {
+   "key": "GET /cards/{id}/stickers/{idSticker}",
+   "searchable": "GET /cards/{id}/stickers/{idSticker} Get a Sticker on a Card Get a specific sticker on a card id idSticker fields",
+   "content": "{\"summary\":\"Get a Sticker on a Card\",\"description\":\"Get a specific sticker on a card\",\"api\":{\"method\":\"GET\",\"path\":\"/cards/{id}/stickers/{idSticker}\",\"path_params\":{\"id\":\"string\",\"idSticker\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a sticker on a card"
+  },
+  {
+   "key": "PUT /cards/{id}/stickers/{idSticker}",
+   "searchable": "PUT /cards/{id}/stickers/{idSticker} Update a Sticker on a Card Update a sticker on a card id idSticker top left zIndex rotate",
+   "content": "{\"summary\":\"Update a Sticker on a Card\",\"description\":\"Update a sticker on a card\",\"api\":{\"method\":\"PUT\",\"path\":\"/cards/{id}/stickers/{idSticker}\",\"path_params\":{\"id\":\"string\",\"idSticker\":\"string\"},\"query\":{\"top\":\"number\",\"left\":\"number\",\"zIndex\":\"integer\",\"rotate?\":\"number\"}}}",
+   "hitl": true,
+   "label": "updates a sticker on a card"
+  },
+  {
+   "key": "DELETE /cards/{id}/stickers/{idSticker}",
+   "searchable": "DELETE /cards/{id}/stickers/{idSticker} Delete a Sticker on a Card Remove a sticker from the card id idSticker",
+   "content": "{\"summary\":\"Delete a Sticker on a Card\",\"description\":\"Remove a sticker from the card\",\"api\":{\"method\":\"DELETE\",\"path\":\"/cards/{id}/stickers/{idSticker}\",\"path_params\":{\"id\":\"string\",\"idSticker\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a sticker on a card"
+  },
+  {
+   "key": "PUT /cards/{id}/actions/{idAction}/comments",
+   "searchable": "PUT /cards/{id}/actions/{idAction}/comments Update Comment Action on a Card Update an existing comment id idAction text",
+   "content": "{\"summary\":\"Update Comment Action on a Card\",\"description\":\"Update an existing comment\",\"api\":{\"method\":\"PUT\",\"path\":\"/cards/{id}/actions/{idAction}/comments\",\"path_params\":{\"id\":\"string\",\"idAction\":\"string\"},\"query\":{\"text\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates comment action on a card"
+  },
+  {
+   "key": "DELETE /cards/{id}/actions/{idAction}/comments",
+   "searchable": "DELETE /cards/{id}/actions/{idAction}/comments Delete a comment on a Card Delete a comment id idAction",
+   "content": "{\"summary\":\"Delete a comment on a Card\",\"description\":\"Delete a comment\",\"api\":{\"method\":\"DELETE\",\"path\":\"/cards/{id}/actions/{idAction}/comments\",\"path_params\":{\"id\":\"string\",\"idAction\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a comment on a Card"
+  },
+  {
+   "key": "PUT /cards/{idCard}/customField/{idCustomField}/item",
+   "searchable": "PUT /cards/{idCard}/customField/{idCustomField}/item Update Custom Field item on Card Setting, updating, and removing the value for a Custom Field on a card. For more details on updating custom fields check out the [Getting Started With Custom Fields](/cloud/trello/guides/rest-api/getting-started-with-custom-fields/) idCard idCustomField",
+   "content": "{\"summary\":\"Update Custom Field item on Card\",\"description\":\"Setting, updating, and removing the value for a Custom Field on a card. For more details on updating custom fields check out the [Getting Started With Custom Fields](/cloud/trello/guides/rest-api/getting-started-with-custom-fields/)\",\"api\":{\"method\":\"PUT\",\"path\":\"/cards/{idCard}/customField/{idCustomField}/item\",\"path_params\":{\"idCard\":\"string\",\"idCustomField\":\"string\"},\"body\":[{\"value?\":{\"text?\":\"string\",\"checked?\":\"boolean\",\"date?\":\"string\",\"number?\":\"string\"}},{\"idValue?\":\"string\"}]}}",
+   "hitl": true,
+   "label": "updates custom field item on card"
+  },
+  {
+   "key": "PUT /cards/{idCard}/customFields",
+   "searchable": "PUT /cards/{idCard}/customFields Update Multiple Custom Field items on Card Setting, updating, and removing the values for multiple Custom Fields on a card. For more details on updating custom fields check out the [Getting Started With Custom Fields](/cloud/trello/guides/rest-api/getting-started-with-custom-fields/) customFieldItems",
+   "content": "{\"summary\":\"Update Multiple Custom Field items on Card\",\"description\":\"Setting, updating, and removing the values for multiple Custom Fields on a card. For more details on updating custom fields check out the [Getting Started With Custom Fields](/cloud/trello/guides/rest-api/getting-started-with-custom-fields/)\",\"api\":{\"method\":\"PUT\",\"path\":\"/cards/{idCard}/customFields\",\"path_params\":{\"idCard\":\"string\"},\"body\":{\"customFieldItems?\":[{\"idCustomField?\":\"any\",\"value?\":{\"text?\":\"string\",\"checked?\":\"boolean\",\"date?\":\"string\",\"number?\":\"string\"},\"idValue?\":\"any\"}]}}}",
+   "hitl": true,
+   "label": "updates multiple custom field items on card"
+  },
+  {
+   "key": "GET /cards/{id}/customFieldItems",
+   "searchable": "GET /cards/{id}/customFieldItems Get Custom Field Items for a Card Get the custom field items for a card. id",
+   "content": "{\"summary\":\"Get Custom Field Items for a Card\",\"description\":\"Get the custom field items for a card.\",\"api\":{\"method\":\"GET\",\"path\":\"/cards/{id}/customFieldItems\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets custom field items for a card"
+  },
+  {
+   "key": "POST /cards/{id}/actions/comments",
+   "searchable": "POST /cards/{id}/actions/comments Add a new comment to a Card Add a new comment to a card id text",
+   "content": "{\"summary\":\"Add a new comment to a Card\",\"description\":\"Add a new comment to a card\",\"api\":{\"method\":\"POST\",\"path\":\"/cards/{id}/actions/comments\",\"path_params\":{\"id\":\"string\"},\"query\":{\"text\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds a new comment to a Card"
+  },
+  {
+   "key": "POST /cards/{id}/idLabels",
+   "searchable": "POST /cards/{id}/idLabels Add a Label to a Card Add a label to a card id value",
+   "content": "{\"summary\":\"Add a Label to a Card\",\"description\":\"Add a label to a card\",\"api\":{\"method\":\"POST\",\"path\":\"/cards/{id}/idLabels\",\"path_params\":{\"id\":\"string\"},\"query\":{\"value?\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds a label to a card"
+  },
+  {
+   "key": "POST /cards/{id}/idMembers",
+   "searchable": "POST /cards/{id}/idMembers Add a Member to a Card Add a member to a card id value",
+   "content": "{\"summary\":\"Add a Member to a Card\",\"description\":\"Add a member to a card\",\"api\":{\"method\":\"POST\",\"path\":\"/cards/{id}/idMembers\",\"path_params\":{\"id\":\"string\"},\"query\":{\"value?\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds a member to a card"
+  },
+  {
+   "key": "POST /cards/{id}/labels",
+   "searchable": "POST /cards/{id}/labels Create a new Label on a Card Create a new label for the board and add it to the given card. id color name",
+   "content": "{\"summary\":\"Create a new Label on a Card\",\"description\":\"Create a new label for the board and add it to the given card.\",\"api\":{\"method\":\"POST\",\"path\":\"/cards/{id}/labels\",\"path_params\":{\"id\":\"string\"},\"query\":{\"color\":\"string\",\"name?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a new label on a card"
+  },
+  {
+   "key": "POST /cards/{id}/markAssociatedNotificationsRead",
+   "searchable": "POST /cards/{id}/markAssociatedNotificationsRead Mark a Card's Notifications as read Mark notifications about this card as read id",
+   "content": "{\"summary\":\"Mark a Card's Notifications as read\",\"description\":\"Mark notifications about this card as read\",\"api\":{\"method\":\"POST\",\"path\":\"/cards/{id}/markAssociatedNotificationsRead\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "marks a card's notifications as read"
+  },
+  {
+   "key": "DELETE /cards/{id}/idLabels/{idLabel}",
+   "searchable": "DELETE /cards/{id}/idLabels/{idLabel} Remove a Label from a Card Remove a label from a card id idLabel",
+   "content": "{\"summary\":\"Remove a Label from a Card\",\"description\":\"Remove a label from a card\",\"api\":{\"method\":\"DELETE\",\"path\":\"/cards/{id}/idLabels/{idLabel}\",\"path_params\":{\"id\":\"string\",\"idLabel\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes a label from a card"
+  },
+  {
+   "key": "DELETE /cards/{id}/idMembers/{idMember}",
+   "searchable": "DELETE /cards/{id}/idMembers/{idMember} Remove a Member from a Card Remove a member from a card id idMember",
+   "content": "{\"summary\":\"Remove a Member from a Card\",\"description\":\"Remove a member from a card\",\"api\":{\"method\":\"DELETE\",\"path\":\"/cards/{id}/idMembers/{idMember}\",\"path_params\":{\"id\":\"string\",\"idMember\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes a member from a card"
+  },
+  {
+   "key": "DELETE /cards/{id}/membersVoted/{idMember}",
+   "searchable": "DELETE /cards/{id}/membersVoted/{idMember} Remove a Member's Vote on a Card Remove a member's vote from a card id idMember",
+   "content": "{\"summary\":\"Remove a Member's Vote on a Card\",\"description\":\"Remove a member's vote from a card\",\"api\":{\"method\":\"DELETE\",\"path\":\"/cards/{id}/membersVoted/{idMember}\",\"path_params\":{\"id\":\"string\",\"idMember\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes a member's vote on a card"
+  },
+  {
+   "key": "PUT /cards/{idCard}/checklist/{idChecklist}/checkItem/{idCheckItem}",
+   "searchable": "PUT /cards/{idCard}/checklist/{idChecklist}/checkItem/{idCheckItem} Update Checkitem on Checklist on Card Update an item in a checklist on a card. idCard idCheckItem pos idChecklist",
+   "content": "{\"summary\":\"Update Checkitem on Checklist on Card\",\"description\":\"Update an item in a checklist on a card.\",\"api\":{\"method\":\"PUT\",\"path\":\"/cards/{idCard}/checklist/{idChecklist}/checkItem/{idCheckItem}\",\"path_params\":{\"idCard\":\"string\",\"idChecklist\":\"string\",\"idCheckItem\":\"string\"},\"query\":{\"pos?\":[[\"top\",\"bottom\"],\"number\"]}}}",
+   "hitl": true,
+   "label": "updates checkitem on checklist on card"
+  },
+  {
+   "key": "DELETE /cards/{id}/checklists/{idChecklist}",
+   "searchable": "DELETE /cards/{id}/checklists/{idChecklist} Delete a Checklist on a Card Delete a checklist from a card id idChecklist",
+   "content": "{\"summary\":\"Delete a Checklist on a Card\",\"description\":\"Delete a checklist from a card\",\"api\":{\"method\":\"DELETE\",\"path\":\"/cards/{id}/checklists/{idChecklist}\",\"path_params\":{\"id\":\"string\",\"idChecklist\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a checklist on a card"
+  },
+  {
+   "key": "POST /checklists",
+   "searchable": "POST /checklists Create a Checklist idCard name pos idChecklistSource",
+   "content": "{\"summary\":\"Create a Checklist\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/checklists\",\"query\":{\"idCard\":\"string\",\"name?\":\"string\",\"pos?\":[[\"top\",\"bottom\"],\"number\"],\"idChecklistSource?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a Checklist"
+  },
+  {
+   "key": "GET /checklists/{id}",
+   "searchable": "GET /checklists/{id} Get a Checklist id cards checkItems checkItem_fields fields",
+   "content": "{\"summary\":\"Get a Checklist\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/checklists/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"cards?\":[\"all\",\"closed\",\"none\",\"open\",\"visible\"],\"checkItems?\":[\"all\",\"none\"],\"checkItem_fields?\":[\"all\",\"name\",\"nameData\",\"pos\",\"state\",\"type\",\"due\",\"dueReminder\",\"idMember\"],\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a Checklist"
+  },
+  {
+   "key": "PUT /checklists/{id}",
+   "searchable": "PUT /checklists/{id} Update a Checklist Update an existing checklist. id name pos",
+   "content": "{\"summary\":\"Update a Checklist\",\"description\":\"Update an existing checklist.\",\"api\":{\"method\":\"PUT\",\"path\":\"/checklists/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"name?\":\"string\",\"pos?\":[[\"top\",\"bottom\"],\"number\"]}}}",
+   "hitl": true,
+   "label": "updates a Checklist"
+  },
+  {
+   "key": "DELETE /checklists/{id}",
+   "searchable": "DELETE /checklists/{id} Delete a Checklist Delete a checklist id",
+   "content": "{\"summary\":\"Delete a Checklist\",\"description\":\"Delete a checklist\",\"api\":{\"method\":\"DELETE\",\"path\":\"/checklists/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a Checklist"
+  },
+  {
+   "key": "GET /checklists/{id}/{field}",
+   "searchable": "GET /checklists/{id}/{field} Get field on a Checklist id field",
+   "content": "{\"summary\":\"Get field on a Checklist\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/checklists/{id}/{field}\",\"path_params\":{\"id\":\"string\",\"field\":[\"name\",\"pos\"]}}}",
+   "hitl": false,
+   "label": "gets field on a Checklist"
+  },
+  {
+   "key": "PUT /checklists/{id}/{field}",
+   "searchable": "PUT /checklists/{id}/{field} Update field on a Checklist id field value",
+   "content": "{\"summary\":\"Update field on a Checklist\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/checklists/{id}/{field}\",\"path_params\":{\"id\":\"string\",\"field\":[\"name\",\"pos\"]},\"query\":{\"value\":[[[\"top\",\"bottom\"],\"number\"],\"string\"]}}}",
+   "hitl": true,
+   "label": "updates field on a Checklist"
+  },
+  {
+   "key": "GET /checklists/{id}/board",
+   "searchable": "GET /checklists/{id}/board Get the Board the Checklist is on id fields",
+   "content": "{\"summary\":\"Get the Board the Checklist is on\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/checklists/{id}/board\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":[\"all\",\"name\"]}}}",
+   "hitl": false,
+   "label": "gets the board the checklist is on"
+  },
+  {
+   "key": "GET /checklists/{id}/cards",
+   "searchable": "GET /checklists/{id}/cards Get the Card a Checklist is on id",
+   "content": "{\"summary\":\"Get the Card a Checklist is on\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/checklists/{id}/cards\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the card a checklist is on"
+  },
+  {
+   "key": "GET /checklists/{id}/checkItems",
+   "searchable": "GET /checklists/{id}/checkItems Get Checkitems on a Checklist id filter fields",
+   "content": "{\"summary\":\"Get Checkitems on a Checklist\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/checklists/{id}/checkItems\",\"path_params\":{\"id\":\"string\"},\"query\":{\"filter?\":[\"all\",\"none\"],\"fields?\":[\"all\",\"name\",\"nameData\",\"pos\",\"state\",\"type\",\"due\",\"dueReminder\",\"idMember\"]}}}",
+   "hitl": false,
+   "label": "gets checkitems on a checklist"
+  },
+  {
+   "key": "POST /checklists/{id}/checkItems",
+   "searchable": "POST /checklists/{id}/checkItems Create Checkitem on Checklist id name pos checked due dueReminder idMember",
+   "content": "{\"summary\":\"Create Checkitem on Checklist\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/checklists/{id}/checkItems\",\"path_params\":{\"id\":\"string\"},\"query\":{\"name\":\"string\",\"pos?\":[[\"top\",\"bottom\"],\"number\"],\"checked?\":\"boolean\",\"due?\":\"string\",\"dueReminder?\":\"number\",\"idMember?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates checkitem on checklist"
+  },
+  {
+   "key": "GET /checklists/{id}/checkItems/{idCheckItem}",
+   "searchable": "GET /checklists/{id}/checkItems/{idCheckItem} Get a Checkitem on a Checklist id idCheckItem fields",
+   "content": "{\"summary\":\"Get a Checkitem on a Checklist\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/checklists/{id}/checkItems/{idCheckItem}\",\"path_params\":{\"id\":\"string\",\"idCheckItem\":\"string\"},\"query\":{\"fields?\":[\"all\",\"name\",\"nameData\",\"pos\",\"state\",\"type\",\"due\",\"dueReminder\",\"idMember\"]}}}",
+   "hitl": false,
+   "label": "gets a checkitem on a checklist"
+  },
+  {
+   "key": "DELETE /checklists/{id}/checkItems/{idCheckItem}",
+   "searchable": "DELETE /checklists/{id}/checkItems/{idCheckItem} Delete Checkitem from Checklist Remove an item from a checklist id idCheckItem",
+   "content": "{\"summary\":\"Delete Checkitem from Checklist\",\"description\":\"Remove an item from a checklist\",\"api\":{\"method\":\"DELETE\",\"path\":\"/checklists/{id}/checkItems/{idCheckItem}\",\"path_params\":{\"id\":\"string\",\"idCheckItem\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes checkitem from checklist"
+  },
+  {
+   "key": "POST /customFields",
+   "searchable": "POST /customFields Create a new Custom Field on a Board Create a new Custom Field on a board. idModel modelType name type options pos display_cardFront",
+   "content": "{\"summary\":\"Create a new Custom Field on a Board\",\"description\":\"Create a new Custom Field on a board.\",\"api\":{\"method\":\"POST\",\"path\":\"/customFields\",\"body\":{\"idModel\":\"string\",\"modelType\":[\"board\"],\"name\":\"string\",\"type\":[\"checkbox\",\"list\",\"number\",\"text\",\"date\"],\"options?\":\"string\",\"pos\":[[\"top\",\"bottom\"],\"number\"],\"display_cardFront?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates a new custom field on a board"
+  },
+  {
+   "key": "GET /customFields/{id}",
+   "searchable": "GET /customFields/{id} Get a Custom Field id",
+   "content": "{\"summary\":\"Get a Custom Field\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/customFields/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a custom field"
+  },
+  {
+   "key": "PUT /customFields/{id}",
+   "searchable": "PUT /customFields/{id} Update a Custom Field definition Update a Custom Field definition. id name pos display/cardFront",
+   "content": "{\"summary\":\"Update a Custom Field definition\",\"description\":\"Update a Custom Field definition.\",\"api\":{\"method\":\"PUT\",\"path\":\"/customFields/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"name?\":\"string\",\"pos?\":[[\"top\",\"bottom\"],\"number\"],\"display/cardFront?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates a custom field definition"
+  },
+  {
+   "key": "DELETE /customFields/{id}",
+   "searchable": "DELETE /customFields/{id} Delete a Custom Field definition Delete a Custom Field from a board. id",
+   "content": "{\"summary\":\"Delete a Custom Field definition\",\"description\":\"Delete a Custom Field from a board.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/customFields/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a custom field definition"
+  },
+  {
+   "key": "GET /customFields/{id}/options",
+   "searchable": "GET /customFields/{id}/options Get Options of Custom Field drop down Get the options of a drop down Custom Field id",
+   "content": "{\"summary\":\"Get Options of Custom Field drop down\",\"description\":\"Get the options of a drop down Custom Field\",\"api\":{\"method\":\"GET\",\"path\":\"/customFields/{id}/options\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets options of custom field drop down"
+  },
+  {
+   "key": "POST /customFields/{id}/options",
+   "searchable": "POST /customFields/{id}/options Add Option to Custom Field dropdown Add an option to a dropdown Custom Field id",
+   "content": "{\"summary\":\"Add Option to Custom Field dropdown\",\"description\":\"Add an option to a dropdown Custom Field\",\"api\":{\"method\":\"POST\",\"path\":\"/customFields/{id}/options\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds option to custom field dropdown"
+  },
+  {
+   "key": "GET /customFields/{id}/options/{idCustomFieldOption}",
+   "searchable": "GET /customFields/{id}/options/{idCustomFieldOption} Get Option of Custom Field dropdown Retrieve a specific, existing Option on a given dropdown-type Custom Field id idCustomFieldOption",
+   "content": "{\"summary\":\"Get Option of Custom Field dropdown\",\"description\":\"Retrieve a specific, existing Option on a given dropdown-type Custom Field\",\"api\":{\"method\":\"GET\",\"path\":\"/customFields/{id}/options/{idCustomFieldOption}\",\"path_params\":{\"id\":\"string\",\"idCustomFieldOption\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets option of custom field dropdown"
+  },
+  {
+   "key": "DELETE /customFields/{id}/options/{idCustomFieldOption}",
+   "searchable": "DELETE /customFields/{id}/options/{idCustomFieldOption} Delete Option of Custom Field dropdown Delete an option from a Custom Field dropdown. id idCustomFieldOption",
+   "content": "{\"summary\":\"Delete Option of Custom Field dropdown\",\"description\":\"Delete an option from a Custom Field dropdown.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/customFields/{id}/options/{idCustomFieldOption}\",\"path_params\":{\"id\":\"string\",\"idCustomFieldOption\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes option of custom field dropdown"
+  },
+  {
+   "key": "GET /emoji",
+   "searchable": "GET /emoji List available Emoji List available Emoji locale spritesheets",
+   "content": "{\"summary\":\"List available Emoji\",\"description\":\"List available Emoji\",\"api\":{\"method\":\"GET\",\"path\":\"/emoji\",\"query\":{\"locale?\":\"string\",\"spritesheets?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists available Emoji"
+  },
+  {
+   "key": "GET /enterprises/{id}",
+   "searchable": "GET /enterprises/{id} Get an Enterprise Get an enterprise by its ID. id fields members member_fields member_filter member_sort member_sortBy member_sortOrder member_startIndex member_count organizations organization_fields organization_paid_accounts organization_memberships",
+   "content": "{\"summary\":\"Get an Enterprise\",\"description\":\"Get an enterprise by its ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/enterprises/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":\"string\",\"members?\":\"string\",\"member_fields?\":\"string\",\"member_filter?\":\"string\",\"member_sort?\":\"string\",\"member_sortBy?\":\"string\",\"member_sortOrder?\":\"string\",\"member_startIndex?\":\"integer\",\"member_count?\":\"integer\",\"organizations?\":\"string\",\"organization_fields?\":\"string\",\"organization_paid_accounts?\":\"boolean\",\"organization_memberships?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an Enterprise"
+  },
+  {
+   "key": "GET /enterprises/{id}/auditlog",
+   "searchable": "GET /enterprises/{id}/auditlog Get auditlog data for an Enterprise Returns an array of Actions related to the Enterprise object. Used for populating data sent to Google Sheets from an Enterprise's audit log page: https://trello.com/e/{enterprise_name}/admin/auditlog. An Enterprise admin token is required for this route. \n\n NOTE: For enterprises that have opted in to user management via AdminHub, the auditlog will will contain actions taken in AdminHub, but may not contain the source for those actions. id",
+   "content": "{\"summary\":\"Get auditlog data for an Enterprise\",\"description\":\"Returns an array of Actions related to the Enterprise object. Used for populating data sent to Google Sheets from an Enterprise's audit log page: https://trello.com/e/{enterprise_name}/admin/auditlog. An Enterprise admin token is required for this route. \\n\\n NOTE: For enterprises that have opted in to user management via AdminHub, the auditlog will will contain actions taken in AdminHub, but may not contain the source for those actions.\",\"api\":{\"method\":\"GET\",\"path\":\"/enterprises/{id}/auditlog\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets auditlog data for an Enterprise"
+  },
+  {
+   "key": "GET /enterprises/{id}/admins",
+   "searchable": "GET /enterprises/{id}/admins Get Enterprise admin Members Get an enterprise's admin members. id fields",
+   "content": "{\"summary\":\"Get Enterprise admin Members\",\"description\":\"Get an enterprise's admin members.\",\"api\":{\"method\":\"GET\",\"path\":\"/enterprises/{id}/admins\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets enterprise admin members"
+  },
+  {
+   "key": "GET /enterprises/{id}/signupUrl",
+   "searchable": "GET /enterprises/{id}/signupUrl Get signupUrl for Enterprise Get the signup URL for an enterprise. id authenticate confirmationAccepted returnUrl tosAccepted",
+   "content": "{\"summary\":\"Get signupUrl for Enterprise\",\"description\":\"Get the signup URL for an enterprise.\",\"api\":{\"method\":\"GET\",\"path\":\"/enterprises/{id}/signupUrl\",\"path_params\":{\"id\":\"string\"},\"query\":{\"authenticate?\":\"boolean\",\"confirmationAccepted?\":\"boolean\",\"returnUrl?\":\"string\",\"tosAccepted?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets signupUrl for Enterprise"
+  },
+  {
+   "key": "GET /enterprises/{id}/members/query",
+   "searchable": "GET /enterprises/{id}/members/query Get Users of an Enterprise Get an enterprise's users. You can choose to retrieve licensed members, board guests, etc. The response is paginated and will return 100 users at a time. id licensed deactivated collaborator managed admin activeSince inactiveSince search cursor",
+   "content": "{\"summary\":\"Get Users of an Enterprise\",\"description\":\"Get an enterprise's users. You can choose to retrieve licensed members, board guests, etc. The response is paginated and will return 100 users at a time.\",\"api\":{\"method\":\"GET\",\"path\":\"/enterprises/{id}/members/query\",\"path_params\":{\"id\":\"string\"},\"query\":{\"licensed?\":\"boolean\",\"deactivated?\":\"boolean\",\"collaborator?\":\"boolean\",\"managed?\":\"boolean\",\"admin?\":\"boolean\",\"activeSince?\":\"string\",\"inactiveSince?\":\"string\",\"search?\":\"string\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets users of an enterprise"
+  },
+  {
+   "key": "GET /enterprises/{id}/members",
+   "searchable": "GET /enterprises/{id}/members Get Members of Enterprise Get the members of an enterprise. id fields filter sort sortBy sortOrder startIndex count organization_fields board_fields",
+   "content": "{\"summary\":\"Get Members of Enterprise\",\"description\":\"Get the members of an enterprise.\",\"api\":{\"method\":\"GET\",\"path\":\"/enterprises/{id}/members\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":\"string\",\"filter?\":\"string\",\"sort?\":\"string\",\"sortBy?\":\"string\",\"sortOrder?\":[\"ascending\",\"descending\",\"asc\",\"desc\",null],\"startIndex?\":\"integer\",\"count?\":\"string\",\"organization_fields?\":\"string\",\"board_fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets members of enterprise"
+  },
+  {
+   "key": "GET /enterprises/{id}/members/{idMember}",
+   "searchable": "GET /enterprises/{id}/members/{idMember} Get a Member of Enterprise Get a specific member of an enterprise by ID. id idMember fields organization_fields board_fields",
+   "content": "{\"summary\":\"Get a Member of Enterprise\",\"description\":\"Get a specific member of an enterprise by ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/enterprises/{id}/members/{idMember}\",\"path_params\":{\"id\":\"string\",\"idMember\":\"string\"},\"query\":{\"fields?\":\"string\",\"organization_fields?\":\"string\",\"board_fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a member of enterprise"
+  },
+  {
+   "key": "GET /enterprises/{id}/transferrable/organization/{idOrganization}",
+   "searchable": "GET /enterprises/{id}/transferrable/organization/{idOrganization} Get whether an organization can be transferred to an enterprise. Get whether an organization can be transferred to an enterprise. id idOrganization",
+   "content": "{\"summary\":\"Get whether an organization can be transferred to an enterprise.\",\"description\":\"Get whether an organization can be transferred to an enterprise.\",\"api\":{\"method\":\"GET\",\"path\":\"/enterprises/{id}/transferrable/organization/{idOrganization}\",\"path_params\":{\"id\":\"string\",\"idOrganization\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets whether an organization can be transferred to an enterprise"
+  },
+  {
+   "key": "GET /enterprises/{id}/transferrable/bulk/{idOrganizations}",
+   "searchable": "GET /enterprises/{id}/transferrable/bulk/{idOrganizations} Get a bulk list of organizations that can be transferred to an enterprise. Get a list of organizations that can be transferred to an enterprise when given a bulk list of organizations. id idOrganizations",
+   "content": "{\"summary\":\"Get a bulk list of organizations that can be transferred to an enterprise.\",\"description\":\"Get a list of organizations that can be transferred to an enterprise when given a bulk list of organizations.\",\"api\":{\"method\":\"GET\",\"path\":\"/enterprises/{id}/transferrable/bulk/{idOrganizations}\",\"path_params\":{\"id\":\"string\",\"idOrganizations\":[[{\"id?\":\"string\",\"name?\":\"string\",\"displayName?\":\"string\",\"dateLastActivity?\":\"string\",\"prefs?\":{\"boardVisibilityRestrict?\":{},\"boardDeleteRestrict?\":{},\"attachmentRestrictions?\":[[\"computer\",\"trello\",\"google-drive\",\"box\",\"onedrive\",\"link\"]],\"permissionLevel?\":[\"org\",\"private\",\"public\",\"enterprise\",\"domain\"]},\"idEnterprise?\":\"string\",\"offering?\":\"string\",\"url?\":\"string\",\"idBoards?\":[\"string\"],\"memberships?\":[\"string\"],\"premiumFeatures?\":[\"string\"]}]]}}}",
+   "hitl": false,
+   "label": "gets a bulk list of organizations that can be transferred to an enterprise"
+  },
+  {
+   "key": "PUT /enterprises/${id}/enterpriseJoinRequest/bulk",
+   "searchable": "PUT /enterprises/${id}/enterpriseJoinRequest/bulk Decline enterpriseJoinRequests from one organization or a bulk list of organizations. Decline enterpriseJoinRequests from one organization or bulk amount of organizations id idOrganizations",
+   "content": "{\"summary\":\"Decline enterpriseJoinRequests from one organization or a bulk list of organizations.\",\"description\":\"Decline enterpriseJoinRequests from one organization or bulk amount of organizations\",\"api\":{\"method\":\"PUT\",\"path\":\"/enterprises/${id}/enterpriseJoinRequest/bulk\",\"path_params\":{\"id\":\"string\"},\"query\":{\"idOrganizations\":[[{\"id?\":\"string\",\"name?\":\"string\",\"displayName?\":\"string\",\"dateLastActivity?\":\"string\",\"prefs?\":{\"boardVisibilityRestrict?\":{},\"boardDeleteRestrict?\":{},\"attachmentRestrictions?\":[[\"computer\",\"trello\",\"google-drive\",\"box\",\"onedrive\",\"link\"]],\"permissionLevel?\":[\"org\",\"private\",\"public\",\"enterprise\",\"domain\"]},\"idEnterprise?\":\"string\",\"offering?\":\"string\",\"url?\":\"string\",\"idBoards?\":[\"string\"],\"memberships?\":[\"string\"],\"premiumFeatures?\":[\"string\"]}]]}}}",
+   "hitl": true,
+   "label": "declines enterpriseJoinRequests from one organization or a bulk list of organizations"
+  },
+  {
+   "key": "GET /enterprises/{id}/claimableOrganizations",
+   "searchable": "GET /enterprises/{id}/claimableOrganizations Get ClaimableOrganizations of an Enterprise Get the Workspaces that are claimable by the enterprise by ID. Can optionally query for workspaces based on activeness/ inactiveness. id limit cursor name activeSince inactiveSince",
+   "content": "{\"summary\":\"Get ClaimableOrganizations of an Enterprise\",\"description\":\"Get the Workspaces that are claimable by the enterprise by ID. Can optionally query for workspaces based on activeness/ inactiveness.\",\"api\":{\"method\":\"GET\",\"path\":\"/enterprises/{id}/claimableOrganizations\",\"path_params\":{\"id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"cursor?\":\"string\",\"name?\":\"string\",\"activeSince?\":\"string\",\"inactiveSince?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets claimableOrganizations of an Enterprise"
+  },
+  {
+   "key": "GET /enterprises/{id}/pendingOrganizations",
+   "searchable": "GET /enterprises/{id}/pendingOrganizations Get PendingOrganizations of an Enterprise Get the Workspaces that are pending for the enterprise by ID. id activeSince inactiveSince",
+   "content": "{\"summary\":\"Get PendingOrganizations of an Enterprise\",\"description\":\"Get the Workspaces that are pending for the enterprise by ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/enterprises/{id}/pendingOrganizations\",\"path_params\":{\"id\":\"string\"},\"query\":{\"activeSince?\":\"string\",\"inactiveSince?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets pendingOrganizations of an Enterprise"
+  },
+  {
+   "key": "POST /enterprises/{id}/tokens",
+   "searchable": "POST /enterprises/{id}/tokens Create an auth Token for an Enterprise. Create an auth Token for an Enterprise. id expiration",
+   "content": "{\"summary\":\"Create an auth Token for an Enterprise.\",\"description\":\"Create an auth Token for an Enterprise.\",\"api\":{\"method\":\"POST\",\"path\":\"/enterprises/{id}/tokens\",\"path_params\":{\"id\":\"string\"},\"query\":{\"expiration?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates an auth token for an enterprise"
+  },
+  {
+   "key": "GET /enterprises/{id}/organizations",
+   "searchable": "GET /enterprises/{id}/organizations Get Organizations of an Enterprise Get the organizations of an enterprise. id fields filter startIndex count",
+   "content": "{\"summary\":\"Get Organizations of an Enterprise\",\"description\":\"Get the organizations of an enterprise.\",\"api\":{\"method\":\"GET\",\"path\":\"/enterprises/{id}/organizations\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":[\"id\",\"name\"],\"filter?\":\"string\",\"startIndex?\":\"integer\",\"count?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets organizations of an enterprise"
+  },
+  {
+   "key": "PUT /enterprises/{id}/organizations",
+   "searchable": "PUT /enterprises/{id}/organizations Transfer an Organization to an Enterprise. Transfer an organization to an enterprise.\n\n NOTE: For enterprises that have opted in to user management via AdminHub, this endpoint will result in the organization being added to the enterprise asynchronously. A 200 response only indicates receipt of the request, it does not indicate successful addition to the enterprise. id idOrganization",
+   "content": "{\"summary\":\"Transfer an Organization to an Enterprise.\",\"description\":\"Transfer an organization to an enterprise.\\n\\n NOTE: For enterprises that have opted in to user management via AdminHub, this endpoint will result in the organization being added to the enterprise asynchronously. A 200 response only indicates receipt of the request, it does not indicate successful addition to the enterprise.\",\"api\":{\"method\":\"PUT\",\"path\":\"/enterprises/{id}/organizations\",\"path_params\":{\"id\":\"string\"},\"query\":{\"idOrganization\":\"string\"}}}",
+   "hitl": true,
+   "label": "transfers an organization to an enterprise"
+  },
+  {
+   "key": "PUT /enterprises/{id}/members/{idMember}/licensed",
+   "searchable": "PUT /enterprises/{id}/members/{idMember}/licensed Update a Member's licensed status This endpoint is used to update whether the provided Member should use one of the Enterprise's available licenses or not. Revoking a license will deactivate a Member of an Enterprise. \n\n NOTE: Revoking of licenses is not possible for enterprises that have opted in to user management via AdminHub. id idMember value",
+   "content": "{\"summary\":\"Update a Member's licensed status\",\"description\":\"This endpoint is used to update whether the provided Member should use one of the Enterprise's available licenses or not. Revoking a license will deactivate a Member of an Enterprise. \\n\\n NOTE: Revoking of licenses is not possible for enterprises that have opted in to user management via AdminHub.\",\"api\":{\"method\":\"PUT\",\"path\":\"/enterprises/{id}/members/{idMember}/licensed\",\"path_params\":{\"id\":\"string\",\"idMember\":\"string\"},\"query\":{\"value\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates a Member's licensed status"
+  },
+  {
+   "key": "PUT /enterprises/{id}/members/{idMember}/deactivated",
+   "searchable": "PUT /enterprises/{id}/members/{idMember}/deactivated Deactivate a Member of an Enterprise. Deactivate a Member of an Enterprise.\n\n NOTE: Deactivation is not possible for enterprises that have opted in to user management via AdminHub. id idMember value fields organization_fields board_fields",
+   "content": "{\"summary\":\"Deactivate a Member of an Enterprise.\",\"description\":\"Deactivate a Member of an Enterprise.\\n\\n NOTE: Deactivation is not possible for enterprises that have opted in to user management via AdminHub.\",\"api\":{\"method\":\"PUT\",\"path\":\"/enterprises/{id}/members/{idMember}/deactivated\",\"path_params\":{\"id\":\"string\",\"idMember\":\"string\"},\"query\":{\"value\":\"boolean\",\"fields?\":[\"id\"],\"organization_fields?\":[\"id\",\"name\"],\"board_fields?\":[\"id\",\"name\",\"desc\",\"descData\",\"closed\",\"idMemberCreator\",\"idOrganization\",\"pinned\",\"url\",\"shortUrl\",\"prefs\",\"labelNames\",\"starred\",\"limits\",\"memberships\",\"enterpriseOwned\"]}}}",
+   "hitl": true,
+   "label": "deactivates a member of an enterprise"
+  },
+  {
+   "key": "PUT /enterprises/{id}/admins/{idMember}",
+   "searchable": "PUT /enterprises/{id}/admins/{idMember} Update Member to be admin of Enterprise Make Member an admin of Enterprise.\n\n NOTE: This endpoint is not available to enterprises that have opted in to user management via AdminHub. id idMember",
+   "content": "{\"summary\":\"Update Member to be admin of Enterprise\",\"description\":\"Make Member an admin of Enterprise.\\n\\n NOTE: This endpoint is not available to enterprises that have opted in to user management via AdminHub.\",\"api\":{\"method\":\"PUT\",\"path\":\"/enterprises/{id}/admins/{idMember}\",\"path_params\":{\"id\":\"string\",\"idMember\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates member to be admin of enterprise"
+  },
+  {
+   "key": "DELETE /enterprises/{id}/admins/{idMember}",
+   "searchable": "DELETE /enterprises/{id}/admins/{idMember} Remove a Member as admin from Enterprise. Remove a member as admin from an enterprise.\n\n NOTE: This endpoint is not available to enterprises that have opted in to user management via AdminHub. id idMember",
+   "content": "{\"summary\":\"Remove a Member as admin from Enterprise.\",\"description\":\"Remove a member as admin from an enterprise.\\n\\n NOTE: This endpoint is not available to enterprises that have opted in to user management via AdminHub.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/enterprises/{id}/admins/{idMember}\",\"path_params\":{\"id\":\"string\",\"idMember\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes a Member as admin from Enterprise"
+  },
+  {
+   "key": "DELETE /enterprises/{id}/organizations/{idOrg}",
+   "searchable": "DELETE /enterprises/{id}/organizations/{idOrg} Delete an Organization from an Enterprise. Remove an organization from an enterprise. id idOrg",
+   "content": "{\"summary\":\"Delete an Organization from an Enterprise.\",\"description\":\"Remove an organization from an enterprise.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/enterprises/{id}/organizations/{idOrg}\",\"path_params\":{\"id\":\"string\",\"idOrg\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes an organization from an enterprise"
+  },
+  {
+   "key": "GET /enterprises/{id}/organizations/bulk/{idOrganizations}",
+   "searchable": "GET /enterprises/{id}/organizations/bulk/{idOrganizations} Bulk accept a set of organizations to an Enterprise. Accept an array of organizations to an enterprise.\n\n NOTE: For enterprises that have opted in to user management via AdminHub, this endpoint will result in organizations being added to the enterprise asynchronously. A 200 response only indicates receipt of the request, it does not indicate successful addition to the enterprise. id idOrganizations",
+   "content": "{\"summary\":\"Bulk accept a set of organizations to an Enterprise.\",\"description\":\"Accept an array of organizations to an enterprise.\\n\\n NOTE: For enterprises that have opted in to user management via AdminHub, this endpoint will result in organizations being added to the enterprise asynchronously. A 200 response only indicates receipt of the request, it does not indicate successful addition to the enterprise.\",\"api\":{\"method\":\"GET\",\"path\":\"/enterprises/{id}/organizations/bulk/{idOrganizations}\",\"path_params\":{\"id\":\"string\",\"idOrganizations\":[[{\"id?\":\"string\",\"name?\":\"string\",\"displayName?\":\"string\",\"dateLastActivity?\":\"string\",\"prefs?\":{\"boardVisibilityRestrict?\":{},\"boardDeleteRestrict?\":{},\"attachmentRestrictions?\":[[\"computer\",\"trello\",\"google-drive\",\"box\",\"onedrive\",\"link\"]],\"permissionLevel?\":[\"org\",\"private\",\"public\",\"enterprise\",\"domain\"]},\"idEnterprise?\":\"string\",\"offering?\":\"string\",\"url?\":\"string\",\"idBoards?\":[\"string\"],\"memberships?\":[\"string\"],\"premiumFeatures?\":[\"string\"]}]]}}}",
+   "hitl": false,
+   "label": "accepts a set of organizations to an Enterprise (bulk)"
+  },
+  {
+   "key": "GET /labels/{id}",
+   "searchable": "GET /labels/{id} Get a Label Get information about a single Label. id fields",
+   "content": "{\"summary\":\"Get a Label\",\"description\":\"Get information about a single Label.\",\"api\":{\"method\":\"GET\",\"path\":\"/labels/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a Label"
+  },
+  {
+   "key": "PUT /labels/{id}",
+   "searchable": "PUT /labels/{id} Update a Label Update a label by ID. id name color",
+   "content": "{\"summary\":\"Update a Label\",\"description\":\"Update a label by ID.\",\"api\":{\"method\":\"PUT\",\"path\":\"/labels/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"name?\":\"string\",\"color?\":[\"yellow\",\"purple\",\"blue\",\"red\",\"green\",\"orange\",\"black\",\"sky\",\"pink\",\"lime\"]}}}",
+   "hitl": true,
+   "label": "updates a Label"
+  },
+  {
+   "key": "DELETE /labels/{id}",
+   "searchable": "DELETE /labels/{id} Delete a Label Delete a label by ID. id",
+   "content": "{\"summary\":\"Delete a Label\",\"description\":\"Delete a label by ID.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/labels/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a Label"
+  },
+  {
+   "key": "PUT /labels/{id}/{field}",
+   "searchable": "PUT /labels/{id}/{field} Update a field on a label Update a field on a label. id field value",
+   "content": "{\"summary\":\"Update a field on a label\",\"description\":\"Update a field on a label.\",\"api\":{\"method\":\"PUT\",\"path\":\"/labels/{id}/{field}\",\"path_params\":{\"id\":\"string\",\"field\":[\"color\",\"name\"]},\"query\":{\"value\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a field on a label"
+  },
+  {
+   "key": "POST /labels",
+   "searchable": "POST /labels Create a Label Create a new Label on a Board. name color idBoard",
+   "content": "{\"summary\":\"Create a Label\",\"description\":\"Create a new Label on a Board.\",\"api\":{\"method\":\"POST\",\"path\":\"/labels\",\"query\":{\"name\":\"string\",\"color\":[\"yellow\",\"purple\",\"blue\",\"red\",\"green\",\"orange\",\"black\",\"sky\",\"pink\",\"lime\"],\"idBoard\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a Label"
+  },
+  {
+   "key": "GET /lists/{id}",
+   "searchable": "GET /lists/{id} Get a List Get information about a List id fields",
+   "content": "{\"summary\":\"Get a List\",\"description\":\"Get information about a List\",\"api\":{\"method\":\"GET\",\"path\":\"/lists/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a List"
+  },
+  {
+   "key": "PUT /lists/{id}",
+   "searchable": "PUT /lists/{id} Update a List Update the properties of a List id name closed idBoard pos subscribed",
+   "content": "{\"summary\":\"Update a List\",\"description\":\"Update the properties of a List\",\"api\":{\"method\":\"PUT\",\"path\":\"/lists/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"name?\":\"string\",\"closed?\":\"boolean\",\"idBoard?\":\"string\",\"pos?\":[\"number\",[\"top\",\"bottom\"]],\"subscribed?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates a List"
+  },
+  {
+   "key": "POST /lists",
+   "searchable": "POST /lists Create a new List Create a new List on a Board name idBoard idListSource pos",
+   "content": "{\"summary\":\"Create a new List\",\"description\":\"Create a new List on a Board\",\"api\":{\"method\":\"POST\",\"path\":\"/lists\",\"query\":{\"name\":\"string\",\"idBoard\":\"string\",\"idListSource?\":\"string\",\"pos?\":[\"number\",[\"top\",\"bottom\"]]}}}",
+   "hitl": true,
+   "label": "creates a new List"
+  },
+  {
+   "key": "POST /lists/{id}/archiveAllCards",
+   "searchable": "POST /lists/{id}/archiveAllCards Archive all Cards in List Archive all cards in a list id",
+   "content": "{\"summary\":\"Archive all Cards in List\",\"description\":\"Archive all cards in a list\",\"api\":{\"method\":\"POST\",\"path\":\"/lists/{id}/archiveAllCards\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "archives all cards in list"
+  },
+  {
+   "key": "POST /lists/{id}/moveAllCards",
+   "searchable": "POST /lists/{id}/moveAllCards Move all Cards in List Move all Cards in a List id idBoard idList",
+   "content": "{\"summary\":\"Move all Cards in List\",\"description\":\"Move all Cards in a List\",\"api\":{\"method\":\"POST\",\"path\":\"/lists/{id}/moveAllCards\",\"path_params\":{\"id\":\"string\"},\"query\":{\"idBoard\":\"string\",\"idList\":\"string\"}}}",
+   "hitl": true,
+   "label": "moves all cards in list"
+  },
+  {
+   "key": "PUT /lists/{id}/closed",
+   "searchable": "PUT /lists/{id}/closed Archive or unarchive a list Archive or unarchive a list id value",
+   "content": "{\"summary\":\"Archive or unarchive a list\",\"description\":\"Archive or unarchive a list\",\"api\":{\"method\":\"PUT\",\"path\":\"/lists/{id}/closed\",\"path_params\":{\"id\":\"string\"},\"query\":{\"value?\":\"string\"}}}",
+   "hitl": true,
+   "label": "archives or unarchives a list"
+  },
+  {
+   "key": "PUT /lists/{id}/idBoard",
+   "searchable": "PUT /lists/{id}/idBoard Move List to Board Move a List to a different Board id value",
+   "content": "{\"summary\":\"Move List to Board\",\"description\":\"Move a List to a different Board\",\"api\":{\"method\":\"PUT\",\"path\":\"/lists/{id}/idBoard\",\"path_params\":{\"id\":\"string\"},\"query\":{\"value\":\"string\"}}}",
+   "hitl": true,
+   "label": "replaces move list to board"
+  },
+  {
+   "key": "PUT /lists/{id}/{field}",
+   "searchable": "PUT /lists/{id}/{field} Update a field on a List Rename a list id field value",
+   "content": "{\"summary\":\"Update a field on a List\",\"description\":\"Rename a list\",\"api\":{\"method\":\"PUT\",\"path\":\"/lists/{id}/{field}\",\"path_params\":{\"id\":\"string\",\"field\":[\"name\",\"pos\",\"subscribed\"]},\"query\":{\"value?\":[\"string\",\"number\",[\"top\",\"bottom\"],\"boolean\"]}}}",
+   "hitl": true,
+   "label": "updates a field on a List"
+  },
+  {
+   "key": "GET /lists/{id}/actions",
+   "searchable": "GET /lists/{id}/actions Get Actions for a List Get the Actions on a List id filter",
+   "content": "{\"summary\":\"Get Actions for a List\",\"description\":\"Get the Actions on a List\",\"api\":{\"method\":\"GET\",\"path\":\"/lists/{id}/actions\",\"path_params\":{\"id\":\"string\"},\"query\":{\"filter?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets actions for a list"
+  },
+  {
+   "key": "GET /lists/{id}/board",
+   "searchable": "GET /lists/{id}/board Get the Board a List is on Get the board a list is on id fields",
+   "content": "{\"summary\":\"Get the Board a List is on\",\"description\":\"Get the board a list is on\",\"api\":{\"method\":\"GET\",\"path\":\"/lists/{id}/board\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the board a list is on"
+  },
+  {
+   "key": "GET /lists/{id}/cards",
+   "searchable": "GET /lists/{id}/cards Get Cards in a List List the cards in a list id",
+   "content": "{\"summary\":\"Get Cards in a List\",\"description\":\"List the cards in a list\",\"api\":{\"method\":\"GET\",\"path\":\"/lists/{id}/cards\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets cards in a list"
+  },
+  {
+   "key": "GET /members/{id}",
+   "searchable": "GET /members/{id} Get a Member Get a member id actions boards boardBackgrounds boardsInvited boardsInvited_fields boardStars cards customBoardBackgrounds customEmoji customStickers fields notifications organizations organization_fields organization_paid_account organizationsInvited organizationsInvited_fields paid_account savedSearches tokens",
+   "content": "{\"summary\":\"Get a Member\",\"description\":\"Get a member\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}\",\"path_params\":{\"id\":[\"string\",\"string\"]},\"query\":{\"actions?\":\"string\",\"boards?\":\"string\",\"boardBackgrounds?\":[\"all\",\"custom\",\"default\",\"none\",\"premium\"],\"boardsInvited?\":[\"closed\",\"members\",\"open\",\"organization\",\"pinned\",\"public\",\"starred\",\"unpinned\"],\"boardsInvited_fields?\":[\"id\",\"name\",\"desc\",\"descData\",\"closed\",\"idMemberCreator\",\"idOrganization\",\"pinned\",\"url\",\"shortUrl\",\"prefs\",\"labelNames\",\"starred\",\"limits\",\"memberships\",\"enterpriseOwned\"],\"boardStars?\":\"boolean\",\"cards?\":\"string\",\"customBoardBackgrounds?\":[\"all\",\"none\"],\"customEmoji?\":[\"all\",\"none\"],\"customStickers?\":[\"all\",\"none\"],\"fields?\":[\"id\"],\"notifications?\":\"string\",\"organizations?\":[\"all\",\"members\",\"none\",\"public\"],\"organization_fields?\":[\"id\",\"name\"],\"organization_paid_account?\":\"boolean\",\"organizationsInvited?\":[\"all\",\"members\",\"none\",\"public\"],\"organizationsInvited_fields?\":[\"id\",\"name\"],\"paid_account?\":\"boolean\",\"savedSearches?\":\"boolean\",\"tokens?\":[\"all\",\"none\"]}}}",
+   "hitl": false,
+   "label": "gets a Member"
+  },
+  {
+   "key": "PUT /members/{id}",
+   "searchable": "PUT /members/{id} Update a Member Update a Member id fullName initials username bio avatarSource prefs/colorBlind prefs/locale prefs/minutesBetweenSummaries",
+   "content": "{\"summary\":\"Update a Member\",\"description\":\"Update a Member\",\"api\":{\"method\":\"PUT\",\"path\":\"/members/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fullName?\":\"string\",\"initials?\":\"string\",\"username?\":\"string\",\"bio?\":\"string\",\"avatarSource?\":[\"gravatar\",\"none\",\"upload\"],\"prefs/colorBlind?\":\"boolean\",\"prefs/locale?\":\"string\",\"prefs/minutesBetweenSummaries?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "updates a Member"
+  },
+  {
+   "key": "GET /members/{id}/{field}",
+   "searchable": "GET /members/{id}/{field} Get a field on a Member Get a particular property of a member id field",
+   "content": "{\"summary\":\"Get a field on a Member\",\"description\":\"Get a particular property of a member\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/{field}\",\"path_params\":{\"id\":\"string\",\"field\":[\"id\"]}}}",
+   "hitl": false,
+   "label": "gets a field on a Member"
+  },
+  {
+   "key": "GET /members/{id}/actions",
+   "searchable": "GET /members/{id}/actions Get a Member's Actions List the actions for a member id filter",
+   "content": "{\"summary\":\"Get a Member's Actions\",\"description\":\"List the actions for a member\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/actions\",\"path_params\":{\"id\":\"string\"},\"query\":{\"filter?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a member's actions"
+  },
+  {
+   "key": "GET /members/{id}/boardBackgrounds",
+   "searchable": "GET /members/{id}/boardBackgrounds Get Member's custom Board backgrounds Get a member's custom board backgrounds id filter",
+   "content": "{\"summary\":\"Get Member's custom Board backgrounds\",\"description\":\"Get a member's custom board backgrounds\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/boardBackgrounds\",\"path_params\":{\"id\":\"string\"},\"query\":{\"filter?\":[\"all\",\"custom\",\"default\",\"none\",\"premium\"]}}}",
+   "hitl": false,
+   "label": "gets member's custom Board backgrounds"
+  },
+  {
+   "key": "POST /members/{id}/boardBackgrounds",
+   "searchable": "POST /members/{id}/boardBackgrounds Upload new boardBackground for Member Upload a new boardBackground id file",
+   "content": "{\"summary\":\"Upload new boardBackground for Member\",\"description\":\"Upload a new boardBackground\",\"api\":{\"method\":\"POST\",\"path\":\"/members/{id}/boardBackgrounds\",\"path_params\":{\"id\":\"string\"},\"query\":{\"file\":\"string\"}}}",
+   "hitl": true,
+   "label": "uploads new boardBackground for Member"
+  },
+  {
+   "key": "GET /members/{id}/boardBackgrounds/{idBackground}",
+   "searchable": "GET /members/{id}/boardBackgrounds/{idBackground} Get a boardBackground of a Member Get a member's board background id idBackground fields",
+   "content": "{\"summary\":\"Get a boardBackground of a Member\",\"description\":\"Get a member's board background\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/boardBackgrounds/{idBackground}\",\"path_params\":{\"id\":\"string\",\"idBackground\":\"string\"},\"query\":{\"fields?\":[\"all\",\"brightness\",\"fullSizeUrl\",\"scaled\",\"tile\"]}}}",
+   "hitl": false,
+   "label": "gets a boardBackground of a Member"
+  },
+  {
+   "key": "PUT /members/{id}/boardBackgrounds/{idBackground}",
+   "searchable": "PUT /members/{id}/boardBackgrounds/{idBackground} Update a Member's custom Board background Update a board background id idBackground brightness tile",
+   "content": "{\"summary\":\"Update a Member's custom Board background\",\"description\":\"Update a board background\",\"api\":{\"method\":\"PUT\",\"path\":\"/members/{id}/boardBackgrounds/{idBackground}\",\"path_params\":{\"id\":\"string\",\"idBackground\":\"string\"},\"query\":{\"brightness?\":[\"dark\",\"light\",\"unknown\"],\"tile?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates a Member's custom Board background"
+  },
+  {
+   "key": "DELETE /members/{id}/boardBackgrounds/{idBackground}",
+   "searchable": "DELETE /members/{id}/boardBackgrounds/{idBackground} Delete a Member's custom Board background Delete a board background id idBackground",
+   "content": "{\"summary\":\"Delete a Member's custom Board background\",\"description\":\"Delete a board background\",\"api\":{\"method\":\"DELETE\",\"path\":\"/members/{id}/boardBackgrounds/{idBackground}\",\"path_params\":{\"id\":\"string\",\"idBackground\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a Member's custom Board background"
+  },
+  {
+   "key": "GET /members/{id}/boardStars",
+   "searchable": "GET /members/{id}/boardStars Get a Member's boardStars List a member's board stars id",
+   "content": "{\"summary\":\"Get a Member's boardStars\",\"description\":\"List a member's board stars\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/boardStars\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a Member's boardStars"
+  },
+  {
+   "key": "POST /members/{id}/boardStars",
+   "searchable": "POST /members/{id}/boardStars Create Star for Board Star a new board on behalf of a Member id idBoard pos",
+   "content": "{\"summary\":\"Create Star for Board\",\"description\":\"Star a new board on behalf of a Member\",\"api\":{\"method\":\"POST\",\"path\":\"/members/{id}/boardStars\",\"path_params\":{\"id\":[\"string\",\"string\"]},\"query\":{\"idBoard\":\"string\",\"pos\":[[\"top\",\"bottom\"],\"number\"]}}}",
+   "hitl": true,
+   "label": "creates star for board"
+  },
+  {
+   "key": "GET /members/{id}/boardStars/{idStar}",
+   "searchable": "GET /members/{id}/boardStars/{idStar} Get a boardStar of Member Get a specific boardStar id idStar",
+   "content": "{\"summary\":\"Get a boardStar of Member\",\"description\":\"Get a specific boardStar\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/boardStars/{idStar}\",\"path_params\":{\"id\":\"string\",\"idStar\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a boardStar of Member"
+  },
+  {
+   "key": "PUT /members/{id}/boardStars/{idStar}",
+   "searchable": "PUT /members/{id}/boardStars/{idStar} Update the position of a boardStar of Member Update the position of a starred board id idStar pos",
+   "content": "{\"summary\":\"Update the position of a boardStar of Member\",\"description\":\"Update the position of a starred board\",\"api\":{\"method\":\"PUT\",\"path\":\"/members/{id}/boardStars/{idStar}\",\"path_params\":{\"id\":\"string\",\"idStar\":\"string\"},\"query\":{\"pos?\":[[\"top\",\"bottom\"],\"number\"]}}}",
+   "hitl": true,
+   "label": "updates the position of a boardStar of Member"
+  },
+  {
+   "key": "DELETE /members/{id}/boardStars/{idStar}",
+   "searchable": "DELETE /members/{id}/boardStars/{idStar} Delete Star for Board Unstar a board id idStar",
+   "content": "{\"summary\":\"Delete Star for Board\",\"description\":\"Unstar a board\",\"api\":{\"method\":\"DELETE\",\"path\":\"/members/{id}/boardStars/{idStar}\",\"path_params\":{\"id\":\"string\",\"idStar\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes star for board"
+  },
+  {
+   "key": "GET /members/{id}/boards",
+   "searchable": "GET /members/{id}/boards Get Boards that Member belongs to Lists the boards that the user is a member of. id filter fields lists organization organization_fields",
+   "content": "{\"summary\":\"Get Boards that Member belongs to\",\"description\":\"Lists the boards that the user is a member of.\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/boards\",\"path_params\":{\"id\":\"string\"},\"query\":{\"filter?\":[\"all\",\"closed\",\"members\",\"open\",\"organization\",\"public\",\"starred\"],\"fields?\":[\"id\",\"name\",\"desc\",\"descData\",\"closed\",\"idMemberCreator\",\"idOrganization\",\"pinned\",\"url\",\"shortUrl\",\"prefs\",\"labelNames\",\"starred\",\"limits\",\"memberships\",\"enterpriseOwned\"],\"lists?\":[\"all\",\"closed\",\"none\",\"open\"],\"organization?\":\"boolean\",\"organization_fields?\":[\"id\",\"name\"]}}}",
+   "hitl": false,
+   "label": "gets boards that Member belongs to"
+  },
+  {
+   "key": "GET /members/{id}/boardsInvited",
+   "searchable": "GET /members/{id}/boardsInvited Get Boards the Member has been invited to Get the boards the member has been invited to id fields",
+   "content": "{\"summary\":\"Get Boards the Member has been invited to\",\"description\":\"Get the boards the member has been invited to\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/boardsInvited\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":[\"id\",\"name\",\"desc\",\"descData\",\"closed\",\"idMemberCreator\",\"idOrganization\",\"pinned\",\"url\",\"shortUrl\",\"prefs\",\"labelNames\",\"starred\",\"limits\",\"memberships\",\"enterpriseOwned\"]}}}",
+   "hitl": false,
+   "label": "gets boards the Member has been invited to"
+  },
+  {
+   "key": "GET /members/{id}/cards",
+   "searchable": "GET /members/{id}/cards Get Cards the Member is on Gets the cards a member is on id filter",
+   "content": "{\"summary\":\"Get Cards the Member is on\",\"description\":\"Gets the cards a member is on\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/cards\",\"path_params\":{\"id\":\"string\"},\"query\":{\"filter?\":[\"all\",\"closed\",\"complete\",\"incomplete\",\"none\",\"open\",\"visible\"]}}}",
+   "hitl": false,
+   "label": "gets cards the member is on"
+  },
+  {
+   "key": "GET /members/{id}/customBoardBackgrounds",
+   "searchable": "GET /members/{id}/customBoardBackgrounds Get a Member's custom Board Backgrounds Get a member's custom board backgrounds id",
+   "content": "{\"summary\":\"Get a Member's custom Board Backgrounds\",\"description\":\"Get a member's custom board backgrounds\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/customBoardBackgrounds\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a member's custom board backgrounds"
+  },
+  {
+   "key": "POST /members/{id}/customBoardBackgrounds",
+   "searchable": "POST /members/{id}/customBoardBackgrounds Create a new custom Board Background Upload a new custom board background id file",
+   "content": "{\"summary\":\"Create a new custom Board Background\",\"description\":\"Upload a new custom board background\",\"api\":{\"method\":\"POST\",\"path\":\"/members/{id}/customBoardBackgrounds\",\"path_params\":{\"id\":\"string\"},\"query\":{\"file\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a new custom board background"
+  },
+  {
+   "key": "GET /members/{id}/customBoardBackgrounds/{idBackground}",
+   "searchable": "GET /members/{id}/customBoardBackgrounds/{idBackground} Get custom Board Background of Member Get a specific custom board background id idBackground",
+   "content": "{\"summary\":\"Get custom Board Background of Member\",\"description\":\"Get a specific custom board background\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/customBoardBackgrounds/{idBackground}\",\"path_params\":{\"id\":[\"string\",\"string\"],\"idBackground\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets custom board background of member"
+  },
+  {
+   "key": "PUT /members/{id}/customBoardBackgrounds/{idBackground}",
+   "searchable": "PUT /members/{id}/customBoardBackgrounds/{idBackground} Update custom Board Background of Member Update a specific custom board background id idBackground brightness tile",
+   "content": "{\"summary\":\"Update custom Board Background of Member\",\"description\":\"Update a specific custom board background\",\"api\":{\"method\":\"PUT\",\"path\":\"/members/{id}/customBoardBackgrounds/{idBackground}\",\"path_params\":{\"id\":[\"string\",\"string\"],\"idBackground\":\"string\"},\"query\":{\"brightness?\":[\"dark\",\"light\",\"unknown\"],\"tile?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates custom board background of member"
+  },
+  {
+   "key": "DELETE /members/{id}/customBoardBackgrounds/{idBackground}",
+   "searchable": "DELETE /members/{id}/customBoardBackgrounds/{idBackground} Delete custom Board Background of Member Delete a specific custom board background id idBackground",
+   "content": "{\"summary\":\"Delete custom Board Background of Member\",\"description\":\"Delete a specific custom board background\",\"api\":{\"method\":\"DELETE\",\"path\":\"/members/{id}/customBoardBackgrounds/{idBackground}\",\"path_params\":{\"id\":[\"string\",\"string\"],\"idBackground\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes custom board background of member"
+  },
+  {
+   "key": "GET /members/{id}/customEmoji",
+   "searchable": "GET /members/{id}/customEmoji Get a Member's customEmojis Get a Member's uploaded custom Emojis id",
+   "content": "{\"summary\":\"Get a Member's customEmojis\",\"description\":\"Get a Member's uploaded custom Emojis\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/customEmoji\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a Member's customEmojis"
+  },
+  {
+   "key": "POST /members/{id}/customEmoji",
+   "searchable": "POST /members/{id}/customEmoji Create custom Emoji for Member Create a new custom Emoji id file name",
+   "content": "{\"summary\":\"Create custom Emoji for Member\",\"description\":\"Create a new custom Emoji\",\"api\":{\"method\":\"POST\",\"path\":\"/members/{id}/customEmoji\",\"path_params\":{\"id\":\"string\"},\"query\":{\"file\":\"string\",\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates custom emoji for member"
+  },
+  {
+   "key": "GET /members/{id}/customEmoji/{idEmoji}",
+   "searchable": "GET /members/{id}/customEmoji/{idEmoji} Get a Member's custom Emoji Get a Member's custom Emoji id idEmoji fields",
+   "content": "{\"summary\":\"Get a Member's custom Emoji\",\"description\":\"Get a Member's custom Emoji\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/customEmoji/{idEmoji}\",\"path_params\":{\"id\":\"string\",\"idEmoji\":\"string\"},\"query\":{\"fields?\":[\"name\",\"url\",\"all\"]}}}",
+   "hitl": false,
+   "label": "gets a member's custom emoji"
+  },
+  {
+   "key": "GET /members/{id}/customStickers",
+   "searchable": "GET /members/{id}/customStickers Get Member's custom Stickers Get a Member's uploaded stickers id",
+   "content": "{\"summary\":\"Get Member's custom Stickers\",\"description\":\"Get a Member's uploaded stickers\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/customStickers\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets member's custom stickers"
+  },
+  {
+   "key": "POST /members/{id}/customStickers",
+   "searchable": "POST /members/{id}/customStickers Create custom Sticker for Member Upload a new custom sticker id file",
+   "content": "{\"summary\":\"Create custom Sticker for Member\",\"description\":\"Upload a new custom sticker\",\"api\":{\"method\":\"POST\",\"path\":\"/members/{id}/customStickers\",\"path_params\":{\"id\":\"string\"},\"query\":{\"file\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates custom sticker for member"
+  },
+  {
+   "key": "GET /members/{id}/customStickers/{idSticker}",
+   "searchable": "GET /members/{id}/customStickers/{idSticker} Get a Member's custom Sticker Get a Member's custom Sticker id idSticker fields",
+   "content": "{\"summary\":\"Get a Member's custom Sticker\",\"description\":\"Get a Member's custom Sticker\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/customStickers/{idSticker}\",\"path_params\":{\"id\":\"string\",\"idSticker\":\"string\"},\"query\":{\"fields?\":[\"scaled\",\"url\",\"all\"]}}}",
+   "hitl": false,
+   "label": "gets a member's custom sticker"
+  },
+  {
+   "key": "DELETE /members/{id}/customStickers/{idSticker}",
+   "searchable": "DELETE /members/{id}/customStickers/{idSticker} Delete a Member's custom Sticker Delete a Member's custom Sticker id idSticker",
+   "content": "{\"summary\":\"Delete a Member's custom Sticker\",\"description\":\"Delete a Member's custom Sticker\",\"api\":{\"method\":\"DELETE\",\"path\":\"/members/{id}/customStickers/{idSticker}\",\"path_params\":{\"id\":\"string\",\"idSticker\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a member's custom sticker"
+  },
+  {
+   "key": "GET /members/{id}/notifications",
+   "searchable": "GET /members/{id}/notifications Get Member's Notifications Get a member's notifications id entities display filter read_filter fields limit page before since memberCreator memberCreator_fields",
+   "content": "{\"summary\":\"Get Member's Notifications\",\"description\":\"Get a member's notifications\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/notifications\",\"path_params\":{\"id\":\"string\"},\"query\":{\"entities?\":\"boolean\",\"display?\":\"boolean\",\"filter?\":\"string\",\"read_filter?\":\"string\",\"fields?\":\"string\",\"limit?\":\"integer\",\"page?\":\"integer\",\"before?\":\"string\",\"since?\":\"string\",\"memberCreator?\":\"boolean\",\"memberCreator_fields?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets member's notifications"
+  },
+  {
+   "key": "GET /members/{id}/organizations",
+   "searchable": "GET /members/{id}/organizations Get Member's Organizations Get a member's Workspaces id filter fields paid_account",
+   "content": "{\"summary\":\"Get Member's Organizations\",\"description\":\"Get a member's Workspaces\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/organizations\",\"path_params\":{\"id\":\"string\"},\"query\":{\"filter?\":[\"all\",\"members\",\"none\",\"public\"],\"fields?\":[\"id\",\"name\"],\"paid_account?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets member's organizations"
+  },
+  {
+   "key": "GET /members/{id}/organizationsInvited",
+   "searchable": "GET /members/{id}/organizationsInvited Get Organizations a Member has been invited to Get a member's Workspaces they have been invited to id fields",
+   "content": "{\"summary\":\"Get Organizations a Member has been invited to\",\"description\":\"Get a member's Workspaces they have been invited to\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/organizationsInvited\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":[\"id\",\"name\"]}}}",
+   "hitl": false,
+   "label": "gets organizations a Member has been invited to"
+  },
+  {
+   "key": "GET /members/{id}/savedSearches",
+   "searchable": "GET /members/{id}/savedSearches Get Member's saved searched List the saved searches of a Member id",
+   "content": "{\"summary\":\"Get Member's saved searched\",\"description\":\"List the saved searches of a Member\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/savedSearches\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets member's saved searched"
+  },
+  {
+   "key": "POST /members/{id}/savedSearches",
+   "searchable": "POST /members/{id}/savedSearches Create saved Search for Member Create a saved search id name query pos",
+   "content": "{\"summary\":\"Create saved Search for Member\",\"description\":\"Create a saved search\",\"api\":{\"method\":\"POST\",\"path\":\"/members/{id}/savedSearches\",\"path_params\":{\"id\":\"string\"},\"query\":{\"name\":\"string\",\"query\":\"string\",\"pos\":[[\"top\",\"bottom\"],\"number\"]}}}",
+   "hitl": true,
+   "label": "creates saved search for member"
+  },
+  {
+   "key": "GET /members/{id}/savedSearches/{idSearch}",
+   "searchable": "GET /members/{id}/savedSearches/{idSearch} Get a saved search Get a saved search id idSearch",
+   "content": "{\"summary\":\"Get a saved search\",\"description\":\"Get a saved search\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/savedSearches/{idSearch}\",\"path_params\":{\"id\":\"string\",\"idSearch\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a saved search"
+  },
+  {
+   "key": "PUT /members/{id}/savedSearches/{idSearch}",
+   "searchable": "PUT /members/{id}/savedSearches/{idSearch} Update a saved search Update a saved search id idSearch name query pos",
+   "content": "{\"summary\":\"Update a saved search\",\"description\":\"Update a saved search\",\"api\":{\"method\":\"PUT\",\"path\":\"/members/{id}/savedSearches/{idSearch}\",\"path_params\":{\"id\":\"string\",\"idSearch\":\"string\"},\"query\":{\"name?\":\"string\",\"query?\":\"string\",\"pos?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a saved search"
+  },
+  {
+   "key": "DELETE /members/{id}/savedSearches/{idSearch}",
+   "searchable": "DELETE /members/{id}/savedSearches/{idSearch} Delete a saved search Delete a saved search id idSearch",
+   "content": "{\"summary\":\"Delete a saved search\",\"description\":\"Delete a saved search\",\"api\":{\"method\":\"DELETE\",\"path\":\"/members/{id}/savedSearches/{idSearch}\",\"path_params\":{\"id\":\"string\",\"idSearch\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a saved search"
+  },
+  {
+   "key": "GET /members/{id}/tokens",
+   "searchable": "GET /members/{id}/tokens Get Member's Tokens List a members app tokens id webhooks",
+   "content": "{\"summary\":\"Get Member's Tokens\",\"description\":\"List a members app tokens\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/tokens\",\"path_params\":{\"id\":\"string\"},\"query\":{\"webhooks?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets member's tokens"
+  },
+  {
+   "key": "POST /members/{id}/avatar",
+   "searchable": "POST /members/{id}/avatar Create Avatar for Member Create a new avatar for a member id file",
+   "content": "{\"summary\":\"Create Avatar for Member\",\"description\":\"Create a new avatar for a member\",\"api\":{\"method\":\"POST\",\"path\":\"/members/{id}/avatar\",\"path_params\":{\"id\":\"string\"},\"query\":{\"file\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates avatar for member"
+  },
+  {
+   "key": "POST /members/{id}/oneTimeMessagesDismissed",
+   "searchable": "POST /members/{id}/oneTimeMessagesDismissed Dismiss a message for Member Dismiss a message id value",
+   "content": "{\"summary\":\"Dismiss a message for Member\",\"description\":\"Dismiss a message\",\"api\":{\"method\":\"POST\",\"path\":\"/members/{id}/oneTimeMessagesDismissed\",\"path_params\":{\"id\":\"string\"},\"query\":{\"value\":\"string\"}}}",
+   "hitl": true,
+   "label": "dismisses a message for Member"
+  },
+  {
+   "key": "GET /members/{id}/notificationChannelSettings",
+   "searchable": "GET /members/{id}/notificationChannelSettings Get a Member's notification channel settings Get a member's notification channel settings id",
+   "content": "{\"summary\":\"Get a Member's notification channel settings\",\"description\":\"Get a member's notification channel settings\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/notificationChannelSettings\",\"path_params\":{\"id\":[\"string\",\"string\"]}}}",
+   "hitl": false,
+   "label": "gets a Member's notification channel settings"
+  },
+  {
+   "key": "PUT /members/{id}/notificationChannelSettings",
+   "searchable": "PUT /members/{id}/notificationChannelSettings Update blocked notification keys of Member on a channel Update blocked notification keys of Member on a specific channel id channel blockedKeys",
+   "content": "{\"summary\":\"Update blocked notification keys of Member on a channel\",\"description\":\"Update blocked notification keys of Member on a specific channel\",\"api\":{\"method\":\"PUT\",\"path\":\"/members/{id}/notificationChannelSettings\",\"path_params\":{\"id\":[\"string\",\"string\"]},\"body\":{\"channel\":[\"email\"],\"blockedKeys\":[[\"notification_comment_card\",\"notification_added_a_due_date\",\"notification_changed_due_date\",\"notification_card_due_soon\",\"notification_removed_from_card\",\"notification_added_attachment_to_card\",\"notification_created_card\",\"notification_moved_card\",\"notification_archived_card\",\"notification_unarchived_card\"],[[\"notification_comment_card\",\"notification_added_a_due_date\",\"notification_changed_due_date\",\"notification_card_due_soon\",\"notification_removed_from_card\",\"notification_added_attachment_to_card\",\"notification_created_card\",\"notification_moved_card\",\"notification_archived_card\",\"notification_unarchived_card\"]]]}}}",
+   "hitl": true,
+   "label": "updates blocked notification keys of Member on a channel"
+  },
+  {
+   "key": "GET /members/{id}/notificationChannelSettings/{channel}",
+   "searchable": "GET /members/{id}/notificationChannelSettings/{channel} Get blocked notification keys of Member on this channel Get blocked notification keys of Member on a specific channel id channel",
+   "content": "{\"summary\":\"Get blocked notification keys of Member on this channel\",\"description\":\"Get blocked notification keys of Member on a specific channel\",\"api\":{\"method\":\"GET\",\"path\":\"/members/{id}/notificationChannelSettings/{channel}\",\"path_params\":{\"id\":[\"string\",\"string\"],\"channel\":[\"email\"]}}}",
+   "hitl": false,
+   "label": "gets blocked notification keys of Member on this channel"
+  },
+  {
+   "key": "PUT /members/{id}/notificationChannelSettings/{channel}",
+   "searchable": "PUT /members/{id}/notificationChannelSettings/{channel} Update blocked notification keys of Member on a channel Update blocked notification keys of Member on a specific channel id channel blockedKeys",
+   "content": "{\"summary\":\"Update blocked notification keys of Member on a channel\",\"description\":\"Update blocked notification keys of Member on a specific channel\",\"api\":{\"method\":\"PUT\",\"path\":\"/members/{id}/notificationChannelSettings/{channel}\",\"path_params\":{\"id\":[\"string\",\"string\"],\"channel\":[\"email\"]},\"body\":{\"blockedKeys\":[[\"notification_comment_card\",\"notification_added_a_due_date\",\"notification_changed_due_date\",\"notification_card_due_soon\",\"notification_removed_from_card\",\"notification_added_attachment_to_card\",\"notification_created_card\",\"notification_moved_card\",\"notification_archived_card\",\"notification_unarchived_card\"],[[\"notification_comment_card\",\"notification_added_a_due_date\",\"notification_changed_due_date\",\"notification_card_due_soon\",\"notification_removed_from_card\",\"notification_added_attachment_to_card\",\"notification_created_card\",\"notification_moved_card\",\"notification_archived_card\",\"notification_unarchived_card\"]]]}}}",
+   "hitl": true,
+   "label": "updates blocked notification keys of Member on a channel"
+  },
+  {
+   "key": "PUT /members/{id}/notificationChannelSettings/{channel}/{blockedKeys}",
+   "searchable": "PUT /members/{id}/notificationChannelSettings/{channel}/{blockedKeys} Update blocked notification keys of Member on a channel Update blocked notification keys of Member on a specific channel id channel blockedKeys",
+   "content": "{\"summary\":\"Update blocked notification keys of Member on a channel\",\"description\":\"Update blocked notification keys of Member on a specific channel\",\"api\":{\"method\":\"PUT\",\"path\":\"/members/{id}/notificationChannelSettings/{channel}/{blockedKeys}\",\"path_params\":{\"id\":[\"string\",\"string\"],\"channel\":[\"email\"],\"blockedKeys\":[\"notification_comment_card\",\"notification_added_a_due_date\",\"notification_changed_due_date\",\"notification_card_due_soon\",\"notification_removed_from_card\",\"notification_added_attachment_to_card\",\"notification_created_card\",\"notification_moved_card\",\"notification_archived_card\",\"notification_unarchived_card\"]}}}",
+   "hitl": true,
+   "label": "updates blocked notification keys of Member on a channel"
+  },
+  {
+   "key": "GET /notifications/{id}",
+   "searchable": "GET /notifications/{id} Get a Notification id board board_fields card card_fields display entities fields list member member_fields memberCreator memberCreator_fields organization organization_fields",
+   "content": "{\"summary\":\"Get a Notification\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/notifications/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"board?\":\"boolean\",\"board_fields?\":[\"id\",\"name\",\"desc\",\"descData\",\"closed\",\"idMemberCreator\",\"idOrganization\",\"pinned\",\"url\",\"shortUrl\",\"prefs\",\"labelNames\",\"starred\",\"limits\",\"memberships\",\"enterpriseOwned\"],\"card?\":\"boolean\",\"card_fields?\":[\"id\",\"address\",\"badges\",\"checkItemStates\",\"closed\",\"coordinates\",\"creationMethod\",\"dueComplete\",\"dateLastActivity\",\"desc\",\"descData\",\"due\",\"dueReminder\",\"idBoard\",\"idChecklists\",\"idLabels\",\"idList\",\"idMembers\",\"idMembersVoted\",\"idShort\",\"idAttachmentCover\",\"labels\",\"limits\",\"locationName\",\"manualCoverAttachment\",\"name\",\"pos\",\"shortLink\",\"shortUrl\",\"subscribed\",\"url\",\"cover\",\"isTemplate\"],\"display?\":\"boolean\",\"entities?\":\"boolean\",\"fields?\":[\"id\",\"unread\",\"type\",\"date\",\"dateRead\",\"data\",\"card\",\"board\",\"idMemberCreator\",\"idAction\",\"reactions\"],\"list?\":\"boolean\",\"member?\":\"boolean\",\"member_fields?\":[\"id\"],\"memberCreator?\":\"boolean\",\"memberCreator_fields?\":[\"id\"],\"organization?\":\"boolean\",\"organization_fields?\":[\"id\",\"name\"]}}}",
+   "hitl": false,
+   "label": "gets a Notification"
+  },
+  {
+   "key": "PUT /notifications/{id}",
+   "searchable": "PUT /notifications/{id} Update a Notification's read status Update the read status of a notification id unread",
+   "content": "{\"summary\":\"Update a Notification's read status\",\"description\":\"Update the read status of a notification\",\"api\":{\"method\":\"PUT\",\"path\":\"/notifications/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"unread?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates a Notification's read status"
+  },
+  {
+   "key": "GET /notifications/{id}/{field}",
+   "searchable": "GET /notifications/{id}/{field} Get a field of a Notification Get a specific property of a notification id field",
+   "content": "{\"summary\":\"Get a field of a Notification\",\"description\":\"Get a specific property of a notification\",\"api\":{\"method\":\"GET\",\"path\":\"/notifications/{id}/{field}\",\"path_params\":{\"id\":\"string\",\"field\":[\"id\",\"unread\",\"type\",\"date\",\"dateRead\",\"data\",\"card\",\"board\",\"idMemberCreator\",\"idAction\",\"reactions\"]}}}",
+   "hitl": false,
+   "label": "gets a field of a Notification"
+  },
+  {
+   "key": "POST /notifications/all/read",
+   "searchable": "POST /notifications/all/read Mark all Notifications as read Mark all notifications as read read ids",
+   "content": "{\"summary\":\"Mark all Notifications as read\",\"description\":\"Mark all notifications as read\",\"api\":{\"method\":\"POST\",\"path\":\"/notifications/all/read\",\"query\":{\"read?\":\"boolean\",\"ids?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "marks all Notifications as read"
+  },
+  {
+   "key": "PUT /notifications/{id}/unread",
+   "searchable": "PUT /notifications/{id}/unread Update Notification's read status Update Notification's read status id value",
+   "content": "{\"summary\":\"Update Notification's read status\",\"description\":\"Update Notification's read status\",\"api\":{\"method\":\"PUT\",\"path\":\"/notifications/{id}/unread\",\"path_params\":{\"id\":\"string\"},\"query\":{\"value?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates notification's read status"
+  },
+  {
+   "key": "GET /notifications/{id}/board",
+   "searchable": "GET /notifications/{id}/board Get the Board a Notification is on Get the board a notification is associated with id fields",
+   "content": "{\"summary\":\"Get the Board a Notification is on\",\"description\":\"Get the board a notification is associated with\",\"api\":{\"method\":\"GET\",\"path\":\"/notifications/{id}/board\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":[\"id\",\"name\",\"desc\",\"descData\",\"closed\",\"idMemberCreator\",\"idOrganization\",\"pinned\",\"url\",\"shortUrl\",\"prefs\",\"labelNames\",\"starred\",\"limits\",\"memberships\",\"enterpriseOwned\"]}}}",
+   "hitl": false,
+   "label": "gets the board a notification is on"
+  },
+  {
+   "key": "GET /notifications/{id}/card",
+   "searchable": "GET /notifications/{id}/card Get the Card a Notification is on Get the card a notification is associated with id fields",
+   "content": "{\"summary\":\"Get the Card a Notification is on\",\"description\":\"Get the card a notification is associated with\",\"api\":{\"method\":\"GET\",\"path\":\"/notifications/{id}/card\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":[\"id\",\"address\",\"badges\",\"checkItemStates\",\"closed\",\"coordinates\",\"creationMethod\",\"dueComplete\",\"dateLastActivity\",\"desc\",\"descData\",\"due\",\"dueReminder\",\"idBoard\",\"idChecklists\",\"idLabels\",\"idList\",\"idMembers\",\"idMembersVoted\",\"idShort\",\"idAttachmentCover\",\"labels\",\"limits\",\"locationName\",\"manualCoverAttachment\",\"name\",\"pos\",\"shortLink\",\"shortUrl\",\"subscribed\",\"url\",\"cover\",\"isTemplate\"]}}}",
+   "hitl": false,
+   "label": "gets the card a notification is on"
+  },
+  {
+   "key": "GET /notifications/{id}/list",
+   "searchable": "GET /notifications/{id}/list Get the List a Notification is on Get the list a notification is associated with id fields",
+   "content": "{\"summary\":\"Get the List a Notification is on\",\"description\":\"Get the list a notification is associated with\",\"api\":{\"method\":\"GET\",\"path\":\"/notifications/{id}/list\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":[\"id\"]}}}",
+   "hitl": false,
+   "label": "gets the list a notification is on"
+  },
+  {
+   "key": "GET /notifications/{id}/member",
+   "searchable": "GET /notifications/{id}/member Get the Member a Notification is about (not the creator) Get the member (not the creator) a notification is about id fields",
+   "content": "{\"summary\":\"Get the Member a Notification is about (not the creator)\",\"description\":\"Get the member (not the creator) a notification is about\",\"api\":{\"method\":\"GET\",\"path\":\"/notifications/{id}/member\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":[\"id\"]}}}",
+   "hitl": false,
+   "label": "gets the Member a Notification is about (not the creator)"
+  },
+  {
+   "key": "GET /notifications/{id}/memberCreator",
+   "searchable": "GET /notifications/{id}/memberCreator Get the Member who created the Notification Get the member who created the notification id fields",
+   "content": "{\"summary\":\"Get the Member who created the Notification\",\"description\":\"Get the member who created the notification\",\"api\":{\"method\":\"GET\",\"path\":\"/notifications/{id}/memberCreator\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":[\"id\"]}}}",
+   "hitl": false,
+   "label": "gets the member who created the notification"
+  },
+  {
+   "key": "GET /notifications/{id}/organization",
+   "searchable": "GET /notifications/{id}/organization Get a Notification's associated Organization Get the organization a notification is associated with id fields",
+   "content": "{\"summary\":\"Get a Notification's associated Organization\",\"description\":\"Get the organization a notification is associated with\",\"api\":{\"method\":\"GET\",\"path\":\"/notifications/{id}/organization\",\"path_params\":{\"id\":\"string\"},\"query\":{\"fields?\":[\"id\",\"name\"]}}}",
+   "hitl": false,
+   "label": "gets a notification's associated organization"
+  },
+  {
+   "key": "POST /organizations",
+   "searchable": "POST /organizations Create a new Organization Create a new Workspace displayName desc name website",
+   "content": "{\"summary\":\"Create a new Organization\",\"description\":\"Create a new Workspace\",\"api\":{\"method\":\"POST\",\"path\":\"/organizations\",\"query\":{\"displayName\":\"string\",\"desc?\":\"string\",\"name?\":\"string\",\"website?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a new Organization"
+  },
+  {
+   "key": "GET /organizations/{id}",
+   "searchable": "GET /organizations/{id} Get an Organization id",
+   "content": "{\"summary\":\"Get an Organization\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets an Organization"
+  },
+  {
+   "key": "PUT /organizations/{id}",
+   "searchable": "PUT /organizations/{id} Update an Organization Update an organization id name displayName desc website prefs/associatedDomain prefs/externalMembersDisabled prefs/googleAppsVersion prefs/boardVisibilityRestrict/org prefs/boardVisibilityRestrict/private prefs/boardVisibilityRestrict/public prefs/orgInviteRestrict prefs/permissionLevel",
+   "content": "{\"summary\":\"Update an Organization\",\"description\":\"Update an organization\",\"api\":{\"method\":\"PUT\",\"path\":\"/organizations/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"name?\":\"string\",\"displayName?\":\"string\",\"desc?\":\"string\",\"website?\":\"string\",\"prefs/associatedDomain?\":\"string\",\"prefs/externalMembersDisabled?\":\"boolean\",\"prefs/googleAppsVersion?\":\"integer\",\"prefs/boardVisibilityRestrict/org?\":\"string\",\"prefs/boardVisibilityRestrict/private?\":\"string\",\"prefs/boardVisibilityRestrict/public?\":\"string\",\"prefs/orgInviteRestrict?\":\"string\",\"prefs/permissionLevel?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates an Organization"
+  },
+  {
+   "key": "DELETE /organizations/{id}",
+   "searchable": "DELETE /organizations/{id} Delete an Organization Delete an Organization id",
+   "content": "{\"summary\":\"Delete an Organization\",\"description\":\"Delete an Organization\",\"api\":{\"method\":\"DELETE\",\"path\":\"/organizations/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes an Organization"
+  },
+  {
+   "key": "GET /organizations/{id}/{field}",
+   "searchable": "GET /organizations/{id}/{field} Get field on Organization id field",
+   "content": "{\"summary\":\"Get field on Organization\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{id}/{field}\",\"path_params\":{\"id\":\"string\",\"field\":[\"id\",\"name\"]}}}",
+   "hitl": false,
+   "label": "gets field on Organization"
+  },
+  {
+   "key": "GET /organizations/{id}/actions",
+   "searchable": "GET /organizations/{id}/actions Get Actions for Organization List the actions on a Workspace id",
+   "content": "{\"summary\":\"Get Actions for Organization\",\"description\":\"List the actions on a Workspace\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{id}/actions\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets actions for organization"
+  },
+  {
+   "key": "GET /organizations/{id}/boards",
+   "searchable": "GET /organizations/{id}/boards Get Boards in an Organization List the boards in a Workspace id filter fields",
+   "content": "{\"summary\":\"Get Boards in an Organization\",\"description\":\"List the boards in a Workspace\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{id}/boards\",\"path_params\":{\"id\":\"string\"},\"query\":{\"filter?\":[\"all\",\"open\",\"closed\",\"members\",\"organization\",\"public\"],\"fields?\":[\"id\",\"name\",\"desc\",\"descData\",\"closed\",\"idMemberCreator\",\"idOrganization\",\"pinned\",\"url\",\"shortUrl\",\"prefs\",\"labelNames\",\"starred\",\"limits\",\"memberships\",\"enterpriseOwned\"]}}}",
+   "hitl": false,
+   "label": "gets boards in an organization"
+  },
+  {
+   "key": "GET /organizations/{id}/exports",
+   "searchable": "GET /organizations/{id}/exports Retrieve Organization's Exports Retrieve the exports that exist for the given organization id",
+   "content": "{\"summary\":\"Retrieve Organization's Exports\",\"description\":\"Retrieve the exports that exist for the given organization\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{id}/exports\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves organization's exports"
+  },
+  {
+   "key": "POST /organizations/{id}/exports",
+   "searchable": "POST /organizations/{id}/exports Create Export for Organizations Kick off CSV export for an organization id attachments",
+   "content": "{\"summary\":\"Create Export for Organizations\",\"description\":\"Kick off CSV export for an organization\",\"api\":{\"method\":\"POST\",\"path\":\"/organizations/{id}/exports\",\"path_params\":{\"id\":\"string\"},\"query\":{\"attachments?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates export for organizations"
+  },
+  {
+   "key": "GET /organizations/{id}/members",
+   "searchable": "GET /organizations/{id}/members Get the Members of an Organization List the members in a Workspace id",
+   "content": "{\"summary\":\"Get the Members of an Organization\",\"description\":\"List the members in a Workspace\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{id}/members\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the members of an organization"
+  },
+  {
+   "key": "PUT /organizations/{id}/members",
+   "searchable": "PUT /organizations/{id}/members Update an Organization's Members id email fullName type",
+   "content": "{\"summary\":\"Update an Organization's Members\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/organizations/{id}/members\",\"path_params\":{\"id\":\"string\"},\"query\":{\"email\":\"string\",\"fullName\":\"string\",\"type?\":[\"admin\",\"normal\"]}}}",
+   "hitl": true,
+   "label": "updates an organization's members"
+  },
+  {
+   "key": "GET /organizations/{id}/memberships",
+   "searchable": "GET /organizations/{id}/memberships Get Memberships of an Organization List the memberships of a Workspace id filter member",
+   "content": "{\"summary\":\"Get Memberships of an Organization\",\"description\":\"List the memberships of a Workspace\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{id}/memberships\",\"path_params\":{\"id\":\"string\"},\"query\":{\"filter?\":[\"all\",\"active\",\"admin\",\"deactivated\",\"me\",\"normal\"],\"member?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets memberships of an organization"
+  },
+  {
+   "key": "GET /organizations/{id}/memberships/{idMembership}",
+   "searchable": "GET /organizations/{id}/memberships/{idMembership} Get a Membership of an Organization Get a single Membership for an Organization id idMembership member",
+   "content": "{\"summary\":\"Get a Membership of an Organization\",\"description\":\"Get a single Membership for an Organization\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{id}/memberships/{idMembership}\",\"path_params\":{\"id\":\"string\",\"idMembership\":\"string\"},\"query\":{\"member?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets a membership of an organization"
+  },
+  {
+   "key": "GET /organizations/{id}/pluginData",
+   "searchable": "GET /organizations/{id}/pluginData Get the pluginData Scoped to Organization Get organization scoped pluginData on this Workspace id",
+   "content": "{\"summary\":\"Get the pluginData Scoped to Organization\",\"description\":\"Get organization scoped pluginData on this Workspace\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{id}/pluginData\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the pluginData scoped to organization"
+  },
+  {
+   "key": "GET /organizations/{id}/tags",
+   "searchable": "GET /organizations/{id}/tags Get Tags of an Organization List the organization's collections id",
+   "content": "{\"summary\":\"Get Tags of an Organization\",\"description\":\"List the organization's collections\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{id}/tags\",\"path_params\":{\"id\":[\"string\",\"string\"]}}}",
+   "hitl": false,
+   "label": "gets tags of an organization"
+  },
+  {
+   "key": "POST /organizations/{id}/tags",
+   "searchable": "POST /organizations/{id}/tags Create a Tag in Organization Create a Tag in an Organization id",
+   "content": "{\"summary\":\"Create a Tag in Organization\",\"description\":\"Create a Tag in an Organization\",\"api\":{\"method\":\"POST\",\"path\":\"/organizations/{id}/tags\",\"path_params\":{\"id\":[\"string\",\"string\"]}}}",
+   "hitl": true,
+   "label": "creates a Tag in Organization"
+  },
+  {
+   "key": "PUT /organizations/{id}/members/{idMember}",
+   "searchable": "PUT /organizations/{id}/members/{idMember} Update a Member of an Organization Add a member to a Workspace or update their member type. id idMember type",
+   "content": "{\"summary\":\"Update a Member of an Organization\",\"description\":\"Add a member to a Workspace or update their member type.\",\"api\":{\"method\":\"PUT\",\"path\":\"/organizations/{id}/members/{idMember}\",\"path_params\":{\"id\":\"string\",\"idMember\":[\"string\",\"string\"]},\"query\":{\"type\":[\"admin\",\"normal\"]}}}",
+   "hitl": true,
+   "label": "updates a member of an organization"
+  },
+  {
+   "key": "DELETE /organizations/{id}/members/{idMember}",
+   "searchable": "DELETE /organizations/{id}/members/{idMember} Remove a Member from an Organization Remove a member from a Workspace id idMember",
+   "content": "{\"summary\":\"Remove a Member from an Organization\",\"description\":\"Remove a member from a Workspace\",\"api\":{\"method\":\"DELETE\",\"path\":\"/organizations/{id}/members/{idMember}\",\"path_params\":{\"id\":[\"string\",\"string\"],\"idMember\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes a member from an organization"
+  },
+  {
+   "key": "PUT /organizations/{id}/members/{idMember}/deactivated",
+   "searchable": "PUT /organizations/{id}/members/{idMember}/deactivated Deactivate or reactivate a member of an Organization Deactivate or reactivate a member of a Workspace id idMember value",
+   "content": "{\"summary\":\"Deactivate or reactivate a member of an Organization\",\"description\":\"Deactivate or reactivate a member of a Workspace\",\"api\":{\"method\":\"PUT\",\"path\":\"/organizations/{id}/members/{idMember}/deactivated\",\"path_params\":{\"id\":\"string\",\"idMember\":[\"string\",\"string\"]},\"query\":{\"value\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "deactivates or reactivates a member of an Organization"
+  },
+  {
+   "key": "POST /organizations/{id}/logo",
+   "searchable": "POST /organizations/{id}/logo Update logo for an Organization Set the logo image for a Workspace id file",
+   "content": "{\"summary\":\"Update logo for an Organization\",\"description\":\"Set the logo image for a Workspace\",\"api\":{\"method\":\"POST\",\"path\":\"/organizations/{id}/logo\",\"path_params\":{\"id\":\"string\"},\"query\":{\"file?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates logo for an Organization"
+  },
+  {
+   "key": "DELETE /organizations/{id}/logo",
+   "searchable": "DELETE /organizations/{id}/logo Delete Logo for Organization Delete a the logo from a Workspace id",
+   "content": "{\"summary\":\"Delete Logo for Organization\",\"description\":\"Delete a the logo from a Workspace\",\"api\":{\"method\":\"DELETE\",\"path\":\"/organizations/{id}/logo\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes logo for organization"
+  },
+  {
+   "key": "DELETE /organizations/{id}/members/{idMember}/all",
+   "searchable": "DELETE /organizations/{id}/members/{idMember}/all Remove a Member from an Organization and all Organization Boards Remove a member from a Workspace and from all Workspace boards id idMember",
+   "content": "{\"summary\":\"Remove a Member from an Organization and all Organization Boards\",\"description\":\"Remove a member from a Workspace and from all Workspace boards\",\"api\":{\"method\":\"DELETE\",\"path\":\"/organizations/{id}/members/{idMember}/all\",\"path_params\":{\"id\":\"string\",\"idMember\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes a member from an organization and all organization boards"
+  },
+  {
+   "key": "DELETE /organizations/{id}/prefs/associatedDomain",
+   "searchable": "DELETE /organizations/{id}/prefs/associatedDomain Remove the associated Google Apps domain from a Workspace Remove the associated Google Apps domain from a Workspace id",
+   "content": "{\"summary\":\"Remove the associated Google Apps domain from a Workspace\",\"description\":\"Remove the associated Google Apps domain from a Workspace\",\"api\":{\"method\":\"DELETE\",\"path\":\"/organizations/{id}/prefs/associatedDomain\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes the associated Google Apps domain from a Workspace"
+  },
+  {
+   "key": "DELETE /organizations/{id}/prefs/orgInviteRestrict",
+   "searchable": "DELETE /organizations/{id}/prefs/orgInviteRestrict Delete the email domain restriction on who can be invited to the Workspace Remove the email domain restriction on who can be invited to the Workspace id",
+   "content": "{\"summary\":\"Delete the email domain restriction on who can be invited to the Workspace\",\"description\":\"Remove the email domain restriction on who can be invited to the Workspace\",\"api\":{\"method\":\"DELETE\",\"path\":\"/organizations/{id}/prefs/orgInviteRestrict\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes the email domain restriction on who can be invited to the Workspace"
+  },
+  {
+   "key": "DELETE /organizations/{id}/tags/{idTag}",
+   "searchable": "DELETE /organizations/{id}/tags/{idTag} Delete an Organization's Tag Delete an organization's tag id idTag",
+   "content": "{\"summary\":\"Delete an Organization's Tag\",\"description\":\"Delete an organization's tag\",\"api\":{\"method\":\"DELETE\",\"path\":\"/organizations/{id}/tags/{idTag}\",\"path_params\":{\"id\":\"string\",\"idTag\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes an Organization's Tag"
+  },
+  {
+   "key": "GET /organizations/{id}/newBillableGuests/{idBoard}",
+   "searchable": "GET /organizations/{id}/newBillableGuests/{idBoard} Get Organizations new billable guests Used to check whether the given board has new billable guests on it. id idBoard",
+   "content": "{\"summary\":\"Get Organizations new billable guests\",\"description\":\"Used to check whether the given board has new billable guests on it.\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{id}/newBillableGuests/{idBoard}\",\"path_params\":{\"id\":\"string\",\"idBoard\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets organizations new billable guests"
+  },
+  {
+   "key": "GET /plugins/{id}/",
+   "searchable": "GET /plugins/{id}/ Get a Plugin Get plugins id",
+   "content": "{\"summary\":\"Get a Plugin\",\"description\":\"Get plugins\",\"api\":{\"method\":\"GET\",\"path\":\"/plugins/{id}/\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a Plugin"
+  },
+  {
+   "key": "PUT /plugins/{id}/",
+   "searchable": "PUT /plugins/{id}/ Update a Plugin Update a Plugin id",
+   "content": "{\"summary\":\"Update a Plugin\",\"description\":\"Update a Plugin\",\"api\":{\"method\":\"PUT\",\"path\":\"/plugins/{id}/\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a Plugin"
+  },
+  {
+   "key": "POST /plugins/{idPlugin}/listings",
+   "searchable": "POST /plugins/{idPlugin}/listings Create a Listing for Plugin Create a new listing for a given locale for your Power-Up idPlugin description locale overview name",
+   "content": "{\"summary\":\"Create a Listing for Plugin\",\"description\":\"Create a new listing for a given locale for your Power-Up\",\"api\":{\"method\":\"POST\",\"path\":\"/plugins/{idPlugin}/listings\",\"path_params\":{\"idPlugin\":\"string\"},\"body\":{\"description?\":\"string\",\"locale?\":\"string\",\"overview?\":\"string\",\"name?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a listing for plugin"
+  },
+  {
+   "key": "GET /plugins/{id}/compliance/memberPrivacy",
+   "searchable": "GET /plugins/{id}/compliance/memberPrivacy Get Plugin's Member privacy compliance id",
+   "content": "{\"summary\":\"Get Plugin's Member privacy compliance\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/plugins/{id}/compliance/memberPrivacy\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets plugin's Member privacy compliance"
+  },
+  {
+   "key": "PUT /plugins/{idPlugin}/listings/{idListing}",
+   "searchable": "PUT /plugins/{idPlugin}/listings/{idListing} Updating Plugin's Listing Update an existing listing for your Power-Up idPlugin idListing description locale overview name",
+   "content": "{\"summary\":\"Updating Plugin's Listing\",\"description\":\"Update an existing listing for your Power-Up\",\"api\":{\"method\":\"PUT\",\"path\":\"/plugins/{idPlugin}/listings/{idListing}\",\"path_params\":{\"idPlugin\":\"string\",\"idListing\":\"string\"},\"body\":{\"description?\":\"string\",\"locale?\":\"string\",\"overview?\":\"string\",\"name?\":\"string\"}}}",
+   "hitl": true,
+   "label": "replaces updating plugin's listing"
+  },
+  {
+   "key": "GET /search",
+   "searchable": "GET /search Search Trello Find what you're looking for in Trello query idBoards idOrganizations idCards modelTypes board_fields boards_limit board_organization card_fields cards_limit cards_page card_board card_list card_members card_stickers card_attachments organization_fields organizations_limit member_fields members_limit partial",
+   "content": "{\"summary\":\"Search Trello\",\"description\":\"Find what you're looking for in Trello\",\"api\":{\"method\":\"GET\",\"path\":\"/search\",\"query\":{\"query\":\"string\",\"idBoards?\":[[\"mine\"],\"string\"],\"idOrganizations?\":\"string\",\"idCards?\":\"string\",\"modelTypes?\":\"string\",\"board_fields?\":\"string\",\"boards_limit?\":\"integer\",\"board_organization?\":\"boolean\",\"card_fields?\":\"string\",\"cards_limit?\":\"integer\",\"cards_page?\":\"number\",\"card_board?\":\"boolean\",\"card_list?\":\"boolean\",\"card_members?\":\"boolean\",\"card_stickers?\":\"boolean\",\"card_attachments?\":\"string\",\"organization_fields?\":\"string\",\"organizations_limit?\":\"integer\",\"member_fields?\":\"string\",\"members_limit?\":\"integer\",\"partial?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "searches trello"
+  },
+  {
+   "key": "GET /search/members/",
+   "searchable": "GET /search/members/ Search for Members Search for Trello members. query limit idBoard idOrganization onlyOrgMembers",
+   "content": "{\"summary\":\"Search for Members\",\"description\":\"Search for Trello members.\",\"api\":{\"method\":\"GET\",\"path\":\"/search/members/\",\"query\":{\"query\":\"string\",\"limit?\":\"integer\",\"idBoard?\":\"string\",\"idOrganization?\":\"string\",\"onlyOrgMembers?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "searches for Members"
+  },
+  {
+   "key": "GET /tokens/{token}",
+   "searchable": "GET /tokens/{token} Get a Token Retrieve information about a token. token fields webhooks",
+   "content": "{\"summary\":\"Get a Token\",\"description\":\"Retrieve information about a token.\",\"api\":{\"method\":\"GET\",\"path\":\"/tokens/{token}\",\"path_params\":{\"token\":\"string\"},\"query\":{\"fields?\":[\"identifier\",\"idMember\",\"dateCreated\",\"dateExpires\",\"permissions\"],\"webhooks?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets a Token"
+  },
+  {
+   "key": "GET /tokens/{token}/member",
+   "searchable": "GET /tokens/{token}/member Get Token's Member Retrieve information about a token's owner by token. token fields",
+   "content": "{\"summary\":\"Get Token's Member\",\"description\":\"Retrieve information about a token's owner by token.\",\"api\":{\"method\":\"GET\",\"path\":\"/tokens/{token}/member\",\"path_params\":{\"token\":\"string\"},\"query\":{\"fields?\":[\"id\"]}}}",
+   "hitl": false,
+   "label": "gets token's member"
+  },
+  {
+   "key": "GET /tokens/{token}/webhooks",
+   "searchable": "GET /tokens/{token}/webhooks Get Webhooks for Token Retrieve all webhooks created with a Token. token",
+   "content": "{\"summary\":\"Get Webhooks for Token\",\"description\":\"Retrieve all webhooks created with a Token.\",\"api\":{\"method\":\"GET\",\"path\":\"/tokens/{token}/webhooks\",\"path_params\":{\"token\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets webhooks for token"
+  },
+  {
+   "key": "POST /tokens/{token}/webhooks",
+   "searchable": "POST /tokens/{token}/webhooks Create Webhooks for Token Create a new webhook for a Token. token description callbackURL idModel",
+   "content": "{\"summary\":\"Create Webhooks for Token\",\"description\":\"Create a new webhook for a Token.\",\"api\":{\"method\":\"POST\",\"path\":\"/tokens/{token}/webhooks\",\"path_params\":{\"token\":\"string\"},\"query\":{\"description?\":\"string\",\"callbackURL\":\"string\",\"idModel\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates webhooks for token"
+  },
+  {
+   "key": "GET /tokens/{token}/webhooks/{idWebhook}",
+   "searchable": "GET /tokens/{token}/webhooks/{idWebhook} Get a Webhook belonging to a Token Retrieve a webhook created with a Token. token idWebhook",
+   "content": "{\"summary\":\"Get a Webhook belonging to a Token\",\"description\":\"Retrieve a webhook created with a Token.\",\"api\":{\"method\":\"GET\",\"path\":\"/tokens/{token}/webhooks/{idWebhook}\",\"path_params\":{\"token\":\"string\",\"idWebhook\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a webhook belonging to a token"
+  },
+  {
+   "key": "PUT /tokens/{token}/webhooks/{idWebhook}",
+   "searchable": "PUT /tokens/{token}/webhooks/{idWebhook} Update a Webhook created by Token Update a Webhook created by Token token idWebhook description callbackURL idModel",
+   "content": "{\"summary\":\"Update a Webhook created by Token\",\"description\":\"Update a Webhook created by Token\",\"api\":{\"method\":\"PUT\",\"path\":\"/tokens/{token}/webhooks/{idWebhook}\",\"path_params\":{\"token\":\"string\",\"idWebhook\":\"string\"},\"query\":{\"description?\":\"string\",\"callbackURL?\":\"string\",\"idModel?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a webhook created by token"
+  },
+  {
+   "key": "DELETE /tokens/{token}/webhooks/{idWebhook}",
+   "searchable": "DELETE /tokens/{token}/webhooks/{idWebhook} Delete a Webhook created by Token Delete a webhook created with given token. token idWebhook",
+   "content": "{\"summary\":\"Delete a Webhook created by Token\",\"description\":\"Delete a webhook created with given token.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/tokens/{token}/webhooks/{idWebhook}\",\"path_params\":{\"token\":\"string\",\"idWebhook\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a webhook created by token"
+  },
+  {
+   "key": "DELETE /tokens/{token}/",
+   "searchable": "DELETE /tokens/{token}/ Delete a Token Delete a token. token",
+   "content": "{\"summary\":\"Delete a Token\",\"description\":\"Delete a token.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/tokens/{token}/\",\"path_params\":{\"token\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a Token"
+  },
+  {
+   "key": "POST /webhooks/",
+   "searchable": "POST /webhooks/ Create a Webhook Create a new webhook. description callbackURL idModel active",
+   "content": "{\"summary\":\"Create a Webhook\",\"description\":\"Create a new webhook.\",\"api\":{\"method\":\"POST\",\"path\":\"/webhooks/\",\"query\":{\"description?\":\"string\",\"callbackURL\":\"string\",\"idModel\":\"string\",\"active?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates a Webhook"
+  },
+  {
+   "key": "GET /webhooks/{id}",
+   "searchable": "GET /webhooks/{id} Get a Webhook Get a webhook by ID. You must use the token query parameter and pass in the token the webhook was created under, or else you will encounter a 'webhook does not belong to token' error. id",
+   "content": "{\"summary\":\"Get a Webhook\",\"description\":\"Get a webhook by ID. You must use the token query parameter and pass in the token the webhook was created under, or else you will encounter a 'webhook does not belong to token' error.\",\"api\":{\"method\":\"GET\",\"path\":\"/webhooks/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a Webhook"
+  },
+  {
+   "key": "PUT /webhooks/{id}",
+   "searchable": "PUT /webhooks/{id} Update a Webhook Update a webhook by ID. id description callbackURL idModel active",
+   "content": "{\"summary\":\"Update a Webhook\",\"description\":\"Update a webhook by ID.\",\"api\":{\"method\":\"PUT\",\"path\":\"/webhooks/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"description?\":\"string\",\"callbackURL?\":\"string\",\"idModel?\":\"string\",\"active?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates a Webhook"
+  },
+  {
+   "key": "DELETE /webhooks/{id}",
+   "searchable": "DELETE /webhooks/{id} Delete a Webhook Delete a webhook by ID. id",
+   "content": "{\"summary\":\"Delete a Webhook\",\"description\":\"Delete a webhook by ID.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/webhooks/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a Webhook"
+  },
+  {
+   "key": "GET /webhooks/{id}/{field}",
+   "searchable": "GET /webhooks/{id}/{field} Get a field on a Webhook Get a field on a Webhook id field",
+   "content": "{\"summary\":\"Get a field on a Webhook\",\"description\":\"Get a field on a Webhook\",\"api\":{\"method\":\"GET\",\"path\":\"/webhooks/{id}/{field}\",\"path_params\":{\"id\":\"string\",\"field\":[\"active\",\"callbackURL\",\"description\",\"idModel\",\"consecutiveFailures\",\"firstConsecutiveFailDate\"]}}}",
+   "hitl": false,
+   "label": "gets a field on a Webhook"
+  }
+ ]
+}

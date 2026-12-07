@@ -1,0 +1,215 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://readwise.io",
+  "version": "v2 / v3"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "readwise.io"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Token"
+ },
+ "documents": [
+  {
+   "key": "GET /api/v2/auth/",
+   "searchable": "GET /api/v2/auth/ Check that an access token is valid Make a GET request with the Authorization header; a valid token gets a 204 response with no body.",
+   "content": "{\"summary\":\"Check that an access token is valid\",\"description\":\"Make a GET request with the Authorization header; a valid token gets a 204 response with no body.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v2/auth/\"}}",
+   "hitl": false,
+   "label": "checks that an access token is valid"
+  },
+  {
+   "key": "GET /api/v2/highlights/",
+   "searchable": "GET /api/v2/highlights/ List highlights Lists highlights with pagination metadata (count, next, previous, results). Restricted to 20 requests per minute per access token; check the Retry-After header on a 429. page_size page book_id updated__lt updated__gt highlighted_at__lt highlighted_at__gt",
+   "content": "{\"summary\":\"List highlights\",\"description\":\"Lists highlights with pagination metadata (count, next, previous, results). Restricted to 20 requests per minute per access token; check the Retry-After header on a 429.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v2/highlights/\",\"query\":{\"page_size?\":\"integer\",\"page?\":\"integer\",\"book_id?\":\"integer\",\"updated__lt?\":\"string\",\"updated__gt?\":\"string\",\"highlighted_at__lt?\":\"string\",\"highlighted_at__gt?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists highlights"
+  },
+  {
+   "key": "POST /api/v2/highlights/",
+   "searchable": "POST /api/v2/highlights/ Create highlights Saves highlights to the user's Readwise account. The highlights array can be length 1+ and each highlight can be from the same or multiple books/articles. Without a title, the highlight goes in a generic \"Quotes\" book. Highlights are de-duped by title/author/text/source_url: sending the same four values again does nothing. If a highlight_url was set, sending the same url with a new text updates the highlight's text. Answers with the list of created/updated books; modified_highlights holds the ids of the highlights created or updated by the request. Base rate limit: 240 requests per minute per access token. highlights",
+   "content": "{\"summary\":\"Create highlights\",\"description\":\"Saves highlights to the user's Readwise account. The highlights array can be length 1+ and each highlight can be from the same or multiple books/articles. Without a title, the highlight goes in a generic \\\"Quotes\\\" book. Highlights are de-duped by title/author/text/source_url: sending the same four values again does nothing. If a highlight_url was set, sending the same url with a new text updates the highlight's text. Answers with the list of created/updated books; modified_highlights holds the ids of the highlights created or updated by the request. Base rate limit: 240 requests per minute per access token.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v2/highlights/\",\"body\":{\"highlights\":[{\"text\":\"string\",\"title?\":\"string\",\"author?\":\"string\",\"image_url?\":\"string\",\"source_url?\":\"string\",\"source_type?\":\"string\",\"category?\":[\"books\",\"articles\",\"tweets\",\"podcasts\"],\"note?\":\"string\",\"location?\":\"integer\",\"location_type?\":[\"page\",\"location\",\"none\",\"order\",\"offset\",\"time_offset\"],\"highlighted_at?\":\"string\",\"highlight_url?\":\"string\"}]}}}",
+   "hitl": true,
+   "label": "creates highlights"
+  },
+  {
+   "key": "GET /api/v2/export/",
+   "searchable": "GET /api/v2/export/ Export all highlights Pulls all of the highlights from a user's account, grouped by book. First sync all historical data by passing no parameters, then pageCursor until nextPageCursor is null. Later, pass updatedAfter as the time you last pulled data. All dates are in UTC. The external_id field is available only when source is reader. updatedAfter ids includeDeleted pageCursor",
+   "content": "{\"summary\":\"Export all highlights\",\"description\":\"Pulls all of the highlights from a user's account, grouped by book. First sync all historical data by passing no parameters, then pageCursor until nextPageCursor is null. Later, pass updatedAfter as the time you last pulled data. All dates are in UTC. The external_id field is available only when source is reader.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v2/export/\",\"query\":{\"updatedAfter?\":\"string\",\"ids?\":\"string\",\"includeDeleted?\":\"boolean\",\"pageCursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "exports all highlights"
+  },
+  {
+   "key": "GET /api/v2/review/",
+   "searchable": "GET /api/v2/review/ Get the latest daily review Returns highlights from your latest daily review. If no daily review exists, returns 404 with {\"detail\": \"Review not found.\"}.",
+   "content": "{\"summary\":\"Get the latest daily review\",\"description\":\"Returns highlights from your latest daily review. If no daily review exists, returns 404 with {\\\"detail\\\": \\\"Review not found.\\\"}.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v2/review/\"}}",
+   "hitl": false,
+   "label": "gets the latest daily review"
+  },
+  {
+   "key": "POST /api/v2/review/complete/",
+   "searchable": "POST /api/v2/review/complete/ Mark the daily review complete Marks a daily review complete. Answers with review_id and review_completed.",
+   "content": "{\"summary\":\"Mark the daily review complete\",\"description\":\"Marks a daily review complete. Answers with review_id and review_completed.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v2/review/complete/\"}}",
+   "hitl": true,
+   "label": "marks the daily review complete"
+  },
+  {
+   "key": "GET /api/v2/highlights/{highlight_id}/",
+   "searchable": "GET /api/v2/highlights/{highlight_id}/ Get a highlight Returns the representation of a specific highlight. highlight_id",
+   "content": "{\"summary\":\"Get a highlight\",\"description\":\"Returns the representation of a specific highlight.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v2/highlights/{highlight_id}/\",\"path_params\":{\"highlight_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets a highlight"
+  },
+  {
+   "key": "DELETE /api/v2/highlights/{highlight_id}/",
+   "searchable": "DELETE /api/v2/highlights/{highlight_id}/ Delete a highlight Deletes the highlight. Answers 204 with no body. highlight_id",
+   "content": "{\"summary\":\"Delete a highlight\",\"description\":\"Deletes the highlight. Answers 204 with no body.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v2/highlights/{highlight_id}/\",\"path_params\":{\"highlight_id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes a highlight"
+  },
+  {
+   "key": "PATCH /api/v2/highlights/{highlight_id}/",
+   "searchable": "PATCH /api/v2/highlights/{highlight_id}/ Update a highlight Updates one or more fields of a highlight and answers with the patched highlight. highlight_id text note location url color",
+   "content": "{\"summary\":\"Update a highlight\",\"description\":\"Updates one or more fields of a highlight and answers with the patched highlight.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/api/v2/highlights/{highlight_id}/\",\"path_params\":{\"highlight_id\":\"integer\"},\"body\":{\"text?\":\"string\",\"note?\":\"string\",\"location?\":\"string\",\"url?\":\"string\",\"color?\":[\"yellow\",\"blue\",\"pink\",\"orange\",\"green\",\"purple\"]}}}",
+   "hitl": true,
+   "label": "updates a highlight"
+  },
+  {
+   "key": "GET /api/v2/highlights/{highlight_id}/tags",
+   "searchable": "GET /api/v2/highlights/{highlight_id}/tags List the tags of a highlight Lists the highlight's tags with pagination metadata. highlight_id page_size page",
+   "content": "{\"summary\":\"List the tags of a highlight\",\"description\":\"Lists the highlight's tags with pagination metadata.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v2/highlights/{highlight_id}/tags\",\"path_params\":{\"highlight_id\":\"integer\"},\"query\":{\"page_size?\":\"integer\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists the tags of a highlight"
+  },
+  {
+   "key": "POST /api/v2/highlights/{highlight_id}/tags/",
+   "searchable": "POST /api/v2/highlights/{highlight_id}/tags/ Create a tag on a highlight Adds a tag to the highlight and answers with the tag (id, name). highlight_id name",
+   "content": "{\"summary\":\"Create a tag on a highlight\",\"description\":\"Adds a tag to the highlight and answers with the tag (id, name).\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v2/highlights/{highlight_id}/tags/\",\"path_params\":{\"highlight_id\":\"integer\"},\"body\":{\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a tag on a highlight"
+  },
+  {
+   "key": "GET /api/v2/highlights/{highlight_id}/tags/{tag_id}",
+   "searchable": "GET /api/v2/highlights/{highlight_id}/tags/{tag_id} Get a tag of a highlight Returns one tag of the highlight (id, name). highlight_id tag_id",
+   "content": "{\"summary\":\"Get a tag of a highlight\",\"description\":\"Returns one tag of the highlight (id, name).\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v2/highlights/{highlight_id}/tags/{tag_id}\",\"path_params\":{\"highlight_id\":\"integer\",\"tag_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets a tag of a highlight"
+  },
+  {
+   "key": "DELETE /api/v2/highlights/{highlight_id}/tags/{tag_id}",
+   "searchable": "DELETE /api/v2/highlights/{highlight_id}/tags/{tag_id} Delete a tag of a highlight Removes the tag from the highlight. Answers 204 with no body. highlight_id tag_id",
+   "content": "{\"summary\":\"Delete a tag of a highlight\",\"description\":\"Removes the tag from the highlight. Answers 204 with no body.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v2/highlights/{highlight_id}/tags/{tag_id}\",\"path_params\":{\"highlight_id\":\"integer\",\"tag_id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes a tag of a highlight"
+  },
+  {
+   "key": "PATCH /api/v2/highlights/{highlight_id}/tags/{tag_id}",
+   "searchable": "PATCH /api/v2/highlights/{highlight_id}/tags/{tag_id} Update a tag of a highlight Renames a tag of the highlight and answers with the updated tag. highlight_id tag_id name",
+   "content": "{\"summary\":\"Update a tag of a highlight\",\"description\":\"Renames a tag of the highlight and answers with the updated tag.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/api/v2/highlights/{highlight_id}/tags/{tag_id}\",\"path_params\":{\"highlight_id\":\"integer\",\"tag_id\":\"integer\"},\"body\":{\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a tag of a highlight"
+  },
+  {
+   "key": "GET /api/v2/books/",
+   "searchable": "GET /api/v2/books/ List books Lists books (sources of highlights) with pagination metadata. Restricted to 20 requests per minute per access token. page_size page category source updated__lt updated__gt last_highlight_at__lt last_highlight_at__gt",
+   "content": "{\"summary\":\"List books\",\"description\":\"Lists books (sources of highlights) with pagination metadata. Restricted to 20 requests per minute per access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v2/books/\",\"query\":{\"page_size?\":\"integer\",\"page?\":\"integer\",\"category?\":[\"books\",\"articles\",\"tweets\",\"supplementals\",\"podcasts\"],\"source?\":\"string\",\"updated__lt?\":\"string\",\"updated__gt?\":\"string\",\"last_highlight_at__lt?\":\"string\",\"last_highlight_at__gt?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists books"
+  },
+  {
+   "key": "GET /api/v2/books/{book_id}/",
+   "searchable": "GET /api/v2/books/{book_id}/ Get a book Returns a book representation. book_id",
+   "content": "{\"summary\":\"Get a book\",\"description\":\"Returns a book representation.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v2/books/{book_id}/\",\"path_params\":{\"book_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets a book"
+  },
+  {
+   "key": "PATCH /api/v2/books/{book_id}/",
+   "searchable": "PATCH /api/v2/books/{book_id}/ Update a book Updates one or more fields of a book. book_id title_override author_override category cover_image",
+   "content": "{\"summary\":\"Update a book\",\"description\":\"Updates one or more fields of a book.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/api/v2/books/{book_id}/\",\"path_params\":{\"book_id\":\"integer\"},\"body\":{\"title_override?\":\"string\",\"author_override?\":\"string\",\"category?\":[\"books\",\"articles\",\"tweets\",\"podcasts\"],\"cover_image?\":\"any\"}}}",
+   "hitl": true,
+   "label": "updates a book"
+  },
+  {
+   "key": "GET /api/v2/books/{book_id}/tags",
+   "searchable": "GET /api/v2/books/{book_id}/tags List the tags of a book Lists the book's tags with pagination metadata. book_id page_size page",
+   "content": "{\"summary\":\"List the tags of a book\",\"description\":\"Lists the book's tags with pagination metadata.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v2/books/{book_id}/tags\",\"path_params\":{\"book_id\":\"integer\"},\"query\":{\"page_size?\":\"integer\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists the tags of a book"
+  },
+  {
+   "key": "POST /api/v2/books/{book_id}/tags/",
+   "searchable": "POST /api/v2/books/{book_id}/tags/ Create a tag on a book Adds a tag to the book and answers with the tag (id, name). book_id name",
+   "content": "{\"summary\":\"Create a tag on a book\",\"description\":\"Adds a tag to the book and answers with the tag (id, name).\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v2/books/{book_id}/tags/\",\"path_params\":{\"book_id\":\"integer\"},\"body\":{\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a tag on a book"
+  },
+  {
+   "key": "GET /api/v2/books/{book_id}/tags/{tag_id}",
+   "searchable": "GET /api/v2/books/{book_id}/tags/{tag_id} Get a tag of a book Returns one tag of the book (id, name). book_id tag_id",
+   "content": "{\"summary\":\"Get a tag of a book\",\"description\":\"Returns one tag of the book (id, name).\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v2/books/{book_id}/tags/{tag_id}\",\"path_params\":{\"book_id\":\"integer\",\"tag_id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets a tag of a book"
+  },
+  {
+   "key": "DELETE /api/v2/books/{book_id}/tags/{tag_id}",
+   "searchable": "DELETE /api/v2/books/{book_id}/tags/{tag_id} Delete a tag of a book Removes the tag from the book. Answers 204 with no body. book_id tag_id",
+   "content": "{\"summary\":\"Delete a tag of a book\",\"description\":\"Removes the tag from the book. Answers 204 with no body.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v2/books/{book_id}/tags/{tag_id}\",\"path_params\":{\"book_id\":\"integer\",\"tag_id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes a tag of a book"
+  },
+  {
+   "key": "PATCH /api/v2/books/{book_id}/tags/{tag_id}",
+   "searchable": "PATCH /api/v2/books/{book_id}/tags/{tag_id} Update a tag of a book Renames a tag of the book and answers with the updated tag. book_id tag_id name",
+   "content": "{\"summary\":\"Update a tag of a book\",\"description\":\"Renames a tag of the book and answers with the updated tag.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/api/v2/books/{book_id}/tags/{tag_id}\",\"path_params\":{\"book_id\":\"integer\",\"tag_id\":\"integer\"},\"body\":{\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a tag of a book"
+  },
+  {
+   "key": "POST /api/v3/save/",
+   "searchable": "POST /api/v3/save/ Save a document to Reader Saves a new document to Reader, or creates a highlight on an existing document when parent_id is set. Answers 201, or 200 if the document already exists, with the id and url. Rate limit: 50/minute per access token; a 429 carries a Retry-After header. url html should_clean_html title author summary language published_date image_url location category saved_using tags notes parent_id content",
+   "content": "{\"summary\":\"Save a document to Reader\",\"description\":\"Saves a new document to Reader, or creates a highlight on an existing document when parent_id is set. Answers 201, or 200 if the document already exists, with the id and url. Rate limit: 50/minute per access token; a 429 carries a Retry-After header.\",\"api\":{\"method\":\"POST\",\"path\":\"/api/v3/save/\",\"body\":{\"url?\":\"string\",\"html?\":\"string\",\"should_clean_html?\":\"boolean\",\"title?\":\"string\",\"author?\":\"string\",\"summary?\":\"string\",\"language?\":\"string\",\"published_date?\":\"string\",\"image_url?\":\"string\",\"location?\":[\"new\",\"later\",\"archive\",\"feed\"],\"category?\":[\"article\",\"email\",\"rss\",\"highlight\",\"pdf\",\"epub\",\"tweet\",\"video\"],\"saved_using?\":\"string\",\"tags?\":[\"string\"],\"notes?\":\"string\",\"parent_id?\":\"string\",\"content?\":\"string\"}}}",
+   "hitl": true,
+   "label": "saves a document to Reader"
+  },
+  {
+   "key": "GET /api/v3/list/",
+   "searchable": "GET /api/v3/list/ List Reader documents Fetches documents from Reader, paged with pageCursor. Rate limit: 20/minute per access token. id updatedAfter location category tag limit pageCursor withHtmlContent withRawSourceUrl",
+   "content": "{\"summary\":\"List Reader documents\",\"description\":\"Fetches documents from Reader, paged with pageCursor. Rate limit: 20/minute per access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/list/\",\"query\":{\"id?\":\"string\",\"updatedAfter?\":\"string\",\"location?\":[\"new\",\"later\",\"shortlist\",\"archive\",\"feed\"],\"category?\":[\"article\",\"email\",\"rss\",\"highlight\",\"note\",\"pdf\",\"epub\",\"tweet\",\"video\"],\"tag?\":\"string\",\"limit?\":\"integer\",\"pageCursor?\":\"string\",\"withHtmlContent?\":\"boolean\",\"withRawSourceUrl?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists reader documents"
+  },
+  {
+   "key": "PATCH /api/v3/update/{document_id}/",
+   "searchable": "PATCH /api/v3/update/{document_id}/ Update a Reader document Updates fields of a document. On a highlight only notes and tags are accepted; any other key returns a 400. Notes cannot be updated directly: update notes on their highlight. Rate limit: 50/minute per access token. document_id title author summary language published_date image_url seen reading_progress location category tags notes",
+   "content": "{\"summary\":\"Update a Reader document\",\"description\":\"Updates fields of a document. On a highlight only notes and tags are accepted; any other key returns a 400. Notes cannot be updated directly: update notes on their highlight. Rate limit: 50/minute per access token.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/api/v3/update/{document_id}/\",\"path_params\":{\"document_id\":\"string\"},\"body\":{\"title?\":\"string\",\"author?\":\"string\",\"summary?\":\"string\",\"language?\":\"string\",\"published_date?\":\"string\",\"image_url?\":\"string\",\"seen?\":\"boolean\",\"reading_progress?\":\"number\",\"location?\":[\"new\",\"later\",\"archive\",\"feed\"],\"category?\":[\"article\",\"email\",\"rss\",\"highlight\",\"note\",\"pdf\",\"epub\",\"tweet\",\"video\"],\"tags?\":[\"string\"],\"notes?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates a Reader document"
+  },
+  {
+   "key": "PATCH /api/v3/bulk_update/",
+   "searchable": "PATCH /api/v3/bulk_update/ Update several Reader documents Updates multiple documents in a single request. Each item can specify different fields; omitted fields remain unchanged for that document. Maximum 50 items per request. Answers with a results list giving id, success and error per item. Rate limit: 20/minute per access token. updates",
+   "content": "{\"summary\":\"Update several Reader documents\",\"description\":\"Updates multiple documents in a single request. Each item can specify different fields; omitted fields remain unchanged for that document. Maximum 50 items per request. Answers with a results list giving id, success and error per item. Rate limit: 20/minute per access token.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/api/v3/bulk_update/\",\"body\":{\"updates\":[{\"title?\":\"string\",\"author?\":\"string\",\"summary?\":\"string\",\"language?\":\"string\",\"published_date?\":\"string\",\"image_url?\":\"string\",\"seen?\":\"boolean\",\"reading_progress?\":\"number\",\"location?\":[\"new\",\"later\",\"archive\",\"feed\"],\"category?\":[\"article\",\"email\",\"rss\",\"pdf\",\"epub\",\"tweet\",\"video\"],\"tags?\":[\"string\"],\"notes?\":\"string\",\"id\":\"string\"}]}}}",
+   "hitl": true,
+   "label": "updates several Reader documents"
+  },
+  {
+   "key": "DELETE /api/v3/delete/{document_id}/",
+   "searchable": "DELETE /api/v3/delete/{document_id}/ Delete a Reader document Deleting a document also deletes its highlights and their notes, and deleting a highlight also deletes its note. Notes cannot be deleted directly: pass an empty notes to the document update on their highlight. Answers 204. Rate limit: 20/minute per access token. document_id",
+   "content": "{\"summary\":\"Delete a Reader document\",\"description\":\"Deleting a document also deletes its highlights and their notes, and deleting a highlight also deletes its note. Notes cannot be deleted directly: pass an empty notes to the document update on their highlight. Answers 204. Rate limit: 20/minute per access token.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/api/v3/delete/{document_id}/\",\"path_params\":{\"document_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a Reader document"
+  },
+  {
+   "key": "GET /api/v3/tags/",
+   "searchable": "GET /api/v3/tags/ List Reader tags Lists all tags available in Reader (key, name), paged with pageCursor. Rate limit: 20/minute per access token. pageCursor",
+   "content": "{\"summary\":\"List Reader tags\",\"description\":\"Lists all tags available in Reader (key, name), paged with pageCursor. Rate limit: 20/minute per access token.\",\"api\":{\"method\":\"GET\",\"path\":\"/api/v3/tags/\",\"query\":{\"pageCursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists reader tags"
+  }
+ ]
+}

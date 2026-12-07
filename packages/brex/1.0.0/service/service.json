@@ -1,0 +1,922 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.brex.com",
+  "version": "1.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.brex.com"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "GET /v2/cards",
+   "searchable": "GET /v2/cards \nList cards\n \nLists all cards by a `user_id`.\nOnly cards with `limit_type = CARD` have `spend_controls`\n user_id cursor limit",
+   "content": "{\"summary\":\"\\nList cards\\n\",\"description\":\"\\nLists all cards by a `user_id`.\\nOnly cards with `limit_type = CARD` have `spend_controls`\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/cards\",\"query\":{\"user_id?\":\"string\",\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists cards"
+  },
+  {
+   "key": "POST /v2/cards",
+   "searchable": "POST /v2/cards \nCreate card\n \nCreates a new card.\nThe `spend_controls` field is required when `limit_type` = `CARD`.\nThe `mailing_address` field is required for physical cards and is the shipping address used to send the card; it is not the same as the billing and mailing address used for online purchases.\nThe first 2 lines of this address must be under 60 characters long. Each user can only have up to 10 active physical cards.\nFor Empower accounts, this endpoint requires budget management. If your account does not have access to budget management features, a 403 response status will be returned. \nIf this is the case and you want to gain access to this endpoint, please contact Brex support.\n Idempotency-Key owner card_name card_type limit_type spend_controls mailing_address metadata card_attribute_preferences",
+   "content": "{\"summary\":\"\\nCreate card\\n\",\"description\":\"\\nCreates a new card.\\nThe `spend_controls` field is required when `limit_type` = `CARD`.\\nThe `mailing_address` field is required for physical cards and is the shipping address used to send the card; it is not the same as the billing and mailing address used for online purchases.\\nThe first 2 lines of this address must be under 60 characters long. Each user can only have up to 10 active physical cards.\\nFor Empower accounts, this endpoint requires budget management. If your account does not have access to budget management features, a 403 response status will be returned. \\nIf this is the case and you want to gain access to this endpoint, please contact Brex support.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/cards\",\"body\":{\"owner\":[{\"type\":[\"USER\"],\"user_id\":\"string\"}],\"card_name\":\"string\",\"card_type\":[\"VIRTUAL\",\"PHYSICAL\"],\"limit_type\":[\"CARD\",\"USER\"],\"spend_controls?\":{\"spend_limit\":{\"amount\":\"integer\",\"currency?\":\"string\"},\"spend_duration\":[\"MONTHLY\",\"QUARTERLY\",\"YEARLY\",\"ONE_TIME\"],\"reason?\":\"string\",\"lock_after_date?\":\"string\",\"parent_budget_id?\":\"string\",\"policy_id?\":\"string\",\"allowed_merchant_details?\":[{\"name\":\"string\"}],\"blocked_merchant_details?\":[{\"name\":\"string\"}]},\"mailing_address?\":{\"line1?\":\"string\",\"line2?\":\"string\",\"city?\":\"string\",\"state?\":\"string\",\"country?\":\"string\",\"postal_code?\":\"string\",\"phone_number?\":\"string\"},\"metadata?\":{\"[key]\":\"string\"},\"card_attribute_preferences?\":{\"three_domain_secure_enabled_preference?\":{}}}}}",
+   "hitl": true,
+   "label": "creates card"
+  },
+  {
+   "key": "GET /v2/cards/{id}",
+   "searchable": "GET /v2/cards/{id} \nGet card\n \nRetrieves a card by ID. Only cards with `limit_type = CARD` have `spend_controls`\n id",
+   "content": "{\"summary\":\"\\nGet card\\n\",\"description\":\"\\nRetrieves a card by ID. Only cards with `limit_type = CARD` have `spend_controls`\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/cards/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets card"
+  },
+  {
+   "key": "PUT /v2/cards/{id}",
+   "searchable": "PUT /v2/cards/{id} \nUpdate card\n \nUpdate an existing vendor card\n id Idempotency-Key spend_controls metadata",
+   "content": "{\"summary\":\"\\nUpdate card\\n\",\"description\":\"\\nUpdate an existing vendor card\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/cards/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"spend_controls?\":{\"spend_limit?\":{\"amount\":\"integer\",\"currency?\":\"string\"},\"spend_duration?\":{},\"reason?\":\"string\",\"lock_after_date?\":\"string\",\"allowed_merchant_details?\":[{\"name\":\"string\"}],\"blocked_merchant_details?\":[{\"name\":\"string\"}]},\"metadata?\":{\"[key]\":\"string\"}}}}",
+   "hitl": true,
+   "label": "updates card"
+  },
+  {
+   "key": "POST /v2/cards/{id}/lock",
+   "searchable": "POST /v2/cards/{id}/lock \nLock card\n \nLocks an existing, unlocked card. And the card owner will receive a notification about it.\n id Idempotency-Key description reason",
+   "content": "{\"summary\":\"\\nLock card\\n\",\"description\":\"\\nLocks an existing, unlocked card. And the card owner will receive a notification about it.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/cards/{id}/lock\",\"path_params\":{\"id\":\"string\"},\"body\":{\"description?\":\"string\",\"reason\":[\"CARD_DAMAGED\",\"CARD_LOST\",\"CARD_NOT_RECEIVED\",\"DO_NOT_NEED_PHYSICAL_CARD\",\"DO_NOT_NEED_VIRTUAL_CARD\",\"FRAUD\",\"OTHER\"]}}}",
+   "hitl": true,
+   "label": "locks card"
+  },
+  {
+   "key": "GET /v2/cards/{id}/pan",
+   "searchable": "GET /v2/cards/{id}/pan \nGet card number\n \nRetrieves card number, CVV, and expiration date of a card by ID.\n id",
+   "content": "{\"summary\":\"\\nGet card number\\n\",\"description\":\"\\nRetrieves card number, CVV, and expiration date of a card by ID.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/cards/{id}/pan\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets card number"
+  },
+  {
+   "key": "POST /v2/cards/{id}/secure_email",
+   "searchable": "POST /v2/cards/{id}/secure_email \nCreate secure email to send card number \n \nCreates a secure email to send card number, CVV, and expiration date of a card by ID to the specified email.\n\nThis endpoint is currently gated. If you would like to request access, please reach out to\ndeveloper-support@brex.com\n id Idempotency-Key recipient_email sender_name message expiry_days",
+   "content": "{\"summary\":\"\\nCreate secure email to send card number \\n\",\"description\":\"\\nCreates a secure email to send card number, CVV, and expiration date of a card by ID to the specified email.\\n\\nThis endpoint is currently gated. If you would like to request access, please reach out to\\ndeveloper-support@brex.com\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/cards/{id}/secure_email\",\"path_params\":{\"id\":\"string\"},\"body\":{\"recipient_email\":\"string\",\"sender_name\":\"string\",\"message?\":\"string\",\"expiry_days?\":\"integer\"}}}",
+   "hitl": true,
+   "label": "creates secure email to send card number"
+  },
+  {
+   "key": "POST /v2/cards/{id}/terminate",
+   "searchable": "POST /v2/cards/{id}/terminate \nTerminate card\n \nTerminates an existing card. The card owner will receive a notification about it.\n id Idempotency-Key description reason",
+   "content": "{\"summary\":\"\\nTerminate card\\n\",\"description\":\"\\nTerminates an existing card. The card owner will receive a notification about it.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/cards/{id}/terminate\",\"path_params\":{\"id\":\"string\"},\"body\":{\"description?\":\"string\",\"reason\":[\"CARD_DAMAGED\",\"CARD_LOST\",\"CARD_NOT_RECEIVED\",\"DO_NOT_NEED_PHYSICAL_CARD\",\"DO_NOT_NEED_VIRTUAL_CARD\",\"FRAUD\",\"OTHER\"]}}}",
+   "hitl": true,
+   "label": "terminates card"
+  },
+  {
+   "key": "POST /v2/cards/{id}/unlock",
+   "searchable": "POST /v2/cards/{id}/unlock \nUnlock card\n \nUnlocks an existing card.\n Idempotency-Key id",
+   "content": "{\"summary\":\"\\nUnlock card\\n\",\"description\":\"\\nUnlocks an existing card.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/cards/{id}/unlock\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "unlocks card"
+  },
+  {
+   "key": "GET /v2/company",
+   "searchable": "GET /v2/company \nGet company\n \nThis endpoint returns the company associated with the OAuth2 access token.",
+   "content": "{\"summary\":\"\\nGet company\\n\",\"description\":\"\\nThis endpoint returns the company associated with the OAuth2 access token.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/company\"}}",
+   "hitl": false,
+   "label": "gets company"
+  },
+  {
+   "key": "GET /v2/cost_centers",
+   "searchable": "GET /v2/cost_centers \nList cost centers\n \nThis endpoint lists all cost centers.\n cursor limit name",
+   "content": "{\"summary\":\"\\nList cost centers\\n\",\"description\":\"\\nThis endpoint lists all cost centers.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/cost_centers\",\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\",\"name?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists cost centers"
+  },
+  {
+   "key": "GET /v2/cost_centers/{id}",
+   "searchable": "GET /v2/cost_centers/{id} \nGet cost center\n \nThis endpoint gets a cost center by ID.\n id",
+   "content": "{\"summary\":\"\\nGet cost center\\n\",\"description\":\"\\nThis endpoint gets a cost center by ID.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/cost_centers/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets cost center"
+  },
+  {
+   "key": "GET /v2/departments",
+   "searchable": "GET /v2/departments \nList departments\n \nThis endpoint lists all departments.\n cursor limit name",
+   "content": "{\"summary\":\"\\nList departments\\n\",\"description\":\"\\nThis endpoint lists all departments.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/departments\",\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\",\"name?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists departments"
+  },
+  {
+   "key": "POST /v2/departments",
+   "searchable": "POST /v2/departments \nCreate department\n \nThis endpoint creates a new department\n Idempotency-Key name description",
+   "content": "{\"summary\":\"\\nCreate department\\n\",\"description\":\"\\nThis endpoint creates a new department\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/departments\",\"body\":{\"name\":\"string\",\"description?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates department"
+  },
+  {
+   "key": "GET /v2/departments/{id}",
+   "searchable": "GET /v2/departments/{id} \nGet department\n \nThis endpoint gets a department by ID.\n id",
+   "content": "{\"summary\":\"\\nGet department\\n\",\"description\":\"\\nThis endpoint gets a department by ID.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/departments/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets department"
+  },
+  {
+   "key": "PUT /v2/departments/{id}",
+   "searchable": "PUT /v2/departments/{id} \nUpdate department\n \nThis endpoint updates a department by ID. Only the fields present in the request body are changed.\n id Idempotency-Key name description",
+   "content": "{\"summary\":\"\\nUpdate department\\n\",\"description\":\"\\nThis endpoint updates a department by ID. Only the fields present in the request body are changed.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/departments/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"name?\":\"string\",\"description?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates department"
+  },
+  {
+   "key": "DELETE /v2/departments/{id}",
+   "searchable": "DELETE /v2/departments/{id} \nDelete department\n \nThis endpoint deletes a department by ID. A department cannot be deleted while users are still assigned to it or while it is used as a filter on an active group.\n id",
+   "content": "{\"summary\":\"\\nDelete department\\n\",\"description\":\"\\nThis endpoint deletes a department by ID. A department cannot be deleted while users are still assigned to it or while it is used as a filter on an active group.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/departments/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes department"
+  },
+  {
+   "key": "GET /v2/legal_entities",
+   "searchable": "GET /v2/legal_entities \nList legal entities\n \nList legal entities for the account.\n cursor limit",
+   "content": "{\"summary\":\"\\nList legal entities\\n\",\"description\":\"\\nList legal entities for the account.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/legal_entities\",\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists legal entities"
+  },
+  {
+   "key": "GET /v2/legal_entities/{id}",
+   "searchable": "GET /v2/legal_entities/{id} \nGet legal entity\n \nGet a legal entity by its ID.\n id",
+   "content": "{\"summary\":\"\\nGet legal entity\\n\",\"description\":\"\\nGet a legal entity by its ID.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/legal_entities/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets legal entity"
+  },
+  {
+   "key": "GET /v2/locations",
+   "searchable": "GET /v2/locations \nList locations\n \nThis endpoint lists all locations.\n cursor limit name",
+   "content": "{\"summary\":\"\\nList locations\\n\",\"description\":\"\\nThis endpoint lists all locations.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/locations\",\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\",\"name?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists locations"
+  },
+  {
+   "key": "POST /v2/locations",
+   "searchable": "POST /v2/locations \nCreate location\n \nThis endpoint creates a new location.\n Idempotency-Key name description",
+   "content": "{\"summary\":\"\\nCreate location\\n\",\"description\":\"\\nThis endpoint creates a new location.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/locations\",\"body\":{\"name\":\"string\",\"description?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates location"
+  },
+  {
+   "key": "GET /v2/locations/{id}",
+   "searchable": "GET /v2/locations/{id} \nGet location\n \nThis endpoint gets a location by ID.\n id",
+   "content": "{\"summary\":\"\\nGet location\\n\",\"description\":\"\\nThis endpoint gets a location by ID.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/locations/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets location"
+  },
+  {
+   "key": "PUT /v2/locations/{id}",
+   "searchable": "PUT /v2/locations/{id} \nUpdate location\n \nThis endpoint updates a location by ID. Only the fields present in the request body are changed.\n id Idempotency-Key name description",
+   "content": "{\"summary\":\"\\nUpdate location\\n\",\"description\":\"\\nThis endpoint updates a location by ID. Only the fields present in the request body are changed.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/locations/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"name?\":\"string\",\"description?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates location"
+  },
+  {
+   "key": "DELETE /v2/locations/{id}",
+   "searchable": "DELETE /v2/locations/{id} \nDelete location\n \nThis endpoint deletes a location by ID. A location cannot be deleted while users are still assigned to it or while it is used as a filter on an active group.\n id",
+   "content": "{\"summary\":\"\\nDelete location\\n\",\"description\":\"\\nThis endpoint deletes a location by ID. A location cannot be deleted while users are still assigned to it or while it is used as a filter on an active group.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/locations/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes location"
+  },
+  {
+   "key": "GET /v2/titles",
+   "searchable": "GET /v2/titles \nList titles\n \nThis endpoint lists all titles.\n cursor limit name",
+   "content": "{\"summary\":\"\\nList titles\\n\",\"description\":\"\\nThis endpoint lists all titles.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/titles\",\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\",\"name?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists titles"
+  },
+  {
+   "key": "POST /v2/titles",
+   "searchable": "POST /v2/titles \nCreate title\n \nThis endpoint creates a new title\n Idempotency-Key name",
+   "content": "{\"summary\":\"\\nCreate title\\n\",\"description\":\"\\nThis endpoint creates a new title\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/titles\",\"body\":{\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates title"
+  },
+  {
+   "key": "GET /v2/titles/{id}",
+   "searchable": "GET /v2/titles/{id} \nGet title\n \nThis endpoint gets a title by ID.\n id",
+   "content": "{\"summary\":\"\\nGet title\\n\",\"description\":\"\\nThis endpoint gets a title by ID.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/titles/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets title"
+  },
+  {
+   "key": "PUT /v2/titles/{id}",
+   "searchable": "PUT /v2/titles/{id} \nUpdate title\n \nThis endpoint updates a title by ID. Only the fields present in the request body are changed. The request must contain at least one field to update.\n id Idempotency-Key name",
+   "content": "{\"summary\":\"\\nUpdate title\\n\",\"description\":\"\\nThis endpoint updates a title by ID. Only the fields present in the request body are changed. The request must contain at least one field to update.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/titles/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates title"
+  },
+  {
+   "key": "DELETE /v2/titles/{id}",
+   "searchable": "DELETE /v2/titles/{id} \nDelete title\n \nThis endpoint deletes a title by ID. A title cannot be deleted while users are still assigned to it or while it is used as a filter on an active group.\n id",
+   "content": "{\"summary\":\"\\nDelete title\\n\",\"description\":\"\\nThis endpoint deletes a title by ID. A title cannot be deleted while users are still assigned to it or while it is used as a filter on an active group.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v2/titles/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes title"
+  },
+  {
+   "key": "GET /v2/users",
+   "searchable": "GET /v2/users \nList users\n \nThis endpoint lists all users.\n\nResults can be narrowed with the filter query parameters below. Values within a single\nfilter are OR-ed, and separate filters are AND-ed together.\n\nFilters that accept multiple values take them either as a comma-separated list or as a repeated\nparameter: `?status[]=ACTIVE,INVITED` and `?status[]=ACTIVE&status[]=INVITED` are equivalent.\n\nThe legacy singular `email` and `remote_display_id` parameters perform an exact lookup that returns\nat most one user, and cannot be combined with the filters above.\n cursor limit email remote_display_id name email[] status[] manager_id[] department_id[] location_id[] title_id[] cost_center_id[] legal_entity_id[] load_custom_fields custom_field[]",
+   "content": "{\"summary\":\"\\nList users\\n\",\"description\":\"\\nThis endpoint lists all users.\\n\\nResults can be narrowed with the filter query parameters below. Values within a single\\nfilter are OR-ed, and separate filters are AND-ed together.\\n\\nFilters that accept multiple values take them either as a comma-separated list or as a repeated\\nparameter: `?status[]=ACTIVE,INVITED` and `?status[]=ACTIVE&status[]=INVITED` are equivalent.\\n\\nThe legacy singular `email` and `remote_display_id` parameters perform an exact lookup that returns\\nat most one user, and cannot be combined with the filters above.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/users\",\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\",\"email?\":\"string\",\"remote_display_id?\":\"string\",\"name?\":\"string\",\"email[]?\":[\"string\"],\"status[]?\":[[\"INVITED\",\"ACTIVE\",\"DISABLED\",\"PENDING_ACTIVATION\",\"INACTIVE\",\"ARCHIVED\"]],\"manager_id[]?\":[\"string\"],\"department_id[]?\":[\"string\"],\"location_id[]?\":[\"string\"],\"title_id[]?\":[\"string\"],\"cost_center_id[]?\":[\"string\"],\"legal_entity_id[]?\":[\"string\"],\"load_custom_fields?\":\"boolean\",\"custom_field[]?\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "lists users"
+  },
+  {
+   "key": "POST /v2/users",
+   "searchable": "POST /v2/users \nInvite user\n \nThis endpoint invites a new user. To choose their role, set `role_name`; otherwise they're invited as an employee.\nYou can assign only the [roles available on your product tier](https://www.brex.com/support/brex-role-types-and-permissions). Every invited user gets physical and virtual card access by default, whatever their role.\n Idempotency-Key first_name last_name email manager_id department_id location_id title_id cost_center_id legal_entity_id role_name metadata",
+   "content": "{\"summary\":\"\\nInvite user\\n\",\"description\":\"\\nThis endpoint invites a new user. To choose their role, set `role_name`; otherwise they're invited as an employee.\\nYou can assign only the [roles available on your product tier](https://www.brex.com/support/brex-role-types-and-permissions). Every invited user gets physical and virtual card access by default, whatever their role.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/users\",\"body\":{\"first_name\":\"string\",\"last_name\":\"string\",\"email\":\"string\",\"manager_id?\":\"string\",\"department_id?\":\"string\",\"location_id?\":\"string\",\"title_id?\":\"string\",\"cost_center_id?\":\"string\",\"legal_entity_id?\":\"string\",\"role_name?\":\"string\",\"metadata?\":{\"[key]\":\"string\"}}}}",
+   "hitl": true,
+   "label": "invites user"
+  },
+  {
+   "key": "POST /v2/users/create",
+   "searchable": "POST /v2/users/create \nCreate user\n \nThis endpoint creates a new user as an employee without inviting them, leaving the user `INACTIVE`.\nUse it to load your team into Brex ahead of time; invite them later with\n[Invite user](#tag/Users/operation/createUser), on the Dashboard, or by using auto-invite rules.\n\nThe user is assigned to `legal_entity_id` when provided, and to your account's default legal entity otherwise.\n Idempotency-Key first_name last_name email manager_id department_id location_id title_id cost_center_id legal_entity_id metadata",
+   "content": "{\"summary\":\"\\nCreate user\\n\",\"description\":\"\\nThis endpoint creates a new user as an employee without inviting them, leaving the user `INACTIVE`.\\nUse it to load your team into Brex ahead of time; invite them later with\\n[Invite user](#tag/Users/operation/createUser), on the Dashboard, or by using auto-invite rules.\\n\\nThe user is assigned to `legal_entity_id` when provided, and to your account's default legal entity otherwise.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/users/create\",\"body\":{\"first_name\":\"string\",\"last_name\":\"string\",\"email\":\"string\",\"manager_id?\":\"string\",\"department_id?\":\"string\",\"location_id?\":\"string\",\"title_id?\":\"string\",\"cost_center_id?\":\"string\",\"legal_entity_id?\":\"string\",\"metadata?\":{\"[key]\":\"string\"}}}}",
+   "hitl": true,
+   "label": "creates user"
+  },
+  {
+   "key": "GET /v2/users/me",
+   "searchable": "GET /v2/users/me \nGet current user\n \nThis endpoint returns the user associated with the OAuth2 access token.\n load_custom_fields",
+   "content": "{\"summary\":\"\\nGet current user\\n\",\"description\":\"\\nThis endpoint returns the user associated with the OAuth2 access token.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/users/me\",\"query\":{\"load_custom_fields?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets current user"
+  },
+  {
+   "key": "GET /v2/users/{id}",
+   "searchable": "GET /v2/users/{id} \nGet user\n \nThis endpoint gets a user by ID.\n id load_custom_fields",
+   "content": "{\"summary\":\"\\nGet user\\n\",\"description\":\"\\nThis endpoint gets a user by ID.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/users/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"load_custom_fields?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets user"
+  },
+  {
+   "key": "PUT /v2/users/{id}",
+   "searchable": "PUT /v2/users/{id} \nUpdate user\n \nThis endpoint updates a user. Any parameters not provided will be left unchanged.\n id Idempotency-Key status manager_id department_id location_id title_id cost_center_id legal_entity_id metadata role_name",
+   "content": "{\"summary\":\"\\nUpdate user\\n\",\"description\":\"\\nThis endpoint updates a user. Any parameters not provided will be left unchanged.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/users/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"status?\":{},\"manager_id?\":\"string\",\"department_id?\":\"string\",\"location_id?\":\"string\",\"title_id?\":\"string\",\"cost_center_id?\":\"string\",\"legal_entity_id?\":\"string\",\"metadata?\":{\"[key]\":\"string\"},\"role_name?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates user"
+  },
+  {
+   "key": "GET /v2/roles",
+   "searchable": "GET /v2/roles \nList roles\n \nThis endpoint lists the custom roles defined for the account. A page can contain fewer roles than `limit`, or none, while `next_cursor` is still set. Keep requesting the next page until `next_cursor` is null, even when `items` is empty.\n cursor limit",
+   "content": "{\"summary\":\"\\nList roles\\n\",\"description\":\"\\nThis endpoint lists the custom roles defined for the account. A page can contain fewer roles than `limit`, or none, while `next_cursor` is still set. Keep requesting the next page until `next_cursor` is null, even when `items` is empty.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/roles\",\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists roles"
+  },
+  {
+   "key": "GET /v2/accounts/card",
+   "searchable": "GET /v2/accounts/card \nList card accounts\n \nThis endpoint lists all accounts of card type.",
+   "content": "{\"summary\":\"\\nList card accounts\\n\",\"description\":\"\\nThis endpoint lists all accounts of card type.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/accounts/card\"}}",
+   "hitl": false,
+   "label": "lists card accounts"
+  },
+  {
+   "key": "GET /v2/accounts/card/primary/statements",
+   "searchable": "GET /v2/accounts/card/primary/statements \nList primary card account statements. \n \nThis endpoint lists all finalized statements for the primary card account.\n cursor limit",
+   "content": "{\"summary\":\"\\nList primary card account statements. \\n\",\"description\":\"\\nThis endpoint lists all finalized statements for the primary card account.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/accounts/card/primary/statements\",\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists primary card account statements"
+  },
+  {
+   "key": "GET /v2/accounts/cash",
+   "searchable": "GET /v2/accounts/cash \nList cash accounts\n \nThis endpoint lists all the existing cash accounts with their status.",
+   "content": "{\"summary\":\"\\nList cash accounts\\n\",\"description\":\"\\nThis endpoint lists all the existing cash accounts with their status.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/accounts/cash\"}}",
+   "hitl": false,
+   "label": "lists cash accounts"
+  },
+  {
+   "key": "GET /v2/accounts/cash/primary",
+   "searchable": "GET /v2/accounts/cash/primary \nGet primary cash account\n \nThis endpoint returns the primary cash account with its status. There will always be only one primary account.",
+   "content": "{\"summary\":\"\\nGet primary cash account\\n\",\"description\":\"\\nThis endpoint returns the primary cash account with its status. There will always be only one primary account.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/accounts/cash/primary\"}}",
+   "hitl": false,
+   "label": "gets primary cash account"
+  },
+  {
+   "key": "GET /v2/accounts/cash/{id}",
+   "searchable": "GET /v2/accounts/cash/{id} \nGet cash account by ID\n \nThis endpoint returns the cash account associated with the provided ID with its status.\n id",
+   "content": "{\"summary\":\"\\nGet cash account by ID\\n\",\"description\":\"\\nThis endpoint returns the cash account associated with the provided ID with its status.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/accounts/cash/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets cash account by ID"
+  },
+  {
+   "key": "GET /v2/accounts/cash/{id}/statements",
+   "searchable": "GET /v2/accounts/cash/{id}/statements \nList cash account statements.    \n \nThis endpoint lists all finalized statements for the cash account by ID.\n id cursor limit",
+   "content": "{\"summary\":\"\\nList cash account statements.    \\n\",\"description\":\"\\nThis endpoint lists all finalized statements for the cash account by ID.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/accounts/cash/{id}/statements\",\"path_params\":{\"id\":\"string\"},\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists cash account statements"
+  },
+  {
+   "key": "GET /v2/transactions/card/primary",
+   "searchable": "GET /v2/transactions/card/primary \nList transactions for all card accounts.\n \nThis endpoint lists all settled transactions for all card accounts.\nRegular users may only fetch their own \"PURCHASE\",\"REFUND\" and \"CHARGEBACK\" settled transactions.\n\nNote: there may be a small lag when fetching transactions with cursor and time ranges. It is important\nto have at least a 1+ day lookback when syncing transactions to ensure the delayed transactions are\nproperly handled.\n cursor limit user_ids posted_at_start expand[]",
+   "content": "{\"summary\":\"\\nList transactions for all card accounts.\\n\",\"description\":\"\\nThis endpoint lists all settled transactions for all card accounts.\\nRegular users may only fetch their own \\\"PURCHASE\\\",\\\"REFUND\\\" and \\\"CHARGEBACK\\\" settled transactions.\\n\\nNote: there may be a small lag when fetching transactions with cursor and time ranges. It is important\\nto have at least a 1+ day lookback when syncing transactions to ensure the delayed transactions are\\nproperly handled.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/transactions/card/primary\",\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\",\"user_ids?\":[\"string\"],\"posted_at_start?\":\"string\",\"expand[]?\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "lists transactions for all card accounts"
+  },
+  {
+   "key": "GET /v2/transactions/cash/{id}",
+   "searchable": "GET /v2/transactions/cash/{id} \nList transactions for the selected cash account.\n \nThis endpoint lists all transactions for the cash account with the selected ID.\n id cursor limit posted_at_start",
+   "content": "{\"summary\":\"\\nList transactions for the selected cash account.\\n\",\"description\":\"\\nThis endpoint lists all transactions for the cash account with the selected ID.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/transactions/cash/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\",\"posted_at_start?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists transactions for the selected cash account"
+  },
+  {
+   "key": "GET /v1/expenses",
+   "searchable": "GET /v1/expenses List expenses List expenses under the same account. Admin and bookkeeper have access to any expense, and regular users can only access their own. expand[] user_id[] parent_expense_id[] budget_id[] spending_entity_id[] expense_type[] status[] payment_status[] compliance_status[] derived_compliance_status[] purchased_at_start purchased_at_end updated_at_start updated_at_end payment_posted_at_start payment_posted_at_end load_custom_fields load_expense_addenda cursor limit",
+   "content": "{\"summary\":\"List expenses\",\"description\":\"List expenses under the same account. Admin and bookkeeper have access to any expense, and regular users can only access their own.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/expenses\",\"query\":{\"expand[]?\":[\"string\"],\"user_id[]?\":[\"string\"],\"parent_expense_id[]?\":[\"string\"],\"budget_id[]?\":[\"string\"],\"spending_entity_id[]?\":[\"string\"],\"expense_type[]?\":[[\"CARD\",\"BILLPAY\",\"REIMBURSEMENT\",\"CLAWBACK\",\"UNSET\"]],\"status[]?\":[[\"DRAFT\",\"SUBMITTED\",\"APPROVED\",\"OUT_OF_POLICY\",\"VOID\",\"CANCELED\",\"SPLIT\",\"SETTLED\"]],\"payment_status[]?\":[[\"NOT_STARTED\",\"PROCESSING\",\"CANCELED\",\"DECLINED\",\"CLEARED\",\"REFUNDING\",\"REFUNDED\",\"CASH_ADVANCE\",\"CREDITED\",\"AWAITING_PAYMENT\",\"SCHEDULED\",\"HELD\"]],\"compliance_status[]?\":[[\"DUE\",\"OVERDUE\",\"COMPLETED\"]],\"derived_compliance_status[]?\":[[\"COMPLETED\",\"DOCUMENTATION_DUE\",\"REVIEW_DUE\"]],\"purchased_at_start?\":\"string\",\"purchased_at_end?\":\"string\",\"updated_at_start?\":\"string\",\"updated_at_end?\":\"string\",\"payment_posted_at_start?\":\"string\",\"payment_posted_at_end?\":\"string\",\"load_custom_fields?\":\"boolean\",\"load_expense_addenda?\":\"boolean\",\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists expenses"
+  },
+  {
+   "key": "GET /v1/expenses/card",
+   "searchable": "GET /v1/expenses/card List card expenses This endpoint is deprecated. Use the \"List expenses\" (`GET /v1/expenses`) endpoint instead. expand[] user_id[] parent_expense_id[] budget_id[] spending_entity_id[] status[] payment_status[] compliance_status[] derived_compliance_status[] purchased_at_start purchased_at_end updated_at_start updated_at_end payment_posted_at_start payment_posted_at_end load_custom_fields load_expense_addenda cursor limit",
+   "content": "{\"summary\":\"List card expenses\",\"description\":\"This endpoint is deprecated. Use the \\\"List expenses\\\" (`GET /v1/expenses`) endpoint instead.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/expenses/card\",\"query\":{\"expand[]?\":[\"string\"],\"user_id[]?\":[\"string\"],\"parent_expense_id[]?\":[\"string\"],\"budget_id[]?\":[\"string\"],\"spending_entity_id[]?\":[\"string\"],\"status[]?\":[[\"DRAFT\",\"SUBMITTED\",\"APPROVED\",\"OUT_OF_POLICY\",\"VOID\",\"CANCELED\",\"SPLIT\",\"SETTLED\"]],\"payment_status[]?\":[[\"NOT_STARTED\",\"PROCESSING\",\"CANCELED\",\"DECLINED\",\"CLEARED\",\"REFUNDING\",\"REFUNDED\",\"CASH_ADVANCE\",\"CREDITED\",\"AWAITING_PAYMENT\",\"SCHEDULED\",\"HELD\"]],\"compliance_status[]?\":[[\"DUE\",\"OVERDUE\",\"COMPLETED\"]],\"derived_compliance_status[]?\":[[\"COMPLETED\",\"DOCUMENTATION_DUE\",\"REVIEW_DUE\"]],\"purchased_at_start?\":\"string\",\"purchased_at_end?\":\"string\",\"updated_at_start?\":\"string\",\"updated_at_end?\":\"string\",\"payment_posted_at_start?\":\"string\",\"payment_posted_at_end?\":\"string\",\"load_custom_fields?\":\"boolean\",\"load_expense_addenda?\":\"boolean\",\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists card expenses"
+  },
+  {
+   "key": "POST /v1/expenses/card/receipt_match",
+   "searchable": "POST /v1/expenses/card/receipt_match Create a new receipt match \nThe `uri` will be a pre-signed S3 URL allowing you to upload the receipt securely. This URL can only be used for a `PUT` operation and expires 30 minutes after its creation. Once your upload is complete, we will try to match the receipt with existing expenses.\n\nRefer to these [docs](https://docs.aws.amazon.com/AmazonS3/latest/dev/PresignedUrlUploadObject.html) on how to upload to this pre-signed S3 URL. We highly recommend using one of AWS SDKs if they're available for your language to upload these files.\n receipt_name",
+   "content": "{\"summary\":\"Create a new receipt match\",\"description\":\"\\nThe `uri` will be a pre-signed S3 URL allowing you to upload the receipt securely. This URL can only be used for a `PUT` operation and expires 30 minutes after its creation. Once your upload is complete, we will try to match the receipt with existing expenses.\\n\\nRefer to these [docs](https://docs.aws.amazon.com/AmazonS3/latest/dev/PresignedUrlUploadObject.html) on how to upload to this pre-signed S3 URL. We highly recommend using one of AWS SDKs if they're available for your language to upload these files.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/expenses/card/receipt_match\",\"body\":{\"receipt_name\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a new receipt match"
+  },
+  {
+   "key": "GET /v1/expenses/card/{expense_id}",
+   "searchable": "GET /v1/expenses/card/{expense_id} Get a card expense This endpoint is deprecated. Use the \"Get an expense\" (`GET /v1/expenses/{id}`) endpoint instead. expense_id expand[] load_custom_fields load_expense_addenda",
+   "content": "{\"summary\":\"Get a card expense\",\"description\":\"This endpoint is deprecated. Use the \\\"Get an expense\\\" (`GET /v1/expenses/{id}`) endpoint instead.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/expenses/card/{expense_id}\",\"path_params\":{\"expense_id\":\"string\"},\"query\":{\"expand[]?\":[\"string\"],\"load_custom_fields?\":\"boolean\",\"load_expense_addenda?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets a card expense"
+  },
+  {
+   "key": "PUT /v1/expenses/card/{expense_id}",
+   "searchable": "PUT /v1/expenses/card/{expense_id} Update an expense Update an expense. Admin and bookkeeper have access to any expense, and regular users can only access their own. expense_id memo",
+   "content": "{\"summary\":\"Update an expense\",\"description\":\"Update an expense. Admin and bookkeeper have access to any expense, and regular users can only access their own.\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/expenses/card/{expense_id}\",\"path_params\":{\"expense_id\":\"string\"},\"body\":{\"memo?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates an expense"
+  },
+  {
+   "key": "POST /v1/expenses/card/{expense_id}/receipt_upload",
+   "searchable": "POST /v1/expenses/card/{expense_id}/receipt_upload Create a new receipt upload \nThe `uri` will be a pre-signed S3 URL allowing you to upload the receipt securely. This URL can only be used for a `PUT` operation and expires 30 minutes after its creation. Once your upload is complete, we will try to match the receipt with existing expenses.\n\nRefer to these [docs](https://docs.aws.amazon.com/AmazonS3/latest/dev/PresignedUrlUploadObject.html) on how to upload to this pre-signed S3 URL. We highly recommend using one of AWS SDKs if they're available for your language to upload these files.\n expense_id receipt_name",
+   "content": "{\"summary\":\"Create a new receipt upload\",\"description\":\"\\nThe `uri` will be a pre-signed S3 URL allowing you to upload the receipt securely. This URL can only be used for a `PUT` operation and expires 30 minutes after its creation. Once your upload is complete, we will try to match the receipt with existing expenses.\\n\\nRefer to these [docs](https://docs.aws.amazon.com/AmazonS3/latest/dev/PresignedUrlUploadObject.html) on how to upload to this pre-signed S3 URL. We highly recommend using one of AWS SDKs if they're available for your language to upload these files.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/expenses/card/{expense_id}/receipt_upload\",\"path_params\":{\"expense_id\":\"string\"},\"body\":{\"receipt_name\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a new receipt upload"
+  },
+  {
+   "key": "GET /v1/expenses/{id}",
+   "searchable": "GET /v1/expenses/{id} Get an expense Get an expense by its ID. id expand[] load_custom_fields load_expense_addenda",
+   "content": "{\"summary\":\"Get an expense\",\"description\":\"Get an expense by its ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/expenses/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"expand[]?\":[\"string\"],\"load_custom_fields?\":\"boolean\",\"load_expense_addenda?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets an expense"
+  },
+  {
+   "key": "GET /v1/budget_programs",
+   "searchable": "GET /v1/budget_programs \nList Budget Programs\n \nLists Budget Programs belonging to this account\n cursor limit",
+   "content": "{\"summary\":\"\\nList Budget Programs\\n\",\"description\":\"\\nLists Budget Programs belonging to this account\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/budget_programs\",\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists budget programs"
+  },
+  {
+   "key": "GET /v1/budget_programs/{id}",
+   "searchable": "GET /v1/budget_programs/{id} \nGet Budget Program\n \nRetrieves a Budget Program by ID\n id",
+   "content": "{\"summary\":\"\\nGet Budget Program\\n\",\"description\":\"\\nRetrieves a Budget Program by ID\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/budget_programs/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets budget program"
+  },
+  {
+   "key": "GET /v1/budgets",
+   "searchable": "GET /v1/budgets \nList Spend Limits\n \nLists Spend Limits belonging to this account\n cursor limit",
+   "content": "{\"summary\":\"\\nList Spend Limits\\n\",\"description\":\"\\nLists Spend Limits belonging to this account\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/budgets\",\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists spend limits"
+  },
+  {
+   "key": "POST /v1/budgets",
+   "searchable": "POST /v1/budgets \nCreate Spend Limit\n \nCreates a Spend Limit\n Idempotency-Key name description parent_budget_id owner_user_ids member_user_ids period_type limit limit_type spend_type start_date end_date limit_visibility policy_id entity_id",
+   "content": "{\"summary\":\"\\nCreate Spend Limit\\n\",\"description\":\"\\nCreates a Spend Limit\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/budgets\",\"body\":{\"name\":\"string\",\"description\":\"string\",\"parent_budget_id\":\"string\",\"owner_user_ids?\":[\"string\"],\"member_user_ids?\":[\"string\"],\"period_type\":[\"WEEKLY\",\"MONTHLY\",\"QUARTERLY\",\"YEARLY\",\"ONE_TIME\"],\"limit\":{\"amount\":\"integer\",\"currency?\":\"string\"},\"limit_type\":[\"HARD\",\"SOFT\"],\"spend_type\":[\"BUDGET_PROVISIONED_CARDS_ONLY\",\"NON_BUDGET_PROVISIONED_CARDS_ALLOWED\"],\"start_date?\":\"string\",\"end_date?\":\"string\",\"limit_visibility\":[\"SHARED\",\"PRIVATE\"],\"policy_id?\":\"string\",\"entity_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates spend limit"
+  },
+  {
+   "key": "GET /v1/budgets/{id}",
+   "searchable": "GET /v1/budgets/{id} \nGet Spend Limit\n \nRetrieves a Spend Limit by ID\n id",
+   "content": "{\"summary\":\"\\nGet Spend Limit\\n\",\"description\":\"\\nRetrieves a Spend Limit by ID\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/budgets/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets spend limit"
+  },
+  {
+   "key": "PUT /v1/budgets/{id}",
+   "searchable": "PUT /v1/budgets/{id} \nUpdate Spend Limit\n \nUpdates a Spend Limit\n id Idempotency-Key name description owner_user_ids member_user_ids limit limit_type spend_type start_date end_date limit_visibility period_type",
+   "content": "{\"summary\":\"\\nUpdate Spend Limit\\n\",\"description\":\"\\nUpdates a Spend Limit\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/budgets/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"name?\":\"string\",\"description?\":\"string\",\"owner_user_ids?\":[\"string\"],\"member_user_ids?\":[\"string\"],\"limit?\":{\"amount\":\"integer\",\"currency?\":\"string\"},\"limit_type?\":{},\"spend_type?\":{},\"start_date?\":\"string\",\"end_date?\":\"string\",\"limit_visibility?\":{},\"period_type?\":{}}}}",
+   "hitl": true,
+   "label": "updates spend limit"
+  },
+  {
+   "key": "POST /v1/budgets/{id}/archive",
+   "searchable": "POST /v1/budgets/{id}/archive \nArchive a Spend Limit\n \nArchives a Spend Limit, making it unusable for future expenses and removing it from the UI\n id",
+   "content": "{\"summary\":\"\\nArchive a Spend Limit\\n\",\"description\":\"\\nArchives a Spend Limit, making it unusable for future expenses and removing it from the UI\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/budgets/{id}/archive\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "archives a spend limit"
+  },
+  {
+   "key": "GET /v2/budgets",
+   "searchable": "GET /v2/budgets \nList Budgets\n \nRetrieves a list of Budgets\n cursor limit",
+   "content": "{\"summary\":\"\\nList Budgets\\n\",\"description\":\"\\nRetrieves a list of Budgets\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/budgets\",\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists budgets"
+  },
+  {
+   "key": "POST /v2/budgets",
+   "searchable": "POST /v2/budgets \nCreate Budget\n \nCreates a Budget\n Idempotency-Key name description parent_budget_id owner_user_ids period_recurrence_type amount limit_type start_date end_date",
+   "content": "{\"summary\":\"\\nCreate Budget\\n\",\"description\":\"\\nCreates a Budget\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/budgets\",\"body\":{\"name\":\"string\",\"description\":\"string\",\"parent_budget_id\":\"string\",\"owner_user_ids?\":[\"string\"],\"period_recurrence_type\":{},\"amount\":{\"amount\":\"integer\",\"currency?\":\"string\"},\"limit_type?\":{},\"start_date?\":\"string\",\"end_date?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates budget"
+  },
+  {
+   "key": "GET /v2/budgets/{id}",
+   "searchable": "GET /v2/budgets/{id} \nGet Budget\n \nRetrieves a Budget by ID\n id",
+   "content": "{\"summary\":\"\\nGet Budget\\n\",\"description\":\"\\nRetrieves a Budget by ID\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/budgets/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets budget"
+  },
+  {
+   "key": "PUT /v2/budgets/{id}",
+   "searchable": "PUT /v2/budgets/{id} \nUpdate Budget\n \nUpdates a Budget\n id Idempotency-Key name description parent_budget_id owner_user_ids period_recurrence_type amount limit_type start_date end_date",
+   "content": "{\"summary\":\"\\nUpdate Budget\\n\",\"description\":\"\\nUpdates a Budget\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/budgets/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"name?\":\"string\",\"description?\":\"string\",\"parent_budget_id?\":\"string\",\"owner_user_ids?\":[\"string\"],\"period_recurrence_type?\":{},\"amount?\":{\"amount\":\"integer\",\"currency?\":\"string\"},\"limit_type?\":{},\"start_date?\":\"string\",\"end_date?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates budget"
+  },
+  {
+   "key": "POST /v2/budgets/{id}/archive",
+   "searchable": "POST /v2/budgets/{id}/archive \nArchive a Budget\n \nArchives a Budget, making any Spend Limits beneath it unusable for future expenses and removing it from the UI\n id",
+   "content": "{\"summary\":\"\\nArchive a Budget\\n\",\"description\":\"\\nArchives a Budget, making any Spend Limits beneath it unusable for future expenses and removing it from the UI\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/budgets/{id}/archive\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "archives a Budget"
+  },
+  {
+   "key": "GET /v2/spend_limits",
+   "searchable": "GET /v2/spend_limits \nList Spend Limits\n \nRetrieves a list of Spend Limits\n cursor limit member_user_id[]",
+   "content": "{\"summary\":\"\\nList Spend Limits\\n\",\"description\":\"\\nRetrieves a list of Spend Limits\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/spend_limits\",\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\",\"member_user_id[]?\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "lists spend limits"
+  },
+  {
+   "key": "POST /v2/spend_limits",
+   "searchable": "POST /v2/spend_limits \nCreate Spend Limit\n \nCreates a Spend Limit\n Idempotency-Key name description parent_budget_id period_recurrence_type start_date end_date authorization_settings expense_visibility authorization_visibility transaction_limit limit_increase_setting spend_type auto_transfer_cards_setting auto_create_limit_cards_setting owner_user_ids member_user_ids expense_policy_id limit_increase_request_policy_id limit_approval_policy_id legal_entity_id department_id",
+   "content": "{\"summary\":\"\\nCreate Spend Limit\\n\",\"description\":\"\\nCreates a Spend Limit\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/spend_limits\",\"body\":{\"name\":\"string\",\"description?\":\"string\",\"parent_budget_id?\":\"string\",\"period_recurrence_type\":{},\"start_date?\":\"string\",\"end_date?\":\"string\",\"authorization_settings\":{\"base_limit\":{\"amount\":\"integer\",\"currency?\":\"string\"},\"limit_buffer_percentage?\":\"integer\",\"authorization_type\":{},\"rollover_refresh_rate\":{}},\"expense_visibility\":{},\"authorization_visibility\":{},\"transaction_limit?\":{\"amount\":\"integer\",\"currency?\":\"string\"},\"limit_increase_setting\":{},\"spend_type\":{},\"auto_transfer_cards_setting\":{},\"auto_create_limit_cards_setting\":{},\"owner_user_ids?\":[\"string\"],\"member_user_ids?\":[\"string\"],\"expense_policy_id\":\"string\",\"limit_increase_request_policy_id?\":\"string\",\"limit_approval_policy_id?\":\"string\",\"legal_entity_id?\":\"string\",\"department_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates spend limit"
+  },
+  {
+   "key": "GET /v2/spend_limits/{id}",
+   "searchable": "GET /v2/spend_limits/{id} \nGet Spend Limit\n \nRetrieves a Spend Limit by ID\n id",
+   "content": "{\"summary\":\"\\nGet Spend Limit\\n\",\"description\":\"\\nRetrieves a Spend Limit by ID\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v2/spend_limits/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets spend limit"
+  },
+  {
+   "key": "PUT /v2/spend_limits/{id}",
+   "searchable": "PUT /v2/spend_limits/{id} \nUpdate Spend Limit\n \nUpdates a Spend Limit\n id Idempotency-Key name description status period_recurrence_type start_date end_date set_start_date_null set_end_date_null authorization_settings expense_visibility authorization_visibility merchant_category_controls transaction_limit set_transaction_limit_null limit_increase_setting spend_type auto_transfer_cards_setting auto_create_limit_cards_setting owner_user_ids member_user_ids expense_policy_id limit_increase_request_policy_id limit_approval_policy_id legal_entity_id department_id",
+   "content": "{\"summary\":\"\\nUpdate Spend Limit\\n\",\"description\":\"\\nUpdates a Spend Limit\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/v2/spend_limits/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"name?\":\"string\",\"description?\":\"string\",\"status?\":{},\"period_recurrence_type?\":{},\"start_date?\":\"string\",\"end_date?\":\"string\",\"set_start_date_null?\":\"boolean\",\"set_end_date_null?\":\"boolean\",\"authorization_settings?\":{\"base_limit?\":{\"amount\":\"integer\",\"currency?\":\"string\"},\"limit_buffer_percentage?\":\"integer\",\"authorization_type?\":{},\"rollover_refresh_rate?\":{}},\"expense_visibility?\":{},\"authorization_visibility?\":{},\"merchant_category_controls?\":{\"allowed_merchant_categories?\":[[\"ADVERTISING_MARKETING\",\"GROCERY\",\"TELEPHONY\",\"OFFICE_SUPPLIES\",\"PRIVATE_AIR_TRAVEL\",\"CLOTHING\",\"CAR_RENTAL\",\"VEHICLE_EXPENSES\",\"RESTAURANTS\",\"GAMBLING\",\"FLOWERS\",\"ELECTRONICS\",\"LEGAL_SERVICES\",\"UTILITIES\",\"FURNITURE\",\"BARS_NIGHTLIFE\",\"LAUNDRY\",\"EVENT_EXPENSES\",\"SHIPPING\",\"OTHER_TRAVEL_EXPENSES\",\"CHARITY\",\"SOFTWARE\",\"LODGING\",\"FACILITIES_EXPENSES\",\"SERVERS\",\"CONFERENCES\",\"FOOD_DELIVERY\",\"RENT\",\"AIRLINE_EXPENSES\",\"OTHER_BUSINESS_EXPENSES\",\"BANK_FINANCIAL_FEES\",\"BOOKS_NEWSPAPERS\",\"CONSULTANT_CONTRACTOR\",\"CORPORATE_INSURANCE\",\"DIGITAL_GOODS\",\"LICENSES_TAXES\",\"GAS_FUEL\",\"GENERAL_MERCHANDISE\",\"MEDICAL\",\"MEMBERSHIPS_CLUBS\",\"PARKING_EXPENSES\",\"POLITICAL_DONATIONS\",\"PUBLIC_TRANSPORTATION\",\"RECURRING_SOFTWARE_SAAS\",\"RIDESHARE_TAXI\",\"TOLL_BRIDGE_FEES\",\"TRAINING_EDUCATION\",\"TRAVEL\"]],\"blocked_merchant_categories?\":[[\"ADVERTISING_MARKETING\",\"GROCERY\",\"TELEPHONY\",\"OFFICE_SUPPLIES\",\"PRIVATE_AIR_TRAVEL\",\"CLOTHING\",\"CAR_RENTAL\",\"VEHICLE_EXPENSES\",\"RESTAURANTS\",\"GAMBLING\",\"FLOWERS\",\"ELECTRONICS\",\"LEGAL_SERVICES\",\"UTILITIES\",\"FURNITURE\",\"BARS_NIGHTLIFE\",\"LAUNDRY\",\"EVENT_EXPENSES\",\"SHIPPING\",\"OTHER_TRAVEL_EXPENSES\",\"CHARITY\",\"SOFTWARE\",\"LODGING\",\"FACILITIES_EXPENSES\",\"SERVERS\",\"CONFERENCES\",\"FOOD_DELIVERY\",\"RENT\",\"AIRLINE_EXPENSES\",\"OTHER_BUSINESS_EXPENSES\",\"BANK_FINANCIAL_FEES\",\"BOOKS_NEWSPAPERS\",\"CONSULTANT_CONTRACTOR\",\"CORPORATE_INSURANCE\",\"DIGITAL_GOODS\",\"LICENSES_TAXES\",\"GAS_FUEL\",\"GENERAL_MERCHANDISE\",\"MEDICAL\",\"MEMBERSHIPS_CLUBS\",\"PARKING_EXPENSES\",\"POLITICAL_DONATIONS\",\"PUBLIC_TRANSPORTATION\",\"RECURRING_SOFTWARE_SAAS\",\"RIDESHARE_TAXI\",\"TOLL_BRIDGE_FEES\",\"TRAINING_EDUCATION\",\"TRAVEL\"]]},\"transaction_limit?\":{\"amount\":\"integer\",\"currency?\":\"string\"},\"set_transaction_limit_null?\":\"boolean\",\"limit_increase_setting?\":{},\"spend_type?\":{},\"auto_transfer_cards_setting?\":{},\"auto_create_limit_cards_setting?\":{},\"owner_user_ids?\":[\"string\"],\"member_user_ids?\":[\"string\"],\"expense_policy_id?\":\"string\",\"limit_increase_request_policy_id?\":\"string\",\"limit_approval_policy_id?\":\"string\",\"legal_entity_id?\":\"string\",\"department_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates spend limit"
+  },
+  {
+   "key": "POST /v2/spend_limits/{id}/archive",
+   "searchable": "POST /v2/spend_limits/{id}/archive \nArchive a Spend Limit\n \nArchives a Spend Limit, making it unusable for future expenses and removing it from the UI\n id",
+   "content": "{\"summary\":\"\\nArchive a Spend Limit\\n\",\"description\":\"\\nArchives a Spend Limit, making it unusable for future expenses and removing it from the UI\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v2/spend_limits/{id}/archive\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "archives a spend limit"
+  },
+  {
+   "key": "POST /v1/incoming_transfers",
+   "searchable": "POST /v1/incoming_transfers \nCreate incoming transfer\n \nThis endpoint creates a new incoming transfer. You may use use any eligible bank account connection to fund (ACH Debit) \nany active Brex business account.\n\n**Reminder**: You may not use the Brex API for any activity that requires a license or registration from any \ngovernmental authority without Brex's prior review and approval. This includes but is not limited to any money services\nbusiness or money transmission activity.\n\nPlease review the <a href=\"https://www.brex.com/legal/developer-portal/\">Brex Access Agreement</a> and contact us if \nyou have any questions.\n Idempotency-Key counterparty receiving_account amount description",
+   "content": "{\"summary\":\"\\nCreate incoming transfer\\n\",\"description\":\"\\nThis endpoint creates a new incoming transfer. You may use use any eligible bank account connection to fund (ACH Debit) \\nany active Brex business account.\\n\\n**Reminder**: You may not use the Brex API for any activity that requires a license or registration from any \\ngovernmental authority without Brex's prior review and approval. This includes but is not limited to any money services\\nbusiness or money transmission activity.\\n\\nPlease review the <a href=\\\"https://www.brex.com/legal/developer-portal/\\\">Brex Access Agreement</a> and contact us if \\nyou have any questions.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/incoming_transfers\",\"body\":{\"counterparty\":[{\"type\":[\"BANK\"],\"id\":\"string\"}],\"receiving_account\":[{\"type\":[\"BREX_CASH\"],\"id\":\"string\"}],\"amount\":{\"amount\":\"integer\",\"currency?\":\"string\"},\"description\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates incoming transfer"
+  },
+  {
+   "key": "GET /v1/linked_accounts",
+   "searchable": "GET /v1/linked_accounts \nLists linked accounts\n \nThis endpoint lists all bank connections that are eligible to make ACH transfers to Brex business account\n cursor limit",
+   "content": "{\"summary\":\"\\nLists linked accounts\\n\",\"description\":\"\\nThis endpoint lists all bank connections that are eligible to make ACH transfers to Brex business account\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/linked_accounts\",\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists linked accounts"
+  },
+  {
+   "key": "GET /v1/transfers",
+   "searchable": "GET /v1/transfers \nLists transfers \n \nThis endpoint lists existing transfers for an account.\n\nCurrently, the API can only return transfers for the following payment rails:\n- ACH\n- DOMESTIC_WIRE\n- CHEQUE\n- INTERNATIONAL_WIRE\n cursor limit",
+   "content": "{\"summary\":\"\\nLists transfers \\n\",\"description\":\"\\nThis endpoint lists existing transfers for an account.\\n\\nCurrently, the API can only return transfers for the following payment rails:\\n- ACH\\n- DOMESTIC_WIRE\\n- CHEQUE\\n- INTERNATIONAL_WIRE\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/transfers\",\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists transfers"
+  },
+  {
+   "key": "POST /v1/transfers",
+   "searchable": "POST /v1/transfers \nCreate transfer\n \nThis endpoint creates a new transfer.\n\nCurrently, the API can only create transfers for the following payment rails:\n- ACH\n- DOMESTIC_WIRE\n- CHEQUE\n- INTERNATIONAL_WIRES\n\n**Transaction Descriptions**\n* For outgoing check payments, a successful transfer will return a response containing a description value with a format of `Check #<check number> to <recipient_name> - <external_memo>`.\n* For book transfers (from one Brex Business account to another), the recipient value will have a format of `<customer_account.dba_name> - <external_memo>` and the sender will have a format of `<target customer account's dba name> - <external_memo>`.\n* For other payment rails, the format will be `<counterparty_name> - <external_memo>`, where Counterparty name is `payment_instrument.beneficiary_name` or `contact.name`\nFor vendors created from the Payments API, the `counterparty_name` will be the `company_name` [field](/openapi/payments_api/#operation/createVendor!path=company_name&t=request).\n\n**Reminder**: You may not use the Brex API for any activity that requires a license or registration from any \ngovernmental authority without Brex's prior review and approval. This includes but is not limited to any money services\nbusiness or money transmission activity.\n\nPlease review the <a href=\"https://www.brex.com/legal/developer-portal/\">Brex Access Agreement</a> and contact us if \nyou have any questions.\n Idempotency-Key counterparty amount description external_memo originating_account approval_type is_ppro_enabled",
+   "content": "{\"summary\":\"\\nCreate transfer\\n\",\"description\":\"\\nThis endpoint creates a new transfer.\\n\\nCurrently, the API can only create transfers for the following payment rails:\\n- ACH\\n- DOMESTIC_WIRE\\n- CHEQUE\\n- INTERNATIONAL_WIRES\\n\\n**Transaction Descriptions**\\n* For outgoing check payments, a successful transfer will return a response containing a description value with a format of `Check #<check number> to <recipient_name> - <external_memo>`.\\n* For book transfers (from one Brex Business account to another), the recipient value will have a format of `<customer_account.dba_name> - <external_memo>` and the sender will have a format of `<target customer account's dba name> - <external_memo>`.\\n* For other payment rails, the format will be `<counterparty_name> - <external_memo>`, where Counterparty name is `payment_instrument.beneficiary_name` or `contact.name`\\nFor vendors created from the Payments API, the `counterparty_name` will be the `company_name` [field](/openapi/payments_api/#operation/createVendor!path=company_name&t=request).\\n\\n**Reminder**: You may not use the Brex API for any activity that requires a license or registration from any \\ngovernmental authority without Brex's prior review and approval. This includes but is not limited to any money services\\nbusiness or money transmission activity.\\n\\nPlease review the <a href=\\\"https://www.brex.com/legal/developer-portal/\\\">Brex Access Agreement</a> and contact us if \\nyou have any questions.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/transfers\",\"body\":{\"counterparty\":[{\"type\":[\"VENDOR\",\"BOOK_TRANSFER\"],\"payment_instrument_id\":\"string\"},{\"type\":[\"VENDOR\",\"BOOK_TRANSFER\"],\"recipient\":{\"type\":[\"ACCOUNT_ID\",\"PAYMENT_INSTRUMENT_ID\"],\"id\":\"string\"}}],\"amount\":{\"amount\":\"integer\",\"currency?\":\"string\"},\"description\":\"string\",\"external_memo\":\"string\",\"originating_account\":{},\"approval_type?\":{},\"is_ppro_enabled?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates transfer"
+  },
+  {
+   "key": "GET /v1/transfers/{id}",
+   "searchable": "GET /v1/transfers/{id} \nGet transfer\n \nThis endpoint gets a transfer by ID.\n\nCurrently, the API can only return transfers for the following payment rails:\n- ACH\n- DOMESTIC_WIRE\n- CHEQUE\n- INTERNATIONAL_WIRE\n id",
+   "content": "{\"summary\":\"\\nGet transfer\\n\",\"description\":\"\\nThis endpoint gets a transfer by ID.\\n\\nCurrently, the API can only return transfers for the following payment rails:\\n- ACH\\n- DOMESTIC_WIRE\\n- CHEQUE\\n- INTERNATIONAL_WIRE\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/transfers/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets transfer"
+  },
+  {
+   "key": "GET /v1/vendors",
+   "searchable": "GET /v1/vendors \nLists vendors \n \nThis endpoint lists all existing vendors for an account.\nTakes an optional parameter to match by vendor name.\n cursor limit name",
+   "content": "{\"summary\":\"\\nLists vendors \\n\",\"description\":\"\\nThis endpoint lists all existing vendors for an account.\\nTakes an optional parameter to match by vendor name.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/vendors\",\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\",\"name?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists vendors"
+  },
+  {
+   "key": "POST /v1/vendors",
+   "searchable": "POST /v1/vendors \nCreate vendor\n \nThis endpoint creates a new vendor.\n Idempotency-Key company_name email phone payment_accounts",
+   "content": "{\"summary\":\"\\nCreate vendor\\n\",\"description\":\"\\nThis endpoint creates a new vendor.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/vendors\",\"body\":{\"company_name\":\"string\",\"email?\":\"string\",\"phone?\":\"string\",\"payment_accounts?\":[{\"details\":[{\"type\":[\"ACH\",\"DOMESTIC_WIRE\",\"CHEQUE\"],\"routing_number\":\"string\",\"account_number\":\"string\",\"account_type\":[\"CHECKING\",\"SAVING\"],\"account_class\":[\"BUSINESS\",\"PERSONAL\"],\"beneficiary_name?\":\"string\"},{\"type\":[\"ACH\",\"DOMESTIC_WIRE\",\"CHEQUE\"],\"routing_number\":\"string\",\"account_number\":\"string\",\"address\":{\"line1?\":\"string\",\"line2?\":\"string\",\"city?\":\"string\",\"state?\":\"string\",\"country?\":\"string\",\"postal_code?\":\"string\",\"phone_number?\":\"string\"},\"beneficiary_name?\":\"string\"},{\"type\":[\"ACH\",\"DOMESTIC_WIRE\",\"CHEQUE\"],\"mailing_address\":{\"line1?\":\"string\",\"line2?\":\"string\",\"city?\":\"string\",\"state?\":\"string\",\"country?\":\"string\",\"postal_code?\":\"string\",\"phone_number?\":\"string\"},\"recipient_name\":\"string\",\"beneficiary_name?\":\"string\"}]}]}}}",
+   "hitl": true,
+   "label": "creates vendor"
+  },
+  {
+   "key": "GET /v1/vendors/{id}",
+   "searchable": "GET /v1/vendors/{id} \nGet vendor\n \nThis endpoint gets a vendor by ID.\n id",
+   "content": "{\"summary\":\"\\nGet vendor\\n\",\"description\":\"\\nThis endpoint gets a vendor by ID.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/vendors/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets vendor"
+  },
+  {
+   "key": "PUT /v1/vendors/{id}",
+   "searchable": "PUT /v1/vendors/{id} Update vendor \n    Updates an existing vendor by ID.\n Idempotency-Key id company_name email phone payment_accounts beneficiary_name",
+   "content": "{\"summary\":\"Update vendor\",\"description\":\"\\n    Updates an existing vendor by ID.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/vendors/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"company_name?\":\"string\",\"email?\":\"string\",\"phone?\":\"string\",\"payment_accounts?\":[{\"details\":[{\"type\":[\"ACH\",\"DOMESTIC_WIRE\",\"CHEQUE\"],\"routing_number\":\"string\",\"account_number\":\"string\",\"account_type\":[\"CHECKING\",\"SAVING\"],\"account_class\":[\"BUSINESS\",\"PERSONAL\"],\"beneficiary_name?\":\"string\"},{\"type\":[\"ACH\",\"DOMESTIC_WIRE\",\"CHEQUE\"],\"routing_number\":\"string\",\"account_number\":\"string\",\"address\":{\"line1?\":\"string\",\"line2?\":\"string\",\"city?\":\"string\",\"state?\":\"string\",\"country?\":\"string\",\"postal_code?\":\"string\",\"phone_number?\":\"string\"},\"beneficiary_name?\":\"string\"},{\"type\":[\"ACH\",\"DOMESTIC_WIRE\",\"CHEQUE\"],\"mailing_address\":{\"line1?\":\"string\",\"line2?\":\"string\",\"city?\":\"string\",\"state?\":\"string\",\"country?\":\"string\",\"postal_code?\":\"string\",\"phone_number?\":\"string\"},\"recipient_name\":\"string\",\"beneficiary_name?\":\"string\"}]}],\"beneficiary_name?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates vendor"
+  },
+  {
+   "key": "DELETE /v1/vendors/{id}",
+   "searchable": "DELETE /v1/vendors/{id} \nDelete vendor.\n \nThis endpoint deletes a vendor by ID.\n id",
+   "content": "{\"summary\":\"\\nDelete vendor.\\n\",\"description\":\"\\nThis endpoint deletes a vendor by ID.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/vendors/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes vendor"
+  },
+  {
+   "key": "POST /v3/accounting/integration",
+   "searchable": "POST /v3/accounting/integration Create accounting integration Create a new accounting integration. The behavior depends on the existing active integration:\n\n- If no active integration exists: Creates and returns new integration\n- If active integration exists with same vendor and vendor_account_id: Returns the existing active integration\n- If active integration exists with same vendor but different vendor_account_id: Returns 409 error\n- If active integration exists with different vendor: Returns 409 error\n\nThis ensures only one active integration exists per account.\n\nSet `amortization: true` to also provision the amortization fields and enable the AMORTIZATION capability for the integration. Amortization is not available to every account yet; when it is unavailable, the request returns 403. The ERP opts into amortization by having these fields provisioned, so this works for any accounting integration created through this endpoint. Omitting the field (or passing false) leaves integration behavior unchanged.\n\nOptionally accepts `subsidiaries` to enable/disable VAT per subsidiary on creation, so VAT can be turned on in the same call instead of a follow-up PATCH. Idempotency-Key amortization vendor vendor_account_id",
+   "content": "{\"summary\":\"Create accounting integration\",\"description\":\"Create a new accounting integration. The behavior depends on the existing active integration:\\n\\n- If no active integration exists: Creates and returns new integration\\n- If active integration exists with same vendor and vendor_account_id: Returns the existing active integration\\n- If active integration exists with same vendor but different vendor_account_id: Returns 409 error\\n- If active integration exists with different vendor: Returns 409 error\\n\\nThis ensures only one active integration exists per account.\\n\\nSet `amortization: true` to also provision the amortization fields and enable the AMORTIZATION capability for the integration. Amortization is not available to every account yet; when it is unavailable, the request returns 403. The ERP opts into amortization by having these fields provisioned, so this works for any accounting integration created through this endpoint. Omitting the field (or passing false) leaves integration behavior unchanged.\\n\\nOptionally accepts `subsidiaries` to enable/disable VAT per subsidiary on creation, so VAT can be turned on in the same call instead of a follow-up PATCH.\",\"api\":{\"method\":\"POST\",\"path\":\"/v3/accounting/integration\",\"body\":{\"amortization?\":\"boolean\",\"vendor\":[\"CAMPFIRE\",\"DUALENTRY\",\"HANOVER_PARK\",\"INKLE\",\"RILLET\"],\"vendor_account_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates accounting integration"
+  },
+  {
+   "key": "GET /v3/accounting/integration/{integration_id}",
+   "searchable": "GET /v3/accounting/integration/{integration_id} Get accounting integration Get a single accounting integration by ID, with its subsidiaries and per-subsidiary VAT status. integration_id",
+   "content": "{\"summary\":\"Get accounting integration\",\"description\":\"Get a single accounting integration by ID, with its subsidiaries and per-subsidiary VAT status.\",\"api\":{\"method\":\"GET\",\"path\":\"/v3/accounting/integration/{integration_id}\",\"path_params\":{\"integration_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets accounting integration"
+  },
+  {
+   "key": "GET /v3/accounting/integration/{integration_id}/amortization",
+   "searchable": "GET /v3/accounting/integration/{integration_id}/amortization List amortization templates List the integration's amortization templates. Hidden templates are excluded unless include_disabled is set. Follow next_cursor until it is null to read every template. cursor include_disabled integration_id limit",
+   "content": "{\"summary\":\"List amortization templates\",\"description\":\"List the integration's amortization templates. Hidden templates are excluded unless include_disabled is set. Follow next_cursor until it is null to read every template.\",\"api\":{\"method\":\"GET\",\"path\":\"/v3/accounting/integration/{integration_id}/amortization\",\"path_params\":{\"integration_id\":\"string\"},\"query\":{\"cursor?\":\"string\",\"include_disabled?\":\"boolean\",\"limit?\":\"number\"}}}",
+   "hitl": false,
+   "label": "lists amortization templates"
+  },
+  {
+   "key": "POST /v3/accounting/integration/{integration_id}/amortization",
+   "searchable": "POST /v3/accounting/integration/{integration_id}/amortization Create amortization template Create an amortization template for a non-native integration. Amortization does not have to be enabled first: if the integration has no amortization fields yet, creating a template provisions them. The first template also makes amortization selectable on expenses. Native ERP integrations are not eligible because their amortization data is owned by the ERP sync. Idempotency-Key integration_id name remote_id",
+   "content": "{\"summary\":\"Create amortization template\",\"description\":\"Create an amortization template for a non-native integration. Amortization does not have to be enabled first: if the integration has no amortization fields yet, creating a template provisions them. The first template also makes amortization selectable on expenses. Native ERP integrations are not eligible because their amortization data is owned by the ERP sync.\",\"api\":{\"method\":\"POST\",\"path\":\"/v3/accounting/integration/{integration_id}/amortization\",\"path_params\":{\"integration_id\":\"string\"},\"body\":{\"name\":\"string\",\"remote_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates amortization template"
+  },
+  {
+   "key": "GET /v3/accounting/integration/{integration_id}/amortization/{brex_id}",
+   "searchable": "GET /v3/accounting/integration/{integration_id}/amortization/{brex_id} Get amortization template Fetch a single amortization template. Returns 200 even when the template is hidden from selection. brex_id integration_id",
+   "content": "{\"summary\":\"Get amortization template\",\"description\":\"Fetch a single amortization template. Returns 200 even when the template is hidden from selection.\",\"api\":{\"method\":\"GET\",\"path\":\"/v3/accounting/integration/{integration_id}/amortization/{brex_id}\",\"path_params\":{\"integration_id\":\"string\",\"brex_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets amortization template"
+  },
+  {
+   "key": "DELETE /v3/accounting/integration/{integration_id}/amortization/{brex_id}",
+   "searchable": "DELETE /v3/accounting/integration/{integration_id}/amortization/{brex_id} Delete amortization template Delete an amortization template. Expenses that already reference it keep the reference, so use is_disabled to hide a template instead of deleting it. Retrying a delete that already succeeded returns 204 again, so a lost response is safe to retry. brex_id integration_id",
+   "content": "{\"summary\":\"Delete amortization template\",\"description\":\"Delete an amortization template. Expenses that already reference it keep the reference, so use is_disabled to hide a template instead of deleting it. Retrying a delete that already succeeded returns 204 again, so a lost response is safe to retry.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v3/accounting/integration/{integration_id}/amortization/{brex_id}\",\"path_params\":{\"integration_id\":\"string\",\"brex_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes amortization template"
+  },
+  {
+   "key": "PATCH /v3/accounting/integration/{integration_id}/amortization/{brex_id}",
+   "searchable": "PATCH /v3/accounting/integration/{integration_id}/amortization/{brex_id} Update amortization template Change a template's name or visibility. Omitted fields are left unchanged. At least one field must be supplied. This endpoint does not use an `Idempotency-Key`: sending one has no effect, and since the update sets the supplied fields to the supplied values, replaying the same request converges on the same state. brex_id integration_id is_disabled name",
+   "content": "{\"summary\":\"Update amortization template\",\"description\":\"Change a template's name or visibility. Omitted fields are left unchanged. At least one field must be supplied. This endpoint does not use an `Idempotency-Key`: sending one has no effect, and since the update sets the supplied fields to the supplied values, replaying the same request converges on the same state.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v3/accounting/integration/{integration_id}/amortization/{brex_id}\",\"path_params\":{\"integration_id\":\"string\",\"brex_id\":\"string\"},\"body\":{\"is_disabled?\":\"boolean\",\"name?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates amortization template"
+  },
+  {
+   "key": "POST /v3/accounting/integration/{integration_id}/disconnect",
+   "searchable": "POST /v3/accounting/integration/{integration_id}/disconnect Disconnect accounting integration Disconnect an active accounting integration.\n\n- If integration is ACTIVE: Disconnects and returns success\n- If integration ID doesn't exist: Returns 404 error\n- If integration is not currently active: Returns 409 error Idempotency-Key integration_id",
+   "content": "{\"summary\":\"Disconnect accounting integration\",\"description\":\"Disconnect an active accounting integration.\\n\\n- If integration is ACTIVE: Disconnects and returns success\\n- If integration ID doesn't exist: Returns 404 error\\n- If integration is not currently active: Returns 409 error\",\"api\":{\"method\":\"POST\",\"path\":\"/v3/accounting/integration/{integration_id}/disconnect\",\"path_params\":{\"integration_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "disconnects accounting integration"
+  },
+  {
+   "key": "POST /v3/accounting/integration/{integration_id}/reactivate",
+   "searchable": "POST /v3/accounting/integration/{integration_id}/reactivate Reactivate accounting integration Reactivate a disconnected accounting integration.\n\n- If integration is DISABLED: Reactivates and returns success\n- If integration ID doesn't exist: Returns 404 error\n- If an active integration already exists: Returns 409 error Idempotency-Key integration_id",
+   "content": "{\"summary\":\"Reactivate accounting integration\",\"description\":\"Reactivate a disconnected accounting integration.\\n\\n- If integration is DISABLED: Reactivates and returns success\\n- If integration ID doesn't exist: Returns 404 error\\n- If an active integration already exists: Returns 409 error\",\"api\":{\"method\":\"POST\",\"path\":\"/v3/accounting/integration/{integration_id}/reactivate\",\"path_params\":{\"integration_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "reactivates accounting integration"
+  },
+  {
+   "key": "GET /v3/accounting/integration/{integration_id}/tax-codes",
+   "searchable": "GET /v3/accounting/integration/{integration_id}/tax-codes List tax codes List tax codes for the active integration. Each code includes its per-subsidiary enablement. cursor integration_id limit status subsidiary_id",
+   "content": "{\"summary\":\"List tax codes\",\"description\":\"List tax codes for the active integration. Each code includes its per-subsidiary enablement.\",\"api\":{\"method\":\"GET\",\"path\":\"/v3/accounting/integration/{integration_id}/tax-codes\",\"path_params\":{\"integration_id\":\"string\"},\"query\":{\"cursor?\":\"string\",\"limit?\":\"number\",\"status?\":[\"ENABLED\",\"DISABLED\"],\"subsidiary_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists tax codes"
+  },
+  {
+   "key": "POST /v3/accounting/integration/{integration_id}/tax-codes",
+   "searchable": "POST /v3/accounting/integration/{integration_id}/tax-codes Create tax code Create a tax code for a non-native integration and enable it for the requested subsidiaries. Other subsidiaries default to DISABLED. Native ERP integrations are not eligible because their VAT configuration is owned by the ERP sync. Idempotency-Key integration_id name rate remote_id subsidiary_ids",
+   "content": "{\"summary\":\"Create tax code\",\"description\":\"Create a tax code for a non-native integration and enable it for the requested subsidiaries. Other subsidiaries default to DISABLED. Native ERP integrations are not eligible because their VAT configuration is owned by the ERP sync.\",\"api\":{\"method\":\"POST\",\"path\":\"/v3/accounting/integration/{integration_id}/tax-codes\",\"path_params\":{\"integration_id\":\"string\"},\"body\":{\"name\":\"string\",\"rate\":\"number\",\"remote_id?\":\"string\",\"subsidiary_ids\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "creates tax code"
+  },
+  {
+   "key": "GET /v3/accounting/integration/{integration_id}/tax-codes/{brex_id}",
+   "searchable": "GET /v3/accounting/integration/{integration_id}/tax-codes/{brex_id} Get tax code Get a single tax code by Brex ID, with its per-subsidiary enablement. Returns 200 even if the code is disabled on every subsidiary. brex_id integration_id",
+   "content": "{\"summary\":\"Get tax code\",\"description\":\"Get a single tax code by Brex ID, with its per-subsidiary enablement. Returns 200 even if the code is disabled on every subsidiary.\",\"api\":{\"method\":\"GET\",\"path\":\"/v3/accounting/integration/{integration_id}/tax-codes/{brex_id}\",\"path_params\":{\"integration_id\":\"string\",\"brex_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets tax code"
+  },
+  {
+   "key": "DELETE /v3/accounting/integration/{integration_id}/tax-codes/{brex_id}",
+   "searchable": "DELETE /v3/accounting/integration/{integration_id}/tax-codes/{brex_id} Delete tax code Delete a tax code entirely (across all subsidiaries). Fails if the code belongs to a tax group. brex_id integration_id",
+   "content": "{\"summary\":\"Delete tax code\",\"description\":\"Delete a tax code entirely (across all subsidiaries). Fails if the code belongs to a tax group.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v3/accounting/integration/{integration_id}/tax-codes/{brex_id}\",\"path_params\":{\"integration_id\":\"string\",\"brex_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes tax code"
+  },
+  {
+   "key": "PATCH /v3/accounting/integration/{integration_id}/tax-codes/{brex_id}",
+   "searchable": "PATCH /v3/accounting/integration/{integration_id}/tax-codes/{brex_id} Update tax code Apply per-subsidiary status changes (partial-apply; unlisted subsidiaries unchanged). Name and rate are immutable. brex_id Idempotency-Key integration_id subsidiaries",
+   "content": "{\"summary\":\"Update tax code\",\"description\":\"Apply per-subsidiary status changes (partial-apply; unlisted subsidiaries unchanged). Name and rate are immutable.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v3/accounting/integration/{integration_id}/tax-codes/{brex_id}\",\"path_params\":{\"integration_id\":\"string\",\"brex_id\":\"string\"},\"body\":{\"subsidiaries\":[{\"status\":[\"ENABLED\",\"DISABLED\"],\"subsidiary_id\":\"string\"}]}}}",
+   "hitl": true,
+   "label": "updates tax code"
+  },
+  {
+   "key": "GET /v3/accounting/integration/{integration_id}/tax-groups",
+   "searchable": "GET /v3/accounting/integration/{integration_id}/tax-groups List tax groups List tax groups for the active integration. Each group includes its member tax codes and per-subsidiary enablement. cursor integration_id limit status subsidiary_id",
+   "content": "{\"summary\":\"List tax groups\",\"description\":\"List tax groups for the active integration. Each group includes its member tax codes and per-subsidiary enablement.\",\"api\":{\"method\":\"GET\",\"path\":\"/v3/accounting/integration/{integration_id}/tax-groups\",\"path_params\":{\"integration_id\":\"string\"},\"query\":{\"cursor?\":\"string\",\"limit?\":\"number\",\"status?\":[\"ENABLED\",\"DISABLED\"],\"subsidiary_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists tax groups"
+  },
+  {
+   "key": "POST /v3/accounting/integration/{integration_id}/tax-groups",
+   "searchable": "POST /v3/accounting/integration/{integration_id}/tax-groups Create tax group Create a tax group for a non-native integration from existing tax codes and enable it for the requested subsidiaries. Other subsidiaries default to DISABLED. Native ERP integrations are not eligible because their VAT configuration is owned by the ERP sync. Idempotency-Key integration_id name subsidiary_ids tax_code_ids",
+   "content": "{\"summary\":\"Create tax group\",\"description\":\"Create a tax group for a non-native integration from existing tax codes and enable it for the requested subsidiaries. Other subsidiaries default to DISABLED. Native ERP integrations are not eligible because their VAT configuration is owned by the ERP sync.\",\"api\":{\"method\":\"POST\",\"path\":\"/v3/accounting/integration/{integration_id}/tax-groups\",\"path_params\":{\"integration_id\":\"string\"},\"body\":{\"name\":\"string\",\"subsidiary_ids\":[\"string\"],\"tax_code_ids\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "creates tax group"
+  },
+  {
+   "key": "GET /v3/accounting/integration/{integration_id}/tax-groups/{brex_id}",
+   "searchable": "GET /v3/accounting/integration/{integration_id}/tax-groups/{brex_id} Get tax group Get a single tax group by Brex ID, with its member tax codes and per-subsidiary enablement. Returns 200 even if the group is disabled on every subsidiary. brex_id integration_id",
+   "content": "{\"summary\":\"Get tax group\",\"description\":\"Get a single tax group by Brex ID, with its member tax codes and per-subsidiary enablement. Returns 200 even if the group is disabled on every subsidiary.\",\"api\":{\"method\":\"GET\",\"path\":\"/v3/accounting/integration/{integration_id}/tax-groups/{brex_id}\",\"path_params\":{\"integration_id\":\"string\",\"brex_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets tax group"
+  },
+  {
+   "key": "DELETE /v3/accounting/integration/{integration_id}/tax-groups/{brex_id}",
+   "searchable": "DELETE /v3/accounting/integration/{integration_id}/tax-groups/{brex_id} Delete tax group Delete a tax group entirely (across all subsidiaries). Member tax codes are unaffected. brex_id integration_id",
+   "content": "{\"summary\":\"Delete tax group\",\"description\":\"Delete a tax group entirely (across all subsidiaries). Member tax codes are unaffected.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v3/accounting/integration/{integration_id}/tax-groups/{brex_id}\",\"path_params\":{\"integration_id\":\"string\",\"brex_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes tax group"
+  },
+  {
+   "key": "PATCH /v3/accounting/integration/{integration_id}/tax-groups/{brex_id}",
+   "searchable": "PATCH /v3/accounting/integration/{integration_id}/tax-groups/{brex_id} Update tax group Apply per-subsidiary status changes (partial-apply; unlisted subsidiaries unchanged). Name and membership are immutable. brex_id Idempotency-Key integration_id subsidiaries",
+   "content": "{\"summary\":\"Update tax group\",\"description\":\"Apply per-subsidiary status changes (partial-apply; unlisted subsidiaries unchanged). Name and membership are immutable.\",\"api\":{\"method\":\"PATCH\",\"path\":\"/v3/accounting/integration/{integration_id}/tax-groups/{brex_id}\",\"path_params\":{\"integration_id\":\"string\",\"brex_id\":\"string\"},\"body\":{\"subsidiaries\":[{\"status\":[\"ENABLED\",\"DISABLED\"],\"subsidiary_id\":\"string\"}]}}}",
+   "hitl": true,
+   "label": "updates tax group"
+  },
+  {
+   "key": "GET /v3/accounting/integrations",
+   "searchable": "GET /v3/accounting/integrations List accounting integrations List the account's accounting integrations (active and disabled), each with its subsidiaries and per-subsidiary VAT status. cursor limit status vendor",
+   "content": "{\"summary\":\"List accounting integrations\",\"description\":\"List the account's accounting integrations (active and disabled), each with its subsidiaries and per-subsidiary VAT status.\",\"api\":{\"method\":\"GET\",\"path\":\"/v3/accounting/integrations\",\"query\":{\"cursor?\":\"string\",\"limit?\":\"number\",\"status?\":[\"ACTIVE\",\"DISABLED\"],\"vendor?\":[\"CAMPFIRE\",\"CSV\",\"DUALENTRY\",\"HANOVER_PARK\",\"INKLE\",\"INTACCT\",\"MS365_BC\",\"MS365_FNO\",\"NETSUITE\",\"ORACLE_FUSION\",\"PUZZLE\",\"QBD\",\"QBO\",\"RILLET\",\"SAGE_INTACCT\",\"WORKDAY\",\"XERO\"]}}}",
+   "hitl": false,
+   "label": "lists accounting integrations"
+  },
+  {
+   "key": "GET /v3/accounting/records",
+   "searchable": "GET /v3/accounting/records Query accounting records Query accounting records by IDs or with filters for polling. When building integrations with Brex accounting workflow, use filter-based polling as a fallback mechanism. Suggested cadence is 1 hour.\n\n**For card and reimbursement records:**\nUse `review_status` to filter by accounting workflow stage (e.g., READY_FOR_EXPORT, EXPORTED).\n\n**For bill records:**\nUse `source_type=BILL` with `updated_at[gt]` to poll for updated bill records.\n\n**Filter Constraints:**\n- `review_status` is only supported with CARD and REIMBURSEMENT source types\n\n**Filtering by ERP Posting Date:**\nUse `erp_posting_date[from]` and `erp_posting_date[to]` with ISO 8601 UTC datetimes to retrieve records for a specific accounting period based on their ERP impact date. The range is inclusive. REST clients should convert local accounting period boundaries to UTC before calling this endpoint. cursor erp_posting_date ids limit review_status single_entry source_type updated_at",
+   "content": "{\"summary\":\"Query accounting records\",\"description\":\"Query accounting records by IDs or with filters for polling. When building integrations with Brex accounting workflow, use filter-based polling as a fallback mechanism. Suggested cadence is 1 hour.\\n\\n**For card and reimbursement records:**\\nUse `review_status` to filter by accounting workflow stage (e.g., READY_FOR_EXPORT, EXPORTED).\\n\\n**For bill records:**\\nUse `source_type=BILL` with `updated_at[gt]` to poll for updated bill records.\\n\\n**Filter Constraints:**\\n- `review_status` is only supported with CARD and REIMBURSEMENT source types\\n\\n**Filtering by ERP Posting Date:**\\nUse `erp_posting_date[from]` and `erp_posting_date[to]` with ISO 8601 UTC datetimes to retrieve records for a specific accounting period based on their ERP impact date. The range is inclusive. REST clients should convert local accounting period boundaries to UTC before calling this endpoint.\",\"api\":{\"method\":\"GET\",\"path\":\"/v3/accounting/records\",\"query\":{\"cursor?\":\"string\",\"erp_posting_date?\":{\"from?\":\"string\",\"to?\":\"string\"},\"ids?\":[\"string\"],\"limit?\":\"number\",\"review_status?\":[\"PREPARE\",\"REVIEW\",\"EXPORTED\",\"READY_FOR_EXPORT\"],\"single_entry?\":\"boolean\",\"source_type?\":[\"CARD\",\"REIMBURSEMENT\",\"BILL\"],\"updated_at?\":{\"gt?\":\"string\",\"gte?\":\"string\",\"lt?\":\"string\",\"lte?\":\"string\"}}}}",
+   "hitl": false,
+   "label": "queries accounting records"
+  },
+  {
+   "key": "POST /v3/accounting/records",
+   "searchable": "POST /v3/accounting/records Update accounting records Applies the same field changes to up to 50 non-itemized card or reimbursement accounting records. Omitted fields are preserved. Field changes are applied to the source expense and then materialized to its accounting records. Results report each requested record; successful updates remain when other records fail. accounting_fields accounting_record_ids",
+   "content": "{\"summary\":\"Update accounting records\",\"description\":\"Applies the same field changes to up to 50 non-itemized card or reimbursement accounting records. Omitted fields are preserved. Field changes are applied to the source expense and then materialized to its accounting records. Results report each requested record; successful updates remain when other records fail.\",\"api\":{\"method\":\"POST\",\"path\":\"/v3/accounting/records\",\"body\":{\"accounting_fields\":[{\"bool_value?\":\"boolean\",\"date_value?\":\"string\",\"enum_value?\":\"string\",\"field_id\":\"string\",\"is_deleted?\":\"boolean\",\"number_value?\":\"number\",\"string_value?\":\"string\",\"value_id?\":\"string\"}],\"accounting_record_ids\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "updates accounting records"
+  },
+  {
+   "key": "POST /v3/accounting/records/export-results",
+   "searchable": "POST /v3/accounting/records/export-results Report accounting export results Report export success or failure for accounting records. results",
+   "content": "{\"summary\":\"Report accounting export results\",\"description\":\"Report export success or failure for accounting records.\",\"api\":{\"method\":\"POST\",\"path\":\"/v3/accounting/records/export-results\",\"body\":{\"results\":[[{\"accounting_record_id\":\"string\",\"success\":{\"deep_link_url?\":\"string\",\"reference_id?\":\"string\"}},{\"accounting_record_id\":\"string\",\"failure\":{\"error_message\":\"string\"}}]]}}}",
+   "hitl": true,
+   "label": "reports accounting export results"
+  },
+  {
+   "key": "GET /v3/accounting/records/{record_id}",
+   "searchable": "GET /v3/accounting/records/{record_id} Get accounting record by ID Retrieve a single accounting record by its unique identifier record_id single_entry",
+   "content": "{\"summary\":\"Get accounting record by ID\",\"description\":\"Retrieve a single accounting record by its unique identifier\",\"api\":{\"method\":\"GET\",\"path\":\"/v3/accounting/records/{record_id}\",\"path_params\":{\"record_id\":\"string\"},\"query\":{\"single_entry?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets accounting record by ID"
+  },
+  {
+   "key": "GET /v1/fields",
+   "searchable": "GET /v1/fields List custom fields List custom fields under the same account field_id[] cursor limit",
+   "content": "{\"summary\":\"List custom fields\",\"description\":\"List custom fields under the same account\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/fields\",\"query\":{\"field_id[]?\":[\"string\"],\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists custom fields"
+  },
+  {
+   "key": "POST /v1/fields",
+   "searchable": "POST /v1/fields Create a custom field Create a custom field Idempotency-Key name group remote_id integration_id is_disabled",
+   "content": "{\"summary\":\"Create a custom field\",\"description\":\"Create a custom field\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/fields\",\"body\":{\"name\":\"string\",\"group\":{},\"remote_id?\":\"string\",\"integration_id?\":\"string\",\"is_disabled?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "creates a custom field"
+  },
+  {
+   "key": "GET /v1/fields/{field_id}/values",
+   "searchable": "GET /v1/fields/{field_id}/values List custom field values List values under the same custom field field_id brex_id[] value_id[] remote_id[] cursor limit value",
+   "content": "{\"summary\":\"List custom field values\",\"description\":\"List values under the same custom field\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/fields/{field_id}/values\",\"path_params\":{\"field_id\":\"string\"},\"query\":{\"brex_id[]?\":[\"string\"],\"value_id[]?\":[\"string\"],\"remote_id[]?\":[\"string\"],\"cursor?\":\"string\",\"limit?\":\"integer\",\"value?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists custom field values"
+  },
+  {
+   "key": "PUT /v1/fields/{field_id}/values",
+   "searchable": "PUT /v1/fields/{field_id}/values Update custom field values Update custom field values (up to 1000 values at once) for a specific field field_id items",
+   "content": "{\"summary\":\"Update custom field values\",\"description\":\"Update custom field values (up to 1000 values at once) for a specific field\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/fields/{field_id}/values\",\"path_params\":{\"field_id\":\"string\"},\"body\":{\"items\":[[{\"brex_id\":\"string\",\"data\":{\"value?\":\"string\",\"is_disabled?\":\"boolean\"}},{\"value_id\":\"string\",\"data\":{\"value?\":\"string\",\"is_disabled?\":\"boolean\"}},{\"remote_id\":\"string\",\"data\":{\"value?\":\"string\",\"is_disabled?\":\"boolean\"}}]]}}}",
+   "hitl": true,
+   "label": "updates custom field values"
+  },
+  {
+   "key": "POST /v1/fields/{field_id}/values",
+   "searchable": "POST /v1/fields/{field_id}/values Create custom field values Create custom field values (up to 1000 values at once) for a specific field field_id Idempotency-Key items",
+   "content": "{\"summary\":\"Create custom field values\",\"description\":\"Create custom field values (up to 1000 values at once) for a specific field\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/fields/{field_id}/values\",\"path_params\":{\"field_id\":\"string\"},\"body\":{\"items\":[{\"value\":\"string\",\"value_id?\":\"string\",\"remote_id?\":\"string\",\"is_disabled?\":\"boolean\"}]}}}",
+   "hitl": true,
+   "label": "creates custom field values"
+  },
+  {
+   "key": "DELETE /v1/fields/{field_id}/values",
+   "searchable": "DELETE /v1/fields/{field_id}/values Delete custom field values Delete custom field values (up to 1000 values at once) for a specific field field_id items",
+   "content": "{\"summary\":\"Delete custom field values\",\"description\":\"Delete custom field values (up to 1000 values at once) for a specific field\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/fields/{field_id}/values\",\"path_params\":{\"field_id\":\"string\"},\"body\":{\"items\":[[{\"brex_id\":\"string\"},{\"value_id\":\"string\"},{\"remote_id\":\"string\"}]]}}}",
+   "hitl": true,
+   "label": "deletes custom field values"
+  },
+  {
+   "key": "GET /v1/fields/{field_id}/values/{brex_id}",
+   "searchable": "GET /v1/fields/{field_id}/values/{brex_id} Get a field value Get a field value by field ID and field value ID field_id brex_id",
+   "content": "{\"summary\":\"Get a field value\",\"description\":\"Get a field value by field ID and field value ID\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/fields/{field_id}/values/{brex_id}\",\"path_params\":{\"field_id\":\"string\",\"brex_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a field value"
+  },
+  {
+   "key": "GET /v1/fields/{id}",
+   "searchable": "GET /v1/fields/{id} Get custom field Get a custom field by Brex ID id",
+   "content": "{\"summary\":\"Get custom field\",\"description\":\"Get a custom field by Brex ID\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/fields/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets custom field"
+  },
+  {
+   "key": "PUT /v1/fields/{id}",
+   "searchable": "PUT /v1/fields/{id} Update a custom field Update a field by ID id name is_disabled",
+   "content": "{\"summary\":\"Update a custom field\",\"description\":\"Update a field by ID\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/fields/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"name?\":\"string\",\"is_disabled?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "updates a custom field"
+  },
+  {
+   "key": "DELETE /v1/fields/{id}",
+   "searchable": "DELETE /v1/fields/{id} Delete a custom field Delete a custom field by Brex ID id",
+   "content": "{\"summary\":\"Delete a custom field\",\"description\":\"Delete a custom field by Brex ID\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/fields/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a custom field"
+  },
+  {
+   "key": "GET /v1/trips",
+   "searchable": "GET /v1/trips List trips Lists trips according to the filters passed in the query string. cursor limit last_updated_after load_custom_fields",
+   "content": "{\"summary\":\"List trips\",\"description\":\"Lists trips according to the filters passed in the query string.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/trips\",\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\",\"last_updated_after?\":\"string\",\"load_custom_fields?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists trips"
+  },
+  {
+   "key": "GET /v1/trips/{trip_id}",
+   "searchable": "GET /v1/trips/{trip_id} Get trip Retrieves a trip by ID. trip_id load_custom_fields",
+   "content": "{\"summary\":\"Get trip\",\"description\":\"Retrieves a trip by ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/trips/{trip_id}\",\"path_params\":{\"trip_id\":\"string\"},\"query\":{\"load_custom_fields?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets trip"
+  },
+  {
+   "key": "GET /v1/trips/{trip_id}/bookings",
+   "searchable": "GET /v1/trips/{trip_id}/bookings List trip bookings Lists the bookings within a trip. cursor limit load_custom_fields trip_id",
+   "content": "{\"summary\":\"List trip bookings\",\"description\":\"Lists the bookings within a trip.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/trips/{trip_id}/bookings\",\"path_params\":{\"trip_id\":\"string\"},\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\",\"load_custom_fields?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists trip bookings"
+  },
+  {
+   "key": "GET /v1/trips/{trip_id}/bookings/{booking_id}",
+   "searchable": "GET /v1/trips/{trip_id}/bookings/{booking_id} Get booking Retrieves a booking by trip and booking ID. trip_id booking_id load_custom_fields",
+   "content": "{\"summary\":\"Get booking\",\"description\":\"Retrieves a booking by trip and booking ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/trips/{trip_id}/bookings/{booking_id}\",\"path_params\":{\"trip_id\":\"string\",\"booking_id\":\"string\"},\"query\":{\"load_custom_fields?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets booking"
+  },
+  {
+   "key": "GET /v1/webhooks",
+   "searchable": "GET /v1/webhooks List Webhooks List the webhooks you have registered cursor limit",
+   "content": "{\"summary\":\"List Webhooks\",\"description\":\"List the webhooks you have registered\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/webhooks\",\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists webhooks"
+  },
+  {
+   "key": "POST /v1/webhooks",
+   "searchable": "POST /v1/webhooks Register Webhook Register an endpoint to start receiving selected webhook events Idempotency-Key url group_id event_types",
+   "content": "{\"summary\":\"Register Webhook\",\"description\":\"Register an endpoint to start receiving selected webhook events\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/webhooks\",\"body\":{\"url\":\"string\",\"group_id?\":\"string\",\"event_types\":[[\"REFERRAL_CREATED\",\"REFERRAL_ACTIVATED\",\"REFERRAL_APPLICATION_STATUS_CHANGED\",\"TRANSFER_PROCESSED\",\"TRANSFER_FAILED\",\"EXPENSE_PAYMENT_UPDATED\",\"USER_UPDATED\",\"EMBEDDED_CARD_TRANSACTION_UPDATED\",\"EMBEDDED_CARD_UPDATED\",\"EMBEDDED_ACCOUNT_UPDATED\",\"EMBEDDED_CARD_SHIPPING_UPDATED\",\"EMBEDDED_DISPUTE_UPDATED\",\"PARTNERSHIP_INTEGRATION_CONNECTION_UPDATED\",\"EMBEDDED_CARD_AUTHORIZATION\",\"EMBEDDED_FRAUD_ALERT\",\"EMBEDDED_BILLING_GROUP_UPDATED\",\"EMBEDDED_LEGAL_ENTITY_UPDATED\",\"EMBEDDED_BILLING_STATEMENT_UPDATED\",\"EMBEDDED_USER_STATUS_UPDATED\",\"ACCOUNTING_RECORD_READY_FOR_EXPORT\"]]}}}",
+   "hitl": true,
+   "label": "registers webhook"
+  },
+  {
+   "key": "GET /v1/webhooks/groups",
+   "searchable": "GET /v1/webhooks/groups List Webhook Groups Lists webhook groups. cursor limit",
+   "content": "{\"summary\":\"List Webhook Groups\",\"description\":\"Lists webhook groups.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/webhooks/groups\",\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists webhook groups"
+  },
+  {
+   "key": "POST /v1/webhooks/groups",
+   "searchable": "POST /v1/webhooks/groups Create Webhook Group Creates a webhook group. Idempotency-Key name",
+   "content": "{\"summary\":\"Create Webhook Group\",\"description\":\"Creates a webhook group.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/webhooks/groups\",\"body\":{\"name\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates webhook group"
+  },
+  {
+   "key": "GET /v1/webhooks/groups/{id}",
+   "searchable": "GET /v1/webhooks/groups/{id} Get Webhook Group Gets a webhook group. id",
+   "content": "{\"summary\":\"Get Webhook Group\",\"description\":\"Gets a webhook group.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/webhooks/groups/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets webhook group"
+  },
+  {
+   "key": "DELETE /v1/webhooks/groups/{id}",
+   "searchable": "DELETE /v1/webhooks/groups/{id} Delete Webhook Group Deletes a webhook group and all its members. id",
+   "content": "{\"summary\":\"Delete Webhook Group\",\"description\":\"Deletes a webhook group and all its members.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/webhooks/groups/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes webhook group"
+  },
+  {
+   "key": "POST /v1/webhooks/groups/{id}/add_members",
+   "searchable": "POST /v1/webhooks/groups/{id}/add_members Add Webhook Group Members Adds members to webhook groups. id members",
+   "content": "{\"summary\":\"Add Webhook Group Members\",\"description\":\"Adds members to webhook groups.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/webhooks/groups/{id}/add_members\",\"path_params\":{\"id\":\"string\"},\"body\":{\"members\":[{\"member_type\":{},\"member_id\":\"string\"}]}}}",
+   "hitl": true,
+   "label": "adds webhook group members"
+  },
+  {
+   "key": "GET /v1/webhooks/groups/{id}/members",
+   "searchable": "GET /v1/webhooks/groups/{id}/members List Webhook Group Members Lists the members currently in the specified webhook group. cursor limit id",
+   "content": "{\"summary\":\"List Webhook Group Members\",\"description\":\"Lists the members currently in the specified webhook group.\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/webhooks/groups/{id}/members\",\"path_params\":{\"id\":\"string\"},\"query\":{\"cursor?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists webhook group members"
+  },
+  {
+   "key": "POST /v1/webhooks/groups/{id}/remove_members",
+   "searchable": "POST /v1/webhooks/groups/{id}/remove_members Remove Webhook Group Members Removes members from webhook groups. id members",
+   "content": "{\"summary\":\"Remove Webhook Group Members\",\"description\":\"Removes members from webhook groups.\",\"api\":{\"method\":\"POST\",\"path\":\"/v1/webhooks/groups/{id}/remove_members\",\"path_params\":{\"id\":\"string\"},\"body\":{\"members\":[{\"member_type\":{},\"member_id\":\"string\"}]}}}",
+   "hitl": true,
+   "label": "removes webhook group members"
+  },
+  {
+   "key": "GET /v1/webhooks/secrets",
+   "searchable": "GET /v1/webhooks/secrets List Webhook Secrets \nThis endpoint returns a set of webhook signing secrets used to validate the webhook.\nUsually only one key will be returned in the response. After key rotation, this endpoint will return two keys:\nthe new key, and the key that will be revoked soon. There will also be two signatures in the 'Webhook-Signature' request header.\nYour application should use all keys available to validate the webhook request. If validation passes for any\nof the keys returned, the webhook payload is valid.",
+   "content": "{\"summary\":\"List Webhook Secrets\",\"description\":\"\\nThis endpoint returns a set of webhook signing secrets used to validate the webhook.\\nUsually only one key will be returned in the response. After key rotation, this endpoint will return two keys:\\nthe new key, and the key that will be revoked soon. There will also be two signatures in the 'Webhook-Signature' request header.\\nYour application should use all keys available to validate the webhook request. If validation passes for any\\nof the keys returned, the webhook payload is valid.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/webhooks/secrets\"}}",
+   "hitl": false,
+   "label": "lists webhook secrets"
+  },
+  {
+   "key": "GET /v1/webhooks/{id}",
+   "searchable": "GET /v1/webhooks/{id} Get Webhook Get details of a webhook id",
+   "content": "{\"summary\":\"Get Webhook\",\"description\":\"Get details of a webhook\",\"api\":{\"method\":\"GET\",\"path\":\"/v1/webhooks/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets webhook"
+  },
+  {
+   "key": "PUT /v1/webhooks/{id}",
+   "searchable": "PUT /v1/webhooks/{id} Update Webhook Update a webhook.\nYou can update the endpoint url, event types that the endpoint receives, or temporarily deactivate the webhook.\n id url group_id event_types status",
+   "content": "{\"summary\":\"Update Webhook\",\"description\":\"Update a webhook.\\nYou can update the endpoint url, event types that the endpoint receives, or temporarily deactivate the webhook.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/v1/webhooks/{id}\",\"path_params\":{\"id\":\"string\"},\"body\":{\"url\":\"string\",\"group_id?\":\"string\",\"event_types\":[[\"REFERRAL_CREATED\",\"REFERRAL_ACTIVATED\",\"REFERRAL_APPLICATION_STATUS_CHANGED\",\"TRANSFER_PROCESSED\",\"TRANSFER_FAILED\",\"EXPENSE_PAYMENT_UPDATED\",\"USER_UPDATED\",\"EMBEDDED_CARD_TRANSACTION_UPDATED\",\"EMBEDDED_CARD_UPDATED\",\"EMBEDDED_ACCOUNT_UPDATED\",\"EMBEDDED_CARD_SHIPPING_UPDATED\",\"EMBEDDED_DISPUTE_UPDATED\",\"PARTNERSHIP_INTEGRATION_CONNECTION_UPDATED\",\"EMBEDDED_CARD_AUTHORIZATION\",\"EMBEDDED_FRAUD_ALERT\",\"EMBEDDED_BILLING_GROUP_UPDATED\",\"EMBEDDED_LEGAL_ENTITY_UPDATED\",\"EMBEDDED_BILLING_STATEMENT_UPDATED\",\"EMBEDDED_USER_STATUS_UPDATED\",\"ACCOUNTING_RECORD_READY_FOR_EXPORT\"]],\"status\":{}}}}",
+   "hitl": true,
+   "label": "updates webhook"
+  },
+  {
+   "key": "DELETE /v1/webhooks/{id}",
+   "searchable": "DELETE /v1/webhooks/{id} Unregister Webhook Unregister a webhook if you want to stop receiving webhook events id",
+   "content": "{\"summary\":\"Unregister Webhook\",\"description\":\"Unregister a webhook if you want to stop receiving webhook events\",\"api\":{\"method\":\"DELETE\",\"path\":\"/v1/webhooks/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "unregisters webhook"
+  }
+ ]
+}

@@ -1,0 +1,368 @@
+---
+openapi: 3.1.0
+info:
+  title: 'WhatsApp Business Account - Migration Intent Details API'
+  version: v25.0
+  description: |
+    API for retrieving WhatsApp Business Account migration intent details and status information.
+    This endpoint allows solution partners to retrieve comprehensive information about their
+    WhatsApp Business Account migration intents, including current status and migration details.
+  termsOfService: https://developers.facebook.com/terms
+  contact:
+    name: WhatsApp Business Messaging Team
+    url: https://developers.facebook.com/support
+  license:
+    name: Meta Platform Terms
+    url: https://developers.facebook.com/terms
+servers:
+  - 
+    url: https://graph.facebook.com
+    description: Production Graph API server
+tags:
+  - 
+    name: Migration Intent
+    description: >
+      APIs for retrieving WhatsApp Business
+      Account migration intent details
+paths:
+  /{Version}/{Migration-Intent-ID}:
+    get:
+      responses:
+        200:
+          description: >
+            Successfully retrieved migration intent
+            details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WhatsAppBusinessAccountMigrationIntent'
+              examples:
+                initiated_migration:
+                  summary: Initiated migration intent
+                  value:
+                    id: '1234567890123456'
+                    status: INITIATED
+                    destination_waba:
+                      id: '2345678901234567'
+                    solution:
+                      id: '3456789012345678'
+                    waba:
+                      id: '4567890123456789'
+                accepted_migration:
+                  summary: Accepted migration intent
+                  value:
+                    id: '2345678901234567'
+                    status: ACCEPTED
+                    destination_waba:
+                      id: '3456789012345678'
+                    solution:
+                      id: '4567890123456789'
+                    waba:
+                      id: '5678901234567890'
+                completed_migration:
+                  summary: Completed migration intent
+                  value:
+                    id: '3456789012345678'
+                    status: COMPLETED
+                    destination_waba:
+                      id: '4567890123456789'
+                    solution:
+                      id: '5678901234567890'
+                    waba:
+                      id: '6789012345678901'
+        400:
+          description: 'Bad Request - Invalid parameters or malformed request'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: 'Invalid parameter: Migration-Intent-ID must be a valid numeric string'
+                  type: OAuthException
+                  code: 100
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+        401:
+          description: 'Unauthorized - Invalid or missing access token'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: Invalid OAuth access token
+                  type: OAuthException
+                  code: 190
+                  error_subcode: 463
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+        403:
+          description: 'Forbidden - Insufficient permissions or access denied'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    Your app doesn't have permission to
+                    access this migration intent
+                  type: OAuthException
+                  code: 200
+                  error_subcode: 1349174
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+                  error_user_title: Permission Denied
+                  error_user_msg: >
+                    Your app doesn't have permission to
+                    access this resource
+        404:
+          description: 'Not Found - Migration Intent ID does not exist or is not accessible'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: Migration Intent not found
+                  type: GraphMethodException
+                  code: 803
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+        422:
+          description: 'Unprocessable Entity - Request parameters are valid but cannot be processed'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    The requested fields are not available
+                    for this migration intent
+                  type: GraphMethodException
+                  code: 100
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+        500:
+          description: 'Internal Server Error - Unexpected server error'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphAPIError'
+              example:
+                error:
+                  message: >
+                    An unexpected error occurred. Please
+                    retry your request
+                  type: GraphMethodException
+                  code: 2
+                  fbtrace_id: AXsgnV2Cm3ZMGF3dF_cfYIn
+                  is_transient: true
+      summary: Get Migration Intent Details
+      description: |
+        Retrieve comprehensive details about a WhatsApp Business Account migration intent,
+        including its current status and migration information.
+        
+        **Use Cases:**
+        - Monitor migration intent lifecycle and status changes
+        - Verify migration intent configuration and current state
+        - Check migration progress and completion status
+        - Retrieve migration intent details for business workflows
+        
+        **Rate Limiting:**
+        Standard Graph API rate limits apply. Use appropriate retry logic with exponential backoff.
+        
+        **Caching:**
+        Migration intent details can be cached for short periods, but status information may change
+        frequently during migration processes. Implement appropriate cache invalidation strategies.
+      operationId: getMigrationIntentDetails
+      tags:
+        - Migration Intent
+      parameters:
+        - 
+          name: User-Agent
+          in: header
+          description: >
+            The user agent string identifying the
+            client software making the request.
+          required: false
+          schema:
+            type: string
+            default: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            example: >
+              Meta-Business-Messaging-OpenAPI/1.0.0;spec=2025-10-21
+            pattern: '^[a-zA-Z0-9\-_]+\/[0-9]+\.[0-9]+\.[0-9]+(;[a-zA-Z0-9\-=\.]+)?(\s+[a-zA-Z0-9\-_]+\/[0-9\-\.]+)?$'
+        - 
+          name: Authorization
+          in: header
+          description: |
+            Bearer token for API authentication. This should be a valid access token obtained through the appropriate OAuth flow or system user token.
+          required: true
+          schema:
+            type: string
+            example: Bearer EAABwzLixnjYBOzYmNMJJGfHq9DgNh...
+            pattern: '^Bearer\s+[A-Za-z0-9\-_.]+.*$'
+        - 
+          name: Version
+          in: path
+          description: |
+            Graph API version to use for this request. Determines the API behavior and available features.
+          required: true
+          schema:
+            type: string
+            pattern: '^v[0-9]+\.[0-9]+$'
+          example: v25.0
+        - 
+          name: Migration-Intent-ID
+          in: path
+          description: |
+            Your Migration Intent ID. This ID is provided when you create the migration intent
+            and can be found through migration management APIs.
+          required: true
+          schema:
+            type: string
+            pattern: '^[0-9]+$'
+          example: '1234567890123456'
+        - 
+          name: fields
+          in: query
+          description: |
+            Comma-separated list of fields to include in the response. If not specified,
+            default fields will be returned (solution, status, destination_waba).
+            Available fields: id, status, destination_waba, solution, waba
+          required: false
+          schema:
+            type: string
+          example: id,status
+components:
+  schemas:
+    WhatsAppBusinessAccountMigrationIntent:
+      type: object
+      description: >
+        WhatsApp Business Account migration
+        intent details and status
+      required:
+        - id
+        - status
+      properties:
+        id:
+          type: string
+          description: >
+            Unique identifier for the migration
+            intent
+          example: '1234567890123456'
+        status:
+          $ref: '#/components/schemas/WhatsAppBusinessAccountMigrationStatus'
+        destination_waba:
+          type: object
+          description: >
+            Destination WhatsApp Business Account
+            for the migration
+          properties:
+            id:
+              type: string
+              description: >
+                Unique identifier for the destination
+                WABA
+              example: '2345678901234567'
+        solution:
+          type: object
+          description: >
+            Multi-Partner Solution associated with
+            the migration intent
+          properties:
+            id:
+              type: string
+              description: Unique identifier for the solution
+              example: '3456789012345678'
+        waba:
+          type: object
+          description: >
+            Source WhatsApp Business Account for the
+            migration
+          properties:
+            id:
+              type: string
+              description: Unique identifier for the source WABA
+              example: '4567890123456789'
+    WhatsAppBusinessAccountMigrationStatus:
+      type: string
+      description: >
+        Current status of the WhatsApp Business
+        Account migration intent
+      example: INITIATED
+      enum:
+        - ACCEPTED
+        - COMPLETED
+        - FAILED
+        - FAILED_TO_COMPLETE
+        - IN_PROGRESS
+        - INITIATED
+        - READY_TO_COMPLETE
+        - REJECTED
+    GraphAPIError:
+      type: object
+      description: Standard Graph API error response
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          required:
+            - message
+            - type
+            - code
+          properties:
+            message:
+              type: string
+              description: Human-readable error message
+              example: Invalid parameter
+            type:
+              type: string
+              description: Error category type
+              example: OAuthException
+            code:
+              type: integer
+              description: Numeric error code
+              example: 100
+            error_subcode:
+              type: integer
+              description: >
+                More specific error subcode when
+                available
+              example: 33
+            fbtrace_id:
+              type: string
+              description: >
+                Unique identifier for debugging and
+                support requests with Meta
+              example: AXsgnV2Cm3ZMGF3dF_cfYIn
+            is_transient:
+              type: boolean
+              description: >
+                Indicates whether this error is
+                temporary and the request should be
+                retried
+              example: false
+            error_user_title:
+              type: string
+              description: >
+                User-friendly error title for display
+                purposes
+              example: Permission Denied
+            error_user_msg:
+              type: string
+              description: >
+                User-friendly error message for display
+                purposes
+              example: >
+                Your app doesn't have permission to
+                access this resource
+  securitySchemes:
+    bearerAuth:
+      type: http
+      description: |
+        System user access token with whatsapp_business_management permission. Format: Bearer YOUR_SYSTEM_USER_ACCESS_TOKEN
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - 
+    bearerAuth: [ ]

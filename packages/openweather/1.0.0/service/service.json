@@ -1,0 +1,144 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.openweathermap.org",
+  "version": "2.5 / 3.0 / 4.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.openweathermap.org"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "query",
+  "name": "appid"
+ },
+ "documents": [
+  {
+   "key": "GET /data/2.5/weather",
+   "searchable": "GET /data/2.5/weather Get current weather for a location Current weather data for one place. Give the place as lat and lon (recommended), or with one of the deprecated built-in geocoder parameters q, id or zip, which still work but get no fixes. The answer is JSON by default; the mode parameter (xml, html) is left out here. lat lon q id zip units lang",
+   "content": "{\"summary\":\"Get current weather for a location\",\"description\":\"Current weather data for one place. Give the place as lat and lon (recommended), or with one of the deprecated built-in geocoder parameters q, id or zip, which still work but get no fixes. The answer is JSON by default; the mode parameter (xml, html) is left out here.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/2.5/weather\",\"query\":{\"lat?\":\"number\",\"lon?\":\"number\",\"q?\":\"string\",\"id?\":\"integer\",\"zip?\":\"string\",\"units?\":[\"standard\",\"metric\",\"imperial\"],\"lang?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets current weather for a location"
+  },
+  {
+   "key": "GET /data/2.5/forecast",
+   "searchable": "GET /data/2.5/forecast Get the 5 day / 3 hour forecast for a location Forecast for 5 days with data every 3 hours. Give the place as lat and lon (recommended), or with one of the deprecated built-in geocoder parameters q, id or zip, which still work but get no fixes. The answer is JSON by default; the mode parameter (xml, html) is left out here. lat lon q id zip cnt units lang",
+   "content": "{\"summary\":\"Get the 5 day / 3 hour forecast for a location\",\"description\":\"Forecast for 5 days with data every 3 hours. Give the place as lat and lon (recommended), or with one of the deprecated built-in geocoder parameters q, id or zip, which still work but get no fixes. The answer is JSON by default; the mode parameter (xml, html) is left out here.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/2.5/forecast\",\"query\":{\"lat?\":\"number\",\"lon?\":\"number\",\"q?\":\"string\",\"id?\":\"integer\",\"zip?\":\"string\",\"cnt?\":\"integer\",\"units?\":[\"standard\",\"metric\",\"imperial\"],\"lang?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the 5 day / 3 hour forecast for a location"
+  },
+  {
+   "key": "GET /data/3.0/onecall",
+   "searchable": "GET /data/3.0/onecall Get current weather, forecasts and alerts (One Call 3.0) One Call 3.0 (deprecated by OpenWeather; One Call 4.0 is recommended for new work). Returns in one answer: current weather, minute forecast for 1 hour, hourly forecast for 48 hours, daily forecast for 8 days and government weather alerts. Use exclude to drop parts; exclude=current,minutely,hourly,daily returns alerts only. Needs the One Call API subscription. lat lon exclude units lang",
+   "content": "{\"summary\":\"Get current weather, forecasts and alerts (One Call 3.0)\",\"description\":\"One Call 3.0 (deprecated by OpenWeather; One Call 4.0 is recommended for new work). Returns in one answer: current weather, minute forecast for 1 hour, hourly forecast for 48 hours, daily forecast for 8 days and government weather alerts. Use exclude to drop parts; exclude=current,minutely,hourly,daily returns alerts only. Needs the One Call API subscription.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/3.0/onecall\",\"query\":{\"lat\":\"number\",\"lon\":\"number\",\"exclude?\":\"string\",\"units?\":[\"standard\",\"metric\",\"imperial\"],\"lang?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets current weather, forecasts and alerts (One Call 3.0)"
+  },
+  {
+   "key": "GET /data/3.0/onecall/timemachine",
+   "searchable": "GET /data/3.0/onecall/timemachine Get weather for one past or near-future timestamp (One Call 3.0) One Call 3.0 (deprecated). Weather for a single timestamp, available from 1 January 1979 up to 4 days ahead. Each answer holds data for one timestamp only. Needs the One Call API subscription. lat lon dt units lang",
+   "content": "{\"summary\":\"Get weather for one past or near-future timestamp (One Call 3.0)\",\"description\":\"One Call 3.0 (deprecated). Weather for a single timestamp, available from 1 January 1979 up to 4 days ahead. Each answer holds data for one timestamp only. Needs the One Call API subscription.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/3.0/onecall/timemachine\",\"query\":{\"lat\":\"number\",\"lon\":\"number\",\"dt\":\"integer\",\"units?\":[\"standard\",\"metric\",\"imperial\"],\"lang?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets weather for one past or near-future timestamp (One Call 3.0)"
+  },
+  {
+   "key": "GET /data/3.0/onecall/day_summary",
+   "searchable": "GET /data/3.0/onecall/day_summary Get aggregated weather for one day (One Call 3.0) One Call 3.0 (deprecated). Aggregated weather data for one date, available from 2 January 1979 up to 1.5 years ahead. Needs the One Call API subscription. lat lon date tz units lang",
+   "content": "{\"summary\":\"Get aggregated weather for one day (One Call 3.0)\",\"description\":\"One Call 3.0 (deprecated). Aggregated weather data for one date, available from 2 January 1979 up to 1.5 years ahead. Needs the One Call API subscription.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/3.0/onecall/day_summary\",\"query\":{\"lat\":\"number\",\"lon\":\"number\",\"date\":\"string\",\"tz?\":\"string\",\"units?\":[\"standard\",\"metric\",\"imperial\"],\"lang?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets aggregated weather for one day (One Call 3.0)"
+  },
+  {
+   "key": "GET /data/3.0/onecall/overview",
+   "searchable": "GET /data/3.0/onecall/overview Get a written weather overview for today or tomorrow (One Call 3.0) One Call 3.0 (deprecated). A human-readable AI weather summary for today or tomorrow. Needs the One Call API subscription. lat lon date units",
+   "content": "{\"summary\":\"Get a written weather overview for today or tomorrow (One Call 3.0)\",\"description\":\"One Call 3.0 (deprecated). A human-readable AI weather summary for today or tomorrow. Needs the One Call API subscription.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/3.0/onecall/overview\",\"query\":{\"lat\":\"number\",\"lon\":\"number\",\"date?\":\"string\",\"units?\":[\"standard\",\"metric\",\"imperial\"]}}}",
+   "hitl": false,
+   "label": "gets a written weather overview for today or tomorrow (One Call 3.0)"
+  },
+  {
+   "key": "GET /data/4.0/onecall/current",
+   "searchable": "GET /data/4.0/onecall/current Get current weather (One Call 4.0) One Call 4.0. Current conditions for a location, one record. Needs the One Call API subscription. Errors: 400 invalid parameters, 401 bad key, 404 no data, 429 quota exceeded. lat lon units lang",
+   "content": "{\"summary\":\"Get current weather (One Call 4.0)\",\"description\":\"One Call 4.0. Current conditions for a location, one record. Needs the One Call API subscription. Errors: 400 invalid parameters, 401 bad key, 404 no data, 429 quota exceeded.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/4.0/onecall/current\",\"query\":{\"lat\":\"number\",\"lon\":\"number\",\"units?\":[\"standard\",\"metric\",\"imperial\"],\"lang?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets current weather (One Call 4.0)"
+  },
+  {
+   "key": "GET /data/4.0/onecall/timeline/1min",
+   "searchable": "GET /data/4.0/onecall/timeline/1min Get the minute-by-minute forecast for the next hour (One Call 4.0) One Call 4.0. Minute forecast for the next 60 minutes, up to 60 records. Needs the One Call API subscription. lat lon units lang",
+   "content": "{\"summary\":\"Get the minute-by-minute forecast for the next hour (One Call 4.0)\",\"description\":\"One Call 4.0. Minute forecast for the next 60 minutes, up to 60 records. Needs the One Call API subscription.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/4.0/onecall/timeline/1min\",\"query\":{\"lat\":\"number\",\"lon\":\"number\",\"units?\":[\"standard\",\"metric\",\"imperial\"],\"lang?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the minute-by-minute forecast for the next hour (One Call 4.0)"
+  },
+  {
+   "key": "GET /data/4.0/onecall/timeline/15min",
+   "searchable": "GET /data/4.0/onecall/timeline/15min Get the 15-minute forecast for the next 48 hours (One Call 4.0) One Call 4.0. 15-minute steps for the next 48 hours, up to 50 records per answer. When more records exist the answer carries a ready-made next (and prev) URL; each such request counts as a separate call. Needs the One Call API subscription. lat lon start units lang",
+   "content": "{\"summary\":\"Get the 15-minute forecast for the next 48 hours (One Call 4.0)\",\"description\":\"One Call 4.0. 15-minute steps for the next 48 hours, up to 50 records per answer. When more records exist the answer carries a ready-made next (and prev) URL; each such request counts as a separate call. Needs the One Call API subscription.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/4.0/onecall/timeline/15min\",\"query\":{\"lat\":\"number\",\"lon\":\"number\",\"start?\":\"string\",\"units?\":[\"standard\",\"metric\",\"imperial\"],\"lang?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the 15-minute forecast for the next 48 hours (One Call 4.0)"
+  },
+  {
+   "key": "GET /data/4.0/onecall/timeline/1h",
+   "searchable": "GET /data/4.0/onecall/timeline/1h Get the hourly weather timeline, past and forecast (One Call 4.0) One Call 4.0. Hourly records, up to 20 per answer, covering 47+ years of history and 48 hours of forecast. The answer carries next and prev URLs when more records exist in that direction; each such request counts as a separate call. Needs the One Call API subscription. lat lon start units lang",
+   "content": "{\"summary\":\"Get the hourly weather timeline, past and forecast (One Call 4.0)\",\"description\":\"One Call 4.0. Hourly records, up to 20 per answer, covering 47+ years of history and 48 hours of forecast. The answer carries next and prev URLs when more records exist in that direction; each such request counts as a separate call. Needs the One Call API subscription.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/4.0/onecall/timeline/1h\",\"query\":{\"lat\":\"number\",\"lon\":\"number\",\"start?\":\"string\",\"units?\":[\"standard\",\"metric\",\"imperial\"],\"lang?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the hourly weather timeline, past and forecast (One Call 4.0)"
+  },
+  {
+   "key": "GET /data/4.0/onecall/timeline/1day",
+   "searchable": "GET /data/4.0/onecall/timeline/1day Get the daily weather timeline, past and forecast (One Call 4.0) One Call 4.0. Daily records, up to 10 per answer, covering 47+ years of history and up to 1.5 years ahead. The answer carries next and prev URLs when more records exist in that direction; each such request counts as a separate call. Needs the One Call API subscription. lat lon start units lang",
+   "content": "{\"summary\":\"Get the daily weather timeline, past and forecast (One Call 4.0)\",\"description\":\"One Call 4.0. Daily records, up to 10 per answer, covering 47+ years of history and up to 1.5 years ahead. The answer carries next and prev URLs when more records exist in that direction; each such request counts as a separate call. Needs the One Call API subscription.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/4.0/onecall/timeline/1day\",\"query\":{\"lat\":\"number\",\"lon\":\"number\",\"start?\":\"string\",\"units?\":[\"standard\",\"metric\",\"imperial\"],\"lang?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the daily weather timeline, past and forecast (One Call 4.0)"
+  },
+  {
+   "key": "GET /data/4.0/onecall/alert/{alert_id}",
+   "searchable": "GET /data/4.0/onecall/alert/{alert_id} Get the details of a weather alert (One Call 4.0) One Call 4.0. Full information for one government weather alert. Alert IDs come from the alerts arrays of the other One Call 4.0 answers. Alerts are in English by default; some agencies publish only in a local language. Needs the One Call API subscription. alert_id",
+   "content": "{\"summary\":\"Get the details of a weather alert (One Call 4.0)\",\"description\":\"One Call 4.0. Full information for one government weather alert. Alert IDs come from the alerts arrays of the other One Call 4.0 answers. Alerts are in English by default; some agencies publish only in a local language. Needs the One Call API subscription.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/4.0/onecall/alert/{alert_id}\",\"path_params\":{\"alert_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the details of a weather alert (One Call 4.0)"
+  },
+  {
+   "key": "GET /geo/1.0/direct",
+   "searchable": "GET /geo/1.0/direct Find coordinates for a place name Direct geocoding: turns a city name (optionally with state and country) into coordinates; up to 5 matching locations are returned. q limit",
+   "content": "{\"summary\":\"Find coordinates for a place name\",\"description\":\"Direct geocoding: turns a city name (optionally with state and country) into coordinates; up to 5 matching locations are returned.\",\"api\":{\"method\":\"GET\",\"path\":\"/geo/1.0/direct\",\"query\":{\"q\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "finds coordinates for a place name"
+  },
+  {
+   "key": "GET /geo/1.0/zip",
+   "searchable": "GET /geo/1.0/zip Find coordinates for a zip or post code Geocoding by zip/post code: returns the coordinates of the area. zip",
+   "content": "{\"summary\":\"Find coordinates for a zip or post code\",\"description\":\"Geocoding by zip/post code: returns the coordinates of the area.\",\"api\":{\"method\":\"GET\",\"path\":\"/geo/1.0/zip\",\"query\":{\"zip\":\"string\"}}}",
+   "hitl": false,
+   "label": "finds coordinates for a zip or post code"
+  },
+  {
+   "key": "GET /geo/1.0/reverse",
+   "searchable": "GET /geo/1.0/reverse Find place names for coordinates Reverse geocoding: returns the names of the locations at or near the given coordinates. lat lon limit",
+   "content": "{\"summary\":\"Find place names for coordinates\",\"description\":\"Reverse geocoding: returns the names of the locations at or near the given coordinates.\",\"api\":{\"method\":\"GET\",\"path\":\"/geo/1.0/reverse\",\"query\":{\"lat\":\"number\",\"lon\":\"number\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "finds place names for coordinates"
+  },
+  {
+   "key": "GET /data/2.5/air_pollution",
+   "searchable": "GET /data/2.5/air_pollution Get current air pollution for a location Current air pollution data for the given coordinates. lat lon",
+   "content": "{\"summary\":\"Get current air pollution for a location\",\"description\":\"Current air pollution data for the given coordinates.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/2.5/air_pollution\",\"query\":{\"lat\":\"number\",\"lon\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets current air pollution for a location"
+  },
+  {
+   "key": "GET /data/2.5/air_pollution/forecast",
+   "searchable": "GET /data/2.5/air_pollution/forecast Get the air pollution forecast for a location Hourly air pollution forecast for the next 4 days. lat lon",
+   "content": "{\"summary\":\"Get the air pollution forecast for a location\",\"description\":\"Hourly air pollution forecast for the next 4 days.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/2.5/air_pollution/forecast\",\"query\":{\"lat\":\"number\",\"lon\":\"number\"}}}",
+   "hitl": false,
+   "label": "gets the air pollution forecast for a location"
+  },
+  {
+   "key": "GET /data/2.5/air_pollution/history",
+   "searchable": "GET /data/2.5/air_pollution/history Get past air pollution for a location Hourly air pollution data between two timestamps. History is available from 27 November 2020. lat lon start end",
+   "content": "{\"summary\":\"Get past air pollution for a location\",\"description\":\"Hourly air pollution data between two timestamps. History is available from 27 November 2020.\",\"api\":{\"method\":\"GET\",\"path\":\"/data/2.5/air_pollution/history\",\"query\":{\"lat\":\"number\",\"lon\":\"number\",\"start\":\"integer\",\"end\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets past air pollution for a location"
+  }
+ ]
+}

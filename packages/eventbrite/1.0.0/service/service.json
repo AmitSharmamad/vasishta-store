@@ -1,0 +1,733 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://www.eventbriteapi.com/v3",
+  "version": "v3"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "www.eventbriteapi.com"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Bearer"
+ },
+ "documents": [
+  {
+   "key": "GET /events/{event_id}/attendees/{attendee_id}/",
+   "searchable": "GET /events/{event_id}/attendees/{attendee_id}/ Retrieve an Attendee Retrieve an Attendee by Attendee ID. event_id attendee_id",
+   "content": "{\"summary\":\"Retrieve an Attendee\",\"description\":\"Retrieve an Attendee by Attendee ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}/attendees/{attendee_id}/\",\"path_params\":{\"event_id\":\"string\",\"attendee_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves an Attendee"
+  },
+  {
+   "key": "GET /events/{event_id}/attendees/",
+   "searchable": "GET /events/{event_id}/attendees/ List Attendees by Event List Attendees by Event ID. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). event_id status changed_since last_item_seen attendee_ids continuation",
+   "content": "{\"summary\":\"List Attendees by Event\",\"description\":\"List Attendees by Event ID. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}/attendees/\",\"path_params\":{\"event_id\":\"string\"},\"query\":{\"status?\":[\"attending\",\"not_attending\",\"unpaid\"],\"changed_since?\":\"string\",\"last_item_seen?\":\"number\",\"attendee_ids?\":[\"string\"],\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists attendees by event"
+  },
+  {
+   "key": "GET /organizations/{organization_id}/attendees/",
+   "searchable": "GET /organizations/{organization_id}/attendees/ List Attendees by Organization List Attendees of an Organization's Events by Organization ID. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). organization_id status changed_since continuation",
+   "content": "{\"summary\":\"List Attendees by Organization\",\"description\":\"List Attendees of an Organization's Events by Organization ID. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{organization_id}/attendees/\",\"path_params\":{\"organization_id\":\"string\"},\"query\":{\"status?\":\"string\",\"changed_since?\":\"string\",\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists attendees by organization"
+  },
+  {
+   "key": "GET /balance/{public_organization_id}/events/{public_event_id}/",
+   "searchable": "GET /balance/{public_organization_id}/events/{public_event_id}/ Get the remaining balance of an event Given an organization id and an event id returns an event-level balance specific to the time the endpoint is called public_organization_id public_event_id",
+   "content": "{\"summary\":\"Get the remaining balance of an event\",\"description\":\"Given an organization id and an event id returns an event-level balance specific to the time the endpoint is called\",\"api\":{\"method\":\"GET\",\"path\":\"/balance/{public_organization_id}/events/{public_event_id}/\",\"path_params\":{\"public_organization_id\":\"string\",\"public_event_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the remaining balance of an event"
+  },
+  {
+   "key": "GET /categories/{id}/",
+   "searchable": "GET /categories/{id}/ Retrieve a category by ID Gets a `category` by ID as ``category``. id",
+   "content": "{\"summary\":\"Retrieve a category by ID\",\"description\":\"Gets a `category` by ID as ``category``.\",\"api\":{\"method\":\"GET\",\"path\":\"/categories/{id}/\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a category by ID"
+  },
+  {
+   "key": "GET /subcategories/{subcategory_id}/",
+   "searchable": "GET /subcategories/{subcategory_id}/ Retrieve a subcategory by ID Retrieve a Subcategory by Subcategory ID. subcategory_id",
+   "content": "{\"summary\":\"Retrieve a subcategory by ID\",\"description\":\"Retrieve a Subcategory by Subcategory ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/subcategories/{subcategory_id}/\",\"path_params\":{\"subcategory_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a subcategory by ID"
+  },
+  {
+   "key": "GET /categories/",
+   "searchable": "GET /categories/ List categories Returns a list of Category as categories, including subcategories nested. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). continuation",
+   "content": "{\"summary\":\"List categories\",\"description\":\"Returns a list of Category as categories, including subcategories nested. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/categories/\",\"query\":{\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists categories"
+  },
+  {
+   "key": "GET /subcategories/",
+   "searchable": "GET /subcategories/ List subcategories List all available Subcategories. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). continuation",
+   "content": "{\"summary\":\"List subcategories\",\"description\":\"List all available Subcategories. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/subcategories/\",\"query\":{\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists subcategories"
+  },
+  {
+   "key": "GET /discounts/{discount_id}/",
+   "searchable": "GET /discounts/{discount_id}/ Retrieve a Discount Retrieve a Discount by Discount ID. discount_id",
+   "content": "{\"summary\":\"Retrieve a Discount\",\"description\":\"Retrieve a Discount by Discount ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/discounts/{discount_id}/\",\"path_params\":{\"discount_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a Discount"
+  },
+  {
+   "key": "POST /discounts/{discount_id}/",
+   "searchable": "POST /discounts/{discount_id}/ Update a Discount Update a Discount by Discount ID. discount_id discount",
+   "content": "{\"summary\":\"Update a Discount\",\"description\":\"Update a Discount by Discount ID.\",\"api\":{\"method\":\"POST\",\"path\":\"/discounts/{discount_id}/\",\"path_params\":{\"discount_id\":\"string\"},\"body\":{\"discount?\":{\"type?\":[\"access\",\"coded\",\"hold\",\"public\"],\"code?\":\"string\",\"amount_off?\":\"string\",\"percent_off?\":\"string\",\"event_id?\":\"string\",\"ticket_class_ids?\":[\"string\"],\"quantity_available?\":\"number\",\"start_date?\":\"string\",\"start_date_relative?\":\"number\",\"end_date?\":\"string\",\"end_date_relative?\":\"number\",\"ticket_group_id?\":\"string\",\"hold_ids?\":[\"string\"]}}}}",
+   "hitl": true,
+   "label": "updates a Discount"
+  },
+  {
+   "key": "DELETE /discounts/{discount_id}/",
+   "searchable": "DELETE /discounts/{discount_id}/ Delete a Discount Delete a Discount. Only unused Discounts can be deleted.\n\n<b>Warning:</b> A Discount cannot be restored after being deleted. discount_id",
+   "content": "{\"summary\":\"Delete a Discount\",\"description\":\"Delete a Discount. Only unused Discounts can be deleted.\\n\\n<b>Warning:</b> A Discount cannot be restored after being deleted.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/discounts/{discount_id}/\",\"path_params\":{\"discount_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a Discount"
+  },
+  {
+   "key": "GET /organizations/{organization_id}/discounts/",
+   "searchable": "GET /organizations/{organization_id}/discounts/ Search Discounts by Organization List Discounts by Organization ID. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). organization_id scope code_filter code page_size type ticket_group_id event_id order_by hold_ids continuation",
+   "content": "{\"summary\":\"Search Discounts by Organization\",\"description\":\"List Discounts by Organization ID. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{organization_id}/discounts/\",\"path_params\":{\"organization_id\":\"string\"},\"query\":{\"scope\":[\"event\",\"multi_events\",\"user\"],\"code_filter?\":\"string\",\"code?\":\"string\",\"page_size?\":\"number\",\"type?\":[\"coded\",\"access\",\"public\",\"hold\"],\"ticket_group_id?\":\"string\",\"event_id?\":\"string\",\"order_by?\":[\"code_asc\",\"code_desc\",\"discount_type_asc\",\"discount_type_desc\",\"start_asc\",\"start_desc\"],\"hold_ids?\":[\"string\"],\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches discounts by organization"
+  },
+  {
+   "key": "POST /organizations/{organization_id}/discounts/",
+   "searchable": "POST /organizations/{organization_id}/discounts/ Create a Discount Create a new Discount. organization_id discount",
+   "content": "{\"summary\":\"Create a Discount\",\"description\":\"Create a new Discount.\",\"api\":{\"method\":\"POST\",\"path\":\"/organizations/{organization_id}/discounts/\",\"path_params\":{\"organization_id\":\"string\"},\"body\":{\"discount?\":{\"type?\":[\"access\",\"coded\",\"hold\",\"public\"],\"code?\":\"string\",\"amount_off?\":\"string\",\"percent_off?\":\"string\",\"event_id?\":\"string\",\"ticket_class_ids?\":[\"string\"],\"quantity_available?\":\"number\",\"start_date?\":\"string\",\"start_date_relative?\":\"number\",\"end_date?\":\"string\",\"end_date_relative?\":\"number\",\"ticket_group_id?\":\"string\",\"hold_ids?\":[\"string\"]}}}}",
+   "hitl": true,
+   "label": "creates a Discount"
+  },
+  {
+   "key": "GET /events/{event_id}/display_settings/",
+   "searchable": "GET /events/{event_id}/display_settings/ Retrieve Display Settings Retrieve the Display Settings for an Event by Event ID. event_id",
+   "content": "{\"summary\":\"Retrieve Display Settings\",\"description\":\"Retrieve the Display Settings for an Event by Event ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}/display_settings/\",\"path_params\":{\"event_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves display settings"
+  },
+  {
+   "key": "POST /events/{event_id}/display_settings/",
+   "searchable": "POST /events/{event_id}/display_settings/ Update Display Settings Update Display Settings for an Event by Event ID. event_id display_settings Headers",
+   "content": "{\"summary\":\"Update Display Settings\",\"description\":\"Update Display Settings for an Event by Event ID.\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{event_id}/display_settings/\",\"path_params\":{\"event_id\":\"string\"},\"body\":{\"display_settings?\":{\"show_start_date?\":\"boolean\",\"show_end_date?\":\"boolean\",\"show_start_end_time?\":\"boolean\",\"show_timezone?\":\"boolean\",\"show_map?\":\"boolean\",\"show_remaining?\":\"boolean\",\"show_organizer_facebook?\":\"boolean\",\"show_organizer_twitter?\":\"boolean\",\"show_facebook_friends_going?\":\"boolean\",\"terminology?\":[\"tickets_vertical\",\"endurance_vertical\"]},\"Headers?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates display settings"
+  },
+  {
+   "key": "GET /events/{event_id}/capacity_tier/",
+   "searchable": "GET /events/{event_id}/capacity_tier/ Retrieve a Capacity Tier Retrieve the capacity tier for an event. event_id",
+   "content": "{\"summary\":\"Retrieve a Capacity Tier\",\"description\":\"Retrieve the capacity tier for an event.\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}/capacity_tier/\",\"path_params\":{\"event_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a capacity tier"
+  },
+  {
+   "key": "POST /events/{event_id}/capacity_tier/",
+   "searchable": "POST /events/{event_id}/capacity_tier/ Update a Capacity Tier Update the capacity tier for an event. Partial updates are supported. Submit only attributes that are changed.\n\nThese rules must apply when updating capacity tier:\n- Sum of `quantity_total` from capacity holds cannot exceed remaining capacity quantity\n- If the event is already oversold, new remaining capacity quantity cannot become further negative (oversold)\n\nTo **create GA capacity hold inventory tiers** for an event, include payload with `holds`. `capacity_total` must be supplied if event does not have a capacity set.\n\nFor example:\n```json\n{\n    \"capacity_total\": 100,\n    \"holds\": [\n        {\n            \"name\": \"Marketing\",\n            \"quantity_total\": 10,\n            \"sort_order\": 1,\n        },\n    ]\n}\n```\n\nTo **update/delete GA capacity hold inventory tiers** for an event, include payload with `holds` that contain `id` and fields of the hold tier to be updated. Deleting is the same as updating with `is_deleted` set to `true`.\n\nDeleting a hold tier that has tickets sold or associated with attendees will be denied. `quantity_total` for a hold tier cannot be reduced below the quantity used (`quantity_sold` + `quantity_pending`). Payload can contain partial data/partial hold inventory tiers to be updated/deleted.\n\nFor example:\n```json\n{\n    \"holds\": [\n        {\"id\": \"I987\", \"name\": \"Marketing\"},  # update existing tier\n        {\"id\": \"I988\", \"is_deleted\": true},  # delete existing tier\n        {\"name\": \"Accounting\", \"quantity_total\": 10},  # create new tier\n    ]\n}\n``` event_id capacity_tier",
+   "content": "{\"summary\":\"Update a Capacity Tier\",\"description\":\"Update the capacity tier for an event. Partial updates are supported. Submit only attributes that are changed.\\n\\nThese rules must apply when updating capacity tier:\\n- Sum of `quantity_total` from capacity holds cannot exceed remaining capacity quantity\\n- If the event is already oversold, new remaining capacity quantity cannot become further negative (oversold)\\n\\nTo **create GA capacity hold inventory tiers** for an event, include payload with `holds`. `capacity_total` must be supplied if event does not have a capacity set.\\n\\nFor example:\\n```json\\n{\\n    \\\"capacity_total\\\": 100,\\n    \\\"holds\\\": [\\n        {\\n            \\\"name\\\": \\\"Marketing\\\",\\n            \\\"quantity_total\\\": 10,\\n            \\\"sort_order\\\": 1,\\n        },\\n    ]\\n}\\n```\\n\\nTo **update/delete GA capacity hold inventory tiers** for an event, include payload with `holds` that contain `id` and fields of the hold tier to be updated. Deleting is the same as updating with `is_deleted` set to `true`.\\n\\nDeleting a hold tier that has tickets sold or associated with attendees will be denied. `quantity_total` for a hold tier cannot be reduced below the quantity used (`quantity_sold` + `quantity_pending`). Payload can contain partial data/partial hold inventory tiers to be updated/deleted.\\n\\nFor example:\\n```json\\n{\\n    \\\"holds\\\": [\\n        {\\\"id\\\": \\\"I987\\\", \\\"name\\\": \\\"Marketing\\\"},  # update existing tier\\n        {\\\"id\\\": \\\"I988\\\", \\\"is_deleted\\\": true},  # delete existing tier\\n        {\\\"name\\\": \\\"Accounting\\\", \\\"quantity_total\\\": 10},  # create new tier\\n    ]\\n}\\n```\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{event_id}/capacity_tier/\",\"path_params\":{\"event_id\":\"string\"},\"body\":{\"capacity_tier?\":{\"capacity_total?\":\"any\",\"holds?\":[{\"id?\":\"string\",\"event_id?\":\"string\",\"name?\":\"string\",\"abbreviation?\":\"string\",\"sort_order?\":\"number\",\"color?\":\"string\",\"quantity_total?\":\"number\",\"is_deleted?\":\"boolean\"}]}}}}",
+   "hitl": true,
+   "label": "updates a capacity tier"
+  },
+  {
+   "key": "GET /events/{event_id}/description/",
+   "searchable": "GET /events/{event_id}/description/ Retrieve Full HTML Description Returns the fully rendered description for an Event as a string of HTML. This endpoint will work with events created using New or Classic Create.\n```json\n{\n \"description: <div>Example summary!<\\/div>\\n<div><P>My <EM>event's<\\/EM> description would go <STRONG>here<\\/STRONG>.<\\/P><\\/div>\"\n}\n``` event_id",
+   "content": "{\"summary\":\"Retrieve Full HTML Description\",\"description\":\"Returns the fully rendered description for an Event as a string of HTML. This endpoint will work with events created using New or Classic Create.\\n```json\\n{\\n \\\"description: <div>Example summary!<\\\\/div>\\\\n<div><P>My <EM>event's<\\\\/EM> description would go <STRONG>here<\\\\/STRONG>.<\\\\/P><\\\\/div>\\\"\\n}\\n```\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}/description/\",\"path_params\":{\"event_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves full HTML description"
+  },
+  {
+   "key": "POST /events/{event_id}/schedules/",
+   "searchable": "POST /events/{event_id}/schedules/ Create an event schedule Creating an event schedule requires that a series parent event has already been created. For instructions on how to create a series parent event, please refer to the [Create Event API](#events-create-api).\n\nCreating an event schedule will add occurrences to a series parent event, according to the pattern specified in the schedule. Each occurrence is backed by an [Event](#event_object), and will be associated with the series parent event specified in the request. If an occurrence specified by the schedule has the same date and time as an existing occurrence, the new occurrence is ignored and not created (the rest of the occurrences specified by the schedule are still created). event_id schedule",
+   "content": "{\"summary\":\"Create an event schedule\",\"description\":\"Creating an event schedule requires that a series parent event has already been created. For instructions on how to create a series parent event, please refer to the [Create Event API](#events-create-api).\\n\\nCreating an event schedule will add occurrences to a series parent event, according to the pattern specified in the schedule. Each occurrence is backed by an [Event](#event_object), and will be associated with the series parent event specified in the request. If an occurrence specified by the schedule has the same date and time as an existing occurrence, the new occurrence is ignored and not created (the rest of the occurrences specified by the schedule are still created).\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{event_id}/schedules/\",\"path_params\":{\"event_id\":\"string\"},\"body\":{\"schedule?\":{\"occurrence_duration?\":\"number\",\"recurrence_rule?\":\"string\"}}}}",
+   "hitl": true,
+   "label": "creates an event schedule"
+  },
+  {
+   "key": "GET /events/search/",
+   "searchable": "GET /events/search/ Search events (deprecated) List public Events from Eventbrite. Returns a paginated response.\n\n>**Notice:** Access to this API was shut down at 11:59 pm PT on Thursday, December 12, 2019.\n\nFor more information regarding the shut down, refer to our [changelog](https://www.eventbrite.com/platform/docs/changelog).\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). q sort_by location.address location.within location.latitude location.longitude location.viewport.northeast.latitude location.viewport.northeast.longitude location.viewport.southwest.latitude location.viewport.southwest.longitude organizer.id user.id categories subcategories formats price start_date.range_start start_date.range_end start_date.keyword date_modified.range_start date_modified.range_end date_modified.keyword search_type include_all_series_instances include_unavailable_events include_adult_events incorporate_user_affinities high_affinity_categories continuation",
+   "content": "{\"summary\":\"Search events (deprecated)\",\"description\":\"List public Events from Eventbrite. Returns a paginated response.\\n\\n>**Notice:** Access to this API was shut down at 11:59 pm PT on Thursday, December 12, 2019.\\n\\nFor more information regarding the shut down, refer to our [changelog](https://www.eventbrite.com/platform/docs/changelog).\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/events/search/\",\"query\":{\"q?\":\"string\",\"sort_by?\":[\"date\",\"distance\",\"best\"],\"location.address?\":\"string\",\"location.within?\":\"string\",\"location.latitude?\":\"string\",\"location.longitude?\":\"string\",\"location.viewport.northeast.latitude?\":\"string\",\"location.viewport.northeast.longitude?\":\"string\",\"location.viewport.southwest.latitude?\":\"string\",\"location.viewport.southwest.longitude?\":\"string\",\"organizer.id?\":\"string\",\"user.id?\":\"string\",\"categories?\":\"string\",\"subcategories?\":\"string\",\"formats?\":\"string\",\"price?\":[\"free\",\"paid\"],\"start_date.range_start?\":\"string\",\"start_date.range_end?\":\"string\",\"start_date.keyword?\":[\"this_week\",\"next_week\",\"this_weekend\",\"next_month\",\"this_month\",\"tomorrow\",\"today\"],\"date_modified.range_start?\":\"string\",\"date_modified.range_end?\":\"string\",\"date_modified.keyword?\":[\"this_week\",\"next_week\",\"this_weekend\",\"next_month\",\"this_month\",\"tomorrow\",\"today\"],\"search_type?\":\"string\",\"include_all_series_instances?\":\"boolean\",\"include_unavailable_events?\":\"boolean\",\"include_adult_events?\":\"boolean\",\"incorporate_user_affinities?\":\"boolean\",\"high_affinity_categories?\":\"string\",\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches events (deprecated)"
+  },
+  {
+   "key": "GET /series/{event_series_id}/",
+   "searchable": "GET /series/{event_series_id}/ Retrieve an Event Series Retrieve the parent Event Series by Event Series ID. event_series_id",
+   "content": "{\"summary\":\"Retrieve an Event Series\",\"description\":\"Retrieve the parent Event Series by Event Series ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/series/{event_series_id}/\",\"path_params\":{\"event_series_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves an event series"
+  },
+  {
+   "key": "GET /events/{event_id}/teams/",
+   "searchable": "GET /events/{event_id}/teams/ List teams by event Returns a list of `teams` for the event. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). event_id continuation",
+   "content": "{\"summary\":\"List teams by event\",\"description\":\"Returns a list of `teams` for the event. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}/teams/\",\"path_params\":{\"event_id\":\"string\"},\"query\":{\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists teams by event"
+  },
+  {
+   "key": "GET /events/{event_id}/teams/{team_id}/",
+   "searchable": "GET /events/{event_id}/teams/{team_id}/ Retrieve a team Returns information for a single `team`. event_id team_id",
+   "content": "{\"summary\":\"Retrieve a team\",\"description\":\"Returns information for a single `team`.\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}/teams/{team_id}/\",\"path_params\":{\"event_id\":\"string\",\"team_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a team"
+  },
+  {
+   "key": "GET /events/{event_id}/teams/{team_id}/attendees/",
+   "searchable": "GET /events/{event_id}/teams/{team_id}/attendees/ List Attendees by Team Returns `attendee` for a single `team`. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). event_id team_id continuation",
+   "content": "{\"summary\":\"List Attendees by Team\",\"description\":\"Returns `attendee` for a single `team`. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}/teams/{team_id}/attendees/\",\"path_params\":{\"event_id\":\"string\",\"team_id\":\"string\"},\"query\":{\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists attendees by team"
+  },
+  {
+   "key": "POST /events/{event_id}/teams/create/",
+   "searchable": "POST /events/{event_id}/teams/create/ Create a Team Create and returns a `team`. event_id public_event_id name password preferred_start_time",
+   "content": "{\"summary\":\"Create a Team\",\"description\":\"Create and returns a `team`.\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{event_id}/teams/create/\",\"path_params\":{\"event_id\":\"string\"},\"body\":{\"public_event_id\":\"string\",\"name?\":\"string\",\"password?\":\"string\",\"preferred_start_time?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a Team"
+  },
+  {
+   "key": "POST /events/{event_id}/teams/{team_id}/check_password/",
+   "searchable": "POST /events/{event_id}/teams/{team_id}/check_password/ Verify the password for a team Verify that the password of a team is correct, and if so, and returns the token of the team event_id team_id password",
+   "content": "{\"summary\":\"Verify the password for a team\",\"description\":\"Verify that the password of a team is correct, and if so, and returns the token of the team\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{event_id}/teams/{team_id}/check_password/\",\"path_params\":{\"event_id\":\"string\",\"team_id\":\"string\"},\"body\":{\"password\":\"string\"}}}",
+   "hitl": true,
+   "label": "verifies the password for a team"
+  },
+  {
+   "key": "GET /events/{event_id}/teams/search/",
+   "searchable": "GET /events/{event_id}/teams/search/ Search teams by name Returns the teams of an event searched by name. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). event_id term continuation",
+   "content": "{\"summary\":\"Search teams by name\",\"description\":\"Returns the teams of an event searched by name. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}/teams/search/\",\"path_params\":{\"event_id\":\"string\"},\"query\":{\"term\":\"string\",\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches teams by name"
+  },
+  {
+   "key": "GET /events/{event_id}/",
+   "searchable": "GET /events/{event_id}/ Retrieve an Event Retrieve an Event by Event ID.\n\n> **Note**: If the Event being retrieved was created using the new version of Create, then you may notice that the Event’s description field is now being used to hold the event summary. To retrieve your event’s fully-rendered HTML description, you will need to make an additional API call to retrieve the Event's full HTML description. event_id",
+   "content": "{\"summary\":\"Retrieve an Event\",\"description\":\"Retrieve an Event by Event ID.\\n\\n> **Note**: If the Event being retrieved was created using the new version of Create, then you may notice that the Event’s description field is now being used to hold the event summary. To retrieve your event’s fully-rendered HTML description, you will need to make an additional API call to retrieve the Event's full HTML description.\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}/\",\"path_params\":{\"event_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves an Event"
+  },
+  {
+   "key": "POST /events/{event_id}/",
+   "searchable": "POST /events/{event_id}/ Update an Event Update Event by Event ID.\n\nNote that if the event is a series parent, updating `name`, `description`, `hide_start_date`, `hide_end_date`, `currency`, `show_remaining`, `password`, `capacity`, or `source` on the series parent will update these fields on all occurrences in the series. event_id event",
+   "content": "{\"summary\":\"Update an Event\",\"description\":\"Update Event by Event ID.\\n\\nNote that if the event is a series parent, updating `name`, `description`, `hide_start_date`, `hide_end_date`, `currency`, `show_remaining`, `password`, `capacity`, or `source` on the series parent will update these fields on all occurrences in the series.\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{event_id}/\",\"path_params\":{\"event_id\":\"string\"},\"body\":{\"event?\":{\"name?\":{\"html\":\"string\"},\"summary?\":\"string\",\"description?\":{\"html\":\"string\"},\"start?\":{\"timezone\":\"string\",\"utc\":\"string\"},\"end?\":{\"timezone\":\"string\",\"utc\":\"string\"},\"hide_start_date?\":\"boolean\",\"hide_end_date?\":\"boolean\",\"currency?\":\"string\",\"online_event?\":\"boolean\",\"organizer_id?\":\"string\",\"logo_id?\":\"string\",\"venue_id?\":\"string\",\"format_id?\":\"string\",\"category_id?\":\"string\",\"subcategory_id?\":\"string\",\"listed?\":\"boolean\",\"shareable?\":\"boolean\",\"invite_only?\":\"boolean\",\"show_remaining?\":\"boolean\",\"password?\":\"string\",\"capacity?\":\"number\",\"is_reserved_seating?\":\"boolean\",\"is_series?\":\"boolean\",\"show_pick_a_seat?\":\"boolean\",\"show_seatmap_thumbnail?\":\"boolean\",\"show_colors_in_seatmap_thumbnail?\":\"boolean\",\"source?\":\"string\"}}}}",
+   "hitl": true,
+   "label": "updates an Event"
+  },
+  {
+   "key": "DELETE /events/{event_id}/",
+   "searchable": "DELETE /events/{event_id}/ Delete an Event Delete an Event if the delete is permitted. Returns a boolean indicating the success or failure of the delete action.\nTo delete an Event, the Event must not have any pending or completed orders.\n\nIf the event is a series parent, all series occurrences must be in a valid state to be deleted. Deleting the series parent will delete all series occurrences. event_id",
+   "content": "{\"summary\":\"Delete an Event\",\"description\":\"Delete an Event if the delete is permitted. Returns a boolean indicating the success or failure of the delete action.\\nTo delete an Event, the Event must not have any pending or completed orders.\\n\\nIf the event is a series parent, all series occurrences must be in a valid state to be deleted. Deleting the series parent will delete all series occurrences.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/events/{event_id}/\",\"path_params\":{\"event_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes an Event"
+  },
+  {
+   "key": "GET /organizations/{organization_id}/events/",
+   "searchable": "GET /organizations/{organization_id}/events/ List Events by Organization List Events by Organization ID. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). organization_id name_filter currency_filter order_by series_filter show_series_parent status event_group_id collection_id page_size time_filter venue_filter organizer_filter inventory_type_filter event_ids_to_exclude event_ids collection_ids_to_exclude continuation",
+   "content": "{\"summary\":\"List Events by Organization\",\"description\":\"List Events by Organization ID. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{organization_id}/events/\",\"path_params\":{\"organization_id\":\"string\"},\"query\":{\"name_filter?\":\"string\",\"currency_filter?\":\"string\",\"order_by?\":[\"start_asc\",\"start_desc\",\"created_asc\",\"created_desc\",\"name_asc\",\"name_desc\"],\"series_filter?\":[[\"allevents\",\"children\",\"parents\",\"nonseries\",\"allseries\"]],\"show_series_parent?\":\"boolean\",\"status?\":[\"draft\",\"live\",\"started\",\"ended\",\"completed\",\"canceled\",\"all\"],\"event_group_id?\":\"string\",\"collection_id?\":\"string\",\"page_size?\":\"number\",\"time_filter?\":\"string\",\"venue_filter?\":[\"string\"],\"organizer_filter?\":[\"string\"],\"inventory_type_filter?\":[[\"limited\",\"reserved\",\"externally_ticketed\"]],\"event_ids_to_exclude?\":[\"string\"],\"event_ids?\":[\"string\"],\"collection_ids_to_exclude?\":[\"string\"],\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists events by organization"
+  },
+  {
+   "key": "POST /organizations/{organization_id}/events/",
+   "searchable": "POST /organizations/{organization_id}/events/ Create an Event Create a new Event.\n\nBy default, this API creates an event that occurs once. In order to create a series of events with multiple occurrences (also known as a \"repeating event\" or \"recurring event\"), you must first create one event to serve as the \"series parent\", then add occurrences to the series parent. Creating the series parent is done by calling the Create Event API with the `is_series` attribute set to `True`. Occurrences can then be added to the newly created series parent, using the [Event Schedule API](#schedules-create-api). organization_id event",
+   "content": "{\"summary\":\"Create an Event\",\"description\":\"Create a new Event.\\n\\nBy default, this API creates an event that occurs once. In order to create a series of events with multiple occurrences (also known as a \\\"repeating event\\\" or \\\"recurring event\\\"), you must first create one event to serve as the \\\"series parent\\\", then add occurrences to the series parent. Creating the series parent is done by calling the Create Event API with the `is_series` attribute set to `True`. Occurrences can then be added to the newly created series parent, using the [Event Schedule API](#schedules-create-api).\",\"api\":{\"method\":\"POST\",\"path\":\"/organizations/{organization_id}/events/\",\"path_params\":{\"organization_id\":\"string\"},\"body\":{\"event?\":{\"name\":{\"html\":\"string\"},\"summary?\":\"string\",\"description?\":{\"html\":\"string\"},\"start\":{\"timezone\":\"string\",\"utc\":\"string\"},\"end\":{\"timezone\":\"string\",\"utc\":\"string\"},\"hide_start_date?\":\"boolean\",\"hide_end_date?\":\"boolean\",\"currency\":\"string\",\"online_event?\":\"boolean\",\"organizer_id?\":\"string\",\"logo_id?\":\"string\",\"venue_id?\":\"string\",\"format_id?\":\"string\",\"category_id?\":\"string\",\"subcategory_id?\":\"string\",\"listed?\":\"boolean\",\"shareable?\":\"boolean\",\"invite_only?\":\"boolean\",\"show_remaining?\":\"boolean\",\"password?\":\"string\",\"capacity?\":\"number\",\"is_reserved_seating?\":\"boolean\",\"is_series?\":\"boolean\",\"show_pick_a_seat?\":\"boolean\",\"show_seatmap_thumbnail?\":\"boolean\",\"show_colors_in_seatmap_thumbnail?\":\"boolean\",\"source?\":\"string\",\"locale?\":{}}}}}",
+   "hitl": true,
+   "label": "creates an Event"
+  },
+  {
+   "key": "GET /venues/{venue_id}/events/",
+   "searchable": "GET /venues/{venue_id}/events/ List Events by Venue List Events by Venue ID. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). venue_id status order_by start_date only_public continuation",
+   "content": "{\"summary\":\"List Events by Venue\",\"description\":\"List Events by Venue ID. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/venues/{venue_id}/events/\",\"path_params\":{\"venue_id\":\"string\"},\"query\":{\"status?\":[[\"draft\",\"live\",\"started\",\"ended\",\"completed\",\"canceled\",\"all\"]],\"order_by?\":[\"start_asc\",\"start_desc\",\"created_asc\",\"created_desc\"],\"start_date?\":\"string\",\"only_public?\":\"boolean\",\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists events by venue"
+  },
+  {
+   "key": "GET /series/{event_series_id}/events/",
+   "searchable": "GET /series/{event_series_id}/events/ List Events by Series List Events by Event Series ID. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). event_series_id time_filter order_by start_date.range_start start_date.range_end continuation",
+   "content": "{\"summary\":\"List Events by Series\",\"description\":\"List Events by Event Series ID. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/series/{event_series_id}/events/\",\"path_params\":{\"event_series_id\":\"string\"},\"query\":{\"time_filter?\":[\"all\",\"past\",\"current_future\"],\"order_by?\":[\"start_asc\",\"start_desc\",\"created_asc\",\"created_desc\"],\"start_date.range_start?\":\"string\",\"start_date.range_end?\":\"string\",\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists events by series"
+  },
+  {
+   "key": "POST /events/{event_id}/publish/",
+   "searchable": "POST /events/{event_id}/publish/ Publish an Event Publish an Event.\n\nIn order for publish to be permitted, the event must have all necessary information, including a name and description, an organizer, at least one ticket, and valid payment options. This API endpoint will return argument errors for event fields that fail to validate the publish requirements. Returns a boolean indicating success or failure of the publish.\n\nIf the event is a series parent, all occurrences in the series must be in a valid state to be published. Publishing the series parent will publish all series occurrences.\n\nDeleted Events can not be published. event_id",
+   "content": "{\"summary\":\"Publish an Event\",\"description\":\"Publish an Event.\\n\\nIn order for publish to be permitted, the event must have all necessary information, including a name and description, an organizer, at least one ticket, and valid payment options. This API endpoint will return argument errors for event fields that fail to validate the publish requirements. Returns a boolean indicating success or failure of the publish.\\n\\nIf the event is a series parent, all occurrences in the series must be in a valid state to be published. Publishing the series parent will publish all series occurrences.\\n\\nDeleted Events can not be published.\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{event_id}/publish/\",\"path_params\":{\"event_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "publishes an Event"
+  },
+  {
+   "key": "POST /events/{event_id}/unpublish/",
+   "searchable": "POST /events/{event_id}/unpublish/ Unpublish an Event Unpublish an Event. Returns a boolean indicating the success or failure of the unpublish action.\nTo unpublish a free Event, including a past free Event, the Event must not have any pending or completed orders.\nA completed and paid out paid Event can be unpublished. A paid Event that is not completed and paid out can only be unpublished if the Event does not have any pending or completed orders.\n\nIf the event is a series parent, all occurrences in the series must be in a valid state to be unpublished. Unpublishing a series parent will unpublish all series occurrences. A series occurrence cannot be unpublished individually. event_id",
+   "content": "{\"summary\":\"Unpublish an Event\",\"description\":\"Unpublish an Event. Returns a boolean indicating the success or failure of the unpublish action.\\nTo unpublish a free Event, including a past free Event, the Event must not have any pending or completed orders.\\nA completed and paid out paid Event can be unpublished. A paid Event that is not completed and paid out can only be unpublished if the Event does not have any pending or completed orders.\\n\\nIf the event is a series parent, all occurrences in the series must be in a valid state to be unpublished. Unpublishing a series parent will unpublish all series occurrences. A series occurrence cannot be unpublished individually.\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{event_id}/unpublish/\",\"path_params\":{\"event_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "unpublishes an Event"
+  },
+  {
+   "key": "POST /events/{event_id}/copy/",
+   "searchable": "POST /events/{event_id}/copy/ Copy an Event Copy the Event, creating a duplicate version of the Event with a new Event ID. Use to create a new Event based on an existing Event. Returns the Event object for the newly created Event.\n\nThe Event payment options, payout method, refund policy, and tax settings will copy to the new Event. event_id name start_date end_date timezone summary",
+   "content": "{\"summary\":\"Copy an Event\",\"description\":\"Copy the Event, creating a duplicate version of the Event with a new Event ID. Use to create a new Event based on an existing Event. Returns the Event object for the newly created Event.\\n\\nThe Event payment options, payout method, refund policy, and tax settings will copy to the new Event.\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{event_id}/copy/\",\"path_params\":{\"event_id\":\"string\"},\"body\":{\"name?\":\"string\",\"start_date?\":{},\"end_date?\":{},\"timezone?\":\"string\",\"summary?\":\"string\"}}}",
+   "hitl": true,
+   "label": "copies an Event"
+  },
+  {
+   "key": "POST /events/{event_id}/cancel/",
+   "searchable": "POST /events/{event_id}/cancel/ Cancel an Event Cancel an Event. Returns a boolean indicating the success or failure of the cancel action.\nTo cancel an Event, the Event must not have any pending or completed orders.\n\nIf the event is a series parent, all series occurrences must be in a valid state to be canceled. Canceling the series parent will cancel all series occurrences. event_id",
+   "content": "{\"summary\":\"Cancel an Event\",\"description\":\"Cancel an Event. Returns a boolean indicating the success or failure of the cancel action.\\nTo cancel an Event, the Event must not have any pending or completed orders.\\n\\nIf the event is a series parent, all series occurrences must be in a valid state to be canceled. Canceling the series parent will cancel all series occurrences.\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{event_id}/cancel/\",\"path_params\":{\"event_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "cancels an Event"
+  },
+  {
+   "key": "GET /formats/{format_id}/",
+   "searchable": "GET /formats/{format_id}/ Retrieve a Format Retrieve a Format by Format ID. format_id",
+   "content": "{\"summary\":\"Retrieve a Format\",\"description\":\"Retrieve a Format by Format ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/formats/{format_id}/\",\"path_params\":{\"format_id\":\"number\"}}}",
+   "hitl": false,
+   "label": "retrieves a Format"
+  },
+  {
+   "key": "GET /formats/",
+   "searchable": "GET /formats/ List Formats List all available Formats. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). continuation",
+   "content": "{\"summary\":\"List Formats\",\"description\":\"List all available Formats. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/formats/\",\"query\":{\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists formats"
+  },
+  {
+   "key": "GET /events/{event_id}/inventory_tiers/{inventory_tier_id}/",
+   "searchable": "GET /events/{event_id}/inventory_tiers/{inventory_tier_id}/ Retrieve an Inventory Tier Retrieve an Inventory Tier by ID for an Event. event_id inventory_tier_id",
+   "content": "{\"summary\":\"Retrieve an Inventory Tier\",\"description\":\"Retrieve an Inventory Tier by ID for an Event.\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}/inventory_tiers/{inventory_tier_id}/\",\"path_params\":{\"event_id\":\"string\",\"inventory_tier_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves an inventory tier"
+  },
+  {
+   "key": "POST /events/{event_id}/inventory_tiers/{inventory_tier_id}/",
+   "searchable": "POST /events/{event_id}/inventory_tiers/{inventory_tier_id}/ Update an Inventory Tier Update an existing Inventory Iier by ID for an Event. Partial updates are supported. Submit only attributes that are changed. event_id inventory_tier_id inventory_tier",
+   "content": "{\"summary\":\"Update an Inventory Tier\",\"description\":\"Update an existing Inventory Iier by ID for an Event. Partial updates are supported. Submit only attributes that are changed.\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{event_id}/inventory_tiers/{inventory_tier_id}/\",\"path_params\":{\"event_id\":\"string\",\"inventory_tier_id\":\"string\"},\"body\":{\"inventory_tier?\":{\"name?\":\"string\",\"sort_order?\":\"number\",\"color?\":\"string\",\"quantity_total?\":\"number\",\"image_id?\":\"any\",\"capacity_total?\":\"number\",\"holds?\":\"any\"}}}}",
+   "hitl": true,
+   "label": "updates an inventory tier"
+  },
+  {
+   "key": "DELETE /events/{event_id}/inventory_tiers/{inventory_tier_id}/",
+   "searchable": "DELETE /events/{event_id}/inventory_tiers/{inventory_tier_id}/ Delete an Inventory Tier Mark an existing Inventory Tier as deleted. event_id inventory_tier_id",
+   "content": "{\"summary\":\"Delete an Inventory Tier\",\"description\":\"Mark an existing Inventory Tier as deleted.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/events/{event_id}/inventory_tiers/{inventory_tier_id}/\",\"path_params\":{\"event_id\":\"string\",\"inventory_tier_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes an inventory tier"
+  },
+  {
+   "key": "GET /events/{event_id}/inventory_tiers/",
+   "searchable": "GET /events/{event_id}/inventory_tiers/ List Inventory Tiers by Event Retrieves inventory tiers for an event.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). event_id seatmap_number count_against_event_capacity continuation",
+   "content": "{\"summary\":\"List Inventory Tiers by Event\",\"description\":\"Retrieves inventory tiers for an event.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}/inventory_tiers/\",\"path_params\":{\"event_id\":\"string\"},\"query\":{\"seatmap_number?\":\"number\",\"count_against_event_capacity?\":\"boolean\",\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists inventory tiers by event"
+  },
+  {
+   "key": "POST /events/{event_id}/inventory_tiers/",
+   "searchable": "POST /events/{event_id}/inventory_tiers/ Create an Inventory Tier Create a new Inventory Tier for an Event.\n\nVariant, same method and path: Create Multiple Inventory Tiers. Create multiple Inventory Tiers for an event.\n\nVariant, same method and path: Update Multiple Inventory Tiers. Update multiple existing Inventory Tiers for an Event. Partial updates are supported. Submit only attributes that are changed. event_id",
+   "content": "{\"summary\":\"Create an Inventory Tier\",\"description\":\"Create a new Inventory Tier for an Event.\\n\\nVariant, same method and path: Create Multiple Inventory Tiers. Create multiple Inventory Tiers for an event.\\n\\nVariant, same method and path: Update Multiple Inventory Tiers. Update multiple existing Inventory Tiers for an Event. Partial updates are supported. Submit only attributes that are changed.\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{event_id}/inventory_tiers/\",\"path_params\":{\"event_id\":\"string\"},\"body\":[{\"inventory_tier?\":{\"name?\":\"string\",\"tier?\":\"number\",\"seatmap_number?\":[\"0\",\"1\"],\"sort_order?\":\"number\",\"color?\":\"string\",\"quantity_total?\":\"number\",\"count_against_event_capacity?\":\"boolean\",\"image_id?\":\"any\"}},{\"inventory_tiers?\":[{\"name?\":\"string\",\"tier?\":\"number\",\"seatmap_number?\":[\"0\",\"1\"],\"sort_order?\":\"number\",\"color?\":\"string\",\"quantity_total?\":\"number\",\"count_against_event_capacity?\":\"boolean\",\"image_id?\":\"any\"}]},{\"inventory_tiers?\":[{\"name?\":\"string\",\"sort_order?\":\"number\",\"color?\":\"string\",\"quantity_total?\":\"number\",\"image_id?\":\"any\",\"capacity_total?\":\"number\",\"holds?\":\"any\",\"id?\":\"string\"}]}]}}",
+   "hitl": true,
+   "label": "creates an inventory tier"
+  },
+  {
+   "key": "GET /media/{media_id}/",
+   "searchable": "GET /media/{media_id}/ Retrieve Media Retrieve Media by Media ID. media_id width height",
+   "content": "{\"summary\":\"Retrieve Media\",\"description\":\"Retrieve Media by Media ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/media/{media_id}/\",\"path_params\":{\"media_id\":\"number\"},\"query\":{\"width?\":\"number\",\"height?\":\"number\"}}}",
+   "hitl": false,
+   "label": "retrieves media"
+  },
+  {
+   "key": "GET /media/upload/",
+   "searchable": "GET /media/upload/ Retrieve a Media Upload Retrieve information on a Media image upload.",
+   "content": "{\"summary\":\"Retrieve a Media Upload\",\"description\":\"Retrieve information on a Media image upload.\",\"api\":{\"method\":\"GET\",\"path\":\"/media/upload/\"}}",
+   "hitl": false,
+   "label": "retrieves a media upload"
+  },
+  {
+   "key": "POST /media/upload/",
+   "searchable": "POST /media/upload/ Upload a Media File Upload a Media image file. upload_token crop_mask",
+   "content": "{\"summary\":\"Upload a Media File\",\"description\":\"Upload a Media image file.\",\"api\":{\"method\":\"POST\",\"path\":\"/media/upload/\",\"body\":{\"upload_token\":\"string\",\"crop_mask?\":{\"top_left?\":{\"y?\":\"number\",\"x?\":\"number\"},\"width?\":\"number\",\"height?\":\"number\"}}}}",
+   "hitl": true,
+   "label": "uploads a media file"
+  },
+  {
+   "key": "GET /orders/{order_id}/",
+   "searchable": "GET /orders/{order_id}/ Retrieve an order by ID Retrieve an Order by Order ID. order_id",
+   "content": "{\"summary\":\"Retrieve an order by ID\",\"description\":\"Retrieve an Order by Order ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/orders/{order_id}/\",\"path_params\":{\"order_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves an order by ID"
+  },
+  {
+   "key": "GET /organizations/{organization_id}/orders/",
+   "searchable": "GET /organizations/{organization_id}/orders/ List Orders by Organization ID Returns a paginated response of orders, under the key orders, of orders placed against any of the events the organization owns (events that would be returned from /organizations/:id/events/)\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). organization_id status changed_since only_emails exclude_emails continuation",
+   "content": "{\"summary\":\"List Orders by Organization ID\",\"description\":\"Returns a paginated response of orders, under the key orders, of orders placed against any of the events the organization owns (events that would be returned from /organizations/:id/events/)\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{organization_id}/orders/\",\"path_params\":{\"organization_id\":\"string\"},\"query\":{\"status?\":[\"active\",\"inactive\",\"both\",\"all_not_deleted\"],\"changed_since?\":\"string\",\"only_emails?\":[\"string\"],\"exclude_emails?\":[\"string\"],\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists orders by organization ID"
+  },
+  {
+   "key": "GET /events/{event_id}/orders/",
+   "searchable": "GET /events/{event_id}/orders/ List Orders by Event ID List Orders by Event ID. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). event_id status changed_since last_item_seen only_emails exclude_emails refund_request_statuses continuation",
+   "content": "{\"summary\":\"List Orders by Event ID\",\"description\":\"List Orders by Event ID. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}/orders/\",\"path_params\":{\"event_id\":\"string\"},\"query\":{\"status?\":[\"active\",\"inactive\",\"both\",\"all_not_deleted\"],\"changed_since?\":\"string\",\"last_item_seen?\":\"string\",\"only_emails?\":[\"string\"],\"exclude_emails?\":[\"string\"],\"refund_request_statuses?\":[[\"completed\",\"pending\",\"outside_policy\",\"disputed\",\"denied\"]],\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists orders by event ID"
+  },
+  {
+   "key": "GET /users/{user_id}/orders/",
+   "searchable": "GET /users/{user_id}/orders/ List Orders by User ID List Orders by User ID. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). user_id changed_since time_filter continuation",
+   "content": "{\"summary\":\"List Orders by User ID\",\"description\":\"List Orders by User ID. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/users/{user_id}/orders/\",\"path_params\":{\"user_id\":\"number\"},\"query\":{\"changed_since?\":\"string\",\"time_filter?\":[\"all\",\"past\",\"current_future\"],\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists orders by user ID"
+  },
+  {
+   "key": "POST /orders/{order_id}/refunds/",
+   "searchable": "POST /orders/{order_id}/refunds/ Refund an order Fully refund an order order_id notes send_refund_email refund_request_id reason refund_method credit_expiration_period refund_retention_policy_strategy_code",
+   "content": "{\"summary\":\"Refund an order\",\"description\":\"Fully refund an order\",\"api\":{\"method\":\"POST\",\"path\":\"/orders/{order_id}/refunds/\",\"path_params\":{\"order_id\":\"string\"},\"body\":{\"notes?\":\"string\",\"send_refund_email?\":\"boolean\",\"refund_request_id?\":\"string\",\"reason?\":[\"duplicate_order\",\"event_cancelled\",\"event_not_as_described\",\"dissatisfied_with_event\",\"no_longer_able_to_attend\",\"event_postponed\",\"forgot_to_use_discount_or_promo_code\",\"purchased_the_wrong_ticket\",\"ticket_price_or_taxes_changed\",\"other_reason_not_listed\",\"refund_within_organizer_policy\"],\"refund_method?\":[\"original_payment\",\"attendee_account_credit\",\"donation\"],\"credit_expiration_period?\":[\"never\",\"1_year\",\"2_years\",\"3_years\"],\"refund_retention_policy_strategy_code?\":[\"retain_fee_to_attendee\",\"retain_fee_to_event_creator\"]}}}",
+   "hitl": true,
+   "label": "refunds an order"
+  },
+  {
+   "key": "GET /orders/{order_id}/get_retention_policy_information/",
+   "searchable": "GET /orders/{order_id}/get_retention_policy_information/ Get refund retention policy Check whether the Eventbrite service fee is retained for a refund of this order, for a given refund reason. Call this before issuing a refund (Refund Order) to decide whether to send `refund_retention_policy_strategy_code`: send it when `refund_retention_policy` is `enable_retain_fee`; when it is `no_retain_fee` the fee is refunded regardless of the parameter. order_id refund_reason_code total_refund_amount",
+   "content": "{\"summary\":\"Get refund retention policy\",\"description\":\"Check whether the Eventbrite service fee is retained for a refund of this order, for a given refund reason. Call this before issuing a refund (Refund Order) to decide whether to send `refund_retention_policy_strategy_code`: send it when `refund_retention_policy` is `enable_retain_fee`; when it is `no_retain_fee` the fee is refunded regardless of the parameter.\",\"api\":{\"method\":\"GET\",\"path\":\"/orders/{order_id}/get_retention_policy_information/\",\"path_params\":{\"order_id\":\"string\"},\"query\":{\"refund_reason_code?\":\"string\",\"total_refund_amount?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets refund retention policy"
+  },
+  {
+   "key": "GET /organizations/{organization_id}/members/",
+   "searchable": "GET /organizations/{organization_id}/members/ List Members of an Organization List an Organization's Members by Organization ID. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). organization_id continuation",
+   "content": "{\"summary\":\"List Members of an Organization\",\"description\":\"List an Organization's Members by Organization ID. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{organization_id}/members/\",\"path_params\":{\"organization_id\":\"string\"},\"query\":{\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists members of an organization"
+  },
+  {
+   "key": "GET /organizations/{organization_id}/roles/",
+   "searchable": "GET /organizations/{organization_id}/roles/ List Roles by Organization List an Organization's Roles by Organization ID. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). organization_id continuation",
+   "content": "{\"summary\":\"List Roles by Organization\",\"description\":\"List an Organization's Roles by Organization ID. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{organization_id}/roles/\",\"path_params\":{\"organization_id\":\"string\"},\"query\":{\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists roles by organization"
+  },
+  {
+   "key": "GET /users/me/organizations/",
+   "searchable": "GET /users/me/organizations/ List your Organizations List the Organizations to which you are a Member. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). continuation",
+   "content": "{\"summary\":\"List your Organizations\",\"description\":\"List the Organizations to which you are a Member. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/users/me/organizations/\",\"query\":{\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists your Organizations"
+  },
+  {
+   "key": "GET /users/{user_id}/organizations/",
+   "searchable": "GET /users/{user_id}/organizations/ List Organizations by User List Organizations by User ID. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). user_id continuation",
+   "content": "{\"summary\":\"List Organizations by User\",\"description\":\"List Organizations by User ID. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/users/{user_id}/organizations/\",\"path_params\":{\"user_id\":\"string\"},\"query\":{\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists organizations by user"
+  },
+  {
+   "key": "POST /pricing/calculate_price_for_item/",
+   "searchable": "POST /pricing/calculate_price_for_item/ Calculate the price of an item Calculates the Fees that Eventbrite would charge for a given price as it’s shown on the ticket authoring flow. This price would be hypothetical, as the pricing calculation would be based on the passed parameters instead of facts as it happens when an order is created.\n\nThis price is a simplified view. The price reported can’t be used to calculate the price of an order. Its used to get fees, taxes and total price depending from scope parameter. The scope can be as one of the members: `organization`, `event`, `ticket_class` or `assortment_plan`.\n\nDepending on the scope type, the scope identifier has different meanings:\nFor scope.type ``organization`` scope.identifier represents an organization id.\nFor scope.type ``event`` scope.identifier represents an event id.\nFor scope.type ``ticket_class`` scope.identifier represents a ticket class id.\nFor scope.type ``assortment_plan`` scope.identifier can take a value of either 'package1' or 'package2'\n\nReturns a `item_pricing` according to the provided base price and scope. base_price country scope absorb_fees absorb_taxes payment_type channel",
+   "content": "{\"summary\":\"Calculate the price of an item\",\"description\":\"Calculates the Fees that Eventbrite would charge for a given price as it’s shown on the ticket authoring flow. This price would be hypothetical, as the pricing calculation would be based on the passed parameters instead of facts as it happens when an order is created.\\n\\nThis price is a simplified view. The price reported can’t be used to calculate the price of an order. Its used to get fees, taxes and total price depending from scope parameter. The scope can be as one of the members: `organization`, `event`, `ticket_class` or `assortment_plan`.\\n\\nDepending on the scope type, the scope identifier has different meanings:\\nFor scope.type ``organization`` scope.identifier represents an organization id.\\nFor scope.type ``event`` scope.identifier represents an event id.\\nFor scope.type ``ticket_class`` scope.identifier represents a ticket class id.\\nFor scope.type ``assortment_plan`` scope.identifier can take a value of either 'package1' or 'package2'\\n\\nReturns a `item_pricing` according to the provided base price and scope.\",\"api\":{\"method\":\"POST\",\"path\":\"/pricing/calculate_price_for_item/\",\"body\":{\"base_price\":\"string\",\"country\":\"string\",\"scope\":{\"type\":[\"organization\",\"event\",\"ticket_class\",\"assortment_plan\"],\"identifier\":\"string\"},\"absorb_fees?\":\"boolean\",\"absorb_taxes?\":\"boolean\",\"payment_type?\":[\"eventbrite\",\"authnet\",\"paypal\"],\"channel?\":[\"web\",\"atd\"]}}}",
+   "hitl": false,
+   "label": "calculates the price of an item"
+  },
+  {
+   "key": "GET /pricing/fee_rates",
+   "searchable": "GET /pricing/fee_rates List pricing fee rates List all available Pricing rates. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). country currency plan payment_type channel item_type continuation",
+   "content": "{\"summary\":\"List pricing fee rates\",\"description\":\"List all available Pricing rates. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/pricing/fee_rates\",\"query\":{\"country\":\"string\",\"currency\":\"string\",\"plan?\":[\"any\",\"package1\",\"package2\"],\"payment_type?\":[\"any\",\"eventbrite\",\"authnet\",\"moneris\",\"paypal\",\"google\",\"manual\",\"free\",\"offline\",\"cash\",\"check\",\"invoice\"],\"channel?\":[\"any\",\"atd\",\"web\"],\"item_type?\":[\"any\",\"ticket\",\"product\"],\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists pricing fee rates"
+  },
+  {
+   "key": "GET /events/{event_id}/canned_questions/",
+   "searchable": "GET /events/{event_id}/canned_questions/ List Default Questions by Event List default Questions by Event ID. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). event_id include_all continuation",
+   "content": "{\"summary\":\"List Default Questions by Event\",\"description\":\"List default Questions by Event ID. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}/canned_questions/\",\"path_params\":{\"event_id\":\"string\"},\"query\":{\"include_all?\":\"boolean\",\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists default questions by event"
+  },
+  {
+   "key": "POST /events/{event_id}/canned_questions/",
+   "searchable": "POST /events/{event_id}/canned_questions/ Create a Default Question for an Event Create a default Question for an Event. Returns the result as a `question` array. event_id question Headers",
+   "content": "{\"summary\":\"Create a Default Question for an Event\",\"description\":\"Create a default Question for an Event. Returns the result as a `question` array.\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{event_id}/canned_questions/\",\"path_params\":{\"event_id\":\"string\"},\"body\":{\"question?\":{\"question?\":{\"html?\":\"string\"},\"required?\":\"boolean\",\"type?\":[\"checkbox\",\"dropdown\",\"text\",\"paragraph\",\"radio\",\"waiver\"],\"respondent (DEPRECATED)?\":[\"ticket_buyer\",\"attendee\"],\"waiver?\":\"string\",\"choices?\":[{\"answer?\":{\"html?\":\"string\"}}],\"ticket_classes (DEPRECATED)?\":[{\"id?\":\"string\",\"name?\":\"string\"}],\"parent_choice_id?\":\"string\",\"canned_type\":[\"prefix\",\"first_name\",\"last_name\",\"suffix\",\"email\",\"home_phone\",\"cell_phone\",\"tax_info\",\"bill\",\"cc\",\"home\",\"ship\",\"job_title\",\"company\",\"work\",\"work_phone\",\"website\",\"blog\",\"sex\",\"birth_date\",\"age\"]},\"Headers?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a default question for an event"
+  },
+  {
+   "key": "GET /event/{event_id}/canned_questions/{question_id}",
+   "searchable": "GET /event/{event_id}/canned_questions/{question_id} Get Default Question by Id Retrieve a Canned Question by Event and Question ID. event_id question_id",
+   "content": "{\"summary\":\"Get Default Question by Id\",\"description\":\"Retrieve a Canned Question by Event and Question ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/event/{event_id}/canned_questions/{question_id}\",\"path_params\":{\"event_id\":\"string\",\"question_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets default question by id"
+  },
+  {
+   "key": "POST /event/{event_id}/canned_questions/{question_id}",
+   "searchable": "POST /event/{event_id}/canned_questions/{question_id} Update Default Question by Id Modify details of the canned question of the event event_id question_id question",
+   "content": "{\"summary\":\"Update Default Question by Id\",\"description\":\"Modify details of the canned question of the event\",\"api\":{\"method\":\"POST\",\"path\":\"/event/{event_id}/canned_questions/{question_id}\",\"path_params\":{\"event_id\":\"string\",\"question_id\":\"string\"},\"body\":{\"question?\":{\"question?\":{\"html?\":\"string\"},\"required?\":\"boolean\",\"type?\":[\"checkbox\",\"dropdown\",\"text\",\"paragraph\",\"radio\",\"waiver\"],\"respondent (DEPRECATED)?\":[\"ticket_buyer\",\"attendee\"],\"waiver?\":\"string\",\"choices?\":[{\"answer?\":{\"html?\":\"string\"}}],\"ticket_classes (DEPRECATED)?\":[{\"id?\":\"string\",\"name?\":\"string\"}],\"parent_choice_id?\":\"string\",\"canned_type\":[\"prefix\",\"first_name\",\"last_name\",\"suffix\",\"email\",\"home_phone\",\"cell_phone\",\"tax_info\",\"bill\",\"cc\",\"home\",\"ship\",\"job_title\",\"company\",\"work\",\"work_phone\",\"website\",\"blog\",\"sex\",\"birth_date\",\"age\"]}}}}",
+   "hitl": true,
+   "label": "updates default question by id"
+  },
+  {
+   "key": "DELETE /event/{event_id}/canned_questions/{question_id}",
+   "searchable": "DELETE /event/{event_id}/canned_questions/{question_id} Delete Default Question by Id Deactivate a canned question for the event event_id question_id",
+   "content": "{\"summary\":\"Delete Default Question by Id\",\"description\":\"Deactivate a canned question for the event\",\"api\":{\"method\":\"DELETE\",\"path\":\"/event/{event_id}/canned_questions/{question_id}\",\"path_params\":{\"event_id\":\"string\",\"question_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes default question by id"
+  },
+  {
+   "key": "GET /events/{event_id}/questions/",
+   "searchable": "GET /events/{event_id}/questions/ List Custom Questions by Event List custom Questions by Event ID. Returns a paginated response, with a `question` array.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). event_id as_owner continuation",
+   "content": "{\"summary\":\"List Custom Questions by Event\",\"description\":\"List custom Questions by Event ID. Returns a paginated response, with a `question` array.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}/questions/\",\"path_params\":{\"event_id\":\"string\"},\"query\":{\"as_owner?\":\"boolean\",\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists custom questions by event"
+  },
+  {
+   "key": "POST /events/{event_id}/questions/",
+   "searchable": "POST /events/{event_id}/questions/ Create a Custom question for an Event Create a custom Question for an Event. Returns the result as a `question` array. event_id question Headers",
+   "content": "{\"summary\":\"Create a Custom question for an Event\",\"description\":\"Create a custom Question for an Event. Returns the result as a `question` array.\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{event_id}/questions/\",\"path_params\":{\"event_id\":\"string\"},\"body\":{\"question?\":{\"question?\":{\"html?\":\"string\"},\"required?\":\"boolean\",\"type?\":[\"checkbox\",\"dropdown\",\"text\",\"paragraph\",\"radio\",\"waiver\"],\"respondent?\":[\"ticket_buyer\",\"attendee\"],\"waiver?\":\"string\",\"choices?\":[{\"answer?\":{\"text?\":\"string\",\"html?\":\"string\"},\"quantity_available?\":\"number\"}],\"ticket_classes?\":[{\"id?\":\"string\"}],\"parent_id?\":\"string\",\"parent_choice_id?\":\"string\",\"display_answer_on_order?\":\"boolean\"},\"Headers?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a custom question for an event"
+  },
+  {
+   "key": "GET /events/{event_id}/questions/{question_id}/",
+   "searchable": "GET /events/{event_id}/questions/{question_id}/ Get Custom Question by Id Retrieve a Custom Question by Event and Question ID. event_id question_id",
+   "content": "{\"summary\":\"Get Custom Question by Id\",\"description\":\"Retrieve a Custom Question by Event and Question ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}/questions/{question_id}/\",\"path_params\":{\"event_id\":\"string\",\"question_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets custom question by id"
+  },
+  {
+   "key": "DELETE /events/{event_id}/questions/{question_id}/",
+   "searchable": "DELETE /events/{event_id}/questions/{question_id}/ Delete a Custom Question for an Event Delete a custom Question by Event and Question ID. event_id question_id",
+   "content": "{\"summary\":\"Delete a Custom Question for an Event\",\"description\":\"Delete a custom Question by Event and Question ID.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/events/{event_id}/questions/{question_id}/\",\"path_params\":{\"event_id\":\"string\",\"question_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a custom question for an event"
+  },
+  {
+   "key": "GET /reports/sales/",
+   "searchable": "GET /reports/sales/ Retrieve a Sales Report Retrieve a sales Report by Event ID or Event status. event_ids event_status start_date end_date filter_by group_by period date_facet timezone",
+   "content": "{\"summary\":\"Retrieve a Sales Report\",\"description\":\"Retrieve a sales Report by Event ID or Event status.\",\"api\":{\"method\":\"GET\",\"path\":\"/reports/sales/\",\"query\":{\"event_ids\":[\"string\"],\"event_status?\":\"string\",\"start_date?\":\"string\",\"end_date?\":\"string\",\"filter_by?\":\"string\",\"group_by?\":\"string\",\"period?\":\"number\",\"date_facet?\":\"string\",\"timezone?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a sales report"
+  },
+  {
+   "key": "GET /reports/attendees/",
+   "searchable": "GET /reports/attendees/ Retrieve an attendee report Retrieve an Attendee Report by Event ID or Event status. event_ids event_status start_date end_date filter_by group_by period date_facet timezone",
+   "content": "{\"summary\":\"Retrieve an attendee report\",\"description\":\"Retrieve an Attendee Report by Event ID or Event status.\",\"api\":{\"method\":\"GET\",\"path\":\"/reports/attendees/\",\"query\":{\"event_ids\":[\"string\"],\"event_status?\":\"string\",\"start_date?\":\"string\",\"end_date?\":\"string\",\"filter_by?\":\"string\",\"group_by?\":\"string\",\"period?\":\"number\",\"date_facet?\":\"string\",\"timezone?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves an attendee report"
+  },
+  {
+   "key": "GET /organizations/{organization_id}/seatmaps/",
+   "searchable": "GET /organizations/{organization_id}/seatmaps/ List Seat Maps by Organization List Seat Maps of an Organization.\n\n>**Warning:** Response is not paginated yet, but will be paginated soon.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). organization_id venue_id venue_name_filter continuation",
+   "content": "{\"summary\":\"List Seat Maps by Organization\",\"description\":\"List Seat Maps of an Organization.\\n\\n>**Warning:** Response is not paginated yet, but will be paginated soon.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{organization_id}/seatmaps/\",\"path_params\":{\"organization_id\":\"string\"},\"query\":{\"venue_id?\":\"string\",\"venue_name_filter?\":\"string\",\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists seat maps by organization"
+  },
+  {
+   "key": "POST /events/{event_id}/seatmaps/",
+   "searchable": "POST /events/{event_id}/seatmaps/ Create Seat Map For Event Create a Seat Map for a new reserved seating event by copying an existing seat map.\nEvent must be a new reserved seating.  Once a seat map is already created for the event,\nthis endpoint will return error.   [List Seat Maps by Organization](#list_seat_maps_for_organization)\ncan be used to find source seat maps and their IDs. event_id source_seatmap_id",
+   "content": "{\"summary\":\"Create Seat Map For Event\",\"description\":\"Create a Seat Map for a new reserved seating event by copying an existing seat map.\\nEvent must be a new reserved seating.  Once a seat map is already created for the event,\\nthis endpoint will return error.   [List Seat Maps by Organization](#list_seat_maps_for_organization)\\ncan be used to find source seat maps and their IDs.\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{event_id}/seatmaps/\",\"path_params\":{\"event_id\":\"string\"},\"body\":{\"source_seatmap_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates seat map for event"
+  },
+  {
+   "key": "GET /events/{id}/structured_content/",
+   "searchable": "GET /events/{id}/structured_content/ Retrieve Latest Published Version of Structured Content by Event Id Retrieve a paginated response of structured content for the given event `id`. This will retrieve the latest\n`published` version of the structured content. Therefore you must publish a version of the content before\nusing this endpoint - aka send in `publish=true` with current set of modules to [Set Structured Content](#set-structured-content-by-event-id-and-version) endpoint.\nIt will default to getting the structured content of the event listing page if no purpose is provided. id purpose",
+   "content": "{\"summary\":\"Retrieve Latest Published Version of Structured Content by Event Id\",\"description\":\"Retrieve a paginated response of structured content for the given event `id`. This will retrieve the latest\\n`published` version of the structured content. Therefore you must publish a version of the content before\\nusing this endpoint - aka send in `publish=true` with current set of modules to [Set Structured Content](#set-structured-content-by-event-id-and-version) endpoint.\\nIt will default to getting the structured content of the event listing page if no purpose is provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{id}/structured_content/\",\"path_params\":{\"id\":\"string\"},\"query\":{\"purpose?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves latest published version of structured content by event id"
+  },
+  {
+   "key": "GET /events/{id}/structured_content/edit/",
+   "searchable": "GET /events/{id}/structured_content/edit/ Retrieve Latest Working Version of Structured Content by Event Id Retrieve a paginated response of structured content for the given event\n`id`. This will retrieve the latest `working` version of the\nstructured content - this means latest version that is either published or unpublished. It will default to getting the\nstructured content of the event listing page if no purpose is provided. id purpose",
+   "content": "{\"summary\":\"Retrieve Latest Working Version of Structured Content by Event Id\",\"description\":\"Retrieve a paginated response of structured content for the given event\\n`id`. This will retrieve the latest `working` version of the\\nstructured content - this means latest version that is either published or unpublished. It will default to getting the\\nstructured content of the event listing page if no purpose is provided.\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{id}/structured_content/edit/\",\"path_params\":{\"id\":\"string\"},\"query\":{\"purpose?\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves latest working version of structured content by event id"
+  },
+  {
+   "key": "POST /events/{id}/structured_content/{version}/",
+   "searchable": "POST /events/{id}/structured_content/{version}/ Set Structured Content by Event Id and Version Add new structured content to the event `id` for a specific\n`version` of structured content.  This endpoint encapsulates both create and update for structured content.\nIt will default to creating/updating the structured content for the listing page if no purpose is provided.\n\nMake sure to send in `publish=true` with current\\* set of modules.  If you do not publish your structured content,\nthen your most updated  structured content will not be visible to public users looking at your event listing page -\nit will only be visible to you.  From a technical perspective, [Get Latest Working Version of Structured Content by Event Id](#get-latest-working-version-of-structured-content-by-event-id) will return your most recent modules (published or\nunpublished), but [Get Latest Published Version of Structured Content by Event Id](#get-latest-publish-version-of-structured-content-by-event-id)\nwill return only the latest structured content that has been published.\n\n\\* If you ONLY send in `publish=true` without the current set of modules, it will not work - modules will return as empty.  Make sure to send in your most current modules AND `publish=true`. id version access_type publish purpose",
+   "content": "{\"summary\":\"Set Structured Content by Event Id and Version\",\"description\":\"Add new structured content to the event `id` for a specific\\n`version` of structured content.  This endpoint encapsulates both create and update for structured content.\\nIt will default to creating/updating the structured content for the listing page if no purpose is provided.\\n\\nMake sure to send in `publish=true` with current\\\\* set of modules.  If you do not publish your structured content,\\nthen your most updated  structured content will not be visible to public users looking at your event listing page -\\nit will only be visible to you.  From a technical perspective, [Get Latest Working Version of Structured Content by Event Id](#get-latest-working-version-of-structured-content-by-event-id) will return your most recent modules (published or\\nunpublished), but [Get Latest Published Version of Structured Content by Event Id](#get-latest-publish-version-of-structured-content-by-event-id)\\nwill return only the latest structured content that has been published.\\n\\n\\\\* If you ONLY send in `publish=true` without the current set of modules, it will not work - modules will return as empty.  Make sure to send in your most current modules AND `publish=true`.\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{id}/structured_content/{version}/\",\"path_params\":{\"id\":\"string\",\"version\":\"string\"},\"body\":{\"access_type?\":[\"private\",\"public\"],\"publish?\":\"boolean\",\"purpose?\":[\"listing\",\"digital_content\"]}}}",
+   "hitl": true,
+   "label": "sets structured content by event id and version"
+  },
+  {
+   "key": "GET /organizations/{organization_id}/text_overrides/",
+   "searchable": "GET /organizations/{organization_id}/text_overrides/ Retrieve Text Overrides Retrieve the Text Overrides for the selected locale for an organization, with options to filter by Venue or Event organization_id locale venue_id event_id text_codes",
+   "content": "{\"summary\":\"Retrieve Text Overrides\",\"description\":\"Retrieve the Text Overrides for the selected locale for an organization, with options to filter by Venue or Event\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{organization_id}/text_overrides/\",\"path_params\":{\"organization_id\":\"string\"},\"query\":{\"locale?\":\"string\",\"venue_id?\":\"string\",\"event_id?\":\"string\",\"text_codes\":[[\"tickets_not_yet_on_sale\",\"tickets_with_sales_ended\",\"tickets_sold_out\",\"tickets_unavailable\",\"tickets_at_the_door\",\"event_cancelled\",\"event_postponed\",\"checkout_title_tickets\",\"checkout_title_add_ons\",\"checkout_title_donations\"]]}}}",
+   "hitl": false,
+   "label": "retrieves text overrides"
+  },
+  {
+   "key": "POST /organizations/{organization_id}/text_overrides/",
+   "searchable": "POST /organizations/{organization_id}/text_overrides/ Create Text Overrides Create the Text Overrides for an organization, Venue, or Event.\nMessages will be internationalized using the `locale` parameter if it's specified.\nIn case we don't send the locale we have 2 scenarios:\n* If event_id is provided the event's locale will be used\n* For other cases default locale will be used. organization_id locale venue_id event_id strings",
+   "content": "{\"summary\":\"Create Text Overrides\",\"description\":\"Create the Text Overrides for an organization, Venue, or Event.\\nMessages will be internationalized using the `locale` parameter if it's specified.\\nIn case we don't send the locale we have 2 scenarios:\\n* If event_id is provided the event's locale will be used\\n* For other cases default locale will be used.\",\"api\":{\"method\":\"POST\",\"path\":\"/organizations/{organization_id}/text_overrides/\",\"path_params\":{\"organization_id\":\"string\"},\"body\":{\"locale?\":\"string\",\"venue_id?\":\"string\",\"event_id?\":\"string\",\"strings\":[{\"text_code\":[\"tickets_not_yet_on_sale\",\"tickets_with_sales_ended\",\"tickets_sold_out\",\"tickets_unavailable\",\"tickets_at_the_door\",\"event_cancelled\",\"event_postponed\",\"checkout_title_tickets\",\"checkout_title_add_ons\",\"checkout_title_donations\"],\"message?\":\"string\",\"message_code?\":[\"tickets_not_yet_on_sale\",\"tickets_with_sales_ended\",\"tickets_sold_out\",\"tickets_unavailable\",\"tickets_at_the_door\",\"event_cancelled\",\"event_postponed\",\"checkout_title_tickets\",\"checkout_title_add_ons\",\"checkout_title_donations\"]}]}}}",
+   "hitl": true,
+   "label": "creates text overrides"
+  },
+  {
+   "key": "GET /events/{event_id}/ticket_buyer_settings/",
+   "searchable": "GET /events/{event_id}/ticket_buyer_settings/ Retrieve Ticket Buyer Settings by Event Retrieve Ticket Buyer Settings by Event ID.\n\nExample:\n```json\n{\n    \"confirmation_message\": {\n        \"text\": \"<H1>Confirmation Message</H1>\",\n        \"html\": \"Confirmation Message\"\n    },\n    \"instructions\": {\n        \"text\": \"<H1>Instructions</H1>\",\n        \"html\": \"Instructions\"\n    },\n    \"sales_ended_message\": {\n        \"text\": \"<H1>Sales Ended Message</H1>\",\n        \"html\": \"Sales Ended Message\"\n    },\n     \"survey_info\": {\n        \"text\": \"<b>Filling in this survey is required to attend the event</b>\",\n        \"html\": \"Filling in this survey is required to attend the event\"\n    },\n    \"event_id\": \"43253626762\",\n    \"survey_name\": \"Registration Page Title\",\n    \"refund_request_enabled\": true,\n    \"allow_attendee_update\": true,\n    \"survey_time_limit\": 15,\n    \"redirect_url\": null,\n    \"survey_respondent\": \"attendee\",\n    \"survey_ticket_classes\": [\"125\", \"374\"]\n}\n``` event_id",
+   "content": "{\"summary\":\"Retrieve Ticket Buyer Settings by Event\",\"description\":\"Retrieve Ticket Buyer Settings by Event ID.\\n\\nExample:\\n```json\\n{\\n    \\\"confirmation_message\\\": {\\n        \\\"text\\\": \\\"<H1>Confirmation Message</H1>\\\",\\n        \\\"html\\\": \\\"Confirmation Message\\\"\\n    },\\n    \\\"instructions\\\": {\\n        \\\"text\\\": \\\"<H1>Instructions</H1>\\\",\\n        \\\"html\\\": \\\"Instructions\\\"\\n    },\\n    \\\"sales_ended_message\\\": {\\n        \\\"text\\\": \\\"<H1>Sales Ended Message</H1>\\\",\\n        \\\"html\\\": \\\"Sales Ended Message\\\"\\n    },\\n     \\\"survey_info\\\": {\\n        \\\"text\\\": \\\"<b>Filling in this survey is required to attend the event</b>\\\",\\n        \\\"html\\\": \\\"Filling in this survey is required to attend the event\\\"\\n    },\\n    \\\"event_id\\\": \\\"43253626762\\\",\\n    \\\"survey_name\\\": \\\"Registration Page Title\\\",\\n    \\\"refund_request_enabled\\\": true,\\n    \\\"allow_attendee_update\\\": true,\\n    \\\"survey_time_limit\\\": 15,\\n    \\\"redirect_url\\\": null,\\n    \\\"survey_respondent\\\": \\\"attendee\\\",\\n    \\\"survey_ticket_classes\\\": [\\\"125\\\", \\\"374\\\"]\\n}\\n```\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}/ticket_buyer_settings/\",\"path_params\":{\"event_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves ticket buyer settings by event"
+  },
+  {
+   "key": "POST /events/{event_id}/ticket_buyer_settings/",
+   "searchable": "POST /events/{event_id}/ticket_buyer_settings/ Update Ticket Buyer Settings for an Event Update Ticket Buyer Settings by Event ID.\n\nExample:\n```json\n{\n    \"ticket_buyer_settings\": {\n        \"confirmation_message\": {\n            \"text\": \"<H1>Confirmation Message</H1>\",\n            \"html\": \"Confirmation Message\"\n        },\n        \"instructions\": {\n            \"text\": \"<H1>Instructions</H1>\",\n            \"html\": \"Instructions\"\n        },\n        \"sales_ended_message\": {\n            \"text\": \"<H1>Sales Ended Message</H1>\",\n            \"html\": \"Sales Ended Message\"\n        },\n        \"survey_info\": {\n            \"text\": \"<b>Filling in this survey is required to attend the event</b>\",\n            \"html\": \"Filling in this survey is required to attend the event\"\n        },\n        \"event_id\": \"43253626762\",\n        \"survey_name\": \"Registration Page Title\",\n        \"refund_request_enabled\": true,\n        \"allow_attendee_update\": true,\n        \"survey_time_limit\": 15,\n        \"redirect_url\": null,\n        \"survey_respondent\": \"attendee\",\n        \"survey_ticket_classes\": [\"125\", \"374\"]\n    }\n}\n``` event_id ticket_buyer_settings",
+   "content": "{\"summary\":\"Update Ticket Buyer Settings for an Event\",\"description\":\"Update Ticket Buyer Settings by Event ID.\\n\\nExample:\\n```json\\n{\\n    \\\"ticket_buyer_settings\\\": {\\n        \\\"confirmation_message\\\": {\\n            \\\"text\\\": \\\"<H1>Confirmation Message</H1>\\\",\\n            \\\"html\\\": \\\"Confirmation Message\\\"\\n        },\\n        \\\"instructions\\\": {\\n            \\\"text\\\": \\\"<H1>Instructions</H1>\\\",\\n            \\\"html\\\": \\\"Instructions\\\"\\n        },\\n        \\\"sales_ended_message\\\": {\\n            \\\"text\\\": \\\"<H1>Sales Ended Message</H1>\\\",\\n            \\\"html\\\": \\\"Sales Ended Message\\\"\\n        },\\n        \\\"survey_info\\\": {\\n            \\\"text\\\": \\\"<b>Filling in this survey is required to attend the event</b>\\\",\\n            \\\"html\\\": \\\"Filling in this survey is required to attend the event\\\"\\n        },\\n        \\\"event_id\\\": \\\"43253626762\\\",\\n        \\\"survey_name\\\": \\\"Registration Page Title\\\",\\n        \\\"refund_request_enabled\\\": true,\\n        \\\"allow_attendee_update\\\": true,\\n        \\\"survey_time_limit\\\": 15,\\n        \\\"redirect_url\\\": null,\\n        \\\"survey_respondent\\\": \\\"attendee\\\",\\n        \\\"survey_ticket_classes\\\": [\\\"125\\\", \\\"374\\\"]\\n    }\\n}\\n```\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{event_id}/ticket_buyer_settings/\",\"path_params\":{\"event_id\":\"string\"},\"body\":{\"ticket_buyer_settings?\":{\"confirmation_message?\":{\"html?\":\"string\"},\"instructions?\":{\"html?\":\"string\"},\"refund_request_enabled?\":\"boolean\",\"redirect_url?\":\"any\",\"sales_ended_message?\":{\"html?\":\"string\"},\"allow_attendee_update?\":\"boolean\",\"survey_name?\":\"string\",\"survey_info?\":{\"html?\":\"string\"},\"survey_time_limit?\":\"number\",\"survey_respondent?\":[\"string\"],\"survey_ticket_classes?\":[\"string\"]}}}}",
+   "hitl": true,
+   "label": "updates ticket buyer settings for an event"
+  },
+  {
+   "key": "GET /events/{event_id}/ticket_classes/{ticket_class_id}/",
+   "searchable": "GET /events/{event_id}/ticket_classes/{ticket_class_id}/ Retrieve a Ticket Class Retrieve a Ticket Class by Ticket Class ID. event_id ticket_class_id",
+   "content": "{\"summary\":\"Retrieve a Ticket Class\",\"description\":\"Retrieve a Ticket Class by Ticket Class ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}/ticket_classes/{ticket_class_id}/\",\"path_params\":{\"event_id\":\"string\",\"ticket_class_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a ticket class"
+  },
+  {
+   "key": "POST /events/{event_id}/ticket_classes/{ticket_class_id}/",
+   "searchable": "POST /events/{event_id}/ticket_classes/{ticket_class_id}/ Update a Ticket Class Update Ticket Class by Ticket Class ID. event_id ticket_class_id ticket_class",
+   "content": "{\"summary\":\"Update a Ticket Class\",\"description\":\"Update Ticket Class by Ticket Class ID.\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{event_id}/ticket_classes/{ticket_class_id}/\",\"path_params\":{\"event_id\":\"string\",\"ticket_class_id\":\"string\"},\"body\":{\"ticket_class?\":{\"description\":\"string\",\"donation\":\"boolean\",\"free\":\"boolean\",\"minimum_quantity\":\"number\",\"maximum_quantity\":\"number\",\"delivery_methods\":\"string\",\"cost\":{\"currency\":\"string\",\"value\":\"number\",\"major_value\":\"string\",\"display\":\"string\"},\"resource_uri?\":\"string\",\"image_id\":\"any\",\"name\":\"string\",\"display_name?\":\"any\",\"sorting\":\"number\",\"capacity\":\"any\",\"quantity_total\":\"number\",\"quantity_sold?\":\"any\",\"sales_start\":{},\"sales_end\":{},\"hidden\":\"boolean\",\"include_fee\":\"boolean\",\"split_fee\":\"boolean\",\"hide_description\":\"boolean\",\"hide_sale_dates?\":\"any\",\"auto_hide\":\"boolean\",\"auto_hide_before\":{},\"auto_hide_after\":{},\"sales_start_after\":\"string\",\"order_confirmation_message\":\"any\",\"sales_channels\":[\"any\"],\"inventory_tier_id\":\"string\",\"secondary_assignment_enabled?\":\"boolean\",\"sales_end_relative\":{\"relative_to_event\":[\"start_time\",\"end_time\"],\"offset\":\"number\"},\"has_pdf_ticket\":\"boolean\",\"ticket_classes?\":[{}]}}}}",
+   "hitl": true,
+   "label": "updates a ticket class"
+  },
+  {
+   "key": "GET /events/{event_id}/ticket_classes/",
+   "searchable": "GET /events/{event_id}/ticket_classes/ List Ticket Classes by Event List Ticket Classes by Event ID. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). event_id pos category include_holds continuation",
+   "content": "{\"summary\":\"List Ticket Classes by Event\",\"description\":\"List Ticket Classes by Event ID. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}/ticket_classes/\",\"path_params\":{\"event_id\":\"string\"},\"query\":{\"pos?\":\"string\",\"category?\":[[\"all\",\"admission\",\"add_on\",\"donation\"]],\"include_holds?\":\"boolean\",\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists ticket classes by event"
+  },
+  {
+   "key": "POST /events/{event_id}/ticket_classes/",
+   "searchable": "POST /events/{event_id}/ticket_classes/ Create a Ticket Class Create a new Ticket Class.\n\n> **Note:** After **May 7, 2020**, we will require you to provide an **inventory_tier_id** as part of your request for any **ticket_classes** you are creating or updating for a tiered event. For more information refer to our [changelog](https://www.eventbrite.com/platform/docs/changelog).\n\n> **Add-On creation:** First you will need to create an [Add-On Inventory Tier](https://www.eventbrite.com/platform/api#/reference/inventory-tiers/create-an-inventory-tier) with **count_against_event_capacity** set to false and then provide the **inventory_tier_id** of the Add-On Inventory Tier when creating a new Ticket Class as part of your request. event_id ticket_class_id ticket_class",
+   "content": "{\"summary\":\"Create a Ticket Class\",\"description\":\"Create a new Ticket Class.\\n\\n> **Note:** After **May 7, 2020**, we will require you to provide an **inventory_tier_id** as part of your request for any **ticket_classes** you are creating or updating for a tiered event. For more information refer to our [changelog](https://www.eventbrite.com/platform/docs/changelog).\\n\\n> **Add-On creation:** First you will need to create an [Add-On Inventory Tier](https://www.eventbrite.com/platform/api#/reference/inventory-tiers/create-an-inventory-tier) with **count_against_event_capacity** set to false and then provide the **inventory_tier_id** of the Add-On Inventory Tier when creating a new Ticket Class as part of your request.\",\"api\":{\"method\":\"POST\",\"path\":\"/events/{event_id}/ticket_classes/\",\"path_params\":{\"event_id\":\"string\"},\"query\":{\"ticket_class_id\":\"string\"},\"body\":{\"ticket_class?\":{\"description?\":\"string\",\"donation?\":\"boolean\",\"free?\":\"boolean\",\"minimum_quantity?\":\"number\",\"maximum_quantity?\":\"number\",\"delivery_methods?\":\"string\",\"cost?\":\"string\",\"resource_uri?\":\"string\",\"image_id?\":\"any\",\"name?\":\"string\",\"display_name?\":\"any\",\"sorting?\":\"number\",\"capacity?\":\"any\",\"quantity_total?\":\"number\",\"quantity_sold?\":\"any\",\"sales_start?\":{},\"sales_end?\":{},\"hidden?\":\"boolean\",\"include_fee?\":\"boolean\",\"split_fee?\":\"boolean\",\"hide_description?\":\"boolean\",\"hide_sale_dates?\":\"any\",\"auto_hide?\":\"boolean\",\"auto_hide_before?\":{},\"auto_hide_after?\":{},\"sales_start_after?\":\"string\",\"order_confirmation_message?\":\"string\",\"sales_channels?\":[\"any\"],\"inventory_tier_id?\":\"string\",\"secondary_assignment_enabled?\":\"boolean\",\"sales_end_relative?\":{\"relative_to_event\":[\"start_time\",\"end_time\"],\"offset\":\"number\"},\"has_pdf_ticket?\":\"boolean\",\"ticket_classes?\":[{}]}}}}",
+   "hitl": true,
+   "label": "creates a ticket class"
+  },
+  {
+   "key": "GET /events/{event_id}/ticket_classes/for_sale/",
+   "searchable": "GET /events/{event_id}/ticket_classes/for_sale/ List Ticket Classes Available For Sale by Event List Ticket Classes available for sale by Event ID for use in the purchase flow. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). event_id pos code hold_id continuation",
+   "content": "{\"summary\":\"List Ticket Classes Available For Sale by Event\",\"description\":\"List Ticket Classes available for sale by Event ID for use in the purchase flow. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/events/{event_id}/ticket_classes/for_sale/\",\"path_params\":{\"event_id\":\"string\"},\"query\":{\"pos?\":\"string\",\"code?\":\"string\",\"hold_id?\":\"string\",\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists ticket classes available for sale by event"
+  },
+  {
+   "key": "GET /ticket_groups/{ticket_group_id}/",
+   "searchable": "GET /ticket_groups/{ticket_group_id}/ Retrieve a Ticket Group Retrieve a Ticket Group by Ticket Group ID. ticket_group_id",
+   "content": "{\"summary\":\"Retrieve a Ticket Group\",\"description\":\"Retrieve a Ticket Group by Ticket Group ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/ticket_groups/{ticket_group_id}/\",\"path_params\":{\"ticket_group_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a ticket group"
+  },
+  {
+   "key": "POST /ticket_groups/{ticket_group_id}/",
+   "searchable": "POST /ticket_groups/{ticket_group_id}/ Update a Ticket Group Update Ticket Group by Ticket Group ID. ticket_group_id ticket_group",
+   "content": "{\"summary\":\"Update a Ticket Group\",\"description\":\"Update Ticket Group by Ticket Group ID.\",\"api\":{\"method\":\"POST\",\"path\":\"/ticket_groups/{ticket_group_id}/\",\"path_params\":{\"ticket_group_id\":\"string\"},\"body\":{\"ticket_group?\":{\"name?\":\"string\",\"status?\":\"string\",\"event_ticket_ids?\":\"string\"}}}}",
+   "hitl": true,
+   "label": "updates a ticket group"
+  },
+  {
+   "key": "DELETE /ticket_groups/{ticket_group_id}/",
+   "searchable": "DELETE /ticket_groups/{ticket_group_id}/ Delete a Ticket Group Delete a Ticket Group. The status of the Ticket Group is changed to `deleted`. ticket_group_id",
+   "content": "{\"summary\":\"Delete a Ticket Group\",\"description\":\"Delete a Ticket Group. The status of the Ticket Group is changed to `deleted`.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/ticket_groups/{ticket_group_id}/\",\"path_params\":{\"ticket_group_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a ticket group"
+  },
+  {
+   "key": "GET /organizations/{organization_id}/ticket_groups/",
+   "searchable": "GET /organizations/{organization_id}/ticket_groups/ List Ticket Groups by Organization List Ticket Groups by Organization ID. Returns a paginated response.\n\nTo include the Ticket Class name and sales channel in the response, add the Ticket Class expansion parameter.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). organization_id status continuation",
+   "content": "{\"summary\":\"List Ticket Groups by Organization\",\"description\":\"List Ticket Groups by Organization ID. Returns a paginated response.\\n\\nTo include the Ticket Class name and sales channel in the response, add the Ticket Class expansion parameter.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{organization_id}/ticket_groups/\",\"path_params\":{\"organization_id\":\"string\"},\"query\":{\"status?\":\"string\",\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists ticket groups by organization"
+  },
+  {
+   "key": "POST /organizations/{organization_id}/ticket_groups/",
+   "searchable": "POST /organizations/{organization_id}/ticket_groups/ Create a Ticket Group Create a new Ticket Group for an [Organization](#organization_object).\n\nMaximum number of 300 live Ticket Groups per Organization; archived or deleted Ticket Classes are not included in this limitation. organization_id ticket_group",
+   "content": "{\"summary\":\"Create a Ticket Group\",\"description\":\"Create a new Ticket Group for an [Organization](#organization_object).\\n\\nMaximum number of 300 live Ticket Groups per Organization; archived or deleted Ticket Classes are not included in this limitation.\",\"api\":{\"method\":\"POST\",\"path\":\"/organizations/{organization_id}/ticket_groups/\",\"path_params\":{\"organization_id\":\"string\"},\"body\":{\"ticket_group?\":{\"name?\":\"string\",\"status?\":\"string\",\"event_ticket_ids?\":\"string\"}}}}",
+   "hitl": true,
+   "label": "creates a ticket group"
+  },
+  {
+   "key": "POST /organizations/{organization_id}/events/{event_id}/ticket_classes/{ticket_class_id}/ticket_groups/",
+   "searchable": "POST /organizations/{organization_id}/events/{event_id}/ticket_classes/{ticket_class_id}/ticket_groups/ Add a ticket class to ticket groups Add a Ticket Class to Ticket Groups by Organization ID and Event ID.\n\nTo remove a Ticket Class from every Ticket Group owned by an Organization, leave the Ticket Group ID empty. organization_id event_id ticket_class_id ticket_group_ids",
+   "content": "{\"summary\":\"Add a ticket class to ticket groups\",\"description\":\"Add a Ticket Class to Ticket Groups by Organization ID and Event ID.\\n\\nTo remove a Ticket Class from every Ticket Group owned by an Organization, leave the Ticket Group ID empty.\",\"api\":{\"method\":\"POST\",\"path\":\"/organizations/{organization_id}/events/{event_id}/ticket_classes/{ticket_class_id}/ticket_groups/\",\"path_params\":{\"organization_id\":\"string\",\"event_id\":\"string\",\"ticket_class_id\":\"string\"},\"body\":{\"ticket_group_ids?\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "adds a ticket class to ticket groups"
+  },
+  {
+   "key": "GET /users/{user_id}/",
+   "searchable": "GET /users/{user_id}/ Retrieve Information about a User Account Returns a user for the specified `user` as user. If you want to get details about the currently authenticated user, use /users/me/.\nTo include the User’s assortment package in the response, add the assortment expansion parameter: /users/me/?expand=assortment user_id",
+   "content": "{\"summary\":\"Retrieve Information about a User Account\",\"description\":\"Returns a user for the specified `user` as user. If you want to get details about the currently authenticated user, use /users/me/.\\nTo include the User’s assortment package in the response, add the assortment expansion parameter: /users/me/?expand=assortment\",\"api\":{\"method\":\"GET\",\"path\":\"/users/{user_id}/\",\"path_params\":{\"user_id\":\"number\"}}}",
+   "hitl": false,
+   "label": "retrieves information about a user account"
+  },
+  {
+   "key": "GET /users/me/",
+   "searchable": "GET /users/me/ Retrieve Information About Your User Account Retrieve your User account information.",
+   "content": "{\"summary\":\"Retrieve Information About Your User Account\",\"description\":\"Retrieve your User account information.\",\"api\":{\"method\":\"GET\",\"path\":\"/users/me/\"}}",
+   "hitl": false,
+   "label": "retrieves information about your user account"
+  },
+  {
+   "key": "GET /venues/{venue_id}/",
+   "searchable": "GET /venues/{venue_id}/ Retrieve a Venue Retrieve a Venue by Venue ID. venue_id",
+   "content": "{\"summary\":\"Retrieve a Venue\",\"description\":\"Retrieve a Venue by Venue ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/venues/{venue_id}/\",\"path_params\":{\"venue_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "retrieves a Venue"
+  },
+  {
+   "key": "POST /venues/{venue_id}/",
+   "searchable": "POST /venues/{venue_id}/ Update a Venue Update a Venue by Venue ID. venue_id venue",
+   "content": "{\"summary\":\"Update a Venue\",\"description\":\"Update a Venue by Venue ID.\",\"api\":{\"method\":\"POST\",\"path\":\"/venues/{venue_id}/\",\"path_params\":{\"venue_id\":\"string\"},\"body\":{\"venue?\":{\"name\":\"string\",\"age_restriction?\":[\"AGE_RESTRICTION_ALL_AGES\",\"AGE_RESTRICTION_MIN_TWELVE\",\"AGE_RESTRICTION_MIN_THIRTEEN\",\"AGE_RESTRICTION_MIN_FOURTEEN\",\"AGE_RESTRICTION_MIN_FIFTEEN\",\"AGE_RESTRICTION_MIN_SIXTEEN\",\"AGE_RESTRICTION_MIN_SEVENTEEN\",\"AGE_RESTRICTION_MIN_EIGHTEEN\",\"AGE_RESTRICTION_MIN_NINETEEN\",\"AGE_RESTRICTION_MIN_TWENTY_ONE\",\"AGE_RESTRICTION_UNDER_TWENTY_ONE_WITH_GUARDIAN\",\"AGE_RESTRICTION_UNDER_EIGHTEEN_WITH_GUARDIAN\"],\"capacity?\":\"number\",\"google_place_id?\":\"string\",\"organizer_id?\":\"string\",\"address?\":{\"address_1?\":\"string\",\"address_2?\":\"string\",\"city?\":\"string\",\"region?\":\"string\",\"postal_code?\":\"string\",\"country?\":\"string\",\"latitude?\":\"string\",\"longitude?\":\"string\"}}}}}",
+   "hitl": true,
+   "label": "updates a Venue"
+  },
+  {
+   "key": "GET /organizations/{organization_id}/venues/",
+   "searchable": "GET /organizations/{organization_id}/venues/ List Venues by Organization List Venues by Organization ID. Returns a paginated response.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). organization_id continuation",
+   "content": "{\"summary\":\"List Venues by Organization\",\"description\":\"List Venues by Organization ID. Returns a paginated response.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{organization_id}/venues/\",\"path_params\":{\"organization_id\":\"string\"},\"query\":{\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists venues by organization"
+  },
+  {
+   "key": "POST /organizations/{organization_id}/venues/",
+   "searchable": "POST /organizations/{organization_id}/venues/ Create a Venue Create new Venue under an Organization. organization_id venue",
+   "content": "{\"summary\":\"Create a Venue\",\"description\":\"Create new Venue under an Organization.\",\"api\":{\"method\":\"POST\",\"path\":\"/organizations/{organization_id}/venues/\",\"path_params\":{\"organization_id\":\"string\"},\"body\":{\"venue?\":{\"name\":\"string\",\"age_restriction?\":[\"AGE_RESTRICTION_ALL_AGES\",\"AGE_RESTRICTION_MIN_TWELVE\",\"AGE_RESTRICTION_MIN_THIRTEEN\",\"AGE_RESTRICTION_MIN_FOURTEEN\",\"AGE_RESTRICTION_MIN_FIFTEEN\",\"AGE_RESTRICTION_MIN_SIXTEEN\",\"AGE_RESTRICTION_MIN_SEVENTEEN\",\"AGE_RESTRICTION_MIN_EIGHTEEN\",\"AGE_RESTRICTION_MIN_NINETEEN\",\"AGE_RESTRICTION_MIN_TWENTY_ONE\",\"AGE_RESTRICTION_UNDER_TWENTY_ONE_WITH_GUARDIAN\",\"AGE_RESTRICTION_UNDER_EIGHTEEN_WITH_GUARDIAN\"],\"capacity?\":\"number\",\"google_place_id?\":\"string\",\"organizer_id?\":\"string\",\"address?\":{\"address_1?\":\"string\",\"address_2?\":\"string\",\"city?\":\"string\",\"region?\":\"string\",\"postal_code?\":\"string\",\"country?\":\"string\",\"latitude?\":\"string\",\"longitude?\":\"string\"}}}}}",
+   "hitl": true,
+   "label": "creates a Venue"
+  },
+  {
+   "key": "GET /organizations/{organization_id}/webhooks/",
+   "searchable": "GET /organizations/{organization_id}/webhooks/ List webhooks by organization ID List Webhooks by Organization ID.\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). organization_id continuation",
+   "content": "{\"summary\":\"List webhooks by organization ID\",\"description\":\"List Webhooks by Organization ID.\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/organizations/{organization_id}/webhooks/\",\"path_params\":{\"organization_id\":\"string\"},\"query\":{\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists webhooks by organization ID"
+  },
+  {
+   "key": "POST /organizations/{organization_id}/webhooks/",
+   "searchable": "POST /organizations/{organization_id}/webhooks/ Create a webhook by organization ID Create a Webhook by Organization ID. organization_id endpoint_url actions event_id",
+   "content": "{\"summary\":\"Create a webhook by organization ID\",\"description\":\"Create a Webhook by Organization ID.\",\"api\":{\"method\":\"POST\",\"path\":\"/organizations/{organization_id}/webhooks/\",\"path_params\":{\"organization_id\":\"string\"},\"body\":{\"endpoint_url\":\"string\",\"actions?\":[\"attendee.checked_in\",\"attendee.checked_out\",\"attendee.updated\",\"event.created\",\"event.published\",\"event.updated\",\"event.unpublished\",\"order.placed\",\"order.refunded\",\"order.updated\",\"organizer.updated\",\"ticket_class.created\",\"ticket_class.deleted\",\"ticket_class.updated\",\"venue.updated\"],\"event_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a webhook by organization ID"
+  },
+  {
+   "key": "GET /webhooks/",
+   "searchable": "GET /webhooks/ List webhooks (deprecated) List Webhooks.\n\n> Warning: Access to this API will be no longer usable on June 1st, 2020.\n\nFor more information regarding deprecated APIs, refer to our [changelog](https://www.eventbrite.com/platform/docs/changelog).\n\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation). continuation",
+   "content": "{\"summary\":\"List webhooks (deprecated)\",\"description\":\"List Webhooks.\\n\\n> Warning: Access to this API will be no longer usable on June 1st, 2020.\\n\\nFor more information regarding deprecated APIs, refer to our [changelog](https://www.eventbrite.com/platform/docs/changelog).\\n\\nPaginated: the response carries a pagination object (object_count, page_count, page_size, has_more_items, continuation).\",\"api\":{\"method\":\"GET\",\"path\":\"/webhooks/\",\"query\":{\"continuation?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists webhooks (deprecated)"
+  },
+  {
+   "key": "POST /webhooks/",
+   "searchable": "POST /webhooks/ Create a webhook (deprecated) Create a Webhook.\n\n> Warning: Access to this API will be no longer usable on June 1st, 2020.\n\nFor more information regarding deprecated APIs, refer to our [changelog](https://www.eventbrite.com/platform/docs/changelog). organization_id endpoint_url actions event_id",
+   "content": "{\"summary\":\"Create a webhook (deprecated)\",\"description\":\"Create a Webhook.\\n\\n> Warning: Access to this API will be no longer usable on June 1st, 2020.\\n\\nFor more information regarding deprecated APIs, refer to our [changelog](https://www.eventbrite.com/platform/docs/changelog).\",\"api\":{\"method\":\"POST\",\"path\":\"/webhooks/\",\"query\":{\"organization_id\":\"string\"},\"body\":{\"endpoint_url\":\"string\",\"actions?\":[\"attendee.checked_in\",\"attendee.checked_out\",\"attendee.updated\",\"event.created\",\"event.published\",\"event.updated\",\"event.unpublished\",\"order.placed\",\"order.refunded\",\"order.updated\",\"organizer.updated\",\"ticket_class.created\",\"ticket_class.deleted\",\"ticket_class.updated\",\"venue.updated\"],\"event_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a webhook (deprecated)"
+  },
+  {
+   "key": "DELETE /webhooks/{id}/",
+   "searchable": "DELETE /webhooks/{id}/ Delete a webhook by ID Delete a Webhook by ID. id",
+   "content": "{\"summary\":\"Delete a webhook by ID\",\"description\":\"Delete a Webhook by ID.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/webhooks/{id}/\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a webhook by ID"
+  }
+ ]
+}

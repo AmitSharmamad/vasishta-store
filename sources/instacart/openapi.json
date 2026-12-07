@@ -1,0 +1,429 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Instacart Developer Platform API",
+  "version": "v1",
+  "description": "The public Instacart Developer Platform (IDP) endpoints. Development keys work only against https://connect.dev.instacart.tools; production keys against https://connect.instacart.com."
+ },
+ "servers": [
+  {
+   "url": "https://connect.instacart.com"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "bearer": {
+    "type": "http",
+    "scheme": "bearer",
+    "description": "The API key provided by Instacart, passed as an HTTP Bearer token."
+   }
+  }
+ },
+ "security": [
+  {
+   "bearer": []
+  }
+ ],
+ "paths": {
+  "/idp/v1/products/products_link": {
+   "post": {
+    "operationId": "createShoppingListPage",
+    "summary": "Create a shopping list page",
+    "description": "Creates a shopping list page on Instacart Marketplace and generates a shareable link (answered as products_link_url). When users click the link, they can select a store, add products to their cart, and check out. Each request must include an array of line items; at minimum a product name for each. If a line item includes a UPC, Instacart searches by UPC first. Best practice: cache the generated URL and reuse it; only generate a new one when the list changes. A 429 means the per-second rate limit was exceeded.",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Accept-Language",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "en-US",
+        "en-CA",
+        "fr-CA"
+       ]
+      },
+      "description": "The preferred natural language for the response payload. If not provided, the default for your location is used: en-US for the United States or en-CA for Canada."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "title": {
+          "type": "string",
+          "description": "The title of the shopping list or recipe page."
+         },
+         "image_url": {
+          "type": "string",
+          "description": "The URL of the image to display on the page. Image size must be 500x500 pixels."
+         },
+         "link_type": {
+          "type": "string",
+          "description": "The type of product link to create. Defaults to shopping_list.",
+          "enum": [
+           "shopping_list",
+           "recipe"
+          ]
+         },
+         "expires_in": {
+          "type": "integer",
+          "description": "The number of days until the link expires. The maximum value is 365 days. When link_type is recipe, the default is 30 days; when shopping_list, there is no default value."
+         },
+         "instructions": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "description": "Text that provides additional context about the shopping list or recipe, such as instructions for making a recipe or a dietary recommendation."
+         },
+         "line_items": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "name": {
+             "type": "string",
+             "description": "The product name. Instacart uses the product name as a search term to find a matching product."
+            },
+            "display_text": {
+             "type": "string",
+             "description": "The title of the matched ingredient to be displayed in the search results and ingredient list. If not provided, the name field is used."
+            },
+            "product_ids": {
+             "type": "array",
+             "items": {
+              "type": "integer"
+             },
+             "description": "The product IDs used to map ingredients to specific products. product_ids and upcs are mutually exclusive."
+            },
+            "upcs": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             },
+             "description": "Universal Product Codes (unique 12- or 14-digit identifiers). product_ids and upcs are mutually exclusive. Several UPCs act as fallbacks in the listed order."
+            },
+            "quantity": {
+             "type": "number",
+             "description": "Deprecated on the page in favour of line_item_measurements. The product quantity. Defaults to 1.0."
+            },
+            "unit": {
+             "type": "string",
+             "description": "Deprecated on the page in favour of line_item_measurements. The unit of measurement. Defaults to each."
+            },
+            "line_item_measurements": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "quantity": {
+                "type": "number",
+                "description": "The product quantity: either the item count or measurement as defined by the unit attribute. Defaults to 1.0."
+               },
+               "unit": {
+                "type": "string",
+                "description": "The unit of measurement associated with the quantity. Examples: each, package, tablespoon, teaspoon, ounce, kilogram. For countable items such as tomatoes, use each rather than a weight. Defaults to each. Only units on the vendor's Units of measurement page work for quantity matching (cup, fl oz, gallon, milliliter, liter, pint, quart, tablespoon, teaspoon, gram, kilogram, lb, ounce, pound, bunch, can, each, ears, head, large, medium, package, packet, small)."
+               }
+              }
+             },
+             "description": "Optional measurement units used to specify the ingredient quantity in multiple ways. If not provided, the unit and quantity fields are used."
+            },
+            "filters": {
+             "type": "object",
+             "properties": {
+              "brand_filters": {
+               "type": "array",
+               "items": {
+                "type": "string"
+               },
+               "description": "Optional brand filters to match products. Case-sensitive; brand names must be spelled exactly as they appear in the catalog. Ignored if product_ids or upcs are provided."
+              },
+              "health_filters": {
+               "type": "array",
+               "items": {
+                "type": "string",
+                "enum": [
+                 "ORGANIC",
+                 "GLUTEN_FREE",
+                 "FAT_FREE",
+                 "VEGAN",
+                 "KOSHER",
+                 "SUGAR_FREE",
+                 "LOW_FAT"
+                ]
+               },
+               "description": "Optional health filters to match products. Ignored if product_ids or upcs are provided."
+              }
+             },
+             "description": "Optional filters used to specify product matching criteria."
+            }
+           },
+           "required": [
+            "name"
+           ]
+          },
+          "description": "The line items (products) to include in the shopping list or recipe."
+         },
+         "landing_page_configuration": {
+          "type": "object",
+          "properties": {
+           "partner_linkback_url": {
+            "type": "string",
+            "description": "The URL link to the shopping list or recipe on the developer's app or website."
+           },
+           "enable_pantry_items": {
+            "type": "boolean",
+            "description": "Whether items can be marked as pantry items (items a user might already have at home and doesn't need to add to the cart). Default is false and only supported on the recipe link_type."
+           }
+          },
+          "description": "The configuration for the page."
+         }
+        },
+        "required": [
+         "title",
+         "line_items"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/idp/v1/products/recipe": {
+   "post": {
+    "operationId": "createRecipePage",
+    "summary": "Create a recipe page",
+    "description": "Creates a recipe page on Instacart Marketplace and generates a link to the page (answered as products_link_url). When a user clicks the link, they can select a store, add ingredients as products to a cart, and check out. Each request must include an array of ingredients; at minimum a product name for each (only the name in the name attribute). Best practice: cache the generated recipe page URL and reuse it unless the recipe changes.",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Accept-Language",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "en-US",
+        "en-CA",
+        "fr-CA"
+       ]
+      },
+      "description": "The preferred natural language for the response payload. If not provided, the default for your location is used: en-US for the United States or en-CA for Canada."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "title": {
+          "type": "string",
+          "description": "The title of the recipe."
+         },
+         "image_url": {
+          "type": "string",
+          "description": "The URL of the image to display on the recipe page. Image size must be 500x500 pixels."
+         },
+         "author": {
+          "type": "string",
+          "description": "The author of the recipe."
+         },
+         "servings": {
+          "type": "integer",
+          "description": "The number of servings the recipe makes."
+         },
+         "cooking_time": {
+          "type": "integer",
+          "description": "The time it takes to cook the recipe in minutes."
+         },
+         "external_reference_id": {
+          "type": "string",
+          "description": "The external reference ID of the recipe."
+         },
+         "content_creator_credit_info": {
+          "type": "string",
+          "description": "The content creator credit information."
+         },
+         "expires_in": {
+          "type": "integer",
+          "description": "The number of days until the link expires. The maximum value is 365 days. Defaults to 30."
+         },
+         "instructions": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "description": "Text that provides preparation and cooking instructions for the recipe."
+         },
+         "ingredients": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "name": {
+             "type": "string",
+             "description": "The product name. Instacart uses the product name as a search term to find a matching product."
+            },
+            "display_text": {
+             "type": "string",
+             "description": "The title of the matched ingredient to be displayed in the search results and ingredient list. If not provided, the name field is used."
+            },
+            "product_ids": {
+             "type": "array",
+             "items": {
+              "type": "integer"
+             },
+             "description": "The product IDs used to map ingredients to specific products. product_ids and upcs are mutually exclusive."
+            },
+            "upcs": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             },
+             "description": "Universal Product Codes (unique 12- or 14-digit identifiers). product_ids and upcs are mutually exclusive. Several UPCs act as fallbacks in the listed order."
+            },
+            "measurements": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "properties": {
+               "quantity": {
+                "type": "number",
+                "description": "The product quantity: either the item count or measurement as defined by the unit attribute. Defaults to 1.0."
+               },
+               "unit": {
+                "type": "string",
+                "description": "The unit of measurement associated with the quantity. Examples: each, package, tablespoon, teaspoon, ounce, kilogram. For countable items such as tomatoes, use each rather than a weight. Defaults to each. Only units on the vendor's Units of measurement page work for quantity matching (cup, fl oz, gallon, milliliter, liter, pint, quart, tablespoon, teaspoon, gram, kilogram, lb, ounce, pound, bunch, can, each, ears, head, large, medium, package, packet, small)."
+               }
+              }
+             },
+             "description": "Measurement units used to specify the ingredient quantity in multiple ways."
+            },
+            "filters": {
+             "type": "object",
+             "properties": {
+              "brand_filters": {
+               "type": "array",
+               "items": {
+                "type": "string"
+               },
+               "description": "Optional brand filters to match products. Case-sensitive; brand names must be spelled exactly as they appear in the catalog. Ignored if product_ids or upcs are provided."
+              },
+              "health_filters": {
+               "type": "array",
+               "items": {
+                "type": "string",
+                "enum": [
+                 "ORGANIC",
+                 "GLUTEN_FREE",
+                 "FAT_FREE",
+                 "VEGAN",
+                 "KOSHER",
+                 "SUGAR_FREE",
+                 "LOW_FAT"
+                ]
+               },
+               "description": "Optional health filters to match products. Ignored if product_ids or upcs are provided."
+              }
+             },
+             "description": "Optional filters used to specify product matching criteria."
+            }
+           },
+           "required": [
+            "name"
+           ]
+          },
+          "description": "The ingredients to include in the recipe."
+         },
+         "landing_page_configuration": {
+          "type": "object",
+          "properties": {
+           "partner_linkback_url": {
+            "type": "string",
+            "description": "The URL link to the shopping list or recipe on the developer's app or website."
+           },
+           "enable_pantry_items": {
+            "type": "boolean",
+            "description": "Whether items can be marked as pantry items (items a user might already have at home and doesn't need to add to the cart). Default is false."
+           }
+          },
+          "description": "The configuration for the page."
+         }
+        },
+        "required": [
+         "title",
+         "ingredients"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/idp/v1/retailers": {
+   "get": {
+    "operationId": "getNearbyRetailers",
+    "summary": "Get nearby retailers",
+    "description": "Gets a list of nearby retailers based on the specified postal code and country code. Each retailer has retailer_key, name and retailer_logo_url.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "postal_code",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The postal code. Used to find retailers in the vicinity of the postal code."
+     },
+     {
+      "in": "query",
+      "name": "country_code",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "US",
+        "CA"
+       ]
+      },
+      "description": "The country which the postal code belongs to."
+     },
+     {
+      "in": "header",
+      "name": "Accept-Language",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "en-US",
+        "en-CA",
+        "fr-CA"
+       ]
+      },
+      "description": "The preferred natural language for the response payload. If not provided, the default for your location is used: en-US for the United States or en-CA for Canada."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,242 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://www.strava.com/api/v3",
+  "version": "3.0.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "www.strava.com"
+  ],
+  "allowed_headers": [],
+  "type": "oauth",
+  "grant": "authorization_code",
+  "authorize_url": "https://www.strava.com/oauth/authorize",
+  "token_url": "https://www.strava.com/oauth/token",
+  "scopes": [
+   "read",
+   "activity:read_all",
+   "activity:write",
+   "profile:read_all"
+  ]
+ },
+ "documents": [
+  {
+   "key": "GET /athletes/{id}/stats",
+   "searchable": "GET /athletes/{id}/stats Get Athlete Stats Returns the activity stats of an athlete. Only includes data from activities set to Everyone visibilty. id",
+   "content": "{\"summary\":\"Get Athlete Stats\",\"description\":\"Returns the activity stats of an athlete. Only includes data from activities set to Everyone visibilty.\",\"api\":{\"method\":\"GET\",\"path\":\"/athletes/{id}/stats\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets athlete stats"
+  },
+  {
+   "key": "GET /athlete",
+   "searchable": "GET /athlete Get Authenticated Athlete Returns the currently authenticated athlete. Tokens with profile:read_all scope will receive a detailed athlete representation; all others will receive a summary representation.",
+   "content": "{\"summary\":\"Get Authenticated Athlete\",\"description\":\"Returns the currently authenticated athlete. Tokens with profile:read_all scope will receive a detailed athlete representation; all others will receive a summary representation.\",\"api\":{\"method\":\"GET\",\"path\":\"/athlete\"}}",
+   "hitl": false,
+   "label": "gets authenticated athlete"
+  },
+  {
+   "key": "PUT /athlete",
+   "searchable": "PUT /athlete Update Athlete Update the currently authenticated athlete. Requires profile:write scope. weight",
+   "content": "{\"summary\":\"Update Athlete\",\"description\":\"Update the currently authenticated athlete. Requires profile:write scope.\",\"api\":{\"method\":\"PUT\",\"path\":\"/athlete\"}}",
+   "hitl": true,
+   "label": "updates athlete"
+  },
+  {
+   "key": "GET /athlete/zones",
+   "searchable": "GET /athlete/zones Get Zones Returns the the authenticated athlete's heart rate and power zones. Requires profile:read_all.",
+   "content": "{\"summary\":\"Get Zones\",\"description\":\"Returns the the authenticated athlete's heart rate and power zones. Requires profile:read_all.\",\"api\":{\"method\":\"GET\",\"path\":\"/athlete/zones\"}}",
+   "hitl": false,
+   "label": "gets zones"
+  },
+  {
+   "key": "GET /segments/{id}",
+   "searchable": "GET /segments/{id} Get Segment Returns the specified segment. read_all scope required in order to retrieve athlete-specific segment information, or to retrieve private segments. id",
+   "content": "{\"summary\":\"Get Segment\",\"description\":\"Returns the specified segment. read_all scope required in order to retrieve athlete-specific segment information, or to retrieve private segments.\",\"api\":{\"method\":\"GET\",\"path\":\"/segments/{id}\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets segment"
+  },
+  {
+   "key": "GET /segments/starred",
+   "searchable": "GET /segments/starred List Starred Segments List of the authenticated athlete's starred segments. Private segments are filtered out unless requested by a token with read_all scope. page per_page",
+   "content": "{\"summary\":\"List Starred Segments\",\"description\":\"List of the authenticated athlete's starred segments. Private segments are filtered out unless requested by a token with read_all scope.\",\"api\":{\"method\":\"GET\",\"path\":\"/segments/starred\",\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists starred segments"
+  },
+  {
+   "key": "PUT /segments/{id}/starred",
+   "searchable": "PUT /segments/{id}/starred Star Segment Stars/Unstars the given segment for the authenticated athlete. Requires profile:write scope. id starred",
+   "content": "{\"summary\":\"Star Segment\",\"description\":\"Stars/Unstars the given segment for the authenticated athlete. Requires profile:write scope.\",\"api\":{\"method\":\"PUT\",\"path\":\"/segments/{id}/starred\",\"path_params\":{\"id\":\"integer\"},\"body\":{\"starred\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "stars segment"
+  },
+  {
+   "key": "GET /segment_efforts",
+   "searchable": "GET /segment_efforts List Segment Efforts Returns a set of the authenticated athlete's segment efforts for a given segment.  Requires subscription. segment_id start_date_local end_date_local per_page",
+   "content": "{\"summary\":\"List Segment Efforts\",\"description\":\"Returns a set of the authenticated athlete's segment efforts for a given segment.  Requires subscription.\",\"api\":{\"method\":\"GET\",\"path\":\"/segment_efforts\",\"query\":{\"segment_id\":\"integer\",\"start_date_local?\":\"string\",\"end_date_local?\":\"string\",\"per_page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists segment efforts"
+  },
+  {
+   "key": "GET /segments/explore",
+   "searchable": "GET /segments/explore Explore segments Returns the top 10 segments matching a specified query. Available only to Extended Access Tier apps with granted permission. bounds activity_type min_cat max_cat",
+   "content": "{\"summary\":\"Explore segments\",\"description\":\"Returns the top 10 segments matching a specified query. Available only to Extended Access Tier apps with granted permission.\",\"api\":{\"method\":\"GET\",\"path\":\"/segments/explore\",\"query\":{\"bounds\":[\"number\"],\"activity_type?\":[\"running\",\"riding\"],\"min_cat?\":\"integer\",\"max_cat?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "reads explore segments"
+  },
+  {
+   "key": "GET /segment_efforts/{id}",
+   "searchable": "GET /segment_efforts/{id} Get Segment Effort Returns a segment effort from an activity that is owned by the authenticated athlete. Requires subscription. id",
+   "content": "{\"summary\":\"Get Segment Effort\",\"description\":\"Returns a segment effort from an activity that is owned by the authenticated athlete. Requires subscription.\",\"api\":{\"method\":\"GET\",\"path\":\"/segment_efforts/{id}\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets segment effort"
+  },
+  {
+   "key": "POST /activities",
+   "searchable": "POST /activities Create an Activity Creates a manual activity for an athlete, requires activity:write scope. name type sport_type start_date_local elapsed_time description distance trainer commute visibility tags",
+   "content": "{\"summary\":\"Create an Activity\",\"description\":\"Creates a manual activity for an athlete, requires activity:write scope.\",\"api\":{\"method\":\"POST\",\"path\":\"/activities\",\"body\":{\"name\":\"string\",\"type?\":\"string\",\"sport_type\":\"string\",\"start_date_local\":\"string\",\"elapsed_time\":\"integer\",\"description?\":\"string\",\"distance?\":\"number\",\"trainer?\":\"integer\",\"commute?\":\"integer\",\"visibility?\":\"string\",\"tags?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates an Activity"
+  },
+  {
+   "key": "GET /activities/{id}",
+   "searchable": "GET /activities/{id} Get Activity Returns the given activity that is owned by the authenticated athlete. Requires activity:read for Everyone and Followers activities. Requires activity:read_all for Only Me activities.\n\nWe strongly encourage you to display the appropriate attribution that identifies Garmin as the data source and the device name in your application. Please see example below from VeloViewer (that provides an attribution for a Garmin Forerunner device).\n\n![Attribution](/images/device-attribution-image.png) id include_all_efforts",
+   "content": "{\"summary\":\"Get Activity\",\"description\":\"Returns the given activity that is owned by the authenticated athlete. Requires activity:read for Everyone and Followers activities. Requires activity:read_all for Only Me activities.\\n\\nWe strongly encourage you to display the appropriate attribution that identifies Garmin as the data source and the device name in your application. Please see example below from VeloViewer (that provides an attribution for a Garmin Forerunner device).\\n\\n![Attribution](/images/device-attribution-image.png)\",\"api\":{\"method\":\"GET\",\"path\":\"/activities/{id}\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"include_all_efforts?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets activity"
+  },
+  {
+   "key": "PUT /activities/{id}",
+   "searchable": "PUT /activities/{id} Update Activity Updates the given activity that is owned by the authenticated athlete. Requires activity:write. Also requires activity:read_all in order to update Only Me activities id",
+   "content": "{\"summary\":\"Update Activity\",\"description\":\"Updates the given activity that is owned by the authenticated athlete. Requires activity:write. Also requires activity:read_all in order to update Only Me activities\",\"api\":{\"method\":\"PUT\",\"path\":\"/activities/{id}\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "updates activity"
+  },
+  {
+   "key": "GET /athlete/activities",
+   "searchable": "GET /athlete/activities List Athlete Activities Returns the activities of an athlete for a specific identifier. Requires activity:read. Only Me activities will be filtered out unless requested by a token with activity:read_all. before after page per_page",
+   "content": "{\"summary\":\"List Athlete Activities\",\"description\":\"Returns the activities of an athlete for a specific identifier. Requires activity:read. Only Me activities will be filtered out unless requested by a token with activity:read_all.\",\"api\":{\"method\":\"GET\",\"path\":\"/athlete/activities\",\"query\":{\"before?\":\"integer\",\"after?\":\"integer\",\"page?\":\"integer\",\"per_page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists athlete activities"
+  },
+  {
+   "key": "GET /activities/{id}/laps",
+   "searchable": "GET /activities/{id}/laps List Activity Laps Returns the laps of an activity identified by an identifier. Requires activity:read for Everyone and Followers activities. Requires activity:read_all for Only Me activities. id",
+   "content": "{\"summary\":\"List Activity Laps\",\"description\":\"Returns the laps of an activity identified by an identifier. Requires activity:read for Everyone and Followers activities. Requires activity:read_all for Only Me activities.\",\"api\":{\"method\":\"GET\",\"path\":\"/activities/{id}/laps\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists activity laps"
+  },
+  {
+   "key": "GET /activities/{id}/zones",
+   "searchable": "GET /activities/{id}/zones Get Activity Zones Summit Feature. Returns the zones of a given activity. Requires activity:read for Everyone and Followers activities. Requires activity:read_all for Only Me activities. id",
+   "content": "{\"summary\":\"Get Activity Zones\",\"description\":\"Summit Feature. Returns the zones of a given activity. Requires activity:read for Everyone and Followers activities. Requires activity:read_all for Only Me activities.\",\"api\":{\"method\":\"GET\",\"path\":\"/activities/{id}/zones\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets activity zones"
+  },
+  {
+   "key": "GET /activities/{id}/comments",
+   "searchable": "GET /activities/{id}/comments List Activity Comments Returns the comments on the given activity. Requires activity:read for Everyone and Followers activities. Requires activity:read_all for Only Me activities. id page per_page page_size after_cursor",
+   "content": "{\"summary\":\"List Activity Comments\",\"description\":\"Returns the comments on the given activity. Requires activity:read for Everyone and Followers activities. Requires activity:read_all for Only Me activities.\",\"api\":{\"method\":\"GET\",\"path\":\"/activities/{id}/comments\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\",\"page_size?\":\"integer\",\"after_cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists activity comments"
+  },
+  {
+   "key": "GET /activities/{id}/kudos",
+   "searchable": "GET /activities/{id}/kudos List Activity Kudoers Returns the athletes who kudoed an activity identified by an identifier. Requires activity:read for Everyone and Followers activities. Requires activity:read_all for Only Me activities. id page per_page",
+   "content": "{\"summary\":\"List Activity Kudoers\",\"description\":\"Returns the athletes who kudoed an activity identified by an identifier. Requires activity:read for Everyone and Followers activities. Requires activity:read_all for Only Me activities.\",\"api\":{\"method\":\"GET\",\"path\":\"/activities/{id}/kudos\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists activity kudoers"
+  },
+  {
+   "key": "GET /clubs/{id}",
+   "searchable": "GET /clubs/{id} Get Club Returns a given a club using its identifier. id",
+   "content": "{\"summary\":\"Get Club\",\"description\":\"Returns a given a club using its identifier.\",\"api\":{\"method\":\"GET\",\"path\":\"/clubs/{id}\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets club"
+  },
+  {
+   "key": "GET /athlete/clubs",
+   "searchable": "GET /athlete/clubs List Athlete Clubs Returns a list of the clubs whose membership includes the authenticated athlete. page per_page",
+   "content": "{\"summary\":\"List Athlete Clubs\",\"description\":\"Returns a list of the clubs whose membership includes the authenticated athlete.\",\"api\":{\"method\":\"GET\",\"path\":\"/athlete/clubs\",\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists athlete clubs"
+  },
+  {
+   "key": "GET /gear/{id}",
+   "searchable": "GET /gear/{id} Get Equipment Returns an equipment using its identifier. id",
+   "content": "{\"summary\":\"Get Equipment\",\"description\":\"Returns an equipment using its identifier.\",\"api\":{\"method\":\"GET\",\"path\":\"/gear/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets equipment"
+  },
+  {
+   "key": "GET /routes/{id}",
+   "searchable": "GET /routes/{id} Get Route Returns a route using its identifier. Requires read_all scope for private routes. id",
+   "content": "{\"summary\":\"Get Route\",\"description\":\"Returns a route using its identifier. Requires read_all scope for private routes.\",\"api\":{\"method\":\"GET\",\"path\":\"/routes/{id}\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets route"
+  },
+  {
+   "key": "GET /athletes/{id}/routes",
+   "searchable": "GET /athletes/{id}/routes List Athlete Routes Returns a list of the routes created by the authenticated athlete. Private routes are filtered out unless requested by a token with read_all scope. page per_page",
+   "content": "{\"summary\":\"List Athlete Routes\",\"description\":\"Returns a list of the routes created by the authenticated athlete. Private routes are filtered out unless requested by a token with read_all scope.\",\"api\":{\"method\":\"GET\",\"path\":\"/athletes/{id}/routes\",\"path_params\":{\"id\":\"string\"},\"query\":{\"page?\":\"integer\",\"per_page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists athlete routes"
+  },
+  {
+   "key": "GET /routes/{id}/export_gpx",
+   "searchable": "GET /routes/{id}/export_gpx Export Route GPX Returns a GPX file of the route. Requires read_all scope for private routes. id",
+   "content": "{\"summary\":\"Export Route GPX\",\"description\":\"Returns a GPX file of the route. Requires read_all scope for private routes.\",\"api\":{\"method\":\"GET\",\"path\":\"/routes/{id}/export_gpx\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "exports route GPX"
+  },
+  {
+   "key": "GET /routes/{id}/export_tcx",
+   "searchable": "GET /routes/{id}/export_tcx Export Route TCX Returns a TCX file of the route. Requires read_all scope for private routes. id",
+   "content": "{\"summary\":\"Export Route TCX\",\"description\":\"Returns a TCX file of the route. Requires read_all scope for private routes.\",\"api\":{\"method\":\"GET\",\"path\":\"/routes/{id}/export_tcx\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "exports route TCX"
+  },
+  {
+   "key": "POST /uploads",
+   "searchable": "POST /uploads Upload Activity Uploads a new data file to create an activity from. Requires activity:write scope. file name description trainer commute visibility tags data_type external_id",
+   "content": "{\"summary\":\"Upload Activity\",\"description\":\"Uploads a new data file to create an activity from. Requires activity:write scope.\",\"api\":{\"method\":\"POST\",\"path\":\"/uploads\",\"body\":{\"file?\":\"any\",\"name?\":\"string\",\"description?\":\"string\",\"trainer?\":\"string\",\"commute?\":\"string\",\"visibility?\":\"string\",\"tags?\":\"string\",\"data_type?\":[\"fit\",\"fit.gz\",\"tcx\",\"tcx.gz\",\"gpx\",\"gpx.gz\"],\"external_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "uploads activity"
+  },
+  {
+   "key": "GET /uploads/{uploadId}",
+   "searchable": "GET /uploads/{uploadId} Get Upload Returns an upload for a given identifier. Requires activity:write scope. uploadId",
+   "content": "{\"summary\":\"Get Upload\",\"description\":\"Returns an upload for a given identifier. Requires activity:write scope.\",\"api\":{\"method\":\"GET\",\"path\":\"/uploads/{uploadId}\",\"path_params\":{\"uploadId\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets upload"
+  },
+  {
+   "key": "GET /activities/{id}/streams",
+   "searchable": "GET /activities/{id}/streams Get Activity Streams Returns the given activity's streams. Requires activity:read scope. Requires activity:read_all scope for Only Me activities. id keys key_by_type",
+   "content": "{\"summary\":\"Get Activity Streams\",\"description\":\"Returns the given activity's streams. Requires activity:read scope. Requires activity:read_all scope for Only Me activities.\",\"api\":{\"method\":\"GET\",\"path\":\"/activities/{id}/streams\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"keys\":[[\"time\",\"distance\",\"latlng\",\"altitude\",\"velocity_smooth\",\"heartrate\",\"cadence\",\"watts\",\"temp\",\"moving\",\"grade_smooth\"]],\"key_by_type\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets activity streams"
+  },
+  {
+   "key": "GET /segment_efforts/{id}/streams",
+   "searchable": "GET /segment_efforts/{id}/streams Get Segment Effort Streams Returns a set of streams for a segment effort completed by the authenticated athlete. Requires read_all scope. id keys key_by_type",
+   "content": "{\"summary\":\"Get Segment Effort Streams\",\"description\":\"Returns a set of streams for a segment effort completed by the authenticated athlete. Requires read_all scope.\",\"api\":{\"method\":\"GET\",\"path\":\"/segment_efforts/{id}/streams\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"keys\":[[\"time\",\"distance\",\"latlng\",\"altitude\",\"velocity_smooth\",\"heartrate\",\"cadence\",\"watts\",\"temp\",\"moving\",\"grade_smooth\"]],\"key_by_type\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets segment effort streams"
+  },
+  {
+   "key": "GET /segments/{id}/streams",
+   "searchable": "GET /segments/{id}/streams Get Segment Streams Returns the given segment's streams. Requires read_all scope for private segments. id keys key_by_type",
+   "content": "{\"summary\":\"Get Segment Streams\",\"description\":\"Returns the given segment's streams. Requires read_all scope for private segments.\",\"api\":{\"method\":\"GET\",\"path\":\"/segments/{id}/streams\",\"path_params\":{\"id\":\"integer\"},\"query\":{\"keys\":[[\"distance\",\"latlng\",\"altitude\"]],\"key_by_type\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets segment streams"
+  },
+  {
+   "key": "GET /routes/{id}/streams",
+   "searchable": "GET /routes/{id}/streams Get Route Streams Returns the given route's streams. Requires read_all scope for private routes. id",
+   "content": "{\"summary\":\"Get Route Streams\",\"description\":\"Returns the given route's streams. Requires read_all scope for private routes.\",\"api\":{\"method\":\"GET\",\"path\":\"/routes/{id}/streams\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets route streams"
+  }
+ ]
+}

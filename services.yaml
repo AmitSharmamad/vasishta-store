@@ -1,0 +1,1256 @@
+# Every package the store builds: where its source comes from, where the service
+# lives, and how it signs in. tools/fetch.py reads `sources`; tools/build.py reads
+# the rest. `url` and `auth` are given only where the source leaves them out or
+# names the wrong one; otherwise they are read from the source.
+
+# ── Development ─────────────────────────────────────────────────────────────
+github:
+  description: "GitHub: repositories, issues, pull requests, actions and organisations through its REST API, as a service the agent can search and call."
+  sources:
+    - {file: api.github.com.json, url: "https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/api.github.com.json"}
+  url: https://api.github.com
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+  allowed_headers: [Accept, X-GitHub-Api-Version]
+gitlab:
+  description: "GitLab: projects, merge requests, issues, pipelines and groups on gitlab.com, as a service the agent can search and call."
+  hitl:
+    "POST /api/v4/duo_code_review/evaluations": [true, "runs a GitLab Duo code review evaluation"]
+  sources:
+    - {file: openapi_v3.yaml, url: "https://gitlab.com/gitlab-org/gitlab/-/raw/master/doc/api/openapi/openapi_v3.yaml"}
+  url: https://gitlab.com
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+vercel:
+  description: "Vercel: projects, deployments, domains, environment variables and teams, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json, url: "https://openapi.vercel.sh/"}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+cloudflare:
+  description: "Cloudflare: zones, DNS records, Workers, R2, firewall rules and account settings, as a service the agent can search and call."
+  hitl:
+    "POST /zones/{zone_id}/dns_records/scan": [true, "scans for common DNS records and adds them to the zone"]
+    "GET /accounts/{account_id}/pages/projects/{project_name}/upload-token": [true, "reveals a secret: gets a short-lived upload token for a Pages project"]
+  sources:
+    - {file: openapi.json, url: "https://raw.githubusercontent.com/cloudflare/api-schemas/main/openapi.json"}
+  url: https://api.cloudflare.com/client/v4
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+digitalocean:
+  description: "DigitalOcean: droplets, Kubernetes, databases, apps, domains and billing, as a service the agent can search and call."
+  hitl:
+    "POST /v2/harness-runtime/sessions/policy/validate": [false, "checks a session manifest's tool-permission policy, changing nothing"]
+  sources:
+    - {file: DigitalOcean-public.v2.yaml, url: "https://api-engineering.nyc3.cdn.digitaloceanspaces.com/spec-ci/DigitalOcean-public.v2.yaml"}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+netlify:
+  description: "Netlify: sites, deploys, builds, forms, DNS and environment variables, as a service the agent can search and call."
+  sources:
+    - {file: swagger.yml, url: "https://raw.githubusercontent.com/netlify/open-api/master/swagger.yml"}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+flyio:
+  description: "Fly.io: apps, Machines, volumes and secrets through the Machines API, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json, url: "https://docs.machines.dev/openapi.json"}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+supabase:
+  description: "Supabase: projects, organisations, branches, functions and database settings through the Management API, as a service the agent can search and call."
+  sources:
+    - {file: v1.json, url: "https://api.supabase.com/api/v1-json"}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+sentry:
+  description: "Sentry: issues, events, projects, releases and teams, as a service the agent can search and call."
+  sources:
+    - {file: openapi-derefed.json, url: "https://raw.githubusercontent.com/getsentry/sentry-api-schema/main/openapi-derefed.json"}
+  url: https://sentry.io
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+pagerduty:
+  description: "PagerDuty: incidents, services, schedules, on-call and escalation policies, as a service the agent can search and call."
+  sources:
+    - {file: openapiv3.json, url: "https://raw.githubusercontent.com/PagerDuty/api-schema/main/reference/REST/openapiv3.json"}
+  url: https://api.pagerduty.com
+  # PagerDuty wants `Authorization: Token token=<key>` with no space after `=`, so the stored key is the whole value.
+  auth: {type: key, place: header, name: Authorization}
+  allowed_headers: [From, Accept]
+
+# ── AI ──────────────────────────────────────────────────────────────────────
+openai:
+  description: "OpenAI: responses, chat, embeddings, images, audio, files, batches and fine-tuning, as a service the agent can search and call."
+  sources:
+    - {file: openapi.yaml, url: "https://raw.githubusercontent.com/openai/openai-openapi/main/openapi.yaml"}
+  url: https://api.openai.com/v1
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+  allowed_headers: [OpenAI-Organization, OpenAI-Project, OpenAI-Beta]
+  timeouts: {connect_s: 5, read_s: 180, total_s: 600}
+huggingface:
+  description: "Hugging Face: models, datasets, Spaces, discussions and inference endpoints on the Hub, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json, url: "https://huggingface.co/.well-known/openapi.json"}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+elevenlabs:
+  description: "ElevenLabs: text to speech, voices, dubbing, transcription and conversational agents, as a service the agent can search and call."
+  hitl:
+    "POST /v1/dubbing/resource/{dubbing_id}/translate": [true, "regenerates translations for a dubbing project"]
+    "POST /v1/dubbing/resource/{dubbing_id}/render/{language}": [true, "regenerates the dubbed audio or video for a language"]
+    "POST /v1/convai/knowledge-base/rag-index": [true, "gets RAG indexes for documents, creating the ones that are missing"]
+    "POST /v1/convai/knowledge-base/{documentation_id}/rag-index": [true, "gets a document's RAG index, starting indexing if there is none"]
+  sources:
+    - {file: openapi.json, url: "https://api.elevenlabs.io/openapi.json"}
+  url: https://api.elevenlabs.io
+  auth: {type: key, place: header, name: xi-api-key}
+  timeouts: {connect_s: 5, read_s: 180, total_s: 600}
+replicate:
+  description: "Replicate: run models, manage predictions, deployments and trainings, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json, url: "https://api.replicate.com/openapi.json"}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+  allowed_headers: [Prefer]
+  timeouts: {connect_s: 5, read_s: 120, total_s: 600}
+
+# ── Work ────────────────────────────────────────────────────────────────────
+notion:
+  description: "Notion: pages, databases, blocks, comments, users and search, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json, url: "https://developers.notion.com/openapi.json"}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+  allowed_headers: [Notion-Version]
+coda:
+  description: "Coda: docs, pages, tables, rows, formulas and automations, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json, url: "https://coda.io/apis/v1/openapi.json"}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+asana:
+  description: "Asana: tasks, projects, sections, portfolios, goals, teams and workspaces, as a service the agent can search and call."
+  sources:
+    - {file: asana_oas.yaml, url: "https://raw.githubusercontent.com/Asana/openapi/master/defs/asana_oas.yaml"}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+trello:
+  description: "Trello: boards, lists, cards, checklists, members and labels, as a service the agent can search and call."
+  sources:
+    - {file: swagger.v3.json, url: "https://developer.atlassian.com/cloud/trello/swagger.v3.json"}
+  # Trello wants an app key and a user token on every call; the token is the stored secret, the key goes in each call's query.
+  auth: {type: key, place: query, name: token}
+shortcut:
+  description: "Shortcut: stories, epics, iterations, objectives, workflows and members, as a service the agent can search and call."
+  sources:
+    - {file: shortcut.swagger.json, url: "https://developer.shortcut.com/api/rest/v3/shortcut.swagger.json"}
+  url: https://api.app.shortcut.com
+  auth: {type: key, place: header, name: Shortcut-Token}
+figma:
+  description: "Figma: files, nodes, comments, components, styles, variables and projects, as a service the agent can search and call."
+  sources:
+    - {file: openapi.yaml, url: "https://raw.githubusercontent.com/figma/rest-api-spec/main/openapi/openapi.yaml"}
+  auth: {type: key, place: header, name: X-Figma-Token}
+canva:
+  description: "Canva: designs, folders, assets, brand templates, exports and comments through the Connect API, as a service the agent can search and call."
+  sources:
+    - {file: api.yml, url: "https://www.canva.dev/sources/connect/api/latest/api.yml"}
+  auth:
+    type: oauth
+    grant: authorization_code
+    authorize_url: https://www.canva.com/api/oauth/authorize
+    token_url: https://api.canva.com/rest/v1/oauth/token
+    scopes: ["design:meta:read", "design:content:read", "design:content:write", "asset:read", "asset:write", "folder:read", "folder:write", "comment:read", "comment:write", "profile:read"]
+calendly:
+  description: "Calendly: event types, scheduled events, invitees, availability and scheduling links, as a service the agent can search and call."
+  sources:
+    - {file: openapi.yaml, url: "https://stoplight.io/api/v1/projects/calendly/api-docs/nodes/reference/calendly-api/openapi.yaml"}
+  url: https://api.calendly.com
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+box:
+  description: "Box: files, folders, uploads, shared links, collaborations, metadata and search, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json, url: "https://raw.githubusercontent.com/box/box-openapi/main/openapi.json"}
+  url: https://api.box.com/2.0
+  auth:
+    type: oauth
+    grant: authorization_code
+    authorize_url: https://account.box.com/api/oauth2/authorize
+    token_url: https://api.box.com/oauth2/token
+    scopes: []
+pandadoc:
+  description: "PandaDoc: documents, templates, e-signatures, contacts and forms, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json, url: "https://raw.githubusercontent.com/PandaDoc/pandadoc-openapi-specification/main/openapi.json"}
+  auth: {type: key, place: header, name: Authorization, prefix: API-Key}
+webflow:
+  description: "Webflow: sites, pages, CMS collections and items, assets, forms and e-commerce, as a service the agent can search and call."
+  sources:
+    - {file: v2.yml, url: "https://raw.githubusercontent.com/webflow/openapi-spec/main/openapi/v2.yml"}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+
+# ── Communication ───────────────────────────────────────────────────────────
+discord:
+  description: "Discord: guilds, channels, messages, members, roles and application commands, called as a bot, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json, url: "https://raw.githubusercontent.com/discord/discord-api-spec/main/specs/openapi.json"}
+  auth: {type: key, place: header, name: Authorization, prefix: Bot}
+  allowed_headers: [X-Audit-Log-Reason]
+twilio:
+  description: "Twilio: SMS and MMS messages, voice calls, phone numbers, recordings and usage through the core API, as a service the agent can search and call."
+  sources:
+    - {file: twilio_api_v2010.json, url: "https://raw.githubusercontent.com/twilio/twilio-oai/main/spec/json/twilio_api_v2010.json"}
+  url: https://api.twilio.com
+  auth: {type: basic}
+sendgrid:
+  description: "SendGrid: sending mail, templates, marketing contacts and lists, suppressions, statistics and verified senders, as a service the agent can search and call."
+  sources:
+    - {file: tsg_mail_v3.json, url: "https://raw.githubusercontent.com/twilio/sendgrid-oai/main/spec/json/tsg_mail_v3.json"}
+    - {file: tsg_templates_v3.json, url: "https://raw.githubusercontent.com/twilio/sendgrid-oai/main/spec/json/tsg_templates_v3.json"}
+    - {file: tsg_mc_contacts_v3.json, url: "https://raw.githubusercontent.com/twilio/sendgrid-oai/main/spec/json/tsg_mc_contacts_v3.json"}
+    - {file: tsg_mc_lists_v3.json, url: "https://raw.githubusercontent.com/twilio/sendgrid-oai/main/spec/json/tsg_mc_lists_v3.json"}
+    - {file: tsg_mc_singlesends_v3.json, url: "https://raw.githubusercontent.com/twilio/sendgrid-oai/main/spec/json/tsg_mc_singlesends_v3.json"}
+    - {file: tsg_mc_segments_2.0_v3.json, url: "https://raw.githubusercontent.com/twilio/sendgrid-oai/main/spec/json/tsg_mc_segments_2.0_v3.json"}
+    - {file: tsg_suppressions_v3.json, url: "https://raw.githubusercontent.com/twilio/sendgrid-oai/main/spec/json/tsg_suppressions_v3.json"}
+    - {file: tsg_stats_v3.json, url: "https://raw.githubusercontent.com/twilio/sendgrid-oai/main/spec/json/tsg_stats_v3.json"}
+    - {file: tsg_email_activity_v3.json, url: "https://raw.githubusercontent.com/twilio/sendgrid-oai/main/spec/json/tsg_email_activity_v3.json"}
+    - {file: tsg_email_validation_v3.json, url: "https://raw.githubusercontent.com/twilio/sendgrid-oai/main/spec/json/tsg_email_validation_v3.json"}
+    - {file: tsg_scheduled_sends_v3.json, url: "https://raw.githubusercontent.com/twilio/sendgrid-oai/main/spec/json/tsg_scheduled_sends_v3.json"}
+    - {file: tsg_verified_senders_v3.json, url: "https://raw.githubusercontent.com/twilio/sendgrid-oai/main/spec/json/tsg_verified_senders_v3.json"}
+    - {file: tsg_api_keys_v3.json, url: "https://raw.githubusercontent.com/twilio/sendgrid-oai/main/spec/json/tsg_api_keys_v3.json"}
+    - {file: tsg_webhooks_v3.json, url: "https://raw.githubusercontent.com/twilio/sendgrid-oai/main/spec/json/tsg_webhooks_v3.json"}
+  url: https://api.sendgrid.com
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+resend:
+  description: "Resend: sending email, domains, audiences, contacts, broadcasts and API keys, as a service the agent can search and call."
+  sources:
+    - {file: resend.yaml, url: "https://raw.githubusercontent.com/resend/resend-openapi/main/resend.yaml"}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+intercom:
+  description: "Intercom: conversations, contacts, companies, tickets, articles and messages, as a service the agent can search and call."
+  sources:
+    - {file: api.intercom.io.yaml, url: "https://raw.githubusercontent.com/intercom/Intercom-OpenAPI/main/descriptions/2.18/api.intercom.io.yaml"}
+  url: https://api.intercom.io
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+  allowed_headers: [Intercom-Version]
+front:
+  description: "Front: conversations, messages, inboxes, contacts, tags and teammates, as a service the agent can search and call."
+  sources:
+    - {file: core-api.json, url: "https://raw.githubusercontent.com/frontapp/front-api-specs/main/core-api/core-api.json"}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+
+# ── Sales and marketing ─────────────────────────────────────────────────────
+hubspot:
+  description: "HubSpot: contacts, companies, deals, tickets, engagements, pipelines, properties, lists, files and forms, as a service the agent can search and call."
+  sources:
+    - {file: contacts.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/CRM/Contacts/Rollouts/107729/v3/contacts.json"}
+    - {file: companies.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/CRM/Companies/Rollouts/424/v3/companies.json"}
+    - {file: deals.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/CRM/Deals/Rollouts/424/v3/deals.json"}
+    - {file: tickets.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/CRM/Tickets/Rollouts/424/v3/tickets.json"}
+    - {file: leads.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/CRM/Leads/Rollouts/424/v3/leads.json"}
+    - {file: products.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/CRM/Products/Rollouts/424/v3/products.json"}
+    - {file: lineItems.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/CRM/Line%20Items/Rollouts/424/v3/lineItems.json"}
+    - {file: quotes.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/CRM/Quotes/Rollouts/424/v3/quotes.json"}
+    - {file: notes.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/CRM/Notes/Rollouts/424/v3/notes.json"}
+    - {file: tasks.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/CRM/Tasks/Rollouts/424/v3/tasks.json"}
+    - {file: calls.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/CRM/Calls/Rollouts/424/v3/calls.json"}
+    - {file: emails.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/CRM/Emails/Rollouts/424/v3/emails.json"}
+    - {file: meetings.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/CRM/Meetings/Rollouts/424/v3/meetings.json"}
+    - {file: crmOwners.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/CRM/Crm%20Owners/Rollouts/146888/v3/crmOwners.json"}
+    - {file: pipelines.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/CRM/Pipelines/Rollouts/145896/v3/pipelines.json"}
+    - {file: properties.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/CRM/Properties/Rollouts/145899/v3/properties.json"}
+    - {file: associations.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/CRM/Associations/Rollouts/130902/v4/associations.json"}
+    - {file: lists.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/CRM/Lists/Rollouts/144891/v3/lists.json"}
+    - {file: files.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/Files/Files/Rollouts/140950/v3/files.json"}
+    - {file: forms.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/Marketing/Forms/Rollouts/144909/v3/forms.json"}
+    - {file: marketingEmailsV3.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/Marketing/Marketing%20Emails%20V3/Rollouts/155892/v3/marketingEmailsV3.json"}
+    - {file: conversationsInboxMessages.json, url: "https://raw.githubusercontent.com/HubSpot/hubspot-public-api-spec-collection/main/PublicApiSpecs/Conversations/Conversations%20Inbox%20%26%20Messages/Rollouts/54902/v3/conversationsInboxMessages.json"}
+  url: https://api.hubapi.com
+  api_version: "3"
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+pipedrive:
+  description: "Pipedrive: deals, persons, organisations, activities, pipelines, products and notes, as a service the agent can search and call."
+  sources:
+    - {file: openapi.yaml, url: "https://developers.pipedrive.com/docs/api/v1/openapi.yaml"}
+  auth: {type: key, place: header, name: x-api-token}
+klaviyo:
+  description: "Klaviyo: profiles, lists, segments, campaigns, flows, events, metrics and catalogues, as a service the agent can search and call."
+  sources:
+    - {file: stable.json, url: "https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/stable.json"}
+  auth: {type: key, place: header, name: Authorization, prefix: Klaviyo-API-Key}
+  allowed_headers: [revision]
+pinterest:
+  description: "Pinterest: pins, boards, ad accounts, campaigns, catalogues and analytics, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json, url: "https://raw.githubusercontent.com/pinterest/api-description/main/v5/openapi.json"}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+x:
+  description: "X: posts, timelines, users, likes, bookmarks, lists, direct messages and search through the v2 API, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json, url: "https://api.twitter.com/2/openapi.json"}
+  auth:
+    type: oauth
+    grant: authorization_code
+    authorize_url: https://x.com/i/oauth2/authorize
+    token_url: https://api.x.com/2/oauth2/token
+    scopes: [tweet.read, tweet.write, users.read, like.read, like.write, follows.read, bookmark.read, bookmark.write, list.read, offline.access]
+
+# ── Money ───────────────────────────────────────────────────────────────────
+stripe:
+  description: "Stripe: customers, payments, invoices, subscriptions, products, prices, refunds, payouts and disputes, as a service the agent can search and call."
+  hitl:
+    "POST /v1/payment_method_domains/{payment_method_domain}/validate": [true, "re-runs validation of a payment method domain and updates its status"]
+    "POST /v1/test_helpers/issuing/cards/{card}/shipping/return": [true, "marks a test card's shipment as returned"]
+  sources:
+    - {file: spec3.json, url: "https://raw.githubusercontent.com/stripe/openapi/master/openapi/spec3.json"}
+  url: https://api.stripe.com
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+  allowed_headers: [Stripe-Version, Stripe-Account, Idempotency-Key]
+paypal:
+  description: "PayPal: orders, payments, refunds, payouts, invoices, subscriptions, disputes and transaction reports, as a service the agent can search and call."
+  sources:
+    - {file: checkout_orders_v2.json, url: "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/checkout_orders_v2.json"}
+    - {file: payments_payment_v2.json, url: "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/payments_payment_v2.json"}
+    - {file: payments_payouts_batch_v1.json, url: "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/payments_payouts_batch_v1.json"}
+    - {file: invoicing_v2.json, url: "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/invoicing_v2.json"}
+    - {file: billing_subscriptions_v1.json, url: "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/billing_subscriptions_v1.json"}
+    - {file: catalogs_products_v1.json, url: "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/catalogs_products_v1.json"}
+    - {file: customer_disputes_v1.json, url: "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/customer_disputes_v1.json"}
+    - {file: reporting_transactions_v1.json, url: "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/reporting_transactions_v1.json"}
+    - {file: shipping_shipment_tracking_v1.json, url: "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/shipping_shipment_tracking_v1.json"}
+  url: https://api-m.paypal.com
+  api_version: "2"
+  auth: {type: oauth, grant: client_credentials, token_url: "https://api-m.paypal.com/v1/oauth2/token"}
+  allowed_headers: [PayPal-Request-Id, Prefer]
+square:
+  description: "Square: payments, orders, customers, catalogue, inventory, invoices, bookings and locations, as a service the agent can search and call."
+  sources:
+    - {file: api.json, url: "https://raw.githubusercontent.com/square/connect-api-specification/master/api.json"}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+  allowed_headers: [Square-Version]
+xero:
+  description: "Xero: invoices, contacts, bank transactions, accounts, payments and financial reports through the Accounting API, as a service the agent can search and call."
+  sources:
+    - {file: xero_accounting.yaml, url: "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero_accounting.yaml"}
+  url: https://api.xero.com/api.xro/2.0
+  auth:
+    type: oauth
+    grant: authorization_code
+    authorize_url: https://login.xero.com/identity/connect/authorize
+    token_url: https://identity.xero.com/connect/token
+    scopes: [offline_access, accounting.transactions, accounting.contacts, accounting.settings.read, accounting.reports.read]
+  allowed_headers: [xero-tenant-id, Idempotency-Key]
+plaid:
+  description: "Plaid: linked bank accounts, balances, transactions, identity and transfers, as a service the agent can search and call."
+  sources:
+    - {file: 2020-09-14.yml, url: "https://raw.githubusercontent.com/plaid/plaid-openapi/master/2020-09-14.yml"}
+  url: https://production.plaid.com
+  # Plaid wants a client id and a secret on every call; the secret is stored, the client id goes in each call's header.
+  auth: {type: key, place: header, name: PLAID-SECRET}
+  allowed_headers: [PLAID-CLIENT-ID, Plaid-Version]
+  hitl:
+    "POST /transfer/event/sync": [false, "lists transfer events since a given event"]
+    "POST /bank_transfer/event/sync": [false, "lists bank transfer events since a given event"]
+    "POST /transactions/enrich": [false, "enriches transaction data you send, changing nothing"]
+    "POST /beta/transactions/user_insights/v1/get": [false, "gets user insights based on transactions sent"]
+    "POST /signal/prepare": [true, "opts an Item in to Signal transaction scores"]
+    "POST /processor/signal/prepare": [true, "opts a processor token in to Signal"]
+    "POST /asset_report/filter": [true, "creates a filtered copy of an asset report"]
+polygon:
+  description: "Polygon.io: stock, options, forex and crypto prices, aggregates, trades, tickers and company financials, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json, url: "https://api.polygon.io/openapi"}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+frankfurter:
+  description: "Frankfurter: current and historical currency exchange rates from central banks, with no key, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json, url: "https://api.frankfurter.dev/v1/openapi.json"}
+deel:
+  description: "Deel: contracts, people, payroll, invoices, time off and timesheets, as a service the agent can search and call."
+  sources:
+    - {file: definitions.json, url: "https://api.letsdeel.com/openapi/rest/definitions"}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+
+# ── Shopping ────────────────────────────────────────────────────────────────
+etsy:
+  description: "Etsy: listings, shops, receipts, reviews and taxonomy through the Open API, as a service the agent can search and call."
+  sources:
+    - {file: oas.json, url: "https://www.etsy.com/openapi/generated/oas/3.0.0.json"}
+  # Public reads need only the app key; a shop's own data also needs an OAuth token in the Authorization header.
+  auth: {type: key, place: header, name: x-api-key}
+  allowed_headers: [Authorization]
+ebay:
+  description: "eBay: search for items, item details and item groups through the Browse API, as a service the agent can search and call."
+  sources:
+    - {file: buy_browse_v1_oas3.json, url: "https://developer.ebay.com/api-docs/master/buy/browse/openapi/3/buy_browse_v1_oas3.json"}
+  url: https://api.ebay.com/buy/browse/v1
+  auth: {type: oauth, grant: client_credentials, token_url: "https://api.ebay.com/identity/v1/oauth2/token", scopes: ["https://api.ebay.com/oauth/api_scope"]}
+  allowed_headers: [X-EBAY-C-MARKETPLACE-ID, X-EBAY-C-ENDUSERCTX]
+
+# ── Travel and places ───────────────────────────────────────────────────────
+bookingcom:
+  description: "Booking.com: accommodation search and availability, car rental, attractions and orders through the Demand API, for affiliate partners, as a service the agent can search and call."
+  sources:
+    - {file: demand-api.json, url: "https://developers.booking.com/_bundle/demand/docs/open-api/3.2/demand-api.json"}
+  url: https://demandapi.booking.com/3.2
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+  allowed_headers: [X-Affiliate-Id]
+  # Every call is a POST; only the order calls change anything.
+  lean: read
+flightaware:
+  description: "FlightAware AeroAPI: live flight status, tracks, airport arrivals and departures, schedules and delays, as a service the agent can search and call."
+  sources:
+    - {file: aeroapi-openapi.yml, url: "https://www.flightaware.com/commercial/aeroapi/resources/aeroapi-openapi.yml"}
+  url: https://aeroapi.flightaware.com/aeroapi
+  auth: {type: key, place: header, name: x-apikey}
+google-places:
+  description: "Google Places: place search by text or nearby, place details, photos and autocomplete, as a service the agent can search and call."
+  sources:
+    - {file: discovery.json, url: "https://places.googleapis.com/$discovery/rest?version=v1"}
+  auth: {type: key, place: header, name: X-Goog-Api-Key}
+  allowed_headers: [X-Goog-FieldMask]
+
+# ── Everyday ────────────────────────────────────────────────────────────────
+spotify:
+  description: "Spotify: search, tracks, albums, artists, playlists, your library and playback control, as a service the agent can search and call."
+  sources:
+    - {file: open-api-schema.yaml, url: "https://developer.spotify.com/reference/web-api/open-api-schema.yaml"}
+  auth:
+    type: oauth
+    grant: authorization_code
+    authorize_url: https://accounts.spotify.com/authorize
+    token_url: https://accounts.spotify.com/api/token
+    scopes: [user-read-private, user-library-read, user-library-modify, playlist-read-private, playlist-modify-private, playlist-modify-public, user-read-playback-state, user-modify-playback-state, user-read-recently-played, user-top-read]
+tmdb:
+  description: "TMDB: films, TV shows, people, trending, search, ratings and watch providers, as a service the agent can search and call."
+  sources:
+    - {file: tmdb-api.json, url: "https://developer.themoviedb.org/openapi/tmdb-api.json"}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+strava:
+  description: "Strava: activities, routes, segments, clubs, gear and athlete statistics, as a service the agent can search and call."
+  sources:
+    - {file: swagger.json, url: "https://developers.strava.com/swagger/swagger.json"}
+  url: https://www.strava.com/api/v3
+  auth:
+    type: oauth
+    grant: authorization_code
+    authorize_url: https://www.strava.com/oauth/authorize
+    token_url: https://www.strava.com/oauth/token
+    scopes: [read, "activity:read_all", "activity:write", "profile:read_all"]
+fitbit:
+  description: "Fitbit: activity, heart rate, sleep, weight, nutrition and devices, as a service the agent can search and call."
+  sources:
+    - {file: fitbit-web-api-swagger.json, url: "https://dev.fitbit.com/build/reference/web-api/explore/fitbit-web-api-swagger.json"}
+  url: https://api.fitbit.com
+  auth:
+    type: oauth
+    grant: authorization_code
+    authorize_url: https://www.fitbit.com/oauth2/authorize
+    token_url: https://api.fitbit.com/oauth2/token
+    scopes: [activity, heartrate, sleep, weight, nutrition, profile, settings]
+spoonacular:
+  description: "Spoonacular: recipe search, ingredients, nutrition, meal plans and grocery products, as a service the agent can search and call."
+  sources:
+    - {file: spoonacular-openapi-3.json, url: "https://spoonacular.com/application/frontend/downloads/spoonacular-openapi-3.json"}
+  auth: {type: key, place: header, name: x-api-key}
+
+# ── Knowledge and research ──────────────────────────────────────────────────
+wikipedia:
+  description: "Wikipedia: page summaries, full page content, media, related pages and featured content in English, as a service the agent can search and call."
+  sources:
+    - {file: rest_v1.json, url: "https://en.wikipedia.org/api/rest_v1/?spec"}
+  url: https://en.wikipedia.org/api/rest_v1
+  auth: {type: public}
+semantic-scholar:
+  description: "Semantic Scholar: paper search, paper details, citations, references and authors, as a service the agent can search and call."
+  sources:
+    - {file: swagger.json, url: "https://api.semanticscholar.org/graph/v1/swagger.json"}
+  url: https://api.semanticscholar.org/graph/v1
+  auth: {type: public}
+  allowed_headers: [x-api-key]
+crossref:
+  description: "Crossref: scholarly works, journals, funders, members and DOI metadata, as a service the agent can search and call."
+  sources:
+    - {file: swagger-docs.json, url: "https://api.crossref.org/swagger-docs"}
+  url: https://api.crossref.org
+  auth: {type: public}
+clinicaltrials:
+  description: "ClinicalTrials.gov: search clinical studies, study details, statistics and field values, as a service the agent can search and call."
+  sources:
+    - {file: oas-v2.json, url: "https://clinicaltrials.gov/api/oas/v2"}
+  auth: {type: public}
+shodan:
+  description: "Shodan: search internet-connected devices, host details, DNS lookups and network alerts, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json, url: "https://developer.shodan.io/api/openapi.json"}
+  auth: {type: key, place: query, name: key}
+
+# ── Analytics ───────────────────────────────────────────────────────────────
+posthog:
+  description: "PostHog: events, insights, dashboards, feature flags, experiments, persons and cohorts on PostHog Cloud US, as a service the agent can search and call."
+  hitl:
+    "GET /api/projects/{project_id}/code_review/reviews/": [false, "lists recent code reviews"]
+    "GET /api/users/{uuid}/two_factor_status/": [false, "gets a user's two-factor status"]
+    "POST /api/projects/{project_id}/tasks/{task_id}/runs/{run_id}/living_artifacts/chart/": [true, "renders an insight chart and attaches it to a task run"]
+  sources:
+    - {file: schema.yaml, url: "https://app.posthog.com/api/schema/"}
+  url: https://us.posthog.com
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+
+# ── Google ──────────────────────────────────────────────────────────────────
+google-gmail:
+  description: "Gmail: read, search, send and label mail, drafts, threads and settings, as a service the agent can search and call."
+  sources:
+    - {file: discovery.json, url: "https://www.googleapis.com/discovery/v1/apis/gmail/v1/rest"}
+  auth: &google
+    type: oauth
+    grant: authorization_code
+    authorize_url: https://accounts.google.com/o/oauth2/v2/auth
+    token_url: https://oauth2.googleapis.com/token
+    scopes: ["https://www.googleapis.com/auth/gmail.modify"]
+google-calendar:
+  description: "Google Calendar: calendars, events, attendees, free/busy and reminders, as a service the agent can search and call."
+  sources:
+    - {file: discovery.json, url: "https://www.googleapis.com/discovery/v1/apis/calendar/v3/rest"}
+  auth: {<<: *google, scopes: ["https://www.googleapis.com/auth/calendar"]}
+google-drive:
+  description: "Google Drive: files, folders, permissions, comments, revisions and shared drives, as a service the agent can search and call."
+  sources:
+    - {file: discovery.json, url: "https://www.googleapis.com/discovery/v1/apis/drive/v3/rest"}
+  auth: {<<: *google, scopes: ["https://www.googleapis.com/auth/drive"]}
+google-sheets:
+  description: "Google Sheets: spreadsheets, sheets, cell values, ranges and formatting, as a service the agent can search and call."
+  sources:
+    - {file: discovery.json, url: "https://www.googleapis.com/discovery/v1/apis/sheets/v4/rest"}
+  auth: {<<: *google, scopes: ["https://www.googleapis.com/auth/spreadsheets"]}
+google-docs:
+  description: "Google Docs: create documents, read their content and apply batched edits, as a service the agent can search and call."
+  sources:
+    - {file: discovery.json, url: "https://www.googleapis.com/discovery/v1/apis/docs/v1/rest"}
+  auth: {<<: *google, scopes: ["https://www.googleapis.com/auth/documents"]}
+google-slides:
+  description: "Google Slides: create presentations, read slides and apply batched edits, as a service the agent can search and call."
+  sources:
+    - {file: discovery.json, url: "https://slides.googleapis.com/$discovery/rest?version=v1"}
+  auth: {<<: *google, scopes: ["https://www.googleapis.com/auth/presentations"]}
+google-forms:
+  description: "Google Forms: create forms, edit questions and read responses, as a service the agent can search and call."
+  sources:
+    - {file: discovery.json, url: "https://forms.googleapis.com/$discovery/rest?version=v1"}
+  auth: {<<: *google, scopes: ["https://www.googleapis.com/auth/forms.body", "https://www.googleapis.com/auth/forms.responses.readonly"]}
+google-classroom:
+  description: "Google Classroom: courses, coursework, submissions, announcements, rosters and topics, as a service the agent can search and call."
+  sources:
+    - {file: discovery.json, url: "https://classroom.googleapis.com/$discovery/rest?version=v1"}
+  auth:
+    <<: *google
+    scopes:
+      - https://www.googleapis.com/auth/classroom.courses
+      - https://www.googleapis.com/auth/classroom.coursework.students
+      - https://www.googleapis.com/auth/classroom.announcements
+      - https://www.googleapis.com/auth/classroom.rosters.readonly
+      - https://www.googleapis.com/auth/classroom.topics
+google-searchconsole:
+  description: "Google Search Console: search performance, sitemaps, sites and URL inspection, as a service the agent can search and call."
+  sources:
+    - {file: discovery.json, url: "https://searchconsole.googleapis.com/$discovery/rest?version=v1"}
+  auth: {<<: *google, scopes: ["https://www.googleapis.com/auth/webmasters"]}
+google-analytics:
+  description: "Google Analytics: reports, realtime reports, pivots and metadata for GA4 properties, as a service the agent can search and call."
+  sources:
+    - {file: discovery.json, url: "https://analyticsdata.googleapis.com/$discovery/rest?version=v1beta"}
+  auth: {<<: *google, scopes: ["https://www.googleapis.com/auth/analytics.readonly"]}
+bigquery:
+  description: "BigQuery: run queries, and manage datasets, tables, jobs, routines and models, as a service the agent can search and call."
+  sources:
+    - {file: discovery.json, url: "https://bigquery.googleapis.com/discovery/v1/apis/bigquery/v2/rest"}
+  auth: {<<: *google, scopes: ["https://www.googleapis.com/auth/bigquery"]}
+youtube:
+  description: "YouTube: search, videos, channels, playlists, comments, subscriptions and captions, as a service the agent can search and call."
+  sources:
+    - {file: discovery.json, url: "https://www.googleapis.com/discovery/v1/apis/youtube/v3/rest"}
+  auth: {<<: *google, scopes: ["https://www.googleapis.com/auth/youtube.force-ssl"]}
+google-books:
+  description: "Google Books: search volumes, volume details, bookshelves and your library, as a service the agent can search and call."
+  sources:
+    - {file: discovery.json, url: "https://www.googleapis.com/discovery/v1/apis/books/v1/rest"}
+  auth: {<<: *google, scopes: ["https://www.googleapis.com/auth/books"]}
+
+# ── Written from the vendors' docs, or added in the second round ────────────
+guardian:
+  description: "The Guardian: search articles, sections, tags and editions through the Open Platform content API, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: query, name: api-key}
+nytimes:
+  description: "The New York Times: article search, top stories, most popular, books and the archive, as a service the agent can search and call."
+  sources:
+    - {file: articlesearch-product.yaml, url: "https://developer.nytimes.com/portals/api/sites/nyt-apigeex-prd-devportal/liveportal/apis/articlesearch-product/download_spec"}
+    - {file: top-stories-product.yaml, url: "https://developer.nytimes.com/portals/api/sites/nyt-apigeex-prd-devportal/liveportal/apis/top-stories-product/download_spec"}
+    - {file: most-popular-product.yaml, url: "https://developer.nytimes.com/portals/api/sites/nyt-apigeex-prd-devportal/liveportal/apis/most-popular-product/download_spec"}
+    - {file: books-product.yaml, url: "https://developer.nytimes.com/portals/api/sites/nyt-apigeex-prd-devportal/liveportal/apis/books-product/download_spec"}
+    - {file: archive-product.yaml, url: "https://developer.nytimes.com/portals/api/sites/nyt-apigeex-prd-devportal/liveportal/apis/archive-product/download_spec"}
+  url: https://api.nytimes.com/svc
+  auth: {type: key, place: query, name: api-key}
+newsapi:
+  description: "NewsAPI: search news articles and top headlines from many publishers, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: header, name: X-Api-Key}
+hackernews:
+  description: "Hacker News: stories, comments, users and the top, new and best lists, with no key, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: public}
+balldontlie:
+  description: "BALLDONTLIE: teams, players, games, stats and odds for the NBA, NFL, MLB, NHL, football leagues and more, as a service the agent can search and call."
+  sources:
+    - {file: aba.yml, url: "https://www.balldontlie.io/openapi/aba.yml"}
+    - {file: acb.yml, url: "https://www.balldontlie.io/openapi/acb.yml"}
+    - {file: atp.yml, url: "https://www.balldontlie.io/openapi/atp.yml"}
+    - {file: bbl.yml, url: "https://www.balldontlie.io/openapi/bbl.yml"}
+    - {file: bcl.yml, url: "https://www.balldontlie.io/openapi/bcl.yml"}
+    - {file: bnxt.yml, url: "https://www.balldontlie.io/openapi/bnxt.yml"}
+    - {file: bsl.yml, url: "https://www.balldontlie.io/openapi/bsl.yml"}
+    - {file: bundesliga.yml, url: "https://www.balldontlie.io/openapi/bundesliga.yml"}
+    - {file: cbb.yml, url: "https://www.balldontlie.io/openapi/cbb.yml"}
+    - {file: cs.yml, url: "https://www.balldontlie.io/openapi/cs.yml"}
+    - {file: dota.yml, url: "https://www.balldontlie.io/openapi/dota.yml"}
+    - {file: epl.yml, url: "https://www.balldontlie.io/openapi/epl.yml"}
+    - {file: eurocup.yml, url: "https://www.balldontlie.io/openapi/eurocup.yml"}
+    - {file: euroleague.yml, url: "https://www.balldontlie.io/openapi/euroleague.yml"}
+    - {file: f1.yml, url: "https://www.balldontlie.io/openapi/f1.yml"}
+    - {file: fifa.yml, url: "https://www.balldontlie.io/openapi/fifa.yml"}
+    - {file: gbl.yml, url: "https://www.balldontlie.io/openapi/gbl.yml"}
+    - {file: israel.yml, url: "https://www.balldontlie.io/openapi/israel.yml"}
+    - {file: laliga.yml, url: "https://www.balldontlie.io/openapi/laliga.yml"}
+    - {file: lba.yml, url: "https://www.balldontlie.io/openapi/lba.yml"}
+    - {file: ligue1.yml, url: "https://www.balldontlie.io/openapi/ligue1.yml"}
+    - {file: lkl.yml, url: "https://www.balldontlie.io/openapi/lkl.yml"}
+    - {file: lnb.yml, url: "https://www.balldontlie.io/openapi/lnb.yml"}
+    - {file: lol.yml, url: "https://www.balldontlie.io/openapi/lol.yml"}
+    - {file: mlb.yml, url: "https://www.balldontlie.io/openapi/mlb.yml"}
+    - {file: mls.yml, url: "https://www.balldontlie.io/openapi/mls.yml"}
+    - {file: mma.yml, url: "https://www.balldontlie.io/openapi/mma.yml"}
+    - {file: nba.yml, url: "https://www.balldontlie.io/openapi/nba.yml"}
+    - {file: ncaab.yml, url: "https://www.balldontlie.io/openapi/ncaab.yml"}
+    - {file: ncaaf.yml, url: "https://www.balldontlie.io/openapi/ncaaf.yml"}
+    - {file: ncaaw.yml, url: "https://www.balldontlie.io/openapi/ncaaw.yml"}
+    - {file: nfl.yml, url: "https://www.balldontlie.io/openapi/nfl.yml"}
+    - {file: nhl.yml, url: "https://www.balldontlie.io/openapi/nhl.yml"}
+    - {file: pga.yml, url: "https://www.balldontlie.io/openapi/pga.yml"}
+    - {file: seriea.yml, url: "https://www.balldontlie.io/openapi/seriea.yml"}
+    - {file: ucl.yml, url: "https://www.balldontlie.io/openapi/ucl.yml"}
+    - {file: unrivaled.yml, url: "https://www.balldontlie.io/openapi/unrivaled.yml"}
+    - {file: valorant.yml, url: "https://www.balldontlie.io/openapi/valorant.yml"}
+    - {file: vtb.yml, url: "https://www.balldontlie.io/openapi/vtb.yml"}
+    - {file: wnba.yml, url: "https://www.balldontlie.io/openapi/wnba.yml"}
+    - {file: wta.yml, url: "https://www.balldontlie.io/openapi/wta.yml"}
+  url: https://api.balldontlie.io
+  # The account file (sign-up, key rotation, billing) is left out: the service is for sports data.
+  auth: {type: key, place: header, name: Authorization}
+nhtsa-vpic:
+  description: "NHTSA vPIC: decode a VIN and look up vehicle makes, models, types and manufacturers, with no key, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: public}
+smartcar:
+  description: "Smartcar: read a connected car's location, battery, fuel and odometer, and lock, unlock or charge it, as a service the agent can search and call."
+  sources:
+    - {file: full-vehicle.yaml, url: "https://smartcar.com/docs/specs/full-vehicle.yaml"}
+  url: https://vehicle.api.smartcar.com/v3
+  # The management API lives on a second host and is left out.
+  auth: {type: oauth, grant: client_credentials, token_url: "https://iam.smartcar.com/oauth2/token"}
+  more_hosts: [iam.smartcar.com]
+  allowed_headers: [sc-user-id, Prefer]
+rentcast:
+  description: "RentCast: property records, value and rent estimates, sale and rental listings and market data for US homes, as a service the agent can search and call."
+  sources:
+    - {file: rentcast-api.json, url: "https://developers.rentcast.io/openapi/rentcast-api.json"}
+  auth: {type: key, place: header, name: X-Api-Key}
+anthropic:
+  description: "Anthropic: Claude messages, token counting, batches, files, models and organisation admin, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  # Admin calls need an admin key; one install holds one key, so it serves either the model calls or the admin ones.
+  auth: {type: key, place: header, name: x-api-key}
+  allowed_headers: [anthropic-version, anthropic-beta, anthropic-workspace-id, anthropic-user-profile-id]
+mistral:
+  description: "Mistral AI: chat, embeddings, agents, files, fine-tuning, OCR and batch jobs, as a service the agent can search and call."
+  sources:
+    - {file: openapi.yaml, url: "https://docs.mistral.ai/openapi.yaml"}
+  url: https://api.mistral.ai
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+perplexity:
+  description: "Perplexity: answers grounded in live web search, search results and async research, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json, url: "https://docs.perplexity.ai/openapi.json"}
+  url: https://api.perplexity.ai
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+render:
+  description: "Render: services, deploys, databases, environment groups, domains and logs, as a service the agent can search and call."
+  sources:
+    - {file: render-public-api-1.json, url: "https://api-docs.render.com/openapi/render-public-api-1.json"}
+  url: https://api.render.com/v1
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+snyk:
+  description: "Snyk: organisations, projects, issues, targets and policies through the REST API (US region), as a service the agent can search and call."
+  sources:
+    - {file: 2026-09-09.json, url: "https://api.snyk.io/rest/openapi/2026-09-09"}
+  url: https://api.snyk.io/rest
+  # Every call also takes the query parameter version=2026-09-09.
+  auth: {type: key, place: header, name: Authorization, prefix: token}
+virustotal:
+  description: "VirusTotal: reports on files, URLs, domains and IP addresses, scans, comments and threat intelligence, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: header, name: x-apikey}
+hibp:
+  description: "Have I Been Pwned: breaches and pastes for an account or domain, and the breach catalogue, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: header, name: hibp-api-key}
+  allowed_headers: [user-agent]
+incidentio:
+  description: "incident.io: incidents, alerts, schedules, escalations, catalog, status pages and follow-ups, as a service the agent can search and call."
+  sources:
+    - {file: openapiV3.json, url: "https://api.incident.io/v1/openapiV3.json"}
+  url: https://api.incident.io
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+cloudconvert:
+  description: "CloudConvert: convert, optimise, merge and capture files through jobs and tasks, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+airtable:
+  description: "Airtable: records, bases, tables, fields, comments and webhooks, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+mixpanel:
+  description: "Mixpanel: insights, funnels, retention and segmentation queries, annotations, experiments, feature flags and Lexicon schemas (US region), as a service the agent can search and call."
+  hitl:
+    "POST /api/query/jql": [false, "runs a custom JQL query"]
+    "POST /api/query/insights/query": [false, "runs an Insights query"]
+  sources:
+    - {file: query.openapi.yaml, url: "https://raw.githubusercontent.com/mixpanel/docs/main/openapi/query.openapi.yaml", prefix: /api/query}
+    - {file: insights.openapi.json, url: "https://raw.githubusercontent.com/mixpanel/docs/main/openapi/insights.openapi.json", prefix: /api/query}
+    - {file: annotations.openapi.yaml, url: "https://raw.githubusercontent.com/mixpanel/docs/main/openapi/annotations.openapi.yaml", prefix: /api/app}
+    - {file: experiments.openapi.yaml, url: "https://raw.githubusercontent.com/mixpanel/docs/main/openapi/experiments.openapi.yaml", prefix: /api/app}
+    - {file: feature-flags-management.openapi.yaml, url: "https://raw.githubusercontent.com/mixpanel/docs/main/openapi/feature-flags-management.openapi.yaml", prefix: /api/app}
+    - {file: lexicon-schemas.openapi.yaml, url: "https://raw.githubusercontent.com/mixpanel/docs/main/openapi/lexicon-schemas.openapi.yaml", prefix: /api/app}
+    - {file: service-accounts.openapi.yaml, url: "https://raw.githubusercontent.com/mixpanel/docs/main/openapi/service-accounts.openapi.yaml", prefix: /api/app}
+    - {file: warehouse-connectors.openapi.yaml, url: "https://raw.githubusercontent.com/mixpanel/docs/main/openapi/warehouse-connectors.openapi.yaml", prefix: /api/app}
+  url: https://mixpanel.com
+  # Sign-in is a service account, as username:secret. The GDPR file signs in another way and is left out,
+  # and so are the export, ingestion and identity files, which live on other hosts.
+  auth: {type: basic}
+amplitude:
+  description: "Amplitude: dashboard queries, cohorts, chart annotations, taxonomy and user privacy requests (US region), as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: basic}
+segment:
+  description: "Segment: sources, destinations, warehouses, tracking plans, functions, audiences and workspace users through the Public API, as a service the agent can search and call."
+  sources:
+    - {file: swagger.json}
+  url: https://api.segmentapis.com
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+brevo:
+  description: "Brevo: contacts, lists, email and SMS campaigns, transactional messages, deals and conversations, as a service the agent can search and call."
+  sources:
+    - {file: swagger_definition_v3.yml, url: "https://api.brevo.com/v3/swagger_definition_v3.yml"}
+  url: https://api.brevo.com/v3
+  auth: {type: key, place: header, name: api-key}
+ahrefs:
+  description: "Ahrefs: backlinks, organic keywords, site metrics, keyword research, rank tracking and site audits, as a service the agent can search and call."
+  lean: read
+  sources:
+    - {file: openapi.json, url: "https://docs.ahrefs.com/openapi.json"}
+  url: https://api.ahrefs.com/v3
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+attio:
+  description: "Attio: people, companies, deals, lists, notes, tasks, comments and webhooks in the CRM, as a service the agent can search and call."
+  sources:
+    - {file: api.json, url: "https://api.attio.com/openapi/api"}
+  url: https://api.attio.com
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+helpscout:
+  description: "Help Scout: conversations, threads, customers, mailboxes, tags, reports and webhooks through the Mailbox API, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: oauth, grant: authorization_code, authorize_url: "https://secure.helpscout.net/authentication/authorizeClientApplication", token_url: "https://api.helpscout.net/v2/oauth2/token", scopes: []}
+  allowed_headers: [Accept]
+openalex:
+  description: "OpenAlex: scholarly works, authors, institutions, sources, topics and funders, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json, url: "https://developers.openalex.org/openapi.json"}
+  url: https://api.openalex.org
+  auth: {type: key, place: query, name: api_key}
+pubmed:
+  description: "PubMed: search NCBI databases, summaries of records and links between them through E-utilities, with no key, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  # A key only raises the rate limit; without one the calls still answer.
+  auth: {type: public}
+openfda:
+  description: "openFDA: drug labels, adverse events, recalls, device reports and food enforcement, with no key, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: public}
+oura:
+  description: "Oura: sleep, readiness, activity, heart rate, workouts and sessions from an Oura Ring, as a service the agent can search and call."
+  sources:
+    - {file: openapi-1.43.json, url: "https://cloud.ouraring.com/v2/static/json/openapi-1.43.json"}
+  url: https://api.ouraring.com
+  auth: {type: oauth, grant: authorization_code, authorize_url: "https://cloud.ouraring.com/oauth/authorize", token_url: "https://api.ouraring.com/oauth/token", scopes: [email, personal, daily, heartrate, workout, tag, session, spo2, heart_health]}
+  more_hosts: [cloud.ouraring.com]
+whoop:
+  description: "WHOOP: recovery, strain cycles, sleep, workouts, body measurements and profile, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json, url: "https://api.prod.whoop.com/developer/doc/openapi.json"}
+  url: https://api.prod.whoop.com/developer
+  api_version: "2"
+  auth: {type: oauth, grant: authorization_code, authorize_url: "https://api.prod.whoop.com/oauth/oauth2/auth", token_url: "https://api.prod.whoop.com/oauth/oauth2/token", scopes: ["read:recovery", "read:cycles", "read:workout", "read:sleep", "read:profile", "read:body_measurement"]}
+openweather:
+  description: "OpenWeather: current weather, forecasts, One Call, geocoding and air pollution, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: query, name: appid}
+open-meteo:
+  description: "Open-Meteo: weather forecasts and elevation for any coordinates, with no key, as a service the agent can search and call."
+  sources:
+    - {file: forecast.yml, url: "https://raw.githubusercontent.com/open-meteo/open-meteo/main/openapi/forecast.yml"}
+    - {file: elevation.yml, url: "https://raw.githubusercontent.com/open-meteo/open-meteo/main/openapi/elevation.yml"}
+  # Archive, air quality, marine, flood and climate each live on a host of their own and are left out.
+  url: https://api.open-meteo.com
+  auth: {type: public}
+openlibrary:
+  description: "Open Library: search books, authors and subjects, and read lists and editions, as a service the agent can search and call."
+  hitl:
+    "POST /people/{username}/lists.json": [true, "creates a list for a user"]
+    "POST /people/{username}/lists/{list_id}/delete.json": [true, "deletes a user's list"]
+    "POST /lists/{list_id}/delete.json": [true, "deletes a list"]
+    "POST /account/login": [true, "signs in to an Open Library account"]
+    "POST /account/logout": [true, "signs out of the Open Library account"]
+    "POST /books/{olid}/{slug}/borrow": [true, "borrows a book"]
+    "POST /borrow/ia/{ocaid}": [true, "borrows a book by its Internet Archive id"]
+    "POST /import/preview.json": [false, "previews a book import, saving nothing"]
+  sources:
+    - {file: openapi.json, url: "https://openlibrary.org/openapi.json"}
+  url: https://openlibrary.org
+  # Account calls sign in with a session cookie, which an install does not hold; the public reads work.
+  auth: {type: public}
+  allowed_headers: [User-Agent]
+openfoodfacts:
+  description: "Open Food Facts: food products by barcode, search, nutrition and ingredients, as a service the agent can search and call."
+  sources:
+    - {file: api.bundled.json}
+    - {file: api-v3.bundled.json}
+  url: https://world.openfoodfacts.org
+  auth: {type: public}
+  allowed_headers: [User-Agent]
+dropbox:
+  description: "Dropbox: files and folders, sharing, file requests, search and account, as a service the agent can search and call."
+  sources:
+    - {file: openapi.yaml, url: "https://raw.githubusercontent.com/dropbox/dropbox-api-spec/main/openapi/openapi.yaml"}
+  # Uploads and downloads live on content.dropboxapi.com and are left out; team calls need a team token.
+  url: https://api.dropboxapi.com
+  auth: {type: oauth, grant: authorization_code, authorize_url: "https://www.dropbox.com/oauth2/authorize", token_url: "https://api.dropboxapi.com/oauth2/token", scopes: [account_info.read, files.metadata.read, files.metadata.write, files.content.read, files.content.write, sharing.read, sharing.write, file_requests.read, file_requests.write]}
+  more_hosts: [www.dropbox.com]
+  allowed_headers: [Dropbox-API-Select-User, Dropbox-API-Select-Admin, Dropbox-API-Path-Root]
+  words: description
+  hitl:
+    "POST /2/files/list_folder": [false, "lists the contents of a folder"]
+    "POST /2/files/list_folder/get_latest_cursor": [false, "gets a cursor for a folder's current state"]
+    "POST /2/openid/userinfo": [false, "gets the signed-in user's OpenID profile"]
+    "POST /2/sharing/get_shared_links": [false, "lists the user's shared links (deprecated)"]
+    "POST /2/sharing/list_file_members": [false, "lists the members of a file"]
+    "POST /2/paper/docs/download": [false, "downloads a Paper doc as HTML or markdown"]
+    "POST /2/sharing/mount_folder": [true, "mounts a shared folder in the user's Dropbox"]
+    "POST /2/sharing/unmount_folder": [true, "unmounts a shared folder from the user's Dropbox"]
+    "POST /2/sharing/relinquish_file_membership": [true, "gives up the user's own access to a file"]
+    "POST /2/sharing/relinquish_folder_membership": [true, "gives up the user's own access to a shared folder"]
+    "POST /2/file_properties/templates/remove_for_user": [true, "removes a property template from a user, and its properties from their files"]
+    "POST /2/file_properties/templates/remove_for_team": [true, "removes a property template from a team, and its properties from their files"]
+    "POST /2/file_properties/properties/remove": [true, "removes property groups from a file"]
+    "POST /2/file_properties/properties/update": [true, "updates property groups on a file"]
+    "POST /2/files/properties/update": [true, "updates property groups on a file (deprecated)"]
+    "POST /2/files/permanently_delete": [true, "deletes a file or folder permanently, with no way back"]
+    "POST /2/paper/docs/permanently_delete": [true, "deletes a Paper doc permanently (deprecated)"]
+    "POST /2/files/upload_session/finish_batch": [true, "finishes a batch of upload sessions and saves the files (deprecated)"]
+    "POST /2/files/upload_session/finish_batch_v2": [true, "finishes a batch of upload sessions and saves the files"]
+wordpress:
+  description: "WordPress.com: sites, posts, pages, comments, media, tags, categories and stats, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: oauth, grant: authorization_code, authorize_url: "https://public-api.wordpress.com/oauth2/authorize", token_url: "https://public-api.wordpress.com/oauth2/token", scopes: [global]}
+contentful:
+  description: "Contentful: spaces, environments, content types, entries, assets, locales, tags and webhooks through the Content Management API, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+  allowed_headers: [Content-Type, X-Contentful-Version, X-Contentful-Content-Type, X-Contentful-Tag-Visibility]
+calcom:
+  description: "Cal.com: bookings, event types, schedules, available slots, calendars, teams and webhooks, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json, url: "https://cal.com/docs/api-reference/v2/openapi.json"}
+  url: https://api.cal.com
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+  allowed_headers: [cal-api-version]
+clickup:
+  description: "ClickUp: tasks, lists, folders, spaces, comments, goals, time tracking and webhooks, as a service the agent can search and call."
+  sources:
+    - {file: clickup-api-v2-reference.json, url: "https://developer.clickup.com/openapi/clickup-api-v2-reference.json"}
+  url: https://api.clickup.com/api
+  # A personal token goes in as it is, with no prefix.
+  auth: {type: key, place: header, name: Authorization}
+typeform:
+  description: "Typeform: forms, responses, themes, images, workspaces and webhooks, as a service the agent can search and call."
+  hitl:
+    "POST /forms/{form_id}/translations/{language}/auto": [true, "translates a form automatically and saves the translation"]
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+jotform:
+  description: "Jotform: forms, questions, submissions, reports, folders and webhooks, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: header, name: APIKEY}
+surveymonkey:
+  description: "SurveyMonkey: surveys, pages, questions, collectors, responses, contacts and webhooks, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+greenhouse:
+  description: "Greenhouse: candidates, applications, jobs, offers, interviews and users through the Harvest API, as a service the agent can search and call."
+  sources:
+    - {file: harvest-api.json, url: "https://harvestdocs.greenhouse.io/openapi/harvest-api.json"}
+  url: https://harvest.greenhouse.io
+  auth: {type: oauth, grant: client_credentials, token_url: "https://auth.greenhouse.io/token"}
+  more_hosts: [auth.greenhouse.io]
+gusto:
+  description: "Gusto: companies, employees, contractors, payrolls, benefits, time off and tax forms through the Embedded Payroll API, as a service the agent can search and call."
+  sources:
+    - {file: gusto-api.json, url: "https://docs.gusto.com/embedded-payroll/openapi/gusto-api.json"}
+  # The source names only the demo host.
+  url: https://api.gusto.com
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+  allowed_headers: [X-Gusto-API-Version, x-gusto-client-ip]
+adzuna:
+  description: "Adzuna: job search, salary histograms, top companies and job categories across countries, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  # The app key is stored; the app id goes in each call as the app_id query parameter.
+  auth: {type: key, place: query, name: app_key}
+instacart:
+  description: "Instacart: shopping list and recipe pages that open in Instacart, and nearby retailers, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+  allowed_headers: [Accept-Language]
+readwise:
+  description: "Readwise: highlights, books and tags, and documents saved to Reader, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: header, name: Authorization, prefix: Token}
+quickbooks:
+  description: "QuickBooks Online: invoices, bills, customers, vendors, payments, accounts and reports, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: oauth, grant: authorization_code, authorize_url: "https://appcenter.intuit.com/connect/oauth2", token_url: "https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer", scopes: [com.intuit.quickbooks.accounting]}
+  more_hosts: [appcenter.intuit.com, oauth.platform.intuit.com]
+  allowed_headers: [Accept]
+razorpay:
+  description: "Razorpay: orders, payments, refunds, payment links, subscriptions, invoices, settlements and payouts, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  # Sign-in is the key id as username and the key secret as password.
+  auth: {type: basic}
+  allowed_headers: [X-Payout-Idempotency, X-Transfer-Idempotency, X-Idempotency-Key, X-Razorpay-Account]
+alpaca:
+  description: "Alpaca: live trading account, orders, positions, assets, watchlists and market clock, as a service the agent can search and call."
+  sources:
+    - {file: trading-api.json, url: "https://docs.alpaca.markets/openapi/trading-api.json"}
+  # The live host: orders placed here are real. Sign-in is the key id as username and the secret as password.
+  url: https://api.alpaca.markets
+  auth: {type: basic}
+wise:
+  description: "Wise: profiles, balances, quotes, recipients, transfers, cards and statements, as a service the agent can search and call."
+  sources:
+    - {file: index.json, url: "https://docs.wise.com/_bundle/api-reference/@latest/index.json?download"}
+  url: https://api.wise.com/2026Q4
+  # Sign-in pages that answer XML or a redirect.
+  drop: [/login/saml2, /saml2, /oauth/token]
+  # A personal token reaches only part of the API; the rest needs a partner's OAuth token.
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+brex:
+  description: "Brex: users, cards, transactions, expenses, budgets, payments and accounting records, as a service the agent can search and call."
+  sources:
+    - {file: team_api.json, url: "https://developer.brex.com/_bundle/openapi/team_api.json?download"}
+    - {file: transactions_api.json, url: "https://developer.brex.com/_bundle/openapi/transactions_api.json?download"}
+    - {file: expenses_api.json, url: "https://developer.brex.com/_bundle/openapi/expenses_api.json?download"}
+    - {file: budgets_api.json, url: "https://developer.brex.com/_bundle/openapi/budgets_api.json?download"}
+    - {file: payments_api.json, url: "https://developer.brex.com/_bundle/openapi/payments_api.json?download"}
+    - {file: accounting_api.json, url: "https://developer.brex.com/_bundle/openapi/accounting_api.json?download"}
+    - {file: fields_api.json, url: "https://developer.brex.com/_bundle/openapi/fields_api.json?download"}
+    - {file: travel_api.json, url: "https://developer.brex.com/_bundle/openapi/travel_api.json?download"}
+    - {file: webhooks_api.json, url: "https://developer.brex.com/_bundle/openapi/webhooks_api.json?download"}
+  url: https://api.brex.com
+  # The onboarding file is for partners and is left out.
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+splitwise:
+  description: "Splitwise: groups, friends, expenses, comments and balances, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+alphavantage:
+  description: "Alpha Vantage: stock, forex and crypto time series, fundamentals, technical indicators, news sentiment and economic data, as a service the agent can search and call."
+  sources:
+    # Every function is the one GET /query; the file that gives each function a path of its own is kept beside it, unused.
+    - {file: openapi-single.json}
+  auth: {type: key, place: query, name: apikey}
+finnhub:
+  description: "Finnhub: stock quotes, candles, company profiles, fundamentals, news, earnings and forex and crypto rates, as a service the agent can search and call."
+  sources:
+    - {file: swagger.json, url: "https://finnhub.io/static/swagger.json"}
+  auth: {type: key, place: query, name: token}
+coingecko:
+  description: "CoinGecko: crypto prices, market data, coins, exchanges, categories and trending, on the free demo plan, as a service the agent can search and call."
+  sources:
+    - {file: demo-api.json, url: "https://raw.githubusercontent.com/coingecko/coingecko-api-oas/main/demo-api.json"}
+  # The paid plan lives on another host with another key name; its file is kept beside this one, unused.
+  url: https://api.coingecko.com/api/v3
+  auth: {type: key, place: header, name: x-cg-demo-api-key}
+duffel:
+  description: "Duffel: search and book flights, stays and cars, manage orders, and take payments, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+  # Every call carries Duffel-Version: v2.
+  allowed_headers: [Duffel-Version, x-duffel-device-ip, x-duffel-device-user-agent]
+tripadvisor:
+  description: "Tripadvisor: search locations, and read their details, photos and reviews through the Content API, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: query, name: key}
+uber-rides:
+  description: "Uber: products, price and time estimates, ride requests, trip history and the rider's profile, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  # Requesting a ride needs a fare from an estimate call whose reference page Uber no longer publishes, so it is not in here.
+  auth: {type: oauth, grant: authorization_code, authorize_url: "https://auth.uber.com/oauth/v2/authorize", token_url: "https://auth.uber.com/oauth/v2/token", scopes: [profile, history, places]}
+  more_hosts: [auth.uber.com]
+  allowed_headers: [Accept-Language]
+yelp:
+  description: "Yelp: search businesses, read details and reviews, events, categories and autocomplete, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+foursquare:
+  description: "Foursquare: search places, read place details, photos and tips, autocomplete and geotagging, as a service the agent can search and call."
+  hitl:
+    "POST /places/suggest/place": [true, "submits a new place to Foursquare"]
+    "POST /places/{fsq_place_id}/suggest/merge": [true, "suggests merging two places"]
+    "POST /places/{fsq_place_id}/suggest/edit": [true, "suggests an edit to a place"]
+    "POST /places/{fsq_place_id}/suggest/remove": [true, "suggests removing a place"]
+    "POST /places/{fsq_place_id}/suggest/flag": [true, "flags a problem with a place"]
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+  # Every call carries X-Places-Api-Version: 2025-06-17.
+  allowed_headers: [X-Places-Api-Version]
+mapbox:
+  description: "Mapbox: geocoding, directions, travel-time matrices and isochrones, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: query, name: access_token}
+  # Static images answer a picture, not JSON.
+  drop: [/styles/v1]
+ticketmaster:
+  description: "Ticketmaster: search events, attractions and venues, and read their details through the Discovery API, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: query, name: apikey}
+eventbrite:
+  description: "Eventbrite: events, ticket classes, orders, attendees, venues, organisations and webhooks, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+seatgeek:
+  description: "SeatGeek: search events, performers and venues, and get recommendations, as a service the agent can search and call."
+  sources:
+    # Written from the last public copy of SeatGeek's reference (May 2024); the current one is behind a login.
+    - {file: openapi.json}
+  auth: {type: key, place: query, name: client_id}
+congress:
+  description: "Congress.gov: bills, amendments, members, committees, votes, hearings and the Congressional Record, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  url: https://api.congress.gov/v3
+  # Answers XML unless a call sets format=json.
+  auth: {type: key, place: query, name: api_key}
+govinfo:
+  description: "GovInfo: collections, packages and granules of US government publications, and search across them, as a service the agent can search and call."
+  sources:
+    - {file: api-docs.json, url: "https://api.govinfo.gov/govinfoapi/api-docs"}
+  url: https://api.govinfo.gov
+  auth: {type: key, place: query, name: api_key}
+federal-register:
+  description: "Federal Register: rules, proposed rules, notices, public inspection documents and agencies, with no key, as a service the agent can search and call."
+  sources:
+    - {file: documentation.json, url: "https://www.federalregister.gov/api/v1/documentation.json"}
+  url: https://www.federalregister.gov/api/v1
+  api_version: "1"
+  auth: {type: public}
+uspto:
+  description: "USPTO Open Data Portal: patent applications, file wrappers, PTAB trials and decisions, and bulk data products, as a service the agent can search and call."
+  sources:
+    # swagger.yaml and its sibling files as fetched from https://data.uspto.gov/swagger/, folded into one by tools/bundle.py
+    - {file: swagger.bundled.json}
+  url: https://api.uspto.gov
+  auth: {type: key, place: header, name: X-API-KEY}
+courtlistener:
+  description: "CourtListener: US court opinions, dockets, judges, oral arguments, citations and alerts, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: header, name: Authorization, prefix: Token}
+nasa:
+  description: "NASA: near-earth objects, space weather events, EPIC earth imagery and technology transfer, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: query, name: api_key}
+sec-edgar:
+  description: "SEC EDGAR: a company's filings history and its XBRL financial facts, concepts and frames, with no key, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: public}
+  # The SEC wants every call to name who is calling: User-Agent as "Company Name contact@domain".
+  allowed_headers: [User-Agent]
+worldbank:
+  description: "World Bank: development indicators by country and year, countries, topics, sources and income levels, with no key, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: public}
+census:
+  description: "US Census Bureau: American Community Survey, decennial census, population estimates and economic indicators, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: query, name: key}
+data-gov-in:
+  description: "data.gov.in: records from any Open Government Data India resource, with filters and paging, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: key, place: query, name: api-key}
+slack:
+  description: "Slack: messages, channels, users, files, reactions, reminders, search and workspace admin through the Web API, as a service the agent can search and call."
+  hitl:
+    "POST /apps.auth.external.get": [true, "reveals a secret: gets the access token stored for an external sign-in"]
+  sources:
+    - {file: openapi.json}
+  auth: {type: oauth, grant: authorization_code, authorize_url: "https://slack.com/oauth/v2/authorize", token_url: "https://slack.com/api/oauth.v2.access", scopes: ["channels:read", "channels:history", "chat:write", "users:read", "files:read", "reactions:read", "search:read"]}
+reddit:
+  description: "Reddit: listings, posts, comments, votes, messages, subreddits, search and moderation, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: oauth, grant: authorization_code, authorize_url: "https://www.reddit.com/api/v1/authorize", token_url: "https://www.reddit.com/api/v1/access_token", scopes: [identity, read, history, mysubreddits, submit, vote, edit, save, privatemessages, subscribe]}
+  more_hosts: [www.reddit.com]
+  # Reddit throttles calls that do not name their app: User-Agent as "platform:appid:version (by /u/name)".
+  allowed_headers: [User-Agent]
+twitch:
+  description: "Twitch: streams, channels, users, chat, clips, moderation, polls, predictions and subscriptions through the Helix API, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: oauth, grant: authorization_code, authorize_url: "https://id.twitch.tv/oauth2/authorize", token_url: "https://id.twitch.tv/oauth2/token", scopes: ["user:read:email", "user:read:follows", "channel:read:subscriptions", "moderator:read:followers", "clips:edit"]}
+  more_hosts: [id.twitch.tv]
+  # Every call carries Client-Id, the id of the app the token was issued to.
+  allowed_headers: [Client-Id]
+linkedin:
+  description: "LinkedIn: the signed-in member's profile, sharing posts, and, for approved apps, reading posts, comments and reactions, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  auth: {type: oauth, grant: authorization_code, authorize_url: "https://www.linkedin.com/oauth/v2/authorization", token_url: "https://www.linkedin.com/oauth/v2/accessToken", scopes: [openid, profile, email, w_member_social]}
+  more_hosts: [www.linkedin.com]
+  allowed_headers: [Linkedin-Version, X-Restli-Protocol-Version, X-RestLi-Method]
+instagram:
+  description: "Instagram: a business or creator account's media, comments, insights, hashtags and publishing through the Graph API, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json}
+  # The Facebook Login side of the API; messaging lives on graph.instagram.com with another token and is left out.
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+whatsapp:
+  description: "WhatsApp Business: send messages and templates, manage media, phone numbers, business profiles and flows through the Cloud API, as a service the agent can search and call."
+  sources:
+    - {file: accept-deactivation-request-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/accept-deactivation-request-api/v25.0.openapi.yaml"}
+    - {file: access-token-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/access-token-api/v25.0.openapi.yaml"}
+    - {file: add-phone-numbers-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/add-phone-numbers-api/v25.0.openapi.yaml"}
+    - {file: application-connected-client-businesses-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/application/application-connected-client-businesses/v25.0.openapi.yaml"}
+    - {file: application-solutions-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/application/application-solutions-api/v25.0.openapi.yaml"}
+    - {file: assigned-users-management-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/assigned-users-management-api/v25.0.openapi.yaml"}
+    - {file: assigned-whatsapp-business-accounts-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/user/assigned-whatsapp-business-accounts-api/v25.0.openapi.yaml"}
+    - {file: block-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/block-api/v25.0.openapi.yaml"}
+    - {file: bot-details-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-bot/bot-details-api/v25.0.openapi.yaml"}
+    - {file: business-account-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/business-account-api/v25.0.openapi.yaml"}
+    - {file: business-compliance-information-api-v23.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/business-compliance-information-api/v23.0.openapi.yaml"}
+    - {file: business-encryption-api-v23.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/business-encryption-api/v23.0.openapi.yaml"}
+    - {file: calling-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/calling-api/v25.0.openapi.yaml"}
+    - {file: client-whatsapp-business-accounts-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/client-whatsapp-business-accounts-api/v25.0.openapi.yaml"}
+    - {file: commerce-settings-api-v23.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/commerce-settings-api/v23.0.openapi.yaml"}
+    - {file: conversational-automation-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/conversational-automation-api/v25.0.openapi.yaml"}
+    - {file: extended-credits-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/extended-credits-api/v25.0.openapi.yaml"}
+    - {file: groups-invite-link-api-v23.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/groups/groups-invite-link-api/v23.0.openapi.yaml"}
+    - {file: groups-join-requests-api-v23.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/groups/groups-join-requests-api/v23.0.openapi.yaml"}
+    - {file: groups-management-api-v23.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/groups-management-api/v23.0.openapi.yaml"}
+    - {file: groups-participants-api-v23.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/groups/groups-participants-api/v23.0.openapi.yaml"}
+    - {file: groups-query-api-v23.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/groups/groups-query-api/v23.0.openapi.yaml"}
+    - {file: marketing-messages-api-for-whatsapp-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/marketing-messages-api-for-whatsapp/v25.0.openapi.yaml"}
+    - {file: media-api-v23.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/media/media-api/v23.0.openapi.yaml"}
+    - {file: media-download-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/media/media-download-api/v25.0.openapi.yaml"}
+    - {file: media-upload-api-v23.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/media-upload-api/v23.0.openapi.yaml"}
+    - {file: message-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/message-api/v25.0.openapi.yaml"}
+    - {file: message-template-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/message-template-api/v25.0.openapi.yaml"}
+    - {file: migration-intent-details-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account-migration-intent/migration-intent-details-api/v25.0.openapi.yaml"}
+    - {file: owned-whatsapp-business-accounts-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/owned-whatsapp-business-accounts/v25.0.openapi.yaml"}
+    - {file: phone-number-deregister-api-v23.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/phone-number-deregister-api/v23.0.openapi.yaml"}
+    - {file: phone-number-management-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/phone-number-management-api/v25.0.openapi.yaml"}
+    - {file: phone-number-registration-v23.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/phone-number-registration/v23.0.openapi.yaml"}
+    - {file: phone-number-verification-request-code-api-v23.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/phone-number-verification-request-code-api/v23.0.openapi.yaml"}
+    - {file: reject-deactivation-request-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/reject-deactivation-request-api/v25.0.openapi.yaml"}
+    - {file: request-verification-code-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-pre-verified-phone-number/request-verification-code-api/v25.0.openapi.yaml"}
+    - {file: schedules-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/schedules-api/v25.0.openapi.yaml"}
+    - {file: send-deactivation-request-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/send-deactivation-request-api/v25.0.openapi.yaml"}
+    - {file: settings-api-v23.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/settings-api/v23.0.openapi.yaml"}
+    - {file: solution-accept-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/solution-accept-api/v25.0.openapi.yaml"}
+    - {file: solution-creation-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/application/solution-creation-api/v25.0.openapi.yaml"}
+    - {file: solution-details-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/solution-details-api/v25.0.openapi.yaml"}
+    - {file: solution-reject-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-solution/solution-reject-api/v25.0.openapi.yaml"}
+    - {file: subscribed-apps-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/subscribed-apps-api/v25.0.openapi.yaml"}
+    - {file: verify-code-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-pre-verified-phone-number/verify-code-api/v25.0.openapi.yaml"}
+    - {file: whatsapp-account-number-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-account-number/whatsapp-account-number-api/v25.0.openapi.yaml"}
+    - {file: whatsapp-business-account-activities-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/whatsapp-business-account-activities-api/v25.0.openapi.yaml"}
+    - {file: whatsapp-business-account-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/whatsapp-business-account-api/v25.0.openapi.yaml"}
+    - {file: whatsapp-business-account-official-business-account-status-api-v23.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-account-official-business-account-status-api/v23.0.openapi.yaml"}
+    - {file: whatsapp-business-account-phone-number-api-v23.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-account-phone-number-api/v23.0.openapi.yaml"}
+    - {file: whatsapp-business-account-solutions-list-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/whatsapp-business-account-solutions-list-api/v25.0.openapi.yaml"}
+    - {file: whatsapp-business-message-history-events-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/message-history/whatsapp-business-message-history-events-api/v25.0.openapi.yaml"}
+    - {file: whatsapp-business-partner-onboarding-to-mm-lite-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/whatsapp-business-partner-onboarding-to-mm-lite-api/v25.0.openapi.yaml"}
+    - {file: whatsapp-business-pre-verified-phone-number-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-pre-verified-phone-number/whatsapp-business-pre-verified-phone-number-api/v25.0.openapi.yaml"}
+    - {file: whatsapp-business-pre-verified-phone-number-partners-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-pre-verified-phone-number/whatsapp-business-pre-verified-phone-number-partners-api/v25.0.openapi.yaml"}
+    - {file: whatsapp-business-pre-verified-phone-number-sharing-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/whatsapp-business-pre-verified-phone-number-sharing-api/v25.0.openapi.yaml"}
+    - {file: whatsapp-business-pre-verified-phone-numbers-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/business/whatsapp-business-pre-verified-phone-numbers-api/v25.0.openapi.yaml"}
+    - {file: whatsapp-business-profile-api-v23.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-profile-api/v23.0.openapi.yaml"}
+    - {file: whatsapp-business-profile-node-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-profile/whatsapp-business-profile-node-api/v25.0.openapi.yaml"}
+    - {file: whatsapp-business-qr-code-api-v24.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-qr-code-api/v24.0.openapi.yaml"}
+    - {file: whatsapp-business-qr-code-management-api-v25.0.openapi.yaml, url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/whatsapp-business-qr-code-management-api/v25.0.openapi.yaml"}
+  url: https://graph.facebook.com
+  # Each path starts with the Graph API version, which a call fills in (as v25.0).
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}
+zoom:
+  description: "Zoom: meetings, users, accounts, team chat, phone, calendar, mail, scheduler, whiteboards and tasks, as a service the agent can search and call."
+  sources:
+    - {file: zoom-accounts-methods.json, url: "https://developers.zoom.us/api/zoap/accounts/methods"}
+    - {file: zoom-calendar-methods.json, url: "https://developers.zoom.us/api/zoap/calendar/methods"}
+    - {file: zoom-chat-methods.json, url: "https://developers.zoom.us/api/zoap/chat/methods"}
+    - {file: zoom-mail-methods.json, url: "https://developers.zoom.us/api/zoap/mail/methods"}
+    - {file: zoom-meetings-methods.json, url: "https://developers.zoom.us/api/zoap/meetings/methods"}
+    - {file: zoom-phone-methods.json, url: "https://developers.zoom.us/api/zoap/phone/methods"}
+    - {file: zoom-scheduler-methods.json, url: "https://developers.zoom.us/api/zoap/scheduler/methods"}
+    - {file: zoom-tasks-methods.json, url: "https://developers.zoom.us/api/zoap/tasks/methods"}
+    - {file: zoom-users-methods.json, url: "https://developers.zoom.us/api/zoap/users/methods"}
+    - {file: zoom-whiteboard-methods.json, url: "https://developers.zoom.us/api/zoap/whiteboard/methods"}
+  url: https://api.zoom.us/v2
+  auth: {type: oauth, grant: authorization_code, authorize_url: "https://zoom.us/oauth/authorize", token_url: "https://zoom.us/oauth/token", scopes: []}
+  more_hosts: [zoom.us]
+todoist:
+  description: "Todoist: tasks, projects, sections, labels, comments, reminders and activity, as a service the agent can search and call."
+  sources:
+    - {file: openapi.json, url: "https://developer.todoist.com/openapi.json"}
+  url: https://api.todoist.com
+  auth: {type: key, place: header, name: Authorization, prefix: Bearer}

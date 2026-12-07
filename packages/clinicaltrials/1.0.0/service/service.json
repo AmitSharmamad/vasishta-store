@@ -1,0 +1,79 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://clinicaltrials.gov/api/v2",
+  "version": "2.0.5"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "clinicaltrials.gov"
+  ],
+  "allowed_headers": [],
+  "type": "public"
+ },
+ "documents": [
+  {
+   "key": "GET /studies",
+   "searchable": "GET /studies Studies Returns data of studies matching query and filter parameters. The studies are returned page by page.\nIf response contains `nextPageToken`, use its value in `pageToken` to get next page.\nThe last page will not contain `nextPageToken`. A page may have empty `studies` array.\nRequest for each subsequent page **must** have the same parameters as for the first page, except\n`countTotal`, `pageSize`, and `pageToken` parameters.\n\nIf neither queries nor filters are set, all studies will be returned.\nIf any query parameter contains only NCT IDs (comma- and/or space-separated), filters are ignored.\n\n`query.*` parameters are in [Essie expression syntax](/find-studies/constructing-complex-search-queries).\nThose parameters affect ranking of studies, if sorted by relevance. See `sort` parameter for details.\n\n`filter.*` and `postFilter.*` parameters have same effect as there is no aggregation calculation. \nBoth are available just to simplify applying parameters from search request.\nBoth do not affect ranking of studies.\n\nNote: When trying JSON format in your browser, do not set too large `pageSize` parameter, if `fields` is\nunlimited. That may return too much data for the browser to parse and render. format markupFormat query.cond query.term query.locn query.titles query.intr query.outc query.spons query.lead query.id query.patient filter.overallStatus filter.geo filter.ids filter.advanced filter.synonyms postFilter.overallStatus postFilter.geo postFilter.ids postFilter.advanced postFilter.synonyms aggFilters geoDecay fields sort countTotal pageSize pageToken",
+   "content": "{\"summary\":\"Studies\",\"description\":\"Returns data of studies matching query and filter parameters. The studies are returned page by page.\\nIf response contains `nextPageToken`, use its value in `pageToken` to get next page.\\nThe last page will not contain `nextPageToken`. A page may have empty `studies` array.\\nRequest for each subsequent page **must** have the same parameters as for the first page, except\\n`countTotal`, `pageSize`, and `pageToken` parameters.\\n\\nIf neither queries nor filters are set, all studies will be returned.\\nIf any query parameter contains only NCT IDs (comma- and/or space-separated), filters are ignored.\\n\\n`query.*` parameters are in [Essie expression syntax](/find-studies/constructing-complex-search-queries).\\nThose parameters affect ranking of studies, if sorted by relevance. See `sort` parameter for details.\\n\\n`filter.*` and `postFilter.*` parameters have same effect as there is no aggregation calculation. \\nBoth are available just to simplify applying parameters from search request.\\nBoth do not affect ranking of studies.\\n\\nNote: When trying JSON format in your browser, do not set too large `pageSize` parameter, if `fields` is\\nunlimited. That may return too much data for the browser to parse and render.\",\"api\":{\"method\":\"GET\",\"path\":\"/studies\",\"query\":{\"format?\":[\"csv\",\"json\"],\"markupFormat?\":[\"markdown\",\"legacy\"],\"query.cond?\":\"string\",\"query.term?\":\"string\",\"query.locn?\":\"string\",\"query.titles?\":\"string\",\"query.intr?\":\"string\",\"query.outc?\":\"string\",\"query.spons?\":\"string\",\"query.lead?\":\"string\",\"query.id?\":\"string\",\"query.patient?\":\"string\",\"filter.overallStatus?\":[[\"ACTIVE_NOT_RECRUITING\",\"COMPLETED\",\"ENROLLING_BY_INVITATION\",\"NOT_YET_RECRUITING\",\"RECRUITING\",\"SUSPENDED\",\"TERMINATED\",\"WITHDRAWN\",\"AVAILABLE\",\"NO_LONGER_AVAILABLE\",\"TEMPORARILY_NOT_AVAILABLE\",\"APPROVED_FOR_MARKETING\",\"WITHHELD\",\"UNKNOWN\"]],\"filter.geo?\":\"string\",\"filter.ids?\":[\"string\"],\"filter.advanced?\":\"string\",\"filter.synonyms?\":[\"string\"],\"postFilter.overallStatus?\":[[\"ACTIVE_NOT_RECRUITING\",\"COMPLETED\",\"ENROLLING_BY_INVITATION\",\"NOT_YET_RECRUITING\",\"RECRUITING\",\"SUSPENDED\",\"TERMINATED\",\"WITHDRAWN\",\"AVAILABLE\",\"NO_LONGER_AVAILABLE\",\"TEMPORARILY_NOT_AVAILABLE\",\"APPROVED_FOR_MARKETING\",\"WITHHELD\",\"UNKNOWN\"]],\"postFilter.geo?\":\"string\",\"postFilter.ids?\":[\"string\"],\"postFilter.advanced?\":\"string\",\"postFilter.synonyms?\":[\"string\"],\"aggFilters?\":\"string\",\"geoDecay?\":\"string\",\"fields?\":[\"string\"],\"sort?\":[\"string\"],\"countTotal?\":\"boolean\",\"pageSize?\":\"integer\",\"pageToken?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads studies"
+  },
+  {
+   "key": "GET /studies/{nctId}",
+   "searchable": "GET /studies/{nctId} Single Study Returns data of a single study. nctId format markupFormat fields",
+   "content": "{\"summary\":\"Single Study\",\"description\":\"Returns data of a single study.\",\"api\":{\"method\":\"GET\",\"path\":\"/studies/{nctId}\",\"path_params\":{\"nctId\":\"string\"},\"query\":{\"format?\":[\"csv\",\"json\",\"json.zip\",\"fhir.json\",\"ris\"],\"markupFormat?\":[\"markdown\",\"legacy\"],\"fields?\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "reads single Study"
+  },
+  {
+   "key": "GET /studies/metadata",
+   "searchable": "GET /studies/metadata Data Model Fields Returns study data model fields. includeIndexedOnly includeHistoricOnly",
+   "content": "{\"summary\":\"Data Model Fields\",\"description\":\"Returns study data model fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/studies/metadata\",\"query\":{\"includeIndexedOnly?\":\"boolean\",\"includeHistoricOnly?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads data model fields"
+  },
+  {
+   "key": "GET /studies/search-areas",
+   "searchable": "GET /studies/search-areas Search Areas Search Docs and their Search Areas.",
+   "content": "{\"summary\":\"Search Areas\",\"description\":\"Search Docs and their Search Areas.\",\"api\":{\"method\":\"GET\",\"path\":\"/studies/search-areas\"}}",
+   "hitl": false,
+   "label": "searches areas"
+  },
+  {
+   "key": "GET /studies/enums",
+   "searchable": "GET /studies/enums Enums Returns enumeration types and their values.\n\nEvery item of the returning array represents enum type and contains the following properties:\n* `type` - enum type name\n* `pieces` - array of names of all data pieces having the enum type\n* `values` - all available values of the enum; every item contains the following properties:\n  * `value` - data value\n  * `legacyValue` - data value in legacy API\n  * `exceptions` - map from data piece name to legacy value when different from `legacyValue`\n    (some data pieces had special enum values in legacy API)",
+   "content": "{\"summary\":\"Enums\",\"description\":\"Returns enumeration types and their values.\\n\\nEvery item of the returning array represents enum type and contains the following properties:\\n* `type` - enum type name\\n* `pieces` - array of names of all data pieces having the enum type\\n* `values` - all available values of the enum; every item contains the following properties:\\n  * `value` - data value\\n  * `legacyValue` - data value in legacy API\\n  * `exceptions` - map from data piece name to legacy value when different from `legacyValue`\\n    (some data pieces had special enum values in legacy API)\",\"api\":{\"method\":\"GET\",\"path\":\"/studies/enums\"}}",
+   "hitl": false,
+   "label": "reads enums"
+  },
+  {
+   "key": "GET /stats/size",
+   "searchable": "GET /stats/size Study Sizes Statistics of study JSON sizes.",
+   "content": "{\"summary\":\"Study Sizes\",\"description\":\"Statistics of study JSON sizes.\",\"api\":{\"method\":\"GET\",\"path\":\"/stats/size\"}}",
+   "hitl": false,
+   "label": "reads study Sizes"
+  },
+  {
+   "key": "GET /stats/field/values",
+   "searchable": "GET /stats/field/values Field Values Value statistics of the study leaf fields. types fields",
+   "content": "{\"summary\":\"Field Values\",\"description\":\"Value statistics of the study leaf fields.\",\"api\":{\"method\":\"GET\",\"path\":\"/stats/field/values\",\"query\":{\"types?\":[[\"ENUM\",\"STRING\",\"DATE\",\"INTEGER\",\"NUMBER\",\"BOOLEAN\"]],\"fields?\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "reads field Values"
+  },
+  {
+   "key": "GET /stats/field/sizes",
+   "searchable": "GET /stats/field/sizes List Field Sizes Sizes of list/array fields.\n\nTo search studies by a list field size, use `AREA[FieldName:size]` search operator.\nFor example, [AREA\\[Phase:size\\] 2](https://clinicaltrials.gov/search?term=AREA%5BPhase:size%5D%202)\nquery finds studies with 2 phases. fields",
+   "content": "{\"summary\":\"List Field Sizes\",\"description\":\"Sizes of list/array fields.\\n\\nTo search studies by a list field size, use `AREA[FieldName:size]` search operator.\\nFor example, [AREA\\\\[Phase:size\\\\] 2](https://clinicaltrials.gov/search?term=AREA%5BPhase:size%5D%202)\\nquery finds studies with 2 phases.\",\"api\":{\"method\":\"GET\",\"path\":\"/stats/field/sizes\",\"query\":{\"fields?\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "lists field sizes"
+  },
+  {
+   "key": "GET /version",
+   "searchable": "GET /version Version API and data versions.\n\nAPI version follows [Semantic Versioning 2.0.0 Schema](https://semver.org/spec/v2.0.0.html).\nData version is UTC timestamp in `yyyy-MM-dd'T'HH:mm:ss` format.",
+   "content": "{\"summary\":\"Version\",\"description\":\"API and data versions.\\n\\nAPI version follows [Semantic Versioning 2.0.0 Schema](https://semver.org/spec/v2.0.0.html).\\nData version is UTC timestamp in `yyyy-MM-dd'T'HH:mm:ss` format.\",\"api\":{\"method\":\"GET\",\"path\":\"/version\"}}",
+   "hitl": false,
+   "label": "reads version"
+  }
+ ]
+}

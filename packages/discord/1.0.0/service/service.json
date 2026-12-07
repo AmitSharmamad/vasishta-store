@@ -1,0 +1,1771 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://discord.com/api/v10",
+  "version": "10"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "discord.com"
+  ],
+  "allowed_headers": [
+   "X-Audit-Log-Reason"
+  ],
+  "type": "key",
+  "place": "header",
+  "name": "Authorization",
+  "prefix": "Bot"
+ },
+ "documents": [
+  {
+   "key": "GET /applications/@me",
+   "searchable": "GET /applications/@me",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/applications/@me\"}}",
+   "hitl": false,
+   "label": "gets my application"
+  },
+  {
+   "key": "PATCH /applications/@me",
+   "searchable": "PATCH /applications/@me description icon cover_image team_id flags interactions_endpoint_url explicit_content_filter max_participants type tags custom_install_url install_params role_connections_verification_url integration_types_config event_webhooks_status event_webhooks_url event_webhooks_types",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/applications/@me\",\"body\":{\"description?\":{\"default\":\"string\",\"localizations?\":{\"[key]\":\"string\"}},\"icon?\":\"any\",\"cover_image?\":\"any\",\"team_id?\":[\"null\",\"string\"],\"flags?\":\"any\",\"interactions_endpoint_url?\":\"any\",\"explicit_content_filter?\":[\"null\",[\"any\",\"any\"]],\"max_participants?\":\"any\",\"type?\":[\"null\",[\"any\"]],\"tags?\":\"any\",\"custom_install_url?\":\"any\",\"install_params?\":[\"null\",{\"scopes?\":\"any\",\"permissions?\":\"any\"}],\"role_connections_verification_url?\":\"any\",\"integration_types_config?\":{\"[key]\":[\"null\",{\"oauth2_install_params?\":[\"null\",{\"scopes?\":\"any\",\"permissions?\":\"any\"}]}]},\"event_webhooks_status?\":[\"null\",[1,2]],\"event_webhooks_url?\":\"any\",\"event_webhooks_types?\":\"any\"}}}",
+   "hitl": true,
+   "label": "updates my application"
+  },
+  {
+   "key": "GET /applications/{application_id}",
+   "searchable": "GET /applications/{application_id} application_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/applications/{application_id}\",\"path_params\":{\"application_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets application"
+  },
+  {
+   "key": "PATCH /applications/{application_id}",
+   "searchable": "PATCH /applications/{application_id} application_id description icon cover_image team_id flags interactions_endpoint_url explicit_content_filter max_participants type tags custom_install_url install_params role_connections_verification_url integration_types_config event_webhooks_status event_webhooks_url event_webhooks_types",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/applications/{application_id}\",\"path_params\":{\"application_id\":\"string\"},\"body\":{\"description?\":{\"default\":\"string\",\"localizations?\":{\"[key]\":\"string\"}},\"icon?\":\"any\",\"cover_image?\":\"any\",\"team_id?\":[\"null\",\"string\"],\"flags?\":\"any\",\"interactions_endpoint_url?\":\"any\",\"explicit_content_filter?\":[\"null\",[\"any\",\"any\"]],\"max_participants?\":\"any\",\"type?\":[\"null\",[\"any\"]],\"tags?\":\"any\",\"custom_install_url?\":\"any\",\"install_params?\":[\"null\",{\"scopes?\":\"any\",\"permissions?\":\"any\"}],\"role_connections_verification_url?\":\"any\",\"integration_types_config?\":{\"[key]\":[\"null\",{\"oauth2_install_params?\":[\"null\",{\"scopes?\":\"any\",\"permissions?\":\"any\"}]}]},\"event_webhooks_status?\":[\"null\",[1,2]],\"event_webhooks_url?\":\"any\",\"event_webhooks_types?\":\"any\"}}}",
+   "hitl": true,
+   "label": "updates application"
+  },
+  {
+   "key": "GET /applications/{application_id}/activity-instances/{instance_id}",
+   "searchable": "GET /applications/{application_id}/activity-instances/{instance_id} application_id instance_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/applications/{application_id}/activity-instances/{instance_id}\",\"path_params\":{\"application_id\":\"string\",\"instance_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads applications get activity instance"
+  },
+  {
+   "key": "POST /applications/{application_id}/attachment",
+   "searchable": "POST /applications/{application_id}/attachment application_id file",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/applications/{application_id}/attachment\",\"path_params\":{\"application_id\":\"string\"},\"body\":{\"file\":\"string\"}}}",
+   "hitl": true,
+   "label": "uploads application attachment"
+  },
+  {
+   "key": "GET /applications/{application_id}/commands",
+   "searchable": "GET /applications/{application_id}/commands application_id with_localizations",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/applications/{application_id}/commands\",\"path_params\":{\"application_id\":\"string\"},\"query\":{\"with_localizations?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists application commands"
+  },
+  {
+   "key": "PUT /applications/{application_id}/commands",
+   "searchable": "PUT /applications/{application_id}/commands application_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/applications/{application_id}/commands\",\"path_params\":{\"application_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "sets application commands (bulk)"
+  },
+  {
+   "key": "POST /applications/{application_id}/commands",
+   "searchable": "POST /applications/{application_id}/commands application_id name name_localizations description description_localizations options default_member_permissions dm_permission contexts integration_types handler type",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/applications/{application_id}/commands\",\"path_params\":{\"application_id\":\"string\"},\"body\":{\"name\":\"string\",\"name_localizations?\":{\"[key]\":\"string\"},\"description?\":\"any\",\"description_localizations?\":{\"[key]\":\"string\"},\"options?\":\"any\",\"default_member_permissions?\":\"any\",\"dm_permission?\":\"any\",\"contexts?\":\"any\",\"integration_types?\":\"any\",\"handler?\":[\"null\",[\"any\",\"any\"]],\"type?\":[\"null\",[\"any\",\"any\",\"any\",\"any\"]]}}}",
+   "hitl": true,
+   "label": "creates application command"
+  },
+  {
+   "key": "GET /applications/{application_id}/commands/{command_id}",
+   "searchable": "GET /applications/{application_id}/commands/{command_id} application_id command_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/applications/{application_id}/commands/{command_id}\",\"path_params\":{\"application_id\":\"string\",\"command_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets application command"
+  },
+  {
+   "key": "DELETE /applications/{application_id}/commands/{command_id}",
+   "searchable": "DELETE /applications/{application_id}/commands/{command_id} application_id command_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/applications/{application_id}/commands/{command_id}\",\"path_params\":{\"application_id\":\"string\",\"command_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes application command"
+  },
+  {
+   "key": "PATCH /applications/{application_id}/commands/{command_id}",
+   "searchable": "PATCH /applications/{application_id}/commands/{command_id} application_id command_id name name_localizations description description_localizations options default_member_permissions dm_permission contexts integration_types handler",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/applications/{application_id}/commands/{command_id}\",\"path_params\":{\"application_id\":\"string\",\"command_id\":\"string\"},\"body\":{\"name?\":\"string\",\"name_localizations?\":{\"[key]\":\"string\"},\"description?\":\"any\",\"description_localizations?\":{\"[key]\":\"string\"},\"options?\":\"any\",\"default_member_permissions?\":\"any\",\"dm_permission?\":\"any\",\"contexts?\":\"any\",\"integration_types?\":\"any\",\"handler?\":[\"null\",[\"any\",\"any\"]]}}}",
+   "hitl": true,
+   "label": "updates application command"
+  },
+  {
+   "key": "GET /applications/{application_id}/emojis",
+   "searchable": "GET /applications/{application_id}/emojis application_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/applications/{application_id}/emojis\",\"path_params\":{\"application_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists application emojis"
+  },
+  {
+   "key": "POST /applications/{application_id}/emojis",
+   "searchable": "POST /applications/{application_id}/emojis application_id name image",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/applications/{application_id}/emojis\",\"path_params\":{\"application_id\":\"string\"},\"body\":{\"name\":\"string\",\"image\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates application emoji"
+  },
+  {
+   "key": "GET /applications/{application_id}/emojis/{emoji_id}",
+   "searchable": "GET /applications/{application_id}/emojis/{emoji_id} application_id emoji_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/applications/{application_id}/emojis/{emoji_id}\",\"path_params\":{\"application_id\":\"string\",\"emoji_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets application emoji"
+  },
+  {
+   "key": "DELETE /applications/{application_id}/emojis/{emoji_id}",
+   "searchable": "DELETE /applications/{application_id}/emojis/{emoji_id} application_id emoji_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/applications/{application_id}/emojis/{emoji_id}\",\"path_params\":{\"application_id\":\"string\",\"emoji_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes application emoji"
+  },
+  {
+   "key": "PATCH /applications/{application_id}/emojis/{emoji_id}",
+   "searchable": "PATCH /applications/{application_id}/emojis/{emoji_id} application_id emoji_id name",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/applications/{application_id}/emojis/{emoji_id}\",\"path_params\":{\"application_id\":\"string\",\"emoji_id\":\"string\"},\"body\":{\"name?\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates application emoji"
+  },
+  {
+   "key": "GET /applications/{application_id}/entitlements",
+   "searchable": "GET /applications/{application_id}/entitlements application_id user_id sku_ids guild_id before after limit exclude_ended exclude_deleted only_active",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/applications/{application_id}/entitlements\",\"path_params\":{\"application_id\":\"string\"},\"query\":{\"user_id?\":\"string\",\"sku_ids?\":[\"string\",[[\"null\",\"string\"]]],\"guild_id?\":\"string\",\"before?\":\"string\",\"after?\":\"string\",\"limit?\":\"integer\",\"exclude_ended?\":\"boolean\",\"exclude_deleted?\":\"boolean\",\"only_active?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets entitlements"
+  },
+  {
+   "key": "POST /applications/{application_id}/entitlements",
+   "searchable": "POST /applications/{application_id}/entitlements application_id sku_id owner_id owner_type",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/applications/{application_id}/entitlements\",\"path_params\":{\"application_id\":\"string\"},\"body\":{\"sku_id\":\"string\",\"owner_id\":\"string\",\"owner_type\":[\"any\",\"any\"]}}}",
+   "hitl": true,
+   "label": "creates entitlement"
+  },
+  {
+   "key": "GET /applications/{application_id}/entitlements/{entitlement_id}",
+   "searchable": "GET /applications/{application_id}/entitlements/{entitlement_id} application_id entitlement_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/applications/{application_id}/entitlements/{entitlement_id}\",\"path_params\":{\"application_id\":\"string\",\"entitlement_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets entitlement"
+  },
+  {
+   "key": "DELETE /applications/{application_id}/entitlements/{entitlement_id}",
+   "searchable": "DELETE /applications/{application_id}/entitlements/{entitlement_id} application_id entitlement_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/applications/{application_id}/entitlements/{entitlement_id}\",\"path_params\":{\"application_id\":\"string\",\"entitlement_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes entitlement"
+  },
+  {
+   "key": "POST /applications/{application_id}/entitlements/{entitlement_id}/consume",
+   "searchable": "POST /applications/{application_id}/entitlements/{entitlement_id}/consume application_id entitlement_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/applications/{application_id}/entitlements/{entitlement_id}/consume\",\"path_params\":{\"application_id\":\"string\",\"entitlement_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates consume entitlement"
+  },
+  {
+   "key": "GET /applications/{application_id}/guilds/{guild_id}/commands",
+   "searchable": "GET /applications/{application_id}/guilds/{guild_id}/commands application_id guild_id with_localizations",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/applications/{application_id}/guilds/{guild_id}/commands\",\"path_params\":{\"application_id\":\"string\",\"guild_id\":\"string\"},\"query\":{\"with_localizations?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists guild application commands"
+  },
+  {
+   "key": "PUT /applications/{application_id}/guilds/{guild_id}/commands",
+   "searchable": "PUT /applications/{application_id}/guilds/{guild_id}/commands application_id guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/applications/{application_id}/guilds/{guild_id}/commands\",\"path_params\":{\"application_id\":\"string\",\"guild_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "sets guild application commands (bulk)"
+  },
+  {
+   "key": "POST /applications/{application_id}/guilds/{guild_id}/commands",
+   "searchable": "POST /applications/{application_id}/guilds/{guild_id}/commands application_id guild_id name name_localizations description description_localizations options default_member_permissions dm_permission contexts integration_types handler type",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/applications/{application_id}/guilds/{guild_id}/commands\",\"path_params\":{\"application_id\":\"string\",\"guild_id\":\"string\"},\"body\":{\"name\":\"string\",\"name_localizations?\":{\"[key]\":\"string\"},\"description?\":\"any\",\"description_localizations?\":{\"[key]\":\"string\"},\"options?\":\"any\",\"default_member_permissions?\":\"any\",\"dm_permission?\":\"any\",\"contexts?\":\"any\",\"integration_types?\":\"any\",\"handler?\":[\"null\",[\"any\",\"any\"]],\"type?\":[\"null\",[\"any\",\"any\",\"any\",\"any\"]]}}}",
+   "hitl": true,
+   "label": "creates guild application command"
+  },
+  {
+   "key": "GET /applications/{application_id}/guilds/{guild_id}/commands/permissions",
+   "searchable": "GET /applications/{application_id}/guilds/{guild_id}/commands/permissions application_id guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/applications/{application_id}/guilds/{guild_id}/commands/permissions\",\"path_params\":{\"application_id\":\"string\",\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists guild application command permissions"
+  },
+  {
+   "key": "GET /applications/{application_id}/guilds/{guild_id}/commands/{command_id}",
+   "searchable": "GET /applications/{application_id}/guilds/{guild_id}/commands/{command_id} application_id guild_id command_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/applications/{application_id}/guilds/{guild_id}/commands/{command_id}\",\"path_params\":{\"application_id\":\"string\",\"guild_id\":\"string\",\"command_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets guild application command"
+  },
+  {
+   "key": "DELETE /applications/{application_id}/guilds/{guild_id}/commands/{command_id}",
+   "searchable": "DELETE /applications/{application_id}/guilds/{guild_id}/commands/{command_id} application_id guild_id command_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/applications/{application_id}/guilds/{guild_id}/commands/{command_id}\",\"path_params\":{\"application_id\":\"string\",\"guild_id\":\"string\",\"command_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes guild application command"
+  },
+  {
+   "key": "PATCH /applications/{application_id}/guilds/{guild_id}/commands/{command_id}",
+   "searchable": "PATCH /applications/{application_id}/guilds/{guild_id}/commands/{command_id} application_id guild_id command_id name name_localizations description description_localizations options default_member_permissions dm_permission contexts integration_types handler",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/applications/{application_id}/guilds/{guild_id}/commands/{command_id}\",\"path_params\":{\"application_id\":\"string\",\"guild_id\":\"string\",\"command_id\":\"string\"},\"body\":{\"name?\":\"string\",\"name_localizations?\":{\"[key]\":\"string\"},\"description?\":\"any\",\"description_localizations?\":{\"[key]\":\"string\"},\"options?\":\"any\",\"default_member_permissions?\":\"any\",\"dm_permission?\":\"any\",\"contexts?\":\"any\",\"integration_types?\":\"any\",\"handler?\":[\"null\",[\"any\",\"any\"]]}}}",
+   "hitl": true,
+   "label": "updates guild application command"
+  },
+  {
+   "key": "GET /applications/{application_id}/guilds/{guild_id}/commands/{command_id}/permissions",
+   "searchable": "GET /applications/{application_id}/guilds/{guild_id}/commands/{command_id}/permissions application_id guild_id command_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/applications/{application_id}/guilds/{guild_id}/commands/{command_id}/permissions\",\"path_params\":{\"application_id\":\"string\",\"guild_id\":\"string\",\"command_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets guild application command permissions"
+  },
+  {
+   "key": "PUT /applications/{application_id}/guilds/{guild_id}/commands/{command_id}/permissions",
+   "searchable": "PUT /applications/{application_id}/guilds/{guild_id}/commands/{command_id}/permissions application_id guild_id command_id permissions",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/applications/{application_id}/guilds/{guild_id}/commands/{command_id}/permissions\",\"path_params\":{\"application_id\":\"string\",\"guild_id\":\"string\",\"command_id\":\"string\"},\"body\":{\"permissions?\":\"any\"}}}",
+   "hitl": true,
+   "label": "sets guild application command permissions"
+  },
+  {
+   "key": "GET /applications/{application_id}/role-connections/metadata",
+   "searchable": "GET /applications/{application_id}/role-connections/metadata application_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/applications/{application_id}/role-connections/metadata\",\"path_params\":{\"application_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets application role connections metadata"
+  },
+  {
+   "key": "PUT /applications/{application_id}/role-connections/metadata",
+   "searchable": "PUT /applications/{application_id}/role-connections/metadata application_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/applications/{application_id}/role-connections/metadata\",\"path_params\":{\"application_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates application role connections metadata"
+  },
+  {
+   "key": "GET /channels/{channel_id}",
+   "searchable": "GET /channels/{channel_id} channel_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/{channel_id}\",\"path_params\":{\"channel_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets channel"
+  },
+  {
+   "key": "DELETE /channels/{channel_id}",
+   "searchable": "DELETE /channels/{channel_id} channel_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/channels/{channel_id}\",\"path_params\":{\"channel_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes channel"
+  },
+  {
+   "key": "PATCH /channels/{channel_id}",
+   "searchable": "PATCH /channels/{channel_id} channel_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/channels/{channel_id}\",\"path_params\":{\"channel_id\":\"string\"},\"body\":[{\"name?\":\"any\"},{\"name?\":\"any\",\"icon?\":\"any\"},{\"type?\":[\"null\",[0,2,4,5,13,14,15]],\"name?\":\"string\",\"position?\":\"any\",\"topic?\":\"any\",\"bitrate?\":\"any\",\"user_limit?\":\"any\",\"nsfw?\":\"any\",\"rate_limit_per_user?\":\"any\",\"parent_id?\":[\"null\",\"string\"],\"permission_overwrites?\":\"any\",\"rtc_region?\":\"any\",\"video_quality_mode?\":[\"null\",[\"any\",\"any\"]],\"default_auto_archive_duration?\":[\"null\",[\"any\",\"any\",\"any\",\"any\"]],\"default_reaction_emoji?\":[\"null\",{\"emoji_id?\":[\"null\",\"string\"],\"emoji_name?\":\"any\"}],\"default_thread_rate_limit_per_user?\":\"any\",\"default_sort_order?\":[\"null\",[\"any\",\"any\"]],\"default_forum_layout?\":[\"null\",[\"any\",\"any\",\"any\"]],\"default_tag_setting?\":[\"null\",[\"any\",\"any\"]],\"flags?\":\"any\",\"available_tags?\":\"any\"},{\"name?\":\"any\",\"archived?\":\"any\",\"locked?\":\"any\",\"invitable?\":\"any\",\"auto_archive_duration?\":[\"null\",[\"any\",\"any\",\"any\",\"any\"]],\"rate_limit_per_user?\":\"any\",\"flags?\":\"any\",\"applied_tags?\":\"any\",\"bitrate?\":\"any\",\"user_limit?\":\"any\",\"rtc_region?\":\"any\",\"video_quality_mode?\":[\"null\",[\"any\",\"any\"]]}]}}",
+   "hitl": true,
+   "label": "updates channel"
+  },
+  {
+   "key": "POST /channels/{channel_id}/followers",
+   "searchable": "POST /channels/{channel_id}/followers channel_id webhook_channel_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/channels/{channel_id}/followers\",\"path_params\":{\"channel_id\":\"string\"},\"body\":{\"webhook_channel_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "follows channel"
+  },
+  {
+   "key": "GET /channels/{channel_id}/invites",
+   "searchable": "GET /channels/{channel_id}/invites channel_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/{channel_id}/invites\",\"path_params\":{\"channel_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists channel invites"
+  },
+  {
+   "key": "POST /channels/{channel_id}/invites",
+   "searchable": "POST /channels/{channel_id}/invites channel_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/channels/{channel_id}/invites\",\"path_params\":{\"channel_id\":\"string\"},\"body\":[{\"max_age?\":\"any\"},{\"max_age?\":\"any\",\"temporary?\":\"any\",\"max_uses?\":\"any\",\"unique?\":\"any\",\"target_user_id?\":[\"null\",\"string\"],\"target_application_id?\":[\"null\",\"string\"],\"target_type?\":[\"null\",[1,2]],\"role_ids?\":[\"string\",[\"string\"],\"null\"],\"target_user_ids?\":[\"string\",[\"string\"],\"null\"]}]}}",
+   "hitl": true,
+   "label": "creates channel invite"
+  },
+  {
+   "key": "GET /channels/{channel_id}/messages",
+   "searchable": "GET /channels/{channel_id}/messages channel_id around before after limit",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/{channel_id}/messages\",\"path_params\":{\"channel_id\":\"string\"},\"query\":{\"around?\":\"string\",\"before?\":\"string\",\"after?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists messages"
+  },
+  {
+   "key": "POST /channels/{channel_id}/messages",
+   "searchable": "POST /channels/{channel_id}/messages channel_id content embeds allowed_mentions sticker_ids components flags attachments poll shared_client_theme message_reference nonce enforce_nonce tts",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/channels/{channel_id}/messages\",\"path_params\":{\"channel_id\":\"string\"},\"body\":{\"content?\":\"any\",\"embeds?\":\"any\",\"allowed_mentions?\":[\"null\",{\"parse?\":\"any\",\"users?\":\"any\",\"roles?\":\"any\",\"replied_user?\":\"any\"}],\"sticker_ids?\":\"any\",\"components?\":\"any\",\"flags?\":\"any\",\"attachments?\":\"any\",\"poll?\":[\"null\",{\"question\":{\"text?\":\"any\",\"emoji?\":[\"null\",{\"id?\":[\"null\",\"string\"],\"name?\":\"any\",\"animated?\":\"any\"}]},\"answers\":[{\"poll_media\":{\"text?\":\"any\",\"emoji?\":[\"null\",{\"id?\":[\"null\",\"string\"],\"name?\":\"any\",\"animated?\":\"any\"}]}}],\"allow_multiselect?\":\"any\",\"layout_type?\":[\"null\",[\"any\"]],\"duration?\":\"any\"}],\"shared_client_theme?\":[\"null\",{\"colors\":[\"string\"],\"gradient_angle\":\"integer\",\"base_mix\":\"integer\",\"base_theme?\":[\"null\",[\"any\",\"any\",\"any\",\"any\",\"any\"]]}],\"message_reference?\":[\"null\",{\"guild_id?\":[\"null\",\"string\"],\"channel_id?\":[\"null\",\"string\"],\"message_id\":\"string\",\"fail_if_not_exists?\":\"any\",\"type?\":[\"null\",[\"any\"]]}],\"nonce?\":[\"integer\",\"string\",\"null\"],\"enforce_nonce?\":\"any\",\"tts?\":\"any\"}}}",
+   "hitl": true,
+   "label": "creates message"
+  },
+  {
+   "key": "POST /channels/{channel_id}/messages/bulk-delete",
+   "searchable": "POST /channels/{channel_id}/messages/bulk-delete channel_id messages",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/channels/{channel_id}/messages/bulk-delete\",\"path_params\":{\"channel_id\":\"string\"},\"body\":{\"messages\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "deletes messages (bulk)"
+  },
+  {
+   "key": "GET /channels/{channel_id}/messages/pins",
+   "searchable": "GET /channels/{channel_id}/messages/pins channel_id before limit",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/{channel_id}/messages/pins\",\"path_params\":{\"channel_id\":\"string\"},\"query\":{\"before?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists pins"
+  },
+  {
+   "key": "PUT /channels/{channel_id}/messages/pins/{message_id}",
+   "searchable": "PUT /channels/{channel_id}/messages/pins/{message_id} channel_id message_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/channels/{channel_id}/messages/pins/{message_id}\",\"path_params\":{\"channel_id\":\"string\",\"message_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates pin"
+  },
+  {
+   "key": "DELETE /channels/{channel_id}/messages/pins/{message_id}",
+   "searchable": "DELETE /channels/{channel_id}/messages/pins/{message_id} channel_id message_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/channels/{channel_id}/messages/pins/{message_id}\",\"path_params\":{\"channel_id\":\"string\",\"message_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes pin"
+  },
+  {
+   "key": "GET /channels/{channel_id}/messages/{message_id}",
+   "searchable": "GET /channels/{channel_id}/messages/{message_id} channel_id message_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/{channel_id}/messages/{message_id}\",\"path_params\":{\"channel_id\":\"string\",\"message_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets message"
+  },
+  {
+   "key": "DELETE /channels/{channel_id}/messages/{message_id}",
+   "searchable": "DELETE /channels/{channel_id}/messages/{message_id} channel_id message_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/channels/{channel_id}/messages/{message_id}\",\"path_params\":{\"channel_id\":\"string\",\"message_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes message"
+  },
+  {
+   "key": "PATCH /channels/{channel_id}/messages/{message_id}",
+   "searchable": "PATCH /channels/{channel_id}/messages/{message_id} channel_id message_id content embeds flags allowed_mentions sticker_ids components attachments",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/channels/{channel_id}/messages/{message_id}\",\"path_params\":{\"channel_id\":\"string\",\"message_id\":\"string\"},\"body\":{\"content?\":\"any\",\"embeds?\":\"any\",\"flags?\":\"any\",\"allowed_mentions?\":[\"null\",{\"parse?\":\"any\",\"users?\":\"any\",\"roles?\":\"any\",\"replied_user?\":\"any\"}],\"sticker_ids?\":\"any\",\"components?\":\"any\",\"attachments?\":\"any\"}}}",
+   "hitl": true,
+   "label": "updates message"
+  },
+  {
+   "key": "POST /channels/{channel_id}/messages/{message_id}/crosspost",
+   "searchable": "POST /channels/{channel_id}/messages/{message_id}/crosspost channel_id message_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/channels/{channel_id}/messages/{message_id}/crosspost\",\"path_params\":{\"channel_id\":\"string\",\"message_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates crosspost message"
+  },
+  {
+   "key": "DELETE /channels/{channel_id}/messages/{message_id}/reactions",
+   "searchable": "DELETE /channels/{channel_id}/messages/{message_id}/reactions channel_id message_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/channels/{channel_id}/messages/{message_id}/reactions\",\"path_params\":{\"channel_id\":\"string\",\"message_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes all message reactions"
+  },
+  {
+   "key": "GET /channels/{channel_id}/messages/{message_id}/reactions/{emoji_name}",
+   "searchable": "GET /channels/{channel_id}/messages/{message_id}/reactions/{emoji_name} channel_id message_id emoji_name after limit type",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/{channel_id}/messages/{message_id}/reactions/{emoji_name}\",\"path_params\":{\"channel_id\":\"string\",\"message_id\":\"string\",\"emoji_name\":\"string\"},\"query\":{\"after?\":\"string\",\"limit?\":\"integer\",\"type?\":[\"any\",\"any\"]}}}",
+   "hitl": false,
+   "label": "lists message reactions by emoji"
+  },
+  {
+   "key": "DELETE /channels/{channel_id}/messages/{message_id}/reactions/{emoji_name}",
+   "searchable": "DELETE /channels/{channel_id}/messages/{message_id}/reactions/{emoji_name} channel_id message_id emoji_name",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/channels/{channel_id}/messages/{message_id}/reactions/{emoji_name}\",\"path_params\":{\"channel_id\":\"string\",\"message_id\":\"string\",\"emoji_name\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes all message reactions by emoji"
+  },
+  {
+   "key": "PUT /channels/{channel_id}/messages/{message_id}/reactions/{emoji_name}/@me",
+   "searchable": "PUT /channels/{channel_id}/messages/{message_id}/reactions/{emoji_name}/@me channel_id message_id emoji_name",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/channels/{channel_id}/messages/{message_id}/reactions/{emoji_name}/@me\",\"path_params\":{\"channel_id\":\"string\",\"message_id\":\"string\",\"emoji_name\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds my message reaction"
+  },
+  {
+   "key": "DELETE /channels/{channel_id}/messages/{message_id}/reactions/{emoji_name}/@me",
+   "searchable": "DELETE /channels/{channel_id}/messages/{message_id}/reactions/{emoji_name}/@me channel_id message_id emoji_name",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/channels/{channel_id}/messages/{message_id}/reactions/{emoji_name}/@me\",\"path_params\":{\"channel_id\":\"string\",\"message_id\":\"string\",\"emoji_name\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes my message reaction"
+  },
+  {
+   "key": "DELETE /channels/{channel_id}/messages/{message_id}/reactions/{emoji_name}/{user_id}",
+   "searchable": "DELETE /channels/{channel_id}/messages/{message_id}/reactions/{emoji_name}/{user_id} channel_id message_id emoji_name user_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/channels/{channel_id}/messages/{message_id}/reactions/{emoji_name}/{user_id}\",\"path_params\":{\"channel_id\":\"string\",\"message_id\":\"string\",\"emoji_name\":\"string\",\"user_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes user message reaction"
+  },
+  {
+   "key": "POST /channels/{channel_id}/messages/{message_id}/threads",
+   "searchable": "POST /channels/{channel_id}/messages/{message_id}/threads channel_id message_id name auto_archive_duration rate_limit_per_user",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/channels/{channel_id}/messages/{message_id}/threads\",\"path_params\":{\"channel_id\":\"string\",\"message_id\":\"string\"},\"body\":{\"name\":\"string\",\"auto_archive_duration?\":[\"null\",[\"any\",\"any\",\"any\",\"any\"]],\"rate_limit_per_user?\":\"any\"}}}",
+   "hitl": true,
+   "label": "creates thread from message"
+  },
+  {
+   "key": "GET /channels/{channel_id}/permissions/member/{user_id}",
+   "searchable": "GET /channels/{channel_id}/permissions/member/{user_id} Returns the fully cascaded permissions for a member in this channel, applying their roles and the channel's permission overwrites. channel_id user_id implicit",
+   "content": "{\"summary\":\"\",\"description\":\"Returns the fully cascaded permissions for a member in this channel, applying their roles and the channel's permission overwrites.\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/{channel_id}/permissions/member/{user_id}\",\"path_params\":{\"channel_id\":\"string\",\"user_id\":\"string\"},\"query\":{\"implicit?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "returns the fully cascaded permissions for a member in this channel, applying their…"
+  },
+  {
+   "key": "GET /channels/{channel_id}/permissions/role/{role_id}",
+   "searchable": "GET /channels/{channel_id}/permissions/role/{role_id} Returns the permissions a role grants in this channel, applying the channel's permission overwrites on top of the role's guild-level permissions. channel_id role_id implicit",
+   "content": "{\"summary\":\"\",\"description\":\"Returns the permissions a role grants in this channel, applying the channel's permission overwrites on top of the role's guild-level permissions.\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/{channel_id}/permissions/role/{role_id}\",\"path_params\":{\"channel_id\":\"string\",\"role_id\":\"string\"},\"query\":{\"implicit?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "returns the permissions a role grants in this channel, applying the channel's permission…"
+  },
+  {
+   "key": "PUT /channels/{channel_id}/permissions/{overwrite_id}",
+   "searchable": "PUT /channels/{channel_id}/permissions/{overwrite_id} channel_id overwrite_id type allow deny",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/channels/{channel_id}/permissions/{overwrite_id}\",\"path_params\":{\"channel_id\":\"string\",\"overwrite_id\":\"string\"},\"body\":{\"type?\":[\"null\",[\"any\",\"any\"]],\"allow?\":\"any\",\"deny?\":\"any\"}}}",
+   "hitl": true,
+   "label": "sets channel permission overwrite"
+  },
+  {
+   "key": "DELETE /channels/{channel_id}/permissions/{overwrite_id}",
+   "searchable": "DELETE /channels/{channel_id}/permissions/{overwrite_id} channel_id overwrite_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/channels/{channel_id}/permissions/{overwrite_id}\",\"path_params\":{\"channel_id\":\"string\",\"overwrite_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes channel permission overwrite"
+  },
+  {
+   "key": "GET /channels/{channel_id}/pins",
+   "searchable": "GET /channels/{channel_id}/pins channel_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/{channel_id}/pins\",\"path_params\":{\"channel_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads deprecated list pins"
+  },
+  {
+   "key": "PUT /channels/{channel_id}/pins/{message_id}",
+   "searchable": "PUT /channels/{channel_id}/pins/{message_id} channel_id message_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/channels/{channel_id}/pins/{message_id}\",\"path_params\":{\"channel_id\":\"string\",\"message_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "replaces deprecated create pin"
+  },
+  {
+   "key": "DELETE /channels/{channel_id}/pins/{message_id}",
+   "searchable": "DELETE /channels/{channel_id}/pins/{message_id} channel_id message_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/channels/{channel_id}/pins/{message_id}\",\"path_params\":{\"channel_id\":\"string\",\"message_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a pin"
+  },
+  {
+   "key": "GET /channels/{channel_id}/polls/{message_id}/answers/{answer_id}",
+   "searchable": "GET /channels/{channel_id}/polls/{message_id}/answers/{answer_id} channel_id message_id answer_id after limit",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/{channel_id}/polls/{message_id}/answers/{answer_id}\",\"path_params\":{\"channel_id\":\"string\",\"message_id\":\"string\",\"answer_id\":\"integer\"},\"query\":{\"after?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets answer voters"
+  },
+  {
+   "key": "POST /channels/{channel_id}/polls/{message_id}/expire",
+   "searchable": "POST /channels/{channel_id}/polls/{message_id}/expire channel_id message_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/channels/{channel_id}/polls/{message_id}/expire\",\"path_params\":{\"channel_id\":\"string\",\"message_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates poll expire"
+  },
+  {
+   "key": "PUT /channels/{channel_id}/recipients/{user_id}",
+   "searchable": "PUT /channels/{channel_id}/recipients/{user_id} channel_id user_id access_token nick",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/channels/{channel_id}/recipients/{user_id}\",\"path_params\":{\"channel_id\":\"string\",\"user_id\":\"string\"},\"body\":{\"access_token?\":\"any\",\"nick?\":\"any\"}}}",
+   "hitl": true,
+   "label": "adds group dm user"
+  },
+  {
+   "key": "DELETE /channels/{channel_id}/recipients/{user_id}",
+   "searchable": "DELETE /channels/{channel_id}/recipients/{user_id} channel_id user_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/channels/{channel_id}/recipients/{user_id}\",\"path_params\":{\"channel_id\":\"string\",\"user_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes group dm user"
+  },
+  {
+   "key": "POST /channels/{channel_id}/send-soundboard-sound",
+   "searchable": "POST /channels/{channel_id}/send-soundboard-sound channel_id sound_id source_guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/channels/{channel_id}/send-soundboard-sound\",\"path_params\":{\"channel_id\":\"string\"},\"body\":{\"sound_id\":\"string\",\"source_guild_id?\":[\"null\",\"string\"]}}}",
+   "hitl": true,
+   "label": "sends soundboard sound"
+  },
+  {
+   "key": "GET /channels/{channel_id}/thread-members",
+   "searchable": "GET /channels/{channel_id}/thread-members channel_id with_member limit after",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/{channel_id}/thread-members\",\"path_params\":{\"channel_id\":\"string\"},\"query\":{\"with_member?\":\"boolean\",\"limit?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists thread members"
+  },
+  {
+   "key": "PUT /channels/{channel_id}/thread-members/@me",
+   "searchable": "PUT /channels/{channel_id}/thread-members/@me channel_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/channels/{channel_id}/thread-members/@me\",\"path_params\":{\"channel_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "joins thread"
+  },
+  {
+   "key": "DELETE /channels/{channel_id}/thread-members/@me",
+   "searchable": "DELETE /channels/{channel_id}/thread-members/@me channel_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/channels/{channel_id}/thread-members/@me\",\"path_params\":{\"channel_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "leaves thread"
+  },
+  {
+   "key": "GET /channels/{channel_id}/thread-members/{user_id}",
+   "searchable": "GET /channels/{channel_id}/thread-members/{user_id} channel_id user_id with_member",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/{channel_id}/thread-members/{user_id}\",\"path_params\":{\"channel_id\":\"string\",\"user_id\":\"string\"},\"query\":{\"with_member?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets thread member"
+  },
+  {
+   "key": "PUT /channels/{channel_id}/thread-members/{user_id}",
+   "searchable": "PUT /channels/{channel_id}/thread-members/{user_id} channel_id user_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/channels/{channel_id}/thread-members/{user_id}\",\"path_params\":{\"channel_id\":\"string\",\"user_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds thread member"
+  },
+  {
+   "key": "DELETE /channels/{channel_id}/thread-members/{user_id}",
+   "searchable": "DELETE /channels/{channel_id}/thread-members/{user_id} channel_id user_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/channels/{channel_id}/thread-members/{user_id}\",\"path_params\":{\"channel_id\":\"string\",\"user_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes thread member"
+  },
+  {
+   "key": "POST /channels/{channel_id}/threads",
+   "searchable": "POST /channels/{channel_id}/threads channel_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/channels/{channel_id}/threads\",\"path_params\":{\"channel_id\":\"string\"},\"body\":[{\"name\":\"string\",\"auto_archive_duration?\":[\"null\",[\"any\",\"any\",\"any\",\"any\"]],\"rate_limit_per_user?\":\"any\",\"applied_tags?\":\"any\",\"message\":{\"content?\":\"any\",\"embeds?\":\"any\",\"allowed_mentions?\":[\"null\",{\"parse?\":\"any\",\"users?\":\"any\",\"roles?\":\"any\",\"replied_user?\":\"any\"}],\"sticker_ids?\":\"any\",\"components?\":\"any\",\"flags?\":\"any\",\"attachments?\":\"any\",\"poll?\":[\"null\",{\"question\":{\"text?\":\"any\",\"emoji?\":[\"null\",{\"id?\":[\"null\",\"string\"],\"name?\":\"any\",\"animated?\":\"any\"}]},\"answers\":[{\"poll_media\":{\"text?\":\"any\",\"emoji?\":[\"null\",{\"id?\":[\"null\",\"string\"],\"name?\":\"any\",\"animated?\":\"any\"}]}}],\"allow_multiselect?\":\"any\",\"layout_type?\":[\"null\",[\"any\"]],\"duration?\":\"any\"}],\"shared_client_theme?\":[\"null\",{\"colors\":[\"string\"],\"gradient_angle\":\"integer\",\"base_mix\":\"integer\",\"base_theme?\":[\"null\",[\"any\",\"any\",\"any\",\"any\",\"any\"]]}]}},{\"name\":\"string\",\"auto_archive_duration?\":[\"null\",[\"any\",\"any\",\"any\",\"any\"]],\"rate_limit_per_user?\":\"any\",\"type?\":[\"null\",[10,11,12]],\"invitable?\":\"any\"}]}}",
+   "hitl": true,
+   "label": "creates thread"
+  },
+  {
+   "key": "GET /channels/{channel_id}/threads/archived/private",
+   "searchable": "GET /channels/{channel_id}/threads/archived/private channel_id before limit",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/{channel_id}/threads/archived/private\",\"path_params\":{\"channel_id\":\"string\"},\"query\":{\"before?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists private archived threads"
+  },
+  {
+   "key": "GET /channels/{channel_id}/threads/archived/public",
+   "searchable": "GET /channels/{channel_id}/threads/archived/public channel_id before limit",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/{channel_id}/threads/archived/public\",\"path_params\":{\"channel_id\":\"string\"},\"query\":{\"before?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists public archived threads"
+  },
+  {
+   "key": "GET /channels/{channel_id}/threads/search",
+   "searchable": "GET /channels/{channel_id}/threads/search channel_id name slop min_id max_id tag tag_setting archived sort_by sort_order limit offset",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/{channel_id}/threads/search\",\"path_params\":{\"channel_id\":\"string\"},\"query\":{\"name?\":\"string\",\"slop?\":\"integer\",\"min_id?\":\"string\",\"max_id?\":\"string\",\"tag?\":[\"string\",[\"string\"]],\"tag_setting?\":[\"any\",\"any\"],\"archived?\":\"boolean\",\"sort_by?\":[\"any\",\"any\",\"any\",\"any\"],\"sort_order?\":[\"any\",\"any\"],\"limit?\":\"integer\",\"offset?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "searches thread"
+  },
+  {
+   "key": "POST /channels/{channel_id}/typing",
+   "searchable": "POST /channels/{channel_id}/typing channel_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/channels/{channel_id}/typing\",\"path_params\":{\"channel_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "triggers typing indicator"
+  },
+  {
+   "key": "GET /channels/{channel_id}/users/@me/threads/archived/private",
+   "searchable": "GET /channels/{channel_id}/users/@me/threads/archived/private channel_id before limit",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/{channel_id}/users/@me/threads/archived/private\",\"path_params\":{\"channel_id\":\"string\"},\"query\":{\"before?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists my private archived threads"
+  },
+  {
+   "key": "PUT /channels/{channel_id}/voice-status",
+   "searchable": "PUT /channels/{channel_id}/voice-status Set a voice channel's status. channel_id status",
+   "content": "{\"summary\":\"\",\"description\":\"Set a voice channel's status.\",\"api\":{\"method\":\"PUT\",\"path\":\"/channels/{channel_id}/voice-status\",\"path_params\":{\"channel_id\":\"string\"},\"body\":{\"status?\":\"any\"}}}",
+   "hitl": true,
+   "label": "sets a voice channel's status"
+  },
+  {
+   "key": "GET /channels/{channel_id}/webhooks",
+   "searchable": "GET /channels/{channel_id}/webhooks channel_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/channels/{channel_id}/webhooks\",\"path_params\":{\"channel_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists channel webhooks"
+  },
+  {
+   "key": "POST /channels/{channel_id}/webhooks",
+   "searchable": "POST /channels/{channel_id}/webhooks channel_id name avatar",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/channels/{channel_id}/webhooks\",\"path_params\":{\"channel_id\":\"string\"},\"body\":{\"name\":\"string\",\"avatar?\":\"any\"}}}",
+   "hitl": true,
+   "label": "creates webhook"
+  },
+  {
+   "key": "GET /gateway",
+   "searchable": "GET /gateway",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/gateway\"}}",
+   "hitl": false,
+   "label": "gets gateway"
+  },
+  {
+   "key": "GET /gateway/bot",
+   "searchable": "GET /gateway/bot",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/gateway/bot\"}}",
+   "hitl": false,
+   "label": "gets bot gateway"
+  },
+  {
+   "key": "GET /guilds/templates/{code}",
+   "searchable": "GET /guilds/templates/{code} code",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/templates/{code}\",\"path_params\":{\"code\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets guild template"
+  },
+  {
+   "key": "GET /guilds/{guild_id}",
+   "searchable": "GET /guilds/{guild_id} guild_id with_counts",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}\",\"path_params\":{\"guild_id\":\"string\"},\"query\":{\"with_counts?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets guild"
+  },
+  {
+   "key": "PATCH /guilds/{guild_id}",
+   "searchable": "PATCH /guilds/{guild_id} guild_id name description region icon verification_level default_message_notifications explicit_content_filter preferred_locale afk_timeout afk_channel_id system_channel_id splash banner system_channel_flags features discovery_splash home_header rules_channel_id safety_alerts_channel_id public_updates_channel_id premium_progress_bar_enabled",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guilds/{guild_id}\",\"path_params\":{\"guild_id\":\"string\"},\"body\":{\"name?\":\"string\",\"description?\":\"any\",\"region?\":\"any\",\"icon?\":\"any\",\"verification_level?\":[\"null\",[\"any\",\"any\",\"any\",\"any\",\"any\"]],\"default_message_notifications?\":[\"null\",[\"any\",\"any\"]],\"explicit_content_filter?\":[\"null\",[\"any\",\"any\",\"any\"]],\"preferred_locale?\":[\"null\",[\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\"]],\"afk_timeout?\":[\"null\",[\"any\",\"any\",\"any\",\"any\",\"any\"]],\"afk_channel_id?\":[\"null\",\"string\"],\"system_channel_id?\":[\"null\",\"string\"],\"splash?\":\"any\",\"banner?\":\"any\",\"system_channel_flags?\":\"any\",\"features?\":\"any\",\"discovery_splash?\":\"any\",\"home_header?\":\"any\",\"rules_channel_id?\":[\"null\",\"string\"],\"safety_alerts_channel_id?\":[\"null\",\"string\"],\"public_updates_channel_id?\":[\"null\",\"string\"],\"premium_progress_bar_enabled?\":\"any\"}}}",
+   "hitl": true,
+   "label": "updates guild"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/audit-logs",
+   "searchable": "GET /guilds/{guild_id}/audit-logs guild_id user_id target_id action_type before after limit",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/audit-logs\",\"path_params\":{\"guild_id\":\"string\"},\"query\":{\"user_id?\":\"string\",\"target_id?\":\"string\",\"action_type?\":[\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\"],\"before?\":\"string\",\"after?\":\"string\",\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "lists guild audit log entries"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/auto-moderation/rules",
+   "searchable": "GET /guilds/{guild_id}/auto-moderation/rules guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/auto-moderation/rules\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists auto moderation rules"
+  },
+  {
+   "key": "POST /guilds/{guild_id}/auto-moderation/rules",
+   "searchable": "POST /guilds/{guild_id}/auto-moderation/rules guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/guilds/{guild_id}/auto-moderation/rules\",\"path_params\":{\"guild_id\":\"string\"},\"body\":[{\"name\":\"string\",\"event_type\":[\"any\",\"any\"],\"actions?\":\"any\",\"enabled?\":\"any\",\"exempt_roles?\":\"any\",\"exempt_channels?\":\"any\",\"trigger_type\":[4],\"trigger_metadata\":{\"allow_list?\":\"any\",\"presets?\":\"any\"}},{\"name\":\"string\",\"event_type\":[\"any\",\"any\"],\"actions?\":\"any\",\"enabled?\":\"any\",\"exempt_roles?\":\"any\",\"exempt_channels?\":\"any\",\"trigger_type\":[1],\"trigger_metadata?\":[\"null\",{\"keyword_filter?\":\"any\",\"regex_patterns?\":\"any\",\"allow_list?\":\"any\"}]},{\"name\":\"string\",\"event_type\":[\"any\",\"any\"],\"actions?\":\"any\",\"enabled?\":\"any\",\"exempt_roles?\":\"any\",\"exempt_channels?\":\"any\",\"trigger_type\":[3],\"trigger_metadata?\":[\"null\",{}]},{\"name\":\"string\",\"event_type\":[\"any\",\"any\"],\"actions?\":\"any\",\"enabled?\":\"any\",\"exempt_roles?\":\"any\",\"exempt_channels?\":\"any\",\"trigger_type\":[5],\"trigger_metadata?\":[\"null\",{\"mention_total_limit?\":\"any\",\"mention_raid_protection_enabled?\":\"any\"}]},{\"name\":\"string\",\"event_type\":[\"any\",\"any\"],\"actions?\":\"any\",\"enabled?\":\"any\",\"exempt_roles?\":\"any\",\"exempt_channels?\":\"any\",\"trigger_type\":[6],\"trigger_metadata\":{\"keyword_filter?\":\"any\",\"regex_patterns?\":\"any\",\"allow_list?\":\"any\"}}]}}",
+   "hitl": true,
+   "label": "creates auto moderation rule"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/auto-moderation/rules/{rule_id}",
+   "searchable": "GET /guilds/{guild_id}/auto-moderation/rules/{rule_id} guild_id rule_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/auto-moderation/rules/{rule_id}\",\"path_params\":{\"guild_id\":\"string\",\"rule_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets auto moderation rule"
+  },
+  {
+   "key": "DELETE /guilds/{guild_id}/auto-moderation/rules/{rule_id}",
+   "searchable": "DELETE /guilds/{guild_id}/auto-moderation/rules/{rule_id} guild_id rule_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/guilds/{guild_id}/auto-moderation/rules/{rule_id}\",\"path_params\":{\"guild_id\":\"string\",\"rule_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes auto moderation rule"
+  },
+  {
+   "key": "PATCH /guilds/{guild_id}/auto-moderation/rules/{rule_id}",
+   "searchable": "PATCH /guilds/{guild_id}/auto-moderation/rules/{rule_id} guild_id rule_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guilds/{guild_id}/auto-moderation/rules/{rule_id}\",\"path_params\":{\"guild_id\":\"string\",\"rule_id\":\"string\"},\"body\":[{\"name?\":\"string\",\"event_type?\":[\"any\",\"any\"],\"actions?\":\"any\",\"enabled?\":\"any\",\"exempt_roles?\":\"any\",\"exempt_channels?\":\"any\",\"trigger_type?\":[4],\"trigger_metadata?\":{\"allow_list?\":\"any\",\"presets?\":\"any\"}},{\"name?\":\"string\",\"event_type?\":[\"any\",\"any\"],\"actions?\":\"any\",\"enabled?\":\"any\",\"exempt_roles?\":\"any\",\"exempt_channels?\":\"any\",\"trigger_type?\":[1],\"trigger_metadata?\":[\"null\",{\"keyword_filter?\":\"any\",\"regex_patterns?\":\"any\",\"allow_list?\":\"any\"}]},{\"name?\":\"string\",\"event_type?\":[\"any\",\"any\"],\"actions?\":\"any\",\"enabled?\":\"any\",\"exempt_roles?\":\"any\",\"exempt_channels?\":\"any\",\"trigger_type?\":[3],\"trigger_metadata?\":[\"null\",{}]},{\"name?\":\"string\",\"event_type?\":[\"any\",\"any\"],\"actions?\":\"any\",\"enabled?\":\"any\",\"exempt_roles?\":\"any\",\"exempt_channels?\":\"any\",\"trigger_type?\":[5],\"trigger_metadata?\":[\"null\",{\"mention_total_limit?\":\"any\",\"mention_raid_protection_enabled?\":\"any\"}]},{\"name?\":\"string\",\"event_type?\":[\"any\",\"any\"],\"actions?\":\"any\",\"enabled?\":\"any\",\"exempt_roles?\":\"any\",\"exempt_channels?\":\"any\",\"trigger_type?\":[6],\"trigger_metadata?\":{\"keyword_filter?\":\"any\",\"regex_patterns?\":\"any\",\"allow_list?\":\"any\"}}]}}",
+   "hitl": true,
+   "label": "updates auto moderation rule"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/bans",
+   "searchable": "GET /guilds/{guild_id}/bans guild_id limit before after",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/bans\",\"path_params\":{\"guild_id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"before?\":\"string\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists guild bans"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/bans/{user_id}",
+   "searchable": "GET /guilds/{guild_id}/bans/{user_id} guild_id user_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/bans/{user_id}\",\"path_params\":{\"guild_id\":\"string\",\"user_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets guild ban"
+  },
+  {
+   "key": "PUT /guilds/{guild_id}/bans/{user_id}",
+   "searchable": "PUT /guilds/{guild_id}/bans/{user_id} guild_id user_id delete_message_seconds delete_message_days",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/guilds/{guild_id}/bans/{user_id}\",\"path_params\":{\"guild_id\":\"string\",\"user_id\":\"string\"},\"body\":{\"delete_message_seconds?\":\"any\",\"delete_message_days?\":\"any\"}}}",
+   "hitl": true,
+   "label": "bans user from guild"
+  },
+  {
+   "key": "DELETE /guilds/{guild_id}/bans/{user_id}",
+   "searchable": "DELETE /guilds/{guild_id}/bans/{user_id} guild_id user_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/guilds/{guild_id}/bans/{user_id}\",\"path_params\":{\"guild_id\":\"string\",\"user_id\":\"string\"},\"body\":{}}}",
+   "hitl": true,
+   "label": "unbans user from guild"
+  },
+  {
+   "key": "POST /guilds/{guild_id}/bulk-ban",
+   "searchable": "POST /guilds/{guild_id}/bulk-ban guild_id user_ids delete_message_seconds",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/guilds/{guild_id}/bulk-ban\",\"path_params\":{\"guild_id\":\"string\"},\"body\":{\"user_ids\":[\"string\"],\"delete_message_seconds?\":\"any\"}}}",
+   "hitl": true,
+   "label": "bans users from guild (bulk)"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/channels",
+   "searchable": "GET /guilds/{guild_id}/channels guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/channels\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists guild channels"
+  },
+  {
+   "key": "POST /guilds/{guild_id}/channels",
+   "searchable": "POST /guilds/{guild_id}/channels guild_id type name position topic bitrate user_limit nsfw rate_limit_per_user parent_id permission_overwrites rtc_region video_quality_mode default_auto_archive_duration default_reaction_emoji default_thread_rate_limit_per_user default_sort_order default_forum_layout default_tag_setting available_tags",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/guilds/{guild_id}/channels\",\"path_params\":{\"guild_id\":\"string\"},\"body\":{\"type?\":[\"null\",[0,2,4,5,13,14,15]],\"name\":\"string\",\"position?\":\"any\",\"topic?\":\"any\",\"bitrate?\":\"any\",\"user_limit?\":\"any\",\"nsfw?\":\"any\",\"rate_limit_per_user?\":\"any\",\"parent_id?\":[\"null\",\"string\"],\"permission_overwrites?\":\"any\",\"rtc_region?\":\"any\",\"video_quality_mode?\":[\"null\",[\"any\",\"any\"]],\"default_auto_archive_duration?\":[\"null\",[\"any\",\"any\",\"any\",\"any\"]],\"default_reaction_emoji?\":[\"null\",{\"emoji_id?\":[\"null\",\"string\"],\"emoji_name?\":\"any\"}],\"default_thread_rate_limit_per_user?\":\"any\",\"default_sort_order?\":[\"null\",[\"any\",\"any\"]],\"default_forum_layout?\":[\"null\",[\"any\",\"any\",\"any\"]],\"default_tag_setting?\":[\"null\",[\"any\",\"any\"]],\"available_tags?\":\"any\"}}}",
+   "hitl": true,
+   "label": "creates guild channel"
+  },
+  {
+   "key": "PATCH /guilds/{guild_id}/channels",
+   "searchable": "PATCH /guilds/{guild_id}/channels guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guilds/{guild_id}/channels\",\"path_params\":{\"guild_id\":\"string\"},\"body\":[{\"id?\":[\"null\",\"string\"],\"position?\":\"any\",\"parent_id?\":[\"null\",\"string\"],\"lock_permissions?\":\"any\"}]}}",
+   "hitl": true,
+   "label": "updates guild channels (bulk)"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/emojis",
+   "searchable": "GET /guilds/{guild_id}/emojis guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/emojis\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists guild emojis"
+  },
+  {
+   "key": "POST /guilds/{guild_id}/emojis",
+   "searchable": "POST /guilds/{guild_id}/emojis guild_id name image roles",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/guilds/{guild_id}/emojis\",\"path_params\":{\"guild_id\":\"string\"},\"body\":{\"name\":\"string\",\"image\":\"string\",\"roles?\":\"any\"}}}",
+   "hitl": true,
+   "label": "creates guild emoji"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/emojis/{emoji_id}",
+   "searchable": "GET /guilds/{guild_id}/emojis/{emoji_id} guild_id emoji_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/emojis/{emoji_id}\",\"path_params\":{\"guild_id\":\"string\",\"emoji_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets guild emoji"
+  },
+  {
+   "key": "DELETE /guilds/{guild_id}/emojis/{emoji_id}",
+   "searchable": "DELETE /guilds/{guild_id}/emojis/{emoji_id} guild_id emoji_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/guilds/{guild_id}/emojis/{emoji_id}\",\"path_params\":{\"guild_id\":\"string\",\"emoji_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes guild emoji"
+  },
+  {
+   "key": "PATCH /guilds/{guild_id}/emojis/{emoji_id}",
+   "searchable": "PATCH /guilds/{guild_id}/emojis/{emoji_id} guild_id emoji_id name roles",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guilds/{guild_id}/emojis/{emoji_id}\",\"path_params\":{\"guild_id\":\"string\",\"emoji_id\":\"string\"},\"body\":{\"name?\":\"string\",\"roles?\":\"any\"}}}",
+   "hitl": true,
+   "label": "updates guild emoji"
+  },
+  {
+   "key": "PUT /guilds/{guild_id}/incident-actions",
+   "searchable": "PUT /guilds/{guild_id}/incident-actions Modifies the incident actions of the guild guild_id invites_disabled_until dms_disabled_until",
+   "content": "{\"summary\":\"\",\"description\":\"Modifies the incident actions of the guild\",\"api\":{\"method\":\"PUT\",\"path\":\"/guilds/{guild_id}/incident-actions\",\"path_params\":{\"guild_id\":\"string\"},\"body\":{\"invites_disabled_until?\":\"any\",\"dms_disabled_until?\":\"any\"}}}",
+   "hitl": true,
+   "label": "modifies the incident actions of the guild"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/integrations",
+   "searchable": "GET /guilds/{guild_id}/integrations guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/integrations\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists guild integrations"
+  },
+  {
+   "key": "DELETE /guilds/{guild_id}/integrations/{integration_id}",
+   "searchable": "DELETE /guilds/{guild_id}/integrations/{integration_id} guild_id integration_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/guilds/{guild_id}/integrations/{integration_id}\",\"path_params\":{\"guild_id\":\"string\",\"integration_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes guild integration"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/invites",
+   "searchable": "GET /guilds/{guild_id}/invites guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/invites\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists guild invites"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/members",
+   "searchable": "GET /guilds/{guild_id}/members guild_id limit after",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/members\",\"path_params\":{\"guild_id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists guild members"
+  },
+  {
+   "key": "PATCH /guilds/{guild_id}/members/@me",
+   "searchable": "PATCH /guilds/{guild_id}/members/@me guild_id nick avatar bio banner",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guilds/{guild_id}/members/@me\",\"path_params\":{\"guild_id\":\"string\"},\"body\":{\"nick?\":\"any\",\"avatar?\":\"any\",\"bio?\":\"any\",\"banner?\":\"any\"}}}",
+   "hitl": true,
+   "label": "updates my guild member"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/members/search",
+   "searchable": "GET /guilds/{guild_id}/members/search guild_id limit query",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/members/search\",\"path_params\":{\"guild_id\":\"string\"},\"query\":{\"limit?\":\"integer\",\"query\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches guild members"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/members/{user_id}",
+   "searchable": "GET /guilds/{guild_id}/members/{user_id} guild_id user_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/members/{user_id}\",\"path_params\":{\"guild_id\":\"string\",\"user_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets guild member"
+  },
+  {
+   "key": "PUT /guilds/{guild_id}/members/{user_id}",
+   "searchable": "PUT /guilds/{guild_id}/members/{user_id} guild_id user_id nick roles mute deaf access_token flags",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/guilds/{guild_id}/members/{user_id}\",\"path_params\":{\"guild_id\":\"string\",\"user_id\":\"string\"},\"body\":{\"nick?\":\"any\",\"roles?\":\"any\",\"mute?\":\"any\",\"deaf?\":\"any\",\"access_token\":\"string\",\"flags?\":\"any\"}}}",
+   "hitl": true,
+   "label": "adds guild member"
+  },
+  {
+   "key": "DELETE /guilds/{guild_id}/members/{user_id}",
+   "searchable": "DELETE /guilds/{guild_id}/members/{user_id} guild_id user_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/guilds/{guild_id}/members/{user_id}\",\"path_params\":{\"guild_id\":\"string\",\"user_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes guild member"
+  },
+  {
+   "key": "PATCH /guilds/{guild_id}/members/{user_id}",
+   "searchable": "PATCH /guilds/{guild_id}/members/{user_id} guild_id user_id nick roles mute deaf channel_id communication_disabled_until flags",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guilds/{guild_id}/members/{user_id}\",\"path_params\":{\"guild_id\":\"string\",\"user_id\":\"string\"},\"body\":{\"nick?\":\"any\",\"roles?\":\"any\",\"mute?\":\"any\",\"deaf?\":\"any\",\"channel_id?\":[\"null\",\"string\"],\"communication_disabled_until?\":\"any\",\"flags?\":\"any\"}}}",
+   "hitl": true,
+   "label": "updates guild member"
+  },
+  {
+   "key": "PUT /guilds/{guild_id}/members/{user_id}/roles/{role_id}",
+   "searchable": "PUT /guilds/{guild_id}/members/{user_id}/roles/{role_id} guild_id user_id role_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/guilds/{guild_id}/members/{user_id}/roles/{role_id}\",\"path_params\":{\"guild_id\":\"string\",\"user_id\":\"string\",\"role_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds guild member role"
+  },
+  {
+   "key": "DELETE /guilds/{guild_id}/members/{user_id}/roles/{role_id}",
+   "searchable": "DELETE /guilds/{guild_id}/members/{user_id}/roles/{role_id} guild_id user_id role_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/guilds/{guild_id}/members/{user_id}/roles/{role_id}\",\"path_params\":{\"guild_id\":\"string\",\"user_id\":\"string\",\"role_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes guild member role"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/messages/search",
+   "searchable": "GET /guilds/{guild_id}/messages/search guild_id sort_by sort_order content slop author_id author_type mentions mentions_role_id replied_to_user_id replied_to_message_id mention_everyone min_id max_id limit offset has link_hostname embed_provider embed_type attachment_extension attachment_filename pinned include_nsfw channel_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/messages/search\",\"path_params\":{\"guild_id\":\"string\"},\"query\":{\"sort_by?\":[\"any\",\"any\"],\"sort_order?\":[\"any\",\"any\"],\"content?\":\"string\",\"slop?\":\"integer\",\"author_id?\":[\"string\"],\"author_type?\":[[\"any\",\"any\",\"any\",\"any\",\"any\",\"any\"]],\"mentions?\":[\"string\"],\"mentions_role_id?\":[\"string\"],\"replied_to_user_id?\":[\"string\"],\"replied_to_message_id?\":[\"string\"],\"mention_everyone?\":\"boolean\",\"min_id?\":\"string\",\"max_id?\":\"string\",\"limit?\":\"integer\",\"offset?\":\"integer\",\"has?\":[[\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\"]],\"link_hostname?\":[\"string\"],\"embed_provider?\":[\"string\"],\"embed_type?\":[[\"any\",\"any\",\"any\",\"any\",\"any\"]],\"attachment_extension?\":[\"string\"],\"attachment_filename?\":[\"string\"],\"pinned?\":\"boolean\",\"include_nsfw?\":\"boolean\",\"channel_id?\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "searches guild"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/new-member-welcome",
+   "searchable": "GET /guilds/{guild_id}/new-member-welcome guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/new-member-welcome\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets guild new member welcome"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/onboarding",
+   "searchable": "GET /guilds/{guild_id}/onboarding guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/onboarding\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets guilds onboarding"
+  },
+  {
+   "key": "PUT /guilds/{guild_id}/onboarding",
+   "searchable": "PUT /guilds/{guild_id}/onboarding guild_id prompts enabled default_channel_ids mode",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/guilds/{guild_id}/onboarding\",\"path_params\":{\"guild_id\":\"string\"},\"body\":{\"prompts?\":\"any\",\"enabled?\":\"any\",\"default_channel_ids?\":\"any\",\"mode?\":[\"null\",[\"any\",\"any\"]]}}}",
+   "hitl": true,
+   "label": "puts guilds onboarding"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/permissions/member/{user_id}",
+   "searchable": "GET /guilds/{guild_id}/permissions/member/{user_id} Returns the fully cascaded guild-level permissions for a member, applying all of their roles including @everyone's guild_id user_id",
+   "content": "{\"summary\":\"\",\"description\":\"Returns the fully cascaded guild-level permissions for a member, applying all of their roles including @everyone's\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/permissions/member/{user_id}\",\"path_params\":{\"guild_id\":\"string\",\"user_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "returns the fully cascaded guild-level permissions for a member, applying all of their…"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/permissions/role/{role_id}",
+   "searchable": "GET /guilds/{guild_id}/permissions/role/{role_id} Returns the permissions a role grants at the guild level, combining the role's own permissions with @everyone's. guild_id role_id",
+   "content": "{\"summary\":\"\",\"description\":\"Returns the permissions a role grants at the guild level, combining the role's own permissions with @everyone's.\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/permissions/role/{role_id}\",\"path_params\":{\"guild_id\":\"string\",\"role_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "returns the permissions a role grants at the guild level, combining the role's own…"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/preview",
+   "searchable": "GET /guilds/{guild_id}/preview guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/preview\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets guild preview"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/prune",
+   "searchable": "GET /guilds/{guild_id}/prune guild_id days include_roles",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/prune\",\"path_params\":{\"guild_id\":\"string\"},\"query\":{\"days?\":\"integer\",\"include_roles?\":[\"string\",[[\"null\",\"string\"]]]}}}",
+   "hitl": false,
+   "label": "previews prune guild"
+  },
+  {
+   "key": "POST /guilds/{guild_id}/prune",
+   "searchable": "POST /guilds/{guild_id}/prune guild_id days compute_prune_count include_roles",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/guilds/{guild_id}/prune\",\"path_params\":{\"guild_id\":\"string\"},\"body\":{\"days?\":\"any\",\"compute_prune_count?\":\"any\",\"include_roles?\":[\"string\",[\"string\"],\"null\"]}}}",
+   "hitl": true,
+   "label": "creates prune guild"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/regions",
+   "searchable": "GET /guilds/{guild_id}/regions guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/regions\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists guild voice regions"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/requests",
+   "searchable": "GET /guilds/{guild_id}/requests List join requests for guild, optionally filtered by application status guild_id status limit before after",
+   "content": "{\"summary\":\"\",\"description\":\"List join requests for guild, optionally filtered by application status\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/requests\",\"path_params\":{\"guild_id\":\"string\"},\"query\":{\"status?\":[],\"limit?\":\"integer\",\"before?\":\"string\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists join requests for guild, optionally filtered by application status"
+  },
+  {
+   "key": "PATCH /guilds/{guild_id}/requests/{request_id}",
+   "searchable": "PATCH /guilds/{guild_id}/requests/{request_id} Approve or reject guild join request guild_id request_id action rejection_reason",
+   "content": "{\"summary\":\"\",\"description\":\"Approve or reject guild join request\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guilds/{guild_id}/requests/{request_id}\",\"path_params\":{\"guild_id\":\"string\",\"request_id\":\"string\"},\"body\":{\"action?\":[],\"rejection_reason?\":\"any\"}}}",
+   "hitl": true,
+   "label": "approves or rejects guild join request"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/roles",
+   "searchable": "GET /guilds/{guild_id}/roles guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/roles\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists guild roles"
+  },
+  {
+   "key": "POST /guilds/{guild_id}/roles",
+   "searchable": "POST /guilds/{guild_id}/roles guild_id name permissions color colors hoist mentionable icon unicode_emoji",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/guilds/{guild_id}/roles\",\"path_params\":{\"guild_id\":\"string\"},\"body\":{\"name?\":\"any\",\"permissions?\":\"any\",\"color?\":\"any\",\"colors?\":[\"null\",{\"primary_color?\":\"any\",\"secondary_color?\":\"any\",\"tertiary_color?\":\"any\"}],\"hoist?\":\"any\",\"mentionable?\":\"any\",\"icon?\":\"any\",\"unicode_emoji?\":\"any\"}}}",
+   "hitl": true,
+   "label": "creates guild role"
+  },
+  {
+   "key": "PATCH /guilds/{guild_id}/roles",
+   "searchable": "PATCH /guilds/{guild_id}/roles guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guilds/{guild_id}/roles\",\"path_params\":{\"guild_id\":\"string\"},\"body\":[{\"id?\":[\"null\",\"string\"],\"position?\":\"any\"}]}}",
+   "hitl": true,
+   "label": "updates guild roles (bulk)"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/roles/member-counts",
+   "searchable": "GET /guilds/{guild_id}/roles/member-counts guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/roles/member-counts\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads guild role member counts"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/roles/{role_id}",
+   "searchable": "GET /guilds/{guild_id}/roles/{role_id} guild_id role_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/roles/{role_id}\",\"path_params\":{\"guild_id\":\"string\",\"role_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets guild role"
+  },
+  {
+   "key": "DELETE /guilds/{guild_id}/roles/{role_id}",
+   "searchable": "DELETE /guilds/{guild_id}/roles/{role_id} guild_id role_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/guilds/{guild_id}/roles/{role_id}\",\"path_params\":{\"guild_id\":\"string\",\"role_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes guild role"
+  },
+  {
+   "key": "PATCH /guilds/{guild_id}/roles/{role_id}",
+   "searchable": "PATCH /guilds/{guild_id}/roles/{role_id} guild_id role_id name permissions color colors hoist mentionable icon unicode_emoji",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guilds/{guild_id}/roles/{role_id}\",\"path_params\":{\"guild_id\":\"string\",\"role_id\":\"string\"},\"body\":{\"name?\":\"any\",\"permissions?\":\"any\",\"color?\":\"any\",\"colors?\":[\"null\",{\"primary_color?\":\"any\",\"secondary_color?\":\"any\",\"tertiary_color?\":\"any\"}],\"hoist?\":\"any\",\"mentionable?\":\"any\",\"icon?\":\"any\",\"unicode_emoji?\":\"any\"}}}",
+   "hitl": true,
+   "label": "updates guild role"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/scheduled-events",
+   "searchable": "GET /guilds/{guild_id}/scheduled-events guild_id with_user_count",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/scheduled-events\",\"path_params\":{\"guild_id\":\"string\"},\"query\":{\"with_user_count?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists guild scheduled events"
+  },
+  {
+   "key": "POST /guilds/{guild_id}/scheduled-events",
+   "searchable": "POST /guilds/{guild_id}/scheduled-events guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/guilds/{guild_id}/scheduled-events\",\"path_params\":{\"guild_id\":\"string\"},\"body\":[{\"name\":\"string\",\"description?\":\"any\",\"image?\":\"any\",\"scheduled_start_time\":\"string\",\"scheduled_end_time?\":\"any\",\"privacy_level\":[\"any\"],\"entity_type\":[3],\"channel_id?\":[\"null\",\"string\"],\"recurrence_rule?\":[\"null\",{\"start\":\"string\",\"end?\":\"any\",\"frequency\":[\"any\",\"any\",\"any\",\"any\"],\"interval?\":\"any\",\"by_weekday?\":\"any\",\"by_n_weekday?\":\"any\",\"by_month?\":\"any\",\"by_month_day?\":\"any\",\"by_year_day?\":\"any\",\"count?\":\"any\"}],\"entity_metadata\":{\"location\":\"string\"}},{\"name\":\"string\",\"description?\":\"any\",\"image?\":\"any\",\"scheduled_start_time\":\"string\",\"scheduled_end_time?\":\"any\",\"privacy_level\":[\"any\"],\"entity_type\":[1],\"channel_id?\":[\"null\",\"string\"],\"recurrence_rule?\":[\"null\",{\"start\":\"string\",\"end?\":\"any\",\"frequency\":[\"any\",\"any\",\"any\",\"any\"],\"interval?\":\"any\",\"by_weekday?\":\"any\",\"by_n_weekday?\":\"any\",\"by_month?\":\"any\",\"by_month_day?\":\"any\",\"by_year_day?\":\"any\",\"count?\":\"any\"}],\"entity_metadata?\":[\"null\",{}]},{\"name\":\"string\",\"description?\":\"any\",\"image?\":\"any\",\"scheduled_start_time\":\"string\",\"scheduled_end_time?\":\"any\",\"privacy_level\":[\"any\"],\"entity_type\":[2],\"channel_id?\":[\"null\",\"string\"],\"recurrence_rule?\":[\"null\",{\"start\":\"string\",\"end?\":\"any\",\"frequency\":[\"any\",\"any\",\"any\",\"any\"],\"interval?\":\"any\",\"by_weekday?\":\"any\",\"by_n_weekday?\":\"any\",\"by_month?\":\"any\",\"by_month_day?\":\"any\",\"by_year_day?\":\"any\",\"count?\":\"any\"}],\"entity_metadata?\":[\"null\",{}]}]}}",
+   "hitl": true,
+   "label": "creates guild scheduled event"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}",
+   "searchable": "GET /guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id} guild_id guild_scheduled_event_id with_user_count",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}\",\"path_params\":{\"guild_id\":\"string\",\"guild_scheduled_event_id\":\"string\"},\"query\":{\"with_user_count?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets guild scheduled event"
+  },
+  {
+   "key": "DELETE /guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}",
+   "searchable": "DELETE /guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id} guild_id guild_scheduled_event_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}\",\"path_params\":{\"guild_id\":\"string\",\"guild_scheduled_event_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes guild scheduled event"
+  },
+  {
+   "key": "PATCH /guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}",
+   "searchable": "PATCH /guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id} guild_id guild_scheduled_event_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}\",\"path_params\":{\"guild_id\":\"string\",\"guild_scheduled_event_id\":\"string\"},\"body\":[{\"status?\":[\"null\",[\"any\",\"any\",\"any\",\"any\"]],\"name?\":\"string\",\"description?\":\"any\",\"image?\":\"any\",\"scheduled_start_time?\":\"string\",\"scheduled_end_time?\":\"any\",\"entity_type?\":[\"null\",[3]],\"privacy_level?\":[\"any\"],\"channel_id?\":[\"null\",\"string\"],\"recurrence_rule?\":[\"null\",{\"start\":\"string\",\"end?\":\"any\",\"frequency\":[\"any\",\"any\",\"any\",\"any\"],\"interval?\":\"any\",\"by_weekday?\":\"any\",\"by_n_weekday?\":\"any\",\"by_month?\":\"any\",\"by_month_day?\":\"any\",\"by_year_day?\":\"any\",\"count?\":\"any\"}],\"entity_metadata?\":{\"location\":\"string\"}},{\"status?\":[\"null\",[\"any\",\"any\",\"any\",\"any\"]],\"name?\":\"string\",\"description?\":\"any\",\"image?\":\"any\",\"scheduled_start_time?\":\"string\",\"scheduled_end_time?\":\"any\",\"entity_type?\":[\"null\",[1]],\"privacy_level?\":[\"any\"],\"channel_id?\":[\"null\",\"string\"],\"recurrence_rule?\":[\"null\",{\"start\":\"string\",\"end?\":\"any\",\"frequency\":[\"any\",\"any\",\"any\",\"any\"],\"interval?\":\"any\",\"by_weekday?\":\"any\",\"by_n_weekday?\":\"any\",\"by_month?\":\"any\",\"by_month_day?\":\"any\",\"by_year_day?\":\"any\",\"count?\":\"any\"}],\"entity_metadata?\":[\"null\",{}]},{\"status?\":[\"null\",[\"any\",\"any\",\"any\",\"any\"]],\"name?\":\"string\",\"description?\":\"any\",\"image?\":\"any\",\"scheduled_start_time?\":\"string\",\"scheduled_end_time?\":\"any\",\"entity_type?\":[\"null\",[2]],\"privacy_level?\":[\"any\"],\"channel_id?\":[\"null\",\"string\"],\"recurrence_rule?\":[\"null\",{\"start\":\"string\",\"end?\":\"any\",\"frequency\":[\"any\",\"any\",\"any\",\"any\"],\"interval?\":\"any\",\"by_weekday?\":\"any\",\"by_n_weekday?\":\"any\",\"by_month?\":\"any\",\"by_month_day?\":\"any\",\"by_year_day?\":\"any\",\"count?\":\"any\"}],\"entity_metadata?\":[\"null\",{}]}]}}",
+   "hitl": true,
+   "label": "updates guild scheduled event"
+  },
+  {
+   "key": "POST /guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}/exceptions",
+   "searchable": "POST /guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}/exceptions Create an exception to a recurring guild scheduled event guild_id guild_scheduled_event_id scheduled_start_time scheduled_end_time original_scheduled_start_time is_canceled",
+   "content": "{\"summary\":\"\",\"description\":\"Create an exception to a recurring guild scheduled event\",\"api\":{\"method\":\"POST\",\"path\":\"/guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}/exceptions\",\"path_params\":{\"guild_id\":\"string\",\"guild_scheduled_event_id\":\"string\"},\"body\":{\"scheduled_start_time?\":\"any\",\"scheduled_end_time?\":\"any\",\"original_scheduled_start_time\":\"string\",\"is_canceled?\":\"any\"}}}",
+   "hitl": true,
+   "label": "creates an exception to a recurring guild scheduled event"
+  },
+  {
+   "key": "DELETE /guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}/exceptions/{exception_id}",
+   "searchable": "DELETE /guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}/exceptions/{exception_id} Delete an exception to a recurring guild scheduled event guild_id guild_scheduled_event_id exception_id",
+   "content": "{\"summary\":\"\",\"description\":\"Delete an exception to a recurring guild scheduled event\",\"api\":{\"method\":\"DELETE\",\"path\":\"/guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}/exceptions/{exception_id}\",\"path_params\":{\"guild_id\":\"string\",\"guild_scheduled_event_id\":\"string\",\"exception_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes an exception to a recurring guild scheduled event"
+  },
+  {
+   "key": "PATCH /guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}/exceptions/{exception_id}",
+   "searchable": "PATCH /guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}/exceptions/{exception_id} Modify an exception to a recurring guild scheduled event guild_id guild_scheduled_event_id exception_id scheduled_start_time scheduled_end_time is_canceled",
+   "content": "{\"summary\":\"\",\"description\":\"Modify an exception to a recurring guild scheduled event\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}/exceptions/{exception_id}\",\"path_params\":{\"guild_id\":\"string\",\"guild_scheduled_event_id\":\"string\",\"exception_id\":\"string\"},\"body\":{\"scheduled_start_time?\":\"any\",\"scheduled_end_time?\":\"any\",\"is_canceled?\":\"any\"}}}",
+   "hitl": true,
+   "label": "modifies an exception to a recurring guild scheduled event"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}/users",
+   "searchable": "GET /guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}/users guild_id guild_scheduled_event_id with_member limit before after",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}/users\",\"path_params\":{\"guild_id\":\"string\",\"guild_scheduled_event_id\":\"string\"},\"query\":{\"with_member?\":\"boolean\",\"limit?\":\"integer\",\"before?\":\"string\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists guild scheduled event users"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}/users/counts",
+   "searchable": "GET /guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}/users/counts Get the count of users subscribed to a guild scheduled event guild_id guild_scheduled_event_id guild_scheduled_event_exception_ids",
+   "content": "{\"summary\":\"\",\"description\":\"Get the count of users subscribed to a guild scheduled event\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}/users/counts\",\"path_params\":{\"guild_id\":\"string\",\"guild_scheduled_event_id\":\"string\"},\"query\":{\"guild_scheduled_event_exception_ids?\":[\"string\"]}}}",
+   "hitl": false,
+   "label": "gets the count of users subscribed to a guild scheduled event"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}/{guild_scheduled_event_exception_id}/users",
+   "searchable": "GET /guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}/{guild_scheduled_event_exception_id}/users Get a list of users subscribed to a guild scheduled event exception guild_id guild_scheduled_event_id guild_scheduled_event_exception_id with_member limit before after",
+   "content": "{\"summary\":\"\",\"description\":\"Get a list of users subscribed to a guild scheduled event exception\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}/{guild_scheduled_event_exception_id}/users\",\"path_params\":{\"guild_id\":\"string\",\"guild_scheduled_event_id\":\"string\",\"guild_scheduled_event_exception_id\":\"string\"},\"query\":{\"with_member?\":\"boolean\",\"limit?\":\"integer\",\"before?\":\"string\",\"after?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of users subscribed to a guild scheduled event exception"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/soundboard-sounds",
+   "searchable": "GET /guilds/{guild_id}/soundboard-sounds guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/soundboard-sounds\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists guild soundboard sounds"
+  },
+  {
+   "key": "POST /guilds/{guild_id}/soundboard-sounds",
+   "searchable": "POST /guilds/{guild_id}/soundboard-sounds guild_id name volume emoji_id emoji_name sound",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/guilds/{guild_id}/soundboard-sounds\",\"path_params\":{\"guild_id\":\"string\"},\"body\":{\"name\":\"string\",\"volume?\":\"any\",\"emoji_id?\":[\"null\",\"string\"],\"emoji_name?\":\"any\",\"sound\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates guild soundboard sound"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/soundboard-sounds/{sound_id}",
+   "searchable": "GET /guilds/{guild_id}/soundboard-sounds/{sound_id} guild_id sound_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/soundboard-sounds/{sound_id}\",\"path_params\":{\"guild_id\":\"string\",\"sound_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets guild soundboard sound"
+  },
+  {
+   "key": "DELETE /guilds/{guild_id}/soundboard-sounds/{sound_id}",
+   "searchable": "DELETE /guilds/{guild_id}/soundboard-sounds/{sound_id} guild_id sound_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/guilds/{guild_id}/soundboard-sounds/{sound_id}\",\"path_params\":{\"guild_id\":\"string\",\"sound_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes guild soundboard sound"
+  },
+  {
+   "key": "PATCH /guilds/{guild_id}/soundboard-sounds/{sound_id}",
+   "searchable": "PATCH /guilds/{guild_id}/soundboard-sounds/{sound_id} guild_id sound_id name volume emoji_id emoji_name",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guilds/{guild_id}/soundboard-sounds/{sound_id}\",\"path_params\":{\"guild_id\":\"string\",\"sound_id\":\"string\"},\"body\":{\"name?\":\"string\",\"volume?\":\"any\",\"emoji_id?\":[\"null\",\"string\"],\"emoji_name?\":\"any\"}}}",
+   "hitl": true,
+   "label": "updates guild soundboard sound"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/stickers",
+   "searchable": "GET /guilds/{guild_id}/stickers guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/stickers\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists guild stickers"
+  },
+  {
+   "key": "POST /guilds/{guild_id}/stickers",
+   "searchable": "POST /guilds/{guild_id}/stickers guild_id name tags description file",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/guilds/{guild_id}/stickers\",\"path_params\":{\"guild_id\":\"string\"},\"body\":{\"name\":\"string\",\"tags\":\"string\",\"description?\":\"any\",\"file\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates guild sticker"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/stickers/{sticker_id}",
+   "searchable": "GET /guilds/{guild_id}/stickers/{sticker_id} guild_id sticker_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/stickers/{sticker_id}\",\"path_params\":{\"guild_id\":\"string\",\"sticker_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets guild sticker"
+  },
+  {
+   "key": "DELETE /guilds/{guild_id}/stickers/{sticker_id}",
+   "searchable": "DELETE /guilds/{guild_id}/stickers/{sticker_id} guild_id sticker_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/guilds/{guild_id}/stickers/{sticker_id}\",\"path_params\":{\"guild_id\":\"string\",\"sticker_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes guild sticker"
+  },
+  {
+   "key": "PATCH /guilds/{guild_id}/stickers/{sticker_id}",
+   "searchable": "PATCH /guilds/{guild_id}/stickers/{sticker_id} guild_id sticker_id name tags description",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guilds/{guild_id}/stickers/{sticker_id}\",\"path_params\":{\"guild_id\":\"string\",\"sticker_id\":\"string\"},\"body\":{\"name?\":\"string\",\"tags?\":\"string\",\"description?\":\"any\"}}}",
+   "hitl": true,
+   "label": "updates guild sticker"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/templates",
+   "searchable": "GET /guilds/{guild_id}/templates guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/templates\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists guild templates"
+  },
+  {
+   "key": "POST /guilds/{guild_id}/templates",
+   "searchable": "POST /guilds/{guild_id}/templates guild_id name description",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/guilds/{guild_id}/templates\",\"path_params\":{\"guild_id\":\"string\"},\"body\":{\"name\":\"string\",\"description?\":\"any\"}}}",
+   "hitl": true,
+   "label": "creates guild template"
+  },
+  {
+   "key": "PUT /guilds/{guild_id}/templates/{code}",
+   "searchable": "PUT /guilds/{guild_id}/templates/{code} guild_id code",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/guilds/{guild_id}/templates/{code}\",\"path_params\":{\"guild_id\":\"string\",\"code\":\"string\"}}}",
+   "hitl": true,
+   "label": "syncs guild template"
+  },
+  {
+   "key": "DELETE /guilds/{guild_id}/templates/{code}",
+   "searchable": "DELETE /guilds/{guild_id}/templates/{code} guild_id code",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/guilds/{guild_id}/templates/{code}\",\"path_params\":{\"guild_id\":\"string\",\"code\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes guild template"
+  },
+  {
+   "key": "PATCH /guilds/{guild_id}/templates/{code}",
+   "searchable": "PATCH /guilds/{guild_id}/templates/{code} guild_id code name description",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guilds/{guild_id}/templates/{code}\",\"path_params\":{\"guild_id\":\"string\",\"code\":\"string\"},\"body\":{\"name?\":\"string\",\"description?\":\"any\"}}}",
+   "hitl": true,
+   "label": "updates guild template"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/threads/active",
+   "searchable": "GET /guilds/{guild_id}/threads/active guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/threads/active\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets active guild threads"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/vanity-url",
+   "searchable": "GET /guilds/{guild_id}/vanity-url guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/vanity-url\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets guild vanity url"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/voice-states/@me",
+   "searchable": "GET /guilds/{guild_id}/voice-states/@me guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/voice-states/@me\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets self voice state"
+  },
+  {
+   "key": "PATCH /guilds/{guild_id}/voice-states/@me",
+   "searchable": "PATCH /guilds/{guild_id}/voice-states/@me guild_id request_to_speak_timestamp suppress channel_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guilds/{guild_id}/voice-states/@me\",\"path_params\":{\"guild_id\":\"string\"},\"body\":{\"request_to_speak_timestamp?\":\"any\",\"suppress?\":\"any\",\"channel_id?\":[\"null\",\"string\"]}}}",
+   "hitl": true,
+   "label": "updates self voice state"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/voice-states/{user_id}",
+   "searchable": "GET /guilds/{guild_id}/voice-states/{user_id} guild_id user_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/voice-states/{user_id}\",\"path_params\":{\"guild_id\":\"string\",\"user_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets voice state"
+  },
+  {
+   "key": "PATCH /guilds/{guild_id}/voice-states/{user_id}",
+   "searchable": "PATCH /guilds/{guild_id}/voice-states/{user_id} guild_id user_id suppress channel_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guilds/{guild_id}/voice-states/{user_id}\",\"path_params\":{\"guild_id\":\"string\",\"user_id\":\"string\"},\"body\":{\"suppress?\":\"any\",\"channel_id?\":[\"null\",\"string\"]}}}",
+   "hitl": true,
+   "label": "updates voice state"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/webhooks",
+   "searchable": "GET /guilds/{guild_id}/webhooks guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/webhooks\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets guild webhooks"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/welcome-screen",
+   "searchable": "GET /guilds/{guild_id}/welcome-screen guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/welcome-screen\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets guild welcome screen"
+  },
+  {
+   "key": "PATCH /guilds/{guild_id}/welcome-screen",
+   "searchable": "PATCH /guilds/{guild_id}/welcome-screen guild_id description welcome_channels enabled",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guilds/{guild_id}/welcome-screen\",\"path_params\":{\"guild_id\":\"string\"},\"body\":{\"description?\":\"any\",\"welcome_channels?\":\"any\",\"enabled?\":\"any\"}}}",
+   "hitl": true,
+   "label": "updates guild welcome screen"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/widget",
+   "searchable": "GET /guilds/{guild_id}/widget guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/widget\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets guild widget settings"
+  },
+  {
+   "key": "PATCH /guilds/{guild_id}/widget",
+   "searchable": "PATCH /guilds/{guild_id}/widget guild_id channel_id enabled",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/guilds/{guild_id}/widget\",\"path_params\":{\"guild_id\":\"string\"},\"body\":{\"channel_id?\":[\"null\",\"string\"],\"enabled?\":\"any\"}}}",
+   "hitl": true,
+   "label": "updates guild widget settings"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/widget.json",
+   "searchable": "GET /guilds/{guild_id}/widget.json guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/widget.json\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets guild widget"
+  },
+  {
+   "key": "GET /guilds/{guild_id}/widget.png",
+   "searchable": "GET /guilds/{guild_id}/widget.png guild_id style",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/guilds/{guild_id}/widget.png\",\"path_params\":{\"guild_id\":\"string\"},\"query\":{\"style?\":[\"any\",\"any\",\"any\",\"any\",\"any\"]}}}",
+   "hitl": false,
+   "label": "gets guild widget png"
+  },
+  {
+   "key": "POST /interactions/{interaction_id}/{interaction_token}/callback",
+   "searchable": "POST /interactions/{interaction_id}/{interaction_token}/callback interaction_id interaction_token with_response",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/interactions/{interaction_id}/{interaction_token}/callback\",\"path_params\":{\"interaction_id\":\"string\",\"interaction_token\":\"string\"},\"query\":{\"with_response?\":\"boolean\"},\"body\":[{\"type\":[8],\"data\":[{\"choices?\":\"any\"},{\"choices?\":\"any\"},{\"choices?\":\"any\"}]},{\"type\":[4,5],\"data?\":[\"null\",{\"content?\":\"any\",\"embeds?\":\"any\",\"allowed_mentions?\":[\"null\",{\"parse?\":\"any\",\"users?\":\"any\",\"roles?\":\"any\",\"replied_user?\":\"any\"}],\"components?\":\"any\",\"attachments?\":\"any\",\"poll?\":[\"null\",{\"question\":{\"text?\":\"any\",\"emoji?\":[\"null\",{\"id?\":[\"null\",\"string\"],\"name?\":\"any\",\"animated?\":\"any\"}]},\"answers\":[{\"poll_media\":{\"text?\":\"any\",\"emoji?\":[\"null\",{\"id?\":[\"null\",\"string\"],\"name?\":\"any\",\"animated?\":\"any\"}]}}],\"allow_multiselect?\":\"any\",\"layout_type?\":[\"null\",[\"any\"]],\"duration?\":\"any\"}],\"tts?\":\"any\",\"flags?\":\"any\"}]},{\"type\":[12]},{\"type\":[9],\"data\":{\"custom_id\":\"string\",\"title\":\"string\",\"components\":[[{\"type\":[1],\"id?\":\"any\",\"components\":[{\"type\":[4],\"id?\":\"any\",\"custom_id\":\"string\",\"style\":[\"any\",\"any\"],\"label?\":\"any\",\"value?\":\"any\",\"placeholder?\":\"any\",\"required?\":\"any\",\"min_length?\":\"any\",\"max_length?\":\"any\"}]},{\"type\":[18],\"id?\":\"any\",\"label\":\"string\",\"description?\":\"any\",\"component\":[{\"type\":[8],\"id?\":\"any\",\"custom_id\":\"string\",\"placeholder?\":\"any\",\"min_values?\":\"any\",\"max_values?\":\"any\",\"disabled?\":\"any\",\"required?\":\"any\",\"default_values?\":\"any\",\"channel_types?\":\"any\"},{\"type\":[23],\"id?\":\"any\",\"custom_id\":\"string\",\"default?\":\"any\"},{\"type\":[22],\"id?\":\"any\",\"custom_id\":\"string\",\"min_values?\":\"any\",\"max_values?\":\"any\",\"required?\":\"any\",\"options\":[{\"label\":\"string\",\"value\":\"string\",\"description?\":\"any\",\"default?\":\"any\"}]},{\"type\":[19],\"id?\":\"any\",\"custom_id\":\"string\",\"min_values?\":\"any\",\"max_values?\":\"any\",\"required?\":\"any\",\"file_types?\":\"any\"},{\"type\":[7],\"id?\":\"any\",\"custom_id\":\"string\",\"placeholder?\":\"any\",\"min_values?\":\"any\",\"max_values?\":\"any\",\"disabled?\":\"any\",\"required?\":\"any\",\"default_values?\":\"any\"},{\"type\":[21],\"id?\":\"any\",\"custom_id\":\"string\",\"required?\":\"any\",\"options\":[{\"label\":\"string\",\"value\":\"string\",\"description?\":\"any\",\"default?\":\"any\"}]},{\"type\":[6],\"id?\":\"any\",\"custom_id\":\"string\",\"placeholder?\":\"any\",\"min_values?\":\"any\",\"max_values?\":\"any\",\"disabled?\":\"any\",\"required?\":\"any\",\"default_values?\":\"any\"},{\"type\":[3],\"id?\":\"any\",\"custom_id\":\"string\",\"placeholder?\":\"any\",\"min_values?\":\"any\",\"max_values?\":\"any\",\"disabled?\":\"any\",\"required?\":\"any\",\"options\":[{\"label\":\"string\",\"value\":\"string\",\"description?\":\"any\",\"default?\":\"any\",\"emoji?\":[\"null\",{\"id?\":[\"null\",\"string\"],\"name\":\"string\"}]}]},{\"type\":[4],\"id?\":\"any\",\"custom_id\":\"string\",\"style\":[\"any\",\"any\"],\"label?\":\"any\",\"value?\":\"any\",\"placeholder?\":\"any\",\"required?\":\"any\",\"min_length?\":\"any\",\"max_length?\":\"any\"},{\"type\":[5],\"id?\":\"any\",\"custom_id\":\"string\",\"placeholder?\":\"any\",\"min_values?\":\"any\",\"max_values?\":\"any\",\"disabled?\":\"any\",\"required?\":\"any\",\"default_values?\":\"any\"}]},{\"type\":[10],\"id?\":\"any\",\"content\":\"string\"}]]}},{\"type\":[1]},{\"type\":[13],\"data\":{\"eligible\":\"boolean\",\"ineligible_reason?\":[\"null\",[\"any\",\"any\",\"any\"]],\"ineligible_reason_description?\":\"any\"}},{\"type\":[6,7],\"data?\":[\"null\",{\"content?\":\"any\",\"embeds?\":\"any\",\"allowed_mentions?\":[\"null\",{\"parse?\":\"any\",\"users?\":\"any\",\"roles?\":\"any\",\"replied_user?\":\"any\"}],\"components?\":\"any\",\"attachments?\":\"any\",\"flags?\":\"any\"}]}]}}",
+   "hitl": true,
+   "label": "creates interaction response"
+  },
+  {
+   "key": "GET /invites/{code}",
+   "searchable": "GET /invites/{code} code with_counts guild_scheduled_event_id target_channel_id target_message_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/invites/{code}\",\"path_params\":{\"code\":\"string\"},\"query\":{\"with_counts?\":\"boolean\",\"guild_scheduled_event_id?\":\"string\",\"target_channel_id?\":\"string\",\"target_message_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "invites resolve"
+  },
+  {
+   "key": "DELETE /invites/{code}",
+   "searchable": "DELETE /invites/{code} code",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/invites/{code}\",\"path_params\":{\"code\":\"string\"}}}",
+   "hitl": true,
+   "label": "invites revoke"
+  },
+  {
+   "key": "GET /invites/{code}/target-users",
+   "searchable": "GET /invites/{code}/target-users Get the target users for an invite. code",
+   "content": "{\"summary\":\"\",\"description\":\"Get the target users for an invite.\",\"api\":{\"method\":\"GET\",\"path\":\"/invites/{code}/target-users\",\"path_params\":{\"code\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the target users for an invite"
+  },
+  {
+   "key": "PUT /invites/{code}/target-users",
+   "searchable": "PUT /invites/{code}/target-users Update the target users for an existing invite. code target_users_file",
+   "content": "{\"summary\":\"\",\"description\":\"Update the target users for an existing invite.\",\"api\":{\"method\":\"PUT\",\"path\":\"/invites/{code}/target-users\",\"path_params\":{\"code\":\"string\"},\"body\":{\"target_users_file\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates the target users for an existing invite"
+  },
+  {
+   "key": "POST /invites/{code}/target-users/bulk-add",
+   "searchable": "POST /invites/{code}/target-users/bulk-add Add multiple target users to an existing invite. code user_ids",
+   "content": "{\"summary\":\"\",\"description\":\"Add multiple target users to an existing invite.\",\"api\":{\"method\":\"POST\",\"path\":\"/invites/{code}/target-users/bulk-add\",\"path_params\":{\"code\":\"string\"},\"body\":{\"user_ids\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "adds multiple target users to an existing invite"
+  },
+  {
+   "key": "POST /invites/{code}/target-users/bulk-delete",
+   "searchable": "POST /invites/{code}/target-users/bulk-delete Remove multiple target users from an existing invite. code user_ids",
+   "content": "{\"summary\":\"\",\"description\":\"Remove multiple target users from an existing invite.\",\"api\":{\"method\":\"POST\",\"path\":\"/invites/{code}/target-users/bulk-delete\",\"path_params\":{\"code\":\"string\"},\"body\":{\"user_ids\":[\"string\"]}}}",
+   "hitl": true,
+   "label": "removes multiple target users from an existing invite"
+  },
+  {
+   "key": "GET /invites/{code}/target-users/job-status",
+   "searchable": "GET /invites/{code}/target-users/job-status Get the target users job status for an invite. code",
+   "content": "{\"summary\":\"\",\"description\":\"Get the target users job status for an invite.\",\"api\":{\"method\":\"GET\",\"path\":\"/invites/{code}/target-users/job-status\",\"path_params\":{\"code\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the target users job status for an invite"
+  },
+  {
+   "key": "PUT /invites/{code}/target-users/{user_id}",
+   "searchable": "PUT /invites/{code}/target-users/{user_id} Add a target user to an existing invite. code user_id",
+   "content": "{\"summary\":\"\",\"description\":\"Add a target user to an existing invite.\",\"api\":{\"method\":\"PUT\",\"path\":\"/invites/{code}/target-users/{user_id}\",\"path_params\":{\"code\":\"string\",\"user_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds a target user to an existing invite"
+  },
+  {
+   "key": "DELETE /invites/{code}/target-users/{user_id}",
+   "searchable": "DELETE /invites/{code}/target-users/{user_id} Remove a target user from an existing invite. code user_id",
+   "content": "{\"summary\":\"\",\"description\":\"Remove a target user from an existing invite.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/invites/{code}/target-users/{user_id}\",\"path_params\":{\"code\":\"string\",\"user_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes a target user from an existing invite"
+  },
+  {
+   "key": "PUT /lobbies",
+   "searchable": "PUT /lobbies idle_timeout_seconds lobby_metadata member_metadata secret flags name",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/lobbies\",\"body\":{\"idle_timeout_seconds?\":\"any\",\"lobby_metadata?\":{\"[key]\":\"string\"},\"member_metadata?\":{\"[key]\":\"string\"},\"secret\":\"string\",\"flags?\":[\"null\",[1]],\"name?\":\"any\"}}}",
+   "hitl": true,
+   "label": "creates or joins lobby"
+  },
+  {
+   "key": "POST /lobbies",
+   "searchable": "POST /lobbies idle_timeout_seconds members metadata flags override_event_webhooks_url name",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/lobbies\",\"body\":{\"idle_timeout_seconds?\":\"any\",\"members?\":\"any\",\"metadata?\":{\"[key]\":\"string\"},\"flags?\":[\"null\",[1]],\"override_event_webhooks_url?\":\"any\",\"name?\":\"any\"}}}",
+   "hitl": true,
+   "label": "creates lobby"
+  },
+  {
+   "key": "GET /lobbies/{lobby_id}",
+   "searchable": "GET /lobbies/{lobby_id} lobby_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/lobbies/{lobby_id}\",\"path_params\":{\"lobby_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets lobby"
+  },
+  {
+   "key": "DELETE /lobbies/{lobby_id}",
+   "searchable": "DELETE /lobbies/{lobby_id} Deletes the specified lobby if it exists. It is safe to call even if the lobby is already deleted. lobby_id",
+   "content": "{\"summary\":\"\",\"description\":\"Deletes the specified lobby if it exists. It is safe to call even if the lobby is already deleted.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/lobbies/{lobby_id}\",\"path_params\":{\"lobby_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes the specified lobby if it exists"
+  },
+  {
+   "key": "PATCH /lobbies/{lobby_id}",
+   "searchable": "PATCH /lobbies/{lobby_id} lobby_id idle_timeout_seconds metadata members flags override_event_webhooks_url name",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/lobbies/{lobby_id}\",\"path_params\":{\"lobby_id\":\"string\"},\"body\":{\"idle_timeout_seconds?\":\"any\",\"metadata?\":{\"[key]\":\"string\"},\"members?\":\"any\",\"flags?\":[\"null\",[1]],\"override_event_webhooks_url?\":\"any\",\"name?\":\"any\"}}}",
+   "hitl": true,
+   "label": "edits lobby"
+  },
+  {
+   "key": "PATCH /lobbies/{lobby_id}/channel-linking",
+   "searchable": "PATCH /lobbies/{lobby_id}/channel-linking lobby_id channel_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/lobbies/{lobby_id}/channel-linking\",\"path_params\":{\"lobby_id\":\"string\"},\"body\":{\"channel_id?\":[\"null\",\"string\"]}}}",
+   "hitl": true,
+   "label": "edits lobby channel link"
+  },
+  {
+   "key": "DELETE /lobbies/{lobby_id}/members/@me",
+   "searchable": "DELETE /lobbies/{lobby_id}/members/@me lobby_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/lobbies/{lobby_id}/members/@me\",\"path_params\":{\"lobby_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "leaves lobby"
+  },
+  {
+   "key": "POST /lobbies/{lobby_id}/members/@me/invites",
+   "searchable": "POST /lobbies/{lobby_id}/members/@me/invites lobby_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/lobbies/{lobby_id}/members/@me/invites\",\"path_params\":{\"lobby_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates linked lobby guild invite for self"
+  },
+  {
+   "key": "POST /lobbies/{lobby_id}/members/bulk",
+   "searchable": "POST /lobbies/{lobby_id}/members/bulk lobby_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/lobbies/{lobby_id}/members/bulk\",\"path_params\":{\"lobby_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates lobby members (bulk)"
+  },
+  {
+   "key": "PUT /lobbies/{lobby_id}/members/{user_id}",
+   "searchable": "PUT /lobbies/{lobby_id}/members/{user_id} lobby_id user_id metadata flags additional_name",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/lobbies/{lobby_id}/members/{user_id}\",\"path_params\":{\"lobby_id\":\"string\",\"user_id\":\"string\"},\"body\":{\"metadata?\":{\"[key]\":\"string\"},\"flags?\":[\"null\",[1]],\"additional_name?\":\"any\"}}}",
+   "hitl": true,
+   "label": "adds lobby member"
+  },
+  {
+   "key": "DELETE /lobbies/{lobby_id}/members/{user_id}",
+   "searchable": "DELETE /lobbies/{lobby_id}/members/{user_id} lobby_id user_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/lobbies/{lobby_id}/members/{user_id}\",\"path_params\":{\"lobby_id\":\"string\",\"user_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes lobby member"
+  },
+  {
+   "key": "POST /lobbies/{lobby_id}/members/{user_id}/invites",
+   "searchable": "POST /lobbies/{lobby_id}/members/{user_id}/invites lobby_id user_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/lobbies/{lobby_id}/members/{user_id}/invites\",\"path_params\":{\"lobby_id\":\"string\",\"user_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates linked lobby guild invite for user"
+  },
+  {
+   "key": "GET /lobbies/{lobby_id}/messages",
+   "searchable": "GET /lobbies/{lobby_id}/messages lobby_id limit",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/lobbies/{lobby_id}/messages\",\"path_params\":{\"lobby_id\":\"string\"},\"query\":{\"limit?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets lobby messages"
+  },
+  {
+   "key": "POST /lobbies/{lobby_id}/messages",
+   "searchable": "POST /lobbies/{lobby_id}/messages lobby_id content embeds allowed_mentions sticker_ids components flags attachments poll shared_client_theme message_reference nonce enforce_nonce tts",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/lobbies/{lobby_id}/messages\",\"path_params\":{\"lobby_id\":\"string\"},\"body\":{\"content?\":\"any\",\"embeds?\":\"any\",\"allowed_mentions?\":[\"null\",{\"parse?\":\"any\",\"users?\":\"any\",\"roles?\":\"any\",\"replied_user?\":\"any\"}],\"sticker_ids?\":\"any\",\"components?\":\"any\",\"flags?\":\"any\",\"attachments?\":\"any\",\"poll?\":[\"null\",{\"question\":{\"text?\":\"any\",\"emoji?\":[\"null\",{\"id?\":[\"null\",\"string\"],\"name?\":\"any\",\"animated?\":\"any\"}]},\"answers\":[{\"poll_media\":{\"text?\":\"any\",\"emoji?\":[\"null\",{\"id?\":[\"null\",\"string\"],\"name?\":\"any\",\"animated?\":\"any\"}]}}],\"allow_multiselect?\":\"any\",\"layout_type?\":[\"null\",[\"any\"]],\"duration?\":\"any\"}],\"shared_client_theme?\":[\"null\",{\"colors\":[\"string\"],\"gradient_angle\":\"integer\",\"base_mix\":\"integer\",\"base_theme?\":[\"null\",[\"any\",\"any\",\"any\",\"any\",\"any\"]]}],\"message_reference?\":[\"null\",{\"guild_id?\":[\"null\",\"string\"],\"channel_id?\":[\"null\",\"string\"],\"message_id\":\"string\",\"fail_if_not_exists?\":\"any\",\"type?\":[\"null\",[\"any\"]]}],\"nonce?\":[\"integer\",\"string\",\"null\"],\"enforce_nonce?\":\"any\",\"tts?\":\"any\"}}}",
+   "hitl": true,
+   "label": "creates lobby message"
+  },
+  {
+   "key": "PUT /lobbies/{lobby_id}/messages/{message_id}/moderation-metadata",
+   "searchable": "PUT /lobbies/{lobby_id}/messages/{message_id}/moderation-metadata Update the external moderation metadata for a lobby message. lobby_id message_id [key]",
+   "content": "{\"summary\":\"\",\"description\":\"Update the external moderation metadata for a lobby message.\",\"api\":{\"method\":\"PUT\",\"path\":\"/lobbies/{lobby_id}/messages/{message_id}/moderation-metadata\",\"path_params\":{\"lobby_id\":\"string\",\"message_id\":\"string\"},\"body\":{\"[key]\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates the external moderation metadata for a lobby message"
+  },
+  {
+   "key": "GET /oauth2/@me",
+   "searchable": "GET /oauth2/@me",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/oauth2/@me\"}}",
+   "hitl": false,
+   "label": "gets my oauth2 authorization"
+  },
+  {
+   "key": "GET /oauth2/applications/@me",
+   "searchable": "GET /oauth2/applications/@me",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/oauth2/applications/@me\"}}",
+   "hitl": false,
+   "label": "gets my oauth2 application"
+  },
+  {
+   "key": "GET /oauth2/keys",
+   "searchable": "GET /oauth2/keys",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/oauth2/keys\"}}",
+   "hitl": false,
+   "label": "gets public keys"
+  },
+  {
+   "key": "GET /oauth2/userinfo",
+   "searchable": "GET /oauth2/userinfo",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/oauth2/userinfo\"}}",
+   "hitl": false,
+   "label": "gets openid connect userinfo"
+  },
+  {
+   "key": "PUT /partner-sdk/dms/{user_id_1}/{user_id_2}/messages/{message_id}/moderation-metadata",
+   "searchable": "PUT /partner-sdk/dms/{user_id_1}/{user_id_2}/messages/{message_id}/moderation-metadata Update the external moderation metadata for a user message (DM). user_id_1 user_id_2 message_id [key]",
+   "content": "{\"summary\":\"\",\"description\":\"Update the external moderation metadata for a user message (DM).\",\"api\":{\"method\":\"PUT\",\"path\":\"/partner-sdk/dms/{user_id_1}/{user_id_2}/messages/{message_id}/moderation-metadata\",\"path_params\":{\"user_id_1\":\"string\",\"user_id_2\":\"string\",\"message_id\":\"string\"},\"body\":{\"[key]\":\"string\"}}}",
+   "hitl": true,
+   "label": "updates the external moderation metadata for a user message (DM)"
+  },
+  {
+   "key": "POST /partner-sdk/provisional-accounts/unmerge",
+   "searchable": "POST /partner-sdk/provisional-accounts/unmerge client_id client_secret external_auth_token external_auth_type",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/partner-sdk/provisional-accounts/unmerge\",\"body\":{\"client_id\":\"string\",\"client_secret?\":\"any\",\"external_auth_token\":\"string\",\"external_auth_type\":[\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\"]}}}",
+   "hitl": true,
+   "label": "creates partner sdk unmerge provisional account"
+  },
+  {
+   "key": "POST /partner-sdk/provisional-accounts/unmerge/bot",
+   "searchable": "POST /partner-sdk/provisional-accounts/unmerge/bot external_user_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/partner-sdk/provisional-accounts/unmerge/bot\",\"body\":{\"external_user_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates bot partner sdk unmerge provisional account"
+  },
+  {
+   "key": "POST /partner-sdk/token",
+   "searchable": "POST /partner-sdk/token client_id client_secret external_auth_token external_auth_type",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/partner-sdk/token\",\"body\":{\"client_id\":\"string\",\"client_secret?\":\"any\",\"external_auth_token\":\"string\",\"external_auth_type\":[\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\",\"any\"]}}}",
+   "hitl": true,
+   "label": "creates partner sdk token"
+  },
+  {
+   "key": "POST /partner-sdk/token/bot",
+   "searchable": "POST /partner-sdk/token/bot provisional_user_id external_user_id preferred_global_name",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/partner-sdk/token/bot\",\"body\":{\"provisional_user_id?\":[\"null\",\"string\"],\"external_user_id\":\"string\",\"preferred_global_name?\":\"any\"}}}",
+   "hitl": true,
+   "label": "creates bot partner sdk token"
+  },
+  {
+   "key": "GET /skus/{sku_id}/subscriptions",
+   "searchable": "GET /skus/{sku_id}/subscriptions Returns all subscriptions containing the SKU, filtered by user. sku_id before after limit user_id",
+   "content": "{\"summary\":\"\",\"description\":\"Returns all subscriptions containing the SKU, filtered by user.\",\"api\":{\"method\":\"GET\",\"path\":\"/skus/{sku_id}/subscriptions\",\"path_params\":{\"sku_id\":\"string\"},\"query\":{\"before?\":\"string\",\"after?\":\"string\",\"limit?\":\"integer\",\"user_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "returns all subscriptions containing the SKU, filtered by user"
+  },
+  {
+   "key": "GET /skus/{sku_id}/subscriptions/{subscription_id}",
+   "searchable": "GET /skus/{sku_id}/subscriptions/{subscription_id} Get a subscription by its ID. sku_id subscription_id user_id",
+   "content": "{\"summary\":\"\",\"description\":\"Get a subscription by its ID.\",\"api\":{\"method\":\"GET\",\"path\":\"/skus/{sku_id}/subscriptions/{subscription_id}\",\"path_params\":{\"sku_id\":\"string\",\"subscription_id\":\"string\"},\"query\":{\"user_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a subscription by its ID"
+  },
+  {
+   "key": "GET /soundboard-default-sounds",
+   "searchable": "GET /soundboard-default-sounds",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/soundboard-default-sounds\"}}",
+   "hitl": false,
+   "label": "gets soundboard default sounds"
+  },
+  {
+   "key": "POST /stage-instances",
+   "searchable": "POST /stage-instances topic channel_id privacy_level guild_scheduled_event_id send_start_notification",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/stage-instances\",\"body\":{\"topic\":\"string\",\"channel_id\":\"string\",\"privacy_level?\":[\"null\",[\"any\",\"any\"]],\"guild_scheduled_event_id?\":[\"null\",\"string\"],\"send_start_notification?\":\"any\"}}}",
+   "hitl": true,
+   "label": "creates stage instance"
+  },
+  {
+   "key": "GET /stage-instances/{channel_id}",
+   "searchable": "GET /stage-instances/{channel_id} channel_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/stage-instances/{channel_id}\",\"path_params\":{\"channel_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets stage instance"
+  },
+  {
+   "key": "DELETE /stage-instances/{channel_id}",
+   "searchable": "DELETE /stage-instances/{channel_id} channel_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/stage-instances/{channel_id}\",\"path_params\":{\"channel_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes stage instance"
+  },
+  {
+   "key": "PATCH /stage-instances/{channel_id}",
+   "searchable": "PATCH /stage-instances/{channel_id} channel_id topic privacy_level",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/stage-instances/{channel_id}\",\"path_params\":{\"channel_id\":\"string\"},\"body\":{\"topic?\":\"string\",\"privacy_level?\":[\"any\",\"any\"]}}}",
+   "hitl": true,
+   "label": "updates stage instance"
+  },
+  {
+   "key": "GET /sticker-packs",
+   "searchable": "GET /sticker-packs",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sticker-packs\"}}",
+   "hitl": false,
+   "label": "lists sticker packs"
+  },
+  {
+   "key": "GET /sticker-packs/{pack_id}",
+   "searchable": "GET /sticker-packs/{pack_id} pack_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/sticker-packs/{pack_id}\",\"path_params\":{\"pack_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets sticker pack"
+  },
+  {
+   "key": "GET /stickers/{sticker_id}",
+   "searchable": "GET /stickers/{sticker_id} sticker_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/stickers/{sticker_id}\",\"path_params\":{\"sticker_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets sticker"
+  },
+  {
+   "key": "GET /users/@me",
+   "searchable": "GET /users/@me",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/users/@me\"}}",
+   "hitl": false,
+   "label": "gets my user"
+  },
+  {
+   "key": "PATCH /users/@me",
+   "searchable": "PATCH /users/@me username avatar banner",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/users/@me\",\"body\":{\"username\":\"string\",\"avatar?\":\"any\",\"banner?\":\"any\"}}}",
+   "hitl": true,
+   "label": "updates my user"
+  },
+  {
+   "key": "GET /users/@me/applications/{application_id}/entitlements",
+   "searchable": "GET /users/@me/applications/{application_id}/entitlements application_id sku_ids exclude_consumed",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/users/@me/applications/{application_id}/entitlements\",\"path_params\":{\"application_id\":\"string\"},\"query\":{\"sku_ids?\":[\"string\",[[\"null\",\"string\"]]],\"exclude_consumed?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets current user application entitlements"
+  },
+  {
+   "key": "GET /users/@me/applications/{application_id}/role-connection",
+   "searchable": "GET /users/@me/applications/{application_id}/role-connection application_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/users/@me/applications/{application_id}/role-connection\",\"path_params\":{\"application_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets application user role connection"
+  },
+  {
+   "key": "PUT /users/@me/applications/{application_id}/role-connection",
+   "searchable": "PUT /users/@me/applications/{application_id}/role-connection application_id platform_name platform_username metadata",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PUT\",\"path\":\"/users/@me/applications/{application_id}/role-connection\",\"path_params\":{\"application_id\":\"string\"},\"body\":{\"platform_name?\":\"any\",\"platform_username?\":\"any\",\"metadata?\":{\"[key]\":\"string\"}}}}",
+   "hitl": true,
+   "label": "updates application user role connection"
+  },
+  {
+   "key": "DELETE /users/@me/applications/{application_id}/role-connection",
+   "searchable": "DELETE /users/@me/applications/{application_id}/role-connection application_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/users/@me/applications/{application_id}/role-connection\",\"path_params\":{\"application_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes application user role connection"
+  },
+  {
+   "key": "POST /users/@me/channels",
+   "searchable": "POST /users/@me/channels recipient_id access_tokens nicks",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/users/@me/channels\",\"body\":{\"recipient_id?\":[\"null\",\"string\"],\"access_tokens?\":\"any\",\"nicks?\":{\"[key]\":\"any\"}}}}",
+   "hitl": true,
+   "label": "creates dm"
+  },
+  {
+   "key": "GET /users/@me/connections",
+   "searchable": "GET /users/@me/connections",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/users/@me/connections\"}}",
+   "hitl": false,
+   "label": "lists my connections"
+  },
+  {
+   "key": "GET /users/@me/guilds",
+   "searchable": "GET /users/@me/guilds before after limit shard with_counts",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/users/@me/guilds\",\"query\":{\"before?\":\"string\",\"after?\":\"string\",\"limit?\":\"integer\",\"shard?\":\"integer\",\"with_counts?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "lists my guilds"
+  },
+  {
+   "key": "DELETE /users/@me/guilds/{guild_id}",
+   "searchable": "DELETE /users/@me/guilds/{guild_id} guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/users/@me/guilds/{guild_id}\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "leaves guild"
+  },
+  {
+   "key": "GET /users/@me/guilds/{guild_id}/member",
+   "searchable": "GET /users/@me/guilds/{guild_id}/member guild_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/users/@me/guilds/{guild_id}/member\",\"path_params\":{\"guild_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets my guild member"
+  },
+  {
+   "key": "GET /users/{user_id}",
+   "searchable": "GET /users/{user_id} user_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/users/{user_id}\",\"path_params\":{\"user_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets user"
+  },
+  {
+   "key": "GET /voice/regions",
+   "searchable": "GET /voice/regions",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/voice/regions\"}}",
+   "hitl": false,
+   "label": "lists voice regions"
+  },
+  {
+   "key": "GET /webhooks/{webhook_id}",
+   "searchable": "GET /webhooks/{webhook_id} webhook_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/webhooks/{webhook_id}\",\"path_params\":{\"webhook_id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets webhook"
+  },
+  {
+   "key": "DELETE /webhooks/{webhook_id}",
+   "searchable": "DELETE /webhooks/{webhook_id} webhook_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/webhooks/{webhook_id}\",\"path_params\":{\"webhook_id\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes webhook"
+  },
+  {
+   "key": "PATCH /webhooks/{webhook_id}",
+   "searchable": "PATCH /webhooks/{webhook_id} webhook_id name avatar channel_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/webhooks/{webhook_id}\",\"path_params\":{\"webhook_id\":\"string\"},\"body\":{\"name?\":\"string\",\"avatar?\":\"any\",\"channel_id?\":[\"null\",\"string\"]}}}",
+   "hitl": true,
+   "label": "updates webhook"
+  },
+  {
+   "key": "GET /webhooks/{webhook_id}/{webhook_token}",
+   "searchable": "GET /webhooks/{webhook_id}/{webhook_token} webhook_id webhook_token",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/webhooks/{webhook_id}/{webhook_token}\",\"path_params\":{\"webhook_id\":\"string\",\"webhook_token\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets webhook by token"
+  },
+  {
+   "key": "POST /webhooks/{webhook_id}/{webhook_token}",
+   "searchable": "POST /webhooks/{webhook_id}/{webhook_token} webhook_id webhook_token wait thread_id with_components",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/webhooks/{webhook_id}/{webhook_token}\",\"path_params\":{\"webhook_id\":\"string\",\"webhook_token\":\"string\"},\"query\":{\"wait?\":\"boolean\",\"thread_id?\":\"string\",\"with_components?\":\"boolean\"},\"body\":[{\"content?\":\"any\",\"embeds?\":\"any\",\"allowed_mentions?\":[\"null\",{\"parse?\":\"any\",\"users?\":\"any\",\"roles?\":\"any\",\"replied_user?\":\"any\"}],\"components?\":\"any\",\"attachments?\":\"any\",\"poll?\":[\"null\",{\"question\":{\"text?\":\"any\",\"emoji?\":[\"null\",{\"id?\":[\"null\",\"string\"],\"name?\":\"any\",\"animated?\":\"any\"}]},\"answers\":[{\"poll_media\":{\"text?\":\"any\",\"emoji?\":[\"null\",{\"id?\":[\"null\",\"string\"],\"name?\":\"any\",\"animated?\":\"any\"}]}}],\"allow_multiselect?\":\"any\",\"layout_type?\":[\"null\",[\"any\"]],\"duration?\":\"any\"}],\"tts?\":\"any\",\"flags?\":\"any\",\"username?\":\"any\",\"avatar_url?\":\"any\",\"thread_name?\":\"any\",\"applied_tags?\":\"any\"},{\"content?\":\"any\",\"embeds?\":\"any\",\"allowed_mentions?\":[\"null\",{\"parse?\":\"any\",\"users?\":\"any\",\"roles?\":\"any\",\"replied_user?\":\"any\"}],\"components?\":\"any\",\"attachments?\":\"any\",\"poll?\":[\"null\",{\"question\":{\"text?\":\"any\",\"emoji?\":[\"null\",{\"id?\":[\"null\",\"string\"],\"name?\":\"any\",\"animated?\":\"any\"}]},\"answers\":[{\"poll_media\":{\"text?\":\"any\",\"emoji?\":[\"null\",{\"id?\":[\"null\",\"string\"],\"name?\":\"any\",\"animated?\":\"any\"}]}}],\"allow_multiselect?\":\"any\",\"layout_type?\":[\"null\",[\"any\"]],\"duration?\":\"any\"}],\"flags?\":\"any\"}]}}",
+   "hitl": true,
+   "label": "executes webhook"
+  },
+  {
+   "key": "DELETE /webhooks/{webhook_id}/{webhook_token}",
+   "searchable": "DELETE /webhooks/{webhook_id}/{webhook_token} webhook_id webhook_token",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/webhooks/{webhook_id}/{webhook_token}\",\"path_params\":{\"webhook_id\":\"string\",\"webhook_token\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes webhook by token"
+  },
+  {
+   "key": "PATCH /webhooks/{webhook_id}/{webhook_token}",
+   "searchable": "PATCH /webhooks/{webhook_id}/{webhook_token} webhook_id webhook_token name avatar",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/webhooks/{webhook_id}/{webhook_token}\",\"path_params\":{\"webhook_id\":\"string\",\"webhook_token\":\"string\"},\"body\":{\"name?\":\"string\",\"avatar?\":\"any\"}}}",
+   "hitl": true,
+   "label": "updates webhook by token"
+  },
+  {
+   "key": "POST /webhooks/{webhook_id}/{webhook_token}/github",
+   "searchable": "POST /webhooks/{webhook_id}/{webhook_token}/github webhook_id webhook_token wait thread_id action ref ref_type comment issue pull_request repository forkee sender member release head_commit commits forced compare review check_run check_suite discussion answer",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/webhooks/{webhook_id}/{webhook_token}/github\",\"path_params\":{\"webhook_id\":\"string\",\"webhook_token\":\"string\"},\"query\":{\"wait?\":\"boolean\",\"thread_id?\":\"string\"},\"body\":{\"action?\":\"any\",\"ref?\":\"any\",\"ref_type?\":\"any\",\"comment?\":[\"null\",{\"id\":\"integer\",\"html_url\":\"string\",\"user\":{\"id\":\"integer\",\"login\":\"string\",\"html_url\":\"string\",\"avatar_url\":\"string\"},\"commit_id?\":\"any\",\"body\":\"string\"}],\"issue?\":[\"null\",{\"id\":\"integer\",\"number\":\"integer\",\"html_url\":\"string\",\"user\":{\"id\":\"integer\",\"login\":\"string\",\"html_url\":\"string\",\"avatar_url\":\"string\"},\"title\":\"string\",\"body?\":\"any\",\"pull_request?\":\"any\"}],\"pull_request?\":[\"null\",{\"id\":\"integer\",\"number\":\"integer\",\"html_url\":\"string\",\"user\":{\"id\":\"integer\",\"login\":\"string\",\"html_url\":\"string\",\"avatar_url\":\"string\"},\"title\":\"string\",\"body?\":\"any\",\"pull_request?\":\"any\"}],\"repository?\":[\"null\",{\"id\":\"integer\",\"html_url\":\"string\",\"name\":\"string\",\"full_name\":\"string\"}],\"forkee?\":[\"null\",{\"id\":\"integer\",\"html_url\":\"string\",\"name\":\"string\",\"full_name\":\"string\"}],\"sender\":{\"id\":\"integer\",\"login\":\"string\",\"html_url\":\"string\",\"avatar_url\":\"string\"},\"member?\":[\"null\",{\"id\":\"integer\",\"login\":\"string\",\"html_url\":\"string\",\"avatar_url\":\"string\"}],\"release?\":[\"null\",{\"id\":\"integer\",\"tag_name\":\"string\",\"html_url\":\"string\",\"author\":{\"id\":\"integer\",\"login\":\"string\",\"html_url\":\"string\",\"avatar_url\":\"string\"}}],\"head_commit?\":[\"null\",{\"id\":\"string\",\"url\":\"string\",\"message\":\"string\",\"author\":{\"username?\":\"any\",\"name\":\"string\"}}],\"commits?\":\"any\",\"forced?\":\"any\",\"compare?\":\"any\",\"review?\":[\"null\",{\"user\":{\"id\":\"integer\",\"login\":\"string\",\"html_url\":\"string\",\"avatar_url\":\"string\"},\"body?\":\"any\",\"html_url\":\"string\",\"state\":\"string\"}],\"check_run?\":[\"null\",{\"conclusion?\":\"any\",\"name\":\"string\",\"html_url\":\"string\",\"check_suite\":{\"conclusion?\":\"any\",\"head_branch?\":\"any\",\"head_sha\":\"string\",\"pull_requests?\":\"any\",\"app\":{\"name\":\"string\"}},\"details_url?\":\"any\",\"output?\":[\"null\",{\"title?\":\"any\",\"summary?\":\"any\"}],\"pull_requests?\":\"any\"}],\"check_suite?\":[\"null\",{\"conclusion?\":\"any\",\"head_branch?\":\"any\",\"head_sha\":\"string\",\"pull_requests?\":\"any\",\"app\":{\"name\":\"string\"}}],\"discussion?\":[\"null\",{\"title\":\"string\",\"number\":\"integer\",\"html_url\":\"string\",\"answer_html_url?\":\"any\",\"body?\":\"any\",\"user\":{\"id\":\"integer\",\"login\":\"string\",\"html_url\":\"string\",\"avatar_url\":\"string\"}}],\"answer?\":[\"null\",{\"id\":\"integer\",\"html_url\":\"string\",\"user\":{\"id\":\"integer\",\"login\":\"string\",\"html_url\":\"string\",\"avatar_url\":\"string\"},\"commit_id?\":\"any\",\"body\":\"string\"}]}}}",
+   "hitl": true,
+   "label": "executes github compatible webhook"
+  },
+  {
+   "key": "GET /webhooks/{webhook_id}/{webhook_token}/messages/@original",
+   "searchable": "GET /webhooks/{webhook_id}/{webhook_token}/messages/@original webhook_id webhook_token thread_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/webhooks/{webhook_id}/{webhook_token}/messages/@original\",\"path_params\":{\"webhook_id\":\"string\",\"webhook_token\":\"string\"},\"query\":{\"thread_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets original webhook message"
+  },
+  {
+   "key": "DELETE /webhooks/{webhook_id}/{webhook_token}/messages/@original",
+   "searchable": "DELETE /webhooks/{webhook_id}/{webhook_token}/messages/@original webhook_id webhook_token thread_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/webhooks/{webhook_id}/{webhook_token}/messages/@original\",\"path_params\":{\"webhook_id\":\"string\",\"webhook_token\":\"string\"},\"query\":{\"thread_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes original webhook message"
+  },
+  {
+   "key": "PATCH /webhooks/{webhook_id}/{webhook_token}/messages/@original",
+   "searchable": "PATCH /webhooks/{webhook_id}/{webhook_token}/messages/@original webhook_id webhook_token thread_id with_components content embeds allowed_mentions components attachments poll flags",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/webhooks/{webhook_id}/{webhook_token}/messages/@original\",\"path_params\":{\"webhook_id\":\"string\",\"webhook_token\":\"string\"},\"query\":{\"thread_id?\":\"string\",\"with_components?\":\"boolean\"},\"body\":{\"content?\":\"any\",\"embeds?\":\"any\",\"allowed_mentions?\":[\"null\",{\"parse?\":\"any\",\"users?\":\"any\",\"roles?\":\"any\",\"replied_user?\":\"any\"}],\"components?\":\"any\",\"attachments?\":\"any\",\"poll?\":[\"null\",{\"question\":{\"text?\":\"any\",\"emoji?\":[\"null\",{\"id?\":[\"null\",\"string\"],\"name?\":\"any\",\"animated?\":\"any\"}]},\"answers\":[{\"poll_media\":{\"text?\":\"any\",\"emoji?\":[\"null\",{\"id?\":[\"null\",\"string\"],\"name?\":\"any\",\"animated?\":\"any\"}]}}],\"allow_multiselect?\":\"any\",\"layout_type?\":[\"null\",[\"any\"]],\"duration?\":\"any\"}],\"flags?\":\"any\"}}}",
+   "hitl": true,
+   "label": "updates original webhook message"
+  },
+  {
+   "key": "GET /webhooks/{webhook_id}/{webhook_token}/messages/{message_id}",
+   "searchable": "GET /webhooks/{webhook_id}/{webhook_token}/messages/{message_id} webhook_id webhook_token message_id thread_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"GET\",\"path\":\"/webhooks/{webhook_id}/{webhook_token}/messages/{message_id}\",\"path_params\":{\"webhook_id\":\"string\",\"webhook_token\":\"string\",\"message_id\":\"string\"},\"query\":{\"thread_id?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets webhook message"
+  },
+  {
+   "key": "DELETE /webhooks/{webhook_id}/{webhook_token}/messages/{message_id}",
+   "searchable": "DELETE /webhooks/{webhook_id}/{webhook_token}/messages/{message_id} webhook_id webhook_token message_id thread_id",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"DELETE\",\"path\":\"/webhooks/{webhook_id}/{webhook_token}/messages/{message_id}\",\"path_params\":{\"webhook_id\":\"string\",\"webhook_token\":\"string\",\"message_id\":\"string\"},\"query\":{\"thread_id?\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes webhook message"
+  },
+  {
+   "key": "PATCH /webhooks/{webhook_id}/{webhook_token}/messages/{message_id}",
+   "searchable": "PATCH /webhooks/{webhook_id}/{webhook_token}/messages/{message_id} webhook_id webhook_token message_id thread_id with_components content embeds allowed_mentions components attachments poll flags",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"PATCH\",\"path\":\"/webhooks/{webhook_id}/{webhook_token}/messages/{message_id}\",\"path_params\":{\"webhook_id\":\"string\",\"webhook_token\":\"string\",\"message_id\":\"string\"},\"query\":{\"thread_id?\":\"string\",\"with_components?\":\"boolean\"},\"body\":{\"content?\":\"any\",\"embeds?\":\"any\",\"allowed_mentions?\":[\"null\",{\"parse?\":\"any\",\"users?\":\"any\",\"roles?\":\"any\",\"replied_user?\":\"any\"}],\"components?\":\"any\",\"attachments?\":\"any\",\"poll?\":[\"null\",{\"question\":{\"text?\":\"any\",\"emoji?\":[\"null\",{\"id?\":[\"null\",\"string\"],\"name?\":\"any\",\"animated?\":\"any\"}]},\"answers\":[{\"poll_media\":{\"text?\":\"any\",\"emoji?\":[\"null\",{\"id?\":[\"null\",\"string\"],\"name?\":\"any\",\"animated?\":\"any\"}]}}],\"allow_multiselect?\":\"any\",\"layout_type?\":[\"null\",[\"any\"]],\"duration?\":\"any\"}],\"flags?\":\"any\"}}}",
+   "hitl": true,
+   "label": "updates webhook message"
+  },
+  {
+   "key": "POST /webhooks/{webhook_id}/{webhook_token}/slack",
+   "searchable": "POST /webhooks/{webhook_id}/{webhook_token}/slack webhook_id webhook_token wait thread_id text username icon_url attachments",
+   "content": "{\"summary\":\"\",\"description\":\"\",\"api\":{\"method\":\"POST\",\"path\":\"/webhooks/{webhook_id}/{webhook_token}/slack\",\"path_params\":{\"webhook_id\":\"string\",\"webhook_token\":\"string\"},\"query\":{\"wait?\":\"boolean\",\"thread_id?\":\"string\"},\"body\":{\"text?\":\"any\",\"username?\":\"any\",\"icon_url?\":\"any\",\"attachments?\":\"any\"}}}",
+   "hitl": true,
+   "label": "executes slack compatible webhook"
+  }
+ ]
+}

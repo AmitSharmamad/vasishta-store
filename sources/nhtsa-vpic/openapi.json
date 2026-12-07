@@ -1,0 +1,1229 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NHTSA vPIC Vehicle API",
+    "version": "4.10",
+    "description": "The NHTSA Product Information Catalog Vehicle Listing (vPIC) API: decode VINs and WMIs and look up manufacturers, makes, models, vehicle types and variables. The data comes from manufacturers' 565 submittals. No key; traffic is rate controlled automatically. Every call needs format=json, otherwise the answer is XML."
+  },
+  "servers": [
+    {
+      "url": "https://vpic.nhtsa.dot.gov/api"
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/vehicles/DecodeVin/{vin}": {
+      "get": {
+        "operationId": "decodeVin",
+        "summary": "Decode a VIN",
+        "description": "Decodes the VIN; the output is a list of key-value pairs (Variable, Value, with VariableId and ValueId; ValueId does not apply to text variables). Supports partial VINs; the 9th digit is not necessary.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The VIN, e.g. 5UXWX7C5*BA. Partial VINs (fewer than 17 characters) are decoded with the available characters; \"*\" can stand for unavailable characters."
+          },
+          {
+            "in": "query",
+            "name": "modelyear",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Model year; lets the decoding be done in the current or older (pre-1980) model year ranges. It is recommended to always send it."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/DecodeVinValues/{vin}": {
+      "get": {
+        "operationId": "decodeVinValues",
+        "summary": "Decode a VIN in flat format",
+        "description": "Decodes the VIN; the output is one flat record with a field per variable. Supports partial VINs.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The VIN, e.g. 5UXWX7C5*BA. Partial VINs (fewer than 17 characters) are decoded with the available characters; \"*\" can stand for unavailable characters."
+          },
+          {
+            "in": "query",
+            "name": "modelyear",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Model year; lets the decoding be done in the current or older (pre-1980) model year ranges. It is recommended to always send it."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/DecodeVinExtended/{vin}": {
+      "get": {
+        "operationId": "decodeVinExtended",
+        "summary": "Decode a VIN with extended information",
+        "description": "Exactly like Decode VIN but provides additional information on variables related to other NHTSA programs like NCSA.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The VIN, e.g. 5UXWX7C5*BA. Partial VINs (fewer than 17 characters) are decoded with the available characters; \"*\" can stand for unavailable characters."
+          },
+          {
+            "in": "query",
+            "name": "modelyear",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Model year; lets the decoding be done in the current or older (pre-1980) model year ranges. It is recommended to always send it."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/DecodeVinValuesExtended/{vin}": {
+      "get": {
+        "operationId": "decodeVinValuesExtended",
+        "summary": "Decode a VIN in flat format with extended information",
+        "description": "Exactly like Decode VIN (flat format) but provides additional information on variables related to other NHTSA programs like NCSA.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The VIN, e.g. 5UXWX7C5*BA. Partial VINs (fewer than 17 characters) are decoded with the available characters; \"*\" can stand for unavailable characters."
+          },
+          {
+            "in": "query",
+            "name": "modelyear",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Model year; lets the decoding be done in the current or older (pre-1980) model year ranges. It is recommended to always send it."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/DecodeWMI/{wmi}": {
+      "get": {
+        "operationId": "decodeWmi",
+        "summary": "Decode a WMI",
+        "description": "Provides information on the World Manufacturer Identifier for a specific WMI code.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "wmi",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The WMI: either 3 characters representing VIN positions 1-3 or 6 characters representing VIN positions 1-3 and 12-14. E.g. \"JTD\", \"1T9131\"."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetWMIsForManufacturer/{manufacturer}": {
+      "get": {
+        "operationId": "getWmisForManufacturer",
+        "summary": "List WMIs for a manufacturer",
+        "description": "Provides information on all World Manufacturer Identifiers (WMI) for a specified Manufacturer. Only WMIs registered in vPICList are displayed. The docs say both the manufacturer and vehicleType are optional but at least one must be provided; this path form always sends the manufacturer.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "manufacturer",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Manufacturer Id or name. If it is a number the method does an exact match on the Manufacturer's Id; if it is a string it looks for manufacturers whose name is LIKE it (a partial name is accepted) and may return several matches. E.g. \"988\", \"HONDA\", \"HONDA OF CANADA MFG., INC.\"."
+          },
+          {
+            "in": "query",
+            "name": "vehicleType",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "If a number, exact match on the VehicleType's Id; if a string, VehicleTypes whose name is LIKE it (partial names accepted), e.g. car or 2."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetAllMakes": {
+      "get": {
+        "operationId": "getAllMakes",
+        "summary": "List all makes",
+        "description": "Provides a list of all the Makes available in vPIC Dataset.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetParts": {
+      "get": {
+        "operationId": "getParts",
+        "summary": "List manufacturer submittals (parts 565 and 566)",
+        "description": "Provides a list of ORGs with letter date in the given range of dates and with the specified Type of ORG. Up to 1000 results are returned at a time; use `page` for more.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "type",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "enum": [
+                565,
+                566
+              ]
+            },
+            "description": "565 (Vehicle Identification Number Guidance, based on 49 CFR Part 565) or 566 (Manufacturer Identification - Reporting Requirements, based on 49 CFR Part 566)."
+          },
+          {
+            "in": "query",
+            "name": "fromDate",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ORG's Letter Date should be on or after this date, e.g. 1/1/2015."
+          },
+          {
+            "in": "query",
+            "name": "toDate",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ORG's Letter Date should be on or before this date, e.g. 5/5/2015."
+          },
+          {
+            "in": "query",
+            "name": "manufacturer",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Manufacturer Id or name. If it is a number the method does an exact match on the Manufacturer's Id; if it is a string it looks for manufacturers whose name is LIKE it (a partial name is accepted) and may return several matches. E.g. \"988\", \"HONDA\", \"HONDA OF CANADA MFG., INC.\"."
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1 (default) is the first 1000 records, 2 the next 1000, and so on."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetAllManufacturers": {
+      "get": {
+        "operationId": "getAllManufacturers",
+        "summary": "List all manufacturers",
+        "description": "Returns a list of all the Manufacturers available in vPIC Dataset. Results are provided in pages of 100 items; use `page` for the 1st (default), 2nd, 3rd page.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "ManufacturerType",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter by Manufacturer Type, using a full name or any part of it, e.g. Intermediate. Types: Completed Vehicle Manufacturer (2), Incomplete Vehicle Manufacturer (3), Intermediate Vehicle Manufacturer (4), Final-Stage Vehicle Manufacturer (5), Vehicle Alterer (6), Fabricating Manufacturer of Motor Vehicle Equipment (7), Importer of Motor Vehicle Equipment (8), Importer of Motor Vehicles Originally Manufactured to Conform to FMVSS (9), Replica Vehicle Manufacturer (10)."
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Page number, 100 items per page. Default 1."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetManufacturerDetails/{manufacturer}": {
+      "get": {
+        "operationId": "getManufacturerDetails",
+        "summary": "Get manufacturer details",
+        "description": "Provides the details for a specific manufacturer or manufacturers. A number matches the Manufacturer's Id exactly and returns one record; a string returns every manufacturer whose name is LIKE it, in pages of 100 items.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "manufacturer",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Manufacturer Id or name, e.g. 989, honda. If it is a number the method does an exact match on the Manufacturer's Id; if it is a string it looks for manufacturers whose name is LIKE it (a partial name is accepted) and may return several matches. E.g. \"988\", \"HONDA\", \"HONDA OF CANADA MFG., INC.\"."
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Page number for name matches, 100 items per page. Default 1."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetMakeForManufacturer/{manufacturer}": {
+      "get": {
+        "operationId": "getMakesForManufacturer",
+        "summary": "List makes for a manufacturer",
+        "description": "Returns all the Makes in the vPIC dataset for the specified manufacturer.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "manufacturer",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Manufacturer Id or name. If it is a number the method does an exact match on the Manufacturer's Id; if it is a string it looks for manufacturers whose name is LIKE it (a partial name is accepted) and may return several matches. E.g. \"988\", \"HONDA\", \"HONDA OF CANADA MFG., INC.\"."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetMakesForManufacturerAndYear/{manufacturer}": {
+      "get": {
+        "operationId": "getMakesForManufacturerAndYear",
+        "summary": "List makes for a manufacturer and year",
+        "description": "Returns all the Makes in the vPIC dataset for a specified manufacturer whose Year From and Year To range cover the specified year.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "manufacturer",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Manufacturer Id or name. If it is a number the method does an exact match on the Manufacturer's Id; if it is a string it looks for manufacturers whose name is LIKE it (a partial name is accepted) and may return several matches. E.g. \"988\", \"HONDA\", \"HONDA OF CANADA MFG., INC.\"."
+          },
+          {
+            "in": "query",
+            "name": "year",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The year the make's Year From - Year To range must cover, e.g. 2013."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetMakesForVehicleType/{vehicleType}": {
+      "get": {
+        "operationId": "getMakesForVehicleType",
+        "summary": "List makes for a vehicle type",
+        "description": "Returns all the Makes in the vPIC dataset for a specified vehicle type whose name is LIKE the vehicle type name in vPIC Dataset.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "vehicleType",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Vehicle Type name; can be a partial name, or a full name for more specificity (e.g. \"Vehicle\", \"Moto\", \"Low Speed Vehicle\", \"truck\")."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetVehicleTypesForMake/{make}": {
+      "get": {
+        "operationId": "getVehicleTypesForMake",
+        "summary": "List vehicle types for a make",
+        "description": "Returns all the Vehicle Types in the vPIC dataset for a specified Make whose name is LIKE the make name in vPIC Dataset.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "make",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Make name; can be a partial name, or a full name for more specificity (e.g. \"Merc\", \"Mercedes Benz\")."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetVehicleTypesForMakeId/{makeId}": {
+      "get": {
+        "operationId": "getVehicleTypesForMakeId",
+        "summary": "List vehicle types for a make id",
+        "description": "Returns all the Vehicle Types in the vPIC dataset for a specified Make whose ID equals the make ID in vPIC Dataset.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "makeId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Make Id, e.g. 450."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetEquipmentPlantCodes": {
+      "get": {
+        "operationId": "getEquipmentPlantCodes",
+        "summary": "List equipment plant codes",
+        "description": "Returns assigned Equipment Plant Codes, filtered by Year, Equipment Type and Report Type.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "year",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Year. The docs say only years 2016 and above are supported (their example link uses 2015)."
+          },
+          {
+            "in": "query",
+            "name": "equipmentType",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "enum": [
+                1,
+                3,
+                13,
+                16
+              ]
+            },
+            "description": "Equipment type: 1 Tires, 3 Brake Hoses, 13 Glazing, 16 Retread."
+          },
+          {
+            "in": "query",
+            "name": "reportType",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "New",
+                "Updated",
+                "Closed",
+                "All"
+              ]
+            },
+            "description": "New (the code was assigned during the selected year), Updated (the plant data was modified during the selected year), Closed (the plant is no longer active), All (all codes regardless of year, including their status)."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetModelsForMake/{make}": {
+      "get": {
+        "operationId": "getModelsForMake",
+        "summary": "List models for a make",
+        "description": "Returns the Models in the vPIC dataset for a specified Make whose name is LIKE the Make in vPIC Dataset.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "make",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Make name; can be a partial or a full name for more specificity (e.g. \"Harley\", \"Harley Davidson\"). `*` returns Models for ALL Makes, which can be slow."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetModelsForMakeId/{makeId}": {
+      "get": {
+        "operationId": "getModelsForMakeId",
+        "summary": "List models for a make id",
+        "description": "Returns the Models in the vPIC dataset for a specified Make whose Id is EQUAL the MakeId in vPIC Dataset.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "makeId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Make Id, e.g. 440. 0 (zero) returns Models for ALL Makes, which can be slow."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetModelsForMakeYear/make/{make}/modelyear/{modelyear}": {
+      "get": {
+        "operationId": "getModelsForMakeAndYear",
+        "summary": "List models for a make and model year",
+        "description": "Returns the Models in the vPIC dataset for a specified year and Make whose name is LIKE the Make in vPIC Dataset.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "make",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Make name; can be a partial or a full name for more specificity (e.g. \"Harley\", \"Harley Davidson\")."
+          },
+          {
+            "in": "path",
+            "name": "modelyear",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Model year; integer greater than 1995."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetModelsForMakeYear/make/{make}/vehicletype/{vehicletype}": {
+      "get": {
+        "operationId": "getModelsForMakeAndVehicleType",
+        "summary": "List models for a make and vehicle type",
+        "description": "Returns the Models in the vPIC dataset for a specified vehicle type and Make whose name is LIKE the Make in vPIC Dataset.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "make",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Make name; can be a partial or a full name for more specificity (e.g. \"Harley\", \"Harley Davidson\")."
+          },
+          {
+            "in": "path",
+            "name": "vehicletype",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Vehicle Type name; can be a partial name, or a full name for more specificity (e.g. \"Vehicle\", \"Moto\", \"Low Speed Vehicle\", \"truck\")."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetModelsForMakeYear/make/{make}/modelyear/{modelyear}/vehicletype/{vehicletype}": {
+      "get": {
+        "operationId": "getModelsForMakeYearAndVehicleType",
+        "summary": "List models for a make, model year and vehicle type",
+        "description": "Returns the Models in the vPIC dataset for a specified year, vehicle type and Make whose name is LIKE the Make in vPIC Dataset.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "make",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Make name; can be a partial or a full name for more specificity (e.g. \"Harley\", \"Harley Davidson\")."
+          },
+          {
+            "in": "path",
+            "name": "modelyear",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Model year; integer greater than 1995."
+          },
+          {
+            "in": "path",
+            "name": "vehicletype",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Vehicle Type name; can be a partial name, or a full name for more specificity (e.g. \"Vehicle\", \"Moto\", \"Low Speed Vehicle\", \"truck\")."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetModelsForMakeIdYear/makeId/{makeId}/modelyear/{modelyear}": {
+      "get": {
+        "operationId": "getModelsForMakeIdAndYear",
+        "summary": "List models for a make id and model year",
+        "description": "Returns the Models in the vPIC dataset for a specified year and Make whose Id is EQUAL the MakeId in vPIC Dataset.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "makeId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Make Id, integer, e.g. 474."
+          },
+          {
+            "in": "path",
+            "name": "modelyear",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Model year; integer greater than 1995."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetModelsForMakeIdYear/makeId/{makeId}/vehicletype/{vehicletype}": {
+      "get": {
+        "operationId": "getModelsForMakeIdAndVehicleType",
+        "summary": "List models for a make id and vehicle type",
+        "description": "Returns the Models in the vPIC dataset for a specified vehicle type and Make whose Id is EQUAL the MakeId in vPIC Dataset.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "makeId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Make Id, integer, e.g. 474."
+          },
+          {
+            "in": "path",
+            "name": "vehicletype",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Vehicle Type name; can be a partial name, or a full name for more specificity (e.g. \"Vehicle\", \"Moto\", \"Low Speed Vehicle\", \"truck\")."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetModelsForMakeIdYear/makeId/{makeId}/modelyear/{modelyear}/vehicletype/{vehicletype}": {
+      "get": {
+        "operationId": "getModelsForMakeIdYearAndVehicleType",
+        "summary": "List models for a make id, model year and vehicle type",
+        "description": "Returns the Models in the vPIC dataset for a specified year, vehicle type and Make whose Id is EQUAL the MakeId in vPIC Dataset.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "makeId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Make Id, integer, e.g. 474."
+          },
+          {
+            "in": "path",
+            "name": "modelyear",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Model year; integer greater than 1995."
+          },
+          {
+            "in": "path",
+            "name": "vehicletype",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Vehicle Type name; can be a partial name, or a full name for more specificity (e.g. \"Vehicle\", \"Moto\", \"Low Speed Vehicle\", \"truck\")."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetVehicleVariableList": {
+      "get": {
+        "operationId": "getVehicleVariableList",
+        "summary": "List vehicle variables",
+        "description": "Provides a list of all the Vehicle related variables that are in vPIC dataset, with the name, description and type of each variable.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetVehicleVariableValuesList/{variable}": {
+      "get": {
+        "operationId": "getVehicleVariableValuesList",
+        "summary": "List the accepted values of a vehicle variable",
+        "description": "Provides a list of all the accepted values for a given variable stored in vPIC dataset. Applies only to \"Look up\" type variables.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "variable",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Either the Variable Name (use the full name, e.g. \"battery type\", \"Error Code\") or the Variable ID (e.g. 2, 143)."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/DecodeVINValuesBatch/": {
+      "post": {
+        "operationId": "decodeVinValuesBatch",
+        "summary": "Decode a batch of VINs in flat format",
+        "description": "Decodes a batch of VINs (max 50 VINs per batch) submitted as one string and returns each decode in the same flat format as Decode VIN (flat format). Nothing is stored; it is a read. The body is a posted form.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "DATA",
+                  "format"
+                ],
+                "properties": {
+                  "DATA": {
+                    "type": "string",
+                    "description": "The VINs in the format `vin,modelYear;vin,modelYear;...`; modelYear is optional. E.g. `5UXWX7C5*BA,2011; 5YJSA3DS*EF`."
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "JSON"
+                    ],
+                    "description": "Output format; the form offers XML, CSV and JSON. Send JSON."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/vehicles/GetCanadianVehicleSpecifications/": {
+      "get": {
+        "operationId": "getCanadianVehicleSpecifications",
+        "summary": "Get Canadian vehicle specifications",
+        "description": "The Canadian Vehicle Specifications (CVS): original vehicle dimensions used primarily in collision investigation and reconstruction, compiled annually by Transport Canada. Output fields: MAKE, MODEL, MYR (last two digits of the year the data was compiled), A-G body dimensions, OL overall length, OW overall width, OH overall height, WB wheelbase, TWF/TWR front/rear track width (cm or inch), CW curb weight (kg or lb), WD weight distribution front/rear (%).",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "year",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1971
+            },
+            "description": "Number, >= 1971."
+          },
+          {
+            "in": "query",
+            "name": "make",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Vehicle's make, like \"Honda\", \"Toyota\"."
+          },
+          {
+            "in": "query",
+            "name": "model",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Vehicle's model, like \"Pilot\", \"Focus\"; can include other elements like Body Type, Engine Model/size."
+          },
+          {
+            "in": "query",
+            "name": "units",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Metric",
+                "US"
+              ]
+            },
+            "description": "\"Metric\" (default), or \"US\" for United States customary units."
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json"
+              ]
+            },
+            "description": "Output format. The API answers xml by default and also offers csv; send json."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  }
+}

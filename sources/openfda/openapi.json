@@ -1,0 +1,1851 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "openFDA API",
+  "version": "1",
+  "description": "Public FDA data on drugs, devices, food, animal and veterinary products, tobacco, cosmetics and more. Every endpoint is a read-only GET that takes the same query parameters and answers JSON with meta (disclaimer, last_updated, results.skip/limit/total) and results. An API key is optional and raises the daily limit."
+ },
+ "servers": [
+  {
+   "url": "https://api.fda.gov"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "apiKey": {
+    "type": "apiKey",
+    "in": "query",
+    "name": "api_key",
+    "description": "openFDA API key (free, from https://open.fda.gov/apis/authentication/). Optional. It may instead be sent as the user name of HTTP Basic auth with an empty password."
+   }
+  }
+ },
+ "security": [
+  {
+   "apiKey": []
+  },
+  {}
+ ],
+ "paths": {
+  "/drug/event.json": {
+   "get": {
+    "operationId": "search_drug_event",
+    "summary": "Search drug adverse event reports",
+    "description": "Reports of drug side effects, product use errors, product quality problems and therapeutic failures. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/drug/label.json": {
+   "get": {
+    "operationId": "search_drug_label",
+    "summary": "Search drug product labeling",
+    "description": "Structured product information, including prescribing information, for approved drug products. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/drug/ndc.json": {
+   "get": {
+    "operationId": "search_drug_ndc",
+    "summary": "Search the NDC Directory",
+    "description": "National Drug Code (NDC) Directory: information on drug products by their National Drug Codes. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/drug/enforcement.json": {
+   "get": {
+    "operationId": "search_drug_enforcement",
+    "summary": "Search drug recall enforcement reports",
+    "description": "Drug product recall enforcement reports. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/drug/drugsfda.json": {
+   "get": {
+    "operationId": "search_drug_drugsfda",
+    "summary": "Search Drugs@FDA applications",
+    "description": "Drugs@FDA: most drug products approved since 1939, by application number, with sponsor, products and submissions. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/drug/orangebook.json": {
+   "get": {
+    "operationId": "search_drug_orangebook",
+    "summary": "Search the Orange Book",
+    "description": "Orange Book: approved drug products with therapeutic equivalence evaluations. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/drug/shortages.json": {
+   "get": {
+    "operationId": "search_drug_shortages",
+    "summary": "Search drug shortages",
+    "description": "Drug shortages caused by manufacturing and quality problems, delays or discontinuations. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/device/510k.json": {
+   "get": {
+    "operationId": "search_device_510k",
+    "summary": "Search device 510(k) clearances",
+    "description": "Premarket notifications showing a device is substantially equivalent to a legally marketed device. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/device/classification.json": {
+   "get": {
+    "operationId": "search_device_classification",
+    "summary": "Search device classifications",
+    "description": "Medical device names, product codes, medical specialty panels and device classes. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/device/enforcement.json": {
+   "get": {
+    "operationId": "search_device_enforcement",
+    "summary": "Search device recall enforcement reports",
+    "description": "Medical device product recall enforcement reports. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/device/event.json": {
+   "get": {
+    "operationId": "search_device_event",
+    "summary": "Search device adverse event reports",
+    "description": "Records of serious injuries, deaths, malfunctions and other undesirable effects from medical device use. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/device/pma.json": {
+   "get": {
+    "operationId": "search_device_pma",
+    "summary": "Search device premarket approvals",
+    "description": "Premarket approval (PMA) decisions for Class III medical devices. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/device/recall.json": {
+   "get": {
+    "operationId": "search_device_recall",
+    "summary": "Search device recalls",
+    "description": "Recalls: actions taken to address defective medical devices or devices that pose a health risk. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/device/registrationlisting.json": {
+   "get": {
+    "operationId": "search_device_registrationlisting",
+    "summary": "Search device registrations and listings",
+    "description": "Device manufacturing establishments and the devices made there. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/device/udi.json": {
+   "get": {
+    "operationId": "search_device_udi",
+    "summary": "Search unique device identifiers",
+    "description": "The Global Unique Device Identification Database (GUDID) device records. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/device/covid19serology.json": {
+   "get": {
+    "operationId": "search_device_covid19serology",
+    "summary": "Search COVID-19 serology test evaluations",
+    "description": "Evaluations of serological tests that detect antibodies produced in response to COVID-19. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/food/enforcement.json": {
+   "get": {
+    "operationId": "search_food_enforcement",
+    "summary": "Search food recall enforcement reports",
+    "description": "Food product recall enforcement reports. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/food/event.json": {
+   "get": {
+    "operationId": "search_food_event",
+    "summary": "Search food adverse event reports",
+    "description": "Food and dietary supplement adverse event reports (HFCS reports). Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/animalandveterinary/event.json": {
+   "get": {
+    "operationId": "search_animalandveterinary_event",
+    "summary": "Search animal drug adverse event reports",
+    "description": "Reports of animal drug side effects, product use errors, product quality problems and therapeutic failures. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/tobacco/problem.json": {
+   "get": {
+    "operationId": "search_tobacco_problem",
+    "summary": "Search tobacco problem reports",
+    "description": "Reports on tobacco products that are damaged, defective, contaminated, smell or taste wrong, or cause adverse health effects. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/cosmetic/event.json": {
+   "get": {
+    "operationId": "search_cosmetic_event",
+    "summary": "Search cosmetic adverse event reports",
+    "description": "Cosmetic product adverse event reports. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/other/historicaldocument.json": {
+   "get": {
+    "operationId": "search_other_historicaldocument",
+    "summary": "Search historical FDA documents",
+    "description": "Searchable archive of FDA press releases from 1913 to 2014. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/other/nsde.json": {
+   "get": {
+    "operationId": "search_other_nsde",
+    "summary": "Search NDC SPL data elements",
+    "description": "The NDC SPL Data Elements (NSDE) file. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/other/substance.json": {
+   "get": {
+    "operationId": "search_other_substance",
+    "summary": "Search substance data",
+    "description": "Molecular-level substance information. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/other/unii.json": {
+   "get": {
+    "operationId": "search_other_unii",
+    "summary": "Search UNII ingredient identifiers",
+    "description": "The list of Unique Ingredient Identifiers (UNII) with substance names. Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/transparency/crl.json": {
+   "get": {
+    "operationId": "search_transparency_crl",
+    "summary": "Search Complete Response Letters",
+    "description": "Centralized database of FDA Complete Response Letters (CRLs). Query syntax: search=field:term; join conditions with +AND+ (a plus or space alone means OR); put phrases in double quotes. limit returns up to 1000 records per call (1 if not set); skip pages through results up to 25,000 (skip+limit works only while the result set has at most 26,000 hits). For larger sets, send sort and limit without skip and follow the URL in the Link response header (rel=\"next\"), which carries search_after, until no Link header comes back. count=field returns the most frequent values of that field (up to 1000) instead of records; add .exact to count whole phrases. Limits: 240 requests per minute; 1,000 per day per IP address without a key, 120,000 per day with a key.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "search",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "What to search for, as field:term, e.g. patient.reaction.reactionmeddrapt:\"fatigue\"+AND+occurcountry:\"ca\". Without a field every field is searched. If omitted, all records match. Each endpoint has its own searchable fields."
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field to sort by with :asc or :desc, e.g. receivedate:desc."
+     },
+     {
+      "in": "query",
+      "name": "count",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Field whose unique values are counted across the matching records, e.g. patient.reaction.reactionmeddrapt.exact. Returns the 1000 most frequent values by default."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000
+      },
+      "description": "Maximum number of records to return (or of count terms). Default 1, maximum 1000."
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 25000
+      },
+      "description": "Number of matching records to skip, for paging with limit. Maximum 25000. Cannot be used together with search_after."
+     },
+     {
+      "in": "query",
+      "name": "search_after",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Paging cursor for result sets beyond the skip limit. Do not build it yourself: take it from the next-page URL in the Link response header of the previous call."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,333 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://api.shodan.io",
+  "version": "1.0.0"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "api.shodan.io"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "query",
+  "name": "key"
+ },
+ "documents": [
+  {
+   "key": "GET /shodan/host/{ip}",
+   "searchable": "GET /shodan/host/{ip} Host Information Returns all services that have been found on the given host IP. key history minify ip",
+   "content": "{\"summary\":\"Host Information\",\"description\":\"Returns all services that have been found on the given host IP.\",\"api\":{\"method\":\"GET\",\"path\":\"/shodan/host/{ip}\",\"path_params\":{\"ip\":\"string\"},\"query\":{\"key\":\"string\",\"history?\":\"boolean\",\"minify?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "reads host Information"
+  },
+  {
+   "key": "GET /shodan/host/count",
+   "searchable": "GET /shodan/host/count Search Shodan without Results This method behaves identical to \"/shodan/host/search\" with the only difference that this method does not return any host results, it only returns the total number of results that matched the query and any facet information that was requested. As a result this method does not consume query credits. key query facets",
+   "content": "{\"summary\":\"Search Shodan without Results\",\"description\":\"This method behaves identical to \\\"/shodan/host/search\\\" with the only difference that this method does not return any host results, it only returns the total number of results that matched the query and any facet information that was requested. As a result this method does not consume query credits.\",\"api\":{\"method\":\"GET\",\"path\":\"/shodan/host/count\",\"query\":{\"key\":\"string\",\"query\":\"string\",\"facets?\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches shodan without results"
+  },
+  {
+   "key": "GET /shodan/host/search",
+   "searchable": "GET /shodan/host/search Search Shodan Search Shodan using the same query syntax as the website and use facets to get summary information for different properties.\n\n## **Requirements**\n\nThis method may use API query credits depending on usage. If any of the following criteria are met, your account will be deducted 1 query credit:\n\n1. The search query contains a filter.\n2. Accessing results past the 1st page using the \"page\". For every 100 results past the 1st page 1 query credit is deducted. key query facets page",
+   "content": "{\"summary\":\"Search Shodan\",\"description\":\"Search Shodan using the same query syntax as the website and use facets to get summary information for different properties.\\n\\n## **Requirements**\\n\\nThis method may use API query credits depending on usage. If any of the following criteria are met, your account will be deducted 1 query credit:\\n\\n1. The search query contains a filter.\\n2. Accessing results past the 1st page using the \\\"page\\\". For every 100 results past the 1st page 1 query credit is deducted.\",\"api\":{\"method\":\"GET\",\"path\":\"/shodan/host/search\",\"query\":{\"key\":\"string\",\"query\":\"string\",\"facets?\":\"string\",\"page?\":\"integer\"}}}",
+   "hitl": false,
+   "label": "searches shodan"
+  },
+  {
+   "key": "GET /shodan/host/search/facets",
+   "searchable": "GET /shodan/host/search/facets List all search facets This method returns a list of facets that can be used to get a breakdown of the top values for a property. key",
+   "content": "{\"summary\":\"List all search facets\",\"description\":\"This method returns a list of facets that can be used to get a breakdown of the top values for a property.\",\"api\":{\"method\":\"GET\",\"path\":\"/shodan/host/search/facets\",\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists all search facets"
+  },
+  {
+   "key": "GET /shodan/host/search/filters",
+   "searchable": "GET /shodan/host/search/filters List all filters that can be used when searching This method returns a list of search filters that can be used in the search query. key",
+   "content": "{\"summary\":\"List all filters that can be used when searching\",\"description\":\"This method returns a list of search filters that can be used in the search query.\",\"api\":{\"method\":\"GET\",\"path\":\"/shodan/host/search/filters\",\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists all filters that can be used when searching"
+  },
+  {
+   "key": "GET /shodan/host/search/tokens",
+   "searchable": "GET /shodan/host/search/tokens Break the search query into tokens This method lets you determine which filters are being used by the query string and what parameters were provided to the filters. key query",
+   "content": "{\"summary\":\"Break the search query into tokens\",\"description\":\"This method lets you determine which filters are being used by the query string and what parameters were provided to the filters.\",\"api\":{\"method\":\"GET\",\"path\":\"/shodan/host/search/tokens\",\"query\":{\"key\":\"string\",\"query\":\"string\"}}}",
+   "hitl": false,
+   "label": "breaks the search query into tokens"
+  },
+  {
+   "key": "GET /shodan/ports",
+   "searchable": "GET /shodan/ports List all ports that Shodan is crawling on the Internet. This method returns a list of port numbers that the crawlers are looking for. key",
+   "content": "{\"summary\":\"List all ports that Shodan is crawling on the Internet.\",\"description\":\"This method returns a list of port numbers that the crawlers are looking for.\",\"api\":{\"method\":\"GET\",\"path\":\"/shodan/ports\",\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists all ports that Shodan is crawling on the Internet"
+  },
+  {
+   "key": "GET /shodan/protocols",
+   "searchable": "GET /shodan/protocols List all protocols that can be used when performing on-demand Internet scans via Shodan This method returns an object containing all the protocols that can be used when launching an Internet scan. key",
+   "content": "{\"summary\":\"List all protocols that can be used when performing on-demand Internet scans via Shodan\",\"description\":\"This method returns an object containing all the protocols that can be used when launching an Internet scan.\",\"api\":{\"method\":\"GET\",\"path\":\"/shodan/protocols\",\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists all protocols that can be used when performing on-demand Internet scans via Shodan"
+  },
+  {
+   "key": "POST /shodan/scan",
+   "searchable": "POST /shodan/scan Request Shodan to crawl an IP/ netblock Use this method to request Shodan to crawl a network.\n\n## **Requirements**\n\nThis method uses API scan credits: 1 IP consumes 1 scan credit. You must have a paid API plan (either one-time payment or subscription) in order to use this method. key ips",
+   "content": "{\"summary\":\"Request Shodan to crawl an IP/ netblock\",\"description\":\"Use this method to request Shodan to crawl a network.\\n\\n## **Requirements**\\n\\nThis method uses API scan credits: 1 IP consumes 1 scan credit. You must have a paid API plan (either one-time payment or subscription) in order to use this method.\",\"api\":{\"method\":\"POST\",\"path\":\"/shodan/scan\",\"query\":{\"key\":\"string\"},\"body\":{\"ips?\":\"number\"}}}",
+   "hitl": true,
+   "label": "requests shodan to crawl an IP/ netblock"
+  },
+  {
+   "key": "POST /shodan/scan/internet",
+   "searchable": "POST /shodan/scan/internet Crawl the Internet for a specific port and protocol using Shodan Use this method to request Shodan to crawl the Internet for a specific port.\n\n## **Requirements**\n\nThis method is restricted to security researchers and companies with a Shodan Enterprise Data license. To apply for access to this method as a researcher, please email [jmath@shodan.io](mailto:jmath@shodan.io) with information about your project. Access is restricted to prevent abuse. key port protocol",
+   "content": "{\"summary\":\"Crawl the Internet for a specific port and protocol using Shodan\",\"description\":\"Use this method to request Shodan to crawl the Internet for a specific port.\\n\\n## **Requirements**\\n\\nThis method is restricted to security researchers and companies with a Shodan Enterprise Data license. To apply for access to this method as a researcher, please email [jmath@shodan.io](mailto:jmath@shodan.io) with information about your project. Access is restricted to prevent abuse.\",\"api\":{\"method\":\"POST\",\"path\":\"/shodan/scan/internet\",\"query\":{\"key\":\"string\"},\"body\":{\"port?\":\"integer\",\"protocol?\":\"string\"}}}",
+   "hitl": true,
+   "label": "crawls the Internet for a specific port and protocol using Shodan"
+  },
+  {
+   "key": "GET /shodan/scans",
+   "searchable": "GET /shodan/scans Get list of all the created scans Returns a listing of all the on-demand scans that are currently active on the account. key",
+   "content": "{\"summary\":\"Get list of all the created scans\",\"description\":\"Returns a listing of all the on-demand scans that are currently active on the account.\",\"api\":{\"method\":\"GET\",\"path\":\"/shodan/scans\",\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets list of all the created scans"
+  },
+  {
+   "key": "GET /shodan/scans/{id}",
+   "searchable": "GET /shodan/scans/{id} Get the status of a scan request Check the progress of a previously submitted scan request. Possible values for the status are:\n\n- SUBMITTING\n- QUEUE\n- PROCESSING\n- DONE key id",
+   "content": "{\"summary\":\"Get the status of a scan request\",\"description\":\"Check the progress of a previously submitted scan request. Possible values for the status are:\\n\\n- SUBMITTING\\n- QUEUE\\n- PROCESSING\\n- DONE\",\"api\":{\"method\":\"GET\",\"path\":\"/shodan/scans/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the status of a scan request"
+  },
+  {
+   "key": "POST /shodan/alert",
+   "searchable": "POST /shodan/alert Create an alert to monitor a network range Use this method to create a network alert for a defined IP/ netblock which can be used to subscribe to changes/ events that are discovered within that range.\n\n## **Parameters**\n\nThe alert is created by sending a JSON encoded object that has the structure:\n\n``` json\n{\n    \"name\": {name},\n    \"filters\": {\n        \"ip\": {ip},\n    },\n    \"expires\": {expires},\n}\n```\n\n- **name:** \\[String\\] The name to describe the network alert.\n- **filters:** \\[Object\\] An object specifying the criteria that an alert should trigger. The only supported option at the moment is the \"ip\" filter.\n- **filters.ip:** \\[String\\] A list of IPs or network ranges defined using CIDR notation.\n- **expires (optional):** \\[Integer\\] Number of seconds that the alert should be active. key",
+   "content": "{\"summary\":\"Create an alert to monitor a network range\",\"description\":\"Use this method to create a network alert for a defined IP/ netblock which can be used to subscribe to changes/ events that are discovered within that range.\\n\\n## **Parameters**\\n\\nThe alert is created by sending a JSON encoded object that has the structure:\\n\\n``` json\\n{\\n    \\\"name\\\": {name},\\n    \\\"filters\\\": {\\n        \\\"ip\\\": {ip},\\n    },\\n    \\\"expires\\\": {expires},\\n}\\n```\\n\\n- **name:** \\\\[String\\\\] The name to describe the network alert.\\n- **filters:** \\\\[Object\\\\] An object specifying the criteria that an alert should trigger. The only supported option at the moment is the \\\"ip\\\" filter.\\n- **filters.ip:** \\\\[String\\\\] A list of IPs or network ranges defined using CIDR notation.\\n- **expires (optional):** \\\\[Integer\\\\] Number of seconds that the alert should be active.\",\"api\":{\"method\":\"POST\",\"path\":\"/shodan/alert\",\"query\":{\"key\":\"string\"},\"body\":{}}}",
+   "hitl": true,
+   "label": "creates an alert to monitor a network range"
+  },
+  {
+   "key": "GET /shodan/alert/{id}/info",
+   "searchable": "GET /shodan/alert/{id}/info Get the details for a network alert Returns the information about a specific network alert. key id",
+   "content": "{\"summary\":\"Get the details for a network alert\",\"description\":\"Returns the information about a specific network alert.\",\"api\":{\"method\":\"GET\",\"path\":\"/shodan/alert/{id}/info\",\"path_params\":{\"id\":\"string\"},\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the details for a network alert"
+  },
+  {
+   "key": "POST /shodan/alert/{id}",
+   "searchable": "POST /shodan/alert/{id} Edit the networks monitored in an alert Use this method to edit a network alert with a new list of IPs/ networks to keep track of.\n\n## **Parameters**\n\nThe alert is edited by sending a JSON encoded object that has the structure:\n\n``` json\n{\n    \"filters\": {\n        \"ip\": {ip},\n    },\n}\n```\n\n- **filters:** \\[Object\\] An object specifying the criteria that an alert should trigger. The only supported option at the moment is the \"ip\" filter.\n- **filters.ip:** \\[String\\] A list of IPs or network ranges defined using CIDR notation. key id",
+   "content": "{\"summary\":\"Edit the networks monitored in an alert\",\"description\":\"Use this method to edit a network alert with a new list of IPs/ networks to keep track of.\\n\\n## **Parameters**\\n\\nThe alert is edited by sending a JSON encoded object that has the structure:\\n\\n``` json\\n{\\n    \\\"filters\\\": {\\n        \\\"ip\\\": {ip},\\n    },\\n}\\n```\\n\\n- **filters:** \\\\[Object\\\\] An object specifying the criteria that an alert should trigger. The only supported option at the moment is the \\\"ip\\\" filter.\\n- **filters.ip:** \\\\[String\\\\] A list of IPs or network ranges defined using CIDR notation.\",\"api\":{\"method\":\"POST\",\"path\":\"/shodan/alert/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"key\":\"string\"},\"body\":{}}}",
+   "hitl": true,
+   "label": "edits the networks monitored in an alert"
+  },
+  {
+   "key": "DELETE /shodan/alert/{id}",
+   "searchable": "DELETE /shodan/alert/{id} Delete an alert Remove the specified network alert. key id",
+   "content": "{\"summary\":\"Delete an alert\",\"description\":\"Remove the specified network alert.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/shodan/alert/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"key\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes an alert"
+  },
+  {
+   "key": "GET /shodan/alert/info",
+   "searchable": "GET /shodan/alert/info Get a list of all the created alerts Returns a listing of all the network alerts that are currently active on the account. key",
+   "content": "{\"summary\":\"Get a list of all the created alerts\",\"description\":\"Returns a listing of all the network alerts that are currently active on the account.\",\"api\":{\"method\":\"GET\",\"path\":\"/shodan/alert/info\",\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of all the created alerts"
+  },
+  {
+   "key": "GET /shodan/alert/triggers",
+   "searchable": "GET /shodan/alert/triggers Get a list of available triggers Returns a list of all the triggers that can be enabled on network alerts. key",
+   "content": "{\"summary\":\"Get a list of available triggers\",\"description\":\"Returns a list of all the triggers that can be enabled on network alerts.\",\"api\":{\"method\":\"GET\",\"path\":\"/shodan/alert/triggers\",\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of available triggers"
+  },
+  {
+   "key": "PUT /shodan/alert/{id}/trigger/{trigger}",
+   "searchable": "PUT /shodan/alert/{id}/trigger/{trigger} Enable a trigger Get notifications when the specified trigger is met. key id trigger",
+   "content": "{\"summary\":\"Enable a trigger\",\"description\":\"Get notifications when the specified trigger is met.\",\"api\":{\"method\":\"PUT\",\"path\":\"/shodan/alert/{id}/trigger/{trigger}\",\"path_params\":{\"id\":\"string\",\"trigger\":\"string\"},\"query\":{\"key\":\"string\"}}}",
+   "hitl": true,
+   "label": "enables a trigger"
+  },
+  {
+   "key": "DELETE /shodan/alert/{id}/trigger/{trigger}",
+   "searchable": "DELETE /shodan/alert/{id}/trigger/{trigger} Disable a trigger Stop getting notifications for the specified trigger. key id trigger",
+   "content": "{\"summary\":\"Disable a trigger\",\"description\":\"Stop getting notifications for the specified trigger.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/shodan/alert/{id}/trigger/{trigger}\",\"path_params\":{\"id\":\"string\",\"trigger\":\"string\"},\"query\":{\"key\":\"string\"}}}",
+   "hitl": true,
+   "label": "disables a trigger"
+  },
+  {
+   "key": "PUT /shodan/alert/{id}/trigger/{trigger}/ignore/{service}",
+   "searchable": "PUT /shodan/alert/{id}/trigger/{trigger}/ignore/{service} Add to Whitelist Ignore the specified service when it is matched for the trigger. key id trigger service",
+   "content": "{\"summary\":\"Add to Whitelist\",\"description\":\"Ignore the specified service when it is matched for the trigger.\",\"api\":{\"method\":\"PUT\",\"path\":\"/shodan/alert/{id}/trigger/{trigger}/ignore/{service}\",\"path_params\":{\"id\":\"string\",\"trigger\":\"string\",\"service\":\"number\"},\"query\":{\"key\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds to Whitelist"
+  },
+  {
+   "key": "DELETE /shodan/alert/{id}/trigger/{trigger}/ignore/{service}",
+   "searchable": "DELETE /shodan/alert/{id}/trigger/{trigger}/ignore/{service} Remove from Whitelist Start getting notifications again for the specified trigger. key id trigger service",
+   "content": "{\"summary\":\"Remove from Whitelist\",\"description\":\"Start getting notifications again for the specified trigger.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/shodan/alert/{id}/trigger/{trigger}/ignore/{service}\",\"path_params\":{\"id\":\"string\",\"trigger\":\"string\",\"service\":\"number\"},\"query\":{\"key\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes from Whitelist"
+  },
+  {
+   "key": "PUT /shodan/alert/{id}/notifier/{notifier_id}",
+   "searchable": "PUT /shodan/alert/{id}/notifier/{notifier_id} Add the notifier to the alert Add the specified notifier to the network alert. Notifications are only sent if triggers have also been enabled. For each created user, there is a **default** notifier which will sent via email. key id notifier_id",
+   "content": "{\"summary\":\"Add the notifier to the alert\",\"description\":\"Add the specified notifier to the network alert. Notifications are only sent if triggers have also been enabled. For each created user, there is a **default** notifier which will sent via email.\",\"api\":{\"method\":\"PUT\",\"path\":\"/shodan/alert/{id}/notifier/{notifier_id}\",\"path_params\":{\"id\":\"string\",\"notifier_id\":\"string\"},\"query\":{\"key\":\"string\"}}}",
+   "hitl": true,
+   "label": "adds the notifier to the alert"
+  },
+  {
+   "key": "DELETE /shodan/alert/{id}/notifier/{notifier_id}",
+   "searchable": "DELETE /shodan/alert/{id}/notifier/{notifier_id} Remove the notifier from the alert Remove the notification service from the alert. Notifications are only sent if triggers have also been enabled. key id notifier_id",
+   "content": "{\"summary\":\"Remove the notifier from the alert\",\"description\":\"Remove the notification service from the alert. Notifications are only sent if triggers have also been enabled.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/shodan/alert/{id}/notifier/{notifier_id}\",\"path_params\":{\"id\":\"string\",\"notifier_id\":\"string\"},\"query\":{\"key\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes the notifier from the alert"
+  },
+  {
+   "key": "GET /notifier",
+   "searchable": "GET /notifier List all user-created notifiers Get a list of all the notifiers that the user has created. key",
+   "content": "{\"summary\":\"List all user-created notifiers\",\"description\":\"Get a list of all the notifiers that the user has created.\",\"api\":{\"method\":\"GET\",\"path\":\"/notifier\",\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists all user-created notifiers"
+  },
+  {
+   "key": "POST /notifier",
+   "searchable": "POST /notifier Create a new notification service for the user Use this method to create a new notification service endpoint that Shodan services can send notifications through. key provider description to",
+   "content": "{\"summary\":\"Create a new notification service for the user\",\"description\":\"Use this method to create a new notification service endpoint that Shodan services can send notifications through.\",\"api\":{\"method\":\"POST\",\"path\":\"/notifier\",\"query\":{\"key\":\"string\"},\"body\":{\"provider?\":\"string\",\"description?\":\"string\",\"to?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates a new notification service for the user"
+  },
+  {
+   "key": "GET /notifier/provider",
+   "searchable": "GET /notifier/provider List of available notification providers Get a list of all the notification providers that are available and the parameters to submit when creating them. key",
+   "content": "{\"summary\":\"List of available notification providers\",\"description\":\"Get a list of all the notification providers that are available and the parameters to submit when creating them.\",\"api\":{\"method\":\"GET\",\"path\":\"/notifier/provider\",\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists of available notification providers"
+  },
+  {
+   "key": "GET /notifier/{id}",
+   "searchable": "GET /notifier/{id} Get information about a notifier Use this method to create a new notification service endpoint that Shodan services can send notifications through. key id",
+   "content": "{\"summary\":\"Get information about a notifier\",\"description\":\"Use this method to create a new notification service endpoint that Shodan services can send notifications through.\",\"api\":{\"method\":\"GET\",\"path\":\"/notifier/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets information about a notifier"
+  },
+  {
+   "key": "PUT /notifier/{id}",
+   "searchable": "PUT /notifier/{id} Edit a notifier Use this method to update the parameters of a notifier. key id to",
+   "content": "{\"summary\":\"Edit a notifier\",\"description\":\"Use this method to update the parameters of a notifier.\",\"api\":{\"method\":\"PUT\",\"path\":\"/notifier/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"key\":\"string\"},\"body\":{\"to?\":\"string\"}}}",
+   "hitl": true,
+   "label": "edits a notifier"
+  },
+  {
+   "key": "DELETE /notifier/{id}",
+   "searchable": "DELETE /notifier/{id} Delete a notification service Remove the notification service created for the user. key id",
+   "content": "{\"summary\":\"Delete a notification service\",\"description\":\"Remove the notification service created for the user.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/notifier/{id}\",\"path_params\":{\"id\":\"string\"},\"query\":{\"key\":\"string\"}}}",
+   "hitl": true,
+   "label": "deletes a notification service"
+  },
+  {
+   "key": "GET /shodan/query",
+   "searchable": "GET /shodan/query List the saved search queries Use this method to obtain a list of search queries that users have saved in Shodan. key",
+   "content": "{\"summary\":\"List the saved search queries\",\"description\":\"Use this method to obtain a list of search queries that users have saved in Shodan.\",\"api\":{\"method\":\"GET\",\"path\":\"/shodan/query\",\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the saved search queries"
+  },
+  {
+   "key": "GET /shodan/query/search",
+   "searchable": "GET /shodan/query/search Search the directory of saved search queries Use this method to search the directory of search queries that users have saved in Shodan. key query",
+   "content": "{\"summary\":\"Search the directory of saved search queries\",\"description\":\"Use this method to search the directory of search queries that users have saved in Shodan.\",\"api\":{\"method\":\"GET\",\"path\":\"/shodan/query/search\",\"query\":{\"key\":\"string\",\"query\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches the directory of saved search queries"
+  },
+  {
+   "key": "GET /shodan/query/tags",
+   "searchable": "GET /shodan/query/tags List the most popular tags Use this method to obtain a list of popular tags for the saved search queries in Shodan. key",
+   "content": "{\"summary\":\"List the most popular tags\",\"description\":\"Use this method to obtain a list of popular tags for the saved search queries in Shodan.\",\"api\":{\"method\":\"GET\",\"path\":\"/shodan/query/tags\",\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the most popular tags"
+  },
+  {
+   "key": "GET /shodan/data",
+   "searchable": "GET /shodan/data Get a list of available datasets Use this method to see a list of the datasets that are available for download. key",
+   "content": "{\"summary\":\"Get a list of available datasets\",\"description\":\"Use this method to see a list of the datasets that are available for download.\",\"api\":{\"method\":\"GET\",\"path\":\"/shodan/data\",\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets a list of available datasets"
+  },
+  {
+   "key": "GET /shodan/data/{dataset}",
+   "searchable": "GET /shodan/data/{dataset} List the files for a dataset Get a list of files that are available for download from the provided dataset. key dataset",
+   "content": "{\"summary\":\"List the files for a dataset\",\"description\":\"Get a list of files that are available for download from the provided dataset.\",\"api\":{\"method\":\"GET\",\"path\":\"/shodan/data/{dataset}\",\"path_params\":{\"dataset\":\"string\"},\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "lists the files for a dataset"
+  },
+  {
+   "key": "GET /org",
+   "searchable": "GET /org General Information Get information about your organization such as the list of its members, upgrades, authorized domains and more. key",
+   "content": "{\"summary\":\"General Information\",\"description\":\"Get information about your organization such as the list of its members, upgrades, authorized domains and more.\",\"api\":{\"method\":\"GET\",\"path\":\"/org\",\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads general Information"
+  },
+  {
+   "key": "PUT /org/member/{user}",
+   "searchable": "PUT /org/member/{user} Add a new member Add a Shodan user to the organization and upgrade them. key notify user",
+   "content": "{\"summary\":\"Add a new member\",\"description\":\"Add a Shodan user to the organization and upgrade them.\",\"api\":{\"method\":\"PUT\",\"path\":\"/org/member/{user}\",\"path_params\":{\"user\":\"string\"},\"query\":{\"key\":\"string\",\"notify?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "adds a new member"
+  },
+  {
+   "key": "DELETE /org/member/{user}",
+   "searchable": "DELETE /org/member/{user} Remove a member Remove and downgrade the provided member from the organization. key user",
+   "content": "{\"summary\":\"Remove a member\",\"description\":\"Remove and downgrade the provided member from the organization.\",\"api\":{\"method\":\"DELETE\",\"path\":\"/org/member/{user}\",\"path_params\":{\"user\":\"string\"},\"query\":{\"key\":\"string\"}}}",
+   "hitl": true,
+   "label": "removes a member"
+  },
+  {
+   "key": "GET /account/profile",
+   "searchable": "GET /account/profile Account Methods Returns information about the Shodan account linked to this API key. key",
+   "content": "{\"summary\":\"Account Methods\",\"description\":\"Returns information about the Shodan account linked to this API key.\",\"api\":{\"method\":\"GET\",\"path\":\"/account/profile\",\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads account Methods"
+  },
+  {
+   "key": "GET /dns/domain/{domain}",
+   "searchable": "GET /dns/domain/{domain} Domain Information Get all the subdomains and other DNS entries for the given domain. Uses 1 query credit per lookup. key domain",
+   "content": "{\"summary\":\"Domain Information\",\"description\":\"Get all the subdomains and other DNS entries for the given domain. Uses 1 query credit per lookup.\",\"api\":{\"method\":\"GET\",\"path\":\"/dns/domain/{domain}\",\"path_params\":{\"domain\":\"string\"},\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads domain Information"
+  },
+  {
+   "key": "GET /dns/resolve",
+   "searchable": "GET /dns/resolve DNS Lookup Look up the IP address for the provided list of hostnames. key hostnames",
+   "content": "{\"summary\":\"DNS Lookup\",\"description\":\"Look up the IP address for the provided list of hostnames.\",\"api\":{\"method\":\"GET\",\"path\":\"/dns/resolve\",\"query\":{\"key\":\"string\",\"hostnames?\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads DNS Lookup"
+  },
+  {
+   "key": "GET /dns/reverse",
+   "searchable": "GET /dns/reverse Reverse DNS Lookup Look up the hostnames that have been defined for the given list of IP addresses. key ips",
+   "content": "{\"summary\":\"Reverse DNS Lookup\",\"description\":\"Look up the hostnames that have been defined for the given list of IP addresses.\",\"api\":{\"method\":\"GET\",\"path\":\"/dns/reverse\",\"query\":{\"key\":\"string\",\"ips?\":\"number\"}}}",
+   "hitl": false,
+   "label": "reverses DNS Lookup"
+  },
+  {
+   "key": "GET /tools/httpheaders",
+   "searchable": "GET /tools/httpheaders HTTP Headers Shows the HTTP headers that your client sends when connecting to a webserver. key",
+   "content": "{\"summary\":\"HTTP Headers\",\"description\":\"Shows the HTTP headers that your client sends when connecting to a webserver.\",\"api\":{\"method\":\"GET\",\"path\":\"/tools/httpheaders\",\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads HTTP Headers"
+  },
+  {
+   "key": "GET /tools/myip",
+   "searchable": "GET /tools/myip My IP Address Get your current IP address as seen from the Internet. key",
+   "content": "{\"summary\":\"My IP Address\",\"description\":\"Get your current IP address as seen from the Internet.\",\"api\":{\"method\":\"GET\",\"path\":\"/tools/myip\",\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads my IP Address"
+  },
+  {
+   "key": "GET /api-info",
+   "searchable": "GET /api-info API Plan Information Returns information about the API plan belonging to the given API key. key",
+   "content": "{\"summary\":\"API Plan Information\",\"description\":\"Returns information about the API plan belonging to the given API key.\",\"api\":{\"method\":\"GET\",\"path\":\"/api-info\",\"query\":{\"key\":\"string\"}}}",
+   "hitl": false,
+   "label": "reads API plan information"
+  }
+ ]
+}

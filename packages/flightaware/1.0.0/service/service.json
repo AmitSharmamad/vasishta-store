@@ -1,0 +1,424 @@
+{
+ "config": {
+  "tool": "rest",
+  "url": "https://aeroapi.flightaware.com/aeroapi",
+  "version": "4.17.1"
+ },
+ "auth": {
+  "allowed_hosts": [
+   "aeroapi.flightaware.com"
+  ],
+  "allowed_headers": [],
+  "type": "key",
+  "place": "header",
+  "name": "x-apikey"
+ },
+ "documents": [
+  {
+   "key": "GET /flights/search",
+   "searchable": "GET /flights/search Search for flights Search for airborne flights by matching against various parameters including\ngeospatial data. Uses a simplified query syntax compared to\n/flights/search/advanced.\n query max_pages cursor",
+   "content": "{\"summary\":\"Search for flights\",\"description\":\"Search for airborne flights by matching against various parameters including\\ngeospatial data. Uses a simplified query syntax compared to\\n/flights/search/advanced.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/flights/search\",\"query\":{\"query?\":\"string\",\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches for flights"
+  },
+  {
+   "key": "GET /flights/search/positions",
+   "searchable": "GET /flights/search/positions Search for flight positions Returns flight positions based on geospatial search parameters.  This\nallows you to locate flights that have ever flown within a specific a\nlatitude/longitude box, groundspeed, and altitude. It takes search\nterms in a single string comprising of {operator key value} elements\nand returns an array of flight structures. Each search term must be\nenclosed in curly braces. Multiple search terms can be combined in an\nimplicit boolean \"and\" by separating the terms with at least one space.\nThis function only searches flight data representing approximately the\nlast 24 hours.\n\nThe supported operators include (note that operators take different numbers of arguments):\n\n* false - results must have the specified boolean key set to a value of false. Example: {false preferred}\n* true - results must have the specified boolean key set to a value of true. Example: {true preferred}\n* null - results must have the specified key set to a null value. Example: {null waypoints}\n* notnull - results must have the specified key not set to a null value. Example: {notnull aircraftType}\n* = - results must have a key that exactly matches the specified value. Example: {= fp C172}\n* != - results must have a key that must not match the specified value. Example: {!= prefix H}\n* < - results must have a key that is lexicographically less-than a specified value. Example: {< arrivalTime 1276811040}\n* \\> - results must have a key that is lexicographically greater-than a specified value. Example: {> speed 500}\n* <= - results must have a key that is lexicographically less-than-or-equal-to a specified value. Example: {<= alt 8000}\n* \\>= - results must have a key that is lexicographically greater-than-or-equal-to a specified value.\n* match - results must have a key that matches against a case-insensitive wildcard pattern. Example: {match ident AAL*}\n* notmatch - results must have a key that does not match against a case-insensitive wildcard pattern. Example: {notmatch aircraftType B76*}\n* range - results must have a key that is numerically between the two specified values. Example: {range alt 8000 20000}\n* in - results must have a key that exactly matches one of the specified values. Example: {in orig {KLAX KBUR KSNA KLGB}}\n\nThe supported key names include (note that not all of these key names are returned in the result structure, and some have slightly different names):\n\n* alt - Altitude, measured in hundreds of feet or Flight Level.\n* altChange - a one-character code indicating the change in altitude.\n* cid - a three-character cid code\n* clock - UNIX epoch timestamp seconds since 1970\n* fp - unique identifier assigned by FlightAware for this flight, aka fa_flight_id.\n* gs - ground speed, measured in kts.\n* lat - latitude of the reported position.\n* lon - longitude of the reported position\n* updateType - source of the last reported position (P=projected, O=oceanic, Z=radar, A=ADS-B, M=multilateration, D=datalink, X=surface and near surface (ADS-B and ASDE-X), S=space-based)\n query unique_flights max_pages cursor",
+   "content": "{\"summary\":\"Search for flight positions\",\"description\":\"Returns flight positions based on geospatial search parameters.  This\\nallows you to locate flights that have ever flown within a specific a\\nlatitude/longitude box, groundspeed, and altitude. It takes search\\nterms in a single string comprising of {operator key value} elements\\nand returns an array of flight structures. Each search term must be\\nenclosed in curly braces. Multiple search terms can be combined in an\\nimplicit boolean \\\"and\\\" by separating the terms with at least one space.\\nThis function only searches flight data representing approximately the\\nlast 24 hours.\\n\\nThe supported operators include (note that operators take different numbers of arguments):\\n\\n* false - results must have the specified boolean key set to a value of false. Example: {false preferred}\\n* true - results must have the specified boolean key set to a value of true. Example: {true preferred}\\n* null - results must have the specified key set to a null value. Example: {null waypoints}\\n* notnull - results must have the specified key not set to a null value. Example: {notnull aircraftType}\\n* = - results must have a key that exactly matches the specified value. Example: {= fp C172}\\n* != - results must have a key that must not match the specified value. Example: {!= prefix H}\\n* < - results must have a key that is lexicographically less-than a specified value. Example: {< arrivalTime 1276811040}\\n* \\\\> - results must have a key that is lexicographically greater-than a specified value. Example: {> speed 500}\\n* <= - results must have a key that is lexicographically less-than-or-equal-to a specified value. Example: {<= alt 8000}\\n* \\\\>= - results must have a key that is lexicographically greater-than-or-equal-to a specified value.\\n* match - results must have a key that matches against a case-insensitive wildcard pattern. Example: {match ident AAL*}\\n* notmatch - results must have a key that does not match against a case-insensitive wildcard pattern. Example: {notmatch aircraftType B76*}\\n* range - results must have a key that is numerically between the two specified values. Example: {range alt 8000 20000}\\n* in - results must have a key that exactly matches one of the specified values. Example: {in orig {KLAX KBUR KSNA KLGB}}\\n\\nThe supported key names include (note that not all of these key names are returned in the result structure, and some have slightly different names):\\n\\n* alt - Altitude, measured in hundreds of feet or Flight Level.\\n* altChange - a one-character code indicating the change in altitude.\\n* cid - a three-character cid code\\n* clock - UNIX epoch timestamp seconds since 1970\\n* fp - unique identifier assigned by FlightAware for this flight, aka fa_flight_id.\\n* gs - ground speed, measured in kts.\\n* lat - latitude of the reported position.\\n* lon - longitude of the reported position\\n* updateType - source of the last reported position (P=projected, O=oceanic, Z=radar, A=ADS-B, M=multilateration, D=datalink, X=surface and near surface (ADS-B and ASDE-X), S=space-based)\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/flights/search/positions\",\"query\":{\"query?\":\"string\",\"unique_flights?\":\"boolean\",\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches for flight positions"
+  },
+  {
+   "key": "GET /flights/search/count",
+   "searchable": "GET /flights/search/count Get count of flights matching search parameters Full search query documentation is available at the /flights/search\nendpoint.\n query",
+   "content": "{\"summary\":\"Get count of flights matching search parameters\",\"description\":\"Full search query documentation is available at the /flights/search\\nendpoint.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/flights/search/count\",\"query\":{\"query?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets count of flights matching search parameters"
+  },
+  {
+   "key": "GET /flights/search/advanced",
+   "searchable": "GET /flights/search/advanced Search for flights using advanced syntax Returns currently or recently airborne flights based on geospatial\nsearch parameters.\n\nQuery parameters include a latitude/longitude box, aircraft ident with\nwildcards, type with wildcards, prefix, origin airport,\ndestination airport, origin or destination airport, groundspeed, and\naltitude. It takes search terms in a single string comprising of\n{operator key value} elements and returns an array of flight\nstructures. Each search term must be enclosed in curly braces. Multiple\nsearch terms can be combined in an implicit boolean \"and\" by separating\nthe terms with at least one space. This function only searches flight\ndata representing approximately the last 24 hours. Codeshares and\nalternate idents are NOT searched when matching against the ident key.\n\nThe supported operators include (note that operators take different numbers of arguments):\n\n* false - results must have the specified boolean key set to a value of false. Example: {false arrived}\n* true - results must have the specified boolean key set to a value of true. Example: {true lifeguard}\n* null - results must have the specified key set to a null value. Example: {null waypoints}\n* notnull - results must have the specified key not set to a null value. Example: {notnull aircraftType}\n* = - results must have a key that exactly matches the specified value. Example: {= aircraftType C172}\n* != - results must have a key that must not match the specified value. Example: {!= prefix H}\n* < - results must have a key that is lexicographically less-than a specified value. Example: {< arrivalTime 1276811040}\n* \\> - results must have a key that is lexicographically greater-than a specified value. Example: {> speed 500}\n* <= - results must have a key that is lexicographically less-than-or-equal-to a specified value. Example: {<= alt 8000}\n* \\>= - results must have a key that is lexicographically greater-than-or-equal-to a specified value.\n* match - results must have a key that matches against a case-insensitive wildcard pattern. Example: {match ident AAL*}\n* notmatch - results must have a key that does not match against a case-insensitive wildcard pattern. Example: {notmatch aircraftType B76*}\n* range - results must have a key that is numerically between the two specified values. Example: {range alt 8000 20000}\n* in - results must have a key that exactly matches one of the specified values. Example: {in orig {KLAX KBUR KSNA KLGB}}\n* orig_or_dest - results must have either the origin or destination key exactly match one of the specified values. Example: {orig_or_dest {KLAX KBUR KSNA KLGB}}\n* airline - results will only include airline flight if the argument is 1, or will only include GA flights if the argument is 0. Example: {airline 1}\n* aircraftType - results must have an aircraftType key that matches one of the specified case-insensitive wildcard patterns. Example: {aircraftType {B76* B77*}}\n* ident - results must have an ident key that matches one of the specified case-insensitive wildcard patterns. Example: {ident {N123* N456* AAL* UAL*}}\n* ident_or_reg - results must have an ident key or was known to be operated by an aircraft registration that matches one of the specified case-insensitive wildcard patterns. Example: {ident_or_reg {N123* N456* AAL* UAL*}}\n\nThe supported key names include (note that not all of these key names are returned in the result structure, and some have slightly different names):\n\n* actualDepartureTime - Actual time of departure, or null if not departed yet. UNIX epoch timestamp seconds since 1970\n* aircraftType - aircraft type ID (for example: B763)\n* alt - altitude at last reported position (hundreds of feet or Flight Level)\n* altChange - altitude change indication (for example: \"C\" if climbing, \"D\" if descending, and empty if it is level)\n* arrivalTime - Actual time of arrival, or null if not arrived yet. UNIX epoch timestamp seconds since 1970\n* arrived - true if the flight has arrived at its destination.\n* cancelled - true if the flight has been cancelled. The meaning of cancellation is that the flight is no longer being tracked by FlightAware. There are a number of reasons a flight may be cancelled including cancellation by the airline, but that will not always be the case.\n* cdt - Controlled Departure Time, set if there is a ground hold on the flight. UNIX epoch timestamp seconds since 1970\n* clock - Time of last received position. UNIX epoch timestamp seconds since 1970\n* cta - Controlled Time of Arrival, set if there is a ground hold on the flight. UNIX epoch timestamp seconds since 1970\n* dest - ICAO airport code of destination (for example: KLAX)\n* edt - Estimated Departure Time. Epoch timestamp seconds since 1970\n* eta - Estimated Time of Arrival. Epoch timestamp seconds since 1970\n* fdt - Field Departure Time. UNIX epoch timestamp seconds since 1970\n* firstPositionTime - Time when first reported position was received, or 0 if no position has been received yet. Epoch timestamp seconds since 1970\n* fixes - intersections and/or VORs along the route (for example: SLS AMERO ARTOM VODIR NOTOS ULAPA ACA NUXCO OLULA PERAS ALIPO UPN GDL KEDMA BRISA CUL PERTI CEN PPE ALTAR ASUTA JLI RONLD LAADY WYVIL OLDEE RAL PDZ ARNES BASET WELLZ CIVET)\n* fp - unique identifier assigned by FlightAware for this flight, aka fa_flight_id.\n* gs - ground speed at last reported position, in kts.\n* heading - direction of travel at last reported position.\n* hiLat - highest latitude travelled by flight.\n* hiLon - highest longitude travelled by flight.\n* ident - flight identifier or registration of aircraft.\n* lastPositionTime - Time when last reported position was received, or 0 if no position has been received yet. Epoch timestamp seconds since 1970.\n* lat - latitude of last reported position.\n* lifeguard - true if a \"lifeguard\" rescue flight.\n* lon - longitude of last reported position.\n* lowLat - lowest latitude travelled by flight.\n* lowLon - lowest longitude travelled by flight.\n* ogta - Original Time of Arrival. UNIX epoch timestamp seconds since 1970\n* ogtd - Original Time of Departure. UNIX epoch timestamp seconds since 1970\n* orig - ICAO airport code of origin (for example: KIAH)\n* physClass - physical class (for example: J is jet)\n* prefix - A one or two character identifier prefix code (common values: G or GG Medevac, L Lifeguard, A Air Taxi, H Heavy, M Medium).\n* speed - ground speed, in kts.\n* status - Single letter code for current flight status, can be S Scheduled, F Filed, A Active, Z Completed, or X Cancelled.\n* updateType - data source of last position (P=projected, O=oceanic, Z=radar, A=ADS-B, M=multilateration, D=datalink, X=surface and near surface (ADS-B and ASDE-X), S=space-based).\n* waypoints - all of the intersections and VORs comprising the route\n query max_pages cursor",
+   "content": "{\"summary\":\"Search for flights using advanced syntax\",\"description\":\"Returns currently or recently airborne flights based on geospatial\\nsearch parameters.\\n\\nQuery parameters include a latitude/longitude box, aircraft ident with\\nwildcards, type with wildcards, prefix, origin airport,\\ndestination airport, origin or destination airport, groundspeed, and\\naltitude. It takes search terms in a single string comprising of\\n{operator key value} elements and returns an array of flight\\nstructures. Each search term must be enclosed in curly braces. Multiple\\nsearch terms can be combined in an implicit boolean \\\"and\\\" by separating\\nthe terms with at least one space. This function only searches flight\\ndata representing approximately the last 24 hours. Codeshares and\\nalternate idents are NOT searched when matching against the ident key.\\n\\nThe supported operators include (note that operators take different numbers of arguments):\\n\\n* false - results must have the specified boolean key set to a value of false. Example: {false arrived}\\n* true - results must have the specified boolean key set to a value of true. Example: {true lifeguard}\\n* null - results must have the specified key set to a null value. Example: {null waypoints}\\n* notnull - results must have the specified key not set to a null value. Example: {notnull aircraftType}\\n* = - results must have a key that exactly matches the specified value. Example: {= aircraftType C172}\\n* != - results must have a key that must not match the specified value. Example: {!= prefix H}\\n* < - results must have a key that is lexicographically less-than a specified value. Example: {< arrivalTime 1276811040}\\n* \\\\> - results must have a key that is lexicographically greater-than a specified value. Example: {> speed 500}\\n* <= - results must have a key that is lexicographically less-than-or-equal-to a specified value. Example: {<= alt 8000}\\n* \\\\>= - results must have a key that is lexicographically greater-than-or-equal-to a specified value.\\n* match - results must have a key that matches against a case-insensitive wildcard pattern. Example: {match ident AAL*}\\n* notmatch - results must have a key that does not match against a case-insensitive wildcard pattern. Example: {notmatch aircraftType B76*}\\n* range - results must have a key that is numerically between the two specified values. Example: {range alt 8000 20000}\\n* in - results must have a key that exactly matches one of the specified values. Example: {in orig {KLAX KBUR KSNA KLGB}}\\n* orig_or_dest - results must have either the origin or destination key exactly match one of the specified values. Example: {orig_or_dest {KLAX KBUR KSNA KLGB}}\\n* airline - results will only include airline flight if the argument is 1, or will only include GA flights if the argument is 0. Example: {airline 1}\\n* aircraftType - results must have an aircraftType key that matches one of the specified case-insensitive wildcard patterns. Example: {aircraftType {B76* B77*}}\\n* ident - results must have an ident key that matches one of the specified case-insensitive wildcard patterns. Example: {ident {N123* N456* AAL* UAL*}}\\n* ident_or_reg - results must have an ident key or was known to be operated by an aircraft registration that matches one of the specified case-insensitive wildcard patterns. Example: {ident_or_reg {N123* N456* AAL* UAL*}}\\n\\nThe supported key names include (note that not all of these key names are returned in the result structure, and some have slightly different names):\\n\\n* actualDepartureTime - Actual time of departure, or null if not departed yet. UNIX epoch timestamp seconds since 1970\\n* aircraftType - aircraft type ID (for example: B763)\\n* alt - altitude at last reported position (hundreds of feet or Flight Level)\\n* altChange - altitude change indication (for example: \\\"C\\\" if climbing, \\\"D\\\" if descending, and empty if it is level)\\n* arrivalTime - Actual time of arrival, or null if not arrived yet. UNIX epoch timestamp seconds since 1970\\n* arrived - true if the flight has arrived at its destination.\\n* cancelled - true if the flight has been cancelled. The meaning of cancellation is that the flight is no longer being tracked by FlightAware. There are a number of reasons a flight may be cancelled including cancellation by the airline, but that will not always be the case.\\n* cdt - Controlled Departure Time, set if there is a ground hold on the flight. UNIX epoch timestamp seconds since 1970\\n* clock - Time of last received position. UNIX epoch timestamp seconds since 1970\\n* cta - Controlled Time of Arrival, set if there is a ground hold on the flight. UNIX epoch timestamp seconds since 1970\\n* dest - ICAO airport code of destination (for example: KLAX)\\n* edt - Estimated Departure Time. Epoch timestamp seconds since 1970\\n* eta - Estimated Time of Arrival. Epoch timestamp seconds since 1970\\n* fdt - Field Departure Time. UNIX epoch timestamp seconds since 1970\\n* firstPositionTime - Time when first reported position was received, or 0 if no position has been received yet. Epoch timestamp seconds since 1970\\n* fixes - intersections and/or VORs along the route (for example: SLS AMERO ARTOM VODIR NOTOS ULAPA ACA NUXCO OLULA PERAS ALIPO UPN GDL KEDMA BRISA CUL PERTI CEN PPE ALTAR ASUTA JLI RONLD LAADY WYVIL OLDEE RAL PDZ ARNES BASET WELLZ CIVET)\\n* fp - unique identifier assigned by FlightAware for this flight, aka fa_flight_id.\\n* gs - ground speed at last reported position, in kts.\\n* heading - direction of travel at last reported position.\\n* hiLat - highest latitude travelled by flight.\\n* hiLon - highest longitude travelled by flight.\\n* ident - flight identifier or registration of aircraft.\\n* lastPositionTime - Time when last reported position was received, or 0 if no position has been received yet. Epoch timestamp seconds since 1970.\\n* lat - latitude of last reported position.\\n* lifeguard - true if a \\\"lifeguard\\\" rescue flight.\\n* lon - longitude of last reported position.\\n* lowLat - lowest latitude travelled by flight.\\n* lowLon - lowest longitude travelled by flight.\\n* ogta - Original Time of Arrival. UNIX epoch timestamp seconds since 1970\\n* ogtd - Original Time of Departure. UNIX epoch timestamp seconds since 1970\\n* orig - ICAO airport code of origin (for example: KIAH)\\n* physClass - physical class (for example: J is jet)\\n* prefix - A one or two character identifier prefix code (common values: G or GG Medevac, L Lifeguard, A Air Taxi, H Heavy, M Medium).\\n* speed - ground speed, in kts.\\n* status - Single letter code for current flight status, can be S Scheduled, F Filed, A Active, Z Completed, or X Cancelled.\\n* updateType - data source of last position (P=projected, O=oceanic, Z=radar, A=ADS-B, M=multilateration, D=datalink, X=surface and near surface (ADS-B and ASDE-X), S=space-based).\\n* waypoints - all of the intersections and VORs comprising the route\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/flights/search/advanced\",\"query\":{\"query?\":\"string\",\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches for flights using advanced syntax"
+  },
+  {
+   "key": "GET /flights/{ident}",
+   "searchable": "GET /flights/{ident} Get information for a flight Returns the flight info status summary for a registration, ident, or\nfa_flight_id.  If a fa_flight_id is specified then a maximum of 1\nflight is returned, unless the flight has been diverted in which case\nboth the original flight and any diversions will be returned with a\nduplicate fa_flight_id. If a registration or ident is specified,\napproximately 14 days of recent and scheduled flight information is\nreturned, ordered by `scheduled_out` (or `scheduled_off` if\n`scheduled_out` is missing) descending. Alternately, specify a start\nand end parameter to find your flight(s) of interest, including up to\n10 days of flight history.\n ident ident_type start end max_pages cursor",
+   "content": "{\"summary\":\"Get information for a flight\",\"description\":\"Returns the flight info status summary for a registration, ident, or\\nfa_flight_id.  If a fa_flight_id is specified then a maximum of 1\\nflight is returned, unless the flight has been diverted in which case\\nboth the original flight and any diversions will be returned with a\\nduplicate fa_flight_id. If a registration or ident is specified,\\napproximately 14 days of recent and scheduled flight information is\\nreturned, ordered by `scheduled_out` (or `scheduled_off` if\\n`scheduled_out` is missing) descending. Alternately, specify a start\\nand end parameter to find your flight(s) of interest, including up to\\n10 days of flight history.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/flights/{ident}\",\"path_params\":{\"ident\":\"string\"},\"query\":{\"ident_type?\":[\"designator\",\"registration\",\"fa_flight_id\"],\"start?\":[\"any\",\"any\"],\"end?\":[\"any\",\"any\"],\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets information for a flight"
+  },
+  {
+   "key": "GET /flights/{ident}/canonical",
+   "searchable": "GET /flights/{ident}/canonical Get the canonical ident of a flight When the ident parameter is a code that could map to multiple other codes,\nthis endpoint returns an array of information about all the possible codes.\nAn optional ident type and country code can be provided to refine ambiguous\nidents to a single result. The ident type should either be designator or\nregistration to describe the ident being passed in. The country code should\nrepresent a country the operator of the flight operates within.\n ident ident_type country_code",
+   "content": "{\"summary\":\"Get the canonical ident of a flight\",\"description\":\"When the ident parameter is a code that could map to multiple other codes,\\nthis endpoint returns an array of information about all the possible codes.\\nAn optional ident type and country code can be provided to refine ambiguous\\nidents to a single result. The ident type should either be designator or\\nregistration to describe the ident being passed in. The country code should\\nrepresent a country the operator of the flight operates within.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/flights/{ident}/canonical\",\"path_params\":{\"ident\":\"string\"},\"query\":{\"ident_type?\":[\"designator\",\"registration\"],\"country_code?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the canonical ident of a flight"
+  },
+  {
+   "key": "POST /flights/{ident}/intents",
+   "searchable": "POST /flights/{ident}/intents Submit a Flight Intent This operation informs FlightAware of an upcoming (or recently\ndeparted) flight. This information is used solely by FlightAware for\nimproving the accuracy of flight tracking. This method does not\ntransmit to any ANSP/ATC facility for flight separation or operational\nservices. Access to this endpoint requires special account\nauthorization. The FlightAware account must also be subscribed to\nFlightAware Global and the specified registration or ident must be on\nthe Global account.\n ident aircraft_type origin destination intended_off intended_on altitude airspeed route",
+   "content": "{\"summary\":\"Submit a Flight Intent\",\"description\":\"This operation informs FlightAware of an upcoming (or recently\\ndeparted) flight. This information is used solely by FlightAware for\\nimproving the accuracy of flight tracking. This method does not\\ntransmit to any ANSP/ATC facility for flight separation or operational\\nservices. Access to this endpoint requires special account\\nauthorization. The FlightAware account must also be subscribed to\\nFlightAware Global and the specified registration or ident must be on\\nthe Global account.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/flights/{ident}/intents\",\"path_params\":{\"ident\":\"string\"},\"body\":{\"aircraft_type\":\"string\",\"origin\":\"string\",\"destination\":\"string\",\"intended_off\":\"string\",\"intended_on\":\"string\",\"altitude?\":\"integer\",\"airspeed?\":\"integer\",\"route?\":\"string\"}}}",
+   "hitl": true,
+   "label": "submits a flight intent"
+  },
+  {
+   "key": "GET /flights/{id}/position",
+   "searchable": "GET /flights/{id}/position Get flight's current position Returns the latest position for a flight id",
+   "content": "{\"summary\":\"Get flight's current position\",\"description\":\"Returns the latest position for a flight\",\"api\":{\"method\":\"GET\",\"path\":\"/flights/{id}/position\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets flight's current position"
+  },
+  {
+   "key": "GET /flights/{id}/track",
+   "searchable": "GET /flights/{id}/track Get flight's track Returns the track for a flight as an array of positions.\nData from up to 10 days ago can be obtained. If looking for older data,\nplease use the corresponding historical endpoint.\n id include_estimated_positions",
+   "content": "{\"summary\":\"Get flight's track\",\"description\":\"Returns the track for a flight as an array of positions.\\nData from up to 10 days ago can be obtained. If looking for older data,\\nplease use the corresponding historical endpoint.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/flights/{id}/track\",\"path_params\":{\"id\":\"string\"},\"query\":{\"include_estimated_positions?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets flight's track"
+  },
+  {
+   "key": "GET /flights/{id}/route",
+   "searchable": "GET /flights/{id}/route Get flight's filed route Returns information about a flight's filed route including coordinates,\nnames, and types of fixes along the route.  Not all flight routes can\nbe successfully decoded by this endpoint, particularly if the flight is\nnot entirely within the continental U.S. airspace, since this function\nonly has access to navaids within that area. If data on a waypoint is\nmissing then the type will be listed as \"UNKNOWN\". Data from up to 10 days\nago can be obtained. If looking for older data, please use the corresponding\nhistorical endpoint.\n id",
+   "content": "{\"summary\":\"Get flight's filed route\",\"description\":\"Returns information about a flight's filed route including coordinates,\\nnames, and types of fixes along the route.  Not all flight routes can\\nbe successfully decoded by this endpoint, particularly if the flight is\\nnot entirely within the continental U.S. airspace, since this function\\nonly has access to navaids within that area. If data on a waypoint is\\nmissing then the type will be listed as \\\"UNKNOWN\\\". Data from up to 10 days\\nago can be obtained. If looking for older data, please use the corresponding\\nhistorical endpoint.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/flights/{id}/route\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets flight's filed route"
+  },
+  {
+   "key": "GET /flights/{id}/map",
+   "searchable": "GET /flights/{id}/map Get an image of a flight's track on a map Returns a flight's track as a base64-encoded image. Image can contain a\nvariety of additional data layers beyond just the track. Data from up to 10 days\nago can be obtained. If looking for older data, please use the corresponding\nhistorical endpoint.\n id height width layer_on layer_off show_data_block airports_expand_view show_airports bounding_box",
+   "content": "{\"summary\":\"Get an image of a flight's track on a map\",\"description\":\"Returns a flight's track as a base64-encoded image. Image can contain a\\nvariety of additional data layers beyond just the track. Data from up to 10 days\\nago can be obtained. If looking for older data, please use the corresponding\\nhistorical endpoint.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/flights/{id}/map\",\"path_params\":{\"id\":\"string\"},\"query\":{\"height?\":\"integer\",\"width?\":\"integer\",\"layer_on?\":[[\"US Cities\",\"european country boundaries\",\"asia country boundaries\",\"major airports\",\"country boundaries\",\"US state boundaries\",\"water\",\"US major roads\",\"radar\",\"track\",\"flights\",\"airports\"]],\"layer_off?\":[[\"US Cities\",\"european country boundaries\",\"asia country boundaries\",\"major airports\",\"country boundaries\",\"US state boundaries\",\"water\",\"US major roads\",\"radar\",\"track\",\"flights\",\"airports\"]],\"show_data_block?\":\"boolean\",\"airports_expand_view?\":\"boolean\",\"show_airports?\":\"boolean\",\"bounding_box?\":[\"number\"]}}}",
+   "hitl": false,
+   "label": "gets an image of a flight's track on a map"
+  },
+  {
+   "key": "GET /foresight/flights/{ident}",
+   "searchable": "GET /foresight/flights/{ident} Get information for a flight, including Foresight data Returns the flight info status summary for a registration, ident, or\nfa_flight_id, including all available predicted fields.  If a\nfa_flight_id is specified then a maximum of 1 flight is returned,\nunless the flight has been diverted in which case both the original\nflight and any diversions will be returned with a duplicate fa_flight_id.\n ident ident_type start end max_pages cursor",
+   "content": "{\"summary\":\"Get information for a flight, including Foresight data\",\"description\":\"Returns the flight info status summary for a registration, ident, or\\nfa_flight_id, including all available predicted fields.  If a\\nfa_flight_id is specified then a maximum of 1 flight is returned,\\nunless the flight has been diverted in which case both the original\\nflight and any diversions will be returned with a duplicate fa_flight_id.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/foresight/flights/{ident}\",\"path_params\":{\"ident\":\"string\"},\"query\":{\"ident_type?\":[\"designator\",\"registration\",\"fa_flight_id\"],\"start?\":[\"any\",\"any\"],\"end?\":[\"any\",\"any\"],\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets information for a flight, including Foresight data"
+  },
+  {
+   "key": "GET /foresight/flights/search/advanced",
+   "searchable": "GET /foresight/flights/search/advanced Search for flights, responses include Foresight data Returns currently or recently airborne flights based on geospatial\nsearch parameters. If available, flights' predicted OOOI fields will be\nset.\n query max_pages cursor",
+   "content": "{\"summary\":\"Search for flights, responses include Foresight data\",\"description\":\"Returns currently or recently airborne flights based on geospatial\\nsearch parameters. If available, flights' predicted OOOI fields will be\\nset.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/foresight/flights/search/advanced\",\"query\":{\"query?\":\"string\",\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "searches for flights, responses include Foresight data"
+  },
+  {
+   "key": "GET /foresight/flights/{id}/position",
+   "searchable": "GET /foresight/flights/{id}/position Get flight's current position, including Foresight data Returns the latest position for a flight id",
+   "content": "{\"summary\":\"Get flight's current position, including Foresight data\",\"description\":\"Returns the latest position for a flight\",\"api\":{\"method\":\"GET\",\"path\":\"/foresight/flights/{id}/position\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets flight's current position, including Foresight data"
+  },
+  {
+   "key": "GET /airports",
+   "searchable": "GET /airports Get all airports Returns the ICAO identifiers of all known airports. For airports that\ndo not have an ICAO identifier, the FAA LID identifier will be used.\nLinks for further information about each airport are included.\n max_pages cursor",
+   "content": "{\"summary\":\"Get all airports\",\"description\":\"Returns the ICAO identifiers of all known airports. For airports that\\ndo not have an ICAO identifier, the FAA LID identifier will be used.\\nLinks for further information about each airport are included.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/airports\",\"query\":{\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all airports"
+  },
+  {
+   "key": "GET /airports/nearby",
+   "searchable": "GET /airports/nearby Get airports near a location Returns a list of airports located within a given distance from the\ngiven location.\n latitude longitude radius only_iap max_pages cursor",
+   "content": "{\"summary\":\"Get airports near a location\",\"description\":\"Returns a list of airports located within a given distance from the\\ngiven location.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/airports/nearby\",\"query\":{\"latitude\":\"number\",\"longitude\":\"number\",\"radius\":\"integer\",\"only_iap?\":\"boolean\",\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets airports near a location"
+  },
+  {
+   "key": "GET /airports/delays",
+   "searchable": "GET /airports/delays Get delay information for all airports with delays Returns a list of airports with delays. There may be multiple reasons\nreturned per airport if there are multiple types of delays reported at\nan airport. Note that individual flights can be delayed without there\nbeing an airport-wide delay returned by this endpoint.\n max_pages cursor",
+   "content": "{\"summary\":\"Get delay information for all airports with delays\",\"description\":\"Returns a list of airports with delays. There may be multiple reasons\\nreturned per airport if there are multiple types of delays reported at\\nan airport. Note that individual flights can be delayed without there\\nbeing an airport-wide delay returned by this endpoint.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/airports/delays\",\"query\":{\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets delay information for all airports with delays"
+  },
+  {
+   "key": "GET /airports/{id}",
+   "searchable": "GET /airports/{id} Get static information about an airport Returns information about an airport given an ICAO or LID airport code\nsuch as KLAX, KIAH, O07, etc. Data returned includes airport name,\ncity, state (when known), latitude, longitude, and timezone.\n id",
+   "content": "{\"summary\":\"Get static information about an airport\",\"description\":\"Returns information about an airport given an ICAO or LID airport code\\nsuch as KLAX, KIAH, O07, etc. Data returned includes airport name,\\ncity, state (when known), latitude, longitude, and timezone.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/airports/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets static information about an airport"
+  },
+  {
+   "key": "GET /airports/{id}/canonical",
+   "searchable": "GET /airports/{id}/canonical Get the canonical code of an airport Returns a list of ICAO airport codes corresponding to the given IATA or LID airport code.\nIATA codes can be identical to some LID codes, so if id_type is specified, only 1 ICAO\ncode will be returned. If no id_type is specified and there are two possible ICAO codes,\nboth will be returned.\n id id_type",
+   "content": "{\"summary\":\"Get the canonical code of an airport\",\"description\":\"Returns a list of ICAO airport codes corresponding to the given IATA or LID airport code.\\nIATA codes can be identical to some LID codes, so if id_type is specified, only 1 ICAO\\ncode will be returned. If no id_type is specified and there are two possible ICAO codes,\\nboth will be returned.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/airports/{id}/canonical\",\"path_params\":{\"id\":\"string\"},\"query\":{\"id_type?\":[\"iata\",\"lid\",\"icao\"]}}}",
+   "hitl": false,
+   "label": "gets the canonical code of an airport"
+  },
+  {
+   "key": "GET /airports/{id}/nearby",
+   "searchable": "GET /airports/{id}/nearby Get airports near an airport Returns a list of airports located within a given distance from the\nspecified airport.\n id radius only_iap max_pages cursor",
+   "content": "{\"summary\":\"Get airports near an airport\",\"description\":\"Returns a list of airports located within a given distance from the\\nspecified airport.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/airports/{id}/nearby\",\"path_params\":{\"id\":\"string\"},\"query\":{\"radius\":\"integer\",\"only_iap?\":\"boolean\",\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets airports near an airport"
+  },
+  {
+   "key": "GET /airports/{id}/delays",
+   "searchable": "GET /airports/{id}/delays Get airport delay information Returns a list of reason codes for delays at a specific airport. There\nmay be multiple reasons returned if there are multiple types of delays\nreported at an airport. Note that individual flights may be delayed\nwithout there being an airport delay returned by this endpoint.\n id",
+   "content": "{\"summary\":\"Get airport delay information\",\"description\":\"Returns a list of reason codes for delays at a specific airport. There\\nmay be multiple reasons returned if there are multiple types of delays\\nreported at an airport. Note that individual flights may be delayed\\nwithout there being an airport delay returned by this endpoint.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/airports/{id}/delays\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets airport delay information"
+  },
+  {
+   "key": "GET /airports/{id}/flights",
+   "searchable": "GET /airports/{id}/flights Get all flights for a given airport Returns all recent and upcoming flights departing from or arriving at\nthe specified airport. Filtering/ordering behavior for the optional\nstart and end parameters for each type (`scheduled_departures`,\n`scheduled_arrivals`, `departures`, `arrivals`) match the behavior in\ntheir corresponding endpoints.\n id airline type start end max_pages cursor",
+   "content": "{\"summary\":\"Get all flights for a given airport\",\"description\":\"Returns all recent and upcoming flights departing from or arriving at\\nthe specified airport. Filtering/ordering behavior for the optional\\nstart and end parameters for each type (`scheduled_departures`,\\n`scheduled_arrivals`, `departures`, `arrivals`) match the behavior in\\ntheir corresponding endpoints.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/airports/{id}/flights\",\"path_params\":{\"id\":\"string\"},\"query\":{\"airline?\":\"string\",\"type?\":[\"General_Aviation\",\"Airline\"],\"start?\":[\"any\",\"any\"],\"end?\":[\"any\",\"any\"],\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all flights for a given airport"
+  },
+  {
+   "key": "GET /airports/{id}/flights/arrivals",
+   "searchable": "GET /airports/{id}/flights/arrivals Get flights that have recently arrived at an airport Returns flights that have arrived at an airport, orderd by\n`actual_on` descending. The start parameter's default value is 24 hours\nbefore the current time. The end parameter's default value is the\ncurrent time.\n id airline type start end max_pages cursor",
+   "content": "{\"summary\":\"Get flights that have recently arrived at an airport\",\"description\":\"Returns flights that have arrived at an airport, orderd by\\n`actual_on` descending. The start parameter's default value is 24 hours\\nbefore the current time. The end parameter's default value is the\\ncurrent time.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/airports/{id}/flights/arrivals\",\"path_params\":{\"id\":\"string\"},\"query\":{\"airline?\":\"string\",\"type?\":[\"General_Aviation\",\"Airline\"],\"start?\":[\"any\",\"any\"],\"end?\":[\"any\",\"any\"],\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets flights that have recently arrived at an airport"
+  },
+  {
+   "key": "GET /airports/{id}/flights/departures",
+   "searchable": "GET /airports/{id}/flights/departures Get flights that have recently departed from an airport Returns flights that have departed from an airport and not been\ndiverted, ordered by `actual_off` descending. The optional start and\nend parameters will be compared against `actual_off` to limit the\nflights returned. The start parameter's default value is 24 hours\nbefore the current time. The end parameter's default value is the\ncurrent time.\n id airline type start end max_pages cursor",
+   "content": "{\"summary\":\"Get flights that have recently departed from an airport\",\"description\":\"Returns flights that have departed from an airport and not been\\ndiverted, ordered by `actual_off` descending. The optional start and\\nend parameters will be compared against `actual_off` to limit the\\nflights returned. The start parameter's default value is 24 hours\\nbefore the current time. The end parameter's default value is the\\ncurrent time.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/airports/{id}/flights/departures\",\"path_params\":{\"id\":\"string\"},\"query\":{\"airline?\":\"string\",\"type?\":[\"General_Aviation\",\"Airline\"],\"start?\":[\"any\",\"any\"],\"end?\":[\"any\",\"any\"],\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets flights that have recently departed from an airport"
+  },
+  {
+   "key": "GET /airports/{id}/flights/scheduled_departures",
+   "searchable": "GET /airports/{id}/flights/scheduled_departures Get future flights departing from an airport Returns flights that are scheduled to depart from an airport or have\nrecently been cancelled, ordered by `estimated_off` (or `scheduled_off`\nif `estimated_off` is missing) ascending. The optional start and end\nparameters will be compared against `scheduled_off` to limit the\nflights returned. The start parameter's default value is 2 hours before\nthe current time. The end parameter's default value is 24 hours after\nthe current time.\n id airline type start end max_pages cursor",
+   "content": "{\"summary\":\"Get future flights departing from an airport\",\"description\":\"Returns flights that are scheduled to depart from an airport or have\\nrecently been cancelled, ordered by `estimated_off` (or `scheduled_off`\\nif `estimated_off` is missing) ascending. The optional start and end\\nparameters will be compared against `scheduled_off` to limit the\\nflights returned. The start parameter's default value is 2 hours before\\nthe current time. The end parameter's default value is 24 hours after\\nthe current time.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/airports/{id}/flights/scheduled_departures\",\"path_params\":{\"id\":\"string\"},\"query\":{\"airline?\":\"string\",\"type?\":[\"General_Aviation\",\"Airline\"],\"start?\":[\"any\",\"any\"],\"end?\":[\"any\",\"any\"],\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets future flights departing from an airport"
+  },
+  {
+   "key": "GET /airports/{id}/flights/scheduled_arrivals",
+   "searchable": "GET /airports/{id}/flights/scheduled_arrivals Get future flights arriving at an airport Returns flights that are expected to arrive at an airport. This can\ninclude both undeparted and en route flights. Flights are ordered by\n`estimated_on` ascending. The optional start and end parameters will\nbe compared against `estimated_on` to limit the flights returned. The\nstart parameter's default value is 48 hours before the current time\n(this accounts for delayed flights). The end parameter's default value\nis 24 hours after the current time.\n id airline type start end max_pages cursor",
+   "content": "{\"summary\":\"Get future flights arriving at an airport\",\"description\":\"Returns flights that are expected to arrive at an airport. This can\\ninclude both undeparted and en route flights. Flights are ordered by\\n`estimated_on` ascending. The optional start and end parameters will\\nbe compared against `estimated_on` to limit the flights returned. The\\nstart parameter's default value is 48 hours before the current time\\n(this accounts for delayed flights). The end parameter's default value\\nis 24 hours after the current time.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/airports/{id}/flights/scheduled_arrivals\",\"path_params\":{\"id\":\"string\"},\"query\":{\"airline?\":\"string\",\"type?\":[\"General_Aviation\",\"Airline\"],\"start?\":[\"any\",\"any\"],\"end?\":[\"any\",\"any\"],\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets future flights arriving at an airport"
+  },
+  {
+   "key": "GET /airports/{id}/flights/to/{dest_id}",
+   "searchable": "GET /airports/{id}/flights/to/{dest_id} Get flights with a specific origin and destination This endpoint is quite similar to the `FindFlight` operator in prior\nversions of AeroAPI. Results may include both non-stop and one-stop\nflights. Note that because the returned flights can include multiple\nlegs, the response format differs from most other flight-returning\nendpoints. If the optional start or end query parameters are not\nprovided start will default to 1 day in the future, while end will\ndefault to 7 days in the past relative to the time the query is made.\n id dest_id type connection start end max_pages cursor",
+   "content": "{\"summary\":\"Get flights with a specific origin and destination\",\"description\":\"This endpoint is quite similar to the `FindFlight` operator in prior\\nversions of AeroAPI. Results may include both non-stop and one-stop\\nflights. Note that because the returned flights can include multiple\\nlegs, the response format differs from most other flight-returning\\nendpoints. If the optional start or end query parameters are not\\nprovided start will default to 1 day in the future, while end will\\ndefault to 7 days in the past relative to the time the query is made.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/airports/{id}/flights/to/{dest_id}\",\"path_params\":{\"id\":\"string\",\"dest_id\":\"string\"},\"query\":{\"type?\":[\"General_Aviation\",\"Airline\"],\"connection?\":[\"nonstop\",\"onestop\"],\"start?\":[\"any\",\"any\"],\"end?\":[\"any\",\"any\"],\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets flights with a specific origin and destination"
+  },
+  {
+   "key": "GET /airports/{id}/flights/counts",
+   "searchable": "GET /airports/{id}/flights/counts Get flight counts for an airport Returns counts of flights for an airport broken down by flight status.\nThe returned categories are subtly different from what is returned from\nthe `/airports/{id}/flights` endpoints. Specifically, this operation\ndoes not include completed flights in its counts, and it does not count\ncancelled/diverted flights. It also does not strictly bound the time\nfor which scheduled flights are counted, so all future flights that\nFlightAware knows about are included in the counts. See the response\nschema and documentation for the airport flights endpoints for more\ninformation.\n id",
+   "content": "{\"summary\":\"Get flight counts for an airport\",\"description\":\"Returns counts of flights for an airport broken down by flight status.\\nThe returned categories are subtly different from what is returned from\\nthe `/airports/{id}/flights` endpoints. Specifically, this operation\\ndoes not include completed flights in its counts, and it does not count\\ncancelled/diverted flights. It also does not strictly bound the time\\nfor which scheduled flights are counted, so all future flights that\\nFlightAware knows about are included in the counts. See the response\\nschema and documentation for the airport flights endpoints for more\\ninformation.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/airports/{id}/flights/counts\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets flight counts for an airport"
+  },
+  {
+   "key": "GET /airports/{id}/weather/observations",
+   "searchable": "GET /airports/{id}/weather/observations Get weather conditions for given airport Returns weather for an airport in the form of a decoded METAR, starting\nfrom the latest report and working backwards in time as more data is\nrequested. Data is provided in parsed, human-readable, and raw\nformats.\n id temperature_units return_nearby_weather timestamp max_pages cursor",
+   "content": "{\"summary\":\"Get weather conditions for given airport\",\"description\":\"Returns weather for an airport in the form of a decoded METAR, starting\\nfrom the latest report and working backwards in time as more data is\\nrequested. Data is provided in parsed, human-readable, and raw\\nformats.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/airports/{id}/weather/observations\",\"path_params\":{\"id\":\"string\"},\"query\":{\"temperature_units?\":[\"C\",\"F\",\"Celsius\",\"Fahrenheit\"],\"return_nearby_weather?\":\"boolean\",\"timestamp?\":\"string\",\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets weather conditions for given airport"
+  },
+  {
+   "key": "GET /airports/{id}/weather/forecast",
+   "searchable": "GET /airports/{id}/weather/forecast Get weather forecast for given airport Returns the weather forecast for an airport in the form of a decoded TAF\n(Terminal Area Forecast). Only a single result is returned.\n id timestamp return_nearby_weather",
+   "content": "{\"summary\":\"Get weather forecast for given airport\",\"description\":\"Returns the weather forecast for an airport in the form of a decoded TAF\\n(Terminal Area Forecast). Only a single result is returned.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/airports/{id}/weather/forecast\",\"path_params\":{\"id\":\"string\"},\"query\":{\"timestamp?\":\"string\",\"return_nearby_weather?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets weather forecast for given airport"
+  },
+  {
+   "key": "GET /airports/{id}/routes/{dest_id}",
+   "searchable": "GET /airports/{id}/routes/{dest_id} Get routes between 2 airports Returns information about assigned IFR routings between two airports.\n id dest_id sort_by max_file_age max_pages cursor",
+   "content": "{\"summary\":\"Get routes between 2 airports\",\"description\":\"Returns information about assigned IFR routings between two airports.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/airports/{id}/routes/{dest_id}\",\"path_params\":{\"id\":\"string\",\"dest_id\":\"string\"},\"query\":{\"sort_by?\":[\"count\",\"last_departure_time\"],\"max_file_age?\":\"string\",\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets routes between 2 airports"
+  },
+  {
+   "key": "GET /operators",
+   "searchable": "GET /operators Get all operators. Returns list of operator references (ICAO/IATA codes and URLs to access\nmore information).\n max_pages cursor",
+   "content": "{\"summary\":\"Get all operators.\",\"description\":\"Returns list of operator references (ICAO/IATA codes and URLs to access\\nmore information).\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/operators\",\"query\":{\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all operators"
+  },
+  {
+   "key": "GET /operators/{id}",
+   "searchable": "GET /operators/{id} Get static information for an operator. Returns information for an operator such as their name, ICAO/IATA\ncodes, headquarter location, etc.\n id",
+   "content": "{\"summary\":\"Get static information for an operator.\",\"description\":\"Returns information for an operator such as their name, ICAO/IATA\\ncodes, headquarter location, etc.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/operators/{id}\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets static information for an operator"
+  },
+  {
+   "key": "GET /operators/{id}/canonical",
+   "searchable": "GET /operators/{id}/canonical Get the canonical code of an operator for API usage. Returns all possible matches for a given operator code (ICAO or IATA).\nAn optional country code can be provided to refine ambiguous IATA codes\nto a single result. The country code should represent a country the\noperator operates within.\n id country_code",
+   "content": "{\"summary\":\"Get the canonical code of an operator for API usage.\",\"description\":\"Returns all possible matches for a given operator code (ICAO or IATA).\\nAn optional country code can be provided to refine ambiguous IATA codes\\nto a single result. The country code should represent a country the\\noperator operates within.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/operators/{id}/canonical\",\"path_params\":{\"id\":\"string\"},\"query\":{\"country_code?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the canonical code of an operator for API usage"
+  },
+  {
+   "key": "GET /operators/{id}/flights",
+   "searchable": "GET /operators/{id}/flights Get all of an operator's flights Returns all recent and upcoming flights for this operator. Behaviour for\noptional start and end dates for each type returned (`scheduled`, `arrivals`,\n`enroute`) match the behaviour in their corresponding endpoints.\n id start end max_pages cursor",
+   "content": "{\"summary\":\"Get all of an operator's flights\",\"description\":\"Returns all recent and upcoming flights for this operator. Behaviour for\\noptional start and end dates for each type returned (`scheduled`, `arrivals`,\\n`enroute`) match the behaviour in their corresponding endpoints.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/operators/{id}/flights\",\"path_params\":{\"id\":\"string\"},\"query\":{\"start?\":[\"any\",\"any\"],\"end?\":[\"any\",\"any\"],\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all of an operator's flights"
+  },
+  {
+   "key": "GET /operators/{id}/flights/scheduled",
+   "searchable": "GET /operators/{id}/flights/scheduled Get scheduled flights Returns flights for this operator that are scheduled to depart or have\nrecently been cancelled, ordered by `estimated_off` (or `scheduled_off`\nif `estimated_off` is missing) ascending. The optional start and end\nparameters will be compared against `scheduled_off` to limit the\nflights returned. If start is not specified, flights with a\n`scheduled_off` or cancellation time no further than two hours into the\npast will be returned. If end is not specified, there is no guaranteed\nbound for how far in the future scheduled flights will be returned (it\nwill typically be around 48 hours in the future for commercial flights,\nthough).\n id start end max_pages cursor",
+   "content": "{\"summary\":\"Get scheduled flights\",\"description\":\"Returns flights for this operator that are scheduled to depart or have\\nrecently been cancelled, ordered by `estimated_off` (or `scheduled_off`\\nif `estimated_off` is missing) ascending. The optional start and end\\nparameters will be compared against `scheduled_off` to limit the\\nflights returned. If start is not specified, flights with a\\n`scheduled_off` or cancellation time no further than two hours into the\\npast will be returned. If end is not specified, there is no guaranteed\\nbound for how far in the future scheduled flights will be returned (it\\nwill typically be around 48 hours in the future for commercial flights,\\nthough).\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/operators/{id}/flights/scheduled\",\"path_params\":{\"id\":\"string\"},\"query\":{\"start?\":[\"any\",\"any\"],\"end?\":[\"any\",\"any\"],\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets scheduled flights"
+  },
+  {
+   "key": "GET /operators/{id}/flights/arrivals",
+   "searchable": "GET /operators/{id}/flights/arrivals Get arrived flights Returns flights for this operator that have departed and subsequently\narrived, ordered by `actual_on` descending. The optional start and end\nparameters will be compared against `actual_on` to limit the flights\nreturned. The start parameter's default value is 24 hours before the\ncurrent time. The end parameter's default value is the current time.\n id start end max_pages cursor",
+   "content": "{\"summary\":\"Get arrived flights\",\"description\":\"Returns flights for this operator that have departed and subsequently\\narrived, ordered by `actual_on` descending. The optional start and end\\nparameters will be compared against `actual_on` to limit the flights\\nreturned. The start parameter's default value is 24 hours before the\\ncurrent time. The end parameter's default value is the current time.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/operators/{id}/flights/arrivals\",\"path_params\":{\"id\":\"string\"},\"query\":{\"start?\":[\"any\",\"any\"],\"end?\":[\"any\",\"any\"],\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets arrived flights"
+  },
+  {
+   "key": "GET /operators/{id}/flights/enroute",
+   "searchable": "GET /operators/{id}/flights/enroute Get en route flights Returns flights for this operator that have departed and are currently\nen route, ordered by `estimated_on` ascending. The optional start and\nend parameters will be compared against `estimated_on` to limit the\nflights returned. The start parameter's default value is 48 hours\nbefore the current time (this accounts for delayed flights). There is\nno default end bound.\n id start end max_pages cursor",
+   "content": "{\"summary\":\"Get en route flights\",\"description\":\"Returns flights for this operator that have departed and are currently\\nen route, ordered by `estimated_on` ascending. The optional start and\\nend parameters will be compared against `estimated_on` to limit the\\nflights returned. The start parameter's default value is 48 hours\\nbefore the current time (this accounts for delayed flights). There is\\nno default end bound.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/operators/{id}/flights/enroute\",\"path_params\":{\"id\":\"string\"},\"query\":{\"start?\":[\"any\",\"any\"],\"end?\":[\"any\",\"any\"],\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets en route flights"
+  },
+  {
+   "key": "GET /operators/{id}/flights/counts",
+   "searchable": "GET /operators/{id}/flights/counts Get flight counts for operator Returns counts of both airborne and recently operated flights for\noperator.\n id",
+   "content": "{\"summary\":\"Get flight counts for operator\",\"description\":\"Returns counts of both airborne and recently operated flights for\\noperator.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/operators/{id}/flights/counts\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets flight counts for operator"
+  },
+  {
+   "key": "GET /alerts",
+   "searchable": "GET /alerts Get all configured alerts Returns all configured alerts for the FlightAware account (this\nincludes alerts configured through other means by the FlightAware user\nowning the AeroAPI account like FlightAware's website or mobile apps).\n max_pages cursor",
+   "content": "{\"summary\":\"Get all configured alerts\",\"description\":\"Returns all configured alerts for the FlightAware account (this\\nincludes alerts configured through other means by the FlightAware user\\nowning the AeroAPI account like FlightAware's website or mobile apps).\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/alerts\",\"query\":{\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets all configured alerts"
+  },
+  {
+   "key": "POST /alerts",
+   "searchable": "POST /alerts Create new alert Create a new AeroAPI flight alert. When the alert is triggered, a\ncallback mechanism will be used to notify the address set via the\n/alerts/endpoint endpoint. Each callback will be charged as a query and\ncount towards usage for the AeroAPI key that created the alert. If this key\nis disabled or removed, the alert will no longer be available.\nIf a target_url is provided, then this specific alert will be delivered\nto that address regardless of the adress set via the /alerts/endpoint endpoint.\n ident origin destination aircraft_type start end max_weekly eta events target_url",
+   "content": "{\"summary\":\"Create new alert\",\"description\":\"Create a new AeroAPI flight alert. When the alert is triggered, a\\ncallback mechanism will be used to notify the address set via the\\n/alerts/endpoint endpoint. Each callback will be charged as a query and\\ncount towards usage for the AeroAPI key that created the alert. If this key\\nis disabled or removed, the alert will no longer be available.\\nIf a target_url is provided, then this specific alert will be delivered\\nto that address regardless of the adress set via the /alerts/endpoint endpoint.\\n\",\"api\":{\"method\":\"POST\",\"path\":\"/alerts\",\"body\":{\"ident?\":\"string\",\"origin?\":\"string\",\"destination?\":\"string\",\"aircraft_type?\":\"string\",\"start?\":\"string\",\"end?\":\"string\",\"max_weekly?\":\"integer\",\"eta?\":\"integer\",\"events?\":{\"arrival\":\"boolean\",\"cancelled\":\"boolean\",\"departure\":\"boolean\",\"diverted\":\"boolean\",\"filed\":\"boolean\",\"out\":\"boolean\",\"off\":\"boolean\",\"on\":\"boolean\",\"in\":\"boolean\"},\"target_url?\":\"string\"}}}",
+   "hitl": true,
+   "label": "creates new alert"
+  },
+  {
+   "key": "GET /alerts/{id}",
+   "searchable": "GET /alerts/{id} Get specific alert Returns the configuration data for an alert with the specified ID.\n id",
+   "content": "{\"summary\":\"Get specific alert\",\"description\":\"Returns the configuration data for an alert with the specified ID.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/alerts/{id}\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": false,
+   "label": "gets specific alert"
+  },
+  {
+   "key": "PUT /alerts/{id}",
+   "searchable": "PUT /alerts/{id} Modify specific alert Modifies the configuration for an alert with the specified ID. If a target\nURL address is provided, then the alert will be delivered to that address\neven if it is different than the default account-wide address set through\nthe alerts/endpoint endpoint. Updating an alert that was created with a\ndifferent AeroAPI key is possible, but will not change the AeroAPI key that\nthe alert is associated with for usage.\n id ident origin destination aircraft_type start end max_weekly eta events target_url enabled",
+   "content": "{\"summary\":\"Modify specific alert\",\"description\":\"Modifies the configuration for an alert with the specified ID. If a target\\nURL address is provided, then the alert will be delivered to that address\\neven if it is different than the default account-wide address set through\\nthe alerts/endpoint endpoint. Updating an alert that was created with a\\ndifferent AeroAPI key is possible, but will not change the AeroAPI key that\\nthe alert is associated with for usage.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/alerts/{id}\",\"path_params\":{\"id\":\"integer\"},\"body\":{\"ident?\":\"string\",\"origin?\":\"string\",\"destination?\":\"string\",\"aircraft_type?\":\"string\",\"start?\":\"string\",\"end?\":\"string\",\"max_weekly?\":\"integer\",\"eta?\":\"integer\",\"events?\":{\"arrival\":\"boolean\",\"cancelled\":\"boolean\",\"departure\":\"boolean\",\"diverted\":\"boolean\",\"filed\":\"boolean\",\"out\":\"boolean\",\"off\":\"boolean\",\"on\":\"boolean\",\"in\":\"boolean\"},\"target_url?\":\"string\",\"enabled?\":\"boolean\"}}}",
+   "hitl": true,
+   "label": "modifies specific alert"
+  },
+  {
+   "key": "DELETE /alerts/{id}",
+   "searchable": "DELETE /alerts/{id} Delete specific alert Deletes specific alert with given ID\n id",
+   "content": "{\"summary\":\"Delete specific alert\",\"description\":\"Deletes specific alert with given ID\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/alerts/{id}\",\"path_params\":{\"id\":\"integer\"}}}",
+   "hitl": true,
+   "label": "deletes specific alert"
+  },
+  {
+   "key": "GET /alerts/endpoint",
+   "searchable": "GET /alerts/endpoint Get configured alert callback URL Returns URL that will be POSTed to for alerts that are delivered via AeroAPI.",
+   "content": "{\"summary\":\"Get configured alert callback URL\",\"description\":\"Returns URL that will be POSTed to for alerts that are delivered via AeroAPI.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/alerts/endpoint\"}}",
+   "hitl": false,
+   "label": "gets configured alert callback URL"
+  },
+  {
+   "key": "PUT /alerts/endpoint",
+   "searchable": "PUT /alerts/endpoint Set alert callback URL Updates the default URL that will be POSTed to for alerts that are delivered via AeroAPI.\nThis sets the account-wide default URL that all alerts will be delivered to unless\nthe specific alert has a different delivery address configured for it.\n url",
+   "content": "{\"summary\":\"Set alert callback URL\",\"description\":\"Updates the default URL that will be POSTed to for alerts that are delivered via AeroAPI.\\nThis sets the account-wide default URL that all alerts will be delivered to unless\\nthe specific alert has a different delivery address configured for it.\\n\",\"api\":{\"method\":\"PUT\",\"path\":\"/alerts/endpoint\",\"body\":{\"url\":\"string\"}}}",
+   "hitl": true,
+   "label": "sets alert callback URL"
+  },
+  {
+   "key": "DELETE /alerts/endpoint",
+   "searchable": "DELETE /alerts/endpoint Remove and disable default account-wide alert callback URL Remove the default account-wide URL that will be POSTed to for alerts that are\nnot configured with a specific URL. This means that any alerts that are not configured\nwith a specific URL will not be delivered.",
+   "content": "{\"summary\":\"Remove and disable default account-wide alert callback URL\",\"description\":\"Remove the default account-wide URL that will be POSTed to for alerts that are\\nnot configured with a specific URL. This means that any alerts that are not configured\\nwith a specific URL will not be delivered.\\n\",\"api\":{\"method\":\"DELETE\",\"path\":\"/alerts/endpoint\"}}",
+   "hitl": true,
+   "label": "removes and disables default account-wide alert callback URL"
+  },
+  {
+   "key": "GET /history/flights/{ident}",
+   "searchable": "GET /history/flights/{ident} Get information for a historical flight Returns historical flight info status summary for a registration, ident,\nor fa_flight_id. If a fa_flight_id is specified then a maximum of 1\nflight is returned, unless the flight has been diverted in which case\nboth the original flight and any diversions will be returned with a\nduplicate fa_flight_id. If a registraion or ident is specified then a\nstart_date and end_date must be specified. The span between start_date\nand end_date can be up to 7 days. No more than 40 pages may be requested\nat once. Data is available from now back to 2011-01-01 00:00:00 UTC.\n\nThe field `inbound_fa_flight_id` will not be populated by this resource.\n ident ident_type start end max_pages cursor",
+   "content": "{\"summary\":\"Get information for a historical flight\",\"description\":\"Returns historical flight info status summary for a registration, ident,\\nor fa_flight_id. If a fa_flight_id is specified then a maximum of 1\\nflight is returned, unless the flight has been diverted in which case\\nboth the original flight and any diversions will be returned with a\\nduplicate fa_flight_id. If a registraion or ident is specified then a\\nstart_date and end_date must be specified. The span between start_date\\nand end_date can be up to 7 days. No more than 40 pages may be requested\\nat once. Data is available from now back to 2011-01-01 00:00:00 UTC.\\n\\nThe field `inbound_fa_flight_id` will not be populated by this resource.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/history/flights/{ident}\",\"path_params\":{\"ident\":\"string\"},\"query\":{\"ident_type?\":[\"designator\",\"registration\",\"fa_flight_id\"],\"start?\":[\"any\",\"any\"],\"end?\":[\"any\",\"any\"],\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets information for a historical flight"
+  },
+  {
+   "key": "GET /history/flights/{id}/track",
+   "searchable": "GET /history/flights/{id}/track Get historical information for a flight's track Returns the track for a historical flight as an array of positions.\nData is available from now back to 2011-01-01T00:00:00Z.\n id include_estimated_positions",
+   "content": "{\"summary\":\"Get historical information for a flight's track\",\"description\":\"Returns the track for a historical flight as an array of positions.\\nData is available from now back to 2011-01-01T00:00:00Z.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/history/flights/{id}/track\",\"path_params\":{\"id\":\"string\"},\"query\":{\"include_estimated_positions?\":\"boolean\"}}}",
+   "hitl": false,
+   "label": "gets historical information for a flight's track"
+  },
+  {
+   "key": "GET /history/flights/{id}/map",
+   "searchable": "GET /history/flights/{id}/map Get an image of a historical flight's track on a map Returns a historical flight's track as a base64-encoded image. Image can contain a\nvariety of additional data layers beyond just the track. Data is available from now back to\n2011-01-01T00:00:00Z.\n id height width layer_on layer_off show_data_block airports_expand_view show_airports bounding_box",
+   "content": "{\"summary\":\"Get an image of a historical flight's track on a map\",\"description\":\"Returns a historical flight's track as a base64-encoded image. Image can contain a\\nvariety of additional data layers beyond just the track. Data is available from now back to\\n2011-01-01T00:00:00Z.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/history/flights/{id}/map\",\"path_params\":{\"id\":\"string\"},\"query\":{\"height?\":\"integer\",\"width?\":\"integer\",\"layer_on?\":[[\"US Cities\",\"european country boundaries\",\"asia country boundaries\",\"major airports\",\"country boundaries\",\"US state boundaries\",\"water\",\"US major roads\",\"radar\",\"track\",\"flights\",\"airports\"]],\"layer_off?\":[[\"US Cities\",\"european country boundaries\",\"asia country boundaries\",\"major airports\",\"country boundaries\",\"US state boundaries\",\"water\",\"US major roads\",\"radar\",\"track\",\"flights\",\"airports\"]],\"show_data_block?\":\"boolean\",\"airports_expand_view?\":\"boolean\",\"show_airports?\":\"boolean\",\"bounding_box?\":[\"number\"]}}}",
+   "hitl": false,
+   "label": "gets an image of a historical flight's track on a map"
+  },
+  {
+   "key": "GET /history/flights/{id}/route",
+   "searchable": "GET /history/flights/{id}/route Get historical flight's filed route Returns information about a historical flight's filed route including\ncoordinates, names, and types of fixes along the route.  Not all flight\nroutes can be successfully decoded by this endpoint, particularly if the\nflight is not entirely within the continental U.S. airspace, since this function\nonly has access to navaids within that area. If data on a waypoint is\nmissing then the type will be listed as \"UNKNOWN\". Data is available from now back to\n2011-01-01T00:00:00Z.\n id",
+   "content": "{\"summary\":\"Get historical flight's filed route\",\"description\":\"Returns information about a historical flight's filed route including\\ncoordinates, names, and types of fixes along the route.  Not all flight\\nroutes can be successfully decoded by this endpoint, particularly if the\\nflight is not entirely within the continental U.S. airspace, since this function\\nonly has access to navaids within that area. If data on a waypoint is\\nmissing then the type will be listed as \\\"UNKNOWN\\\". Data is available from now back to\\n2011-01-01T00:00:00Z.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/history/flights/{id}/route\",\"path_params\":{\"id\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets historical flight's filed route"
+  },
+  {
+   "key": "GET /history/aircraft/{registration}/last_flight",
+   "searchable": "GET /history/aircraft/{registration}/last_flight Get aircraft's last known flight Returns flight info status summary for an aircraft's last known flight\ngiven its registration. The search is limited to flights flown since\nJanuary 1, 2011. On a successful response, the body will contain a\nflights array with only 1 element. If a user queries a registration with\nit's last known flight before January 1, 2011, an empty flights array will\nbe returned.\n registration",
+   "content": "{\"summary\":\"Get aircraft's last known flight\",\"description\":\"Returns flight info status summary for an aircraft's last known flight\\ngiven its registration. The search is limited to flights flown since\\nJanuary 1, 2011. On a successful response, the body will contain a\\nflights array with only 1 element. If a user queries a registration with\\nit's last known flight before January 1, 2011, an empty flights array will\\nbe returned.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/history/aircraft/{registration}/last_flight\",\"path_params\":{\"registration\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets aircraft's last known flight"
+  },
+  {
+   "key": "GET /aircraft/{ident}/blocked",
+   "searchable": "GET /aircraft/{ident}/blocked Check if a given ident is blocked Given an aircraft identification, returns true if the aircraft is blocked from\npublic tracking per request from the owner/operator, false if it is not blocked.\nAny IATA-like idents will be translated to ICAO before lookup.\nWhen marked as blocked, no associated flight information will be visible in\nAeroAPI. FlightAware can provide aircraft owner/operators with secure access to\ntheir blocked flight data by [contacting FlightAware for help](https://www.flightaware.com/about/contact).\n ident",
+   "content": "{\"summary\":\"Check if a given ident is blocked\",\"description\":\"Given an aircraft identification, returns true if the aircraft is blocked from\\npublic tracking per request from the owner/operator, false if it is not blocked.\\nAny IATA-like idents will be translated to ICAO before lookup.\\nWhen marked as blocked, no associated flight information will be visible in\\nAeroAPI. FlightAware can provide aircraft owner/operators with secure access to\\ntheir blocked flight data by [contacting FlightAware for help](https://www.flightaware.com/about/contact).\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/aircraft/{ident}/blocked\",\"path_params\":{\"ident\":\"string\"}}}",
+   "hitl": false,
+   "label": "checks if a given ident is blocked"
+  },
+  {
+   "key": "GET /aircraft/{ident}/owner",
+   "searchable": "GET /aircraft/{ident}/owner Get the owner of an aircraft Returns information about the owner of an aircraft, given a flight number\nor aircraft registration. Data returned includes owner's name, location (typically\ncity and state), and website, if any. Codeshares and alternate idents are\nautomatically searched. Specific owner name information is limited to ownership\nwithin the US (sourced by the FAA), Australia, and New Zealand. Note that while\nthis information is updated weekly, there may be a lag in upstream data sources\nreflecting a change in ownership.\n ident",
+   "content": "{\"summary\":\"Get the owner of an aircraft\",\"description\":\"Returns information about the owner of an aircraft, given a flight number\\nor aircraft registration. Data returned includes owner's name, location (typically\\ncity and state), and website, if any. Codeshares and alternate idents are\\nautomatically searched. Specific owner name information is limited to ownership\\nwithin the US (sourced by the FAA), Australia, and New Zealand. Note that while\\nthis information is updated weekly, there may be a lag in upstream data sources\\nreflecting a change in ownership.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/aircraft/{ident}/owner\",\"path_params\":{\"ident\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets the owner of an aircraft"
+  },
+  {
+   "key": "GET /aircraft/types/{type}",
+   "searchable": "GET /aircraft/types/{type} Get information about an aircraft type Returns information about an aircraft type, given an ICAO aircraft type designator string.\nData returned includes the description, type, manufacturer, engine type, and engine\ncount.\n type",
+   "content": "{\"summary\":\"Get information about an aircraft type\",\"description\":\"Returns information about an aircraft type, given an ICAO aircraft type designator string.\\nData returned includes the description, type, manufacturer, engine type, and engine\\ncount.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/aircraft/types/{type}\",\"path_params\":{\"type\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets information about an aircraft type"
+  },
+  {
+   "key": "GET /schedules/{date_start}/{date_end}",
+   "searchable": "GET /schedules/{date_start}/{date_end} Get scheduled flights Returns scheduled flights that have been published by airlines. These\nschedules are available for up to three months in the past as well as\none year into the future.\n date_start date_end origin destination airline flight_number include_codeshares include_regional max_pages cursor",
+   "content": "{\"summary\":\"Get scheduled flights\",\"description\":\"Returns scheduled flights that have been published by airlines. These\\nschedules are available for up to three months in the past as well as\\none year into the future.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/schedules/{date_start}/{date_end}\",\"path_params\":{\"date_start\":[\"any\",\"any\"],\"date_end\":[\"any\",\"any\"]},\"query\":{\"origin?\":\"string\",\"destination?\":\"string\",\"airline?\":\"string\",\"flight_number?\":\"integer\",\"include_codeshares?\":\"boolean\",\"include_regional?\":\"boolean\",\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets scheduled flights"
+  },
+  {
+   "key": "GET /disruption_counts/{entity_type}",
+   "searchable": "GET /disruption_counts/{entity_type} Get global flight disruption statistics Returns overall flight cancellation/delay counts in the specified time\nperiod for either all airlines or all airports.\n entity_type time_period max_pages cursor",
+   "content": "{\"summary\":\"Get global flight disruption statistics\",\"description\":\"Returns overall flight cancellation/delay counts in the specified time\\nperiod for either all airlines or all airports.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/disruption_counts/{entity_type}\",\"path_params\":{\"entity_type\":[\"airline\",\"origin\",\"destination\"]},\"query\":{\"time_period?\":[\"yesterday\",\"today\",\"tomorrow\",\"plus2days\",\"twoDaysAgo\",\"minus2plus12hrs\",\"next36hrs\",\"week\"],\"max_pages?\":\"integer\",\"cursor?\":\"string\"}}}",
+   "hitl": false,
+   "label": "gets global flight disruption statistics"
+  },
+  {
+   "key": "GET /disruption_counts/{entity_type}/{id}",
+   "searchable": "GET /disruption_counts/{entity_type}/{id} Get flight disruption statistics for a particular entity Returns flight cancellation/delay counts in the specified time period\nfor a particular airline or airport.\n id entity_type time_period",
+   "content": "{\"summary\":\"Get flight disruption statistics for a particular entity\",\"description\":\"Returns flight cancellation/delay counts in the specified time period\\nfor a particular airline or airport.\\n\",\"api\":{\"method\":\"GET\",\"path\":\"/disruption_counts/{entity_type}/{id}\",\"path_params\":{\"entity_type\":[\"airline\",\"origin\",\"destination\"],\"id\":\"string\"},\"query\":{\"time_period?\":[\"yesterday\",\"today\",\"tomorrow\",\"plus2days\",\"twoDaysAgo\",\"minus2plus12hrs\",\"next36hrs\",\"week\"]}}}",
+   "hitl": false,
+   "label": "gets flight disruption statistics for a particular entity"
+  }
+ ]
+}

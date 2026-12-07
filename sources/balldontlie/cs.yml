@@ -1,0 +1,2275 @@
+openapi: 3.1.0
+info:
+  title: BALLDONTLIE - CS2 (Counter-Strike) API
+  version: 1.0.0
+  description: CS2 (Counter-Strike) endpoints for the BallDontLie API.
+servers:
+  - url: https://api.balldontlie.io
+    description: Production server
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+  schemas:
+    CompetitionStatusState:
+      type: string
+      description: Normalized lifecycle state for cross-sport integrations. Classification may use the sport-specific lifecycle field and other available lifecycle context. `unknown` means the available lifecycle data cannot be safely classified.
+      enum:
+        - scheduled
+        - in_progress
+        - final
+        - postponed
+        - canceled
+        - delayed
+        - suspended
+        - abandoned
+        - unknown
+    CS2Match:
+      type: object
+      required:
+        - status_state
+      properties:
+        round:
+          type: [string, 'null']
+          description: Round within the tournament stage when available.
+        id:
+          type: integer
+        slug:
+          type: string
+          nullable: true
+        tournament:
+          anyOf:
+            - $ref: "#/components/schemas/CS2Tournament"
+            - type: 'null'
+        stage:
+          anyOf:
+            - $ref: "#/components/schemas/CS2TournamentStage"
+            - type: 'null'
+        team1:
+          anyOf:
+            - $ref: "#/components/schemas/CS2TeamSlim"
+            - type: 'null'
+        team2:
+          anyOf:
+            - $ref: "#/components/schemas/CS2TeamSlim"
+            - type: 'null'
+        team1_score:
+          type: integer
+          nullable: true
+        team2_score:
+          type: integer
+          nullable: true
+        winner:
+          anyOf:
+            - $ref: "#/components/schemas/CS2TeamSlim"
+            - type: 'null'
+        best_of:
+          type: integer
+          nullable: true
+        status:
+          type: string
+          nullable: true
+        status_state:
+          allOf:
+            - $ref: "#/components/schemas/CompetitionStatusState"
+          description: Normalized lifecycle state derived from `status` and other available lifecycle context; `status` remains unchanged.
+        start_time:
+          type: string
+          format: date-time
+          nullable: true
+        end_time:
+          type: string
+          format: date-time
+          nullable: true
+    CS2MatchMap:
+      type: object
+      properties:
+        id:
+          type: integer
+        match_id:
+          type: integer
+        map_name:
+          type: string
+        map_number:
+          type: integer
+        team1_score:
+          type: integer
+          nullable: true
+        team2_score:
+          type: integer
+          nullable: true
+        winner:
+          $ref: "#/components/schemas/CS2TeamSlim"
+          nullable: true
+        duration_seconds:
+          type: integer
+          nullable: true
+        overtime_rounds:
+          type: integer
+          nullable: true
+    CS2MatchMapStats:
+      type: object
+      properties:
+        match_map_id:
+          type: integer
+        map_name:
+          type: string
+        rounds:
+          type: array
+          items:
+            $ref: "#/components/schemas/CS2Round"
+    CS2Player:
+      type: object
+      properties:
+        country:
+          type: [string, 'null']
+          description: Country name. Included with GOAT.
+        country_code:
+          type: [string, 'null']
+          description: Country code. Included with GOAT.
+        id:
+          type: integer
+        nickname:
+          type: string
+        first_name:
+          type: string
+          nullable: true
+        last_name:
+          type: string
+          nullable: true
+        full_name:
+          type: string
+          nullable: true
+        team:
+          anyOf:
+            - $ref: "#/components/schemas/CS2TeamSlim"
+            - type: 'null'
+        age:
+          type: integer
+          nullable: true
+        birthday:
+          type: string
+          format: date
+          nullable: true
+        steam_id:
+          type: [string, 'null']
+          description: Verified SteamID64 string, available with GOAT when known. Otherwise null.
+          pattern: "^[0-9]{17}$"
+        is_active:
+          type: boolean
+    CS2PlayerAccuracyStat:
+      type: object
+      properties:
+        player_id:
+          type: integer
+        hit_group:
+          type: string
+          description: Body part hit (Head, Chest, Stomach, LeftArm, RightArm, LeftLeg, RightLeg)
+        hits_sum:
+          type: integer
+        damage_sum:
+          type: integer
+        kills_sum:
+          type: integer
+    CS2PlayerMatchMapStat:
+      type: object
+      properties:
+        multikill_2k:
+          type: [integer, 'null']
+        multikill_3k:
+          type: [integer, 'null']
+        multikill_4k:
+          type: [integer, 'null']
+        multikill_5k:
+          type: [integer, 'null']
+        trade_kills:
+          type: [integer, 'null']
+        traded_deaths:
+          type: [integer, 'null']
+        clutch_1v1_won:
+          type: [integer, 'null']
+        clutch_1v1_attempted:
+          type: [integer, 'null']
+        clutch_1v2_won:
+          type: [integer, 'null']
+        clutch_1v2_attempted:
+          type: [integer, 'null']
+        clutch_1v3_won:
+          type: [integer, 'null']
+        clutch_1v3_attempted:
+          type: [integer, 'null']
+        clutch_1v4_won:
+          type: [integer, 'null']
+        clutch_1v4_attempted:
+          type: [integer, 'null']
+        clutch_1v5_won:
+          type: [integer, 'null']
+        clutch_1v5_attempted:
+          type: [integer, 'null']
+        player:
+          $ref: "#/components/schemas/CS2PlayerSlim"
+        match_map_id:
+          type: integer
+        kills:
+          type: [integer, 'null']
+        deaths:
+          type: [integer, 'null']
+        assists:
+          type: [integer, 'null']
+        flash_assists:
+          type: [integer, 'null']
+          description: Flash assists, or null when unavailable.
+        adr:
+          type: [number, 'null']
+          description: Average Damage per Round
+        kast:
+          type: [number, 'null']
+          description: Kill, Assist, Survived, Traded percentage
+        rating:
+          type: [number, 'null']
+        headshot_percentage:
+          type: [number, 'null']
+        first_kills:
+          type: [integer, 'null']
+        first_deaths:
+          type: [integer, 'null']
+        clutches_won:
+          type: [integer, 'null']
+    CS2PlayerMatchStat:
+      type: object
+      properties:
+        player:
+          $ref: "#/components/schemas/CS2PlayerSlim"
+        match_id:
+          type: integer
+        team_id:
+          type: integer
+          nullable: true
+        kills:
+          type: integer
+        deaths:
+          type: integer
+        assists:
+          type: integer
+        flash_assists:
+          type: integer
+          nullable: true
+          description: Flash assists, or null when unavailable.
+        adr:
+          type: number
+          description: Average Damage per Round
+        kast:
+          type: number
+          description: Kill, Assist, Survived, Traded percentage
+        rating:
+          type: number
+        headshot_percentage:
+          type: number
+        first_kills:
+          type: integer
+        first_deaths:
+          type: integer
+        clutches_won:
+          type: integer
+          nullable: true
+    CS2PlayerSlim:
+      type: object
+      properties:
+        id:
+          type: integer
+        nickname:
+          type: string
+    CS2Round:
+      type: object
+      properties:
+        id:
+          type: integer
+        round_number:
+          type: integer
+        winner_side:
+          type: string
+          description: CT or T
+        loser_side:
+          type: string
+          description: CT or T
+        end_reason:
+          type: string
+          nullable: true
+        duration_seconds:
+          type: integer
+          nullable: true
+        team_stats:
+          type: array
+          items:
+            $ref: "#/components/schemas/CS2RoundTeamStat"
+    CS2RoundTeamStat:
+      type: object
+      properties:
+        id:
+          type: integer
+        team:
+          $ref: "#/components/schemas/CS2TeamSlim"
+        team_side:
+          type: string
+          description: CT or T
+        won:
+          type: boolean
+        is_pistol_round:
+          type: boolean
+        kills:
+          type: integer
+        deaths:
+          type: integer
+        assists:
+          type: integer
+        headshots:
+          type: integer
+        first_kills:
+          type: integer
+        first_deaths:
+          type: integer
+        trade_kills:
+          type: integer
+        trade_deaths:
+          type: integer
+        damage:
+          type: integer
+        utility_value:
+          type: integer
+          nullable: true
+        equipment_value:
+          type: integer
+          nullable: true
+        money_spent:
+          type: integer
+          nullable: true
+        money_saved:
+          type: integer
+          nullable: true
+        loss_bonus_streak:
+          type: integer
+          nullable: true
+        win_streak:
+          type: integer
+          nullable: true
+        clutches:
+          type: integer
+          nullable: true
+        clutch_attempts:
+          type: integer
+          nullable: true
+    CS2Team:
+      type: object
+      properties:
+        country:
+          type: [string, 'null']
+          description: Country name. Included with GOAT.
+        country_code:
+          type: [string, 'null']
+          description: Country code. Included with GOAT.
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+          nullable: true
+        short_name:
+          type: string
+          nullable: true
+    CS2TeamMapPoolStat:
+      type: object
+      properties:
+        team_id:
+          type: integer
+        map_name:
+          type: string
+        matches_played:
+          type: integer
+        wins:
+          type: integer
+        losses:
+          type: integer
+        win_rate:
+          type: number
+        is_permaban:
+          type: boolean
+    CS2TeamRanking:
+      type: object
+      properties:
+        rank:
+          type: integer
+        points:
+          type: number
+        ranking_type:
+          type: string
+          description: Ranking type returned by the current rankings response.
+        ranking_date:
+          type: string
+          format: date
+        team:
+          $ref: "#/components/schemas/CS2TeamSlim"
+    CS2TeamSlim:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        short_name:
+          type: string
+          nullable: true
+    CS2Tournament:
+      type: object
+      required:
+        - status_state
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+          nullable: true
+        tier:
+          type: string
+          nullable: true
+          description: Tournament tier (S, A, B, C, D)
+        start_date:
+          type: string
+          format: date
+          nullable: true
+        end_date:
+          type: string
+          format: date
+          nullable: true
+        prize_pool:
+          type: integer
+          nullable: true
+        prize_pool_currency:
+          type: string
+          nullable: true
+        location:
+          type: string
+          nullable: true
+        country:
+          type: string
+          nullable: true
+        is_online:
+          type: boolean
+        status:
+          type: string
+          nullable: true
+        status_state:
+          allOf:
+            - $ref: "#/components/schemas/CompetitionStatusState"
+          description: Normalized lifecycle state derived from `status` and other available lifecycle context; `status` remains unchanged.
+    CS2TournamentStage:
+      type: object
+      required:
+        - status_state
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        stage_type:
+          type: string
+          nullable: true
+        stage_order:
+          type: integer
+          nullable: true
+        best_of:
+          type: integer
+          nullable: true
+        rounds_count:
+          type: integer
+          nullable: true
+        start_date:
+          type: string
+          format: date
+          nullable: true
+        end_date:
+          type: string
+          format: date
+          nullable: true
+        status:
+          type: string
+          nullable: true
+        status_state:
+          allOf:
+            - $ref: "#/components/schemas/CompetitionStatusState"
+          description: Normalized lifecycle state derived from `status` and other available lifecycle context; `status` remains unchanged.
+    CS2PlayerWeaponStat:
+      type: object
+      required: [id, match_map_id, player, side, weapon, weapon_class, kills, damage]
+      properties:
+        id:
+          type: integer
+        match_map_id:
+          type: integer
+        player:
+          $ref: "#/components/schemas/CS2PlayerSlim"
+        side:
+          type: string
+          enum: [CT, T]
+        weapon:
+          type: string
+        weapon_class:
+          type: [string, 'null']
+        kills:
+          type: [integer, 'null']
+        damage:
+          type: [integer, 'null']
+    CS2PlayerGrenadeStat:
+      type: object
+      required: [id, match_map_id, player, side, grenade, throws, hits, kills]
+      properties:
+        id:
+          type: integer
+        match_map_id:
+          type: integer
+        player:
+          $ref: "#/components/schemas/CS2PlayerSlim"
+        side:
+          type: string
+          enum: [CT, T]
+        grenade:
+          type: string
+        throws:
+          type: [integer, 'null']
+        hits:
+          type: [integer, 'null']
+        kills:
+          type: [integer, 'null']
+    CS2MatchVeto:
+      type: object
+      required: [id, match_id, sequence, map_name, action, team]
+      properties:
+        id:
+          type: integer
+        match_id:
+          type: integer
+        sequence:
+          type: integer
+        map_name:
+          type: string
+        action:
+          type: string
+          enum: [pick, ban, left]
+        team:
+          anyOf:
+            - $ref: "#/components/schemas/CS2TeamSlim"
+            - type: 'null'
+    CS2TournamentRoster:
+      type: object
+      required: [id, tournament_id, team, player, role, is_coach, is_standin]
+      properties:
+        id:
+          type: integer
+        tournament_id:
+          type: integer
+        team:
+          $ref: "#/components/schemas/CS2TeamSlim"
+        player:
+          $ref: "#/components/schemas/CS2PlayerSlim"
+        role:
+          type: [string, 'null']
+        is_coach:
+          type: [boolean, 'null']
+        is_standin:
+          type: [boolean, 'null']
+    CS2RankingDate:
+      type: object
+      required: [id, ranking_date, coverage, is_official]
+      properties:
+        id:
+          type: integer
+        ranking_date:
+          type: string
+          format: date
+        coverage:
+          type: string
+        is_official:
+          type: boolean
+    CS2DatedRanking:
+      type: object
+      required: [id, ranking_date, coverage, region, rank, points, is_official, team]
+      properties:
+        id:
+          type: integer
+        ranking_date:
+          type: string
+          format: date
+        coverage:
+          type: string
+        region:
+          type: [string, 'null']
+        rank:
+          type: integer
+        points:
+          type: [number, 'null']
+        is_official:
+          type: boolean
+        team:
+          $ref: "#/components/schemas/CS2TeamSlim"
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Error message
+    Pagination:
+      type: object
+      properties:
+        next_cursor:
+          type: integer
+          description: Cursor for the next page of results
+        prev_cursor:
+          type: integer
+          nullable: true
+          description: Cursor for the previous page of results
+        per_page:
+          type: integer
+          description: Number of results per page
+    PlayerPropMeta:
+      type: object
+      description: Metadata for player prop responses (no pagination - all results returned in single response)
+      properties:
+        per_page:
+          type: integer
+          description: Total number of results returned
+  parameters:
+    CursorParam:
+      name: cursor
+      in: query
+      required: false
+      schema:
+        type: integer
+      description: The cursor for pagination
+    PerPageParam:
+      name: per_page
+      in: query
+      required: false
+      schema:
+        type: integer
+        maximum: 100
+        default: 25
+      description: Number of results per page
+  responses:
+    UnauthorizedError:
+      description: Authentication failed or the API key lacks access to this resource
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    BadRequestError:
+      description: Bad Request - Invalid parameters
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFoundError:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    RateLimitError:
+      description: Too many requests
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    ServerError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+security:
+  - ApiKeyAuth: []
+paths:
+  /cs/v1/teams:
+    get:
+      summary: Get all CS2 teams
+      description: Retrieve a list of all professional Counter-Strike 2 teams
+      tags:
+        - CS2
+      parameters:
+        - $ref: "#/components/parameters/CursorParam"
+        - $ref: "#/components/parameters/PerPageParam"
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Search teams by name
+      responses:
+        "200":
+          description: List of CS2 teams
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CS2Team"
+                  meta:
+                    $ref: "#/components/schemas/Pagination"
+              example:
+                {
+                  "data": [
+                    {
+                      "country": null,
+                      "country_code": null,
+                      "id": 11021,
+                      "name": "iG.Vitality",
+                      "slug": null,
+                      "short_name": null
+                    }
+                  ],
+                  "meta": {
+                    "next_cursor": 11021,
+                    "per_page": 1
+                  }
+                }
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /cs/v1/teams/{id}:
+    get:
+      summary: Get specific CS2 team
+      description: Retrieve details for a specific CS2 team
+      tags:
+        - CS2
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: Team ID
+      responses:
+        "200":
+          description: Team details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: "#/components/schemas/CS2Team"
+              example:
+                {
+                  "data": {
+                    "country": "France",
+                    "country_code": "FR",
+                    "id": 650,
+                    "name": "Vitality",
+                    "slug": "vitality",
+                    "short_name": "VIT"
+                  }
+                }
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /cs/v1/players:
+    get:
+      summary: Get all CS2 players
+      description: Retrieve a list of all professional Counter-Strike 2 players
+      tags:
+        - CS2
+      parameters:
+        - $ref: "#/components/parameters/CursorParam"
+        - $ref: "#/components/parameters/PerPageParam"
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Search players by nickname or name
+        - name: team_id
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Filter by team ID
+        - name: active
+          in: query
+          required: false
+          schema:
+            type: boolean
+          description: Filter by active status
+      responses:
+        "200":
+          description: List of CS2 players
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CS2Player"
+                  meta:
+                    $ref: "#/components/schemas/Pagination"
+              example:
+                {
+                  "data": [
+                    {
+                      "country": "France",
+                      "country_code": "FR",
+                      "id": 294,
+                      "nickname": "ZywOo",
+                      "first_name": "Mathieu",
+                      "last_name": "Herbaut",
+                      "full_name": "Mathieu Herbaut",
+                      "team": {
+                        "id": 650,
+                        "name": "Vitality",
+                        "short_name": "VIT"
+                      },
+                      "age": 26,
+                      "birthday": "2000-11-09",
+                      "steam_id": "76561198113666193",
+                      "is_active": true
+                    }
+                  ],
+                  "meta": {
+                    "next_cursor": 294,
+                    "per_page": 1
+                  }
+                }
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /cs/v1/players/{id}:
+    get:
+      summary: Get specific CS2 player
+      description: Retrieve details for a specific CS2 player
+      tags:
+        - CS2
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: Player ID
+      responses:
+        "200":
+          description: Player details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: "#/components/schemas/CS2Player"
+              example:
+                {
+                  "data": {
+                    "country": "France",
+                    "country_code": "FR",
+                    "id": 294,
+                    "nickname": "ZywOo",
+                    "first_name": "Mathieu",
+                    "last_name": "Herbaut",
+                    "full_name": "Mathieu Herbaut",
+                    "team": {
+                      "id": 650,
+                      "name": "Vitality",
+                      "short_name": "VIT"
+                    },
+                    "age": 26,
+                    "birthday": "2000-11-09",
+                    "steam_id": "76561198113666193",
+                    "is_active": true
+                  }
+                }
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /cs/v1/tournaments:
+    get:
+      summary: Get all CS2 tournaments
+      description: Retrieve a list of all Counter-Strike 2 tournaments
+      tags:
+        - CS2
+      parameters:
+        - $ref: "#/components/parameters/CursorParam"
+        - $ref: "#/components/parameters/PerPageParam"
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Search tournaments by name
+      responses:
+        "200":
+          description: List of CS2 tournaments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CS2Tournament"
+                  meta:
+                    $ref: "#/components/schemas/Pagination"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /cs/v1/tournaments/{id}:
+    get:
+      summary: Get specific CS2 tournament
+      description: Retrieve details for a specific CS2 tournament
+      tags:
+        - CS2
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: Tournament ID
+      responses:
+        "200":
+          description: Tournament details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: "#/components/schemas/CS2Tournament"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /cs/v1/tournament_teams:
+    get:
+      summary: Get tournament teams
+      description: Retrieve all teams participating in a specific CS2 tournament
+      tags:
+        - CS2
+      parameters:
+        - name: tournament_id
+          in: query
+          required: true
+          schema:
+            type: integer
+          description: Tournament ID (required)
+      responses:
+        "200":
+          description: List of teams in the tournament
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CS2TeamSlim"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /cs/v1/team_map_pool:
+    get:
+      summary: Get team map pool stats
+      description: Retrieve map pool statistics for a specific CS2 team. Requires ALL-STAR tier or higher.
+      tags:
+        - CS2
+      parameters:
+        - name: team_id
+          in: query
+          required: true
+          schema:
+            type: integer
+          description: Team ID (required)
+      responses:
+        "200":
+          description: Team map pool statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CS2TeamMapPoolStat"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /cs/v1/rankings:
+    get:
+      summary: Get CS2 team rankings
+      description: Current rankings require ALL-STAR or higher. Supply date with GOAT to retrieve an exact published Valve Regional Standings snapshot. Ranks can be regional and teams can appear more than once. Unpublished dates return an empty list.
+      tags: [CS2]
+      parameters:
+        - name: date
+          in: query
+          schema:
+            type: string
+            format: date
+          description: Exact snapshot date from /cs/v1/ranking_dates.
+        - name: cursor
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 2147483647
+          description: Cursor for the next page. Applies when date is supplied.
+        - name: per_page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+          description: Results per page. Applies when date is supplied.
+      responses:
+        "200":
+          description: Current rankings or a paginated dated snapshot
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: object
+                    required: [data]
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/CS2TeamRanking"
+                    not:
+                      required: [meta]
+                  - type: object
+                    required: [data, meta]
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/CS2DatedRanking"
+                      meta:
+                        $ref: "#/components/schemas/Pagination"
+              example:
+                {
+                  "data": [
+                    {
+                      "id": 11281,
+                      "ranking_date": "2023-08-29",
+                      "coverage": "worldwide",
+                      "region": "AS",
+                      "rank": 1,
+                      "points": 665,
+                      "is_official": true,
+                      "team": {
+                        "id": 465,
+                        "name": "Lynn Vision",
+                        "short_name": "LVG"
+                      }
+                    },
+                    {
+                      "id": 11282,
+                      "ranking_date": "2023-08-29",
+                      "coverage": "worldwide",
+                      "region": "AM",
+                      "rank": 1,
+                      "points": 721,
+                      "is_official": true,
+                      "team": {
+                        "id": 4627,
+                        "name": "BESTIA",
+                        "short_name": "BST"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "next_cursor": 11282,
+                    "per_page": 2
+                  }
+                }
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /cs/v1/matches:
+    get:
+      summary: Get all CS2 matches
+      description: Retrieve a list of all CS2 matches with optional filtering. Requires GOAT tier.
+      tags:
+        - CS2
+      parameters:
+        - $ref: "#/components/parameters/CursorParam"
+        - $ref: "#/components/parameters/PerPageParam"
+        - name: team_ids[]
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: integer
+          description: Filter by team IDs (array)
+        - name: tournament_ids[]
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: integer
+          description: Filter by tournament IDs (array)
+        - name: dates[]
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+              format: date
+          description: Filter by dates (YYYY-MM-DD format, array)
+      responses:
+        "200":
+          description: List of CS2 matches
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CS2Match"
+                  meta:
+                    $ref: "#/components/schemas/Pagination"
+              example:
+                {
+                  "data": [
+                    {
+                      "round": "Semifinals",
+                      "id": 52634,
+                      "slug": "dusty-roots-vs-legacy-br-11-01-2025",
+                      "tournament": {
+                        "id": 2215,
+                        "name": "Frost and Fire South America",
+                        "slug": "frost-and-fire-south-america",
+                        "tier": "b",
+                        "start_date": "2024-12-13",
+                        "end_date": "2025-01-12",
+                        "prize_pool": 25000,
+                        "prize_pool_currency": "USD",
+                        "location": null,
+                        "country": null,
+                        "is_online": true,
+                        "status": "finished",
+                        "status_state": "final"
+                      },
+                      "stage": {
+                        "id": 8195,
+                        "name": "Frost and Fire South America Playoffs",
+                        "stage_type": "playoff",
+                        "stage_order": 2,
+                        "best_of": null,
+                        "rounds_count": 4,
+                        "start_date": "2024-12-31",
+                        "end_date": "2025-01-26",
+                        "status": "finished",
+                        "status_state": "final"
+                      },
+                      "team1": {
+                        "id": 5612,
+                        "name": "Dusty Roots",
+                        "short_name": "DR"
+                      },
+                      "team2": {
+                        "id": 5556,
+                        "name": "Legacy",
+                        "short_name": "LGC"
+                      },
+                      "team1_score": 0,
+                      "team2_score": 2,
+                      "winner": {
+                        "id": 5556,
+                        "name": "Legacy",
+                        "short_name": "LGC"
+                      },
+                      "best_of": 3,
+                      "status": "finished",
+                      "status_state": "final",
+                      "start_time": "2025-01-11T22:15:00.000Z",
+                      "end_time": "2025-01-11T23:54:22.328Z"
+                    }
+                  ],
+                  "meta": {
+                    "next_cursor": 52634,
+                    "per_page": 1
+                  }
+                }
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /cs/v1/matches/{id}:
+    get:
+      summary: Get specific CS2 match
+      description: Retrieve details for a specific CS2 match. Requires GOAT tier.
+      tags:
+        - CS2
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: Match ID
+      responses:
+        "200":
+          description: Match details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: "#/components/schemas/CS2Match"
+              example:
+                {
+                  "data": {
+                    "round": "Semifinals",
+                    "id": 52634,
+                    "slug": "dusty-roots-vs-legacy-br-11-01-2025",
+                    "tournament": {
+                      "id": 2215,
+                      "name": "Frost and Fire South America",
+                      "slug": "frost-and-fire-south-america",
+                      "tier": "b",
+                      "start_date": "2024-12-13",
+                      "end_date": "2025-01-12",
+                      "prize_pool": 25000,
+                      "prize_pool_currency": "USD",
+                      "location": null,
+                      "country": null,
+                      "is_online": true,
+                      "status": "finished",
+                      "status_state": "final"
+                    },
+                    "stage": {
+                      "id": 8195,
+                      "name": "Frost and Fire South America Playoffs",
+                      "stage_type": "playoff",
+                      "stage_order": 2,
+                      "best_of": null,
+                      "rounds_count": 4,
+                      "start_date": "2024-12-31",
+                      "end_date": "2025-01-26",
+                      "status": "finished",
+                      "status_state": "final"
+                    },
+                    "team1": {
+                      "id": 5612,
+                      "name": "Dusty Roots",
+                      "short_name": "DR"
+                    },
+                    "team2": {
+                      "id": 5556,
+                      "name": "Legacy",
+                      "short_name": "LGC"
+                    },
+                    "team1_score": 0,
+                    "team2_score": 2,
+                    "winner": {
+                      "id": 5556,
+                      "name": "Legacy",
+                      "short_name": "LGC"
+                    },
+                    "best_of": 3,
+                    "status": "finished",
+                    "status_state": "final",
+                    "start_time": "2025-01-11T22:15:00.000Z",
+                    "end_time": "2025-01-11T23:54:22.328Z"
+                  }
+                }
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /cs/v1/match_maps:
+    get:
+      summary: Get match maps
+      description: Retrieve all maps (games) for specified CS2 matches. Requires GOAT tier.
+      tags:
+        - CS2
+      parameters:
+        - name: match_ids[]
+          in: query
+          required: true
+          schema:
+            type: array
+            items:
+              type: integer
+          description: Match IDs (array, required)
+      responses:
+        "200":
+          description: Match maps
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CS2MatchMap"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /cs/v1/match_map_stats:
+    get:
+      summary: Get match map statistics
+      description: Retrieve detailed round-by-round statistics for a specific map in a CS2 match. Requires GOAT tier.
+      tags:
+        - CS2
+      parameters:
+        - name: match_map_id
+          in: query
+          required: true
+          schema:
+            type: integer
+          description: Match map ID (required)
+      responses:
+        "200":
+          description: Match map statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: "#/components/schemas/CS2MatchMapStats"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /cs/v1/player_match_stats:
+    get:
+      summary: Get player match statistics
+      description: Retrieve player statistics aggregated across all maps in a CS2 match. Requires GOAT tier.
+      tags:
+        - CS2
+      parameters:
+        - name: match_id
+          in: query
+          required: true
+          schema:
+            type: integer
+          description: Match ID (required)
+      responses:
+        "200":
+          description: Player match statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CS2PlayerMatchStat"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /cs/v1/player_match_map_stats:
+    get:
+      summary: Get player match map statistics
+      description: Retrieve player statistics for a specific map within a CS2 match. Requires GOAT tier.
+      tags:
+        - CS2
+      parameters:
+        - name: match_map_id
+          in: query
+          required: true
+          schema:
+            type: integer
+          description: Match map ID (required)
+      responses:
+        "200":
+          description: Player match map statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CS2PlayerMatchMapStat"
+              example:
+                {
+                  "data": [
+                    {
+                      "multikill_2k": 4,
+                      "multikill_3k": 3,
+                      "multikill_4k": 0,
+                      "multikill_5k": 0,
+                      "trade_kills": 1,
+                      "traded_deaths": 1,
+                      "clutch_1v1_won": 0,
+                      "clutch_1v1_attempted": 0,
+                      "clutch_1v2_won": 0,
+                      "clutch_1v2_attempted": 0,
+                      "clutch_1v3_won": 0,
+                      "clutch_1v3_attempted": 1,
+                      "clutch_1v4_won": 0,
+                      "clutch_1v4_attempted": 0,
+                      "clutch_1v5_won": 0,
+                      "clutch_1v5_attempted": 0,
+                      "player": {
+                        "id": 2511,
+                        "nickname": "lux"
+                      },
+                      "match_map_id": 91394,
+                      "kills": 22,
+                      "deaths": 10,
+                      "assists": 3,
+                      "flash_assists": null,
+                      "adr": 99.67,
+                      "kast": 80.95,
+                      "rating": 7.55,
+                      "headshot_percentage": 40.91,
+                      "first_kills": 5,
+                      "first_deaths": 3,
+                      "clutches_won": 0
+                    },
+                    {
+                      "multikill_2k": 4,
+                      "multikill_3k": 2,
+                      "multikill_4k": 0,
+                      "multikill_5k": 0,
+                      "trade_kills": 2,
+                      "traded_deaths": 1,
+                      "clutch_1v1_won": 0,
+                      "clutch_1v1_attempted": 0,
+                      "clutch_1v2_won": 0,
+                      "clutch_1v2_attempted": 0,
+                      "clutch_1v3_won": 0,
+                      "clutch_1v3_attempted": 2,
+                      "clutch_1v4_won": 0,
+                      "clutch_1v4_attempted": 0,
+                      "clutch_1v5_won": 0,
+                      "clutch_1v5_attempted": 1,
+                      "player": {
+                        "id": 9151,
+                        "nickname": "saadzin"
+                      },
+                      "match_map_id": 91394,
+                      "kills": 18,
+                      "deaths": 9,
+                      "assists": 4,
+                      "flash_assists": null,
+                      "adr": 72.71,
+                      "kast": 76.19,
+                      "rating": 6.82,
+                      "headshot_percentage": 5.56,
+                      "first_kills": 3,
+                      "first_deaths": 0,
+                      "clutches_won": 0
+                    },
+                    {
+                      "multikill_2k": 3,
+                      "multikill_3k": 2,
+                      "multikill_4k": 0,
+                      "multikill_5k": 0,
+                      "trade_kills": 0,
+                      "traded_deaths": 3,
+                      "clutch_1v1_won": null,
+                      "clutch_1v1_attempted": null,
+                      "clutch_1v2_won": null,
+                      "clutch_1v2_attempted": null,
+                      "clutch_1v3_won": null,
+                      "clutch_1v3_attempted": null,
+                      "clutch_1v4_won": null,
+                      "clutch_1v4_attempted": null,
+                      "clutch_1v5_won": null,
+                      "clutch_1v5_attempted": null,
+                      "player": {
+                        "id": 2814,
+                        "nickname": "n1ssim"
+                      },
+                      "match_map_id": 91394,
+                      "kills": 16,
+                      "deaths": 14,
+                      "assists": 3,
+                      "flash_assists": null,
+                      "adr": 88.38,
+                      "kast": 71.43,
+                      "rating": 6.62,
+                      "headshot_percentage": 75,
+                      "first_kills": 3,
+                      "first_deaths": 1,
+                      "clutches_won": 0
+                    },
+                    {
+                      "multikill_2k": 3,
+                      "multikill_3k": 0,
+                      "multikill_4k": 0,
+                      "multikill_5k": 0,
+                      "trade_kills": 1,
+                      "traded_deaths": 4,
+                      "clutch_1v1_won": 0,
+                      "clutch_1v1_attempted": 0,
+                      "clutch_1v2_won": 0,
+                      "clutch_1v2_attempted": 0,
+                      "clutch_1v3_won": 0,
+                      "clutch_1v3_attempted": 0,
+                      "clutch_1v4_won": 0,
+                      "clutch_1v4_attempted": 0,
+                      "clutch_1v5_won": 0,
+                      "clutch_1v5_attempted": 1,
+                      "player": {
+                        "id": 779,
+                        "nickname": "dumau"
+                      },
+                      "match_map_id": 91394,
+                      "kills": 11,
+                      "deaths": 13,
+                      "assists": 7,
+                      "flash_assists": null,
+                      "adr": 77.24,
+                      "kast": 85.71,
+                      "rating": 5.69,
+                      "headshot_percentage": 27.27,
+                      "first_kills": 1,
+                      "first_deaths": 2,
+                      "clutches_won": 0
+                    },
+                    {
+                      "multikill_2k": 3,
+                      "multikill_3k": 1,
+                      "multikill_4k": 0,
+                      "multikill_5k": 0,
+                      "trade_kills": 4,
+                      "traded_deaths": 1,
+                      "clutch_1v1_won": 0,
+                      "clutch_1v1_attempted": 0,
+                      "clutch_1v2_won": 0,
+                      "clutch_1v2_attempted": 0,
+                      "clutch_1v3_won": 0,
+                      "clutch_1v3_attempted": 0,
+                      "clutch_1v4_won": 0,
+                      "clutch_1v4_attempted": 0,
+                      "clutch_1v5_won": 0,
+                      "clutch_1v5_attempted": 2,
+                      "player": {
+                        "id": 5019,
+                        "nickname": "maxxkor"
+                      },
+                      "match_map_id": 91394,
+                      "kills": 14,
+                      "deaths": 16,
+                      "assists": 3,
+                      "flash_assists": null,
+                      "adr": 70.86,
+                      "kast": 57.14,
+                      "rating": 5.46,
+                      "headshot_percentage": 35.71,
+                      "first_kills": 3,
+                      "first_deaths": 4,
+                      "clutches_won": 0
+                    },
+                    {
+                      "multikill_2k": 2,
+                      "multikill_3k": 0,
+                      "multikill_4k": 0,
+                      "multikill_5k": 0,
+                      "trade_kills": 3,
+                      "traded_deaths": 4,
+                      "clutch_1v1_won": 0,
+                      "clutch_1v1_attempted": 0,
+                      "clutch_1v2_won": 0,
+                      "clutch_1v2_attempted": 0,
+                      "clutch_1v3_won": 0,
+                      "clutch_1v3_attempted": 0,
+                      "clutch_1v4_won": 0,
+                      "clutch_1v4_attempted": 1,
+                      "clutch_1v5_won": 0,
+                      "clutch_1v5_attempted": 2,
+                      "player": {
+                        "id": 13662,
+                        "nickname": "GuTy2k"
+                      },
+                      "match_map_id": 91394,
+                      "kills": 12,
+                      "deaths": 15,
+                      "assists": 1,
+                      "flash_assists": null,
+                      "adr": 56.95,
+                      "kast": 71.43,
+                      "rating": 5.37,
+                      "headshot_percentage": 75,
+                      "first_kills": 3,
+                      "first_deaths": 2,
+                      "clutches_won": 0
+                    },
+                    {
+                      "multikill_2k": 0,
+                      "multikill_3k": 1,
+                      "multikill_4k": 0,
+                      "multikill_5k": 0,
+                      "trade_kills": 5,
+                      "traded_deaths": 1,
+                      "clutch_1v1_won": 0,
+                      "clutch_1v1_attempted": 0,
+                      "clutch_1v2_won": 0,
+                      "clutch_1v2_attempted": 0,
+                      "clutch_1v3_won": 0,
+                      "clutch_1v3_attempted": 2,
+                      "clutch_1v4_won": 0,
+                      "clutch_1v4_attempted": 1,
+                      "clutch_1v5_won": 0,
+                      "clutch_1v5_attempted": 0,
+                      "player": {
+                        "id": 648,
+                        "nickname": "latto"
+                      },
+                      "match_map_id": 91394,
+                      "kills": 12,
+                      "deaths": 11,
+                      "assists": 2,
+                      "flash_assists": null,
+                      "adr": 56.05,
+                      "kast": 85.71,
+                      "rating": 5.26,
+                      "headshot_percentage": 66.67,
+                      "first_kills": 0,
+                      "first_deaths": 3,
+                      "clutches_won": 0
+                    },
+                    {
+                      "multikill_2k": 2,
+                      "multikill_3k": 0,
+                      "multikill_4k": 0,
+                      "multikill_5k": 0,
+                      "trade_kills": 2,
+                      "traded_deaths": 5,
+                      "clutch_1v1_won": null,
+                      "clutch_1v1_attempted": null,
+                      "clutch_1v2_won": null,
+                      "clutch_1v2_attempted": null,
+                      "clutch_1v3_won": null,
+                      "clutch_1v3_attempted": null,
+                      "clutch_1v4_won": null,
+                      "clutch_1v4_attempted": null,
+                      "clutch_1v5_won": null,
+                      "clutch_1v5_attempted": null,
+                      "player": {
+                        "id": 16278,
+                        "nickname": "toto"
+                      },
+                      "match_map_id": 91394,
+                      "kills": 8,
+                      "deaths": 15,
+                      "assists": 3,
+                      "flash_assists": null,
+                      "adr": 53.52,
+                      "kast": 61.9,
+                      "rating": 4.74,
+                      "headshot_percentage": 37.5,
+                      "first_kills": 1,
+                      "first_deaths": 1,
+                      "clutches_won": 0
+                    },
+                    {
+                      "multikill_2k": 3,
+                      "multikill_3k": 1,
+                      "multikill_4k": 0,
+                      "multikill_5k": 0,
+                      "trade_kills": 2,
+                      "traded_deaths": 2,
+                      "clutch_1v1_won": 0,
+                      "clutch_1v1_attempted": 0,
+                      "clutch_1v2_won": 0,
+                      "clutch_1v2_attempted": 0,
+                      "clutch_1v3_won": 0,
+                      "clutch_1v3_attempted": 2,
+                      "clutch_1v4_won": 0,
+                      "clutch_1v4_attempted": 0,
+                      "clutch_1v5_won": 0,
+                      "clutch_1v5_attempted": 0,
+                      "player": {
+                        "id": 1403,
+                        "nickname": "tom1jed"
+                      },
+                      "match_map_id": 91394,
+                      "kills": 13,
+                      "deaths": 16,
+                      "assists": 3,
+                      "flash_assists": null,
+                      "adr": 58.57,
+                      "kast": 47.62,
+                      "rating": 4.74,
+                      "headshot_percentage": 76.92,
+                      "first_kills": 1,
+                      "first_deaths": 3,
+                      "clutches_won": 0
+                    },
+                    {
+                      "multikill_2k": 3,
+                      "multikill_3k": 0,
+                      "multikill_4k": 0,
+                      "multikill_5k": 0,
+                      "trade_kills": 2,
+                      "traded_deaths": 2,
+                      "clutch_1v1_won": 0,
+                      "clutch_1v1_attempted": 0,
+                      "clutch_1v2_won": 0,
+                      "clutch_1v2_attempted": 3,
+                      "clutch_1v3_won": 0,
+                      "clutch_1v3_attempted": 1,
+                      "clutch_1v4_won": 0,
+                      "clutch_1v4_attempted": 1,
+                      "clutch_1v5_won": 0,
+                      "clutch_1v5_attempted": 0,
+                      "player": {
+                        "id": 543,
+                        "nickname": "1962"
+                      },
+                      "match_map_id": 91394,
+                      "kills": 10,
+                      "deaths": 17,
+                      "assists": 1,
+                      "flash_assists": null,
+                      "adr": 60.95,
+                      "kast": 52.38,
+                      "rating": 4.74,
+                      "headshot_percentage": 60,
+                      "first_kills": 1,
+                      "first_deaths": 2,
+                      "clutches_won": 0
+                    }
+                  ]
+                }
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /cs/v1/player_accuracy_stats:
+    get:
+      summary: Get player accuracy statistics
+      description: Retrieve accuracy statistics for a specific CS2 player, broken down by hit groups (body parts). Requires GOAT tier.
+      tags:
+        - CS2
+      parameters:
+        - name: player_id
+          in: query
+          required: true
+          schema:
+            type: integer
+          description: Player ID (required)
+      responses:
+        "200":
+          description: Player accuracy statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CS2PlayerAccuracyStat"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /cs/v1/ranking_dates:
+    get:
+      summary: List ranking snapshot dates
+      description: List published Valve Regional Standings dates, newest first. Requires GOAT.
+      tags: [CS2]
+      parameters:
+        - name: cursor
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 2147483647
+          description: Cursor for the next page.
+        - name: per_page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+          description: Results per page.
+      responses:
+        "200":
+          description: List ranking snapshot dates
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CS2RankingDate"
+                  meta:
+                    $ref: "#/components/schemas/Pagination"
+              example:
+                {
+                  "data": [
+                    {
+                      "id": 1,
+                      "ranking_date": "2026-11-02",
+                      "coverage": "worldwide",
+                      "is_official": true
+                    },
+                    {
+                      "id": 89,
+                      "ranking_date": "2026-10-05",
+                      "coverage": "worldwide",
+                      "is_official": true
+                    }
+                  ],
+                  "meta": {
+                    "next_cursor": 89,
+                    "per_page": 2
+                  }
+                }
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /cs/v1/player_weapon_stats:
+    get:
+      summary: Get player weapon statistics
+      description: Retrieve kills and damage by weapon, player and CT or T side. Coverage varies by map. Requires GOAT.
+      tags: [CS2]
+      parameters:
+        - name: match_map_id
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 2147483647
+          description: Match map ID.
+        - name: cursor
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 2147483647
+          description: Cursor for the next page.
+        - name: per_page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+          description: Results per page.
+      responses:
+        "200":
+          description: Get player weapon statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CS2PlayerWeaponStat"
+                  meta:
+                    $ref: "#/components/schemas/Pagination"
+              example:
+                {
+                  "data": [
+                    {
+                      "id": 7139768,
+                      "match_map_id": 91394,
+                      "player": {
+                        "id": 1403,
+                        "nickname": "tom1jed"
+                      },
+                      "side": "CT",
+                      "weapon": "ak-47",
+                      "weapon_class": "Rifle",
+                      "kills": 7,
+                      "damage": 752
+                    },
+                    {
+                      "id": 7139769,
+                      "match_map_id": 91394,
+                      "player": {
+                        "id": 1403,
+                        "nickname": "tom1jed"
+                      },
+                      "side": "CT",
+                      "weapon": "famas",
+                      "weapon_class": "Rifle",
+                      "kills": 3,
+                      "damage": 185
+                    }
+                  ],
+                  "meta": {
+                    "next_cursor": 7139769,
+                    "per_page": 2
+                  }
+                }
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /cs/v1/player_grenade_stats:
+    get:
+      summary: Get player grenade statistics
+      description: Retrieve throws, hits and kills by grenade, player and CT or T side. Coverage varies by map. Requires GOAT.
+      tags: [CS2]
+      parameters:
+        - name: match_map_id
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 2147483647
+          description: Match map ID.
+        - name: cursor
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 2147483647
+          description: Cursor for the next page.
+        - name: per_page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+          description: Results per page.
+      responses:
+        "200":
+          description: Get player grenade statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CS2PlayerGrenadeStat"
+                  meta:
+                    $ref: "#/components/schemas/Pagination"
+              example:
+                {
+                  "data": [
+                    {
+                      "id": 3365229,
+                      "match_map_id": 91394,
+                      "player": {
+                        "id": 1403,
+                        "nickname": "tom1jed"
+                      },
+                      "side": "CT",
+                      "grenade": "Flashbang",
+                      "throws": 3,
+                      "hits": 4,
+                      "kills": 0
+                    },
+                    {
+                      "id": 3365230,
+                      "match_map_id": 91394,
+                      "player": {
+                        "id": 1403,
+                        "nickname": "tom1jed"
+                      },
+                      "side": "CT",
+                      "grenade": "HE Grenade",
+                      "throws": 3,
+                      "hits": 3,
+                      "kills": 0
+                    }
+                  ],
+                  "meta": {
+                    "next_cursor": 3365230,
+                    "per_page": 2
+                  }
+                }
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /cs/v1/match_vetoes:
+    get:
+      summary: Get match vetoes
+      description: Retrieve ordered map picks, bans and the remaining map. The remaining map has action left and a null team. Requires GOAT.
+      tags: [CS2]
+      parameters:
+        - name: match_id
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 2147483647
+          description: Match ID.
+        - name: cursor
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 2147483647
+          description: Cursor for the next page.
+        - name: per_page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+          description: Results per page.
+      responses:
+        "200":
+          description: Get match vetoes
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CS2MatchVeto"
+                  meta:
+                    $ref: "#/components/schemas/Pagination"
+              example:
+                {
+                  "data": [
+                    {
+                      "id": 9334,
+                      "match_id": 24446,
+                      "sequence": 1,
+                      "map_name": "Vertigo",
+                      "action": "ban",
+                      "team": {
+                        "id": 3929,
+                        "name": "LRV fe",
+                        "short_name": null
+                      }
+                    },
+                    {
+                      "id": 9338,
+                      "match_id": 24446,
+                      "sequence": 2,
+                      "map_name": "Mirage",
+                      "action": "ban",
+                      "team": {
+                        "id": 3269,
+                        "name": "B4 fe",
+                        "short_name": null
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "next_cursor": 9338,
+                    "per_page": 2
+                  }
+                }
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /cs/v1/tournament_rosters:
+    get:
+      summary: Get tournament rosters
+      description: Retrieve tournament team membership, which can include coaches and stand-ins. Requires GOAT.
+      tags: [CS2]
+      parameters:
+        - name: tournament_id
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 2147483647
+          description: Tournament ID.
+        - name: cursor
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 2147483647
+          description: Cursor for the next page.
+        - name: per_page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+          description: Results per page.
+      responses:
+        "200":
+          description: Get tournament rosters
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CS2TournamentRoster"
+                  meta:
+                    $ref: "#/components/schemas/Pagination"
+              example:
+                {
+                  "data": [
+                    {
+                      "id": 157928,
+                      "tournament_id": 401075,
+                      "team": {
+                        "id": 475,
+                        "name": "Lilmix",
+                        "short_name": "LILMIX"
+                      },
+                      "player": {
+                        "id": 12686,
+                        "nickname": "Wonder"
+                      },
+                      "role": null,
+                      "is_coach": false,
+                      "is_standin": null
+                    },
+                    {
+                      "id": 157929,
+                      "tournament_id": 401075,
+                      "team": {
+                        "id": 475,
+                        "name": "Lilmix",
+                        "short_name": "LILMIX"
+                      },
+                      "player": {
+                        "id": 15432,
+                        "nickname": "chucker"
+                      },
+                      "role": null,
+                      "is_coach": false,
+                      "is_standin": null
+                    }
+                  ],
+                  "meta": {
+                    "next_cursor": 157929,
+                    "per_page": 2
+                  }
+                }
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "429":
+          $ref: "#/components/responses/RateLimitError"
+        "500":
+          $ref: "#/components/responses/ServerError"

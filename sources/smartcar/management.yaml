@@ -1,0 +1,1148 @@
+openapi: 3.0.3
+info:
+  title: Smartcar Management API
+  version: 3.0.0
+  description: API for managing Smartcar applications.
+servers:
+  - url: https://management.api.smartcar.com/v3
+paths:
+  /applications:
+    get:
+      operationId: getApplications
+      summary: List applications
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Get all applications
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ApplicationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /applications/{applicationId}:
+    parameters:
+      - name: applicationId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The unique identifier for the application
+    get:
+      operationId: getApplication
+      summary: Get application
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Get application details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationResponseData'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /applications/{applicationId}/secrets:
+    parameters:
+      - name: applicationId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: The unique identifier for the application
+    get:
+      operationId: getApplicationSecrets
+      summary: List secrets
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Get all application secrets (secret value not included)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SecretsResponse'
+  /subscriptions:
+    get:
+      summary: List subscriptions
+      description: Retrieve a list of webhook subscriptions with optional filtering and pagination.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: filter[userId]
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+          description: Filter subscriptions by user ID
+        - name: filter[webhookId]
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+          description: Filter subscriptions by webhook ID
+        - name: filter[vehicleId]
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+          description: Filter subscriptions by vehicle ID
+        - name: filter[vehicle.mode]
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - live
+              - simulated
+          description: The mode of the vehicle (live or simulated)
+        - name: page[number]
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          description: Page number for pagination (JSON:API)
+        - name: page[size]
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+          description: Number of resources per page (JSON:API)
+      responses:
+        '200':
+          description: Get subscription details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookSubscriptionListResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    post:
+      summary: Create subscription
+      description: Create a new webhook subscription.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubscriptionRequest'
+      security:
+        - bearerAuth: []
+      responses:
+        '202':
+          description: Subscription creation accepted and in progress
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - meta
+                properties:
+                  meta:
+                    type: object
+                    required:
+                      - message
+                    properties:
+                      message:
+                        type: string
+                        example: subscription creation in progress
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /subscriptions/{subscriptionId}:
+    get:
+      operationId: getSubscription
+      summary: Get subscription
+      description: Retrieve details of a specific webhook subscription.
+      parameters:
+        - in: path
+          name: subscriptionId
+          required: true
+          description: The unique identifier for the subscription.
+          schema:
+            type: string
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Subscription
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookSubscriptionDataResource'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      operationId: deleteSubscription
+      summary: Remove subscription
+      description: Delete a specific webhook subscription.
+      parameters:
+        - in: path
+          name: subscriptionId
+          required: true
+          description: The unique identifier for the subscription.
+          schema:
+            type: string
+      security:
+        - bearerAuth: []
+      responses:
+        '204':
+          description: Subscription deleted successfully
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /webhooks:
+    get:
+      operationId: getWebhooks
+      summary: List webhooks
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: filter[name]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter webhooks by display name (partial match, case-insensitive)
+        - name: filter[callbackUri]
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter webhooks by callback URI (partial match, case-insensitive)
+        - name: filter[isEnabled]
+          in: query
+          required: false
+          schema:
+            type: boolean
+          description: Filter webhooks by enabled status
+        - name: filter[autoSubscribe]
+          in: query
+          required: false
+          schema:
+            type: boolean
+          description: Filter webhooks by auto-subscribe setting
+        - name: page[number]
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          description: Page number for pagination (JSON:API)
+        - name: page[size]
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+          description: Number of resources per page (JSON:API)
+      responses:
+        '200':
+          description: List of webhooks for the authenticated application
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /webhooks/{webhookId}:
+    get:
+      operationId: getWebhook
+      summary: Get webhook
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: webhookId
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: The unique identifier of the webhook
+      responses:
+        '200':
+          description: The webhook resource
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookDataResource'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      required:
+        - errors
+      properties:
+        errors:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required:
+              - status
+              - type
+              - code
+              - title
+              - detail
+            properties:
+              status:
+                type: string
+              type:
+                type: string
+                enum:
+                  - AUTHENTICATION
+                  - BILLING
+                  - COMPATIBILITY
+                  - CONNECTED_SERVICES_ACCOUNT
+                  - RATE_LIMIT
+                  - RESOURCE_NOT_FOUND
+                  - SERVER
+                  - UPSTREAM
+                  - VALIDATION
+                  - VEHICLE_STATE
+              code:
+                type: string
+              title:
+                type: string
+              detail:
+                type: string
+              resolution:
+                type: object
+                description: Optional field providing guidance on how to resolve the error, if applicable. The structure of this object can vary based on the error type and is intended to provide actionable information to clients.
+                properties:
+                  type:
+                    type: string
+                    description: The type of resolution recommended (e.g., "RETRY_LATER", "CONTACT_SUPPORT", etc.)
+              suggestedUserMessage:
+                type: string
+                description: Optional field providing a user-friendly message that can be displayed to end-users, if applicable. This message is intended to be easily understandable and actionable for users who encounter the error.
+              links:
+                type: object
+                properties:
+                  about:
+                    type: string
+                    format: uri
+              meta:
+                type: object
+                properties:
+                  debug:
+                    type: object
+                    description: Debug information for internal use, not intended for clients
+                    properties:
+                      applicationId:
+                        type: string
+                        description: The unique identifier for the application
+                      requestId:
+                        type: string
+                        description: The unique identifier for the request
+                      origin:
+                        type: string
+                        description: The origin of the error
+                    example:
+                      applicationId: app_123abc
+                      requestId: req_456def
+                      origin: internal.com/path
+    UnauthorizedResponse:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              links:
+                type: object
+                properties:
+                  about:
+                    type: string
+              status:
+                type: string
+              code:
+                type: string
+              title:
+                type: string
+              detail:
+                type: string
+    SelfLink:
+      type: object
+      required:
+        - self
+      properties:
+        self:
+          type: string
+          description: |
+            The URL to access the current resource.
+    RelatedLink:
+      type: object
+      required:
+        - related
+      properties:
+        related:
+          type: string
+          description: |
+            The URL to access the related resource.
+    PagingLinks:
+      type: object
+      required:
+        - self
+        - first
+        - last
+        - next
+        - prev
+      properties:
+        self:
+          type: string
+          description: |
+            The URL to access the current page of results.
+        first:
+          type: string
+          description: |
+            The URL to access the first page of results.
+        prev:
+          type: string
+          nullable: true
+          description: |
+            The URL to access the previous page of results.
+        next:
+          type: string
+          nullable: true
+          description: |
+            The URL to access the next page of results.
+        last:
+          type: string
+          description: |
+            The URL to access the last page of results.
+      example:
+        self: /connections?page[number]=1&page[size]=10
+        first: /connections?page[number]=1&page[size]=10
+        prev: null
+        next: /connections?page[number]=2&page[size]=10
+        last: /connections?page[number]=5&page[size]=10
+    MetaAttributes:
+      type: object
+      required:
+        - createdAt
+      properties:
+        createdAt:
+          type: string
+          format: date-time
+          description: |
+            ISO 8601 UTC date string when the resource was created
+        updatedAt:
+          type: string
+          format: date-time
+          description: |
+            ISO 8601 UTC date string when the resource was last updated
+      example:
+        createdAt: '2023-10-01T20:00:00Z'
+        updatedAt: '2023-10-01T20:00:00Z'
+    PagingMetaAttributes:
+      type: object
+      required:
+        - pageNumber
+        - pageSize
+        - totalCount
+        - orderBy
+        - orderDirection
+      properties:
+        pageNumber:
+          type: integer
+          description: The current page number
+        pageSize:
+          type: integer
+          description: The number of items per page
+        totalCount:
+          type: integer
+          description: The total number of items available
+        orderBy:
+          type: string
+          description: The field by which the results are ordered
+        orderDirection:
+          type: string
+          description: The direction of the ordering
+          enum:
+            - ASC
+            - DESC
+      example:
+        pageNumber: 1
+        pageSize: 10
+        totalCount: 50
+        orderBy: createdAt
+        orderDirection: DESC
+    OrganizationRelationship:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          type: object
+          required:
+            - id
+            - type
+          properties:
+            id:
+              type: string
+              description: |
+                The unique identifier for the organization.
+            type:
+              type: string
+              default: organization
+        links:
+          $ref: '#/components/schemas/RelatedLink'
+    ApplicationsResponse:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/ApplicationResponse'
+    ApplicationResponseData:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          $ref: '#/components/schemas/ApplicationResponse'
+      example:
+        data:
+          id: 0e30b349-9ff7-4ba3-bf69-5538151909f9
+          type: application
+          attributes:
+            name: My Application
+            clientId: client-123
+          links:
+            self: https://management.api.smartcar.com/v3/applications/0e30b349-9ff7-4ba3-bf69-5538151909f9
+          relationships:
+            organization:
+              data:
+                id: org-456
+                type: organization
+    ApplicationResponse:
+      type: object
+      required:
+        - id
+        - type
+        - attributes
+        - links
+        - relationships
+      properties:
+        id:
+          type: string
+          description: The unique identifier for the application
+        type:
+          type: string
+          description: Type name (from jsonapi spec)
+          default: application
+        attributes:
+          type: object
+          required:
+            - name
+            - clientId
+          properties:
+            name:
+              type: string
+              description: The name of the application
+            clientId:
+              type: string
+              description: The client ID of the application
+        links:
+          type: object
+          allOf:
+            - $ref: '#/components/schemas/SelfLink'
+        relationships:
+          type: object
+          required:
+            - organization
+          properties:
+            organization:
+              $ref: '#/components/schemas/OrganizationRelationship'
+    SecretResponseWithSecret:
+      type: object
+      required:
+        - id
+        - type
+        - attributes
+        - meta
+      properties:
+        id:
+          type: string
+          description: The unique identifier for the secret
+        type:
+          type: string
+          description: Type name (from jsonapi spec)
+          default: secret
+        attributes:
+          type: object
+          required:
+            - value
+            - hint
+          properties:
+            id:
+              type: string
+              description: The unique identifier for the secret
+            value:
+              type: string
+              description: The secret value
+            hint:
+              type: string
+              description: A hint to help identify the secret
+        meta:
+          $ref: '#/components/schemas/SecretMetaAttributes'
+    SecretsResponse:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/SecretResponse'
+    SecretMetaAttributes:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/MetaAttributes'
+        - type: object
+          required:
+            - lastUsedAt
+          properties:
+            lastUsedAt:
+              type: string
+              nullable: true
+              format: date-time
+              description: |
+                ISO 8601 UTC date string when the resource was last used
+      example:
+        createdAt: '2023-10-01T20:00:00Z'
+        updatedAt: '2023-10-10T15:30:00Z'
+        lastUsedAt: '2023-10-12T09:45:00Z'
+    SecretResponse:
+      type: object
+      required:
+        - id
+        - type
+        - attributes
+        - meta
+      properties:
+        id:
+          type: string
+          description: The unique identifier for the secret
+        type:
+          type: string
+          description: Type name (from jsonapi spec)
+          default: secret
+        attributes:
+          type: object
+          required:
+            - hint
+          properties:
+            id:
+              type: string
+              description: The unique identifier for the secret
+            hint:
+              type: string
+              description: A hint to help identify the secret
+        meta:
+          $ref: '#/components/schemas/SecretMetaAttributes'
+    WebhookSubscriptionListResponse:
+      type: object
+      required:
+        - data
+        - links
+        - meta
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/WebhookSubscriptionResource'
+        links:
+          $ref: '#/components/schemas/PagingLinks'
+        meta:
+          $ref: '#/components/schemas/PagingMetaAttributes'
+    WebhookSubscriptionResource:
+      type: object
+      required:
+        - type
+        - id
+        - attributes
+        - meta
+        - relationships
+        - links
+      properties:
+        type:
+          type: string
+          enum:
+            - subscription
+        id:
+          type: string
+          format: uuid
+        attributes:
+          $ref: '#/components/schemas/WebhookSubscriptionAttributes'
+        meta:
+          $ref: '#/components/schemas/ResourceTimestamps'
+        links:
+          $ref: '#/components/schemas/SelfLink'
+        relationships:
+          $ref: '#/components/schemas/WebhookSubscriptionRelationships'
+    WebhookSubscriptionAttributes:
+      type: object
+      required:
+        - vehicle
+      properties:
+        vehicle:
+          $ref: '#/components/schemas/VehicleSummary'
+    SubscriptionRequest:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          type: object
+          required:
+            - attributes
+          properties:
+            attributes:
+              type: object
+              required:
+                - webhookId
+                - userId
+                - vehicleId
+              properties:
+                webhookId:
+                  type: string
+                  description: |
+                    The unique identifier for the webhook.
+                userId:
+                  type: string
+                  description: |
+                    The unique identifier for the user.
+                vehicleId:
+                  type: string
+                  description: |
+                    The unique identifier for the vehicle.
+      example:
+        data:
+          attributes:
+            webhookId: webhook_12345
+            userId: user_12345
+            vehicleId: vehicle_67890
+    VehicleSummary:
+      type: object
+      required:
+        - make
+        - model
+        - year
+        - mode
+      properties:
+        make:
+          type: string
+          example: TESLA
+        model:
+          type: string
+          example: Model 3
+        year:
+          type: integer
+          example: 2023
+        mode:
+          type: string
+          description: The mode of the vehicle
+          enum:
+            - live
+            - simulated
+          example: live
+        powertrainType:
+          type: string
+          example: BEV
+    ResourceTimestamps:
+      type: object
+      required:
+        - createdAt
+      properties:
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    WebhookSubscriptionRelationships:
+      type: object
+      required:
+        - webhook
+        - user
+        - vehicle
+      properties:
+        webhook:
+          $ref: '#/components/schemas/ToOneRelationship'
+        user:
+          $ref: '#/components/schemas/ToOneRelationship'
+        vehicle:
+          $ref: '#/components/schemas/ToOneRelationship'
+    ToOneRelationship:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          $ref: '#/components/schemas/ResourceIdentifier'
+        links:
+          $ref: '#/components/schemas/RelatedLink'
+    ResourceIdentifier:
+      type: object
+      required:
+        - type
+        - id
+      properties:
+        type:
+          type: string
+          example: webhook
+        id:
+          type: string
+          format: uuid
+    WebhookListResponse:
+      type: object
+      required:
+        - data
+        - links
+        - meta
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/WebhookResource'
+        links:
+          $ref: '#/components/schemas/PagingLinks'
+        meta:
+          $ref: '#/components/schemas/PagingMetaAttributes'
+    WebhookSubscriptionDataResource:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          $ref: '#/components/schemas/WebhookSubscriptionResource'
+    WebhookDataResource:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          $ref: '#/components/schemas/WebhookResource'
+    WebhookResource:
+      type: object
+      required:
+        - id
+        - type
+        - attributes
+        - links
+        - meta
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum:
+            - webhook
+        attributes:
+          $ref: '#/components/schemas/WebhookAttributes'
+        links:
+          description: Related resource links for this webhook
+          $ref: '#/components/schemas/WebhookResourceLinks'
+        meta:
+          $ref: '#/components/schemas/WebhookMeta'
+    WebhookResourceLinks:
+      type: object
+      required:
+        - self
+      properties:
+        self:
+          type: string
+          format: uri-reference
+          description: Link to this webhook resource
+          example: https://management.api.smartcar.com/v3/webhooks/4b4ddadf-3219-4a2e-9ed0-c4d0f6d4f7ca
+    SignalReference:
+      type: object
+      required:
+        - group
+        - name
+        - code
+      properties:
+        group:
+          type: string
+          example: SignalGroup
+        name:
+          type: string
+          example: SignalName
+        code:
+          type: string
+          example: signalCode
+    WebhookMeta:
+      type: object
+      required:
+        - createdAt
+      properties:
+        createdAt:
+          type: string
+          format: date-time
+          description: Timestamp when the webhook was created
+    WebhookAttributes:
+      type: object
+      required:
+        - name
+        - callbackUri
+        - isEnabled
+        - triggers
+        - data
+        - errorCallbackUri
+        - autoSubscribe
+      properties:
+        name:
+          type: string
+          description: Display name of the webhook
+          example: Charging Webhook
+        triggers:
+          nullable: true
+          type: array
+          items:
+            $ref: '#/components/schemas/SignalReference'
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/SignalReference'
+          nullable: true
+          description: Data signal configuration for this webhook.
+        callbackUri:
+          type: string
+          format: uri
+          example: https://example.com/webhook
+        errorCallbackUri:
+          type: string
+          format: uri
+          nullable: true
+          description: Callback URI for error notifications. Defaults to callbackUri if null.
+          example: https://example.com/webhook/errors
+        isEnabled:
+          type: boolean
+          description: Whether the webhook is currently enabled
+          example: true
+        autoSubscribe:
+          type: boolean
+          description: Whether the webhook automatically subscribes new vehicles
+          example: false
+  responses:
+    BadRequest:
+      description: 400 Bad Request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            errors:
+              - status: '400'
+                type: VALIDATION
+                code: BAD_REQUEST
+                title: Bad Request
+                detail: The request could not be understood by the server due to malformed syntax.
+                links:
+                  about: https://smartcar.com/docs/errors/api-errors/v3/validation-errors
+    Unauthorized:
+      description: 401 Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            errors:
+              - status: '401'
+                type: AUTHENTICATION
+                code: UNAUTHORIZED
+                title: Unauthorized
+                detail: The Authorization token is missing or invalid.
+                links:
+                  about: https://smartcar.com/docs/errors/api-errors/v3/authentication-errors#authentication
+    NotFound:
+      description: 404 Not Found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            errors:
+              - status: '404'
+                type: RESOURCE_NOT_FOUND
+                code: NOT_FOUND
+                title: Not Found
+                detail: The requested resource could not be found.
+                links:
+                  about: https://smartcar.com/docs/errors/api-errors/v3/resource-not-found-errors
+    Forbidden:
+      description: 403 Forbidden
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            errors:
+              - status: '403'
+                type: AUTHENTICATION
+                code: FORBIDDEN
+                title: Forbidden
+                detail: You do not have permission to access this resource.
+                links:
+                  about: https://smartcar.com/docs/errors/api-errors/v3/authentication-errors
+    InternalError:
+      description: 500 Internal Server Error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            errors:
+              - status: '500'
+                type: SERVER
+                code: INTERNAL
+                title: Internal Server Error
+                detail: An unexpected error occurred on the server.
+                links:
+                  about: https://smartcar.com/docs/errors/api-errors/v3/server-errors
+    Conflict:
+      description: 409 Conflict
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            errors:
+              - status: '409'
+                type: VEHICLE_STATE
+                code: ASLEEP
+                title: Vehicle Asleep
+                detail: The vehicle is in a sleep state and temporarily unable to perform your request.
+                links:
+                  about: https://smartcar.com/docs/errors/api-errors/v3/vehicle-state-errors#asleep
+  parameters:
+    FilterUserId:
+      name: filter[userId]
+      in: query
+      description: Filter by user id in relationships
+      required: false
+      schema:
+        type: string
+    FilterVehicleId:
+      name: filter[vehicleId]
+      in: query
+      description: Filter by vehicle id in relationships
+      required: false
+      schema:
+        type: string
+    FilterVehicleMode:
+      name: filter[vehicle.mode]
+      in: query
+      description: Filter by mode (live or simulated)
+      required: false
+      schema:
+        type: string
+        enum:
+          - live
+          - simulated
+        default: live
+    PageNumber:
+      name: page[number]
+      in: query
+      description: Page number for pagination (default is 1)
+      required: false
+      schema:
+        type: integer
+        default: 1
+    PageSize:
+      name: page[size]
+      in: query
+      description: Number of items per page for pagination (default is 10)
+      required: false
+      schema:
+        type: integer
+        default: 10
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        The Authorization header must be provided with a valid bearer token.
+        Example: `Authorization: Bearer {token}`

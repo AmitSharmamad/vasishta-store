@@ -1,0 +1,1452 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Mapbox Web Services APIs",
+  "version": "geocoding v6, directions v5, matrix v1, isochrone v1, static images v1",
+  "description": "Mapbox Geocoding, Directions, Matrix, Isochrone and Static Images APIs. Every request carries the access token as the access_token query parameter. Coordinates are longitude,latitude."
+ },
+ "servers": [
+  {
+   "url": "https://api.mapbox.com"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "accessToken": {
+    "type": "apiKey",
+    "in": "query",
+    "name": "access_token"
+   }
+  }
+ },
+ "security": [
+  {
+   "accessToken": []
+  }
+ ],
+ "paths": {
+  "/search/geocode/v6/forward": {
+   "get": {
+    "operationId": "geocode_forward",
+    "summary": "Geocode an address or place name to coordinates",
+    "description": "The **forward geocoding** query type allows you to look up a location using a string of search text and returns its standardized address, geographic context, and coordinates.\n\nStructured input: **Structured Input** is a type of forward geocoding search that allows you to define the feature type of each element of the search query by type. This can increase the accuracy of results for well-formed datasets. To use Structured Input, the q parameter is dropped in favor of separate parameters for each feature type.\nFor best results, each element of the query must be assigned a feature type, and set autocomplete to false.\n\nIntersection search: put an intersection connector such as \"and\" between two street names in q.\n\nDefault rate limit is 1000 requests per minute (HTTP 429 when exceeded). With autocomplete enabled each keystroke counts as a request.",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The feature you’re trying to look up. This could be an address, a city name, etc. The search text should be expressed as a URL-encoded UTF-8 string, and must not contain the semicolon character (either raw or URL-encoded). Your search text, once decoded, must consist of at most 20 words and numbers separated by spacing and punctuation, and at most 256 characters.\n\nThe accuracy of coordinates returned by a forward geocoding request can be affected by how the addresses in the query are formatted. Learn more about address formatting best practices in the Address geocoding format guide. Required for a search-text query; omit it when using the structured input parameters instead."
+     },
+     {
+      "name": "permanent",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Specify whether you intend to store the results of the query (true) or not (false, default)."
+     },
+     {
+      "name": "autocomplete",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Specify whether to return autocomplete results (true, default) or not (false). When autocomplete is enabled, results will be included that start with the requested string, rather than responses that match it exactly. For example, a query for India might return both India and Indiana with autocomplete enabled, but only India if it’s disabled.\n\nWhen autocomplete is enabled, each user keystroke counts as one request to the Geocoding API. For example, a search for \"Cali\" would be reflected as four separate Geocoding API requests. To reduce the total requests sent, you can configure your application to only call the Geocoding API after a specific number of characters are typed."
+     },
+     {
+      "name": "bbox",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Limit results to only those contained within the supplied bounding box. Bounding boxes should be supplied as four numbers separated by commas, in minLon,minLat,maxLon,maxLat order. The bounding box cannot cross the 180th meridian.\nYou can use the Location Helper to find a bounding box for use with this API."
+     },
+     {
+      "name": "country",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Limit results to one or more countries. Permitted values are ISO 3166 alpha 2 country codes separated by commas. With structured input: **Either the ISO 3166-1 code or the full country name**. When the ISO code is passed as parameter it acts as a hard filter on search results. When a full country name is passed, it is not a hard filter but influences the search results."
+     },
+     {
+      "name": "format",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Specify the desired response format of results (geojson, default) or for backwards compatibility (v5)."
+     },
+     {
+      "name": "language",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Set the language of the text supplied in responses. Also affects result scoring, with results matching the user’s query in the requested language being preferred over results that match in another language. For example, an autocomplete query for things that start with Frank might return Frankfurt as the first result with an English (en) language parameter, but Frankreich (“France”) with a German (de) language parameter.\n\nOptions are IETF language tags comprised of a mandatory ISO 639-1 language code and, optionally, one or more IETF subtags for country or script. More than one value can also be specified, separated by commas. The first language in the list will be considered as the primary language and a response will be generated for it. For other languages, translations will be provided, see the translations section.\n\nFor more information on which specific languages are supported, see the language coverage section."
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Specify the maximum number of results to return. The default is 5 and the maximum supported is 10."
+     },
+     {
+      "name": "proximity",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Bias the response to favor results that are closer to this location. Provided as two comma-separated coordinates in longitude,latitude order, or the string ip to bias based on reverse IP lookup."
+     },
+     {
+      "name": "types",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter results to include only a subset (one or more) of the available feature types. Options are country, region, postcode, district, place, locality, neighborhood, street, and address. Multiple options can be comma-separated.\n\nFor more information on the available types, see the geographic feature types section."
+     },
+     {
+      "name": "worldview",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Returns features that are defined differently by audiences that belong to various regional, cultural, or political groups. Available worldviews are: ar,cn,in,jp,ma,rs,ru,tr,us. If worldview is not set, the us worldview boundaries are returned by default.\n\nFor more information about using the worldview parameter, see the worldviews section."
+     },
+     {
+      "name": "entrances",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Specify whether to return building entrance data (true) or not (false, default). When set to true, building entrances associated with address features will be included in the response. This includes both permanent and temporary geocoding. This parameter is in Public Preview."
+     },
+     {
+      "name": "address_line1",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "(Structured input) A string including address_number and street. These values can be provided as separate parameters address_number and street listed below."
+     },
+     {
+      "name": "address_number",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "(Structured input) The number associated with the house."
+     },
+     {
+      "name": "street",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "(Structured input) The name of the street in the address"
+     },
+     {
+      "name": "block",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "(Structured input) In some countries like Japan, the block is a component in the address"
+     },
+     {
+      "name": "place",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "(Structured input) Typically these are cities, villages, municipalities, etc. They're usually features used in postal addressing, and are suitable for display in ambient end-user applications where current-location context is needed (for example, in weather displays)."
+     },
+     {
+      "name": "region",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "(Structured input) Top-level sub-national administrative features, such as states in the United States or provinces in Canada or China."
+     },
+     {
+      "name": "postcode",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "(Structured input) Postal codes used in country-specific national addressing systems."
+     },
+     {
+      "name": "locality",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "(Structured input) Official sub-city features present in countries where such an additional administrative layer is used in postal addressing, or where such features are commonly referred to in local parlance. Examples include city districts in Brazil and Chile and arrondissements in France."
+     },
+     {
+      "name": "neighborhood",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "(Structured input) Colloquial sub-city features often referred to in local parlance. Unlike locality features, these typically lack official status and may lack universally agreed-upon boundaries. Not available for reverse geocoding requests."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/search/geocode/v6/reverse": {
+   "get": {
+    "operationId": "geocode_reverse",
+    "summary": "Look up the address or place at a coordinate",
+    "description": "The **reverse geocoding** query type allows you to look up a pair of coordinates and returns the geographic features there, including a standardized address or place and full geographic context.",
+    "parameters": [
+     {
+      "name": "longitude",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "number"
+      },
+      "description": "The longitude decimal value from the geographic coordinate for the location being queried."
+     },
+     {
+      "name": "latitude",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "number"
+      },
+      "description": "The latitude decimal value from the geographic coordinate for the location being queried."
+     },
+     {
+      "name": "permanent",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Specify whether you intend to store the results of the query (true) or not (false, default)."
+     },
+     {
+      "name": "country",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Limit results to one or more countries. Permitted values are ISO 3166 alpha 2 country codes separated by commas."
+     },
+     {
+      "name": "language",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Specify the user’s language. This parameter controls the language of the text supplied in responses.\n\nOptions are IETF language tags comprised of a mandatory ISO 639-1 language code and, optionally, one or more IETF subtags for country or script.\n\nMore than one value can also be specified, separated by commas. The first language in the list will be considered as the primary language and a response will be generated for it. For other languages, translations will be provided, see the translations section.\n\nFor more information on which specific languages are supported, see the language coverage section."
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Specify the maximum number of results to return. The default is 1 and the maximum supported is 5.\n\nThe default behavior in reverse geocoding is to return at most one feature at each of the multiple levels of the administrative hierarchy (for example, one address, one region, one country). Increasing the limit allows returning multiple features of the same type, but only for one type (for example, multiple address results). So, setting limit to a higher-than-default value requires specifying exactly one types parameter."
+     },
+     {
+      "name": "types",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter results to include only a subset (one or more) of the available feature types. Options are country, region, postcode, district, place, locality, neighborhood, street, and address. Multiple options can be comma-separated.\n\nFor more information on the available types, see the geographic feature types section."
+     },
+     {
+      "name": "worldview",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Returns features that are defined differently by audiences that belong to various regional, cultural, or political groups. Available worldviews are: ar,cn,in,jp,ma,rs,ru,tr,us. If worldview is not set, the us worldview boundaries are returned by default.\n\nFor more information about using the worldview parameter, see the worldviews section."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/search/geocode/v6/batch": {
+   "post": {
+    "operationId": "geocode_batch",
+    "summary": "Run up to 1000 geocoding queries in one request",
+    "description": "The batch geocoding query type allows you to request up to 1000 forward or reverse geocoding queries in a single request.\nBatch geocoding requests are formatted as a JSON object passed as the BODY of the request, but with multiple search queries one after another. Fields which were defined as query parameters in the URL string will become fields in the JSON object. Fields specifying multiple values (for example types, country, bbox, proximity) can be passed either as a comma-separated strings or as JSON-formatted arrays (for example a types filter value could be represented as \"address,street,place\" or [\"address\", \"street\", \"place\"]).\nIn a single batch geocoding request, you can bundle queries of different types, including forward queries, forward Structure Input queries, and reverse queries. Each query can also has parameters defined individually -- for example one query could have IP proximity set to on while the rest have it off.\n> **Note: Billing for batch geocoding requests**\n> \n> Each individual search in a batch geocoding request counts as one request.\nYou can make a *batch geocoding request* by using an HTTP POST request with the following body structure:\nbash\nhttps://api.mapbox.com/search/geocode/v6/batch\nRequest Body\nbash\n[\n {\n \"types\": [\"address\"],\n \"q\": \"1600 Pennsylvania Avenue NW, Washington, DC 20500, United States\",\n \"bbox\": [-80, 35, -70, 40],\n \"limit\": 1\n },\n {\n \"types\": [\"address\"],\n \"longitude\": -73.986136,\n \"latitude\": 40.748895\n }\n]",
+    "parameters": [
+     {
+      "name": "permanent",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Specify if you intend to store the results of the query (true) or not (false, default)."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "array",
+        "maxItems": 1000,
+        "description": "One object per query; the fields are the query parameters of the forward (text or structured) or reverse endpoints.",
+        "items": {
+         "type": "object",
+         "properties": {
+          "q": {
+           "type": "string",
+           "description": "The feature you’re trying to look up. This could be an address, a city name, etc. The search text should be expressed as a URL-encoded UTF-8 string, and must not contain the semicolon character (either raw or URL-encoded). Your search text, once decoded, must consist of at most 20 words and numbers "
+          },
+          "autocomplete": {
+           "type": "boolean",
+           "description": "Specify whether to return autocomplete results (true, default) or not (false). When autocomplete is enabled, results will be included that start with the requested string, rather than responses that match it exactly. For example, a query for India might return both India and Indiana with autocomplet"
+          },
+          "bbox": {
+           "description": "Limit results to only those contained within the supplied bounding box. Bounding boxes should be supplied as four numbers separated by commas, in minLon,minLat,maxLon,maxLat order. The bounding box cannot cross the 180th meridian.\nYou can use the Location Helper to find a bounding box for use with t May be a comma-separated string or a JSON array.",
+           "oneOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "array",
+             "items": {}
+            }
+           ]
+          },
+          "country": {
+           "description": "Limit results to one or more countries. Permitted values are ISO 3166 alpha 2 country codes separated by commas. With structured input: **Either the ISO 3166-1 code or the full country name**. When the ISO code is passed as parameter it acts as a hard filter on search results. When a full country na May be a comma-separated string or a JSON array.",
+           "oneOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "array",
+             "items": {}
+            }
+           ]
+          },
+          "format": {
+           "type": "string",
+           "description": "Specify the desired response format of results (geojson, default) or for backwards compatibility (v5)."
+          },
+          "language": {
+           "type": "string",
+           "description": "Set the language of the text supplied in responses. Also affects result scoring, with results matching the user’s query in the requested language being preferred over results that match in another language. For example, an autocomplete query for things that start with Frank might return Frankfurt as"
+          },
+          "limit": {
+           "type": "integer",
+           "description": "Specify the maximum number of results to return. The default is 5 and the maximum supported is 10."
+          },
+          "proximity": {
+           "description": "Bias the response to favor results that are closer to this location. Provided as two comma-separated coordinates in longitude,latitude order, or the string ip to bias based on reverse IP lookup. May be a comma-separated string or a JSON array.",
+           "oneOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "array",
+             "items": {}
+            }
+           ]
+          },
+          "types": {
+           "description": "Filter results to include only a subset (one or more) of the available feature types. Options are country, region, postcode, district, place, locality, neighborhood, street, and address. Multiple options can be comma-separated.\n\nFor more information on the available types, see the geographic feature May be a comma-separated string or a JSON array.",
+           "oneOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "array",
+             "items": {}
+            }
+           ]
+          },
+          "worldview": {
+           "type": "string",
+           "description": "Returns features that are defined differently by audiences that belong to various regional, cultural, or political groups. Available worldviews are: ar,cn,in,jp,ma,rs,ru,tr,us. If worldview is not set, the us worldview boundaries are returned by default.\n\nFor more information about using the worldvi"
+          },
+          "entrances": {
+           "type": "boolean",
+           "description": "Specify whether to return building entrance data (true) or not (false, default). When set to true, building entrances associated with address features will be included in the response. This includes both permanent and temporary geocoding. This parameter is in Public Preview."
+          },
+          "address_line1": {
+           "type": "string",
+           "description": "(Structured input) A string including address_number and street. These values can be provided as separate parameters address_number and street listed below."
+          },
+          "address_number": {
+           "type": "string",
+           "description": "(Structured input) The number associated with the house."
+          },
+          "street": {
+           "type": "string",
+           "description": "(Structured input) The name of the street in the address"
+          },
+          "block": {
+           "type": "string",
+           "description": "(Structured input) In some countries like Japan, the block is a component in the address"
+          },
+          "place": {
+           "type": "string",
+           "description": "(Structured input) Typically these are cities, villages, municipalities, etc. They're usually features used in postal addressing, and are suitable for display in ambient end-user applications where current-location context is needed (for example, in weather displays)."
+          },
+          "region": {
+           "type": "string",
+           "description": "(Structured input) Top-level sub-national administrative features, such as states in the United States or provinces in Canada or China."
+          },
+          "postcode": {
+           "type": "string",
+           "description": "(Structured input) Postal codes used in country-specific national addressing systems."
+          },
+          "locality": {
+           "type": "string",
+           "description": "(Structured input) Official sub-city features present in countries where such an additional administrative layer is used in postal addressing, or where such features are commonly referred to in local parlance. Examples include city districts in Brazil and Chile and arrondissements in France."
+          },
+          "neighborhood": {
+           "type": "string",
+           "description": "(Structured input) Colloquial sub-city features often referred to in local parlance. Unlike locality features, these typically lack official status and may lack universally agreed-upon boundaries. Not available for reverse geocoding requests."
+          },
+          "longitude": {
+           "type": "number",
+           "description": "(Reverse query) The longitude decimal value from the geographic coordinate for the location being queried."
+          },
+          "latitude": {
+           "type": "number",
+           "description": "(Reverse query) The latitude decimal value from the geographic coordinate for the location being queried."
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/directions/v5/mapbox/{profile}/{coordinates}": {
+   "get": {
+    "operationId": "get_directions",
+    "summary": "Get directions between waypoints",
+    "description": "Retrieve directions between waypoints. Directions requests must specify at least two waypoints as starting and ending points. The profile is written in the docs as mapbox/{profile}. GET URLs are limited to about 8100 bytes; use the POST form for larger requests. Electric-vehicle routing parameters (engine=electric and related) are documented by the vendor but not listed here. Limits: up to 25 waypoints, 300 requests per minute, maximum total distance 10,000 km for driving profiles, 1,500 km cycling, 1,000 km walking.",
+    "parameters": [
+     {
+      "name": "profile",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "driving-traffic",
+        "driving",
+        "walking",
+        "cycling"
+       ]
+      },
+      "description": "Routing profile (the docs write it as mapbox/driving-traffic, mapbox/driving, mapbox/walking or mapbox/cycling)."
+     },
+     {
+      "name": "coordinates",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A semicolon-separated list of between two and 25 {longitude},{latitude} coordinate pairs to visit in order."
+     },
+     {
+      "name": "walking_speed",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "(mapbox/walking profile only) The walking speed, in meters per second, with a minimum of 0.14 m/s (or 0.5 km/h) and a maximum of 6.94 m/s (or 25.0 km/h). Defaults to 1.42 m/s (5.1 km/h)."
+     },
+     {
+      "name": "walkway_bias",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "(mapbox/walking profile only) A scale from -1 to 1, where -1 biases the route against walkways and 1 biases the route toward walkways. The default is 0, which is neutral."
+     },
+     {
+      "name": "alley_bias",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "(mapbox/driving profile only) A scale from -1 to 1, where -1 biases the route against alleys and 1 biases the route toward alleys. The default is 0, which is neutral."
+     },
+     {
+      "name": "arrive_by",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "(mapbox/driving profile only) The desired arrival time, formatted in one of three ISO 8601 formats: YYYY-MM-DDThh:mm:ssZ, YYYY-MM-DDThh:mmss±hh:mm, or YYYY-MM-DDThh:mm. In the last format, the timezone is calculated from the route destination. The travel time, returned in duration, is a prediction for travel time based on historical travel data. The route is calculated in a time-dependent manner. For example, a trip that takes two hours will consider changing historic traffic conditions across the two-hour window. The route takes timed turn restrictions and conditional access restrictions into account based on the requested arrival time."
+     },
+     {
+      "name": "depart_at",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "(mapbox/driving and mapbox/driving-traffic profiles) The departure time, formatted in one of three ISO 8601 formats: YYYY-MM-DDThh:mm:ssZ, YYYY-MM-DDThh:mmss±hh:mm, or YYYY-MM-DDThh:mm. In the last format, the timezone is calculated from the route origin. The travel time, returned in duration, is a prediction for travel time based on historical travel data. The route is calculated in a time-dependent manner. For example, a trip that takes two hours will consider changing historic traffic conditions across the two-hour window, instead of only at the specified depart_at time. The route takes timed turn restrictions and conditional access restrictions into account based on the requested departure time."
+     },
+     {
+      "name": "max_height",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "(mapbox/driving and mapbox/driving-traffic profiles) The max vehicle height, in meters. If this parameter is provided, the Directions API will compute a route that includes only roads with a height limit greater than or equal to the max vehicle height. max_height must be between 0 and 10 meters. The default value is 1.6 meters. *Coverage for road height restriction may vary by region.*"
+     },
+     {
+      "name": "max_width",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "(mapbox/driving and mapbox/driving-traffic profiles) The max vehicle width, in meters. If this parameter is provided, the Directions API will compute a route that includes only roads with a width limit greater than or equal to the max vehicle width. max_width must be between 0 and 10 meters. The default value is 1.9 meters. *Coverage for road width restriction may vary by region.*"
+     },
+     {
+      "name": "max_weight",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "(mapbox/driving and mapbox/driving-traffic profiles) The max vehicle weight, in metric tons (1000 kg). If this parameter is provided, the Directions API will compute a route that includes only roads with a weight limit greater than or equal to the max vehicle weight. max_weight must be between 0 and 100 metric tons. The default value is 2.5 metric tons. *Coverage for road weight restriction may vary by region.*"
+     },
+     {
+      "name": "snapping_include_closures",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "(mapbox/driving-traffic profile only) A semicolon-separated list of boolean values affecting snapping of coordinate locations to road segments. If true, road segments closed due to live-traffic closures will be considered for snapping. If false, they will not be considered for snapping. If provided, the number of snapping_include_closures must be the same as the number of coordinates. But, you can skip a coordinate and show its position in the list with the ; separator. If unspecified, this parameter defaults to false."
+     },
+     {
+      "name": "snapping_include_static_closures",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "(mapbox/driving-traffic profile only) A semicolon-separated list of boolean values affecting snapping of coordinate locations to road segments. If true, road segments statically closed, that is long-term, will be considered for snapping (for example, road under construction). If false, they will not be considered for snapping. If provided, the number of snapping_include_static_closures must be the same as the number of coordinates. But, you can skip a coordinate and show its position in the list with the ; separator. If unspecified, this parameter defaults to false."
+     },
+     {
+      "name": "alternatives",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Whether to try to return alternative routes (true) or not (false, default). An alternative route is a route that is significantly different from the fastest route, but still close in time. Such a route does not exist in all circumstances. Up to two alternatives may be returned. This is available for mapbox/driving-traffic, mapbox/driving, and mapbox/cycling."
+     },
+     {
+      "name": "annotations",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return additional metadata along the route. You can include several annotations as a comma-separated list. Must be used in conjunction with overview=full.\n- Possible values Description \n- distance The distance between each pair of coordinates, in meters. \n- duration The duration between each pair of coordinates, in seconds. \n- speed The speed between each pair of coordinates, in meters per second. \n- congestion The level of congestion between each entry in the array of coordinate pairs in the route leg. This annotation is only available for the mapbox/driving-traffic profile. \n- congestion_numeric The numeric level of congestion between each entry in the array of coordinate pairs in the route leg. This annotation is available only for the mapbox/driving-traffic profile. \n- maxspeedBETA The maximum speed limit between the coordinates of a segment. This annotation is only available for the mapbox/driving and mapbox/driving-traffic profiles. \n- closure An array of closure objects describing live-traffic related closures that occur along the route. This annotation is only available for the mapbox/driving-traffic profile. \n- state_of_chargeBETA The battery's current state of charge as a percentage of the maximum capacity. The value can be negative, signifying a charge deficit. Positive values show the battery's charge level. See the route leg object for more details on what is included with annotations."
+     },
+     {
+      "name": "avoid_maneuver_radius",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "Add a radius around the starting point in which the API will avoid returning any significant maneuvers. Possible values are in the range from 1 to 1000 meters. Use this option when the vehicle is traveling at a significant speed to avoid dangerous maneuvers when re-routing. If a route is not found using the specified value, it will be ignored. Note that if a large radius is used, the API may ignore an important turn and return a long straight path before the first maneuver. The avoid_maneuver_radius parameter cannot be used with the arrive_by=<time> or depart_at=<time> options, since these modes are used for reference requests, not for real-time routing. But you can use the depart_at=now option. This is available for mapbox/driving-traffic and mapbox/driving."
+     },
+     {
+      "name": "bearings",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Influences the direction in which a route starts from a waypoint. Used to filter the road segment the waypoint will be placed on by direction. This is useful for making sure the new routes of rerouted vehicles continue traveling in their current direction. A request that does this would provide bearing and radius values for the first waypoint and leave the remaining values empty. Takes two comma-separated values per waypoint: an angle clockwise from true north between 0 and 360, and the range of degrees by which the angle can deviate (recommended value is 45° or 90°), formatted as {angle, degrees}. If provided, the list of bearings must be the same length as the list of coordinates. But, you can skip a coordinate and show its position in the list with the ; separator."
+     },
+     {
+      "name": "layers",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Influences the layer of road from which a route starts from a waypoint. Used to filter the road segment the waypoint will be placed on, in Z-order. This is useful to avoid ambiguity in the case of multi-level roads (for example, a tunnel under a road). Takes a single signed integer per waypoint. If provided, the list of layers must be the same length as the list of coordinates. But, you can skip a coordinate and show its position in the list with the ; separator. Corresponds to the layer field in Mapbox Streets v8. Note that if a matching layer is not found, the API will choose a suitable layer according to other provided parameters."
+     },
+     {
+      "name": "continue_straight",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Sets the allowed direction of travel when departing intermediate waypoints. If true, the route will continue in the same direction of travel. If false, the route may continue in the opposite direction of travel. Defaults to true for mapbox/driving and mapbox/driving-traffic, and false for mapbox/walking and mapbox/cycling."
+     },
+     {
+      "name": "exclude",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Exclude certain road types and custom locations from routing. Default is to not exclude anything from the list below. You can specify multiple values as a comma-separated list. The following exclude values are available:\n- Possible values Description \n- motorway Exclude highways or motorways. Available in mapbox/driving and mapbox/driving-traffic profiles. \n- toll Exclude roads with tolls. Available in mapbox/driving and mapbox/driving-traffic profiles. \n- ferry Exclude ferry rides across waterways. Available in mapbox/driving, mapbox/driving-traffic, mapbox/cycling and mapbox/walking profiles. \n- unpaved Exclude dirt roads or track. Available in mapbox/driving and mapbox/driving-traffic profiles. \n- cash_only_tolls Exclude roads with tolls that accept only cash. Available in mapbox/driving, mapbox/driving-traffic, mapbox/walking and mapbox/cycling profiles. \n- point(longitude latitude)BETA Exclude custom locations such as dangerous entry/exit points, bridges, tunnels, low quality roads and cross border roads. Coordinate specified in WKT format will be snapped to the nearest road and the snapped coordinate will be excluded from routing. You can specify multiple coordinates with a comma-separated list. For example point(lon1 lat1), point(lon2 lat2). Note that at most 50 points are allowed per API request. Available in mapbox/driving and mapbox/driving-traffic profiles. \n- country_borderBETA Exclude crossing of any controlled country border. Note that borders within the Schengen Area will not be excluded. Available in mapbox/driving and mapbox/driving-traffic profiles. \n- state_borderBETA Exclude crossing of any state border. Available in mapbox/driving and mapbox/driving-traffic profiles. \n- tunnelBETA Exclude roads with tunnels. Available in mapbox/driving and mapbox/driving-traffic profiles. Exclusions are best-effort. When an excluded road type cannot be avoided (for example, it is the only way to reach a waypoint), the route may still use it. These cases are reported in the notification object as a violation, which you can check to detect when an exclusion was not honored."
+     },
+     {
+      "name": "geometries",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The format of the returned geometry. Allowed values are: geojson (as LineString), polyline (default, a polyline with a precision of five decimal places), polyline6 (a polyline with a precision of six decimal places)."
+     },
+     {
+      "name": "include",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Include certain additional road types for routing. The default is to not include these road types. You can specify multiple values as a comma-separated list. The following include values are available:\n- Possible values Description \n- hov2 A road type that requires a minimum of two vehicle occupants. Available in mapbox/driving and mapbox/driving-traffic profiles. \n- hov3 A road type that requires a minimum of three vehicle occupants. Available in mapbox/driving and mapbox/driving-traffic profiles. \n- hot A high occupancy toll road that is tolled if your vehicle doesn't meet the minimum occupant requirement. Available in mapbox/driving and mapbox/driving-traffic profiles."
+     },
+     {
+      "name": "overview",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Displays the requested type of overview geometry. Can be full (the most detailed geometry available), simplified (default, a simplified version of the full geometry), or false (no overview geometry)."
+     },
+     {
+      "name": "radiuses",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The maximum distance a coordinate can be moved to snap to the road network, in meters. There must be as many radiuses as there are coordinates in the request, each separated by ;. Values can be any number greater than 0 or the string unlimited. A NoSegment error is returned if no routable road is located within the radius."
+     },
+     {
+      "name": "approaches",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A semicolon-separated list indicating the side of the road from which to approach waypoints in a requested route. Accepts unrestricted (default, route can arrive at the waypoint from either side of the road) or curb (route will arrive at the waypoint on the driving_side of the region). If provided, the number of approaches must be the same as the number of waypoints. But, you can skip a coordinate and show its position in the list with the ; separator. Since the first value will not be evaluated, begin the list with a semicolon. If the waypoint is within 1 meter of the road, this parameter is ignored."
+     },
+     {
+      "name": "steps",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Whether to return steps and turn-by-turn instructions (true) or not (false, default).\n\nSetting steps to true will make the following guidance-related parameters available: banner_instructions, language, roundabout_exits, voice_instructions, voice_units, waypoint_names, waypoint_targets, and waypoints."
+     },
+     {
+      "name": "banner_instructions",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Whether to return banner objects associated with the route steps (true) or not (false, default). Must be used in conjunction with steps=true."
+     },
+     {
+      "name": "language",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The language of returned turn-by-turn text instructions. See supported languages. The default is en (English). Must be used in conjunction with steps=true."
+     },
+     {
+      "name": "roundabout_exits",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Whether to emit instructions at roundabout exits (true) or not (false, default). Without this parameter, roundabout maneuvers are returned as a single instruction that includes both entering and exiting the roundabout. With roundabout_exits=true, this maneuver becomes two instructions, one for entering the roundabout and one for exiting it. Must be used in conjunction with steps=true."
+     },
+     {
+      "name": "voice_instructions",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Whether to return SSML marked-up text for voice guidance along the route (true) or not (false, default). Must be used in conjunction with steps=true."
+     },
+     {
+      "name": "voice_units",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Specify which type of units to return in the text for voice instructions. Can be imperial (default), british_imperial or metric. Must be used in conjunction with steps=true and voice_instructions=true."
+     },
+     {
+      "name": "waypoints",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A semicolon-separated list indicating which input coordinates should be treated as waypoints. Waypoints form the beginning and end of each leg in the returned route, and when the steps=true parameter is used, correspond to the depart and arrive steps. If a list of waypoints is not provided, all coordinates are treated as waypoints. Each item in the list must be the zero-based index of an input coordinate, and the list must include 0 (the index of the first coordinate) and the index of the last coordinate. The waypoints parameter can be used to guide the path of the route without introducing additional legs and arrive/depart instructions. Must be used in conjunction with steps=true."
+     },
+     {
+      "name": "waypoints_per_route",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "If true, the waypoints array is returned within the route object, else its returned at the root of the response body. Defaults to false if unspecified. Available in mapbox/driving, mapbox/driving-traffic and mapbox/walking profiles.\nSetting waypoints_per_route to true is necessary when asking for an EV-optimized route with alternatives, since each alternative route may produce separate sets of waypoints (charging stations)."
+     },
+     {
+      "name": "waypoint_names",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A semicolon-separated list of custom names for entries in the list of coordinates, used for the arrival instruction in banners and voice instructions. Values can be any string, and the total number of all characters cannot exceed 500. If provided, the list of waypoint_names must be the same length as the list of waypoints, but you can skip a waypoint coordinate and show its position in the list with the ; separator. The first value in the list corresponds to the route origin, not the first destination. To leave the origin unnamed, begin the list with a semicolon. Must be used in conjunction with steps=true."
+     },
+     {
+      "name": "waypoint_external_ids",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A semicolon-separated list of your own identifiers for entries in the list of coordinates. Each value is returned unchanged as external_id on the matching waypoint object, so you can find your waypoints in the response even when their position changes, for example when EV routing inserts charging stops. Each value can be up to 128 characters from A-Z, a-z, 0-9, _, ., :, ~, and -. If provided, the list must be the same length as the list of waypoints (or coordinates, if waypoints is not set), but you can skip a waypoint and show its position in the list with the ; separator. The values are not used for routing and never appear in instructions."
+     },
+     {
+      "name": "waypoint_targets",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A semicolon-separated list of coordinate pairs used to specify drop-off locations that are distinct from the locations specified in coordinates. If this parameter is provided, the Directions API will compute the side of the street, left or right, for each target based on the waypoint_targets and the driving direction. The maneuver.modifier, banner and voice instructions will be updated with the computed side of street. The number of waypoint_targets must be the same as the number of waypoints, but you can skip a waypoint coordinate and show its position in the list with the ; separator. Since the first value will not be evaluated, begin the list with a semicolon. Must be used in conjunction with steps=true."
+     },
+     {
+      "name": "notifications",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Returns notification metadata associated with the route leg of the route object. Notifications allow the exposure of warnings or safety messages within your application, or important insights about your route. Available in mapbox/driving and mapbox/driving-traffic profiles.\n- Possible values Description \n- all Include all notification metadata. \n- none Do not provide notifications in route metadata. The default is all. See the notification object for more details on what is included with notifications."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/directions/v5/mapbox/{profile}": {
+   "post": {
+    "operationId": "post_directions",
+    "summary": "Get directions between waypoints with a POST body",
+    "description": "Same as the GET form, for large requests: the Content-Type must be application/x-www-form-urlencoded, the coordinate list goes in the body as coordinates=, access_token stays in the URL and all other parameters go in the body.",
+    "parameters": [
+     {
+      "name": "profile",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "driving-traffic",
+        "driving",
+        "walking",
+        "cycling"
+       ]
+      },
+      "description": "Routing profile."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/x-www-form-urlencoded": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "coordinates"
+        ],
+        "properties": {
+         "coordinates": {
+          "type": "string",
+          "description": "A semicolon-separated list of between two and 25 {longitude},{latitude} coordinate pairs to visit in order."
+         },
+         "walking_speed": {
+          "type": "number",
+          "description": "(mapbox/walking profile only) The walking speed, in meters per second, with a minimum of 0.14 m/s (or 0.5 km/h) and a maximum of 6.94 m/s (or 25.0 km/h). Defaults to 1.42 m/s (5.1 km/h)."
+         },
+         "walkway_bias": {
+          "type": "number",
+          "description": "(mapbox/walking profile only) A scale from -1 to 1, where -1 biases the route against walkways and 1 biases the route toward walkways. The default is 0, which is neutral."
+         },
+         "alley_bias": {
+          "type": "number",
+          "description": "(mapbox/driving profile only) A scale from -1 to 1, where -1 biases the route against alleys and 1 biases the route toward alleys. The default is 0, which is neutral."
+         },
+         "arrive_by": {
+          "type": "string",
+          "description": "(mapbox/driving profile only) The desired arrival time, formatted in one of three ISO 8601 formats: YYYY-MM-DDThh:mm:ssZ, YYYY-MM-DDThh:mmss±hh:mm, or YYYY-MM-DDThh:mm. In the last format, the timezone is calculated from the route destination. The travel time, returned in duration, is a prediction for travel time based on historical travel data. The route is calculated in a time-dependent manner. "
+         },
+         "depart_at": {
+          "type": "string",
+          "description": "(mapbox/driving and mapbox/driving-traffic profiles) The departure time, formatted in one of three ISO 8601 formats: YYYY-MM-DDThh:mm:ssZ, YYYY-MM-DDThh:mmss±hh:mm, or YYYY-MM-DDThh:mm. In the last format, the timezone is calculated from the route origin. The travel time, returned in duration, is a prediction for travel time based on historical travel data. The route is calculated in a time-depend"
+         },
+         "max_height": {
+          "type": "number",
+          "description": "(mapbox/driving and mapbox/driving-traffic profiles) The max vehicle height, in meters. If this parameter is provided, the Directions API will compute a route that includes only roads with a height limit greater than or equal to the max vehicle height. max_height must be between 0 and 10 meters. The default value is 1.6 meters. *Coverage for road height restriction may vary by region.*"
+         },
+         "max_width": {
+          "type": "number",
+          "description": "(mapbox/driving and mapbox/driving-traffic profiles) The max vehicle width, in meters. If this parameter is provided, the Directions API will compute a route that includes only roads with a width limit greater than or equal to the max vehicle width. max_width must be between 0 and 10 meters. The default value is 1.9 meters. *Coverage for road width restriction may vary by region.*"
+         },
+         "max_weight": {
+          "type": "number",
+          "description": "(mapbox/driving and mapbox/driving-traffic profiles) The max vehicle weight, in metric tons (1000 kg). If this parameter is provided, the Directions API will compute a route that includes only roads with a weight limit greater than or equal to the max vehicle weight. max_weight must be between 0 and 100 metric tons. The default value is 2.5 metric tons. *Coverage for road weight restriction may va"
+         },
+         "snapping_include_closures": {
+          "type": "string",
+          "description": "(mapbox/driving-traffic profile only) A semicolon-separated list of boolean values affecting snapping of coordinate locations to road segments. If true, road segments closed due to live-traffic closures will be considered for snapping. If false, they will not be considered for snapping. If provided, the number of snapping_include_closures must be the same as the number of coordinates. But, you can"
+         },
+         "snapping_include_static_closures": {
+          "type": "string",
+          "description": "(mapbox/driving-traffic profile only) A semicolon-separated list of boolean values affecting snapping of coordinate locations to road segments. If true, road segments statically closed, that is long-term, will be considered for snapping (for example, road under construction). If false, they will not be considered for snapping. If provided, the number of snapping_include_static_closures must be the"
+         },
+         "alternatives": {
+          "type": "boolean",
+          "description": "Whether to try to return alternative routes (true) or not (false, default). An alternative route is a route that is significantly different from the fastest route, but still close in time. Such a route does not exist in all circumstances. Up to two alternatives may be returned. This is available for mapbox/driving-traffic, mapbox/driving, and mapbox/cycling."
+         },
+         "annotations": {
+          "type": "string",
+          "description": "Return additional metadata along the route. You can include several annotations as a comma-separated list. Must be used in conjunction with overview=full.\n- Possible values Description \n- distance The distance between each pair of coordinates, in meters. \n- duration The duration between each pair of coordinates, in seconds. \n- speed The speed between each pair of coordinates, in meters per second."
+         },
+         "avoid_maneuver_radius": {
+          "type": "number",
+          "description": "Add a radius around the starting point in which the API will avoid returning any significant maneuvers. Possible values are in the range from 1 to 1000 meters. Use this option when the vehicle is traveling at a significant speed to avoid dangerous maneuvers when re-routing. If a route is not found using the specified value, it will be ignored. Note that if a large radius is used, the API may ignor"
+         },
+         "bearings": {
+          "type": "string",
+          "description": "Influences the direction in which a route starts from a waypoint. Used to filter the road segment the waypoint will be placed on by direction. This is useful for making sure the new routes of rerouted vehicles continue traveling in their current direction. A request that does this would provide bearing and radius values for the first waypoint and leave the remaining values empty. Takes two comma-s"
+         },
+         "layers": {
+          "type": "integer",
+          "description": "Influences the layer of road from which a route starts from a waypoint. Used to filter the road segment the waypoint will be placed on, in Z-order. This is useful to avoid ambiguity in the case of multi-level roads (for example, a tunnel under a road). Takes a single signed integer per waypoint. If provided, the list of layers must be the same length as the list of coordinates. But, you can skip a"
+         },
+         "continue_straight": {
+          "type": "boolean",
+          "description": "Sets the allowed direction of travel when departing intermediate waypoints. If true, the route will continue in the same direction of travel. If false, the route may continue in the opposite direction of travel. Defaults to true for mapbox/driving and mapbox/driving-traffic, and false for mapbox/walking and mapbox/cycling."
+         },
+         "exclude": {
+          "type": "string",
+          "description": "Exclude certain road types and custom locations from routing. Default is to not exclude anything from the list below. You can specify multiple values as a comma-separated list. The following exclude values are available:\n- Possible values Description \n- motorway Exclude highways or motorways. Available in mapbox/driving and mapbox/driving-traffic profiles. \n- toll Exclude roads with tolls. Availab"
+         },
+         "geometries": {
+          "type": "string",
+          "description": "The format of the returned geometry. Allowed values are: geojson (as LineString), polyline (default, a polyline with a precision of five decimal places), polyline6 (a polyline with a precision of six decimal places)."
+         },
+         "include": {
+          "type": "string",
+          "description": "Include certain additional road types for routing. The default is to not include these road types. You can specify multiple values as a comma-separated list. The following include values are available:\n- Possible values Description \n- hov2 A road type that requires a minimum of two vehicle occupants. Available in mapbox/driving and mapbox/driving-traffic profiles. \n- hov3 A road type that requires"
+         },
+         "overview": {
+          "type": "string",
+          "description": "Displays the requested type of overview geometry. Can be full (the most detailed geometry available), simplified (default, a simplified version of the full geometry), or false (no overview geometry)."
+         },
+         "radiuses": {
+          "type": "string",
+          "description": "The maximum distance a coordinate can be moved to snap to the road network, in meters. There must be as many radiuses as there are coordinates in the request, each separated by ;. Values can be any number greater than 0 or the string unlimited. A NoSegment error is returned if no routable road is located within the radius."
+         },
+         "approaches": {
+          "type": "string",
+          "description": "A semicolon-separated list indicating the side of the road from which to approach waypoints in a requested route. Accepts unrestricted (default, route can arrive at the waypoint from either side of the road) or curb (route will arrive at the waypoint on the driving_side of the region). If provided, the number of approaches must be the same as the number of waypoints. But, you can skip a coordinate"
+         },
+         "steps": {
+          "type": "boolean",
+          "description": "Whether to return steps and turn-by-turn instructions (true) or not (false, default).\n\nSetting steps to true will make the following guidance-related parameters available: banner_instructions, language, roundabout_exits, voice_instructions, voice_units, waypoint_names, waypoint_targets, and waypoints."
+         },
+         "banner_instructions": {
+          "type": "boolean",
+          "description": "Whether to return banner objects associated with the route steps (true) or not (false, default). Must be used in conjunction with steps=true."
+         },
+         "language": {
+          "type": "string",
+          "description": "The language of returned turn-by-turn text instructions. See supported languages. The default is en (English). Must be used in conjunction with steps=true."
+         },
+         "roundabout_exits": {
+          "type": "boolean",
+          "description": "Whether to emit instructions at roundabout exits (true) or not (false, default). Without this parameter, roundabout maneuvers are returned as a single instruction that includes both entering and exiting the roundabout. With roundabout_exits=true, this maneuver becomes two instructions, one for entering the roundabout and one for exiting it. Must be used in conjunction with steps=true."
+         },
+         "voice_instructions": {
+          "type": "boolean",
+          "description": "Whether to return SSML marked-up text for voice guidance along the route (true) or not (false, default). Must be used in conjunction with steps=true."
+         },
+         "voice_units": {
+          "type": "string",
+          "description": "Specify which type of units to return in the text for voice instructions. Can be imperial (default), british_imperial or metric. Must be used in conjunction with steps=true and voice_instructions=true."
+         },
+         "waypoints": {
+          "type": "string",
+          "description": "A semicolon-separated list indicating which input coordinates should be treated as waypoints. Waypoints form the beginning and end of each leg in the returned route, and when the steps=true parameter is used, correspond to the depart and arrive steps. If a list of waypoints is not provided, all coordinates are treated as waypoints. Each item in the list must be the zero-based index of an input coo"
+         },
+         "waypoints_per_route": {
+          "type": "boolean",
+          "description": "If true, the waypoints array is returned within the route object, else its returned at the root of the response body. Defaults to false if unspecified. Available in mapbox/driving, mapbox/driving-traffic and mapbox/walking profiles.\nSetting waypoints_per_route to true is necessary when asking for an EV-optimized route with alternatives, since each alternative route may produce separate sets of way"
+         },
+         "waypoint_names": {
+          "type": "string",
+          "description": "A semicolon-separated list of custom names for entries in the list of coordinates, used for the arrival instruction in banners and voice instructions. Values can be any string, and the total number of all characters cannot exceed 500. If provided, the list of waypoint_names must be the same length as the list of waypoints, but you can skip a waypoint coordinate and show its position in the list wi"
+         },
+         "waypoint_external_ids": {
+          "type": "string",
+          "description": "A semicolon-separated list of your own identifiers for entries in the list of coordinates. Each value is returned unchanged as external_id on the matching waypoint object, so you can find your waypoints in the response even when their position changes, for example when EV routing inserts charging stops. Each value can be up to 128 characters from A-Z, a-z, 0-9, _, ., :, ~, and -. If provided, the "
+         },
+         "waypoint_targets": {
+          "type": "string",
+          "description": "A semicolon-separated list of coordinate pairs used to specify drop-off locations that are distinct from the locations specified in coordinates. If this parameter is provided, the Directions API will compute the side of the street, left or right, for each target based on the waypoint_targets and the driving direction. The maneuver.modifier, banner and voice instructions will be updated with the co"
+         },
+         "notifications": {
+          "type": "string",
+          "description": "Returns notification metadata associated with the route leg of the route object. Notifications allow the exposure of warnings or safety messages within your application, or important insights about your route. Available in mapbox/driving and mapbox/driving-traffic profiles.\n- Possible values Description \n- all Include all notification metadata. \n- none Do not provide notifications in route metadat"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/directions-matrix/v1/mapbox/{profile}/{coordinates}": {
+   "get": {
+    "operationId": "get_matrix",
+    "summary": "Get a travel time or distance matrix between points",
+    "description": "Returns a duration matrix, a distance matrix, or both, showing travel times and distances between coordinates.\nIn the default case, this endpoint returns a symmetric matrix that uses all the input coordinates as sources and destinations (N×N). Using the optional sources and destination parameters, you can also generate an asymmetric matrix that uses only some coordinates as sources or destinations: one to many (1×N), many to one (N×1), and several to several (M×N). To learn more about how to use these parameters to create each of these matrix types, experiment with the sources and destinations parameters in the Matrix API Playground. Durations are in seconds and distances in meters; no route geometries are returned. Unrecognized query options produce an InvalidInput error. Limits: 25 coordinates and 60 requests per minute for driving, walking and cycling; 10 coordinates and 30 requests per minute for driving-traffic.",
+    "parameters": [
+     {
+      "name": "profile",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "driving",
+        "walking",
+        "cycling",
+        "driving-traffic"
+       ]
+      },
+      "description": "Routing profile (docs: mapbox/driving, mapbox/walking, mapbox/cycling, mapbox/driving-traffic)."
+     },
+     {
+      "name": "coordinates",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A semicolon-separated list of {longitude},{latitude} coordinates. There must be between two and 25 coordinates. For the mapbox/driving-traffic profile, the maximum is 10 coordinates."
+     },
+     {
+      "name": "annotations",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Used to specify the resulting matrices. Possible values are: duration (default), distance, or both values separated by a comma."
+     },
+     {
+      "name": "approaches",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A semicolon-separated list indicating the side of the road from which to approach waypoints in a requested route. Accepts unrestricted (default, route can arrive at the waypoint from either side of the road) or curb (route will arrive at the waypoint on the driving_side of the region). If provided, the number of approaches must be the same as the number of waypoints. But, you can skip a coordinate and show its position in the list with the ; separator."
+     },
+     {
+      "name": "bearings",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A semicolon-separated list of headings and allowed deviation indicating the direction of movement. Used to filter the road segment a waypoint will be placed on by the device's orientation. This is useful for making sure new routes of rerouted vehicles continue traveling in their desired direction. Input as two comma-separated values per location: a heading course measured clockwise from true north between 0 and 360, and the range of degrees by which the angle can deviate (recommended value is 45° or 90°), formatted as {angle, degrees}. If provided, the number of provided bearings must equal the number of locations; you can skip a coordinate and show its position in the list with the ';' separator."
+     },
+     {
+      "name": "destinations",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Use the coordinates at a given index as destinations. Possible values are: a semicolon-separated list of 0-based indices, or all (default). The option all allows using all coordinates as destinations."
+     },
+     {
+      "name": "sources",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Use the coordinates at a given index as sources. Possible values are: a semicolon-separated list of 0-based indices, or all (default). The option all allows using all coordinates as sources."
+     },
+     {
+      "name": "fallback_speed",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "[LEGACY] By default, if there is no possible route between two points, the Matrix API sets the resulting matrix element to null. To circumvent this behavior, set the fallback_speed parameter to a value greater than 0 in kilometers per hour. The Matrix API will replace a null value with a straight-line estimate between the source and destination based on the provided speed value."
+     },
+     {
+      "name": "depart_at",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "[BETA] Specifies the desired time of departure to account for future traffic conditions and road restrictions; the matrix will be calculated based on a specified profile to determine conveyance type and desired or required traffic data. Formatted in one of three ISO 8601 formats: YYYY-MM-DDThh:mm:ssZ, YYYY-MM-DDThh:mmss±hh:mm, or YYYY-MM-DDThh:mm. In the last format, the timezone is calculated from the route origin. If left blank, depart_at will be calculated as the present time in the local timezone of the first coordinates. Set the depart_at property to the current time or some time in the future. It cannot be in the past. To use this feature, sign up here."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/isochrone/v1/mapbox/{profile}/{coordinates}": {
+   "get": {
+    "operationId": "get_isochrones",
+    "summary": "Get isochrone contours around a location",
+    "description": "Given a location and a routing profile, retrieve up to four isochrone contours. The contours are calculated using rasters and are returned as either polygon or line features, depending on your input setting for the polygons parameter. Limits: 300 requests per minute, 1 coordinate per request, up to 4 contours, at most 60 minutes or 100000 meters.",
+    "parameters": [
+     {
+      "name": "profile",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "driving-traffic",
+        "driving",
+        "walking",
+        "cycling"
+       ]
+      },
+      "description": "Routing profile (docs: mapbox/driving-traffic, mapbox/driving, mapbox/walking, mapbox/cycling)."
+     },
+     {
+      "name": "coordinates",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A {longitude,latitude} coordinate pair around which to center the isochrone lines."
+     },
+     {
+      "name": "contours_minutes",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The times, in minutes, to use for each isochrone contour. You can specify up to four contours. Times must be in increasing order. The maximum time that can be specified is 60 minutes. Comma-separated. One of contours_minutes or contours_meters is required."
+     },
+     {
+      "name": "contours_meters",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The distances, in meters, to use for each isochrone contour. You can specify up to four contours. Distances must be in increasing order. The maximum distance that can be specified is 100000 meters (100km). Comma-separated. One of contours_minutes or contours_meters is required."
+     },
+     {
+      "name": "contours_colors",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The colors to use for each isochrone contour, specified as hex values without a leading # (for example, ff0000 for red). If this parameter is used, there must be the same number of colors as there are entries in contours_minutes or contours_meters. If no colors are specified, the Isochrone API will assign a default rainbow color scheme to the output."
+     },
+     {
+      "name": "polygons",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Specify whether to return the contours as GeoJSON polygons (true) or linestrings (false, default). When polygons=true, any contour that forms a ring is returned as a polygon."
+     },
+     {
+      "name": "denoise",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "A floating point value from 0.0 to 1.0 that can be used to remove smaller contours. The default is 1.0. A value of 1.0 will only return the largest contour for a given value. A value of 0.5 drops any contours that are less than half the area of the largest contour in the set of contours for that same value."
+     },
+     {
+      "name": "generalize",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number"
+      },
+      "description": "A positive floating point value, in meters, used as the tolerance for Douglas-Peucker generalization specified for each contour. There is no upper bound. If no value is specified in the request, the Isochrone API will choose the most optimized generalization to use for the contours. If multiple contours are requested but only one generalize value is specified then this value is used for all contours. Note that the generalization of contours can lead to self-intersections, as well as intersections of adjacent contours."
+     },
+     {
+      "name": "exclude",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Exclude certain road types and custom locations from routing. Default is to not exclude anything from the list below. You can specify multiple values as a comma-separated list. The following exclude values are available:\n| Possible values | Description |\n| motorway | Exclude highways or motorways. Available in mapbox/driving and mapbox/driving-traffic profiles. |\n| toll | Exclude roads with tolls. Available in mapbox/driving and mapbox/driving-traffic profiles. |\n| ferry | Exclude ferry rides across waterways. Available in mapbox/driving and mapbox/driving-traffic profiles. |\n| unpaved | Exclude dirt roads or track. Available in mapbox/driving and mapbox/driving-traffic profiles. |\n| cash_only_tolls | Exclude roads with tolls that accept only cash. Available in mapbox/driving and mapbox/driving-traffic profiles."
+     },
+     {
+      "name": "depart_at",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The departure time from the given coordinates. Formatted in one of three ISO 8601 formats: YYYY-MM-DDThh:mm:ssZ, YYYY-MM-DDThh:mmss±hh:mm, or YYYY-MM-DDThh:mm. In the last format, the timezone is calculated from the given coordinates. If not provided then depart_at is considered to be the present time in the local timezone of the coordinates. The isochrone contours will reflect traffic conditions at the time provided."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/styles/v1/{username}/{style_id}/static/{position}/{size}": {
+   "get": {
+    "operationId": "get_static_image",
+    "summary": "Get a static map image from a style",
+    "description": "Returns an image (not JSON). [Token scope: **styles:tiles**]\nThe position of the map is represented by either the word auto, a bounding box, or by five numbers: longitude, latitude, zoom, bearing, and pitch. The last two numbers, bearing and pitch, are optional. If you only specify bearing and not pitch, pitch will default to 0. If you specify neither, they will both default to 0. If you specify auto or bbox, you should not provide any of these numbers.\nYou can use the format parameter to specify output image format, otherwise it will be defined implicitly, depending on the used sources. Needs a token with the styles:tiles scope. Default rate limit is 1,250 requests per minute.",
+    "parameters": [
+     {
+      "name": "username",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The username of the account to which the style belongs."
+     },
+     {
+      "name": "style_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The ID of the style from which to create a static map."
+     },
+     {
+      "name": "position",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Map position, one of: \"{lon},{lat},{zoom}\" optionally followed by \",{bearing}\" and \",{pitch}\"; a bounding box of four comma-separated coordinates in square brackets; or the word auto. lon: Longitude for the center point of the static map; a number between -180 and 180. lat: Latitude for the center point of the static map; a number between -85.0511 and 85.0511. zoom: Zoom level; a number between 0 and 22. Fractional zoom levels will be rounded to two decimal places. bearing: Bearing rotates the map around its center. A number between 0 and 360, interpreted as decimal degrees. 90 rotates the map 90° clockwise, while 180 flips the map. Defaults to 0. pitch: Pitch tilts the map, producing a perspective effect. A number between 0 and 60, measured in degrees. Defaults to 0 (looking straight down at the map). bbox: Four coordinates representing upper longitude, upper latitude, lower longitude, lower latitude, enclosed in square brackets like [lon(min),lat(min),lon(max),lat(max)]. bbox is used in place of lon,lat,zoom or auto. The zoom level is calculated based on the most detailed zoom level that fits the bounding box within the request's specified width and height. Increasing the request's width and height will return a map at a higher zoom level. See the bbox example request for how to retrieve a static map using a bounding box. auto: If auto is used, the viewport will fit the bounds of the overlay. If used, auto replaces lon, lat, zoom, bearing, pitch, and bbox. If auto is used without a specified padding value, padding will automatically be applied with a value that is 5% of the smallest side of the image, rounded up to the next integer value, up to a maximum of 12 pixels of padding per side."
+     },
+     {
+      "name": "size",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "\"{width}x{height}\", optionally followed by @2x and an image format extension. width: Width of the image; a number between 1 and 1280 pixels. height: Height of the image; a number between 1 and 1280 pixels. @2x: Render the static map at a @2x scale factor for high-density displays. format: Format of the output image. png, jpeg and webp values are supported. If not specified the image format will be defined implicitly depending on the used sources (the URL template shows it as an optional extension after the size)."
+     },
+     {
+      "name": "attribution",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Controls whether there is attribution on the image. Defaults to true. **Note:** If attribution=false, the watermarked attribution is removed from the image. You still have a legal responsibility to attribute maps that use OpenStreetMap data, which includes most maps from Mapbox. If you specify attribution=false, you are legally required to include proper attribution elsewhere on the webpage or document."
+     },
+     {
+      "name": "logo",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Controls whether there is a Mapbox logo on the image. Defaults to true."
+     },
+     {
+      "name": "before_layer",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Controls where the overlay is inserted in the style. All overlays will be inserted before the specified layer."
+     },
+     {
+      "name": "addlayer",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Adds a Mapbox style layer to the map's style at render time. Can be combined with before_layer. See Style Parameters for more information."
+     },
+     {
+      "name": "setfilter",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Applies a filter to an existing layer in a style using Mapbox's expression syntax. Must be used with layer_id. See Style Parameters for more information."
+     },
+     {
+      "name": "layer_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Denotes the layer in the style that the filter specified in setfilter is applied to."
+     },
+     {
+      "name": "padding",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Denotes the minimum padding per side of the image. This can only be used with auto or bbox. The value resembles the CSS specification for padding and accepts 1-4 integers without units. For example, padding=5 declares a minimum padding of 5 pixels for all sides, where as padding=5,8,10,7 declares a minimum of 5 pixels of top padding, 8 pixels of right padding, 10 pixels of bottom padding, and 7 pixels of left padding. If auto is used but no value is specified in padding, the default padding will be used (a value that is 5% of the smallest side of the image, rounded up to the next integer value, up to a maximum of 12 pixels of padding per side)."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/styles/v1/{username}/{style_id}/static/{overlay}/{position}/{size}": {
+   "get": {
+    "operationId": "get_static_image_with_overlay",
+    "summary": "Get a static map image with overlays",
+    "description": "Returns an image (not JSON). [Token scope: **styles:tiles**]\nThe position of the map is represented by either the word auto, a bounding box, or by five numbers: longitude, latitude, zoom, bearing, and pitch. The last two numbers, bearing and pitch, are optional. If you only specify bearing and not pitch, pitch will default to 0. If you specify neither, they will both default to 0. If you specify auto or bbox, you should not provide any of these numbers.\nYou can use the format parameter to specify output image format, otherwise it will be defined implicitly, depending on the used sources. Needs a token with the styles:tiles scope. Default rate limit is 1,250 requests per minute.",
+    "parameters": [
+     {
+      "name": "username",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The username of the account to which the style belongs."
+     },
+     {
+      "name": "style_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The ID of the style from which to create a static map."
+     },
+     {
+      "name": "overlay",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "One or more comma-separated features that can be applied on top of the map at request time. The order of features in an overlay dictates their Z-order on the page. The last item in the list will have the highest Z-order (will overlap the other features in the list), and the first item in the list will have the lowest (will rest beneath the other features). Format can be a mix of geojson, marker, or path. For more details on each option, see the Overlay options section."
+     },
+     {
+      "name": "position",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Map position, one of: \"{lon},{lat},{zoom}\" optionally followed by \",{bearing}\" and \",{pitch}\"; a bounding box of four comma-separated coordinates in square brackets; or the word auto. lon: Longitude for the center point of the static map; a number between -180 and 180. lat: Latitude for the center point of the static map; a number between -85.0511 and 85.0511. zoom: Zoom level; a number between 0 and 22. Fractional zoom levels will be rounded to two decimal places. bearing: Bearing rotates the map around its center. A number between 0 and 360, interpreted as decimal degrees. 90 rotates the map 90° clockwise, while 180 flips the map. Defaults to 0. pitch: Pitch tilts the map, producing a perspective effect. A number between 0 and 60, measured in degrees. Defaults to 0 (looking straight down at the map). bbox: Four coordinates representing upper longitude, upper latitude, lower longitude, lower latitude, enclosed in square brackets like [lon(min),lat(min),lon(max),lat(max)]. bbox is used in place of lon,lat,zoom or auto. The zoom level is calculated based on the most detailed zoom level that fits the bounding box within the request's specified width and height. Increasing the request's width and height will return a map at a higher zoom level. See the bbox example request for how to retrieve a static map using a bounding box. auto: If auto is used, the viewport will fit the bounds of the overlay. If used, auto replaces lon, lat, zoom, bearing, pitch, and bbox. If auto is used without a specified padding value, padding will automatically be applied with a value that is 5% of the smallest side of the image, rounded up to the next integer value, up to a maximum of 12 pixels of padding per side."
+     },
+     {
+      "name": "size",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "\"{width}x{height}\", optionally followed by @2x and an image format extension. width: Width of the image; a number between 1 and 1280 pixels. height: Height of the image; a number between 1 and 1280 pixels. @2x: Render the static map at a @2x scale factor for high-density displays. format: Format of the output image. png, jpeg and webp values are supported. If not specified the image format will be defined implicitly depending on the used sources (the URL template shows it as an optional extension after the size)."
+     },
+     {
+      "name": "attribution",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Controls whether there is attribution on the image. Defaults to true. **Note:** If attribution=false, the watermarked attribution is removed from the image. You still have a legal responsibility to attribute maps that use OpenStreetMap data, which includes most maps from Mapbox. If you specify attribution=false, you are legally required to include proper attribution elsewhere on the webpage or document."
+     },
+     {
+      "name": "logo",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Controls whether there is a Mapbox logo on the image. Defaults to true."
+     },
+     {
+      "name": "before_layer",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Controls where the overlay is inserted in the style. All overlays will be inserted before the specified layer."
+     },
+     {
+      "name": "addlayer",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Adds a Mapbox style layer to the map's style at render time. Can be combined with before_layer. See Style Parameters for more information."
+     },
+     {
+      "name": "setfilter",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Applies a filter to an existing layer in a style using Mapbox's expression syntax. Must be used with layer_id. See Style Parameters for more information."
+     },
+     {
+      "name": "layer_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Denotes the layer in the style that the filter specified in setfilter is applied to."
+     },
+     {
+      "name": "padding",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Denotes the minimum padding per side of the image. This can only be used with auto or bbox. The value resembles the CSS specification for padding and accepts 1-4 integers without units. For example, padding=5 declares a minimum padding of 5 pixels for all sides, where as padding=5,8,10,7 declares a minimum of 5 pixels of top padding, 8 pixels of right padding, 10 pixels of bottom padding, and 7 pixels of left padding. If auto is used but no value is specified in padding, the default padding will be used (a value that is 5% of the smallest side of the image, rounded up to the next integer value, up to a maximum of 12 pixels of padding per side)."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ }
+}

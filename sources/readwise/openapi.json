@@ -1,0 +1,1444 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Readwise API and Reader API",
+  "version": "v2 / v3",
+  "description": "Readwise API v2 (highlights, books) and Reader API v3 (documents), both on readwise.io with the same access token."
+ },
+ "servers": [
+  {
+   "url": "https://readwise.io"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "token": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "Authorization",
+    "description": "Value is \"Token XXX\" where XXX is your Readwise access token from readwise.io/access_token."
+   }
+  }
+ },
+ "security": [
+  {
+   "token": []
+  }
+ ],
+ "paths": {
+  "/api/v2/auth/": {
+   "get": {
+    "operationId": "checkToken",
+    "summary": "Check that an access token is valid",
+    "description": "Make a GET request with the Authorization header; a valid token gets a 204 response with no body.",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v2/highlights/": {
+   "post": {
+    "operationId": "createHighlights",
+    "summary": "Create highlights",
+    "description": "Saves highlights to the user's Readwise account. The highlights array can be length 1+ and each highlight can be from the same or multiple books/articles. Without a title, the highlight goes in a generic \"Quotes\" book. Highlights are de-duped by title/author/text/source_url: sending the same four values again does nothing. If a highlight_url was set, sending the same url with a new text updates the highlight's text. Answers with the list of created/updated books; modified_highlights holds the ids of the highlights created or updated by the request. Base rate limit: 240 requests per minute per access token.",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "highlights": {
+          "type": "array",
+          "description": "The highlights to create.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "text": {
+             "type": "string",
+             "description": "The highlight text (technically the only field required in a highlight object). Maximum length: 8191 characters."
+            },
+            "title": {
+             "type": "string",
+             "description": "Title of the book/article/podcast (the \"source\"). Maximum length: 511 characters."
+            },
+            "author": {
+             "type": "string",
+             "description": "Author of the book/article/podcast (the \"source\"). Maximum length: 1024 characters."
+            },
+            "image_url": {
+             "type": "string",
+             "description": "The url of a cover image for this book/article/podcast. Maximum length: 2047 characters."
+            },
+            "source_url": {
+             "type": "string",
+             "description": "The url of the article/podcast (the \"source\"). Maximum length: 2047 characters."
+            },
+            "source_type": {
+             "type": "string",
+             "description": "A meaningful unique identifier for your app (string between 3 and 64 chars, no spaces). Example: my_app. For legacy integrations book/article/podcast can also be passed here, but it is not recommended anymore."
+            },
+            "category": {
+             "type": "string",
+             "description": "Determines where the highlight shows in the user's dashboard and how it is rendered. If not provided, articles is assumed when source_url is given, otherwise books.",
+             "enum": [
+              "books",
+              "articles",
+              "tweets",
+              "podcasts"
+             ]
+            },
+            "note": {
+             "type": "string",
+             "description": "Annotation note attached to the specific highlight. Can also create tags through inline tagging (inline tagging does not recreate tags after they have been deleted). Maximum length: 8191 characters."
+            },
+            "location": {
+             "type": "integer",
+             "description": "Highlight's location in the source text, used to order the highlights. If not provided it is filled from the order of highlights in the list. If location_type is time_offset, the integer is the number of seconds elapsed from the start of the recording."
+            },
+            "location_type": {
+             "type": "string",
+             "description": "Default is order. If the type is different from order, provide location as well.",
+             "enum": [
+              "page",
+              "location",
+              "none",
+              "order",
+              "offset",
+              "time_offset"
+             ]
+            },
+            "highlighted_at": {
+             "type": "string",
+             "description": "When the highlight was taken, in ISO 8601 format; default timezone is UTC. Example: \"2020-07-14T20:11:24+00:00\"."
+            },
+            "highlight_url": {
+             "type": "string",
+             "description": "Unique url of the specific highlight (eg. a concrete tweet or a podcast snippet). Maximum length: 4095 characters."
+            }
+           },
+           "required": [
+            "text"
+           ]
+          }
+         }
+        },
+        "required": [
+         "highlights"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "get": {
+    "operationId": "listHighlights",
+    "summary": "List highlights",
+    "description": "Lists highlights with pagination metadata (count, next, previous, results). Restricted to 20 requests per minute per access token; check the Retry-After header on a 429.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "page_size",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Number of results per page (default is 100, max is 1000)."
+     },
+     {
+      "in": "query",
+      "name": "page",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "The pagination counter."
+     },
+     {
+      "in": "query",
+      "name": "book_id",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Return highlights of a specified book."
+     },
+     {
+      "in": "query",
+      "name": "updated__lt",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter by last updated datetime (less than)."
+     },
+     {
+      "in": "query",
+      "name": "updated__gt",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter by last updated datetime (greater than)."
+     },
+     {
+      "in": "query",
+      "name": "highlighted_at__lt",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter by the time when the highlight was taken (less than). Some highlights may not have a value set."
+     },
+     {
+      "in": "query",
+      "name": "highlighted_at__gt",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter by the time when the highlight was taken (greater than). Some highlights may not have a value set."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v2/export/": {
+   "get": {
+    "operationId": "exportHighlights",
+    "summary": "Export all highlights",
+    "description": "Pulls all of the highlights from a user's account, grouped by book. First sync all historical data by passing no parameters, then pageCursor until nextPageCursor is null. Later, pass updatedAfter as the time you last pulled data. All dates are in UTC. The external_id field is available only when source is reader.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "updatedAfter",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Fetch only highlights updated after this date (ISO 8601)."
+     },
+     {
+      "in": "query",
+      "name": "ids",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Comma-separated list of user_book_ids; returns all highlights for these books only."
+     },
+     {
+      "in": "query",
+      "name": "includeDeleted",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "If true, returns all highlights, including deleted. Use it to synchronize deletions."
+     },
+     {
+      "in": "query",
+      "name": "pageCursor",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A string returned by a previous request to this endpoint (nextPageCursor). Use it to get the next page."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v2/review/": {
+   "get": {
+    "operationId": "getDailyReview",
+    "summary": "Get the latest daily review",
+    "description": "Returns highlights from your latest daily review. If no daily review exists, returns 404 with {\"detail\": \"Review not found.\"}.",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v2/review/complete/": {
+   "post": {
+    "operationId": "completeDailyReview",
+    "summary": "Mark the daily review complete",
+    "description": "Marks a daily review complete. Answers with review_id and review_completed.",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v2/highlights/{highlight_id}/": {
+   "get": {
+    "operationId": "getHighlight",
+    "summary": "Get a highlight",
+    "description": "Returns the representation of a specific highlight.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "highlight_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the highlight."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "patch": {
+    "operationId": "updateHighlight",
+    "summary": "Update a highlight",
+    "description": "Updates one or more fields of a highlight and answers with the patched highlight.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "highlight_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the highlight."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "text": {
+          "type": "string",
+          "description": "The highlight text."
+         },
+         "note": {
+          "type": "string",
+          "description": "Annotation note attached to the specific highlight."
+         },
+         "location": {
+          "type": "string",
+          "description": "Highlight's location in the source text, used to order the highlights. If location_type is time_offset, it is the number of seconds elapsed from the start of the recording."
+         },
+         "url": {
+          "type": "string",
+          "description": "Unique url of the specific highlight (eg. a concrete tweet or a podcast snippet)."
+         },
+         "color": {
+          "type": "string",
+          "description": "Highlight's color tag.",
+          "enum": [
+           "yellow",
+           "blue",
+           "pink",
+           "orange",
+           "green",
+           "purple"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteHighlight",
+    "summary": "Delete a highlight",
+    "description": "Deletes the highlight. Answers 204 with no body.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "highlight_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the highlight."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v2/highlights/{highlight_id}/tags": {
+   "get": {
+    "operationId": "listHighlightTags",
+    "summary": "List the tags of a highlight",
+    "description": "Lists the highlight's tags with pagination metadata.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "highlight_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the highlight."
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Number of results per page (default is 100, max is 1000)."
+     },
+     {
+      "in": "query",
+      "name": "page",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "The pagination counter."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v2/highlights/{highlight_id}/tags/": {
+   "post": {
+    "operationId": "createHighlightTag",
+    "summary": "Create a tag on a highlight",
+    "description": "Adds a tag to the highlight and answers with the tag (id, name).",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "highlight_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the highlight."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "description": "The tag's name. Maximum length: 127 characters."
+         }
+        },
+        "required": [
+         "name"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v2/highlights/{highlight_id}/tags/{tag_id}": {
+   "get": {
+    "operationId": "getHighlightTag",
+    "summary": "Get a tag of a highlight",
+    "description": "Returns one tag of the highlight (id, name).",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "highlight_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the highlight."
+     },
+     {
+      "in": "path",
+      "name": "tag_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the tag."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "patch": {
+    "operationId": "updateHighlightTag",
+    "summary": "Update a tag of a highlight",
+    "description": "Renames a tag of the highlight and answers with the updated tag.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "highlight_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the highlight."
+     },
+     {
+      "in": "path",
+      "name": "tag_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the tag."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "description": "The tag's name."
+         }
+        },
+        "required": [
+         "name"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteHighlightTag",
+    "summary": "Delete a tag of a highlight",
+    "description": "Removes the tag from the highlight. Answers 204 with no body.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "highlight_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the highlight."
+     },
+     {
+      "in": "path",
+      "name": "tag_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the tag."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v2/books/": {
+   "get": {
+    "operationId": "listBooks",
+    "summary": "List books",
+    "description": "Lists books (sources of highlights) with pagination metadata. Restricted to 20 requests per minute per access token.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "page_size",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Number of results per page (default is 100, max is 1000)."
+     },
+     {
+      "in": "query",
+      "name": "page",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "The pagination counter."
+     },
+     {
+      "in": "query",
+      "name": "category",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "books",
+        "articles",
+        "tweets",
+        "supplementals",
+        "podcasts"
+       ]
+      },
+      "description": "Return books within a specified category."
+     },
+     {
+      "in": "query",
+      "name": "source",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Return books from a specified source."
+     },
+     {
+      "in": "query",
+      "name": "updated__lt",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter by last updated datetime (less than)."
+     },
+     {
+      "in": "query",
+      "name": "updated__gt",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter by last updated datetime (greater than)."
+     },
+     {
+      "in": "query",
+      "name": "last_highlight_at__lt",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter by the time when the last highlight was taken (less than). Some books may not have this value set."
+     },
+     {
+      "in": "query",
+      "name": "last_highlight_at__gt",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter by the time when the last highlight was taken (greater than). Some books may not have this value set."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v2/books/{book_id}/": {
+   "get": {
+    "operationId": "getBook",
+    "summary": "Get a book",
+    "description": "Returns a book representation.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "book_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the book."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "patch": {
+    "operationId": "updateBook",
+    "summary": "Update a book",
+    "description": "Updates one or more fields of a book.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "book_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the book."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "title_override": {
+          "type": "string",
+          "description": "A new title for the book. Shown in place of the original title."
+         },
+         "author_override": {
+          "type": "string",
+          "description": "A new author for the book. Shown in place of the original author."
+         },
+         "category": {
+          "type": "string",
+          "description": "The book's category.",
+          "enum": [
+           "books",
+           "articles",
+           "tweets",
+           "podcasts"
+          ]
+         },
+         "cover_image": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "description": "A new cover image, as a base64-encoded string. A plain base64 string and a data URI (data:image/png;base64,...) both work. Supported formats: JPEG, PNG, GIF and WebP. Send null to remove your cover and go back to the default one."
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v2/books/{book_id}/tags": {
+   "get": {
+    "operationId": "listBookTags",
+    "summary": "List the tags of a book",
+    "description": "Lists the book's tags with pagination metadata.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "book_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the book."
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Number of results per page (default is 100, max is 1000)."
+     },
+     {
+      "in": "query",
+      "name": "page",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "The pagination counter."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v2/books/{book_id}/tags/": {
+   "post": {
+    "operationId": "createBookTag",
+    "summary": "Create a tag on a book",
+    "description": "Adds a tag to the book and answers with the tag (id, name).",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "book_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the book."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "description": "The tag's name. Maximum length: 512 characters."
+         }
+        },
+        "required": [
+         "name"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v2/books/{book_id}/tags/{tag_id}": {
+   "get": {
+    "operationId": "getBookTag",
+    "summary": "Get a tag of a book",
+    "description": "Returns one tag of the book (id, name).",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "book_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the book."
+     },
+     {
+      "in": "path",
+      "name": "tag_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the tag."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "patch": {
+    "operationId": "updateBookTag",
+    "summary": "Update a tag of a book",
+    "description": "Renames a tag of the book and answers with the updated tag.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "book_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the book."
+     },
+     {
+      "in": "path",
+      "name": "tag_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the tag."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "description": "The tag's name."
+         }
+        },
+        "required": [
+         "name"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "deleteBookTag",
+    "summary": "Delete a tag of a book",
+    "description": "Removes the tag from the book. Answers 204 with no body.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "book_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the book."
+     },
+     {
+      "in": "path",
+      "name": "tag_id",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "ID of the tag."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v3/save/": {
+   "post": {
+    "operationId": "saveDocument",
+    "summary": "Save a document to Reader",
+    "description": "Saves a new document to Reader, or creates a highlight on an existing document when parent_id is set. Answers 201, or 200 if the document already exists, with the id and url. Rate limit: 50/minute per access token; a 429 carries a Retry-After header.",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "url": {
+          "type": "string",
+          "description": "The document's unique URL. If you don't have one, you can provide a made up value such as https://yourapp.com#document1. Required unless parent_id is set."
+         },
+         "html": {
+          "type": "string",
+          "description": "The document's content, in valid html. If not provided, Reader tries to scrape the URL."
+         },
+         "should_clean_html": {
+          "type": "boolean",
+          "description": "Only valid when html is provided. Pass true to have the html cleaned and the metadata (title/author) parsed automatically. Default false."
+         },
+         "title": {
+          "type": "string",
+          "description": "The document's title; it overwrites the original title of the document."
+         },
+         "author": {
+          "type": "string",
+          "description": "The document's author; it overwrites the original author (if found during the parsing step)."
+         },
+         "summary": {
+          "type": "string",
+          "description": "Summary of the document."
+         },
+         "language": {
+          "type": "string",
+          "description": "The document's language code, such as en, de, or en-US."
+         },
+         "published_date": {
+          "type": "string",
+          "description": "When the document was published, in ISO 8601 format; default timezone is UTC. Example: \"2020-07-14T20:11:24+00:00\"."
+         },
+         "image_url": {
+          "type": "string",
+          "description": "An image URL to use as cover image."
+         },
+         "location": {
+          "type": "string",
+          "description": "The initial location of the document (previously called triage_status). Default is new. If the user doesn't have the location enabled in their settings, their default location is used.",
+          "enum": [
+           "new",
+           "later",
+           "archive",
+           "feed"
+          ]
+         },
+         "category": {
+          "type": "string",
+          "description": "Default is guessed based on the URL, usually article. highlight requires parent_id, and is implied by it. Note documents cannot be created here: pass the note as notes alongside parent_id.",
+          "enum": [
+           "article",
+           "email",
+           "rss",
+           "highlight",
+           "pdf",
+           "epub",
+           "tweet",
+           "video"
+          ]
+         },
+         "saved_using": {
+          "type": "string",
+          "description": "The source of the document."
+         },
+         "tags": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "description": "A list of strings containing tags, example: [\"tag1\", \"tag2\"]."
+         },
+         "notes": {
+          "type": "string",
+          "description": "A top-level note of the document, or the note attached to the highlight when parent_id is set."
+         },
+         "parent_id": {
+          "type": "string",
+          "description": "Highlights only. The id of the document to highlight, which makes this request create a highlight instead of a document. The request then accepts only category, content, notes, parent_id, saved_using, tags."
+         },
+         "content": {
+          "type": "string",
+          "description": "Highlights only; required when parent_id is set. The passage to highlight, as it reads in the parent document's content (fetch it with withHtmlContent=true on the document list). If it can't be found you get a 400 and nothing is created. If the passage is already highlighted you get a 200 with the existing highlight, and its note is set to notes when you send it (an empty string clears it)."
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v3/list/": {
+   "get": {
+    "operationId": "listDocuments",
+    "summary": "List Reader documents",
+    "description": "Fetches documents from Reader, paged with pageCursor. Rate limit: 20/minute per access token.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "id",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The document's unique id. Returns just one document, if found."
+     },
+     {
+      "in": "query",
+      "name": "updatedAfter",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Fetch only documents updated after this date (ISO 8601)."
+     },
+     {
+      "in": "query",
+      "name": "location",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "new",
+        "later",
+        "shortlist",
+        "archive",
+        "feed"
+       ]
+      },
+      "description": "The document's location."
+     },
+     {
+      "in": "query",
+      "name": "category",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "article",
+        "email",
+        "rss",
+        "highlight",
+        "note",
+        "pdf",
+        "epub",
+        "tweet",
+        "video"
+       ]
+      },
+      "description": "The document's category."
+     },
+     {
+      "in": "query",
+      "name": "tag",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The document's tag key. Pass up to 5 tag parameters to find documents having all the tags listed. Pass an empty value (?tag=) to find untagged documents."
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "The maximum number of documents to return, between 1 and 100. Default is 100."
+     },
+     {
+      "in": "query",
+      "name": "pageCursor",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A string returned by a previous request to this endpoint. Use it to get the next page of documents."
+     },
+     {
+      "in": "query",
+      "name": "withHtmlContent",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Include the html_content field in each document. May slightly increase request processing time."
+     },
+     {
+      "in": "query",
+      "name": "withRawSourceUrl",
+      "required": false,
+      "schema": {
+       "type": "boolean"
+      },
+      "description": "Include the raw_source_url field in each document: a direct Amazon S3 link to the raw document source file, valid for one hour; empty for non-distributable documents. May slightly increase request processing time."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v3/update/{document_id}/": {
+   "patch": {
+    "operationId": "updateDocument",
+    "summary": "Update a Reader document",
+    "description": "Updates fields of a document. On a highlight only notes and tags are accepted; any other key returns a 400. Notes cannot be updated directly: update notes on their highlight. Rate limit: 50/minute per access token.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "document_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "ID of the document."
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "title": {
+          "type": "string",
+          "description": "The document's title; it overwrites the original title of the document."
+         },
+         "author": {
+          "type": "string",
+          "description": "The document's author; it overwrites the original author (if found during the parsing step)."
+         },
+         "summary": {
+          "type": "string",
+          "description": "Summary of the document."
+         },
+         "language": {
+          "type": "string",
+          "description": "The document's language code, such as en, de, or en-US."
+         },
+         "published_date": {
+          "type": "string",
+          "description": "When the document was published, in ISO 8601 format; default timezone is UTC. Example: \"2020-07-14T20:11:24+00:00\"."
+         },
+         "image_url": {
+          "type": "string",
+          "description": "An image URL to use as cover image."
+         },
+         "seen": {
+          "type": "boolean",
+          "description": "Mark the document as seen/unseen (without deleting it). true populates first_opened_at / last_opened_at; false clears them."
+         },
+         "reading_progress": {
+          "type": "number",
+          "description": "Reading progress as a fraction between 0 and 1. Reader apps will open the document at this point. Not yet supported for PDFs."
+         },
+         "location": {
+          "type": "string",
+          "description": "The current location of the document. If the user doesn't have the location enabled in their settings, their default location is used.",
+          "enum": [
+           "new",
+           "later",
+           "archive",
+           "feed"
+          ]
+         },
+         "category": {
+          "type": "string",
+          "description": "The document's category.",
+          "enum": [
+           "article",
+           "email",
+           "rss",
+           "highlight",
+           "note",
+           "pdf",
+           "epub",
+           "tweet",
+           "video"
+          ]
+         },
+         "tags": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "description": "A list of strings containing tags, example: [\"tag1\", \"tag2\"]."
+         },
+         "notes": {
+          "type": "string",
+          "description": "Replaces the current document note, or the note attached to a highlight. Pass an empty string to clear the existing note."
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v3/bulk_update/": {
+   "patch": {
+    "operationId": "bulkUpdateDocuments",
+    "summary": "Update several Reader documents",
+    "description": "Updates multiple documents in a single request. Each item can specify different fields; omitted fields remain unchanged for that document. Maximum 50 items per request. Answers with a results list giving id, success and error per item. Rate limit: 20/minute per access token.",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "updates": {
+          "type": "array",
+          "maxItems": 50,
+          "description": "The updates to apply.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "title": {
+             "type": "string",
+             "description": "The document's title; it overwrites the original title of the document."
+            },
+            "author": {
+             "type": "string",
+             "description": "The document's author; it overwrites the original author (if found during the parsing step)."
+            },
+            "summary": {
+             "type": "string",
+             "description": "Summary of the document."
+            },
+            "language": {
+             "type": "string",
+             "description": "The document's language code, such as en, de, or en-US."
+            },
+            "published_date": {
+             "type": "string",
+             "description": "When the document was published, in ISO 8601 format; default timezone is UTC. Example: \"2020-07-14T20:11:24+00:00\"."
+            },
+            "image_url": {
+             "type": "string",
+             "description": "An image URL to use as cover image."
+            },
+            "seen": {
+             "type": "boolean",
+             "description": "Mark the document as seen/unseen (without deleting it). true populates first_opened_at / last_opened_at; false clears them."
+            },
+            "reading_progress": {
+             "type": "number",
+             "description": "Reading progress as a fraction between 0 and 1. Reader apps will open the document at this point. Not yet supported for PDFs."
+            },
+            "location": {
+             "type": "string",
+             "description": "The current location of the document. If the user doesn't have the location enabled in their settings, their default location is used.",
+             "enum": [
+              "new",
+              "later",
+              "archive",
+              "feed"
+             ]
+            },
+            "category": {
+             "type": "string",
+             "description": "The document's category.",
+             "enum": [
+              "article",
+              "email",
+              "rss",
+              "pdf",
+              "epub",
+              "tweet",
+              "video"
+             ]
+            },
+            "tags": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             },
+             "description": "A list of tag strings (replaces all existing tags)."
+            },
+            "notes": {
+             "type": "string",
+             "description": "Replaces the current document note, or the note attached to a highlight. Pass an empty string to clear the existing note."
+            },
+            "id": {
+             "type": "string",
+             "description": "The document ID to update."
+            }
+           },
+           "required": [
+            "id"
+           ]
+          }
+         }
+        },
+        "required": [
+         "updates"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v3/delete/{document_id}/": {
+   "delete": {
+    "operationId": "deleteDocument",
+    "summary": "Delete a Reader document",
+    "description": "Deleting a document also deletes its highlights and their notes, and deleting a highlight also deletes its note. Notes cannot be deleted directly: pass an empty notes to the document update on their highlight. Answers 204. Rate limit: 20/minute per access token.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "document_id",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "ID of the document."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api/v3/tags/": {
+   "get": {
+    "operationId": "listReaderTags",
+    "summary": "List Reader tags",
+    "description": "Lists all tags available in Reader (key, name), paged with pageCursor. Rate limit: 20/minute per access token.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "pageCursor",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A string returned by a previous request to this endpoint. Use it to get the next page of tags."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ }
+}
